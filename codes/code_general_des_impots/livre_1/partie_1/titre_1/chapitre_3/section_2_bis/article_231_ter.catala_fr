@@ -1,0 +1,2320 @@
+> Module Cgi_231_ter
+
+## Code général des impôts, article 231 ter
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II bis : Taxe annuelle sur les locaux à usage de bureaux, les locaux commerciaux et les locaux de stockage perçue dans la région Ile-de-France_
+
+**Taxe annuelle sur les locaux à usage de bureaux, les locaux commerciaux,
+les locaux de stockage et les surfaces de stationnement en Île-de-France.**
+Le champ Taxe donne, pour une catégorie de locaux qu'une personne possède
+(ou sur laquelle elle a un droit réel) au 1er janvier de l'année
+d'imposition dans la région d'Île-de-France (I et II) : le seuil de
+superficie sous lequel les locaux sont exonérés (V, 3° : 100 m² de bureaux,
+2 500 m² de locaux commerciaux, 5 000 m² de stockage, 500 m² de
+stationnement) ; la circonscription tarifaire, la troisième passant en
+quatrième pour les communes éligibles à la fois à la DSU-CS et au FSRIF
+(VI, 1, a) ; le tarif au mètre carré que le texte fixe pour l'année, normal
+ou réduit pour les bureaux, diminué de 10 % dans les communes de la
+deuxième circonscription éligibles aux deux dotations ; la taxe, superficie
+multipliée par le tarif ; le dernier jour de la déclaration accompagnée du
+paiement, « avant le 1er mars de chaque année » (VII) ; et que la taxe
+n'est pas déductible du résultat imposable (IX).
+
+La date d'appréciation est un jour de l'année d'imposition. Les règles sont
+celles de la rédaction en vigueur au 1er janvier de cette année ; les
+tarifs, ceux que le texte fixe « pour l'année » d'imposition dans la
+rédaction en vigueur au 31 décembre de cette année (le texte est mis à jour
+en cours d'année : tarifs 2024 dans les rédactions du 2 juin 2024 et du 16
+février 2025, 2025 dans celles du 19 juin 2025 et du 1er janvier 2026, 2026
+dans celles du 1er juillet et du 20 août 2026). Pour une année dont le
+texte ne fixe pas encore les tarifs (actualisés au 1er janvier selon
+l'indice des prix, VI, 2, e), tarifs_fixés est faux et aucun montant n'est
+rendu.
+
+Lectures retenues. La superficie est celle de tous les locaux de même
+nature que la personne possède à la même adresse ou dans le même
+groupement topographique (IV), donnée par l'appelant. La taxe est la
+superficie multipliée par le tarif au mètre carré, au centime. Le tarif
+diminué de 10 % est arrondi au centime supérieur, comme le texte le
+prescrit pour les tarifs actualisés (VI, 2, e) et comme la doctrine le
+publie (BOI-IF-AUT-50-20). Restent à l'appelant : le classement des
+locaux dans une catégorie (III), la circonscription de la commune, son
+éligibilité à la DSU-CS et au FSRIF, les autres exonérations (V, 2° à 6°
+hors 3°, V bis), le droit au tarif réduit des bureaux, le comptable
+compétent. Rédactions tenues depuis le 2 juin 2024 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231ter_2024_06_02
+  -- Cgi231ter_2025_02_16
+  -- Cgi231ter_2025_06_19
+  -- Cgi231ter_2026_01_01
+  -- Cgi231ter_2026_07_01
+  -- Cgi231ter_2026_08_20
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration énumération Catégorie:
+  -- Bureaux
+  -- LocauxCommerciaux
+  -- LocauxDeStockage
+  -- SurfacesDeStationnement
+
+déclaration énumération Circonscription:
+  -- Première
+  -- Deuxième
+  -- Troisième
+  -- Quatrième
+
+déclaration champ d'application Taxe:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  # Circonscription de la commune selon VI, 1, a, 1° à 3°.
+  entrée circonscription contenu Circonscription
+  # La commune est éligible à la fois, l'année précédente, à la dotation de
+  # solidarité urbaine et de cohésion sociale et au fonds de solidarité des
+  # communes de la région d'Île-de-France.
+  entrée commune_dsu_et_fsrif contenu booléen
+  # Bureaux possédés par l'une des personnes du dernier alinéa du VI, 1, a.
+  entrée tarif_réduit_bureaux contenu booléen
+  # Superficie en mètres carrés des locaux de la catégorie (IV).
+  entrée superficie contenu décimal
+  # Une autre exonération du V ou du V bis s'applique.
+  entrée autre_exonération contenu booléen
+  interne texte contenu Texte
+  interne texte_des_tarifs contenu Texte
+  interne tarif_du_texte contenu argent
+  résultat année_imposition contenu entier
+  résultat seuil_superficie contenu décimal
+  résultat exonéré contenu booléen
+  résultat circonscription_tarifaire contenu Circonscription
+  résultat année_des_tarifs contenu entier
+  résultat tarifs_fixés contenu booléen
+  résultat tarif contenu argent
+  résultat montant contenu argent
+  résultat date_limite_déclaration contenu date
+  résultat déductible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi231ter_2024_06_02
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi231ter_2025_02_16
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi231ter_2025_06_19
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cgi231ter_2026_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi231ter_2026_07_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2026-08-20|
+  conséquence égal à Cgi231ter_2026_08_20
+```
+
+### Version du 2024-06-02 au 2025-02-16 | LEGIARTI000049641612
+
+I. – Une taxe annuelle sur les locaux à usage de bureaux, les locaux
+commerciaux, les locaux de stockage et les surfaces de stationnement est
+perçue, dans les limites territoriales de la région d'Ile-de-France, composée
+de Paris et des départements de l'Essonne, des Hauts-de-Seine, de la
+Seine-et-Marne, de la Seine-Saint-Denis, du Val-de-Marne, du Val-d'Oise et des
+Yvelines.
+
+II. – Sont soumises à la taxe les personnes privées ou publiques qui sont
+propriétaires de locaux imposables ou titulaires d'un droit réel portant sur
+de tels locaux.
+
+La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à bail à
+construction, l'emphytéote ou le titulaire d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel qui dispose, au 1er
+janvier de l'année d'imposition, d'un local taxable.
+
+III. – La taxe est due :
+
+1° Pour les locaux à usage de bureaux, qui s'entendent, d'une part, des
+bureaux proprement dits et de leurs dépendances immédiates et indispensables
+destinés à l'exercice d'une activité, de quelque nature que ce soit, par des
+personnes physiques ou morales privées, ou utilisés par l'Etat, les
+collectivités territoriales, les établissements ou organismes publics et les
+organismes professionnels, et, d'autre part, des locaux professionnels
+destinés à l'exercice d'activités libérales ou utilisés par des associations
+ou organismes privés poursuivant ou non un but lucratif ;
+
+2° Pour les locaux commerciaux, qui s'entendent des locaux destinés à
+l'exercice d'une activité de commerce de détail ou de gros et de prestations
+de services à caractère commercial ou artisanal ainsi que de leurs réserves
+attenantes couvertes ou non et des emplacements attenants affectés en
+permanence à ces activités de vente ou de prestations de service ;
+
+3° Pour les locaux de stockage, qui s'entendent des locaux ou aires couvertes
+destinés à l'entreposage de produits, de marchandises ou de biens et qui ne
+sont pas intégrés topographiquement à un établissement de production ;
+
+4° Pour les surfaces de stationnement, qui s'entendent des locaux ou aires,
+couvertes ou non couvertes, destinés au stationnement des véhicules et qui
+font l'objet d'une exploitation commerciale ou sont annexés aux locaux
+mentionnés aux 1° à 3° sans être intégrés topographiquement à un établissement
+de production.
+
+IV. – Pour l'appréciation du caractère immédiat, attenant et annexé des locaux
+mentionnés au III et pour le calcul des surfaces visées au 3° du V et au VI,
+il est tenu compte de tous les locaux de même nature, hors parties communes,
+qu'une personne privée ou publique possède à une même adresse ou, en cas de
+pluralité d'adresses, dans un même groupement topographique.
+
+Pour l'appréciation du caractère annexé des surfaces de stationnement
+mentionnées au 4° du III, il est également tenu compte des surfaces qui, bien
+que non intégrées à un groupement topographique comprenant des locaux
+taxables, sont mises à la disposition, gratuitement ou non, des utilisateurs
+de locaux taxables situés à proximité immédiate.
+
+V. – Sont exonérés de la taxe :
+
+1° Les locaux à usage de bureaux, les locaux commerciaux, les locaux de
+stockage et les surfaces de stationnement, situés dans une zone franche
+urbaine-territoire entrepreneur, telle que définie au B du 3 de l'article 42
+de la loi n° 95-115 du 4 février 1995 d'orientation pour l'aménagement et le
+développement du territoire ;
+
+2° Les locaux et les surfaces de stationnement appartenant aux fondations et
+aux associations, reconnues d'utilité publique, dans lesquels elles exercent
+leur activité ;
+
+2° bis A Les locaux spécialement aménagés pour l'archivage administratif et
+pour l'exercice d'activités de recherche ou à caractère sanitaire, social,
+éducatif ou culturel ;
+
+2° bis Les locaux administratifs et les surfaces de stationnement des
+établissements publics d'enseignement du premier et du second degré et des
+établissements privés sous contrat avec l'Etat au titre des articles L. 442-5
+et L. 442-12 du code de l'éducation ;
+
+3° Les locaux à usage de bureaux d'une superficie inférieure à 100 mètres
+carrés, les locaux commerciaux d'une superficie inférieure à 2 500 mètres
+carrés, les locaux de stockage d'une superficie inférieure à 5 000 mètres
+carrés et les surfaces de stationnement de moins de 500 mètres carrés ;
+
+4° Les locaux de stockage appartenant aux sociétés coopératives agricoles ou à
+leurs unions ;
+
+5° Les locaux et aires des parcs relais, qui s'entendent des parcs de
+stationnement assurant la liaison vers différents réseaux de transport en
+commun et dont la vocation exclusive est de faciliter l'accès des voyageurs à
+ces réseaux, ainsi que les seules places de stationnement qui sont utilisées
+en tant que parc relais au sein des locaux mentionnés au 4° du III ;
+
+6° Les emplacements attenants à un local commercial mentionné au 2° du III et
+aménagés pour l'exercice d'activités sportives.
+
+VI. – Les tarifs sont applicables dans les conditions suivantes :
+
+1. a. Des tarifs distincts au mètre carré sont appliqués par circonscription
+telle que définie ci-après :
+
+1° Première circonscription : 1er, 2e, 7e, 8e, 9e, 10e, 15e, 16e et 17e
+arrondissements de Paris et les communes de Boulogne-Billancourt, Courbevoie,
+Issy-les-Moulineaux, Levallois-Perret, Neuilly-sur-Seine et Puteaux ;
+
+1° bis Deuxième circonscription : les arrondissements de Paris et les communes
+du département des Hauts-de-Seine autres que ceux mentionnés au 1° ;
+
+2° Troisième circonscription : les communes de l'unité urbaine de Paris telle
+que délimitée par arrêté conjoint des ministres chargés de l'économie et du
+budget autres que Paris et les communes du département des Hauts-de-Seine ;
+
+3° Quatrième circonscription : les autres communes de la région
+d'Ile-de-France.
+
+Par dérogation, les communes de la troisième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition (1), à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, sont classées pour le calcul de la taxe dans la quatrième
+circonscription.
+
+Par dérogation, les communes de la deuxième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition, à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, bénéficient sur le tarif appliqué pour le calcul de la taxe
+d'une réduction du tarif de 10 %.
+
+Dans chaque circonscription, pour le calcul de la taxe relative aux locaux à
+usage de bureaux, un tarif réduit est appliqué pour les locaux possédés par
+l'Etat, les collectivités territoriales, les organismes ou les établissements
+publics sans caractère industriel ou commercial, les organismes professionnels
+ainsi que les associations ou organismes privés sans but lucratif à caractère
+sanitaire, social, éducatif, sportif ou culturel et dans lesquels ils exercent
+leur activité.
+
+b. (Abrogé)
+
+2. Les tarifs au mètre carré sont fixés, pour l'année 2024, conformément aux
+dispositions ci-dessous :
+
+a) Pour les locaux à usage de bureaux :
+
+(en euros)
+
+1re CIRCONSCRIPTION
+
+2e CIRCONSCRIPTION
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+25,31 €
+
+12,58 €
+
+21,31 €
+
+10,59 €
+
+11,66 €
+
+7,02 €
+
+5,63 €
+
+5,09 €
+
+b) Pour les locaux commerciaux :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+8,68 €
+
+4,51 €
+
+2,30 €
+
+c) Pour les locaux de stockage :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+4,53 €
+
+2,30 €
+
+1,18 €
+
+d) Pour les surfaces de stationnement :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+2,86 €
+
+1,55 €
+
+0,81 €
+
+e) Ces tarifs sont actualisés au 1er janvier de chaque année en fonction de la
+prévision de l'indice des prix à la consommation, hors tabac, retenue dans le
+projet de loi de finances de l'année. Les valeurs sont arrondies, s'il y a
+lieu, au centime d'euro supérieur.
+
+VI bis – Pour l'application des dispositions des V et VI, les parcs
+d'exposition et locaux à usage principal de congrès sont assimilés à des
+locaux de stockage.
+
+VII. – Les redevables sont tenus de déposer une déclaration accompagnée du
+paiement de la taxe, avant le 1er mars de chaque année, auprès du comptable
+public compétent du lieu de situation des locaux imposables.
+
+VIII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions relatifs à la taxe sont régis par les règles applicables en matière
+de taxe sur les salaires jusqu'au 31 décembre 2003.
+
+IX. – La taxe n'est pas déductible de l'assiette de l'impôt sur le revenu ou
+de l'impôt sur les sociétés.
+
+```catala
+champ d'application Taxe:
+  # VI, 2. « Les tarifs au mètre carré sont fixés, pour l'année 2024 »
+  exception tarifs_de_base
+  définition année_des_tarifs
+  sous condition texte_des_tarifs sous forme Cgi231ter_2024_06_02
+  conséquence égal à 2024
+
+  # VI, 2, a) à d).
+  exception tarifs_de_base
+  définition tarif_du_texte
+  sous condition texte_des_tarifs sous forme Cgi231ter_2024_06_02
+  conséquence égal à
+    selon catégorie sous forme
+    -- Bureaux:
+      si tarif_réduit_bureaux alors
+        (selon circonscription_tarifaire sous forme
+         -- Première: 12,58 €
+         -- Deuxième: 10,59 €
+         -- Troisième: 7,02 €
+         -- Quatrième: 5,09 €)
+      sinon
+        (selon circonscription_tarifaire sous forme
+         -- Première: 25,31 €
+         -- Deuxième: 21,31 €
+         -- Troisième: 11,66 €
+         -- Quatrième: 5,63 €)
+    -- LocauxCommerciaux:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 4,51 €
+       -- Quatrième: 2,30 €
+       -- n'importe quel: 8,68 €)
+    -- LocauxDeStockage:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 2,30 €
+       -- Quatrième: 1,18 €
+       -- n'importe quel: 4,53 €)
+    -- SurfacesDeStationnement:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 1,55 €
+       -- Quatrième: 0,81 €
+       -- n'importe quel: 2,86 €)
+```
+
+### Version du 2025-02-16 au 2025-06-19 | LEGIARTI000051219732
+
+I. – Une taxe annuelle sur les locaux à usage de bureaux, les locaux
+commerciaux, les locaux de stockage et les surfaces de stationnement est
+perçue, dans les limites territoriales de la région d'Ile-de-France, composée
+de Paris et des départements de l'Essonne, des Hauts-de-Seine, de la
+Seine-et-Marne, de la Seine-Saint-Denis, du Val-de-Marne, du Val-d'Oise et des
+Yvelines.
+
+II. – Sont soumises à la taxe les personnes privées ou publiques qui sont
+propriétaires de locaux imposables ou titulaires d'un droit réel portant sur
+de tels locaux.
+
+La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à bail à
+construction, l'emphytéote ou le titulaire d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel qui dispose, au 1er
+janvier de l'année d'imposition, d'un local taxable.
+
+III. – La taxe est due :
+
+1° Pour les locaux à usage de bureaux, qui s'entendent, d'une part, des
+bureaux proprement dits et de leurs dépendances immédiates et indispensables
+destinés à l'exercice d'une activité, de quelque nature que ce soit, par des
+personnes physiques ou morales privées, ou utilisés par l'Etat, les
+collectivités territoriales, les établissements ou organismes publics et les
+organismes professionnels, et, d'autre part, des locaux professionnels
+destinés à l'exercice d'activités libérales ou utilisés par des associations
+ou organismes privés poursuivant ou non un but lucratif ;
+
+2° Pour les locaux commerciaux, qui s'entendent des locaux destinés à
+l'exercice d'une activité de commerce de détail ou de gros et de prestations
+de services à caractère commercial ou artisanal ainsi que de leurs réserves
+attenantes couvertes ou non et des emplacements attenants affectés en
+permanence à ces activités de vente ou de prestations de service ;
+
+3° Pour les locaux de stockage, qui s'entendent des locaux ou aires couvertes
+destinés à l'entreposage de produits, de marchandises ou de biens et qui ne
+sont pas intégrés topographiquement à un établissement de production ;
+
+4° Pour les surfaces de stationnement, qui s'entendent des locaux ou aires,
+couvertes ou non couvertes, destinés au stationnement des véhicules et qui
+font l'objet d'une exploitation commerciale ou sont annexés aux locaux
+mentionnés aux 1° à 3° sans être intégrés topographiquement à un établissement
+de production.
+
+IV. – Pour l'appréciation du caractère immédiat, attenant et annexé des locaux
+mentionnés au III et pour le calcul des surfaces visées au 3° du V et au VI,
+il est tenu compte de tous les locaux de même nature, hors parties communes,
+qu'une personne privée ou publique possède à une même adresse ou, en cas de
+pluralité d'adresses, dans un même groupement topographique.
+
+Pour l'appréciation du caractère annexé des surfaces de stationnement
+mentionnées au 4° du III, il est également tenu compte des surfaces qui, bien
+que non intégrées à un groupement topographique comprenant des locaux
+taxables, sont mises à la disposition, gratuitement ou non, des utilisateurs
+de locaux taxables situés à proximité immédiate.
+
+V. – Sont exonérés de la taxe :
+
+1° Les locaux à usage de bureaux, les locaux commerciaux, les locaux de
+stockage et les surfaces de stationnement, situés dans une zone franche
+urbaine-territoire entrepreneur, telle que définie au B du 3 de l'article 42
+de la loi n° 95-115 du 4 février 1995 d'orientation pour l'aménagement et le
+développement du territoire ;
+
+2° Les locaux et les surfaces de stationnement appartenant aux fondations et
+aux associations, reconnues d'utilité publique, dans lesquels elles exercent
+leur activité ;
+
+2° bis A Les locaux spécialement aménagés pour l'archivage administratif et
+pour l'exercice d'activités de recherche ou à caractère sanitaire, social,
+éducatif ou culturel ;
+
+2° bis Les locaux administratifs et les surfaces de stationnement des
+établissements publics d'enseignement du premier et du second degré et des
+établissements privés sous contrat avec l'Etat au titre des articles L. 442-5
+et L. 442-12 du code de l'éducation ;
+
+3° Les locaux à usage de bureaux d'une superficie inférieure à 100 mètres
+carrés, les locaux commerciaux d'une superficie inférieure à 2 500 mètres
+carrés, les locaux de stockage d'une superficie inférieure à 5 000 mètres
+carrés et les surfaces de stationnement de moins de 500 mètres carrés ;
+
+4° Les locaux de stockage appartenant aux sociétés coopératives agricoles ou à
+leurs unions ;
+
+5° Les locaux et aires des parcs relais, qui s'entendent des parcs de
+stationnement assurant la liaison vers différents réseaux de transport en
+commun et dont la vocation exclusive est de faciliter l'accès des voyageurs à
+ces réseaux, ainsi que les seules places de stationnement qui sont utilisées
+en tant que parc relais au sein des locaux mentionnés au 4° du III ;
+
+6° Les emplacements attenants à un local commercial mentionné au 2° du III et
+aménagés pour l'exercice d'activités sportives.
+
+V bis.-A.-Sont également exonérés de la taxe, lorsqu'ils sont vacants au 1er
+janvier de l'année d'imposition, les locaux mentionnés au III faisant l'objet
+d'un engagement de transformation en logements dans les conditions prévues au
+B du présent V bis et pour lesquels une déclaration préalable ou une demande
+de permis de construire a été déposée au cours de l'année civile précédant la
+déclaration de la taxe.
+
+B.-L'application de l'exonération prévue au A est subordonnée à la condition
+que le redevable s'engage à transformer les locaux concernés en locaux à usage
+d'habitation dans un délai de quatre ans à compter de la délivrance de
+l'autorisation d'urbanisme. L'engagement de transformation est réputé respecté
+lorsque l'achèvement des travaux de transformation ou de construction
+intervient avant l'expiration du délai de quatre ans.
+
+La date d'achèvement correspond à celle mentionnée sur la déclaration prévue à
+l'article L. 462-1 du code de l'urbanisme.
+
+C.-Le non-respect de l'engagement de transformation par le redevable entraîne,
+sauf circonstances exceptionnelles indépendantes de la volonté de celui-ci,
+l'exigibilité de la taxe qui aurait été due en l'absence d'exonération ainsi
+que l'application de la majoration prévue au V de l'article 1764 du présent
+code.
+
+VI. – Les tarifs sont applicables dans les conditions suivantes :
+
+1. a. Des tarifs distincts au mètre carré sont appliqués par circonscription
+telle que définie ci-après :
+
+1° Première circonscription : 1er, 2e, 7e, 8e, 9e, 10e, 15e, 16e et 17e
+arrondissements de Paris et les communes de Boulogne-Billancourt, Courbevoie,
+Issy-les-Moulineaux, Levallois-Perret, Neuilly-sur-Seine et Puteaux ;
+
+1° bis Deuxième circonscription : les arrondissements de Paris et les communes
+du département des Hauts-de-Seine autres que ceux mentionnés au 1° ;
+
+2° Troisième circonscription : les communes de l'unité urbaine de Paris telle
+que délimitée par arrêté conjoint des ministres chargés de l'économie et du
+budget autres que Paris et les communes du département des Hauts-de-Seine ;
+
+3° Quatrième circonscription : les autres communes de la région
+d'Ile-de-France.
+
+Par dérogation, les communes de la troisième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition (1), à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, sont classées pour le calcul de la taxe dans la quatrième
+circonscription.
+
+Par dérogation, les communes de la deuxième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition, à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, bénéficient sur le tarif appliqué pour le calcul de la taxe
+d'une réduction du tarif de 10 %.
+
+Dans chaque circonscription, pour le calcul de la taxe relative aux locaux à
+usage de bureaux, un tarif réduit est appliqué pour les locaux possédés par
+l'Etat, les collectivités territoriales, les organismes ou les établissements
+publics sans caractère industriel ou commercial, les organismes professionnels
+ainsi que les associations ou organismes privés sans but lucratif à caractère
+sanitaire, social, éducatif, sportif ou culturel et dans lesquels ils exercent
+leur activité.
+
+b. (Abrogé)
+
+2. Les tarifs au mètre carré sont fixés, pour l'année 2024, conformément aux
+dispositions ci-dessous :
+
+a) Pour les locaux à usage de bureaux :
+
+(en euros)
+
+1re CIRCONSCRIPTION
+
+2e CIRCONSCRIPTION
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+25,31 €
+
+12,58 €
+
+21,31 €
+
+10,59 €
+
+11,66 €
+
+7,02 €
+
+5,63 €
+
+5,09 €
+
+b) Pour les locaux commerciaux :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+8,68 €
+
+4,51 €
+
+2,30 €
+
+c) Pour les locaux de stockage :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+4,53 €
+
+2,30 €
+
+1,18 €
+
+d) Pour les surfaces de stationnement :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+2,86 €
+
+1,55 €
+
+0,81 €
+
+e) Ces tarifs sont actualisés au 1er janvier de chaque année en fonction de la
+prévision de l'indice des prix à la consommation, hors tabac, retenue dans le
+projet de loi de finances de l'année. Les valeurs sont arrondies, s'il y a
+lieu, au centime d'euro supérieur.
+
+VI bis – Pour l'application des dispositions des V et VI, les parcs
+d'exposition et locaux à usage principal de congrès sont assimilés à des
+locaux de stockage.
+
+VII. – Les redevables sont tenus de déposer une déclaration accompagnée du
+paiement de la taxe, avant le 1er mars de chaque année, auprès du comptable
+public compétent du lieu de situation des locaux imposables.
+
+VIII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions relatifs à la taxe sont régis par les règles applicables en matière
+de taxe sur les salaires jusqu'au 31 décembre 2003.
+
+IX. – La taxe n'est pas déductible de l'assiette de l'impôt sur le revenu ou
+de l'impôt sur les sociétés.
+
+```catala
+champ d'application Taxe:
+  # VI, 2. « Les tarifs au mètre carré sont fixés, pour l'année 2024 »
+  exception tarifs_de_base
+  définition année_des_tarifs
+  sous condition texte_des_tarifs sous forme Cgi231ter_2025_02_16
+  conséquence égal à 2024
+
+  # VI, 2, a) à d).
+  exception tarifs_de_base
+  définition tarif_du_texte
+  sous condition texte_des_tarifs sous forme Cgi231ter_2025_02_16
+  conséquence égal à
+    selon catégorie sous forme
+    -- Bureaux:
+      si tarif_réduit_bureaux alors
+        (selon circonscription_tarifaire sous forme
+         -- Première: 12,58 €
+         -- Deuxième: 10,59 €
+         -- Troisième: 7,02 €
+         -- Quatrième: 5,09 €)
+      sinon
+        (selon circonscription_tarifaire sous forme
+         -- Première: 25,31 €
+         -- Deuxième: 21,31 €
+         -- Troisième: 11,66 €
+         -- Quatrième: 5,63 €)
+    -- LocauxCommerciaux:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 4,51 €
+       -- Quatrième: 2,30 €
+       -- n'importe quel: 8,68 €)
+    -- LocauxDeStockage:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 2,30 €
+       -- Quatrième: 1,18 €
+       -- n'importe quel: 4,53 €)
+    -- SurfacesDeStationnement:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 1,55 €
+       -- Quatrième: 0,81 €
+       -- n'importe quel: 2,86 €)
+```
+
+### Version du 2025-06-19 au 2026-01-01 | LEGIARTI000051764940
+
+I. – Une taxe annuelle sur les locaux à usage de bureaux, les locaux
+commerciaux, les locaux de stockage et les surfaces de stationnement est
+perçue, dans les limites territoriales de la région d'Ile-de-France, composée
+de Paris et des départements de l'Essonne, des Hauts-de-Seine, de la
+Seine-et-Marne, de la Seine-Saint-Denis, du Val-de-Marne, du Val-d'Oise et des
+Yvelines.
+
+II. – Sont soumises à la taxe les personnes privées ou publiques qui sont
+propriétaires de locaux imposables ou titulaires d'un droit réel portant sur
+de tels locaux.
+
+La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à bail à
+construction, l'emphytéote ou le titulaire d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel qui dispose, au 1er
+janvier de l'année d'imposition, d'un local taxable.
+
+III. – La taxe est due :
+
+1° Pour les locaux à usage de bureaux, qui s'entendent, d'une part, des
+bureaux proprement dits et de leurs dépendances immédiates et indispensables
+destinés à l'exercice d'une activité, de quelque nature que ce soit, par des
+personnes physiques ou morales privées, ou utilisés par l'Etat, les
+collectivités territoriales, les établissements ou organismes publics et les
+organismes professionnels, et, d'autre part, des locaux professionnels
+destinés à l'exercice d'activités libérales ou utilisés par des associations
+ou organismes privés poursuivant ou non un but lucratif ;
+
+2° Pour les locaux commerciaux, qui s'entendent des locaux destinés à
+l'exercice d'une activité de commerce de détail ou de gros et de prestations
+de services à caractère commercial ou artisanal ainsi que de leurs réserves
+attenantes couvertes ou non et des emplacements attenants affectés en
+permanence à ces activités de vente ou de prestations de service ;
+
+3° Pour les locaux de stockage, qui s'entendent des locaux ou aires couvertes
+destinés à l'entreposage de produits, de marchandises ou de biens et qui ne
+sont pas intégrés topographiquement à un établissement de production ;
+
+4° Pour les surfaces de stationnement, qui s'entendent des locaux ou aires,
+couvertes ou non couvertes, destinés au stationnement des véhicules et qui
+font l'objet d'une exploitation commerciale ou sont annexés aux locaux
+mentionnés aux 1° à 3° sans être intégrés topographiquement à un établissement
+de production.
+
+IV. – Pour l'appréciation du caractère immédiat, attenant et annexé des locaux
+mentionnés au III et pour le calcul des surfaces visées au 3° du V et au VI,
+il est tenu compte de tous les locaux de même nature, hors parties communes,
+qu'une personne privée ou publique possède à une même adresse ou, en cas de
+pluralité d'adresses, dans un même groupement topographique.
+
+Pour l'appréciation du caractère annexé des surfaces de stationnement
+mentionnées au 4° du III, il est également tenu compte des surfaces qui, bien
+que non intégrées à un groupement topographique comprenant des locaux
+taxables, sont mises à la disposition, gratuitement ou non, des utilisateurs
+de locaux taxables situés à proximité immédiate.
+
+V. – Sont exonérés de la taxe :
+
+1° Les locaux à usage de bureaux, les locaux commerciaux, les locaux de
+stockage et les surfaces de stationnement, situés dans une zone franche
+urbaine-territoire entrepreneur, telle que définie au B du 3 de l'article 42
+de la loi n° 95-115 du 4 février 1995 d'orientation pour l'aménagement et le
+développement du territoire ;
+
+2° Les locaux et les surfaces de stationnement appartenant aux fondations et
+aux associations, reconnues d'utilité publique, dans lesquels elles exercent
+leur activité ;
+
+2° bis A Les locaux spécialement aménagés pour l'archivage administratif et
+pour l'exercice d'activités de recherche ou à caractère sanitaire, social,
+éducatif ou culturel ;
+
+2° bis Les locaux administratifs et les surfaces de stationnement des
+établissements publics d'enseignement du premier et du second degré et des
+établissements privés sous contrat avec l'Etat au titre des articles L. 442-5
+et L. 442-12 du code de l'éducation ;
+
+3° Les locaux à usage de bureaux d'une superficie inférieure à 100 mètres
+carrés, les locaux commerciaux d'une superficie inférieure à 2 500 mètres
+carrés, les locaux de stockage d'une superficie inférieure à 5 000 mètres
+carrés et les surfaces de stationnement de moins de 500 mètres carrés ;
+
+4° Les locaux de stockage appartenant aux sociétés coopératives agricoles ou à
+leurs unions ;
+
+5° Les locaux et aires des parcs relais, qui s'entendent des parcs de
+stationnement assurant la liaison vers différents réseaux de transport en
+commun et dont la vocation exclusive est de faciliter l'accès des voyageurs à
+ces réseaux, ainsi que les seules places de stationnement qui sont utilisées
+en tant que parc relais au sein des locaux mentionnés au 4° du III ;
+
+6° Les emplacements attenants à un local commercial mentionné au 2° du III et
+aménagés pour l'exercice d'activités sportives.
+
+V bis.-A.-Sont également exonérés de la taxe, lorsqu'ils sont vacants au 1er
+janvier de l'année d'imposition, les locaux mentionnés au III faisant l'objet
+d'un engagement de transformation en logements dans les conditions prévues au
+B du présent V bis et pour lesquels une déclaration préalable ou une demande
+de permis de construire a été déposée au cours de l'année civile précédant la
+déclaration de la taxe.
+
+B.-L'application de l'exonération prévue au A est subordonnée à la condition
+que le redevable s'engage à transformer les locaux concernés en locaux à usage
+d'habitation dans un délai de quatre ans à compter de la délivrance de
+l'autorisation d'urbanisme. L'engagement de transformation est réputé respecté
+lorsque l'achèvement des travaux de transformation ou de construction
+intervient avant l'expiration du délai de quatre ans.
+
+La date d'achèvement correspond à celle mentionnée sur la déclaration prévue à
+l'article L. 462-1 du code de l'urbanisme.
+
+C.-Le non-respect de l'engagement de transformation par le redevable entraîne,
+sauf circonstances exceptionnelles indépendantes de la volonté de celui-ci,
+l'exigibilité de la taxe qui aurait été due en l'absence d'exonération ainsi
+que l'application de la majoration prévue au V de l'article 1764 du présent
+code.
+
+VI. – Les tarifs sont applicables dans les conditions suivantes :
+
+1. a. Des tarifs distincts au mètre carré sont appliqués par circonscription
+telle que définie ci-après :
+
+1° Première circonscription : 1er, 2e, 7e, 8e, 9e, 10e, 15e, 16e et 17e
+arrondissements de Paris et les communes de Boulogne-Billancourt, Courbevoie,
+Issy-les-Moulineaux, Levallois-Perret, Neuilly-sur-Seine et Puteaux ;
+
+1° bis Deuxième circonscription : les arrondissements de Paris et les communes
+du département des Hauts-de-Seine autres que ceux mentionnés au 1° ;
+
+2° Troisième circonscription : les communes de l'unité urbaine de Paris telle
+que délimitée par arrêté conjoint des ministres chargés de l'économie et du
+budget autres que Paris et les communes du département des Hauts-de-Seine ;
+
+3° Quatrième circonscription : les autres communes de la région
+d'Ile-de-France.
+
+Par dérogation, les communes de la troisième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition (1), à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, sont classées pour le calcul de la taxe dans la quatrième
+circonscription.
+
+Par dérogation, les communes de la deuxième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition, à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, bénéficient sur le tarif appliqué pour le calcul de la taxe
+d'une réduction du tarif de 10 %.
+
+Dans chaque circonscription, pour le calcul de la taxe relative aux locaux à
+usage de bureaux, un tarif réduit est appliqué pour les locaux possédés par
+l'Etat, les collectivités territoriales, les organismes ou les établissements
+publics sans caractère industriel ou commercial, les organismes professionnels
+ainsi que les associations ou organismes privés sans but lucratif à caractère
+sanitaire, social, éducatif, sportif ou culturel et dans lesquels ils exercent
+leur activité.
+
+b. (Abrogé)
+
+2. Les tarifs au mètre carré sont fixés, pour l'année 2025, conformément aux
+dispositions ci-dessous :
+
+a) Pour les locaux à usage de bureaux :
+
+(en euros)
+
+1re CIRCONSCRIPTION
+
+2e CIRCONSCRIPTION
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+25,77 €
+
+12,81 €
+
+21,70 €
+
+10,79 €
+
+11,87 €
+
+7,15 €
+
+5,74 €
+
+5,19 €
+
+b) Pour les locaux commerciaux :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+8,84 €
+
+4,60 €
+
+2,35 €
+
+c) Pour les locaux de stockage :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+4,62 €
+
+2,35 €
+
+1,21 €
+
+d) Pour les surfaces de stationnement :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+2,92 €
+
+1,58 €
+
+0,83 €
+
+e) Ces tarifs sont actualisés au 1er janvier de chaque année en fonction de la
+prévision de l'indice des prix à la consommation, hors tabac, retenue dans le
+projet de loi de finances de l'année. Les valeurs sont arrondies, s'il y a
+lieu, au centime d'euro supérieur.
+
+VI bis – Pour l'application des dispositions des V et VI, les parcs
+d'exposition et locaux à usage principal de congrès sont assimilés à des
+locaux de stockage.
+
+VII. – Les redevables sont tenus de déposer une déclaration accompagnée du
+paiement de la taxe, avant le 1er mars de chaque année, auprès du comptable
+public compétent du lieu de situation des locaux imposables.
+
+VIII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions relatifs à la taxe sont régis par les règles applicables en matière
+de taxe sur les salaires jusqu'au 31 décembre 2003.
+
+IX. – La taxe n'est pas déductible de l'assiette de l'impôt sur le revenu ou
+de l'impôt sur les sociétés.
+
+```catala
+champ d'application Taxe:
+  # VI, 2. « Les tarifs au mètre carré sont fixés, pour l'année 2025 »
+  exception tarifs_de_base
+  définition année_des_tarifs
+  sous condition texte_des_tarifs sous forme Cgi231ter_2025_06_19
+  conséquence égal à 2025
+
+  # VI, 2, a) à d).
+  exception tarifs_de_base
+  définition tarif_du_texte
+  sous condition texte_des_tarifs sous forme Cgi231ter_2025_06_19
+  conséquence égal à
+    selon catégorie sous forme
+    -- Bureaux:
+      si tarif_réduit_bureaux alors
+        (selon circonscription_tarifaire sous forme
+         -- Première: 12,81 €
+         -- Deuxième: 10,79 €
+         -- Troisième: 7,15 €
+         -- Quatrième: 5,19 €)
+      sinon
+        (selon circonscription_tarifaire sous forme
+         -- Première: 25,77 €
+         -- Deuxième: 21,70 €
+         -- Troisième: 11,87 €
+         -- Quatrième: 5,74 €)
+    -- LocauxCommerciaux:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 4,60 €
+       -- Quatrième: 2,35 €
+       -- n'importe quel: 8,84 €)
+    -- LocauxDeStockage:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 2,35 €
+       -- Quatrième: 1,21 €
+       -- n'importe quel: 4,62 €)
+    -- SurfacesDeStationnement:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 1,58 €
+       -- Quatrième: 0,83 €
+       -- n'importe quel: 2,92 €)
+```
+
+### Version du 2026-01-01 au 2026-07-01 | LEGIARTI000053544482
+
+I. – Une taxe annuelle sur les locaux à usage de bureaux, les locaux
+commerciaux, les locaux de stockage et les surfaces de stationnement est
+perçue, dans les limites territoriales de la région d'Ile-de-France, composée
+de Paris et des départements de l'Essonne, des Hauts-de-Seine, de la
+Seine-et-Marne, de la Seine-Saint-Denis, du Val-de-Marne, du Val-d'Oise et des
+Yvelines.
+
+II. – Sont soumises à la taxe les personnes privées ou publiques qui sont
+propriétaires de locaux imposables ou titulaires d'un droit réel portant sur
+de tels locaux.
+
+La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à bail à
+construction, l'emphytéote ou le titulaire d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel qui dispose, au 1er
+janvier de l'année d'imposition, d'un local taxable.
+
+III. – La taxe est due :
+
+1° Pour les locaux à usage de bureaux, qui s'entendent, d'une part, des
+bureaux proprement dits et de leurs dépendances immédiates et indispensables
+destinés à l'exercice d'une activité, de quelque nature que ce soit, par des
+personnes physiques ou morales privées, ou utilisés par l'Etat, les
+collectivités territoriales, les établissements ou organismes publics et les
+organismes professionnels, et, d'autre part, des locaux professionnels
+destinés à l'exercice d'activités libérales ou utilisés par des associations
+ou organismes privés poursuivant ou non un but lucratif ;
+
+2° Pour les locaux commerciaux, qui s'entendent des locaux destinés à
+l'exercice d'une activité de commerce de détail ou de gros et de prestations
+de services à caractère commercial ou artisanal ainsi que de leurs réserves
+attenantes couvertes ou non et des emplacements attenants affectés en
+permanence à ces activités de vente ou de prestations de service ;
+
+3° Pour les locaux de stockage, qui s'entendent des locaux ou aires couvertes
+destinés à l'entreposage de produits, de marchandises ou de biens et qui ne
+sont pas intégrés topographiquement à un établissement de production ;
+
+4° Pour les surfaces de stationnement, qui s'entendent des locaux ou aires,
+couvertes ou non couvertes, destinés au stationnement des véhicules et qui
+font l'objet d'une exploitation commerciale ou sont annexés aux locaux
+mentionnés aux 1° à 3° sans être intégrés topographiquement à un établissement
+de production.
+
+IV. – Pour l'appréciation du caractère immédiat, attenant et annexé des locaux
+mentionnés au III et pour le calcul des surfaces visées au 3° du V et au VI,
+il est tenu compte de tous les locaux de même nature, hors parties communes,
+qu'une personne privée ou publique possède à une même adresse ou, en cas de
+pluralité d'adresses, dans un même groupement topographique.
+
+Pour l'appréciation du caractère annexé des surfaces de stationnement
+mentionnées au 4° du III, il est également tenu compte des surfaces qui, bien
+que non intégrées à un groupement topographique comprenant des locaux
+taxables, sont mises à la disposition, gratuitement ou non, des utilisateurs
+de locaux taxables situés à proximité immédiate.
+
+V. – Sont exonérés de la taxe :
+
+1° (Abrogé) ;
+
+2° Les locaux et les surfaces de stationnement appartenant aux fondations et
+aux associations, reconnues d'utilité publique, dans lesquels elles exercent
+leur activité ;
+
+2° bis A Les locaux spécialement aménagés pour l'archivage administratif et
+pour l'exercice d'activités de recherche ou à caractère sanitaire, social,
+éducatif ou culturel ;
+
+2° bis Les locaux administratifs et les surfaces de stationnement des
+établissements publics d'enseignement du premier et du second degré et des
+établissements privés sous contrat avec l'Etat au titre des articles L. 442-5
+et L. 442-12 du code de l'éducation ;
+
+3° Les locaux à usage de bureaux d'une superficie inférieure à 100 mètres
+carrés, les locaux commerciaux d'une superficie inférieure à 2 500 mètres
+carrés, les locaux de stockage d'une superficie inférieure à 5 000 mètres
+carrés et les surfaces de stationnement de moins de 500 mètres carrés ;
+
+4° Les locaux de stockage appartenant aux sociétés coopératives agricoles ou à
+leurs unions ;
+
+5° Les locaux et aires des parcs relais, qui s'entendent des parcs de
+stationnement assurant la liaison vers différents réseaux de transport en
+commun et dont la vocation exclusive est de faciliter l'accès des voyageurs à
+ces réseaux, ainsi que les seules places de stationnement qui sont utilisées
+en tant que parc relais au sein des locaux mentionnés au 4° du III ;
+
+6° Les emplacements attenants à un local commercial mentionné au 2° du III et
+aménagés pour l'exercice d'activités sportives.
+
+V bis.-A.-Sont également exonérés de la taxe, lorsqu'ils sont vacants au 1er
+janvier de l'année d'imposition, les locaux mentionnés au III faisant l'objet
+d'un engagement de transformation en logements dans les conditions prévues au
+B du présent V bis et pour lesquels une déclaration préalable ou une demande
+de permis de construire a été déposée au cours de l'année civile précédant la
+déclaration de la taxe.
+
+B.-L'application de l'exonération prévue au A est subordonnée à la condition
+que le redevable s'engage à transformer les locaux concernés en locaux à usage
+d'habitation dans un délai de quatre ans à compter de la délivrance de
+l'autorisation d'urbanisme. L'engagement de transformation est réputé respecté
+lorsque l'achèvement des travaux de transformation ou de construction
+intervient avant l'expiration du délai de quatre ans.
+
+La date d'achèvement correspond à celle mentionnée sur la déclaration prévue à
+l'article L. 462-1 du code de l'urbanisme.
+
+C.-Le non-respect de l'engagement de transformation par le redevable entraîne,
+sauf circonstances exceptionnelles indépendantes de la volonté de celui-ci,
+l'exigibilité de la taxe qui aurait été due en l'absence d'exonération ainsi
+que l'application de la majoration prévue au V de l'article 1764 du présent
+code.
+
+VI. – Les tarifs sont applicables dans les conditions suivantes :
+
+1. a. Des tarifs distincts au mètre carré sont appliqués par circonscription
+telle que définie ci-après :
+
+1° Première circonscription : 1er, 2e, 7e, 8e, 9e, 10e, 15e, 16e et 17e
+arrondissements de Paris et les communes de Boulogne-Billancourt, Courbevoie,
+Issy-les-Moulineaux, Levallois-Perret, Neuilly-sur-Seine et Puteaux ;
+
+1° bis Deuxième circonscription : les arrondissements de Paris et les communes
+du département des Hauts-de-Seine autres que ceux mentionnés au 1° ;
+
+2° Troisième circonscription : les communes de l'unité urbaine de Paris telle
+que délimitée par arrêté conjoint des ministres chargés de l'économie et du
+budget autres que Paris et les communes du département des Hauts-de-Seine ;
+
+3° Quatrième circonscription : les autres communes de la région
+d'Ile-de-France.
+
+Par dérogation, les communes de la troisième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition (1), à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, sont classées pour le calcul de la taxe dans la quatrième
+circonscription.
+
+Par dérogation, les communes de la deuxième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition, à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, bénéficient sur le tarif appliqué pour le calcul de la taxe
+d'une réduction du tarif de 10 %.
+
+Dans chaque circonscription, pour le calcul de la taxe relative aux locaux à
+usage de bureaux, un tarif réduit est appliqué pour les locaux possédés par
+l'Etat, les collectivités territoriales, les organismes ou les établissements
+publics sans caractère industriel ou commercial, les organismes professionnels
+ainsi que les associations ou organismes privés sans but lucratif à caractère
+sanitaire, social, éducatif, sportif ou culturel et dans lesquels ils exercent
+leur activité.
+
+b. (Abrogé)
+
+2. Les tarifs au mètre carré sont fixés, pour l'année 2025, conformément aux
+dispositions ci-dessous :
+
+a) Pour les locaux à usage de bureaux :
+
+(en euros)
+
+1re CIRCONSCRIPTION
+
+2e CIRCONSCRIPTION
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+25,77 €
+
+12,81 €
+
+21,70 €
+
+10,79 €
+
+11,87 €
+
+7,15 €
+
+5,74 €
+
+5,19 €
+
+b) Pour les locaux commerciaux :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+8,84 €
+
+4,60 €
+
+2,35 €
+
+c) Pour les locaux de stockage :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+4,62 €
+
+2,35 €
+
+1,21 €
+
+d) Pour les surfaces de stationnement :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+2,92 €
+
+1,58 €
+
+0,83 €
+
+e) Ces tarifs sont actualisés au 1er janvier de chaque année en fonction de la
+prévision de l'indice des prix à la consommation, hors tabac, retenue dans le
+projet de loi de finances de l'année. Les valeurs sont arrondies, s'il y a
+lieu, au centime d'euro supérieur.
+
+VI bis – Pour l'application des dispositions des V et VI, les parcs
+d'exposition et locaux à usage principal de congrès sont assimilés à des
+locaux de stockage.
+
+VII. – Les redevables sont tenus de déposer une déclaration accompagnée du
+paiement de la taxe, avant le 1er mars de chaque année, auprès du comptable
+public compétent du lieu de situation des locaux imposables.
+
+VIII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions relatifs à la taxe sont régis par les règles applicables en matière
+de taxe sur les salaires jusqu'au 31 décembre 2003.
+
+IX. – La taxe n'est pas déductible de l'assiette de l'impôt sur le revenu ou
+de l'impôt sur les sociétés.
+
+```catala
+champ d'application Taxe:
+  # VI, 2. « Les tarifs au mètre carré sont fixés, pour l'année 2025 »
+  exception tarifs_de_base
+  définition année_des_tarifs
+  sous condition texte_des_tarifs sous forme Cgi231ter_2026_01_01
+  conséquence égal à 2025
+
+  # VI, 2, a) à d).
+  exception tarifs_de_base
+  définition tarif_du_texte
+  sous condition texte_des_tarifs sous forme Cgi231ter_2026_01_01
+  conséquence égal à
+    selon catégorie sous forme
+    -- Bureaux:
+      si tarif_réduit_bureaux alors
+        (selon circonscription_tarifaire sous forme
+         -- Première: 12,81 €
+         -- Deuxième: 10,79 €
+         -- Troisième: 7,15 €
+         -- Quatrième: 5,19 €)
+      sinon
+        (selon circonscription_tarifaire sous forme
+         -- Première: 25,77 €
+         -- Deuxième: 21,70 €
+         -- Troisième: 11,87 €
+         -- Quatrième: 5,74 €)
+    -- LocauxCommerciaux:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 4,60 €
+       -- Quatrième: 2,35 €
+       -- n'importe quel: 8,84 €)
+    -- LocauxDeStockage:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 2,35 €
+       -- Quatrième: 1,21 €
+       -- n'importe quel: 4,62 €)
+    -- SurfacesDeStationnement:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 1,58 €
+       -- Quatrième: 0,83 €
+       -- n'importe quel: 2,92 €)
+```
+
+### Version du 2026-07-01 au 2026-08-20 | LEGIARTI000054373406
+
+I. – Une taxe annuelle sur les locaux à usage de bureaux, les locaux
+commerciaux, les locaux de stockage et les surfaces de stationnement est
+perçue, dans les limites territoriales de la région d'Ile-de-France, composée
+de Paris et des départements de l'Essonne, des Hauts-de-Seine, de la
+Seine-et-Marne, de la Seine-Saint-Denis, du Val-de-Marne, du Val-d'Oise et des
+Yvelines.
+
+II. – Sont soumises à la taxe les personnes privées ou publiques qui sont
+propriétaires de locaux imposables ou titulaires d'un droit réel portant sur
+de tels locaux.
+
+La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à bail à
+construction, l'emphytéote ou le titulaire d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel qui dispose, au 1er
+janvier de l'année d'imposition, d'un local taxable.
+
+III. – La taxe est due :
+
+1° Pour les locaux à usage de bureaux, qui s'entendent, d'une part, des
+bureaux proprement dits et de leurs dépendances immédiates et indispensables
+destinés à l'exercice d'une activité, de quelque nature que ce soit, par des
+personnes physiques ou morales privées, ou utilisés par l'Etat, les
+collectivités territoriales, les établissements ou organismes publics et les
+organismes professionnels, et, d'autre part, des locaux professionnels
+destinés à l'exercice d'activités libérales ou utilisés par des associations
+ou organismes privés poursuivant ou non un but lucratif ;
+
+2° Pour les locaux commerciaux, qui s'entendent des locaux destinés à
+l'exercice d'une activité de commerce de détail ou de gros et de prestations
+de services à caractère commercial ou artisanal ainsi que de leurs réserves
+attenantes couvertes ou non et des emplacements attenants affectés en
+permanence à ces activités de vente ou de prestations de service ;
+
+3° Pour les locaux de stockage, qui s'entendent des locaux ou aires couvertes
+destinés à l'entreposage de produits, de marchandises ou de biens et qui ne
+sont pas intégrés topographiquement à un établissement de production ;
+
+4° Pour les surfaces de stationnement, qui s'entendent des locaux ou aires,
+couvertes ou non couvertes, destinés au stationnement des véhicules et qui
+font l'objet d'une exploitation commerciale ou sont annexés aux locaux
+mentionnés aux 1° à 3° sans être intégrés topographiquement à un établissement
+de production.
+
+IV. – Pour l'appréciation du caractère immédiat, attenant et annexé des locaux
+mentionnés au III et pour le calcul des surfaces visées au 3° du V et au VI,
+il est tenu compte de tous les locaux de même nature, hors parties communes,
+qu'une personne privée ou publique possède à une même adresse ou, en cas de
+pluralité d'adresses, dans un même groupement topographique.
+
+Pour l'appréciation du caractère annexé des surfaces de stationnement
+mentionnées au 4° du III, il est également tenu compte des surfaces qui, bien
+que non intégrées à un groupement topographique comprenant des locaux
+taxables, sont mises à la disposition, gratuitement ou non, des utilisateurs
+de locaux taxables situés à proximité immédiate.
+
+V. – Sont exonérés de la taxe :
+
+1° (Abrogé) ;
+
+2° Les locaux et les surfaces de stationnement appartenant aux fondations et
+aux associations, reconnues d'utilité publique, dans lesquels elles exercent
+leur activité ;
+
+2° bis A Les locaux spécialement aménagés pour l'archivage administratif et
+pour l'exercice d'activités de recherche ou à caractère sanitaire, social,
+éducatif ou culturel ;
+
+2° bis Les locaux administratifs et les surfaces de stationnement des
+établissements publics d'enseignement du premier et du second degré et des
+établissements privés sous contrat avec l'Etat au titre des articles L. 442-5
+et L. 442-12 du code de l'éducation ;
+
+3° Les locaux à usage de bureaux d'une superficie inférieure à 100 mètres
+carrés, les locaux commerciaux d'une superficie inférieure à 2 500 mètres
+carrés, les locaux de stockage d'une superficie inférieure à 5 000 mètres
+carrés et les surfaces de stationnement de moins de 500 mètres carrés ;
+
+4° Les locaux de stockage appartenant aux sociétés coopératives agricoles ou à
+leurs unions ;
+
+5° Les locaux et aires des parcs relais, qui s'entendent des parcs de
+stationnement assurant la liaison vers différents réseaux de transport en
+commun et dont la vocation exclusive est de faciliter l'accès des voyageurs à
+ces réseaux, ainsi que les seules places de stationnement qui sont utilisées
+en tant que parc relais au sein des locaux mentionnés au 4° du III ;
+
+6° Les emplacements attenants à un local commercial mentionné au 2° du III et
+aménagés pour l'exercice d'activités sportives.
+
+V bis.-A.-Sont également exonérés de la taxe, lorsqu'ils sont vacants au 1er
+janvier de l'année d'imposition, les locaux mentionnés au III faisant l'objet
+d'un engagement de transformation en logements dans les conditions prévues au
+B du présent V bis et pour lesquels une déclaration préalable ou une demande
+de permis de construire a été déposée au cours de l'année civile précédant la
+déclaration de la taxe.
+
+B.-L'application de l'exonération prévue au A est subordonnée à la condition
+que le redevable s'engage à transformer les locaux concernés en locaux à usage
+d'habitation dans un délai de quatre ans à compter de la délivrance de
+l'autorisation d'urbanisme. L'engagement de transformation est réputé respecté
+lorsque l'achèvement des travaux de transformation ou de construction
+intervient avant l'expiration du délai de quatre ans.
+
+La date d'achèvement correspond à celle mentionnée sur la déclaration prévue à
+l'article L. 462-1 du code de l'urbanisme.
+
+C.-Le non-respect de l'engagement de transformation par le redevable entraîne,
+sauf circonstances exceptionnelles indépendantes de la volonté de celui-ci,
+l'exigibilité de la taxe qui aurait été due en l'absence d'exonération ainsi
+que l'application de la majoration prévue au V de l'article 1764 du présent
+code.
+
+VI. – Les tarifs sont applicables dans les conditions suivantes :
+
+1. a. Des tarifs distincts au mètre carré sont appliqués par circonscription
+telle que définie ci-après :
+
+1° Première circonscription : 1er, 2e, 7e, 8e, 9e, 10e, 15e, 16e et 17e
+arrondissements de Paris et les communes de Boulogne-Billancourt, Courbevoie,
+Issy-les-Moulineaux, Levallois-Perret, Neuilly-sur-Seine et Puteaux ;
+
+1° bis Deuxième circonscription : les arrondissements de Paris et les communes
+du département des Hauts-de-Seine autres que ceux mentionnés au 1° ;
+
+2° Troisième circonscription : les communes de l'unité urbaine de Paris telle
+que délimitée par arrêté conjoint des ministres chargés de l'économie et du
+budget autres que Paris et les communes du département des Hauts-de-Seine ;
+
+3° Quatrième circonscription : les autres communes de la région
+d'Ile-de-France.
+
+Par dérogation, les communes de la troisième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition (1), à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, sont classées pour le calcul de la taxe dans la quatrième
+circonscription.
+
+Par dérogation, les communes de la deuxième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition, à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, bénéficient sur le tarif appliqué pour le calcul de la taxe
+d'une réduction du tarif de 10 %.
+
+Dans chaque circonscription, pour le calcul de la taxe relative aux locaux à
+usage de bureaux, un tarif réduit est appliqué pour les locaux possédés par
+l'Etat, les collectivités territoriales, les organismes ou les établissements
+publics sans caractère industriel ou commercial, les organismes professionnels
+ainsi que les associations ou organismes privés sans but lucratif à caractère
+sanitaire, social, éducatif, sportif ou culturel et dans lesquels ils exercent
+leur activité.
+
+b. (Abrogé)
+
+2. Les tarifs au mètre carré sont fixés, pour l'année 2026, conformément aux
+dispositions ci-dessous :
+
+a) Pour les locaux à usage de bureaux :
+
+(en euros)
+
+1re
+
+CIRCONSCRIPTION
+
+2e CIRCONSCRIPTION
+
+3e CIRCONSCRIPTION
+
+4e
+
+CIRCONSCRIPTION
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+26,11 €
+
+12,98 €
+
+21,99 €
+
+10,94 €
+
+12,03 €
+
+7,25 €
+
+5,82 €
+
+5,26 €
+
+b) Pour les locaux commerciaux :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+8,96 €
+
+4,66 €
+
+2,39 €
+
+c) Pour les locaux de stockage :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+4,69 €
+
+2,39 €
+
+1,23 €
+
+d) Pour les surfaces de stationnement :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+2,96 €
+
+1,61 €
+
+0,85 €
+
+e) Ces tarifs sont actualisés au 1er janvier de chaque année en fonction de la
+prévision de l'indice des prix à la consommation, hors tabac, retenue dans le
+projet de loi de finances de l'année. Les valeurs sont arrondies, s'il y a
+lieu, au centime d'euro supérieur.
+
+VI bis – Pour l'application des dispositions des V et VI, les parcs
+d'exposition et locaux à usage principal de congrès sont assimilés à des
+locaux de stockage.
+
+VII. – Les redevables sont tenus de déposer une déclaration accompagnée du
+paiement de la taxe, avant le 1er mars de chaque année, auprès du comptable
+public compétent du lieu de situation des locaux imposables.
+
+VIII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions relatifs à la taxe sont régis par les règles applicables en matière
+de taxe sur les salaires jusqu'au 31 décembre 2003.
+
+IX. – La taxe n'est pas déductible de l'assiette de l'impôt sur le revenu ou
+de l'impôt sur les sociétés.
+
+```catala
+champ d'application Taxe:
+  # VI, 2. « Les tarifs au mètre carré sont fixés, pour l'année 2026 »
+  exception tarifs_de_base
+  définition année_des_tarifs
+  sous condition texte_des_tarifs sous forme Cgi231ter_2026_07_01
+  conséquence égal à 2026
+
+  # VI, 2, a) à d).
+  exception tarifs_de_base
+  définition tarif_du_texte
+  sous condition texte_des_tarifs sous forme Cgi231ter_2026_07_01
+  conséquence égal à
+    selon catégorie sous forme
+    -- Bureaux:
+      si tarif_réduit_bureaux alors
+        (selon circonscription_tarifaire sous forme
+         -- Première: 12,98 €
+         -- Deuxième: 10,94 €
+         -- Troisième: 7,25 €
+         -- Quatrième: 5,26 €)
+      sinon
+        (selon circonscription_tarifaire sous forme
+         -- Première: 26,11 €
+         -- Deuxième: 21,99 €
+         -- Troisième: 12,03 €
+         -- Quatrième: 5,82 €)
+    -- LocauxCommerciaux:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 4,66 €
+       -- Quatrième: 2,39 €
+       -- n'importe quel: 8,96 €)
+    -- LocauxDeStockage:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 2,39 €
+       -- Quatrième: 1,23 €
+       -- n'importe quel: 4,69 €)
+    -- SurfacesDeStationnement:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 1,61 €
+       -- Quatrième: 0,85 €
+       -- n'importe quel: 2,96 €)
+```
+
+### Version à compter du 2026-08-20 | LEGIARTI000054713030
+
+I. – Une taxe annuelle sur les locaux à usage de bureaux, les locaux
+commerciaux, les locaux de stockage et les surfaces de stationnement est
+perçue, dans les limites territoriales de la région d'Ile-de-France, composée
+de Paris et des départements de l'Essonne, des Hauts-de-Seine, de la
+Seine-et-Marne, de la Seine-Saint-Denis, du Val-de-Marne, du Val-d'Oise et des
+Yvelines.
+
+II. – Sont soumises à la taxe les personnes privées ou publiques qui sont
+propriétaires de locaux imposables ou titulaires d'un droit réel portant sur
+de tels locaux.
+
+La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à bail à
+construction, l'emphytéote ou le titulaire d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel qui dispose, au 1er
+janvier de l'année d'imposition, d'un local taxable.
+
+III. – La taxe est due :
+
+1° Pour les locaux à usage de bureaux, qui s'entendent, d'une part, des
+bureaux proprement dits et de leurs dépendances immédiates et indispensables
+destinés à l'exercice d'une activité, de quelque nature que ce soit, par des
+personnes physiques ou morales privées, ou utilisés par l'Etat, les
+collectivités territoriales, les établissements ou organismes publics et les
+organismes professionnels, et, d'autre part, des locaux professionnels
+destinés à l'exercice d'activités libérales ou utilisés par des associations
+ou organismes privés poursuivant ou non un but lucratif ;
+
+2° Pour les locaux commerciaux, qui s'entendent des locaux destinés à
+l'exercice d'une activité de commerce de détail ou de gros et de prestations
+de services à caractère commercial ou artisanal ainsi que de leurs réserves
+attenantes couvertes ou non et des emplacements attenants affectés en
+permanence à ces activités de vente ou de prestations de service ;
+
+3° Pour les locaux de stockage, qui s'entendent des locaux ou aires couvertes
+destinés à l'entreposage de produits, de marchandises ou de biens et qui ne
+sont pas intégrés topographiquement à un établissement de production ;
+
+4° Pour les surfaces de stationnement, qui s'entendent des locaux ou aires,
+couvertes ou non couvertes, destinés au stationnement des véhicules et qui
+font l'objet d'une exploitation commerciale ou sont annexés aux locaux
+mentionnés aux 1° à 3° sans être intégrés topographiquement à un établissement
+de production.
+
+IV. – Pour l'appréciation du caractère immédiat, attenant et annexé des locaux
+mentionnés au III et pour le calcul des surfaces visées au 3° du V et au VI,
+il est tenu compte de tous les locaux de même nature, hors parties communes,
+qu'une personne privée ou publique possède à une même adresse ou, en cas de
+pluralité d'adresses, dans un même groupement topographique.
+
+Pour l'appréciation du caractère annexé des surfaces de stationnement
+mentionnées au 4° du III, il est également tenu compte des surfaces qui, bien
+que non intégrées à un groupement topographique comprenant des locaux
+taxables, sont mises à la disposition, gratuitement ou non, des utilisateurs
+de locaux taxables situés à proximité immédiate.
+
+V. – Sont exonérés de la taxe :
+
+1° (Abrogé) ;
+
+2° Les locaux et les surfaces de stationnement appartenant aux fondations et
+aux associations, reconnues d'utilité publique, dans lesquels elles exercent
+leur activité ;
+
+2° bis A Les locaux spécialement aménagés pour l'archivage administratif et
+pour l'exercice d'activités de recherche ou à caractère sanitaire, social,
+éducatif ou culturel ;
+
+2° bis Les locaux administratifs et les surfaces de stationnement des
+établissements publics d'enseignement du premier et du second degré et des
+établissements privés sous contrat avec l'Etat au titre des articles L. 442-5
+et L. 442-12 du code de l'éducation ;
+
+3° Les locaux à usage de bureaux d'une superficie inférieure à 100 mètres
+carrés, les locaux commerciaux d'une superficie inférieure à 2 500 mètres
+carrés, les locaux de stockage d'une superficie inférieure à 5 000 mètres
+carrés et les surfaces de stationnement de moins de 500 mètres carrés ;
+
+4° Les locaux de stockage appartenant aux sociétés coopératives agricoles ou à
+leurs unions ;
+
+5° Les locaux et aires des parcs relais, qui s'entendent des parcs de
+stationnement assurant la liaison vers différents réseaux de transport en
+commun et dont la vocation exclusive est de faciliter l'accès des voyageurs à
+ces réseaux, ainsi que les seules places de stationnement qui sont utilisées
+en tant que parc relais au sein des locaux mentionnés au 4° du III ;
+
+6° Les emplacements attenants à un local commercial mentionné au 2° du III et
+aménagés pour l'exercice d'activités sportives.
+
+V bis.-A.-Sont également exonérés de la taxe, lorsqu'ils sont vacants au 1er
+janvier de l'année d'imposition, les locaux mentionnés au III faisant l'objet
+d'un engagement de transformation en logements dans les conditions prévues au
+B du présent V bis et pour lesquels une déclaration préalable ou une demande
+de permis de construire a été déposée au cours de l'année civile précédant la
+déclaration de la taxe.
+
+B.-L'application de l'exonération prévue au A est subordonnée à la condition
+que le redevable s'engage à transformer les locaux concernés en locaux à usage
+d'habitation dans un délai de quatre ans à compter de la délivrance de
+l'autorisation d'urbanisme. L'engagement de transformation est réputé respecté
+lorsque l'achèvement des travaux de transformation ou de construction
+intervient avant l'expiration du délai de quatre ans.
+
+La date d'achèvement correspond à celle mentionnée sur la déclaration prévue à
+l'article L. 462-1 du code de l'urbanisme.
+
+C.-Le non-respect de l'engagement de transformation par le redevable entraîne,
+sauf circonstances exceptionnelles indépendantes de la volonté de celui-ci,
+l'exigibilité de la taxe qui aurait été due en l'absence d'exonération ainsi
+que l'application de la majoration prévue au V de l'article 1764 du présent
+code.
+
+VI. – Les tarifs sont applicables dans les conditions suivantes :
+
+1. a. Des tarifs distincts au mètre carré sont appliqués par circonscription
+telle que définie ci-après :
+
+1° Première circonscription : 1er, 2e, 7e, 8e, 9e, 10e, 15e, 16e et 17e
+arrondissements de Paris et les communes de Boulogne-Billancourt, Courbevoie,
+Issy-les-Moulineaux, Levallois-Perret, Neuilly-sur-Seine et Puteaux ;
+
+1° bis Deuxième circonscription : les arrondissements de Paris et les communes
+du département des Hauts-de-Seine autres que ceux mentionnés au 1° ;
+
+2° Troisième circonscription : les communes de l'unité urbaine de Paris telle
+que délimitée par arrêté conjoint des ministres chargés de l'économie et du
+budget autres que Paris et les communes du département des Hauts-de-Seine ;
+
+3° Quatrième circonscription : les autres communes de la région
+d'Ile-de-France.
+
+Par dérogation, les communes de la troisième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition (1), à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, sont classées pour le calcul de la taxe dans la quatrième
+circonscription.
+
+Par dérogation, les communes de la deuxième circonscription éligibles à la
+fois, pour l'année précédant celle de l'imposition, à la dotation de
+solidarité urbaine et de cohésion sociale et au bénéfice du fonds de
+solidarité des communes de la région d'Ile-de-France, respectivement prévus
+aux articles L. 2334-15 et L. 2531-12 du code général des collectivités
+territoriales, bénéficient sur le tarif appliqué pour le calcul de la taxe
+d'une réduction du tarif de 10 %.
+
+Dans chaque circonscription, pour le calcul de la taxe relative aux locaux à
+usage de bureaux, un tarif réduit est appliqué pour les locaux possédés par
+l'Etat, les collectivités territoriales, les organismes ou les établissements
+publics sans caractère industriel ou commercial, les organismes professionnels
+ainsi que les associations ou organismes privés sans but lucratif à caractère
+sanitaire, social, éducatif, sportif ou culturel et dans lesquels ils exercent
+leur activité. Ce tarif réduit est également appliqué aux locaux à usage de
+bureaux dans lesquels l'Etat exerce son activité et qui sont possédés par
+l'établissement public créé en application de l'article 1er de la loi n°
+2026-795 du 18 août 2026 visant à moderniser la gestion du patrimoine
+immobilier de l'Etat ou par les sociétés dont cet établissement public détient
+directement ou indirectement l'intégralité du capital.
+
+b. (Abrogé)
+
+2. Les tarifs au mètre carré sont fixés, pour l'année 2026, conformément aux
+dispositions ci-dessous :
+
+a) Pour les locaux à usage de bureaux :
+
+(en euros)
+
+1re
+
+CIRCONSCRIPTION
+
+2e CIRCONSCRIPTION
+
+3e CIRCONSCRIPTION
+
+4e
+
+CIRCONSCRIPTION
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+Tarif normal
+
+Tarif réduit
+
+26,11 €
+
+12,98 €
+
+21,99 €
+
+10,94 €
+
+12,03 €
+
+7,25 €
+
+5,82 €
+
+5,26 €
+
+b) Pour les locaux commerciaux :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+8,96 €
+
+4,66 €
+
+2,39 €
+
+c) Pour les locaux de stockage :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+4,69 €
+
+2,39 €
+
+1,23 €
+
+d) Pour les surfaces de stationnement :
+
+(en euros)
+
+1re et 2e CIRCONSCRIPTIONS
+
+3e CIRCONSCRIPTION
+
+4e CIRCONSCRIPTION
+
+2,96 €
+
+1,61 €
+
+0,85 €
+
+e) Ces tarifs sont actualisés au 1er janvier de chaque année en fonction de la
+prévision de l'indice des prix à la consommation, hors tabac, retenue dans le
+projet de loi de finances de l'année. Les valeurs sont arrondies, s'il y a
+lieu, au centime d'euro supérieur.
+
+VI bis – Pour l'application des dispositions des V et VI, les parcs
+d'exposition et locaux à usage principal de congrès sont assimilés à des
+locaux de stockage.
+
+VII. – Les redevables sont tenus de déposer une déclaration accompagnée du
+paiement de la taxe, avant le 1er mars de chaque année, auprès du comptable
+public compétent du lieu de situation des locaux imposables.
+
+VIII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions relatifs à la taxe sont régis par les règles applicables en matière
+de taxe sur les salaires jusqu'au 31 décembre 2003.
+
+IX. – La taxe n'est pas déductible de l'assiette de l'impôt sur le revenu ou
+de l'impôt sur les sociétés.
+
+```catala
+champ d'application Taxe:
+  # VI, 2. « Les tarifs au mètre carré sont fixés, pour l'année 2026 »
+  exception tarifs_de_base
+  définition année_des_tarifs
+  sous condition texte_des_tarifs sous forme Cgi231ter_2026_08_20
+  conséquence égal à 2026
+
+  # VI, 2, a) à d).
+  exception tarifs_de_base
+  définition tarif_du_texte
+  sous condition texte_des_tarifs sous forme Cgi231ter_2026_08_20
+  conséquence égal à
+    selon catégorie sous forme
+    -- Bureaux:
+      si tarif_réduit_bureaux alors
+        (selon circonscription_tarifaire sous forme
+         -- Première: 12,98 €
+         -- Deuxième: 10,94 €
+         -- Troisième: 7,25 €
+         -- Quatrième: 5,26 €)
+      sinon
+        (selon circonscription_tarifaire sous forme
+         -- Première: 26,11 €
+         -- Deuxième: 21,99 €
+         -- Troisième: 12,03 €
+         -- Quatrième: 5,82 €)
+    -- LocauxCommerciaux:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 4,66 €
+       -- Quatrième: 2,39 €
+       -- n'importe quel: 8,96 €)
+    -- LocauxDeStockage:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 2,39 €
+       -- Quatrième: 1,23 €
+       -- n'importe quel: 4,69 €)
+    -- SurfacesDeStationnement:
+      (selon circonscription_tarifaire sous forme
+       -- Troisième: 1,61 €
+       -- Quatrième: 0,85 €
+       -- n'importe quel: 2,96 €)
+```
+
+### Règles calculées
+
+```catala
+champ d'application Taxe:
+  définition année_imposition égal à Date.accès_année de date_appréciation
+  # Règles : la rédaction en vigueur au 1er janvier de l'année
+  # d'imposition (II : « qui dispose, au 1er janvier de l'année
+  # d'imposition, d'un local taxable »).
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+           Date.depuis_année_mois_jour de année_imposition, 1, 1 }).texte
+  # Tarifs : la rédaction en vigueur au 31 décembre de l'année.
+  définition texte_des_tarifs égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+           Date.depuis_année_mois_jour de année_imposition, 12, 31 }).texte
+
+  étiquette tarifs_de_base
+  définition année_des_tarifs égal à 0
+  étiquette tarifs_de_base
+  définition tarif_du_texte égal à 0 €
+
+  # V, 3° « Les locaux à usage de bureaux d'une superficie inférieure à 100
+  # mètres carrés, les locaux commerciaux d'une superficie inférieure à 2 500
+  # mètres carrés, les locaux de stockage d'une superficie inférieure à 5 000
+  # mètres carrés et les surfaces de stationnement de moins de 500 mètres
+  # carrés »
+  définition seuil_superficie égal à
+    selon catégorie sous forme
+    -- Bureaux: 100,0
+    -- LocauxCommerciaux: 2500,0
+    -- LocauxDeStockage: 5000,0
+    -- SurfacesDeStationnement: 500,0
+
+  définition exonéré égal à
+    superficie < seuil_superficie ou autre_exonération
+
+  # VI, 1, a, cinquième alinéa : « les communes de la troisième
+  # circonscription éligibles à la fois [...] sont classées pour le calcul de
+  # la taxe dans la quatrième circonscription. »
+  définition circonscription_tarifaire égal à
+    si commune_dsu_et_fsrif et circonscription sous forme Troisième
+    alors Quatrième
+    sinon circonscription
+
+  définition tarifs_fixés égal à
+    non (texte sous forme AucunTexte)
+    et année_des_tarifs = année_imposition
+
+  # VI, 1, a, sixième alinéa : les communes de la deuxième circonscription
+  # éligibles à la fois aux deux dotations « bénéficient sur le tarif
+  # appliqué pour le calcul de la taxe d'une réduction du tarif de 10 % ».
+  # Arrondi au centime supérieur (VI, 2, e).
+  définition tarif égal à
+    si non tarifs_fixés alors 0 €
+    sinon si commune_dsu_et_fsrif et circonscription sous forme Deuxième
+    alors argent de
+      ((Décimal.arrondi_par_excès de ((décimal de tarif_du_texte) * 90,0))
+       / 100,0)
+    sinon tarif_du_texte
+
+  définition montant égal à
+    si exonéré alors 0 € sinon tarif * superficie
+
+  # VII. « avant le 1er mars de chaque année »
+  définition date_limite_déclaration égal à
+    (Date.depuis_année_mois_jour de année_imposition, 3, 1) - 1 jour
+
+  # IX. « La taxe n'est pas déductible de l'assiette de l'impôt sur le
+  # revenu ou de l'impôt sur les sociétés. »
+  définition déductible égal à faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-06-01| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat bureaux_2025 contenu Taxe
+  résultat bureaux_2026 contenu Taxe
+  résultat réduit_2026 contenu Taxe
+  résultat sous_seuil contenu Taxe
+  résultat au_seuil contenu Taxe
+  résultat commerce_troisième_dsu contenu Taxe
+  résultat deuxième_dsu contenu Taxe
+  résultat stockage_2024 contenu Taxe
+  résultat stationnement contenu Taxe
+  résultat exonéré contenu Taxe
+  résultat non_fixés contenu Taxe
+  résultat grosse contenu Taxe
+  résultat avant contenu Taxe
+
+champ d'application TestTaxe:
+  définition bureaux_2025 égal à résultat de Taxe avec
+    { -- date_appréciation: |2025-01-01| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 1000,0
+      -- autre_exonération: faux }
+  assertion bureaux_2025.année_des_tarifs = 2025
+  assertion bureaux_2025.tarif = 25,77 €
+  assertion bureaux_2025.montant = 25 770 €
+  assertion bureaux_2025.date_limite_déclaration = |2025-02-28|
+  assertion non bureaux_2025.déductible
+  définition bureaux_2026 égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 1000,0
+      -- autre_exonération: faux }
+  assertion bureaux_2026.tarif = 26,11 €
+  assertion bureaux_2026.montant = 26 110 €
+  assertion bureaux_2026.date_limite_déclaration = |2026-02-28|
+  définition réduit_2026 égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: Bureaux
+      -- circonscription: Quatrième -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: vrai -- superficie: 150,5
+      -- autre_exonération: faux }
+  assertion réduit_2026.tarif = 5,26 €
+  assertion réduit_2026.montant = 791,63 €
+  définition sous_seuil égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 99,9
+      -- autre_exonération: faux }
+  assertion sous_seuil.exonéré
+  assertion sous_seuil.montant = 0 €
+  définition au_seuil égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 100,0
+      -- autre_exonération: faux }
+  assertion non au_seuil.exonéré
+  assertion au_seuil.montant = 2 611 €
+  définition commerce_troisième_dsu égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: LocauxCommerciaux
+      -- circonscription: Troisième -- commune_dsu_et_fsrif: vrai
+      -- tarif_réduit_bureaux: faux -- superficie: 3000,0
+      -- autre_exonération: faux }
+  assertion commerce_troisième_dsu.circonscription_tarifaire sous forme Quatrième
+  assertion commerce_troisième_dsu.tarif = 2,39 €
+  assertion commerce_troisième_dsu.montant = 7 170 €
+  définition deuxième_dsu égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: Bureaux
+      -- circonscription: Deuxième -- commune_dsu_et_fsrif: vrai
+      -- tarif_réduit_bureaux: faux -- superficie: 1000,0
+      -- autre_exonération: faux }
+  assertion deuxième_dsu.circonscription_tarifaire sous forme Deuxième
+  assertion deuxième_dsu.tarif = 19,80 €
+  définition stockage_2024 égal à résultat de Taxe avec
+    { -- date_appréciation: |2025-12-31| -- catégorie: LocauxDeStockage
+      -- circonscription: Deuxième -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 6000,0
+      -- autre_exonération: faux }
+  assertion stockage_2024.tarif = 4,62 €
+  définition stationnement égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-06-01| -- catégorie: SurfacesDeStationnement
+      -- circonscription: Troisième -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 499,0
+      -- autre_exonération: faux }
+  assertion stationnement.exonéré
+  définition exonéré égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-06-01| -- catégorie: LocauxDeStockage
+      -- circonscription: Troisième -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 9000,0
+      -- autre_exonération: vrai }
+  assertion exonéré.montant = 0 €
+  définition non_fixés égal à résultat de Taxe avec
+    { -- date_appréciation: |2027-01-01| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 1000,0
+      -- autre_exonération: faux }
+  assertion non non_fixés.tarifs_fixés
+  assertion non_fixés.année_des_tarifs = 2026
+  assertion non_fixés.montant = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grosse égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 1000000,0
+      -- autre_exonération: faux }
+  assertion grosse.montant = 26 110 000 €
+  définition avant égal à résultat de Taxe avec
+    { -- date_appréciation: |2024-12-31| -- catégorie: Bureaux
+      -- circonscription: Première -- commune_dsu_et_fsrif: faux
+      -- tarif_réduit_bureaux: faux -- superficie: 1000,0
+      -- autre_exonération: faux }
+  assertion non avant.tarifs_fixés
+  assertion avant.montant = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDeuxièmeRéduite:
+  résultat commerce contenu Taxe
+  résultat stockage contenu Taxe
+  résultat stationnement contenu Taxe
+  résultat bureaux_réduit contenu Taxe
+
+champ d'application TestDeuxièmeRéduite:
+  # Les tarifs 2026 diminués de 10 % que publie BOI-IF-AUT-50-20, § 220.
+  définition commerce égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: LocauxCommerciaux
+      -- circonscription: Deuxième -- commune_dsu_et_fsrif: vrai
+      -- tarif_réduit_bureaux: faux -- superficie: 3000,0
+      -- autre_exonération: faux }
+  assertion commerce.tarif = 8,07 €
+  définition stockage égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: LocauxDeStockage
+      -- circonscription: Deuxième -- commune_dsu_et_fsrif: vrai
+      -- tarif_réduit_bureaux: faux -- superficie: 6000,0
+      -- autre_exonération: faux }
+  assertion stockage.tarif = 4,23 €
+  définition stationnement égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: SurfacesDeStationnement
+      -- circonscription: Deuxième -- commune_dsu_et_fsrif: vrai
+      -- tarif_réduit_bureaux: faux -- superficie: 600,0
+      -- autre_exonération: faux }
+  assertion stationnement.tarif = 2,67 €
+  définition bureaux_réduit égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01| -- catégorie: Bureaux
+      -- circonscription: Deuxième -- commune_dsu_et_fsrif: vrai
+      -- tarif_réduit_bureaux: vrai -- superficie: 600,0
+      -- autre_exonération: faux }
+  assertion bureaux_réduit.tarif = 9,85 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+  résultat v3 contenu Texte
+  résultat v4 contenu Texte
+  résultat v5 contenu Texte
+  résultat v6 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-06-02| }).texte
+  assertion v1 sous forme Cgi231ter_2024_06_02
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-06-18| }).texte
+  assertion v2 sous forme Cgi231ter_2025_02_16
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-06-19| }).texte
+  assertion v3 sous forme Cgi231ter_2025_06_19
+  définition v4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-06-30| }).texte
+  assertion v4 sous forme Cgi231ter_2026_01_01
+  définition v5 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-07-01| }).texte
+  assertion v5 sous forme Cgi231ter_2026_07_01
+  définition v6 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-08-20| }).texte
+  assertion v6 sous forme Cgi231ter_2026_08_20
+```
