@@ -1,0 +1,199 @@
+> Module Cgi_1400
+
+## Code général des impôts, article 1400
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section II : Taxes foncières ; III : Dispositions communes aux taxes foncières sur les propriétés bâties et non bâties ; B : Débiteur de l'impôt_
+
+**Débiteur des taxes foncières.** Le champ Redevable dit si une personne,
+selon le droit qu'elle a sur une propriété bâtie ou non bâtie, est celle au
+nom de qui la taxe foncière est établie : le propriétaire actuel (I), sauf
+lorsque l'immeuble est grevé d'usufruit ou donné à bail emphytéotique, à
+construction, réel solidaire ou à réhabilitation, ou fait l'objet d'une
+autorisation d'occupation temporaire constitutive d'un droit réel : la taxe
+est alors établie au nom de l'usufruitier, du preneur ou du titulaire (II).
+Dans une société immobilière de copropriété de l'article 1655 ter, chaque
+membre pour sa part (III) ; pour un immeuble transféré dans une fiducie, le
+fiduciaire (IV).
+
+Lectures retenues. La personne est décrite par sa situation, non par le bien
+: un propriétaire dont l'immeuble est grevé d'usufruit ou donné à l'un des
+baux du II n'est pas redevable. Reste à l'appelant : les réserves des
+articles 1403 et 1404 (I), l'Office national des forêts (V). Rédaction en
+vigueur depuis le 2 mars 2017 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1400_2017_03_02
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration énumération Situation:
+  # I : propriétaire d'un bien qui n'est ni grevé d'usufruit, ni donné à l'un
+  # des baux du II, ni transféré dans une fiducie.
+  -- Propriétaire
+  # II : nu-propriétaire d'un immeuble grevé d'usufruit.
+  -- NuPropriétaire
+  -- Usufruitier
+  # II : propriétaire d'un immeuble donné à bail emphytéotique, à
+  # construction, réel solidaire ou à réhabilitation, ou sous autorisation
+  # d'occupation temporaire constitutive d'un droit réel.
+  -- PropriétaireBailleurDroitRéel
+  # II : emphytéote, preneur à bail à construction, à réhabilitation, du bail
+  # réel solidaire, ou titulaire de l'autorisation.
+  -- PreneurOuTitulaireDroitRéel
+  # III : membre d'une société immobilière de copropriété (art. 1655 ter).
+  -- MembreSociétéCopropriété
+  # III : la société immobilière de copropriété elle-même.
+  -- SociétéCopropriété
+  # IV : constituant d'une fiducie à qui l'immeuble a été transféré.
+  -- ConstituantFiducie
+  -- Fiduciaire
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  entrée situation contenu Situation
+  interne texte contenu Texte
+  résultat redevable contenu booléen
+  # III : imposé pour la part lui revenant dans les immeubles sociaux.
+  résultat pour_sa_part contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-03-02|
+  conséquence égal à Cgi1400_2017_03_02
+```
+
+### Version à compter du 2017-03-02 | LEGIARTI000034110958
+
+I. – Sous réserve des dispositions des articles 1403 et 1404, toute propriété,
+bâtie ou non bâtie, doit être imposée au nom du propriétaire actuel.
+
+II. – Lorsqu'un immeuble est grevé d'usufruit ou loué soit par bail
+emphytéotique, soit par bail à construction, soit par bail réel solidaire,
+soit par bail à réhabilitation ou fait l'objet d'une autorisation d'occupation
+temporaire du domaine public constitutive d'un droit réel, la taxe foncière
+est établie au nom de l'usufruitier, de l'emphytéote, du preneur à bail à
+construction ou à réhabilitation, du preneur du bail réel solidaire ou du
+titulaire de l'autorisation.
+
+III. – Dans les sociétés immobilières de copropriété visées à l'article 1655
+ter, la taxe foncière est établie au nom de chacun des membres de la société
+pour la part lui revenant dans les immeubles sociaux.
+
+IV. – Lorsqu'un immeuble a été transféré en application d'un contrat de
+fiducie, la taxe foncière est établie au nom du fiduciaire.
+
+V. – L'Office national des forêts est le redevable de la taxe foncière
+afférente aux bois et forêts visés à l'article L. 221-2 du code forestier.
+
+### Règles calculées
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « toute propriété, bâtie ou non bâtie, doit être imposée au nom du
+  # propriétaire actuel » ; II : « la taxe foncière est établie au nom de
+  # l'usufruitier, de l'emphytéote, du preneur [...] ou du titulaire de
+  # l'autorisation » ; III : « au nom de chacun des membres de la société » ;
+  # IV : « au nom du fiduciaire ».
+  définition redevable égal à
+    si texte sous forme AucunTexte alors faux
+    sinon selon situation sous forme
+    -- Propriétaire: vrai
+    -- NuPropriétaire: faux
+    -- Usufruitier: vrai
+    -- PropriétaireBailleurDroitRéel: faux
+    -- PreneurOuTitulaireDroitRéel: vrai
+    -- MembreSociétéCopropriété: vrai
+    -- SociétéCopropriété: faux
+    -- ConstituantFiducie: faux
+    -- Fiduciaire: vrai
+
+  # III : « pour la part lui revenant dans les immeubles sociaux ».
+  définition pour_sa_part égal à
+    non (texte sous forme AucunTexte)
+    et situation sous forme MembreSociétéCopropriété
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-03-01| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSituations:
+  résultat propriétaire contenu Redevable
+  résultat nu_propriétaire contenu Redevable
+  résultat usufruitier contenu Redevable
+  résultat bailleur contenu Redevable
+  résultat preneur contenu Redevable
+  résultat membre contenu Redevable
+  résultat société contenu Redevable
+  résultat constituant contenu Redevable
+  résultat fiduciaire contenu Redevable
+  résultat avant contenu Redevable
+
+champ d'application TestSituations:
+  définition propriétaire égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01| -- situation: Propriétaire }
+  assertion propriétaire.redevable
+  assertion non propriétaire.pour_sa_part
+  définition nu_propriétaire égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01| -- situation: NuPropriétaire }
+  assertion non nu_propriétaire.redevable
+  définition usufruitier égal à résultat de Redevable avec
+    { -- date_appréciation: |2017-03-02| -- situation: Usufruitier }
+  assertion usufruitier.redevable
+  définition bailleur égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01|
+      -- situation: PropriétaireBailleurDroitRéel }
+  assertion non bailleur.redevable
+  définition preneur égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01|
+      -- situation: PreneurOuTitulaireDroitRéel }
+  assertion preneur.redevable
+  définition membre égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01|
+      -- situation: MembreSociétéCopropriété }
+  assertion membre.redevable
+  assertion membre.pour_sa_part
+  définition société égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01| -- situation: SociétéCopropriété }
+  assertion non société.redevable
+  définition constituant égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01| -- situation: ConstituantFiducie }
+  assertion non constituant.redevable
+  définition fiduciaire égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-01-01| -- situation: Fiduciaire }
+  assertion fiduciaire.redevable
+  # Avant la première version tenue : aucune règle.
+  définition avant égal à résultat de Redevable avec
+    { -- date_appréciation: |2017-03-01| -- situation: Propriétaire }
+  assertion non avant.redevable
+```
