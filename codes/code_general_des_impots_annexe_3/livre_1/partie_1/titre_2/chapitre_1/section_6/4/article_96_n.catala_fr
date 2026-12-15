@@ -1,0 +1,225 @@
+> Module Cgian3_96_n
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, annexe III, article 96 N
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VI : Obligations des redevables ; 4° : Déclaration européenne des services_
+
+**Déclaration européenne de services (état récapitulatif des prestations
+de services).** Le champ ÉtatDesServices dit, pour un service dont le
+preneur est redevable de la taxe dans un autre État membre (article 196 de
+la directive 2006/112/CE), si le prestataire identifié à la TVA en France
+doit souscrire l'état récapitulatif du III de l'article 289 B du code
+général des impôts (I), le dernier jour pour le déposer, le dixième jour
+ouvrable du mois qui suit celui où la taxe est devenue exigible dans l'autre
+État membre (II), et s'il peut le souscrire sur papier, en franchise de
+l'article 293 B (III).
+
+Lectures retenues. La date d'appréciation est le jour où la taxe est
+devenue exigible dans l'autre État membre (articles 63 à 66 de la
+directive) : l'appelant la donne. Un jour ouvrable est un jour qui n'est ni
+un dimanche ni un jour férié légal (C. trav. L3133-1, module
+Travail_l3133_1) : le samedi compte. Les mentions de l'état (IV) et l'état
+rectificatif (V) restent hors du champ.
+
+Versions tenues : du 15 juillet 2010 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian396n_2010_07_15
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉtatDesServices:
+  # Jour où la taxe est devenue exigible dans l'autre État membre.
+  entrée date_appréciation contenu date
+  entrée identifié_en_france contenu booléen
+  # Le preneur est redevable de la taxe dans un autre État membre en
+  # application de l'article 196 de la directive 2006/112/CE.
+  entrée preneur_redevable_dans_un_autre_état contenu booléen
+  # Régime de franchise de l'article 293 B du code général des impôts.
+  entrée franchise_293_b contenu booléen
+  interne texte contenu Texte
+  interne ouvrable contenu booléen dépend de jour_examiné contenu date
+  résultat dû contenu booléen
+  résultat date_limite contenu date
+  résultat papier_admis contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-07-15|
+  conséquence égal à Cgian396n_2010_07_15
+```
+
+### Version à compter du 2010-07-15 | LEGIARTI000022497135
+
+I. – Toute personne identifiée à la taxe sur la valeur ajoutée en France qui
+fournit un service pour lequel le preneur est redevable de la taxe sur la
+valeur ajoutée dans un autre Etat membre de l'Union européenne en application
+de l'article 196 de la directive 2006/112/CE du 28 novembre 2006 est tenue de
+souscrire l'état récapitulatif prévu au III de l'article 289 B du code général
+des impôts ;
+
+II. – L'état récapitulatif prévu au III de l'article 289 B du code général des
+impôts est déposé auprès de l'administration des douanes par voie
+électronique, au plus tard le dixième jour ouvrable du mois qui suit celui au
+cours duquel la taxe est devenue exigible dans l'autre Etat membre
+conformément aux articles 63 à 66 de la directive 2006/112/CE du 28 novembre
+2006 ;
+
+III. – Les assujettis bénéficiant du régime de franchise prévu à l'article 293
+B du code général des impôts peuvent souscrire l'état récapitulatif au moyen
+d'un formulaire papier conforme au modèle établi par l'administration des
+douanes ;
+
+IV. – L'état récapitulatif prévu au III de l'article 289 B du code général des
+impôts mentionne :
+
+1° Le numéro d'assujetti à la taxe sur la valeur ajoutée du prestataire ;
+
+2° L'adresse et la raison ou la dénomination sociale du prestataire ;
+
+3° La période au titre de laquelle l'état est établi ;
+
+4° Le numéro d'identification à la taxe sur la valeur ajoutée du preneur des
+services attribué par l'Etat membre dans lequel il est redevable de la taxe en
+application de l'article 196 de la directive 2006/112/CE du 28 novembre 2006 ;
+
+5° Le montant total, en euros et hors taxe sur la valeur ajoutée, des
+prestations de services effectuées ;
+
+6° S'il y a lieu, le montant des régularisations commerciales effectuées en
+application du 1 de l'article 272 du code général des impôts.
+
+V. – Les omissions et les inexactitudes constatées par le déclarant ou portées
+à sa connaissance font l'objet, dès leur constat, d'un état rectificatif.
+
+L'état rectificatif, souscrit par le même déclarant auprès de l'administration
+des douanes, comporte les mentions prévues au IV.
+
+```catala
+champ d'application ÉtatDesServices:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « Toute personne identifiée à la taxe sur la valeur ajoutée en
+  # France qui fournit un service pour lequel le preneur est redevable de la
+  # taxe [...] dans un autre Etat membre [...] est tenue de souscrire l'état
+  # récapitulatif ».
+  définition dû égal à
+    non (texte sous forme AucunTexte)
+    et identifié_en_france et preneur_redevable_dans_un_autre_état
+
+  # « jour ouvrable » : tout jour sauf le dimanche et les jours fériés
+  # légaux (C. trav. L3133-1).
+  définition ouvrable de jour_examiné égal à
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi
+          (résultat de Travail_l3133_1.JoursFériés avec
+            { -- date_appréciation: jour_examiné }).jours
+        tel que férié = jour_examiné)
+
+  # II : « au plus tard le dixième jour ouvrable du mois qui suit celui au
+  # cours duquel la taxe est devenue exigible dans l'autre Etat membre ».
+  définition date_limite égal à
+    soit premier égal à
+      Date.premier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois) dans
+    soit jours égal à
+      transforme chaque n parmi (Liste.séquence de 0, 20)
+      en premier + (n * 1 jour) dans
+    selon (Liste.nième_élément de
+             (liste de j parmi jours tel que ouvrable de j), 10)
+    sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+
+  # III : « Les assujettis bénéficiant du régime de franchise prévu à
+  # l'article 293 B [...] peuvent souscrire l'état récapitulatif au moyen
+  # d'un formulaire papier ».
+  définition papier_admis égal à dû et franchise_293_b
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-07-14| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestÉtatDesServices:
+  résultat avant contenu ÉtatDesServices
+  résultat premier_jour contenu ÉtatDesServices
+  résultat mars_2026 contenu ÉtatDesServices
+  résultat non_identifié contenu ÉtatDesServices
+  résultat preneur_français contenu ÉtatDesServices
+  résultat franchise contenu ÉtatDesServices
+
+champ d'application TestÉtatDesServices:
+  définition avant égal à résultat de ÉtatDesServices avec {
+    -- date_appréciation: |2010-07-14|
+    -- identifié_en_france: vrai
+    -- preneur_redevable_dans_un_autre_état: vrai
+    -- franchise_293_b: faux }
+  définition premier_jour égal à résultat de ÉtatDesServices avec {
+    -- date_appréciation: |2010-07-15|
+    -- identifié_en_france: vrai
+    -- preneur_redevable_dans_un_autre_état: vrai
+    -- franchise_293_b: faux }
+  définition mars_2026 égal à résultat de ÉtatDesServices avec {
+    -- date_appréciation: |2026-03-31|
+    -- identifié_en_france: vrai
+    -- preneur_redevable_dans_un_autre_état: vrai
+    -- franchise_293_b: faux }
+  définition non_identifié égal à résultat de ÉtatDesServices avec {
+    -- date_appréciation: |2026-03-31|
+    -- identifié_en_france: faux
+    -- preneur_redevable_dans_un_autre_état: vrai
+    -- franchise_293_b: faux }
+  définition preneur_français égal à résultat de ÉtatDesServices avec {
+    -- date_appréciation: |2026-03-31|
+    -- identifié_en_france: vrai
+    -- preneur_redevable_dans_un_autre_état: faux
+    -- franchise_293_b: faux }
+  définition franchise égal à résultat de ÉtatDesServices avec {
+    -- date_appréciation: |2027-01-05|
+    -- identifié_en_france: vrai
+    -- preneur_redevable_dans_un_autre_état: vrai
+    -- franchise_293_b: vrai }
+  assertion non avant.dû
+  assertion premier_jour.dû
+  # Août 2010 : le dimanche 1er, les dimanches 8 et 15, et le 15 août.
+  assertion premier_jour.date_limite = |2010-08-12|
+  # Avril 2026 : lundi de Pâques le 6, dimanches 5 et 12.
+  assertion mars_2026.dû
+  assertion mars_2026.date_limite = |2026-04-13|
+  assertion non mars_2026.papier_admis
+  assertion non non_identifié.dû
+  assertion non preneur_français.dû
+  assertion franchise.papier_admis
+  # Février 2027 : du lundi 1er au jeudi 11, sans le dimanche 7.
+  assertion franchise.date_limite = |2027-02-11|
+```
