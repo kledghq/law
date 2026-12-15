@@ -814,7 +814,9 @@
         ],
         "note": "États, Contrôle fiscal: one download per exercice of a ZIP with the FEC, balance, grand-livre, invoice list with seals, Factur-X of sales, received invoice files, procedures PDF and a LISEZMOI with SHA-256 of each file and the 10 000 € fine of CGI 1734 for a refusal (GET /api/tax-audit/pack, reports:export, export rate limit). Tests: tax-audit.db.test.ts 'packs the documents of a fiscal year with the SHA-256 of every file' (unzipped, CRC and hashes checked) and 'serves the page, the pack, the sealing and the checks through their routes, by role'; zip.test.ts. Kledg sends nothing to the administration. Rule LAW-MISSING: communicationRefusalFine in lib/tax-audit/law-missing.ts."
       },
-      "law": []
+      "law": [
+        "communicationRefusalFine"
+      ]
     },
     {
       "id": "OTH-3916-BIS",

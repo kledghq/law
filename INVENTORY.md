@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1024 rules: 795 call `@kledg/law`.**
+**1024 rules: 807 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 2 | 0 | 32 | 18 | 198 |
-| [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 4 | 0 | 8 | 5 | 67 |
-| [VAT](#vat) | 162 | 1 | 10 | 1 | 25 | 11 | 210 |
-| [Corporate tax](#corporate-tax) | 116 | 3 | 18 | 0 | 17 | 3 | 157 |
+| [Accounting (PCG)](#accounting-pcg) | 148 | 0 | 0 | 0 | 32 | 18 | 198 |
+| [Bookkeeping and FEC](#bookkeeping-and-fec) | 54 | 0 | 0 | 0 | 8 | 5 | 67 |
+| [VAT](#vat) | 164 | 1 | 8 | 1 | 25 | 11 | 210 |
+| [Corporate tax](#corporate-tax) | 119 | 4 | 14 | 0 | 17 | 3 | 157 |
 | [Local taxes](#local-taxes) | 40 | 1 | 0 | 0 | 5 | 1 | 47 |
 | [Forms](#forms) | 87 | 6 | 4 | 2 | 10 | 4 | 113 |
-| [Company law](#company-law) | 103 | 3 | 2 | 0 | 5 | 3 | 116 |
+| [Company law](#company-law) | 104 | 3 | 1 | 0 | 5 | 3 | 116 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 17 | 0 | 3 | 0 | 10 | 4 | 34 |
-| **Total** | **795** | **14** | **43** | **3** | **117** | **52** | **1024** |
+| **Total** | **807** | **15** | **30** | **3** | **117** | **52** | **1024** |
 
 ## Differences from the text
 
@@ -254,8 +254,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | ACC-194 | `lib/year-end/foreign-currency.ts:96` `CASH_PREFIXES / MONETARY_PREFIXES` | Which accounts are monetary items converted (51/53, 16,17,267,268,27,40-46, not 4091/4191) | PCG art. 420-5 | not-suited |  | PCG 420-5 defines monetary items (receivables, debts, cash) by nature, not by account; the prefixes are Kledg's mapping |
 | ACC-195 | `lib/year-end/foreign-currency.ts:327` `global position` | Provision for exchange loss = max(0, losses - gains) under global position | PCG art. 420-8 | calls | `exchangeLossProvision` |  |
 | ACC-196 | `lib/year-end/goodwill.ts:16` `goodwill test` | Annual impairment test of goodwill; goodwill on 207 | PCG art. 214-15 | calls | `impairmentTest` | GOODWILL_ACCOUNT_PREFIX 207 local |
-| ACC-197 | `lib/accounting/database-guard.ts:11` `parseDatabaseGuard` | From 2027, invoices kept with authenticity of origin, integrity of content and legibility | LPF art. L102 B bis (not cited) | api-unused | `invoiceStorageIntegrity`, `invoiceIntegrityRequired` | ACC-RETENTION; the retention period itself is taxRecordsRetention (LPF L102 B) |
-| ACC-198 | `lib/accounting/database-guard.ts:11` `parseDatabaseGuard` | Every commerçant opens a bank account | C. com. art. L123-24 (not cited) | api-unused | `bankAccountRequired` | Kledg's bankAccountRequired |
+| ACC-197 | `lib/tax-audit/audit-rules.ts:11` `parseDatabaseGuard` | From 2027, invoices kept with authenticity of origin, integrity of content and legibility | LPF art. L102 B bis (not cited) | calls | `invoiceStorageIntegrity` | the first day of LPF L102 B bis (2027-01-01) stays local: the law answers day by day |
+| ACC-198 | `lib/company-checks/rules.ts:11` `parseDatabaseGuard` | Every commerçant opens a bank account | C. com. art. L123-24 (not cited) | calls | `bankAccountRequired` | Kledg's bankAccountRequired |
 
 ## Bookkeeping and FEC
 
@@ -324,10 +324,10 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | FEC-061 | `lib/mcp/views/builders.ts:567` `receipts view notice` | Notice: each supporting document kept 10 years | C. com. L123-22 | calls | `accountingRecordsRetention` | hard-coded in view copy |
 | FEC-062 | `lib/tiers/rules.ts:26` `auxiliaryNumberError` | Auxiliary account number (CompAuxNum): letters, digits, -_. , 17 characters max | LPF art. A47 A-1, VII 1° information 7 | no-rule |  | 17 characters is a software-compatibility choice, not in the text |
 | FEC-063 | `lib/fec/export.ts:168` `fecAmount / fecLayout` | FEC amounts: decimal comma, no thousands separator, sign first | LPF art. A47 A-1, XII 2° | calls | `fecFieldSpec`, `isFecNumber` | the FEC writes its amounts with the decimal separator of fecFieldSpec (fecLayout) and checks each with isFecNumber; lib/utils/money.ts centsToFecAmount now only formats messages and CSV exports (not the FEC) |
-| FEC-64 | `lib/fec/export-fec.service.ts:28` `exportFecOfYear` | FEC handed over at the start of an audit; fifteen days for the copies under options b and c | LPF art. L47 A (not cited) | api-unused | `fecAtAuditStart`, `auditCopiesDeadline` | ACC-FEC |
-| FEC-65 | `lib/fec/export-fec.service.ts:28` `exportFecOfYear` | Examen de comptabilité: FEC sent within fifteen days of the notice, answer within six months | LPF art. L47 AA (not cited) | api-unused | `remoteAuditDeadlines` | ACC-FEC |
-| FEC-66 | `lib/fec/export-fec.service.ts:28` `exportFecOfYear` | FEC fine: 5 000 €, or 10 % of the reassessed duties when higher; 5 000 € for a FEC not sent at a remote audit | CGI art. 1729 D (not cited) | api-unused | `fecFine` | ACC-FEC |
-| FEC-67 | `lib/fec/export-fec.service.ts:28` `exportFecOfYear` | Computerised books: data, processing and their documentation are audited | LPF art. L13, IV (not cited) | api-unused | `computerisedAccountsAudit`, `computerisedProcessingDocumentation` | ACC-FEC; the documentation duty, which Kledg can meet with its own technical documentation |
+| FEC-64 | `lib/tax-audit/audit-rules.ts:28` `exportFecOfYear` | FEC handed over at the start of an audit; fifteen days for the copies under options b and c | LPF art. L47 A (not cited) | calls | `fecAtAuditStart`, `auditCopiesDeadline` | ACC-FEC |
+| FEC-65 | `lib/tax-audit/audit-rules.ts:28` `exportFecOfYear` | Examen de comptabilité: FEC sent within fifteen days of the notice, answer within six months | LPF art. L47 AA (not cited) | calls | `remoteAuditDeadlines` | ACC-FEC |
+| FEC-66 | `lib/tax-audit/audit-rules.ts:28` `exportFecOfYear` | FEC fine: 5 000 €, or 10 % of the reassessed duties when higher; 5 000 € for a FEC not sent at a remote audit | CGI art. 1729 D (not cited) | calls | `fecFine` | ACC-FEC |
+| FEC-67 | `lib/tax-audit/audit-rules.ts:28` `exportFecOfYear` | Computerised books: data, processing and their documentation are audited | LPF art. L13, IV (not cited) | calls | `computerisedAccountsAudit` | ACC-FEC; the documentation duty, which Kledg can meet with its own technical documentation |
 
 ## VAT
 
@@ -532,8 +532,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | VAT-201 | `lib/vat-returns/forms.ts:71` `CA3_LINES` | 3310-A-SD cadre Pénalités (9005, 9007, 9006, 5 %) | form 3310-A-SD; CGI art. 1727, 1731 | not-suited | `annex3310APenalties` | annex3310APenalties fills the boxes reserved to the administration when the annex is filed without a CA3; Kledg always files it with the CA3 |
 | VAT-202 | `lib/vat-returns/forms.ts:71` `CA3_LINES` | 3310-CA3-SD boxes 0061 and 0710 named at their codes | form 3310-CA3-SD | calls | `ca3BoxCodes` | ca3BoxCodes gives the codes |
 | VAT-203 | `lib/vat-returns/forms.ts:161` `CA12_LINES` | 3517-S-SD line 58 (instalments deducted) and 2025 net result codes | form 3517-S-SD; CGI art. 287, 3 | calls | `ca12InstalmentsDeducted`, `ca12BoxCodes` | ca12Line58 calls ca12InstalmentsDeducted; ca12BoxCodes |
-| VAT-196 | `lib/invoices/read-invoice-attachment.service.ts:26` `readInvoiceAttachment` | Invoices stored in France, or abroad electronically with online access in a mutual-assistance country; a place abroad declared with the return of results | LPF art. L102 C (not cited) | api-unused | `invoiceStoragePlace`, `invoiceStoragePlaceRule` | VAT-INVOICE-STORAGE-PLACE |
-| VAT-197 | `lib/deadlines/rules.ts:104` `RULES` | VAT existence declaration within fifteen days of the start of operations, and at cessation | CGI art. 286, I, 1° (not cited) | api-unused | `vatExistenceDeadline` | VAT-EXISTENCE; from 2027 CIBS L215-26 sends to a décret, not written |
+| VAT-196 | `lib/tax-audit/storage-place.ts:26` `readInvoiceAttachment` | Invoices stored in France, or abroad electronically with online access in a mutual-assistance country; a place abroad declared with the return of results | LPF art. L102 C (not cited) | calls | `invoiceStoragePlace` | VAT-INVOICE-STORAGE-PLACE |
+| VAT-197 | `lib/deadlines/rules.ts:104` `RULES` | VAT existence declaration within fifteen days of the start of operations, and at cessation | CGI art. 286, I, 1° (not cited) | calls | `vatExistenceDeadline` | VAT-EXISTENCE; from 2027 CIBS L215-26 sends to a décret, not written |
 | VAT-204 | `lib/vat-returns/forms.ts:236` `ca3OperationLines` | CA3 lines of intra-EU and foreign operations: services bought from a supplier not established in France on A3, intra-EU acquisitions on B2 with their VAT on line 17, purchases of CGI 283, 1 on B4, services to a customer established abroad on E2, distance sales taxable in another member state on E3, intra-EU supplies on F2 | Notice 3310-CA3-SD (millésimes 2025 and 2026), cadre A lines A3, B2, B4, E2, E3, F2; cadre B line 17 (not cited) | partial | `ca3OperationLine` | VAT-REVERSE-CHARGE; ca3OperationLines calls ca3OperationLine for disposals and imports only (FRM-080, FRM-083); the lines of these operations still come from CA3_LINES and lib/vat-returns/classify.ts |
 | VAT-205 | `lib/invoices/reverse-charge.ts:113` `reverseChargeCitation` | Customer treated as taxable for the place of services: a taxable person for every service, a non-taxable legal person identified for VAT (until 2026) | CGI art. 259-0 (not cited) | api-unused | `serviceCustomerTreatedAsTaxable` | VAT-REVERSE-CHARGE; from 2027 CIBS L211-72 to L211-74, not written |
 | VAT-206 | `lib/vat-returns/checks.ts:115` `vatChecks` | Fine of 5 % of the deductible VAT not declared on the return (reverse charge), prorated for a self-supply | CGI art. 1788 A, 4 (not cited) | api-unused | `vatFormalityFine` | VAT-REVERSE-CHARGE; ca3ReverseChargeFine gives the same from the CA3 notice by millésime; vatFormalityFine by date, CIBS references from 2027 |
@@ -692,10 +692,10 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-142 | `lib/general-expenses/rules.ts:7` | Interest, royalties and service fees paid to a payee under a privileged tax regime (taxed 40 % or more below the French tax) deductible only with proof of real, normal operations; in a non-cooperative State, also proof that the main purpose is not to locate the expense there | CGI art. 238 A (not cited) | api-unused | `foreignExpenseDeductibility` | the list of non-cooperative States (art. 238-0 A) and the proofs are inputs |
 | IS-150 | `lib/corporate-tax/acomptes.ts:72` `2571-SD` | 2571-SD boxes, 04 and 09 ticked when the instalments paid reach the estimate | form 2571-SD; CGI art. 1668 | calls | `isInstalment2571` | mayStopAcomptes reads box 04 of isInstalment2571 |
 | IS-151 | `lib/corporate-tax/form-2572.ts:9` `2572-SD` | 2572-SD remaining lines | form 2572-SD; CGI art. 1668 | calls | `isBalance2572` | isBalance2572 with II-D02, II-E01, III-A02, IV-A03; cadres V and VI apply only above 1 Md€ turnover and to shipping companies |
-| IS-135 | `lib/corporate-tax/rules.ts:29` `REDUCED_RATE_PROFIT_CEILING_CENTS` | Excess distribution: beneficiaries named within thirty days, otherwise a fine of 100 % (75 % if declared) | CGI art. 117, 1759 (not cited) | api-unused | `excessDistributionBeneficiaries`, `undisclosedBeneficiaryFine` | IS-117-BENEFICIARIES |
-| IS-136 | `lib/corporate-tax/forms.ts:15` `FORM_TITLES` | Statement of the allocation of passenger cars with the return of results; benefits in kind recorded explicitly | CGI art. 54 bis (not cited) | api-unused | `vehicleStatementRequired` | IS-VEHICLE-STATE |
-| IS-137 | `lib/corporate-tax/forms.ts:15` `FORM_TITLES` | Fine for a document not filed (150 €) and for omissions (15 € each, 60 € to 10 000 €) | CGI art. 1729 B (not cited) | api-unused | `lateDocumentFine` | IS-VEHICLE-STATE: the fine of the 54 bis statement is in 1729 B, not 1763 |
-| IS-138 | `lib/corporate-tax/rules.ts:29` `REDUCED_RATE_PROFIT_CEILING_CENTS` | Individual IR-PME statement to a natural-person subscriber: when due, its mentions, each condition of 199 terdecies-0 A, I, A and C met or not; no delivery date in the text | CGI art. 199 terdecies-0 A; CGI ann. III art. 46 AI bis (not cited) | api-unused | `smeSubscriptionStatement` | IR-PME-STATE; the list of conditions (A1a to C10 on the forms) is not in 46 AI bis |
+| IS-135 | `lib/tax-audit/distribution-inquiry.ts:29` `REDUCED_RATE_PROFIT_CEILING_CENTS` | Excess distribution: beneficiaries named within thirty days, otherwise a fine of 100 % (75 % if declared) | CGI art. 117, 1759 (not cited) | calls | `excessDistributionBeneficiaries`, `undisclosedBeneficiaryFine` | IS-117-BENEFICIARIES |
+| IS-136 | `lib/corporate-tax/vehicle-allocation-statement.ts:15` `FORM_TITLES` | Statement of the allocation of passenger cars with the return of results; benefits in kind recorded explicitly | CGI art. 54 bis (not cited) | calls | `vehicleStatementRequired` | IS-VEHICLE-STATE |
+| IS-137 | `lib/corporate-tax/vehicle-allocation-statement.ts:15` `FORM_TITLES` | Fine for a document not filed (150 €) and for omissions (15 € each, 60 € to 10 000 €) | CGI art. 1729 B (not cited) | calls | `lateDocumentFine` | IS-VEHICLE-STATE: the fine of the 54 bis statement is in 1729 B, not 1763 |
+| IS-138 | `lib/registers/sme-statement.ts:29` `REDUCED_RATE_PROFIT_CEILING_CENTS` | Individual IR-PME statement to a natural-person subscriber: when due, its mentions, each condition of 199 terdecies-0 A, I, A and C met or not; no delivery date in the text | CGI art. 199 terdecies-0 A; CGI ann. III art. 46 AI bis (not cited) | partial | `smeSubscriptionStatement` | conditions A1a to C10 of CGI 199 terdecies-0 A and the proposed 15 April delivery day stay local (lib/registers/law-missing.ts) |
 | IS-161 | `lib/corporate-tax/compute.ts:355` `computeCorporateTax` | Contribution exceptionnelle sur les bénéfices des grandes entreprises: concerned exercice (first closed from 2025-12-31, second from the version of 2026-02-21), threshold, smoothed rate (20,6 % / 41,2 %) and amount on the average IS of the two exercices | Loi n° 2025-127 du 14 février 2025, art. 48, I to IV (as amended by loi n° 2026-103, art. 12); CGI art. 1657 | api-unused | `exceptionalContribution` | Kledg does not compute it; the turnover brought to twelve months is exceptionalContributionTurnover |
 | IS-162 | `lib/corporate-tax/acomptes.ts:264` `socialContributionAcompte` | Contribution exceptionnelle: advance payment of 98 % of the estimate with the last IS instalment, balance with the IS balance, excess refunded within thirty days, interest and surcharge on a shortfall above 20 % and 1,2 M€ | Loi n° 2025-127 du 14 février 2025, art. 48, VIII; CGI art. 1668, 2 | api-unused | `exceptionalContributionPayment` | the schedule has no line for it |
 | IS-163 | `lib/corporate-tax/forms.ts:9` `2572-SD` | Contribution sociale balance: the contribution less the advance payments made, due with the IS balance (2572-SD box 03) | CGI art. 1668 D, I; CGI art. 1668, 2 | api-unused | `socialContributionBalance` | box 03 does not deduct the instalments paid |
@@ -994,7 +994,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | CO-112 | `lib/registers/load-registers.service.ts:128` `beneficialOwnerDeclarationContents` | Contents of the beneficial owner declaration | CMF R561-56 | calls | `beneficialOwnerDeclarationContents` | the 2026-04-26 version adds the pseudonym, missing in Kledg |
 | CO-113 | `lib/registers/agreements.ts:144` `soleAssociateAgreements` | Agreements with the sole associé mentioned in the register of decisions | C. com. L227-10 | calls | `sasRegulatedAgreements` |  |
 | CO-114 | `lib/registers/load-registers.service.ts:158` `sasDecisionRegisterForm` | Register of decisions of an SAS, electronic minutes | C. com. R227-1-1 | calls | `sasDecisionRegisterForm` | advanced signature and time-stamp when the statuts set no terms; no text extends R221-3 numbering to the SAS |
-| CO-115 | `lib/corporate-tax/checks.ts:33` `CheckSeverity` | No loan, overdraft (associé current account in debit) or guarantee to the président of an SAS, on pain of nullity | C. com. art. L227-12, L225-43 (not cited) | api-unused | `isForbiddenDirectorLoan` | CO-NO-LOANS-TO-DIRECTORS, as a closing check on account 455 |
+| CO-115 | `lib/company-checks/rules.ts:33` `CheckSeverity` | No loan, overdraft (associé current account in debit) or guarantee to the président of an SAS, on pain of nullity | C. com. art. L227-12, L225-43 (not cited) | calls | `isForbiddenDirectorLoan` | CO-NO-LOANS-TO-DIRECTORS, as a closing check on account 455 |
 | CO-116 | `lib/accounting/result-allocation/compute.ts:22` `AllocationBalances` | Dividends within the distributable sums; interim dividends within the profit of a certified balance sheet | C. com. art. L232-12 (not cited) | api-unused | `interimDividendAllowed`, `dividendAllowed` | CO-DIVIDENDS |
 
 ## Remuneration and payroll

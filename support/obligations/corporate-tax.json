@@ -760,7 +760,10 @@
         ],
         "note": "Simple case: the associé's current account (455) in debit is flagged on the dashboard as presumed distributed (CGI 111, a). When the administration asks to name the beneficiaries (CGI 117), the user records the request on the Contrôle fiscal page (date received, reference, period, excess stated); Kledg lists the presumed distributed amounts per beneficiary (455 debit balances at each closing, mapped to the associé, rest 'à attribuer'), the 30-day deadline (also in the deadlines calendar until answered), the fine at stake (CGI 1759, 100 % or 75 %), and a printable answer draft (PDF) signed by the président. Kledg sends nothing. MCP get_distribution_inquiries, record_distribution_inquiry. Tests: distribution-inquiry.test.ts, distribution-inquiries.db.test.ts, distribution-inquiry-tools.test.ts, tax-audit-page.test.tsx, engine.test.ts. LAW-MISSING: excessDistributionBeneficiaries, undisclosedBeneficiaryFine (lib/tax-audit/law-missing.ts), partnerAdvancePresumedDistributed."
       },
-      "law": []
+      "law": [
+        "excessDistributionBeneficiaries",
+        "undisclosedBeneficiaryFine"
+      ]
     },
     {
       "id": "IS-VEHICLE-STATE",
@@ -795,7 +798,10 @@
         ],
         "note": "Simple case: the président's car (owned, leased or reimbursed by mileage allowances) is in the vehicle register. Kledg builds the statement of CGI 54 bis for each exercice: one row per passenger car used, with its affectation (typed on the vehicle), period of use, cost, depreciation of the exercice and its non-deductible part (CGI 39, 4, same figures as the IS worksheet) and the rents of a leased car; PDF and CSV export, MCP get_vehicle_allocation_statement. The liasse lists it among the documents (link to Véhicules de tourisme) and warns when it is due and incomplete (missing affectation or rents, fine of CGI 1729 B: 150 €, 15 € per omission) or when the books show transport equipment (2182) or car mileage allowances while the register is empty. Benefits in kind (al. 2) belong to payroll. Tests: vehicle-allocation-statement.test.ts, corporate-tax.db.test.ts, liasse tests, corporate-tax-tools.test.ts. LAW-MISSING: vehicleStatementRequired, lateDocumentFine in lib/corporate-tax/law-missing.ts."
       },
-      "law": []
+      "law": [
+        "vehicleStatementRequired",
+        "lateDocumentFine"
+      ]
     },
     {
       "id": "IS-TP-DOC",

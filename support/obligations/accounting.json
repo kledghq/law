@@ -193,7 +193,12 @@
         "fecFileName",
         "fecEntryOrder",
         "fecSeparators",
-        "fecCharacterSet"
+        "fecCharacterSet",
+        "fecAtAuditStart",
+        "auditCopiesDeadline",
+        "remoteAuditDeadlines",
+        "fecFine",
+        "computerisedAccountsAudit"
       ]
     },
     {
@@ -226,7 +231,8 @@
       },
       "law": [
         "accountingRecordsRetention",
-        "taxRecordsRetention"
+        "taxRecordsRetention",
+        "invoiceStorageIntegrity"
       ]
     },
     {
@@ -278,9 +284,12 @@
           "components/features/company-checks/company-checks-card.tsx",
           "lib/tax-audit/law-missing.ts"
         ],
-        "note": "Kledg records the company's bank accounts and reconciles their statements (lib/banking). The dashboard now shows a standing check 'Aucun compte bancaire enregistré' for a commercial company with no bank connection and no 512 account used, citing C. com. L123-24 and linking to Banque, connecter (companyChecks, GET /api/company-checks, MCP get_company_checks). Rule LAW-MISSING in lib/tax-audit/law-missing.ts (bankAccountRequired). Tests: lib/company-checks/__tests__/rules.test.ts 'warns a commercial company that Kledg knows no bank account'; lib/tax-audit/__tests__/tax-audit.db.test.ts 'warns of an associé current account in debit and of a company without a bank account'; company-checks-card.test.tsx; tax-audit-tools.test.ts."
+        "note": "Kledg records the company's bank accounts and reconciles their statements (lib/banking). The dashboard now shows a standing check 'Aucun compte bancaire enregistré' for a commercial company with no bank connection and no 512 account used, citing C. com. L123-24 and linking to Banque, connecter (companyChecks, GET /api/company-checks, MCP get_company_checks). Rule LAW-MISSING in lib/tax-audit/law-missing.ts (bankAccountRequired). Tests: lib/company-checks/__tests__/rules.test.ts 'warns a commercial company that Kledg knows no bank account'; lib/tax-audit/__tests__/tax-audit.db.test.ts 'warns of an associé current account in debit and of a company without a bank account'; company-checks-card.test.tsx; tax-audit-tools.test.ts.",
+        "evidence": ""
       },
-      "law": []
+      "law": [
+        "bankAccountRequired"
+      ]
     },
     {
       "id": "ACC-CONSOLIDATION",
