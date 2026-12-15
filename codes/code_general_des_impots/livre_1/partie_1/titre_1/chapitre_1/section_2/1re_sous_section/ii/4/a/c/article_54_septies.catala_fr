@@ -1,0 +1,193 @@
+> Module Cgi_54_septies
+
+## Code général des impôts, article 54 septies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 4 : Fixation du bénéfice imposable ; A : Exploitants individuels ; c : Régime de l'imposition d'après le bénéfice réel_
+
+**État de suivi et registre des plus-values en sursis ou en report (I et
+II).** Le champ ÉtatDeSuivi dit si l'entreprise doit joindre à sa
+déclaration de résultat l'état du I : elle est placée sous l'un des régimes
+qu'il énumère (5 bis, 5 ter et 7 à 7 ter de l'article 38, article 38
+septies, II bis de l'article 208 C, articles 151 octies, 151 octies A, 151
+octies B, 210 A, 210 B, 210 D et 238 quater K). Le champ Registre dit si
+l'entreprise tient le registre du II (plus-values reportées sur des éléments
+d'actif non amortissables, par l'un des régimes qu'il énumère) et donne le
+dernier jour de sa conservation : la fin de la troisième année qui suit
+celle de la sortie du dernier bien porté sur le registre. L'amende du défaut
+ou de l'inexactitude de l'état et du registre est à l'article 1763, I
+(module Cgi_1763).
+
+La date d'appréciation est la date de clôture de l'exercice. Rédaction
+tenue : celle en vigueur depuis le 1er janvier 2022. Avant, pas de règle.
+
+Lectures retenues. L'appelant dit si l'entreprise relève d'un régime du I
+ou d'un régime du II, et si des biens portés sur le registre sont encore à
+l'actif ; le registre reste à conserver tant qu'un bien y est porté. Restent
+à l'appréciation : le contenu de l'état (fixé par décret, article 38
+quindecies de l'annexe III) et celui du registre.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi54septies_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉtatDeSuivi:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # L'entreprise est placée sous l'un des régimes du I.
+  entrée placée_sous_un_régime_du_i contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat état_à_joindre contenu booléen
+
+déclaration énumération BiensPortésAuRegistre:
+  # Un bien au moins porté sur le registre est encore à l'actif.
+  -- BiensÀLActif
+  # Le dernier bien porté sur le registre est sorti de l'actif ce jour.
+  -- DernierBienSorti contenu date
+
+déclaration champ d'application Registre:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Plus-values dégagées sur des éléments d'actif non amortissables dont
+  # l'imposition a été reportée par l'un des régimes du II.
+  entrée plus_values_reportées contenu booléen
+  entrée biens contenu BiensPortésAuRegistre
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat registre_à_tenir contenu booléen
+  # Conservation : jusqu'à la fin de la troisième année qui suit la sortie
+  # du dernier bien (faux tant qu'un bien est à l'actif).
+  résultat fin_de_conservation_connue contenu booléen
+  résultat fin_de_conservation contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi54septies_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044989165
+
+I. – Les entreprises placées sous l'un des régimes prévus par les 5 bis, 5 ter
+et 7 à 7 ter de l'article 38, l'article 38 septies, le II bis de l'article 208
+C et les articles 151 octies, 151 octies A, 151 octies B, 210 A, 210 B,
+
+210 D et 238 quater K du présent code doivent joindre à leur déclaration de
+résultat un état conforme au modèle fourni par l'administration faisant
+apparaître, pour chaque nature d'élément, les renseignements nécessaires au
+calcul du résultat imposable de la cession ultérieure des éléments considérés.
+Un décret précise le contenu de cet état.
+
+```catala
+champ d'application ÉtatDeSuivi:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « doivent joindre à leur déclaration de résultat un état »
+  définition état_à_joindre égal à applicable et placée_sous_un_régime_du_i
+```
+
+II. – Les plus-values dégagées sur des éléments d'actif non amortissables à
+l'occasion d'opérations d'échange, de cessions, de fusion, d'apport, de
+scission, de transformation et dont l'imposition a été reportée, par
+application des dispositions des 5 bis, 5 ter et 7 à 7 ter de l'article 38, de
+l'article 38 septies, du 2 de l'article 115, du II bis de l'article 208 C et
+de celles des articles 151 octies, 151 octies A, 151 octies B, 210 A, 210 B,
+210 D, 248 A et 248 E sont portées sur un registre tenu par l'entreprise qui a
+inscrit ces biens à l'actif de son bilan. Il en est de même des plus-values
+dégagées sur des éléments d'actif non amortissables résultant du transfert
+dans ou hors d'un patrimoine fiduciaire et dont l'imposition a été reportée
+par application de l'article 238 quater B ou de l'article 238 quater K.
+Lorsque l'imposition est reportée en application de l'article 238 quater B, le
+registre est tenu par le fiduciaire qui a inscrit ces biens dans les écritures
+du patrimoine fiduciaire.
+
+Ce registre mentionne la date de l'opération, la nature des biens transférés,
+leur valeur comptable d'origine, leur valeur fiscale ainsi que leur valeur
+d'échange ou leur valeur d'apport. Il est conservé dans les conditions prévues
+à l'article L. 102 B du livre des procédures fiscales jusqu'à la fin de la
+troisième année qui suit celle au titre de laquelle le dernier bien porté sur
+le registre est sorti de l'actif de l'entreprise ou du patrimoine fiduciaire.
+Il est présenté à toute réquisition de l'administration.
+
+```catala
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition registre_à_tenir égal à applicable et plus_values_reportées
+
+  définition fin_de_conservation_connue égal à
+    registre_à_tenir et biens sous forme DernierBienSorti
+  # « jusqu'à la fin de la troisième année qui suit celle au titre de
+  # laquelle le dernier bien [...] est sorti de l'actif »
+  définition fin_de_conservation égal à
+    selon biens sous forme
+    -- DernierBienSorti contenu sortie:
+      Date.dernier_jour_de_l_année de
+        ((Date.premier_jour_de_l_année de sortie) + 3 an)
+    -- BiensÀLActif: date_appréciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉtatEtRegistre:
+  résultat avec_régime contenu ÉtatDeSuivi
+  résultat état_premier_jour contenu ÉtatDeSuivi
+  résultat état_avant contenu ÉtatDeSuivi
+  résultat sans_régime contenu ÉtatDeSuivi
+  résultat registre_ouvert contenu Registre
+  résultat registre_clos contenu Registre
+
+champ d'application TestÉtatEtRegistre:
+  définition avec_régime égal à résultat de ÉtatDeSuivi avec {
+    -- date_appréciation: |2026-12-31| -- placée_sous_un_régime_du_i: vrai }
+  définition état_premier_jour égal à résultat de ÉtatDeSuivi avec {
+    -- date_appréciation: |2022-01-01| -- placée_sous_un_régime_du_i: vrai }
+  définition état_avant égal à résultat de ÉtatDeSuivi avec {
+    -- date_appréciation: |2021-12-31| -- placée_sous_un_régime_du_i: vrai }
+  définition sans_régime égal à résultat de ÉtatDeSuivi avec {
+    -- date_appréciation: |2026-12-31| -- placée_sous_un_régime_du_i: faux }
+  définition registre_ouvert égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31| -- plus_values_reportées: vrai
+    -- biens: BiensÀLActif }
+  définition registre_clos égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31| -- plus_values_reportées: vrai
+    -- biens: DernierBienSorti contenu |2026-03-15| }
+  assertion avec_régime.état_à_joindre
+  assertion état_premier_jour.état_à_joindre
+  assertion non état_avant.état_à_joindre
+  assertion non sans_régime.état_à_joindre
+  assertion registre_ouvert.registre_à_tenir
+  assertion non registre_ouvert.fin_de_conservation_connue
+  assertion registre_clos.fin_de_conservation = |2029-12-31|
+```
