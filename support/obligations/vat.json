@@ -259,7 +259,8 @@
           "components/features/vat-returns/vat-return-page.tsx",
           "lib/invoices/oss-threshold.service.ts"
         ],
-        "note": "oss-return.ts calls ossScheme, ossReturnDueDate and ossCorrectionDeadline, oss-threshold.service.ts distanceSalesThreshold; the VAT return page and its route list the base and VAT by member state, rate and goods or services, with the corrections of earlier quarters (tests oss-return.test.ts, oss-threshold.db.test.ts, stripe-import.db.test.ts, stripe-tax-payments.db.test.ts). Missing: no OSS deadline in lib/deadlines (the quarter is only on the card); no export (PDF, CSV or the portal's upload file) of the return; digitalServicePlace is not called and the member state and rate come from the seller's tool (Stripe, invoice vatCountry), not checked by Kledg."
+        "note": "oss-return.ts calls ossScheme, ossReturnDueDate and ossCorrectionDeadline, oss-threshold.service.ts distanceSalesThreshold; the VAT return page and its route list the base and VAT by member state, rate and goods or services, with the corrections of earlier quarters (tests oss-return.test.ts, oss-threshold.db.test.ts, stripe-import.db.test.ts, stripe-tax-payments.db.test.ts). Missing: no OSS deadline in lib/deadlines (the quarter is only on the card); no export (PDF, CSV or the portal's upload file) of the return; digitalServicePlace is not called and the member state and rate come from the seller's tool (Stripe, invoice vatCountry), not checked by Kledg.",
+        "evidence": "nonUnionOssScheme in lib/vat-returns/oss-return.ts. Missing: OSS deadline, export of the return."
       },
       "law": [
         "ossScheme",
@@ -294,9 +295,10 @@
       "issue": "eu-and-imports",
       "frequency": "each month in which such services became chargeable",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Not in Kledg. Supporting it would take, for each EU customer with a VAT number (held on the invoice), the total of reverse-charged services of the month and a file for the customs portal; the law package has servicePlace."
+        "note": "Not in Kledg. Supporting it would take, for each EU customer with a VAT number (held on the invoice), the total of reverse-charged services of the month and a file for the customs portal; the law package has servicePlace.",
+        "evidence": "lib/vat-returns/eu-statements.ts lists per month the services at 0 % to EU customers with a VAT number (euRecapitulativeStatement), shown in eu-statements-card.tsx, route GET vat-returns/eu-statements, MCP get_eu_statements, deadline tva-des and an info check with the fines; the user files with customs. Limit: place-of-service exceptions 259 A to 259 D. Tests eu-statements.test.ts, eu-statements.db.test.ts"
       },
       "law": [
         "servicePlace",
@@ -446,9 +448,10 @@
       "frequency": "each month in which such supplies were made, by the tenth working day of the following month",
       "penalty": "750 € for the statement not filed, 1 500 € after a formal notice; 15 € per omission or inaccuracy, capped at 1 500 € (CGI art. 1788 A, 1 and 2)",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg books intra-EU sales on the CA3 (exempt supplies line) but produces no état récapitulatif per customer and VAT number, and no file for the customs online service (DEBWEB2). Without it the exemption can be refused from 2027 (CIBS L216-8)."
+        "note": "Kledg books intra-EU sales on the CA3 (exempt supplies line) but produces no état récapitulatif per customer and VAT number, and no file for the customs online service (DEBWEB2). Without it the exemption can be refused from 2027 (CIBS L216-8).",
+        "evidence": "lib/vat-returns/eu-statements.ts lists per month the goods at 0 % to EU customers with a VAT number, month of chargeability from the law, deadline tva-etat-biens, retention period; goods without a VAT number flagged. Missing: call-off stock transfers (no goods movement without a sale). Tests eu-statements.test.ts"
       },
       "law": [
         "euRecapitulativeStatement",
@@ -481,7 +484,8 @@
           "lib/invoices/posting-plan.ts",
           "lib/vat-returns/classify.ts"
         ],
-        "note": "Invoice.reverseCharge (INTRA_EU_ACQUISITION, FOREIGN_SERVICES, DOMESTIC) books the VAT due and deductible on posting, with the due day, and the CA3 carries it (lib/vat-returns/classify.ts, compute.ts). To check: the broadening of CIBS L215-5 from 2027 (operations supplied from outside the EU, goods located in France) and the 1788 A, 4 fine in the checks."
+        "note": "Invoice.reverseCharge (INTRA_EU_ACQUISITION, FOREIGN_SERVICES, DOMESTIC) books the VAT due and deductible on posting, with the due day, and the CA3 carries it (lib/vat-returns/classify.ts, compute.ts). To check: the broadening of CIBS L215-5 from 2027 (operations supplied from outside the EU, goods located in France) and the 1788 A, 4 fine in the checks.",
+        "evidence": "CA3 lines A3, B2, 17, B4 from ca3OperationLine (lib/vat-returns/compute.ts); EU customer rule via serviceCustomerTreatedAsTaxable (lib/invoices/reverse-charge.ts); warning on EU purchases without VAT nor reverse charge with the 1788 A, 4 fine. Missing: vatLiablePerson for CIBS L215-5 from 2027."
       },
       "law": [
         "vatLiablePerson",
@@ -589,9 +593,10 @@
       "frequency": "continuous",
       "penalty": "750 € for registers not kept or shown, 15 € per omission (CGI art. 1788 A in its version from 2027)",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "Not in Kledg."
+        "note": "Not in Kledg.",
+        "evidence": "euGoodsRegister check lists the registers due and the fine (lib/vat-returns/checks.ts). Kledg holds no goods movements without a sale, so it cannot keep them."
       },
       "law": [
         "euGoodsRegister",
@@ -642,9 +647,10 @@
       "frequency": "each year, by 30 September of the following year",
       "penalty": "none; the right lapses",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "Not in Kledg: foreign VAT is booked as a cost."
+        "note": "Not in Kledg: foreign VAT is booked as a cost.",
+        "evidence": "EU supplier VAT not reverse charged summed per year: deadline tva-remboursement-ue (30 September, minimum shown) and a warning that it is not deductible in France (lib/deadlines, lib/vat-returns/checks.ts). Kledg does not move it out of 44566."
       },
       "law": [
         "euVatRefundClaim"
