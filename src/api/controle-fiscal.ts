@@ -209,6 +209,18 @@ export function invoiceStorageIntegrity(input: { asOf: string; authenticOrigin: 
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L102BBIS_SOURCES[texte.tag], compliant: r.conforme }
 }
 
+/**
+ * The first day LPF L102 B bis applies (the first day of its first version
+ * held, 2027-01-01): from then on invoices are kept with authenticity of
+ * origin, integrity of content and legibility (invoiceStorageIntegrity).
+ */
+export function invoiceStorageIntegrityFirstDay(): { firstDay: string; sources: LawSource[] } {
+  const firstDay = L102BBis.premierJour({}).premierJour
+  const { texte } = L102BBis.texteApplicable({ dateAppreciationIn: firstDay })
+  if (texte.tag === 'AucunTexte') throw new Error('LPF L102 B bis: no version on its first day')
+  return { firstDay: iso(firstDay), sources: L102BBIS_SOURCES[texte.tag] }
+}
+
 const L102C_SOURCES: Versions<L102C.Texte> = {
   Lpfl102c2017_03_31: [art('LPF, art. L102 C (version 2017-2026)', 'LEGIARTI000033815236')],
   Lpfl102c2027_01_01: [art('LPF, art. L102 C', 'LEGIARTI000053189500')],
