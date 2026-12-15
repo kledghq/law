@@ -1,0 +1,310 @@
+> Module Cgi_1418
+
+## Code général des impôts, article 1418
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section IV bis : Dispositions communes à la taxe d'habitation sur les résidences secondaires et autres locaux meublés non affectés à l'habitation principale et à la taxe annuelle sur les locaux vacants_
+
+**Déclaration d'occupation des locaux d'habitation.** Le champ Déclaration
+dit si le propriétaire de locaux affectés à l'habitation doit déclarer à
+l'administration fiscale, une année donnée, l'occupation de ces locaux, et
+jusqu'à quel jour : « avant le 1er juillet de chaque année », soit le 30
+juin. Il en est dispensé pour les locaux dont aucune information transmise
+n'a changé depuis sa dernière déclaration. Depuis le 21 février 2026, le
+propriétaire qui délègue la mise à jour au gestionnaire de location d'un
+local sous-loué n'est plus le déclarant : le délégataire en répond.
+
+La date d'appréciation est un jour de l'année de la déclaration.
+
+Lectures retenues. Un propriétaire qui n'a jamais déclaré ses locaux n'a
+pas de « dernière déclaration » : il n'est pas dispensé. Restent à
+l'appelant : le contenu de la déclaration (I, deuxième alinéa depuis 2025),
+le mode de dépôt (II), l'obligation des occupants non propriétaires (III,
+depuis 2025). Rédactions en vigueur depuis le 1er janvier 2023, le 16
+février 2025 et le 21 février 2026 ; avant 2023, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1418_2023_01_01
+  -- Cgi1418_2025_02_16
+  -- Cgi1418_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Déclaration:
+  # Un jour de l'année de la déclaration.
+  entrée date_appréciation contenu date
+  entrée propriétaire_de_locaux_d_habitation contenu booléen
+  # Le propriétaire a déjà déclaré ces locaux.
+  entrée déclaration_antérieure contenu booléen
+  # Une information transmise a changé depuis la dernière déclaration.
+  entrée changement_depuis_dernière_déclaration contenu booléen
+  # Le local est donné en location ou mis à disposition en vue de sa
+  # sous-location et le propriétaire a délégué la mise à jour au
+  # gestionnaire de location.
+  entrée mise_à_jour_déléguée contenu booléen
+  interne texte contenu Texte
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+  # Le délégataire, non le propriétaire, est responsable de la déclaration.
+  résultat déclarant_gestionnaire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1418_2023_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1418_2025_02_16
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1418_2026_02_21
+```
+
+### Version du 2023-01-01 au 2025-02-16 | LEGIARTI000041414402
+
+I.-Les propriétaires de locaux affectés à l'habitation sont tenus de déclarer
+à l'administration fiscale, avant le 1er juillet de chaque année, les
+informations relatives, s'ils s'en réservent la jouissance, à la nature de
+l'occupation de ces locaux ou, s'ils sont occupés par des tiers, à l'identité
+du ou des occupants desdits locaux, selon des modalités fixées par décret.
+
+Sont dispensés de cette déclaration les propriétaires des locaux pour lesquels
+aucun changement dans les informations transmises n'est intervenu depuis la
+dernière déclaration.
+
+II.-Cette déclaration est souscrite par voie électronique par les
+propriétaires dont la résidence principale est équipée d'un accès à internet.
+
+Ceux de ces propriétaires qui indiquent à l'administration ne pas être en
+mesure de souscrire cette déclaration par voie électronique ainsi que les
+propriétaires dont la résidence principale n'est pas équipée d'un accès à
+internet utilisent les autres moyens mis à leur disposition par
+l'administration.
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051219798
+
+I.-A des fins de gestion des impositions prévues aux articles 232,1407,1407
+bis et 1407 ter, les propriétaires de locaux affectés à l'habitation sont
+tenus de déclarer à l'administration fiscale, avant le 1er juillet de chaque
+année, les informations relatives à la nature de l'occupation de ces locaux,
+s'ils en réservent la jouissance, ou s'ils sont occupés par des tiers.
+
+Ils déclarent également les informations relatives aux caractéristiques de ces
+locaux, au mode d'occupation et au type de location, aux dates de début et de
+fin d'occupation, à l'identité du ou des occupants desdits locaux et, le cas
+échéant, les éléments d'identification du gestionnaire de location. En cas de
+vacance du local, le motif de celle-ci est précisé.
+
+Les modalités de cette déclaration sont fixées par décret.
+
+Sont dispensés de cette déclaration les propriétaires des locaux pour lesquels
+aucun changement dans les informations transmises n'est intervenu depuis la
+dernière déclaration.
+
+II.-Cette déclaration est souscrite par voie électronique par les
+propriétaires dont la résidence principale est équipée d'un accès à internet.
+
+Ceux de ces propriétaires qui indiquent à l'administration ne pas être en
+mesure de souscrire cette déclaration par voie électronique ainsi que les
+propriétaires dont la résidence principale n'est pas équipée d'un accès à
+internet utilisent les autres moyens mis à leur disposition par
+l'administration.
+
+III.-Les personnes qui occupent, sans en être propriétaires, des locaux
+meublés conformément à leur destination d'habitation autre qu'à titre
+principal sont tenues d'indiquer à l'administration fiscale, sur la
+déclaration prévue à l'article 170, l'adresse et les éléments d'identification
+de ces locaux ainsi que de leur propriétaire.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053546060
+
+I. - A des fins de gestion des impositions prévues aux 1406 bis, 1407 et 1407
+ter, les propriétaires de locaux affectés à l'habitation sont tenus de
+déclarer à l'administration fiscale, avant le 1er juillet de chaque année, les
+informations relatives à la nature de l'occupation de ces locaux, s'ils en
+réservent la jouissance, ou s'ils sont occupés par des tiers.
+
+Ils déclarent également les informations relatives aux caractéristiques de ces
+locaux, au mode d'occupation et au type de location, aux dates de début et de
+fin d'occupation, à l'identité du ou des occupants desdits locaux et, le cas
+échéant, les éléments d'identification du gestionnaire de location, défini
+comme étant le titulaire du bail ou de la convention de mise à disposition des
+locaux faisant l'objet d'une sous-location. En cas de vacance du local, le
+motif de celle-ci est précisé.
+
+Les modalités de cette déclaration sont fixées par décret.
+
+Lorsque le local est donné en location ou mis à disposition en vue de sa
+sous-location, le propriétaire demande au gestionnaire de location les
+informations relatives aux dates de début et de fin d'occupation et à
+l'identité du ou des sous-locataires ou lui délègue la mise à jour de la
+déclaration mentionnée au premier alinéa du présent I. Le délégataire est
+responsable de la déclaration.
+
+Sont dispensés de cette déclaration les propriétaires ou, lorsque la mise à
+jour de la déclaration leur est déléguée, les gestionnaires de location des
+locaux pour lesquels aucun changement dans les informations transmises n'est
+intervenu depuis la dernière déclaration.
+
+II. - Cette déclaration est souscrite par voie électronique par les
+propriétaires dont la résidence principale est équipée d'un accès à internet.
+
+Ceux de ces propriétaires qui indiquent à l'administration ne pas être en
+mesure de souscrire cette déclaration par voie électronique ainsi que les
+propriétaires dont la résidence principale n'est pas équipée d'un accès à
+internet utilisent les autres moyens mis à leur disposition par
+l'administration.
+
+III. - Les personnes qui occupent, sans en être propriétaires, des locaux
+meublés conformément à leur destination d'habitation autre qu'à titre
+principal sont tenues d'indiquer à l'administration fiscale, sur la
+déclaration prévue à l'article 170, l'adresse et les éléments d'identification
+de ces locaux ainsi que de leur propriétaire.
+
+### Règles calculées
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I. « Sont dispensés de cette déclaration les propriétaires [...] des
+  # locaux pour lesquels aucun changement dans les informations transmises
+  # n'est intervenu depuis la dernière déclaration. »
+  définition déclaration_due égal à
+    non (texte sous forme AucunTexte)
+    et propriétaire_de_locaux_d_habitation
+    et (non déclaration_antérieure ou changement_depuis_dernière_déclaration)
+
+  # I. « avant le 1er juillet de chaque année »
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation), 6, 30
+
+  # I, quatrième alinéa (depuis le 21 février 2026) : « ou lui délègue la
+  # mise à jour de la déclaration [...]. Le délégataire est responsable de la
+  # déclaration. »
+  définition déclarant_gestionnaire égal à
+    texte sous forme Cgi1418_2026_02_21 et mise_à_jour_déléguée
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat première contenu Déclaration
+  résultat inchangé contenu Déclaration
+  résultat changé contenu Déclaration
+  résultat pas_d_habitation contenu Déclaration
+  résultat déléguée_2025 contenu Déclaration
+  résultat déléguée_2026 contenu Déclaration
+  résultat avant contenu Déclaration
+
+champ d'application TestDéclaration:
+  définition première égal à résultat de Déclaration avec
+    { -- date_appréciation: |2023-01-01|
+      -- propriétaire_de_locaux_d_habitation: vrai
+      -- déclaration_antérieure: faux
+      -- changement_depuis_dernière_déclaration: faux
+      -- mise_à_jour_déléguée: faux }
+  assertion première.déclaration_due
+  assertion première.date_limite = |2023-06-30|
+  définition inchangé égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-03-01|
+      -- propriétaire_de_locaux_d_habitation: vrai
+      -- déclaration_antérieure: vrai
+      -- changement_depuis_dernière_déclaration: faux
+      -- mise_à_jour_déléguée: faux }
+  assertion non inchangé.déclaration_due
+  assertion inchangé.date_limite = |2026-06-30|
+  définition changé égal à résultat de Déclaration avec
+    { -- date_appréciation: |2025-02-16|
+      -- propriétaire_de_locaux_d_habitation: vrai
+      -- déclaration_antérieure: vrai
+      -- changement_depuis_dernière_déclaration: vrai
+      -- mise_à_jour_déléguée: faux }
+  assertion changé.déclaration_due
+  définition pas_d_habitation égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-03-01|
+      -- propriétaire_de_locaux_d_habitation: faux
+      -- déclaration_antérieure: faux
+      -- changement_depuis_dernière_déclaration: vrai
+      -- mise_à_jour_déléguée: faux }
+  assertion non pas_d_habitation.déclaration_due
+  # La délégation au gestionnaire n'existe que depuis le 21 février 2026.
+  définition déléguée_2025 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-02-20|
+      -- propriétaire_de_locaux_d_habitation: vrai
+      -- déclaration_antérieure: vrai
+      -- changement_depuis_dernière_déclaration: vrai
+      -- mise_à_jour_déléguée: vrai }
+  assertion non déléguée_2025.déclarant_gestionnaire
+  définition déléguée_2026 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-02-21|
+      -- propriétaire_de_locaux_d_habitation: vrai
+      -- déclaration_antérieure: vrai
+      -- changement_depuis_dernière_déclaration: vrai
+      -- mise_à_jour_déléguée: vrai }
+  assertion déléguée_2026.déclarant_gestionnaire
+  assertion déléguée_2026.déclaration_due
+  définition avant égal à résultat de Déclaration avec
+    { -- date_appréciation: |2022-12-31|
+      -- propriétaire_de_locaux_d_habitation: vrai
+      -- déclaration_antérieure: faux
+      -- changement_depuis_dernière_déclaration: vrai
+      -- mise_à_jour_déléguée: faux }
+  assertion non avant.déclaration_due
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2_veille contenu Texte
+  résultat v2 contenu Texte
+  résultat v3 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion v1 sous forme Cgi1418_2023_01_01
+  définition v2_veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-15| }).texte
+  assertion v2_veille sous forme Cgi1418_2023_01_01
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte
+  assertion v2 sous forme Cgi1418_2025_02_16
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-02-21| }).texte
+  assertion v3 sous forme Cgi1418_2026_02_21
+```
