@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III](../README.md)
 
-143 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+143 articles, 10 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -49,7 +49,7 @@
 - [XXIII : Prélèvement de 50 % sur certains profits immobiliers réalisés par les personnes physiques ou sociétés n'ayant pas d'établissement en France.](xxiii/README.md): 1 article
 - [XXIII bis : Imposition des plus-values réalisées par les personnes physiques ou sociétés qui ne sont pas fiscalement domiciliées en France](xxiii_bis/README.md): 3 articles
 - [XXVI : Prélèvements sur les plus-values prévues à l'article 244 bis](xxvi/README.md): 1 article
-- [XXVII : Crédit d'impôt pour dépenses de recherche effectuées par les entreprises industrielles et commerciales ou agricoles](xxvii/README.md): 2 articles
+- [XXVII : Crédit d'impôt pour dépenses de recherche effectuées par les entreprises industrielles et commerciales ou agricoles](xxvii/README.md): 2 articles, 1 in Catala
 - [XXVIII : Crédit d'impôt pour dépenses de formation.](xxviii/README.md): 1 article
 - [XXX : Crédit d'impôt pour certains investissements réalisés et exploités en Corse](xxx/README.md): 1 article
 - [XXXI : Crédit d'impôt famille](xxxi/README.md): 1 article
