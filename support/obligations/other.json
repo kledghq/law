@@ -117,7 +117,10 @@
         ],
         "note": "Payments to non-residents are withheld at a provisional rate of lib/dividends/law-missing.ts or at a treaty rate typed by the user and carried to the 2777 (tests dividends.test.ts). Missing: the CGI 187 rates from @kledg/law, the 75 % rate for non-cooperative States, forms 5000 and 5001, IFU boxes for non-residents."
       },
-      "law": [],
+      "law": [
+        "nonResidentDividendWithholding",
+        "nonResidentWithholdingRate"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
     {
@@ -504,7 +507,10 @@
         "where": [],
         "note": "Kledg records the supplier's country but neither computes the withholding nor produces the 2494."
       },
-      "law": [],
+      "law": [
+        "nonResidentFeeWithholding",
+        "nonResidentWithholdingPayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
     {
@@ -857,7 +863,10 @@
         "where": [],
         "note": "Not in Kledg (OTH-182B covers fees and royalties of CGI 182 B, not this one)."
       },
-      "law": [],
+      "law": [
+        "nonResidentArtistWithholding",
+        "nonResidentWithholdingPayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
     {

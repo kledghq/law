@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1024 rules: 795 call `@kledg/law`.**
+**1029 rules: 795 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -30,8 +30,8 @@ fails when a `calls` row's file no longer imports the function named.
 | [Forms](#forms) | 87 | 6 | 4 | 2 | 10 | 4 | 113 |
 | [Company law](#company-law) | 103 | 3 | 2 | 0 | 5 | 3 | 116 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
-| [Other](#other) | 17 | 0 | 3 | 0 | 10 | 4 | 34 |
-| **Total** | **795** | **14** | **43** | **3** | **117** | **52** | **1024** |
+| [Other](#other) | 17 | 0 | 8 | 0 | 10 | 4 | 39 |
+| **Total** | **795** | **14** | **48** | **3** | **117** | **52** | **1029** |
 
 ## Differences from the text
 
@@ -1122,3 +1122,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | OTH-32 | `lib/accounting/database-guard.ts:11` `parseDatabaseGuard` | Droit de communication: 10 000 € per request unanswered, and for documents not kept or destroyed early | CGI art. 1734 (not cited) | api-unused | `communicationRefusalFine` | OTH-RIGHT-OF-COMMUNICATION and ACC-RETENTION; LPF L81 and L85 give the right itself, with no value to compute (not-suited) |
 | OTH-33 | `lib/deadlines/rules.ts:104` `RULES` | Returns filed electronically: IS, VAT until 2026, DEB, CVAE, 2777, 2069-RCI, taxe sur les salaires | CGI art. 1649 quater B quater (not cited) | api-unused | `electronicFilingRequired` | OTH-E-FILING; the surcharge for another means is electronicFilingSurcharge (CGI 1738) |
 | OTH-34 | `lib/corporate-tax/acomptes.ts:30` `AcompteReference` | Taxes paid by télérèglement: IS, taxe sur les salaires, CVAE, 2777 levies, CFE of large companies, VAT until 2026 | CGI art. 1681 septies, 1695 quater (not cited) | api-unused | `electronicPaymentRequired` | OTH-E-PAYMENT; VAT from 2027 is in the CIBS (L171-1), not written: the function says not applicable for VAT then |
+| OTH-035 | `lib/invoices/post-invoice.service.ts:230` `postInvoice (supplier of a reverse-charge purchase)` | Withholding at source on fees, royalties and services used in France paid to a supplier without a permanent establishment in France: the IS normal rate (25 %), 15 % for sports, 75 % in a non-cooperative State; base less 10 % for an EU/EEA company; 8 € monthly threshold; due the 15th of the month after the quarter on the 2494-SD | CGI art. 182 B; 1671 A (not cited) | api-unused | `nonResidentFeeWithholding` | Kledg books the purchase of a supplier established abroad (country, reverseCharge FOREIGN_SERVICES) but never withholds; nonResidentFeeWithholding (modules Cgi_182_b, Cgi_1671_a) gives scope, base, rate, amount, threshold and due date; the treaty exemption stays with the caller (OTH-182B) |
+| OTH-036 | `lib/simple/foreign-suppliers.ts:32` `foreignSupplierOf` | Withholding at source of CGI 182 B on services and software licences (royalties, I, b) paid by bank to a supplier established outside France | CGI art. 182 B; 1671 A (not cited) | api-unused | `nonResidentFeeWithholding` | simple mode recognises foreign suppliers (Microsoft, Adobe, OpenAI...) only for VAT; nonResidentFeeWithholding says whether the payment is in scope (kind services or royalties) and what to withhold unless a treaty sets it aside |
+| OTH-037 | `lib/invoices/post-invoice.service.ts:230` `postInvoice (supplier of a reverse-charge purchase)` | Withholding at source of 15 % (75 % in a non-cooperative State) on sums paid for artistic performances supplied or used in France to a person without a permanent installation in France, after a 10 % allowance | CGI art. 182 A bis; 1671 A (not cited) | api-unused | `nonResidentArtistWithholding` | not in Kledg; nonResidentArtistWithholding (modules Cgi_182_a_bis, Cgi_1671_a) (OTH-182A-BIS) |
+| OTH-038 | `lib/deadlines/rules.ts:344` `RULES` | Payment and return n° 2494-SD of the withholdings of CGI 182 A bis and 182 B: by the 15th of the month after the calendar quarter of the payment, by transfer to the Treasury from 2026-02-21; none when the month's withholding for a beneficiary does not exceed 8 € | CGI art. 1671 A (not cited) | api-unused | `nonResidentWithholdingPayment` | no 2494 deadline in RULES; nonResidentWithholdingPayment (module Cgi_1671_a) gives the due date per payment |
+| OTH-039 | `lib/dividends/rules.ts:126` `withholdingOn` | Whether the withholding of CGI 119 bis, 2 applies to a dividend paid to a non-resident (beneficial owner from 2025-02-16; foreign funds, advances of 111 a and exempt SCR distributions out; payments in a non-cooperative State in) and its amount at the rate of CGI 187 | CGI art. 119 bis, 2; 187 (not cited) | api-unused | `nonResidentDividendWithholding` | Kledg withholds on every non-resident at the rate of law-missing.ts (FRM-098) and rounds grossCents × rateBp itself; nonResidentDividendWithholding (modules Cgi_119_bis, Cgi_187) gives scope, rate and amount; the treaty rate (rateOverride) stays with the caller |
