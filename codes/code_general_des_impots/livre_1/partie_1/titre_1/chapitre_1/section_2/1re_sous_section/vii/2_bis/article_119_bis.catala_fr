@@ -1,0 +1,635 @@
+> Module Cgi_119_bis
+
+> Usage de Cgi_187
+
+## Code général des impôts, article 119 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 2 bis : Retenue à la source de l'impôt sur le revenu_
+
+**Ce que l'article calcule.** Le champ RetenueSurLesProduitsDistribués
+donne, pour les produits des articles 108 à 117 bis (dividendes et autres
+revenus distribués), s'ils entrent dans le champ de la retenue à la source du
+2 : quand leur bénéficiaire (depuis le 16 février 2025, leur bénéficiaire
+effectif) n'a pas son domicile fiscal ou son siège en France, sauf organisme
+de placement collectif étranger remplissant les conditions du 2, ou quand
+ils sont payés hors de France dans un État ou territoire non coopératif ;
+hors les sommes du premier alinéa du a de l'article 111 et les distributions
+des sociétés de capital-risque remplissant les conditions a, b et c. Il en
+donne le taux, celui de l'article 187 (module Cgi_187), et le montant.
+
+Les faits sont des entrées : que les sommes soient des produits des
+articles 108 à 117 bis, le domicile ou le siège du bénéficiaire et du
+bénéficiaire effectif, l'organisme de placement collectif, l'État ou
+territoire non coopératif au sens de l'article 238-0 A (autre, depuis le
+1er décembre 2018, que ceux du 2° de son 2 bis), les exclusions, et, pour le
+taux, le bénéficiaire, le produit et la preuve du débiteur de l'article
+187. Non écrits ici : le 1 (revenus des obligations et titres des articles
+118, 119, 238 septies B et 1678 bis) et la retenue de l'avant-dernier alinéa
+du 2 au taux du 2° de l'article 219 bis (produits des sociétés des articles
+208, 3° nonies, et 208 C versés à des organismes de placement collectif).
+Lecture retenue : la retenue est le produit du montant brut par le taux,
+arrondi au centime ; quand le taux de l'article 187 n'est pas écrit, la
+règle n'est pas applicable. Avant le 1er janvier 2018, aucune règle :
+TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi119bis_2018_01_01
+  -- Cgi119bis_2018_12_01
+  -- Cgi119bis_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RetenueSurLesProduitsDistribués:
+  # Date du paiement.
+  entrée date_appréciation contenu date
+  # « Les produits visés aux articles 108 à 117 bis ».
+  entrée produits_des_articles_108_à_117_bis contenu booléen
+  # Montant brut des produits.
+  entrée montant_brut contenu argent
+  # Le bénéficiaire n'a pas son domicile fiscal ou son siège en France
+  # (jusqu'au 15 février 2025).
+  entrée bénéficiaire_hors_de_france contenu booléen
+  # Le bénéficiaire effectif n'a pas son domicile fiscal ou son siège en
+  # France (depuis le 16 février 2025).
+  entrée bénéficiaire_effectif_hors_de_france contenu booléen
+  # Organisme de placement collectif constitué sur le fondement d'un droit
+  # étranger remplissant les conditions du 2 (1°, 2° et convention
+  # d'assistance administrative).
+  entrée organisme_de_placement_collectif_étranger contenu booléen
+  # « payés hors de France dans un Etat ou territoire non coopératif ».
+  entrée payé_dans_un_état_non_coopératif contenu booléen
+  # « sommes visées au premier alinéa du a de l'article 111 ».
+  entrée sommes_du_a_de_l_article_111 contenu booléen
+  # Distribution d'une société de capital-risque remplissant les conditions
+  # a, b et c.
+  entrée distribution_de_société_de_capital_risque contenu booléen
+  # Pour le taux de l'article 187.
+  entrée bénéficiaire contenu Cgi_187.Bénéficiaire
+  entrée produit contenu Cgi_187.Produit
+  entrée preuve_du_débiteur contenu booléen
+  interne texte contenu Texte
+  interne hors_de_france contenu booléen
+  interne taux_187 contenu Cgi_187.TauxDeLaRetenue
+  résultat dans_le_champ contenu booléen
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat retenue contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi119bis_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-12-01|
+  conséquence égal à Cgi119bis_2018_12_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi119bis_2025_02_16
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application RetenueSurLesProduitsDistribués:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition dans_le_champ égal à
+    si texte sous forme AucunTexte alors faux
+    sinon (produits_des_articles_108_à_117_bis
+      et ((hors_de_france et non organisme_de_placement_collectif_étranger)
+        ou payé_dans_un_état_non_coopératif)
+      et non sommes_du_a_de_l_article_111
+      et non distribution_de_société_de_capital_risque)
+
+  # « dont le taux est fixé par l'article 187 ».
+  définition taux_187 égal à résultat de Cgi_187.TauxDeLaRetenue avec {
+    -- date_appréciation: date_appréciation
+    -- bénéficiaire: bénéficiaire
+    -- produit: produit
+    -- payé_dans_un_état_non_coopératif: payé_dans_un_état_non_coopératif
+    -- preuve_du_débiteur: preuve_du_débiteur }
+
+  définition applicable égal à
+    si texte sous forme AucunTexte alors faux
+    sinon (si dans_le_champ alors taux_187.applicable sinon vrai)
+
+  définition taux égal à
+    si dans_le_champ et applicable alors taux_187.taux sinon 0 %
+
+  définition retenue égal à montant_brut * taux
+```
+
+### Version du 2018-01-01 au 2018-12-01 | LEGIARTI000036428142
+
+1. Les revenus de capitaux mobiliers entrant dans les prévisions des articles
+118,119,
+
+238 septies B et 1678 bis donnent lieu à l'application d'une retenue à la
+source dont le taux est fixé par le 1 de l'article 187, lorsqu'ils bénéficient
+à des personnes qui ont leur siège en France ou à l'étranger ou qui n'ont pas
+leur domicile fiscal en France.
+
+Toutefois, les produits des titres de créances mentionnés au premier alinéa de
+l'article 124 B sont placés en dehors du champ d'application de la retenue à
+la source. Il en est de même pour la prime de remboursement visée à l'article
+238 septies A.
+
+Les revenus des titres émis à compter du 1er janvier 1987, tels qu'ils sont
+définis aux articles 118,119 et 238 septies B, sont placés hors du champ
+d'application de la retenue à la source.
+
+2. Les produits visés aux articles 108 à 117 bis donnent lieu à l'application
+d'une retenue à la source dont le taux est fixé par l'article 187 lorsqu'ils
+bénéficient à des personnes qui n'ont pas leur domicile fiscal ou leur siège
+en France, autres que des organismes de placement collectif constitués sur le
+fondement d'un droit étranger situés dans un Etat membre de l'Union européenne
+ou dans un autre Etat ou territoire ayant conclu avec la France une convention
+d'assistance administrative en vue de lutter contre la fraude et l'évasion
+fiscales et qui satisfont aux deux conditions suivantes :
+
+1° Lever des capitaux auprès d'un certain nombre d'investisseurs en vue de les
+investir, conformément à une politique d'investissement définie, dans
+l'intérêt de ces investisseurs ;
+
+2° Présenter des caractéristiques similaires à celles d'organismes de
+placement collectif de droit français relevant de la section 1, des
+paragraphes 1,2,3,5 et 6 de la sous-section 2, de la sous-section 3, ou de la
+sous-section 4 de la section 2 du chapitre IV du titre Ier du livre II du code
+monétaire et financier.
+
+Les stipulations de la convention d'assistance administrative mentionnée au
+premier alinéa du présent 2 et leur mise en œuvre doivent effectivement
+permettre à l'administration des impôts d'obtenir des autorités de l'Etat dans
+lequel l'organisme de placement collectif constitué sur le fondement d'un
+droit étranger mentionné au même alinéa est situé les informations nécessaires
+à la vérification du respect par cet organisme des conditions prévues aux 1°
+et 2°.
+
+La retenue à la source s'applique également lorsque ces produits sont payés
+hors de France dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A du présent code.
+
+Toutefois, la retenue à la source ne s'applique pas aux sommes visées au
+premier alinéa du a de l'article 111.
+
+La retenue à la source ne s'applique pas aux distributions des sociétés de
+capital-risque qui fonctionnent dans les conditions prévues à l'article 1er-1
+de la loi n° 85-695 du 11 juillet 1985 modifiée lorsque :
+
+a) la distribution entre dans les prévisions du 5 de l'article 39 terdecies ;
+
+b) le bénéficiaire effectif est une personne morale qui a son siège de
+direction effective dans un Etat ayant conclu avec la France une convention
+fiscale comportant une clause d'assistance administrative pour l'application
+du droit interne ;
+
+c) la distribution est comprise dans des bénéfices déclarés dans cet Etat mais
+bénéficie d'une exonération d'impôt.
+
+Les produits mentionnés au premier alinéa du présent 2 distribués par des
+sociétés mentionnées au 3° nonies de l'article 208, par des sociétés
+mentionnées au I et au premier alinéa du II de l'article 208 C et, pour la
+part des produits distribués à des bénéficiaires autres que des sociétés
+mentionnées au 3° nonies de l'article 208 qui les détiennent dans les
+conditions mentionnées au III bis de l'article 208 C, par des sociétés
+mentionnées au même III bis, ayant leur siège en France, donnent lieu à
+l'application d'une retenue à la source au taux prévu au 2° de l'article 219
+bis lorsqu'ils sont prélevés sur des résultats exonérés en application de
+l'article 208 C ou du 3° nonies de l'article 208 et qu'ils bénéficient à des
+organismes de placement collectif de droit français relevant de la section 1,
+des paragraphes 1,2,3,5 et 6 de la sous-section 2, de la sous-section 3, ou de
+la sous-section 4 de la section 2 du chapitre IV du titre Ier du livre II du
+code monétaire et financier ou à ceux constitués sur le fondement d'un droit
+étranger mentionnés au premier alinéa et satisfaisant aux conditions prévues
+aux 1° et 2° du présent 2.
+
+La retenue à la source mentionnée à l'avant-dernier alinéa du présent 2 n'est
+pas libératoire de l'impôt sur le revenu ou de l'impôt sur les sociétés et ne
+donne lieu ni à restitution ni à imputation.
+
+```catala
+champ d'application RetenueSurLesProduitsDistribués:
+  # « lorsqu'ils bénéficient à des personnes qui n'ont pas leur domicile
+  # fiscal ou leur siège en France ».
+  définition hors_de_france sous condition texte sous forme Cgi119bis_2018_01_01
+  conséquence égal à bénéficiaire_hors_de_france
+```
+
+### Version du 2018-12-01 au 2025-02-16 | LEGIARTI000037526673
+
+1. Les revenus de capitaux mobiliers entrant dans les prévisions des articles
+118,119,
+
+238 septies B et 1678 bis donnent lieu à l'application d'une retenue à la
+source dont le taux est fixé par le 1 de l'article 187, lorsqu'ils bénéficient
+à des personnes qui ont leur siège en France ou à l'étranger ou qui n'ont pas
+leur domicile fiscal en France.
+
+Toutefois, les produits des titres de créances mentionnés au premier alinéa de
+l'article 124 B sont placés en dehors du champ d'application de la retenue à
+la source. Il en est de même pour la prime de remboursement visée à l'article
+238 septies A.
+
+Les revenus des titres émis à compter du 1er janvier 1987, tels qu'ils sont
+définis aux articles 118,119 et 238 septies B, sont placés hors du champ
+d'application de la retenue à la source.
+
+2. Les produits visés aux articles 108 à 117 bis donnent lieu à l'application
+d'une retenue à la source dont le taux est fixé par l'article 187 lorsqu'ils
+bénéficient à des personnes qui n'ont pas leur domicile fiscal ou leur siège
+en France, autres que des organismes de placement collectif constitués sur le
+fondement d'un droit étranger situés dans un Etat membre de l'Union européenne
+ou dans un autre Etat ou territoire ayant conclu avec la France une convention
+d'assistance administrative en vue de lutter contre la fraude et l'évasion
+fiscales et qui satisfont aux deux conditions suivantes :
+
+1° Lever des capitaux auprès d'un certain nombre d'investisseurs en vue de les
+investir, conformément à une politique d'investissement définie, dans
+l'intérêt de ces investisseurs ;
+
+2° Présenter des caractéristiques similaires à celles d'organismes de
+placement collectif de droit français relevant de la section 1, des
+paragraphes 1,2,3,5 et 6 de la sous-section 2, de la sous-section 3, ou de la
+sous-section 4 de la section 2 du chapitre IV du titre Ier du livre II du code
+monétaire et financier.
+
+Les stipulations de la convention d'assistance administrative mentionnée au
+premier alinéa du présent 2 et leur mise en œuvre doivent effectivement
+permettre à l'administration des impôts d'obtenir des autorités de l'Etat dans
+lequel l'organisme de placement collectif constitué sur le fondement d'un
+droit étranger mentionné au même alinéa est situé les informations nécessaires
+à la vérification du respect par cet organisme des conditions prévues aux 1°
+et 2°.
+
+La retenue à la source s'applique également lorsque ces produits sont payés
+hors de France dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A du présent code autre que ceux mentionnés au 2° du 2 bis du même
+article 238-0 A.
+
+Toutefois, la retenue à la source ne s'applique pas aux sommes visées au
+premier alinéa du a de l'article 111.
+
+La retenue à la source ne s'applique pas aux distributions des sociétés de
+capital-risque qui fonctionnent dans les conditions prévues à l'article 1er-1
+de la loi n° 85-695 du 11 juillet 1985 modifiée lorsque :
+
+a) la distribution entre dans les prévisions du 5 de l'article 39 terdecies ;
+
+b) le bénéficiaire effectif est une personne morale qui a son siège de
+direction effective dans un Etat ayant conclu avec la France une convention
+fiscale comportant une clause d'assistance administrative pour l'application
+du droit interne ;
+
+c) la distribution est comprise dans des bénéfices déclarés dans cet Etat mais
+bénéficie d'une exonération d'impôt.
+
+Les produits mentionnés au premier alinéa du présent 2 distribués par des
+sociétés mentionnées au 3° nonies de l'article 208, par des sociétés
+mentionnées au I et au premier alinéa du II de l'article 208 C et, pour la
+part des produits distribués à des bénéficiaires autres que des sociétés
+mentionnées au 3° nonies de l'article 208 qui les détiennent dans les
+conditions mentionnées au III bis de l'article 208 C, par des sociétés
+mentionnées au même III bis, ayant leur siège en France, donnent lieu à
+l'application d'une retenue à la source au taux prévu au 2° de l'article 219
+bis lorsqu'ils sont prélevés sur des résultats exonérés en application de
+l'article 208 C ou du 3° nonies de l'article 208 et qu'ils bénéficient à des
+organismes de placement collectif de droit français relevant de la section 1,
+des paragraphes 1,2,3,5 et 6 de la sous-section 2, de la sous-section 3, ou de
+la sous-section 4 de la section 2 du chapitre IV du titre Ier du livre II du
+code monétaire et financier ou à ceux constitués sur le fondement d'un droit
+étranger mentionnés au premier alinéa et satisfaisant aux conditions prévues
+aux 1° et 2° du présent 2.
+
+La retenue à la source mentionnée à l'avant-dernier alinéa du présent 2 n'est
+pas libératoire de l'impôt sur le revenu ou de l'impôt sur les sociétés et ne
+donne lieu ni à restitution ni à imputation.
+
+```catala
+champ d'application RetenueSurLesProduitsDistribués:
+  # « lorsqu'ils bénéficient à des personnes qui n'ont pas leur domicile
+  # fiscal ou leur siège en France ».
+  définition hors_de_france sous condition texte sous forme Cgi119bis_2018_12_01
+  conséquence égal à bénéficiaire_hors_de_france
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051218411
+
+1. Les revenus de capitaux mobiliers entrant dans les prévisions des articles
+118, 119, 238 septies B et 1678 bis donnent lieu à l'application d'une retenue
+à la source dont le taux est fixé par le 1 de l'article 187, lorsqu'ils
+bénéficient à des personnes qui ont leur siège en France ou à l'étranger ou
+qui n'ont pas leur domicile fiscal en France.
+
+Toutefois, les produits des titres de créances mentionnés au premier alinéa de
+l'article 124 B sont placés en dehors du champ d'application de la retenue à
+la source. Il en est de même pour la prime de remboursement visée à l'article
+238 septies A.
+
+Les revenus des titres émis à compter du 1er janvier 1987, tels qu'ils sont
+définis aux articles 118, 119 et 238 septies B, sont placés hors du champ
+d'application de la retenue à la source.
+
+2. Les produits visés aux articles 108 à 117 bis donnent lieu à l'application
+d'une retenue à la source dont le taux est fixé par l'article 187 lorsque
+leurs bénéficiaires effectifs sont des personnes qui n'ont pas leur domicile
+fiscal ou leur siège en France, autres que des organismes de placement
+collectif constitués sur le fondement d'un droit étranger situés dans un Etat
+membre de l'Union européenne ou dans un autre Etat ou territoire ayant conclu
+avec la France une convention d'assistance administrative en vue de lutter
+contre la fraude et l'évasion fiscales et qui satisfont aux deux conditions
+suivantes :
+
+1° Lever des capitaux auprès d'un certain nombre d'investisseurs en vue de les
+investir, conformément à une politique d'investissement définie, dans
+l'intérêt de ces investisseurs ;
+
+2° Présenter des caractéristiques similaires à celles d'organismes de
+placement collectif de droit français relevant de la section 1, des
+paragraphes 1,2,3,5 et 6 de la sous-section 2, de la sous-section 3, ou de la
+sous-section 4 de la section 2 du chapitre IV du titre Ier du livre II du code
+monétaire et financier.
+
+Les stipulations de la convention d'assistance administrative mentionnée au
+premier alinéa du présent 2 et leur mise en œuvre doivent effectivement
+permettre à l'administration des impôts d'obtenir des autorités de l'Etat dans
+lequel l'organisme de placement collectif constitué sur le fondement d'un
+droit étranger mentionné au même alinéa est situé les informations nécessaires
+à la vérification du respect par cet organisme des conditions prévues aux 1°
+et 2°.
+
+La retenue à la source s'applique également lorsque ces produits sont payés
+hors de France dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A du présent code autre que ceux mentionnés au 2° du 2 bis du même
+article 238-0 A.
+
+Toutefois, la retenue à la source ne s'applique pas aux sommes visées au
+premier alinéa du a de l'article 111.
+
+La retenue à la source ne s'applique pas aux distributions des sociétés de
+capital-risque qui fonctionnent dans les conditions prévues à l'article 1er-1
+de la loi n° 85-695 du 11 juillet 1985 modifiée lorsque :
+
+a) la distribution entre dans les prévisions du 5 de l'article 39 terdecies ;
+
+b) le bénéficiaire effectif est une personne morale qui a son siège de
+direction effective dans un Etat ayant conclu avec la France une convention
+fiscale comportant une clause d'assistance administrative pour l'application
+du droit interne ;
+
+c) la distribution est comprise dans des bénéfices déclarés dans cet Etat mais
+bénéficie d'une exonération d'impôt.
+
+Les produits mentionnés au premier alinéa du présent 2 distribués par des
+sociétés mentionnées au 3° nonies de l'article 208, par des sociétés
+mentionnées au I et au premier alinéa du II de l'article 208 C et, pour la
+part des produits distribués à des bénéficiaires autres que des sociétés
+mentionnées au 3° nonies de l'article 208 qui les détiennent dans les
+conditions mentionnées au III bis de l'article 208 C, par des sociétés
+mentionnées au même III bis, ayant leur siège en France, donnent lieu à
+l'application d'une retenue à la source au taux prévu au 2° de l'article 219
+bis lorsqu'ils sont prélevés sur des résultats exonérés en application de
+l'article 208 C ou du 3° nonies de l'article 208 et qu'ils bénéficient à des
+organismes de placement collectif de droit français relevant de la section 1,
+des paragraphes 1,2,3,5 et 6 de la sous-section 2, de la sous-section 3, ou de
+la sous-section 4 de la section 2 du chapitre IV du titre Ier du livre II du
+code monétaire et financier ou à ceux constitués sur le fondement d'un droit
+étranger mentionnés au premier alinéa et satisfaisant aux conditions prévues
+aux 1° et 2° du présent 2.
+
+La retenue à la source mentionnée à l'avant-dernier alinéa du présent 2 n'est
+pas libératoire de l'impôt sur le revenu ou de l'impôt sur les sociétés et ne
+donne lieu ni à restitution ni à imputation.
+
+```catala
+champ d'application RetenueSurLesProduitsDistribués:
+  # « lorsque leurs bénéficiaires effectifs sont des personnes qui n'ont pas
+  # leur domicile fiscal ou leur siège en France ».
+  définition hors_de_france sous condition texte sous forme Cgi119bis_2025_02_16
+  conséquence égal à bénéficiaire_effectif_hors_de_france
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRetenue:
+  résultat avant contenu RetenueSurLesProduitsDistribués
+  résultat pp_2018 contenu RetenueSurLesProduitsDistribués
+  résultat effectif_veille contenu RetenueSurLesProduitsDistribués
+  résultat effectif_jour contenu RetenueSurLesProduitsDistribués
+  résultat relais_jour contenu RetenueSurLesProduitsDistribués
+  résultat pm_2022 contenu RetenueSurLesProduitsDistribués
+  résultat pm_2023 contenu RetenueSurLesProduitsDistribués
+  résultat residents contenu RetenueSurLesProduitsDistribués
+  résultat etnc contenu RetenueSurLesProduitsDistribués
+  résultat opc contenu RetenueSurLesProduitsDistribués
+  résultat avance contenu RetenueSurLesProduitsDistribués
+  résultat scr contenu RetenueSurLesProduitsDistribués
+  résultat autre_somme contenu RetenueSurLesProduitsDistribués
+  résultat grand contenu RetenueSurLesProduitsDistribués
+
+champ d'application TestRetenue:
+  définition avant égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2017-12-31|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition pp_2018 égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2018-01-01|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition effectif_veille égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2025-02-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: faux
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition effectif_jour égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2025-02-16|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: faux
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition relais_jour égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2025-02-16|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: faux
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition pm_2022 égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2022-12-31|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition pm_2023 égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2023-01-01|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition residents égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: faux
+    -- bénéficiaire_effectif_hors_de_france: faux
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition etnc égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: faux
+    -- bénéficiaire_effectif_hors_de_france: faux
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: vrai
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition opc égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: vrai
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition avance égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: vrai
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition scr égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: vrai
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition autre_somme égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: faux -- montant_brut: 1 000 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  définition grand égal à résultat de RetenueSurLesProduitsDistribués avec {
+    -- date_appréciation: |2026-06-15|
+    -- produits_des_articles_108_à_117_bis: vrai -- montant_brut: 25 000 000,02 €
+    -- bénéficiaire_hors_de_france: vrai
+    -- bénéficiaire_effectif_hors_de_france: vrai
+    -- organisme_de_placement_collectif_étranger: faux
+    -- payé_dans_un_état_non_coopératif: faux
+    -- sommes_du_a_de_l_article_111: faux
+    -- distribution_de_société_de_capital_risque: faux
+    -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+    -- produit: Cgi_187.Produit.AutresRevenus -- preuve_du_débiteur: faux }
+  assertion non avant.applicable et non avant.dans_le_champ
+  assertion avant.retenue = 0 €
+  assertion pp_2018.dans_le_champ et pp_2018.taux = 12,8 %
+  assertion pp_2018.retenue = 128 €
+  # Le bénéficiaire effectif compte à compter du 16 février 2025.
+  assertion non effectif_veille.dans_le_champ et effectif_veille.retenue = 0 €
+  assertion effectif_jour.dans_le_champ et effectif_jour.retenue = 128 €
+  assertion non relais_jour.dans_le_champ
+  # Le taux de l'article 219 n'est écrit qu'à compter de 2023.
+  assertion pm_2022.dans_le_champ et non pm_2022.applicable
+  assertion pm_2022.retenue = 0 €
+  assertion pm_2023.applicable et pm_2023.taux = 25 %
+  assertion pm_2023.retenue = 250 €
+  assertion non residents.dans_le_champ et residents.applicable
+  assertion etnc.dans_le_champ et etnc.taux = 75 % et etnc.retenue = 750 €
+  assertion non opc.dans_le_champ et non avance.dans_le_champ
+  assertion non scr.dans_le_champ et non autre_somme.dans_le_champ
+  # Montant au-delà de 2^31 centimes.
+  assertion grand.retenue = 6 250 000,01 €
+```
