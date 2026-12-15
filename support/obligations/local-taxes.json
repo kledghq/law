@@ -235,7 +235,10 @@
         "where": [],
         "note": "Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar."
       },
-      "law": [],
+      "law": [
+        "propertyTaxLiability",
+        "rollTaxLatePayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
@@ -256,7 +259,10 @@
         "where": [],
         "note": "Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline."
       },
-      "law": [],
+      "law": [
+        "housingOccupancyDeclaration",
+        "housingOccupancyFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
@@ -278,7 +284,9 @@
         "where": [],
         "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C)."
       },
-      "law": [],
+      "law": [
+        "idfOfficeTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
@@ -366,7 +374,10 @@
         "where": [],
         "note": "Not tracked."
       },
-      "law": [],
+      "law": [
+        "secondHomeTaxScope",
+        "rollTaxLatePayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
@@ -388,7 +399,10 @@
         "where": [],
         "note": "Not tracked; it follows the occupation declared on GMBI (LOC-GMBI)."
       },
-      "law": [],
+      "law": [
+        "vacantDwellingTax",
+        "rollTaxLatePayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
@@ -411,7 +425,10 @@
         "where": [],
         "note": "Not in Kledg."
       },
-      "law": [],
+      "law": [
+        "propertyChangeDeclaration",
+        "propertyDeclarationFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
