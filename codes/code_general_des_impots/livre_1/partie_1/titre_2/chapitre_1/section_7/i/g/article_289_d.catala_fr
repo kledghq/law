@@ -1,0 +1,121 @@
+> Module Cgi_289_d
+
+## Code général des impôts, article 289 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; G : Demande de remboursement de la taxe sur la valeur ajoutée supportée dans un autre Etat membre_
+
+**Remboursement de la taxe supportée dans un autre État membre.** Le champ
+Demande dit si un assujetti peut demander le remboursement de la TVA
+supportée dans un autre État membre selon la directive 2008/9/CE : s'il est
+établi en France, par une demande souscrite par voie électronique sur le
+portail mis à sa disposition. Les délais et modalités sont réglementaires :
+l'État membre du remboursement les fixe (pour la France, annexe II,
+articles 242-0 M et suivants, qui transposent la même directive).
+
+Lectures retenues. La date d'appréciation est celle de la demande.
+L'ordonnance n° 2025-1247 du 17 décembre 2025 abroge l'article au
+1er janvier 2027, mais son article 15 le maintient en vigueur jusqu'à sa
+reprise par les mesures réglementaires que prévoit l'article L. 216-14 du
+code des impositions sur les biens et services : LEGI ne lui donne pas de
+date de fin, et la version reste tenue après le 1er janvier 2027.
+
+Versions tenues : du 1er janvier 2010 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi289d_2010_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Demande:
+  # Date de la demande.
+  entrée date_appréciation contenu date
+  # Siège de l'activité ou établissement stable en France.
+  entrée établi_en_france contenu booléen
+  interne texte contenu Texte
+  résultat peut_demander contenu booléen
+  résultat par_le_portail contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi289d_2010_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-01-01 au 2222-02-22 | LEGIARTI000021642663
+
+Les assujettis établis en France peuvent demander le remboursement de la taxe
+sur la valeur ajoutée supportée dans un autre Etat membre dans les conditions
+prévues par la directive 2008/9/CE du Conseil, du 12 février 2008, définissant
+les modalités du remboursement de la taxe sur la valeur ajoutée, prévu par la
+directive 2006/112/CE, en faveur des assujettis qui ne sont pas établis dans
+l'Etat membre du remboursement, mais dans un autre Etat membre, en adressant
+leurs demandes de remboursement souscrites par voie électronique au moyen du
+portail mis à leur disposition et selon les modalités et dans les délais fixés
+par voie réglementaire.
+
+```catala
+champ d'application Demande:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Les assujettis établis en France peuvent demander le remboursement
+  # de la taxe sur la valeur ajoutée supportée dans un autre Etat membre
+  # [...] en adressant leurs demandes de remboursement souscrites par voie
+  # électronique au moyen du portail mis à leur disposition ».
+  définition peut_demander égal à
+    non (texte sous forme AucunTexte) et établi_en_france
+  définition par_le_portail égal à peut_demander
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDemande:
+  résultat avant contenu Demande
+  résultat établi contenu Demande
+  résultat non_établi contenu Demande
+  résultat après_2027 contenu Demande
+
+champ d'application TestDemande:
+  définition avant égal à résultat de Demande avec {
+    -- date_appréciation: |2009-12-31| -- établi_en_france: vrai }
+  définition établi égal à résultat de Demande avec {
+    -- date_appréciation: |2010-01-01| -- établi_en_france: vrai }
+  définition non_établi égal à résultat de Demande avec {
+    -- date_appréciation: |2026-09-30| -- établi_en_france: faux }
+  définition après_2027 égal à résultat de Demande avec {
+    -- date_appréciation: |2027-01-01| -- établi_en_france: vrai }
+  assertion non avant.peut_demander
+  assertion établi.peut_demander
+  assertion établi.par_le_portail
+  assertion non non_établi.peut_demander
+  assertion après_2027.peut_demander
+```

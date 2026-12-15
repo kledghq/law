@@ -1,0 +1,623 @@
+> Module Cgi_289_b
+
+## Code général des impôts, article 289 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; E : Etat récapitulatif des clients_
+
+**États récapitulatifs des clients (échanges intra-européens).** Le champ
+ÉtatRécapitulatif dit, pour une opération d'un assujetti :
+
+- quel état elle met à sa charge (I) : l'état des livraisons de biens pour
+  une livraison exonérée du I de l'article 262 ter ou des biens destinés à
+  un client dans le régime des stocks sous contrat de dépôt (III bis de
+  l'article 256) ; l'état des prestations de services pour un service dont
+  le preneur est redevable de la taxe dans un autre État membre (article 196
+  de la directive 2006/112/CE) ; aucun pour une autre opération, ni pour un
+  assujetti qui n'est pas identifié à la TVA ;
+- le mois au titre duquel le montant est déclaré : celui où la taxe est
+  devenue exigible dans l'autre État membre (II, 3° ; III, 3°), ou, pour une
+  régularisation de l'article 272, celui où elle est notifiée au client
+  (II, 5° ; III, 4°) ;
+- si l'état peut être souscrit sur papier (IV, A, second alinéa) : en 2022
+  l'état des livraisons de biens d'un assujetti en franchise de l'article
+  293 B ; à compter de 2023 l'état des prestations de services, en franchise
+  de l'article 293 B, et à compter de 2025 aussi de l'article 293 B bis ;
+- jusqu'à quand les documents de l'état des livraisons de biens sont
+  conservés : six ans à compter de la date de l'opération (IV, B).
+
+Lectures retenues. La date d'appréciation est la date de l'opération. Le
+délai de dépôt est fixé par décret (annexe III, articles 96 K et 96 N) : il
+n'est pas ici. Le délai de six ans court du jour de l'opération et expire
+le même jour six ans plus tard (le 28 février pour un 29 février). La
+qualification de l'opération (exonération, régime des stocks sous contrat
+de dépôt, redevable de la taxe dans l'autre État) et la date d'exigibilité
+dans l'autre État membre sont des entrées. Le contenu des états (numéros
+d'identification, montants par client) est laissé à l'appelant.
+
+L'ordonnance n° 2025-1247 du 17 décembre 2025 abroge l'article au
+1er janvier 2027, mais son article 15 le maintient en vigueur jusqu'à sa
+reprise par les mesures réglementaires que prévoit l'article L. 216-46 du
+code des impositions sur les biens et services : LEGI ne lui donne pas de
+date de fin, et la dernière version reste tenue après le 1er janvier 2027.
+
+Versions tenues : du 1er janvier 2022 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi289b_2022_01_01
+  -- Cgi289b_2023_01_01
+  -- Cgi289b_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Opération:
+  # Livraison de biens exonérée en application du I de l'article 262 ter.
+  -- LivraisonIntracommunautaireExonérée
+  # Biens destinés à un client dans les conditions du III bis de l'article
+  # 256 (stocks sous contrat de dépôt).
+  -- BiensSousContratDeDépôt
+  # Prestation de services dont le preneur est redevable de la taxe dans un
+  # autre État membre (article 196 de la directive 2006/112/CE).
+  -- PrestationTaxéeChezLePreneur
+  -- AutreOpération
+
+déclaration énumération État:
+  -- AucunÉtat
+  -- ÉtatDesLivraisonsDeBiens
+  -- ÉtatDesPrestationsDeServices
+
+déclaration énumération Montant:
+  # Montant de l'opération : déclaré au titre du mois où la taxe est
+  # devenue exigible dans l'autre État membre.
+  -- MontantDeLOpération
+  # Régularisation de l'article 272 : déclarée au titre du mois où elle est
+  # notifiée au client.
+  -- Régularisation
+
+déclaration champ d'application ÉtatRécapitulatif:
+  # Date de l'opération.
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  # L'assujetti est identifié à la taxe sur la valeur ajoutée.
+  entrée identifié contenu booléen
+  # Régime de franchise de l'article 293 B, de l'article 293 B bis.
+  entrée franchise_293_b contenu booléen
+  entrée franchise_293_b_bis contenu booléen
+  entrée montant contenu Montant
+  # Date à laquelle la taxe est devenue exigible dans l'autre État membre,
+  # ou date de la notification de la régularisation.
+  entrée date_du_mois_déclaré contenu date
+  interne texte contenu Texte
+  résultat état_à_déposer contenu État
+  résultat mois_déclaré contenu date
+  résultat papier_admis contenu booléen
+  # Conservation des documents de l'état des livraisons de biens (IV, B) ;
+  # Absent pour un autre état.
+  résultat conservation_jusqu_au contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi289b_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi289b_2023_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi289b_2025_01_01
+
+  exception version_3
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044983758
+
+I.-Tout assujetti identifié à la taxe sur la valeur ajoutée doit déposer, dans
+un délai et selon des modalités fixés par décret, un état récapitulatif des
+clients, avec leur numéro d'identification à la taxe sur la valeur ajoutée,
+auxquels il a livré des biens dans les conditions prévues au I de l'article
+262 ter ou auxquels des biens sont destinés dans les conditions prévues au III
+bis de l'article 256 et un état récapitulatif des clients auxquels il a fourni
+des services pour lesquels le preneur est redevable de la taxe dans un autre
+Etat membre de l'Union européenne en application de l'article 196 de la
+directive 2006/112/ CE du Conseil, du 28 novembre 2006, relative au système
+commun de taxe sur la valeur ajoutée.
+
+II.-Dans l'état récapitulatif relatif aux livraisons de biens doivent figurer
+:
+
+1° Le numéro d'identification sous lequel l'assujetti a effectué ces
+livraisons de biens.
+
+2° Le numéro par lequel chaque client est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre où les biens lui ont été livrés.
+
+3° Pour chaque acquéreur, le montant total des livraisons de biens effectuées
+par l'assujetti. Ces montants sont déclarés au titre du mois au cours duquel
+la taxe est devenue exigible dans l'autre Etat membre conformément au 1 de
+l'article 69 de la directive 2006/112/ CE du Conseil, du 28 novembre 2006.
+
+4° Pour les livraisons de biens exonérées en vertu du 2° du I de l'article 262
+ter, le numéro par lequel l'assujetti est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre d'arrivée de l'expédition ou du transport ainsi que
+la valeur du bien, déterminée dans les conditions fixées au c du I de
+l'article 266.
+
+5° Le montant des régularisations effectuées en application du I de l'article
+272. Ces montants sont déclarés au titre du mois au cours duquel la
+régularisation est notifiée à l'acquéreur.
+
+6° Le numéro par lequel le client auquel sont destinés les biens est identifié
+à la taxe sur la valeur ajoutée dans l'Etat membre où les biens sont expédiés
+ou transportés dans les conditions prévues au III bis de l'article 256 ainsi
+que tout changement concernant les informations fournies.
+
+III.-Dans l'état récapitulatif relatif aux prestations de services doivent
+figurer :
+
+1° Le numéro d'identification sous lequel l'assujetti a effectué ces
+prestations de services ;
+
+2° Le numéro par lequel chaque client est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre où les services lui ont été fournis ;
+
+3° Pour chaque preneur, le montant total des prestations de services
+effectuées par l'assujetti. Ces montants sont déclarés au titre du mois au
+cours duquel la taxe est devenue exigible dans l'autre Etat membre ;
+
+4° Le montant des régularisations effectuées en application du 1 de l'article
+272. Ces montants sont déclarés au titre du mois au cours duquel la
+régularisation est notifiée au preneur.
+
+IV.-A.-L'état récapitulatif mentionné au II est transmis par voie
+électronique.
+
+Les assujettis bénéficiant du régime de franchise prévu à l'article 293 B
+peuvent souscrire l'état récapitulatif mentionné au II du présent article au
+moyen d'un formulaire sur papier conforme au modèle établi par
+l'administration des douanes.
+
+B.-Les documents nécessaires à l'établissement de l'état récapitulatif
+mentionné au même II doivent être conservés par les assujettis pendant un
+délai de six ans à compter de la date de l'opération ayant donné lieu à cet
+état.
+
+```catala
+champ d'application ÉtatRécapitulatif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « Tout assujetti identifié à la taxe sur la valeur ajoutée doit
+  # déposer [...] un état récapitulatif des clients [...] auxquels il a livré
+  # des biens dans les conditions prévues au I de l'article 262 ter ou
+  # auxquels des biens sont destinés dans les conditions prévues au III bis
+  # de l'article 256 et un état récapitulatif des clients auxquels il a
+  # fourni des services pour lesquels le preneur est redevable de la taxe
+  # dans un autre Etat membre ».
+  définition état_à_déposer égal à
+    si texte sous forme AucunTexte ou non identifié alors AucunÉtat
+    sinon
+      selon opération sous forme
+      -- LivraisonIntracommunautaireExonérée: ÉtatDesLivraisonsDeBiens
+      -- BiensSousContratDeDépôt: ÉtatDesLivraisonsDeBiens
+      -- PrestationTaxéeChezLePreneur: ÉtatDesPrestationsDeServices
+      -- AutreOpération: AucunÉtat
+
+  # II, 3° et 5° ; III, 3° et 4° : « au titre du mois au cours duquel la
+  # taxe est devenue exigible dans l'autre Etat membre » ; « au titre du
+  # mois au cours duquel la régularisation est notifiée ».
+  définition mois_déclaré égal à
+    Date.premier_jour_du_mois de date_du_mois_déclaré
+
+  # IV, B : « conservés [...] pendant un délai de six ans à compter de la
+  # date de l'opération ».
+  définition conservation_jusqu_au égal à
+    si état_à_déposer sous forme ÉtatDesLivraisonsDeBiens alors
+      Présent contenu (Date.ajout_arrondi_inférieur de date_appréciation, 6 an)
+    sinon Absent
+```
+
+```catala
+champ d'application ÉtatRécapitulatif:
+  # IV, A : « Les assujettis bénéficiant du régime de franchise prévu à
+  # l'article 293 B peuvent souscrire l'état récapitulatif mentionné au II
+  # [...] au moyen d'un formulaire sur papier ».
+  définition papier_admis
+    sous condition texte sous forme Cgi289b_2022_01_01
+  conséquence égal à
+    franchise_293_b et état_à_déposer sous forme ÉtatDesLivraisonsDeBiens
+```
+
+### Version du 2023-01-01 au 2025-01-01 | LEGIARTI000046872977
+
+I.-Tout assujetti identifié à la taxe sur la valeur ajoutée doit déposer, dans
+un délai et selon des modalités fixés par décret, un état récapitulatif des
+clients, avec leur numéro d'identification à la taxe sur la valeur ajoutée,
+auxquels il a livré des biens dans les conditions prévues au I de l'article
+262 ter ou auxquels des biens sont destinés dans les conditions prévues au III
+bis de l'article 256 et un état récapitulatif des clients auxquels il a fourni
+des services pour lesquels le preneur est redevable de la taxe dans un autre
+Etat membre de l'Union européenne en application de l'article 196 de la
+directive 2006/112/ CE du Conseil, du 28 novembre 2006, relative au système
+commun de taxe sur la valeur ajoutée.
+
+II.-Dans l'état récapitulatif relatif aux livraisons de biens doivent figurer
+:
+
+1° Le numéro d'identification sous lequel l'assujetti a effectué ces
+livraisons de biens.
+
+2° Le numéro par lequel chaque client est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre où les biens lui ont été livrés.
+
+3° Pour chaque acquéreur, le montant total des livraisons de biens effectuées
+par l'assujetti. Ces montants sont déclarés au titre du mois au cours duquel
+la taxe est devenue exigible dans l'autre Etat membre conformément au 1 de
+l'article 69 de la directive 2006/112/ CE du Conseil, du 28 novembre 2006.
+
+4° Pour les livraisons de biens exonérées en vertu du 2° du I de l'article 262
+ter, le numéro par lequel l'assujetti est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre d'arrivée de l'expédition ou du transport ainsi que
+la valeur du bien, déterminée dans les conditions fixées au c du I de
+l'article 266.
+
+5° Le montant des régularisations effectuées en application du I de l'article
+272. Ces montants sont déclarés au titre du mois au cours duquel la
+régularisation est notifiée à l'acquéreur.
+
+6° Le numéro par lequel le client auquel sont destinés les biens est identifié
+à la taxe sur la valeur ajoutée dans l'Etat membre où les biens sont expédiés
+ou transportés dans les conditions prévues au III bis de l'article 256 ainsi
+que tout changement concernant les informations fournies.
+
+III.-Dans l'état récapitulatif relatif aux prestations de services doivent
+figurer :
+
+1° Le numéro d'identification sous lequel l'assujetti a effectué ces
+prestations de services ;
+
+2° Le numéro par lequel chaque client est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre où les services lui ont été fournis ;
+
+3° Pour chaque preneur, le montant total des prestations de services
+effectuées par l'assujetti. Ces montants sont déclarés au titre du mois au
+cours duquel la taxe est devenue exigible dans l'autre Etat membre ;
+
+4° Le montant des régularisations effectuées en application du 1 de l'article
+272. Ces montants sont déclarés au titre du mois au cours duquel la
+régularisation est notifiée au preneur.
+
+IV.-A.-Les états récapitulatifs mentionnés aux II et III du présent article
+sont transmis par voie électronique.
+
+Les assujettis bénéficiant du régime de franchise prévu à l'article 293 B
+peuvent souscrire l'état récapitulatif mentionné au III du présent article au
+moyen d'un formulaire sur papier conforme au modèle établi par
+l'administration des douanes.
+
+B.-Les documents nécessaires à l'établissement de l'état récapitulatif
+mentionné au même II doivent être conservés par les assujettis pendant un
+délai de six ans à compter de la date de l'opération ayant donné lieu à cet
+état.
+
+```catala
+champ d'application ÉtatRécapitulatif:
+  # IV, A : « Les assujettis bénéficiant du régime de franchise prévu à
+  # l'article 293 B peuvent souscrire l'état récapitulatif mentionné au III
+  # [...] au moyen d'un formulaire sur papier ».
+  définition papier_admis
+    sous condition texte sous forme Cgi289b_2023_01_01
+  conséquence égal à
+    franchise_293_b et état_à_déposer sous forme ÉtatDesPrestationsDeServices
+```
+
+### Version du 2025-01-01 au 2222-02-22 | LEGIARTI000048826837
+
+I.-Tout assujetti identifié à la taxe sur la valeur ajoutée doit déposer, dans
+un délai et selon des modalités fixés par décret, un état récapitulatif des
+clients, avec leur numéro d'identification à la taxe sur la valeur ajoutée,
+auxquels il a livré des biens dans les conditions prévues au I de l'article
+262 ter ou auxquels des biens sont destinés dans les conditions prévues au III
+bis de l'article 256 et un état récapitulatif des clients auxquels il a fourni
+des services pour lesquels le preneur est redevable de la taxe dans un autre
+Etat membre de l'Union européenne en application de l'article 196 de la
+directive 2006/112/ CE du Conseil, du 28 novembre 2006, relative au système
+commun de taxe sur la valeur ajoutée.
+
+II.-Dans l'état récapitulatif relatif aux livraisons de biens doivent figurer
+:
+
+1° Le numéro d'identification sous lequel l'assujetti a effectué ces
+livraisons de biens.
+
+2° Le numéro par lequel chaque client est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre où les biens lui ont été livrés.
+
+3° Pour chaque acquéreur, le montant total des livraisons de biens effectuées
+par l'assujetti. Ces montants sont déclarés au titre du mois au cours duquel
+la taxe est devenue exigible dans l'autre Etat membre conformément au 1 de
+l'article 69 de la directive 2006/112/ CE du Conseil, du 28 novembre 2006.
+
+4° Pour les livraisons de biens exonérées en vertu du 2° du I de l'article 262
+ter, le numéro par lequel l'assujetti est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre d'arrivée de l'expédition ou du transport ainsi que
+la valeur du bien, déterminée dans les conditions fixées au c du I de
+l'article 266.
+
+5° Le montant des régularisations effectuées en application du I de l'article
+272. Ces montants sont déclarés au titre du mois au cours duquel la
+régularisation est notifiée à l'acquéreur.
+
+6° Le numéro par lequel le client auquel sont destinés les biens est identifié
+à la taxe sur la valeur ajoutée dans l'Etat membre où les biens sont expédiés
+ou transportés dans les conditions prévues au III bis de l'article 256 ainsi
+que tout changement concernant les informations fournies.
+
+III.-Dans l'état récapitulatif relatif aux prestations de services doivent
+figurer :
+
+1° Le numéro d'identification sous lequel l'assujetti a effectué ces
+prestations de services ;
+
+2° Le numéro par lequel chaque client est identifié à la taxe sur la valeur
+ajoutée dans l'Etat membre où les services lui ont été fournis ;
+
+3° Pour chaque preneur, le montant total des prestations de services
+effectuées par l'assujetti. Ces montants sont déclarés au titre du mois au
+cours duquel la taxe est devenue exigible dans l'autre Etat membre ;
+
+4° Le montant des régularisations effectuées en application du 1 de l'article
+272. Ces montants sont déclarés au titre du mois au cours duquel la
+régularisation est notifiée au preneur.
+
+IV.-A.-Les états récapitulatifs mentionnés aux II et III du présent article
+sont transmis par voie électronique.
+
+Les assujettis bénéficiant du régime de franchise prévu aux articles 293 B et
+293 B bis peuvent souscrire l'état récapitulatif mentionné au III du présent
+article au moyen d'un formulaire sur papier conforme au modèle établi par
+l'administration des douanes.
+
+B.-Les documents nécessaires à l'établissement de l'état récapitulatif
+mentionné au même II doivent être conservés par les assujettis pendant un
+délai de six ans à compter de la date de l'opération ayant donné lieu à cet
+état.
+
+```catala
+champ d'application ÉtatRécapitulatif:
+  # IV, A : « Les assujettis bénéficiant du régime de franchise prévu aux
+  # articles 293 B et 293 B bis peuvent souscrire l'état récapitulatif
+  # mentionné au III ».
+  définition papier_admis
+    sous condition texte sous forme Cgi289b_2025_01_01
+  conséquence égal à
+    (franchise_293_b ou franchise_293_b_bis)
+    et état_à_déposer sous forme ÉtatDesPrestationsDeServices
+
+  définition papier_admis
+    sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestÉtats:
+  résultat avant contenu ÉtatRécapitulatif
+  résultat livraison contenu ÉtatRécapitulatif
+  résultat dépôt contenu ÉtatRécapitulatif
+  résultat service contenu ÉtatRécapitulatif
+  résultat non_identifié contenu ÉtatRécapitulatif
+  résultat autre contenu ÉtatRécapitulatif
+  résultat régularisation contenu ÉtatRécapitulatif
+  résultat bissextile contenu ÉtatRécapitulatif
+  résultat après_2027 contenu ÉtatRécapitulatif
+
+champ d'application TestÉtats:
+  définition avant égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2021-12-31|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2022-01-15|
+  }
+  définition livraison égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2022-01-01|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2022-02-15|
+  }
+  définition dépôt égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2024-06-10|
+    -- opération: BiensSousContratDeDépôt
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2024-06-10|
+  }
+  définition service égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2026-12-31|
+  }
+  définition non_identifié égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2025-03-03|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: faux
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2025-03-03|
+  }
+  définition autre égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2025-03-03|
+    -- opération: AutreOpération
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2025-03-03|
+  }
+  définition régularisation égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2023-05-20|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: Régularisation
+    -- date_du_mois_déclaré: |2023-09-12|
+  }
+  définition bissextile égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2024-02-29|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2024-03-15|
+  }
+  définition après_2027 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2027-01-01|
+  }
+  assertion avant.état_à_déposer sous forme AucunÉtat
+  assertion avant.conservation_jusqu_au sous forme Absent
+  assertion livraison.état_à_déposer sous forme ÉtatDesLivraisonsDeBiens
+  assertion livraison.mois_déclaré = |2022-02-01|
+  assertion livraison.conservation_jusqu_au = Présent contenu |2028-01-01|
+  assertion dépôt.état_à_déposer sous forme ÉtatDesLivraisonsDeBiens
+  assertion service.état_à_déposer sous forme ÉtatDesPrestationsDeServices
+  assertion service.mois_déclaré = |2026-12-01|
+  assertion service.conservation_jusqu_au sous forme Absent
+  assertion non_identifié.état_à_déposer sous forme AucunÉtat
+  assertion autre.état_à_déposer sous forme AucunÉtat
+  assertion régularisation.mois_déclaré = |2023-09-01|
+  assertion bissextile.conservation_jusqu_au = Présent contenu |2030-02-28|
+  assertion après_2027.état_à_déposer sous forme ÉtatDesPrestationsDeServices
+
+#[test]
+déclaration champ d'application TestPapier:
+  résultat biens_2022 contenu ÉtatRécapitulatif
+  résultat services_2022 contenu ÉtatRécapitulatif
+  résultat biens_2023 contenu ÉtatRécapitulatif
+  résultat services_2023 contenu ÉtatRécapitulatif
+  résultat bis_2024 contenu ÉtatRécapitulatif
+  résultat bis_2025 contenu ÉtatRécapitulatif
+  résultat régime_normal contenu ÉtatRécapitulatif
+
+champ d'application TestPapier:
+  définition biens_2022 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2022-12-31|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: vrai
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2022-12-31|
+  }
+  définition services_2022 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2022-12-31|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: vrai
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2022-12-31|
+  }
+  définition biens_2023 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2023-01-01|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: vrai
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2023-01-01|
+  }
+  définition services_2023 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2023-01-01|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: vrai
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2023-01-01|
+  }
+  définition bis_2024 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2024-12-31|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: vrai
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2024-12-31|
+  }
+  définition bis_2025 égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2025-01-01|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: vrai
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2025-01-01|
+  }
+  définition régime_normal égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: |2025-01-01|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2025-01-01|
+  }
+  assertion biens_2022.papier_admis
+  assertion non services_2022.papier_admis
+  assertion non biens_2023.papier_admis
+  assertion services_2023.papier_admis
+  assertion non bis_2024.papier_admis
+  assertion bis_2025.papier_admis
+  assertion non régime_normal.papier_admis
+```

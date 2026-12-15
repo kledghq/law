@@ -1,0 +1,139 @@
+> Module Cgian2_242_0_t
+
+## Code général des impôts, annexe II, article 242-0 T
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 2 ter : Remboursement de la taxe aux assujettis établis hors de France ; A : Assujettis établis dans l'Union européenne_
+
+**Période de la demande de remboursement.** Le champ Période dit si la
+période d'une demande est admise : ni supérieure à une année civile, ni
+inférieure à trois mois civils, ou inférieure à trois mois si elle est le
+solde d'une année civile.
+
+Lectures retenues. La période va du premier jour d'un mois au dernier jour
+d'un mois, dans une même année civile (« ni supérieure à une année
+civile ») ; la date d'appréciation est son dernier jour. Elle compte en
+mois civils entiers ; le solde d'une année civile est une période qui
+s'achève le 31 décembre. Les informations de la demande (arrêté) restent
+hors du champ. Ces articles de l'annexe II (242-0 M à 242-0 Z ter) règlent la demande
+de remboursement de la taxe française par un assujetti établi dans un autre
+État membre ; ils transposent la directive 2008/9/CE du 12 février 2008,
+dont les autres États membres appliquent les mêmes règles aux demandes des
+assujettis établis en France (article 289 D du code général des impôts).
+
+Versions tenues : du 30 avril 2010 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian22420t_2010_04_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Période:
+  # Dernier jour de la période.
+  entrée date_appréciation contenu date
+  # Premier jour de la période.
+  entrée début contenu date
+  interne texte contenu Texte
+  résultat nombre_de_mois contenu entier
+  résultat solde_de_l_année contenu booléen
+  résultat admise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-04-30|
+  conséquence égal à Cgian22420t_2010_04_30
+```
+
+### Version à compter du 2010-04-30 | LEGIARTI000022146954
+
+La demande de remboursement porte sur une période qui ne doit être ni
+supérieure à une année civile, ni inférieure à trois mois civils. Toutefois,
+cette demande peut porter sur une période inférieure à trois mois si elle
+constitue le solde d'une année civile.
+
+Les informations devant figurer dans la demande de remboursement sont fixées
+par arrêté du ministre chargé du budget.
+
+```catala
+champ d'application Période:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition nombre_de_mois égal à
+    (Date.accès_année de date_appréciation - Date.accès_année de début) * 12
+    + Date.accès_mois de date_appréciation - Date.accès_mois de début + 1
+  définition solde_de_l_année égal à
+    date_appréciation = Date.dernier_jour_de_l_année de date_appréciation
+
+  # « une période qui ne doit être ni supérieure à une année civile, ni
+  # inférieure à trois mois civils. Toutefois, cette demande peut porter sur
+  # une période inférieure à trois mois si elle constitue le solde d'une
+  # année civile ».
+  définition admise égal à
+    non (texte sous forme AucunTexte)
+    et début = Date.premier_jour_du_mois de début
+    et date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    et Date.accès_année de début = Date.accès_année de date_appréciation
+    et début <= date_appréciation
+    et (nombre_de_mois >= 3 ou solde_de_l_année)
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-04-29| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPériode:
+  résultat avant contenu Période
+  résultat année contenu Période
+  résultat trimestre contenu Période
+  résultat deux_mois contenu Période
+  résultat solde contenu Période
+  résultat deux_années contenu Période
+  résultat mois_entamé contenu Période
+
+champ d'application TestPériode:
+  définition avant égal à résultat de Période avec {
+    -- date_appréciation: |2010-04-29| -- début: |2010-01-01| }
+  définition année égal à résultat de Période avec {
+    -- date_appréciation: |2025-12-31| -- début: |2025-01-01| }
+  définition trimestre égal à résultat de Période avec {
+    -- date_appréciation: |2026-03-31| -- début: |2026-01-01| }
+  définition deux_mois égal à résultat de Période avec {
+    -- date_appréciation: |2026-02-28| -- début: |2026-01-01| }
+  définition solde égal à résultat de Période avec {
+    -- date_appréciation: |2026-12-31| -- début: |2026-12-01| }
+  définition deux_années égal à résultat de Période avec {
+    -- date_appréciation: |2026-03-31| -- début: |2025-12-01| }
+  définition mois_entamé égal à résultat de Période avec {
+    -- date_appréciation: |2026-06-30| -- début: |2026-01-15| }
+  assertion non avant.admise
+  assertion année.admise
+  assertion année.nombre_de_mois = 12
+  assertion trimestre.admise
+  assertion non deux_mois.admise
+  assertion solde.admise
+  assertion non deux_années.admise
+  assertion non mois_entamé.admise
+```

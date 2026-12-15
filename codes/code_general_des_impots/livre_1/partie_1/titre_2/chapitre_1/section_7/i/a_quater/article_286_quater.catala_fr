@@ -1,0 +1,185 @@
+> Module Cgi_286_quater
+
+## Code général des impôts, article 286 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; A quater : Tenue des registres_
+
+**Registres des biens circulant entre États membres.** Le champ Registre
+dit si un assujetti doit tenir un registre pour une situation :
+
+- I, 1 : biens qu'il expédie ou transporte vers un autre État membre pour y
+  être utilisés temporairement ou y faire l'objet d'expertises ou de
+  travaux (a et b du III de l'article 256) ;
+- I, 2 : biens qu'il transfère ou qui lui sont livrés dans le régime des
+  stocks sous contrat de dépôt (III bis de l'article 256) ;
+- II, 1 : façonnier, registre spécial des donneurs d'ordre et des
+  matériaux et produits ;
+- II, 3 : prestataire autre qu'un façonnier qui réalise des travaux et
+  expertises sur des biens meubles corporels expédiés d'un autre État membre
+  par un assujetti identifié dans cet État.
+
+Lectures retenues. La date d'appréciation est celle de l'opération.
+L'ordonnance n° 2025-1247 du 17 décembre 2025 abroge l'article au
+1er janvier 2027 ; son article 15 en maintient le II jusqu'à sa reprise par
+voie réglementaire (article L. 216-41 du code des impositions sur les biens
+et services), pas le I : à compter de cette date, les registres du I
+relèvent des articles L. 216-42 et L. 216-43 de ce code (modules
+Cibs_l216_42 et Cibs_l216_43) et `dû` est faux ici. Les mentions des
+registres (III et annexe IV, articles 41 bis à 41 quinquies) restent hors du
+champ.
+
+Versions tenues : du 1er janvier 2020 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi286quater_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Situation:
+  # I, 1 : biens expédiés vers un autre État membre pour y être utilisés
+  # dans les conditions des a et b du III de l'article 256.
+  -- BiensExpédiésPourUtilisationTemporaireOuTravaux
+  # I, 2 : biens transférés dans le régime des stocks sous contrat de dépôt.
+  -- StocksSousContratDeDépôtTransférés
+  # I, 2 : biens livrés à l'assujetti dans ce régime.
+  -- StocksSousContratDeDépôtReçus
+  # II, 1 : façonnier.
+  -- Façonnier
+  # II, 3 : travaux et expertises sur des biens meubles corporels expédiés
+  # d'un autre État membre, par un prestataire autre qu'un façonnier.
+  -- TravauxSurBiensReçusDUnAutreÉtat
+
+déclaration champ d'application Registre:
+  # Date de l'opération.
+  entrée date_appréciation contenu date
+  entrée situation contenu Situation
+  interne texte contenu Texte
+  résultat dû contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi286quater_2020_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2020-01-01 au 2222-02-22 | LEGIARTI000041467592
+
+I.-1. Tout assujetti tient un registre des biens expédiés ou transportés, par
+lui-même ou pour son compte, sur le territoire d'un autre Etat membre de
+l'Union européenne et destinés dans cet Etat à être utilisés dans les
+conditions prévues aux a et b du III de l'article 256.
+
+2. Tout assujetti tient un registre des biens qu'il transfère ou qui lui sont
+livrés dans le cadre du régime des stocks sous contrat de dépôt prévu au III
+bis du même article 256.
+
+II.-1. Tout façonnier doit tenir un registre spécial indiquant les nom et
+adresse des donneurs d'ordre et mentionnant, pour chacun d'eux, la nature et
+les quantités de matériaux mis en oeuvre et des produits transformés livrés.
+
+2. (Abrogé à compter du 1er janvier 1996).
+
+3. Les prestataires de services, autres que les façonniers, qui réalisent des
+travaux et expertises portant sur des biens meubles corporels, doivent tenir
+un registre spécial indiquant, pour les biens expédiés à partir d'un autre
+Etat membre de l'Union européenne par, ou pour le compte, d'un assujetti
+identifié à la taxe sur la valeur ajoutée dans cet Etat, la date de réception
+et celle où les biens quittent l'entreprise, la nature et la quantité des
+biens concernés, le nom et l'adresse du donneur d'ordre ainsi que son numéro
+de taxe sur la valeur ajoutée intracommunautaire.
+
+III.-Un arrêté du ministre chargé du budget fixe les conditions de tenue de
+ces registres.
+
+```catala
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 1 et 2 : « Tout assujetti tient un registre » ; II, 1 : « Tout
+  # façonnier doit tenir un registre spécial » ; II, 3 : « Les prestataires
+  # de services, autres que les façonniers, qui réalisent des travaux et
+  # expertises portant sur des biens meubles corporels, doivent tenir un
+  # registre spécial ». Le I n'est pas maintenu au-delà du 31 décembre 2026
+  # (ordonnance n° 2025-1247, articles 9, 15 et 49).
+  définition dû égal à
+    si texte sous forme AucunTexte alors faux
+    sinon
+      selon situation sous forme
+      -- Façonnier: vrai
+      -- TravauxSurBiensReçusDUnAutreÉtat: vrai
+      -- n'importe quel: date_appréciation < |2027-01-01|
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestRegistres:
+  résultat avant contenu Registre
+  résultat temporaire contenu Registre
+  résultat dépôt contenu Registre
+  résultat dépôt_reçu contenu Registre
+  résultat façonnier contenu Registre
+  résultat travaux contenu Registre
+  résultat temporaire_2027 contenu Registre
+  résultat façonnier_2027 contenu Registre
+
+champ d'application TestRegistres:
+  définition avant égal à résultat de Registre avec {
+    -- date_appréciation: |2019-12-31| -- situation: Façonnier }
+  définition temporaire égal à résultat de Registre avec {
+    -- date_appréciation: |2020-01-01|
+    -- situation: BiensExpédiésPourUtilisationTemporaireOuTravaux }
+  définition dépôt égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31|
+    -- situation: StocksSousContratDeDépôtTransférés }
+  définition dépôt_reçu égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31|
+    -- situation: StocksSousContratDeDépôtReçus }
+  définition façonnier égal à résultat de Registre avec {
+    -- date_appréciation: |2024-03-01| -- situation: Façonnier }
+  définition travaux égal à résultat de Registre avec {
+    -- date_appréciation: |2024-03-01|
+    -- situation: TravauxSurBiensReçusDUnAutreÉtat }
+  définition temporaire_2027 égal à résultat de Registre avec {
+    -- date_appréciation: |2027-01-01|
+    -- situation: BiensExpédiésPourUtilisationTemporaireOuTravaux }
+  définition façonnier_2027 égal à résultat de Registre avec {
+    -- date_appréciation: |2027-01-01| -- situation: Façonnier }
+  assertion non avant.dû
+  assertion temporaire.dû
+  assertion dépôt.dû
+  assertion dépôt_reçu.dû
+  assertion façonnier.dû
+  assertion travaux.dû
+  assertion non temporaire_2027.dû
+  assertion façonnier_2027.dû
+```

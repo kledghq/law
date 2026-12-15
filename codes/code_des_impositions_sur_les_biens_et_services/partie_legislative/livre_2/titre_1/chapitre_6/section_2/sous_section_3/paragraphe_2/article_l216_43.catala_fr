@@ -1,0 +1,162 @@
+> Module Cibs_l216_43
+
+## Code des impositions sur les biens et services, article L216-43
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre VI : CONSTATATION DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Obligations formelles ; Sous-section 3 : Fiabilisation des données fiscales ; Paragraphe 2 : Registres_
+
+**Registres des biens reçus sur le territoire de taxation.** Le champ
+Registre dit si l'assujetti doit tenir un registre des biens qu'il reçoit :
+ceux sur lesquels il effectue un travail à façon (article L. 211-49), ceux
+sur lesquels il effectue un autre perfectionnement intra-européen (article
+L. 211-115), et, jusqu'au 30 juin 2027, ceux qui lui sont livrés dans le
+régime des stocks sous contrat de dépôt (article L. 211-119).
+
+Lectures retenues. La date d'appréciation est celle de la réception des
+biens. Le périmètre et le contenu des registres sont renvoyés à un décret
+(article L. 216-41) : ils restent hors du champ.
+
+Versions tenues : du 1er janvier 2027 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21643_2027_01_01
+  -- Cibsl21643_2027_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération BiensReçus:
+  # Travail à façon (article L. 211-49).
+  -- TravailÀFaçon
+  # Perfectionnement intra-européen autre qu'un travail à façon (article
+  # L. 211-115).
+  -- PerfectionnementIntraEuropéen
+  # Livrés dans le régime des stocks sous contrat de dépôt (article
+  # L. 211-119).
+  -- StocksSousContratDeDépôt
+  -- AutresBiens
+
+déclaration champ d'application Registre:
+  # Date de la réception.
+  entrée date_appréciation contenu date
+  entrée biens contenu BiensReçus
+  interne texte contenu Texte
+  résultat dû contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21643_2027_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-07-01|
+  conséquence égal à Cibsl21643_2027_07_01
+```
+
+### Version du 2027-01-01 au 2027-07-01 | LEGIARTI000054525368
+
+L'assujetti tient des registres des biens suivants qu'il reçoit sur le
+territoire de taxation :
+
+1° Ceux sur lesquels il effectue un travail à façon au sens de l'article L.
+211-49 ;
+
+2° Ceux qui ne relèvent pas du 1° et sur lesquels il effectue un
+perfectionnement intra-européen de biens au sens de l'article L. 211-115 ;
+
+3° Ceux qui lui sont livrés dans le cadre du régime de stocks sous contrat de
+dépôt au sens de l'article L. 211-119.
+
+```catala
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « L'assujetti tient des registres des biens suivants qu'il reçoit » :
+  # 1° travail à façon ; 2° perfectionnement intra-européen ; 3° stocks sous
+  # contrat de dépôt.
+  définition dû
+    sous condition texte sous forme Cibsl21643_2027_01_01
+  conséquence égal à non (biens sous forme AutresBiens)
+
+  définition dû
+    sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+```
+### Version à compter du 2027-07-01 | LEGIARTI000054593132
+
+L'assujetti tient des registres des biens suivants qu'il reçoit sur le
+territoire de taxation :
+
+1° Ceux sur lesquels il effectue un travail à façon au sens de l'article L.
+211-49 ;
+
+2° Ceux qui ne relèvent pas du 1° et sur lesquels il effectue un
+perfectionnement intra-européen de biens au sens de l'article L. 211-115.
+
+```catala
+champ d'application Registre:
+  # 1° travail à façon ; 2° perfectionnement intra-européen.
+  définition dû
+    sous condition texte sous forme Cibsl21643_2027_07_01
+  conséquence égal à
+    selon biens sous forme
+    -- TravailÀFaçon: vrai
+    -- PerfectionnementIntraEuropéen: vrai
+    -- n'importe quel: faux
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestRegistre:
+  résultat avant contenu Registre
+  résultat façon contenu Registre
+  résultat dépôt contenu Registre
+  résultat autres contenu Registre
+  résultat dépôt_juillet contenu Registre
+  résultat perfectionnement_juillet contenu Registre
+
+champ d'application TestRegistre:
+  définition avant égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31| -- biens: TravailÀFaçon }
+  définition façon égal à résultat de Registre avec {
+    -- date_appréciation: |2027-01-01| -- biens: TravailÀFaçon }
+  définition dépôt égal à résultat de Registre avec {
+    -- date_appréciation: |2027-06-30| -- biens: StocksSousContratDeDépôt }
+  définition autres égal à résultat de Registre avec {
+    -- date_appréciation: |2027-06-30| -- biens: AutresBiens }
+  définition dépôt_juillet égal à résultat de Registre avec {
+    -- date_appréciation: |2027-07-01| -- biens: StocksSousContratDeDépôt }
+  définition perfectionnement_juillet égal à résultat de Registre avec {
+    -- date_appréciation: |2027-07-01| -- biens: PerfectionnementIntraEuropéen }
+  assertion non avant.dû
+  assertion façon.dû
+  assertion dépôt.dû
+  assertion non autres.dû
+  assertion non dépôt_juillet.dû
+  assertion perfectionnement_juillet.dû
+```
