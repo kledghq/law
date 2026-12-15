@@ -2244,21 +2244,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -4106,21 +4104,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -4986,21 +4982,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -5411,21 +5405,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -6312,21 +6304,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }

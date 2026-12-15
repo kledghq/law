@@ -17,16 +17,16 @@ overstates what the profile needs.
 | SAS at IS | next | ✅ 196/196 | ✅ 91/91 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 68/68 | 🔴 200/210 |
 | SARL at IS | next | ✅ 196/196 | 🟡 92/95 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 82/82 | 🔴 200/210 |
 | EURL at IS (option, or a legal-person associé) | next | ✅ 196/196 | ✅ 79/79 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 82/82 | 🔴 200/210 |
-| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | ✅ 194/194 | ✅ 79/79 | 🟡 51/52 | ✅ 67/67 | 🔴 86/94 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
+| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | ✅ 194/194 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🔴 86/94 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
 | SA at IS | later | ✅ 196/196 | 🟡 88/89 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 68/68 | 🔴 200/210 |
 | SELARL at IS | later | ✅ 196/196 | 🟡 92/95 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 82/82 | 🔴 200/210 |
 | SELAS at IS | later | ✅ 196/196 | ✅ 91/91 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 68/68 | 🔴 200/210 |
-| SCI at IR | later | ✅ 194/194 | 🟡 50/51 | 🟡 51/52 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
+| SCI at IR | later | ✅ 194/194 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
 | SCI at IS (option) | later | ✅ 196/196 | 🟡 50/51 | 🟡 135/153 | ✅ 67/67 | 🔴 101/109 | 🟡 45/46 | 🟡 32/39 | ✅ 82/82 | 🔴 200/210 |
-| SNC at IR | later | ✅ 194/194 | ✅ 61/61 | 🟡 51/52 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
-| SCS at IR | later | ✅ 194/194 | ✅ 61/61 | 🟡 51/52 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
+| SNC at IR | later | ✅ 194/194 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
+| SCS at IR | later | ✅ 194/194 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
 | SCA at IS | later | ✅ 196/196 | 🟡 88/89 | 🟡 135/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | 🟡 32/39 | ✅ 82/82 | 🔴 200/210 |
-| Individual entrepreneur at IR | later | ✅ 194/194 | ✅ 24/24 | 🟡 51/52 | ✅ 67/67 | 🔴 82/90 | 🟡 46/47 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
+| Individual entrepreneur at IR | later | ✅ 194/194 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 46/47 | 🟡 32/34 | ✅ 82/82 | 🔴 200/210 |
 
 ## Obligations by profile
 
@@ -3433,7 +3433,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### EURL at IR (sole natural-person associé, CGI 8, 4°)
 
-- corporate-tax: partial: IS-138
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-115; api-unused: FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053
 - other: api-unused: OTH-33, OTH-34
@@ -3468,7 +3467,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCI at IR
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-138
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-115; api-unused: FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053
 - other: api-unused: OTH-33, OTH-34
@@ -3485,7 +3483,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SNC at IR
 
-- corporate-tax: partial: IS-138
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-115; api-unused: FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053
 - other: api-unused: OTH-33, OTH-34
@@ -3493,7 +3490,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SCS at IR
 
-- corporate-tax: partial: IS-138
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-115; api-unused: FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053
 - other: api-unused: OTH-33, OTH-34
@@ -3510,7 +3506,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### Individual entrepreneur at IR
 
-- corporate-tax: partial: IS-138
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-115; api-unused: FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053
 - other: api-unused: OTH-33, OTH-34
