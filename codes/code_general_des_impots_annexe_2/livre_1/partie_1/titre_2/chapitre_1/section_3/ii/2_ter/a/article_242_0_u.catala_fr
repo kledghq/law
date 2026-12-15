@@ -1,0 +1,126 @@
+> Module Cgian2_242_0_u
+
+## Code général des impôts, annexe II, article 242-0 U
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 2 ter : Remboursement de la taxe aux assujettis établis hors de France ; A : Assujettis établis dans l'Union européenne_
+
+**Montant minimal de la demande de remboursement.** Le champ Montant donne
+le montant de taxe sous lequel une demande n'est pas admise : 400 € pour
+une période inférieure à une année civile mais d'au moins trois mois, 50 €
+pour une année civile ou le solde d'une année civile.
+
+Lectures retenues. La date d'appréciation est le dernier jour de la
+période ; une période qui s'achève le 31 décembre est une année civile ou
+son solde (le seuil de 50 € s'applique), une autre période est soumise au
+seuil de 400 €. Ces articles de l'annexe II (242-0 M à 242-0 Z ter) règlent la demande
+de remboursement de la taxe française par un assujetti établi dans un autre
+État membre ; ils transposent la directive 2008/9/CE du 12 février 2008,
+dont les autres États membres appliquent les mêmes règles aux demandes des
+assujettis établis en France (article 289 D du code général des impôts).
+
+Versions tenues : du 30 avril 2010 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian22420u_2010_04_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Montant:
+  # Dernier jour de la période.
+  entrée date_appréciation contenu date
+  # Montant de la taxe sur lequel porte la demande.
+  entrée taxe contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuil contenu argent
+  résultat atteint contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-04-30|
+  conséquence égal à Cgian22420u_2010_04_30
+```
+
+### Version à compter du 2010-04-30 | LEGIARTI000022146952
+
+Si la demande de remboursement porte sur une période d'une durée inférieure à
+une année civile mais égale ou supérieure à trois mois, le montant de la taxe
+sur la valeur ajoutée auquel elle se rapporte ne peut être inférieur à la
+somme de 400 €.
+
+Si la période de remboursement correspond à une année civile ou au solde d'une
+année civile, le montant de la taxe sur la valeur ajoutée ne peut être
+inférieur à la somme de 50 €.
+
+```catala
+champ d'application Montant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « ne peut être inférieur à la somme de 400 € » ; « Si la période de
+  # remboursement correspond à une année civile ou au solde d'une année
+  # civile, le montant [...] ne peut être inférieur à la somme de 50 € ».
+  définition seuil égal à
+    si date_appréciation = Date.dernier_jour_de_l_année de date_appréciation
+    alors 50 € sinon 400 €
+  définition atteint égal à applicable et taxe >= seuil
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-04-29| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestMontant:
+  résultat avant contenu Montant
+  résultat trimestre contenu Montant
+  résultat trimestre_sous_le_seuil contenu Montant
+  résultat année contenu Montant
+  résultat année_sous_le_seuil contenu Montant
+  résultat au_delà_de_2_puissance_31 contenu Montant
+
+champ d'application TestMontant:
+  définition avant égal à résultat de Montant avec {
+    -- date_appréciation: |2010-04-29| -- taxe: 1 000 € }
+  définition trimestre égal à résultat de Montant avec {
+    -- date_appréciation: |2026-09-30| -- taxe: 400 € }
+  définition trimestre_sous_le_seuil égal à résultat de Montant avec {
+    -- date_appréciation: |2026-09-30| -- taxe: 399,99 € }
+  définition année égal à résultat de Montant avec {
+    -- date_appréciation: |2026-12-31| -- taxe: 50 € }
+  définition année_sous_le_seuil égal à résultat de Montant avec {
+    -- date_appréciation: |2026-12-31| -- taxe: 49,99 € }
+  définition au_delà_de_2_puissance_31 égal à résultat de Montant avec {
+    -- date_appréciation: |2026-06-30| -- taxe: 25 000 000 € }
+  assertion non avant.atteint
+  assertion trimestre.seuil = 400 €
+  assertion trimestre.atteint
+  assertion non trimestre_sous_le_seuil.atteint
+  assertion année.seuil = 50 €
+  assertion année.atteint
+  assertion non année_sous_le_seuil.atteint
+  assertion au_delà_de_2_puissance_31.atteint
+```
