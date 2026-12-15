@@ -1,0 +1,357 @@
+> Module Cgi_1730
+
+## Code général des impôts, article 1730
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 3 : Retard de paiement des impôts_
+
+**Majoration de 10 % pour retard de paiement des impôts mis en
+recouvrement par rôle.** Le champ Majoration donne, pour une somme comprise
+dans un rôle de l'un des impôts du 1 (impôt sur le revenu, contributions
+sociales recouvrées comme lui, taxe d'habitation, sur les résidences
+secondaires depuis 2023, taxes foncières, impositions recouvrées comme
+elles, impôt sur la fortune immobilière) : le dernier jour pour la payer sans
+majoration, quarante-cinq jours après la mise en recouvrement du rôle, et
+pas avant le 14 septembre pour un impôt établi au titre de l'année en cours
+(2, a) ; le taux de 10 % ; et la majoration due pour un paiement fait un jour
+donné.
+
+La date d'appréciation est le jour de la mise en recouvrement du rôle (ou de
+la notification de l'avis de mise en recouvrement).
+
+Lectures retenues. « dans les quarante-cinq jours suivant la date de mise en
+recouvrement » : le dernier jour est la mise en recouvrement plus quarante-
+cinq jours ; la majoration ne pouvant être appliquée « avant le 15
+septembre », le paiement fait jusqu'au 14 septembre de l'année n'est jamais
+majoré pour un impôt de l'année en cours, c'est-à-dire de l'année de la mise
+en recouvrement. La majoration est de 10 % de la somme restée impayée, au
+centime. Restent à l'appelant : les sommes déjà majorées au titre de
+l'article 1729 G (le champ le reçoit en entrée), le report de quinze jours
+des personnes physiques qui paient par télérèglement (5). Rédactions en
+vigueur depuis le 1er janvier 2019, le 1er janvier 2023 et le 16 février
+2025, de même règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1730_2019_01_01
+  -- Cgi1730_2023_01_01
+  -- Cgi1730_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration énumération Impôt:
+  -- ImpôtSurLeRevenu
+  -- ContributionsSocialesRecouvréesCommeImpôtSurLeRevenu
+  # Taxe d'habitation ; depuis 2023, sur les résidences secondaires.
+  -- TaxeHabitation
+  -- TaxesFoncières
+  # « des impositions recouvrées comme les impositions précitées » (taxe sur
+  # les logements vacants, art. 232, VII, par exemple).
+  -- ImpositionRecouvréeCommeLesPrécédentes
+  -- ImpôtSurLaFortuneImmobilière
+  -- AutreImpôt
+
+déclaration champ d'application Majoration:
+  # Le jour de la mise en recouvrement du rôle.
+  entrée date_appréciation contenu date
+  entrée impôt contenu Impôt
+  # Année au titre de laquelle l'impôt est établi.
+  entrée année_imposition contenu entier
+  entrée somme_impayée contenu argent
+  entrée date_paiement contenu date
+  # Somme déjà majorée en application du 1 ou du 2 de l'article 1729 G.
+  entrée déjà_majorée_1729_g contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat dernier_jour_sans_majoration contenu date
+  résultat taux contenu décimal
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1730_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1730_2023_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1730_2025_02_16
+```
+
+### Version du 2019-01-01 au 2023-01-01 | LEGIARTI000033812320
+
+1. Donne lieu à l'application d'une majoration de 10 % tout retard dans le
+paiement des sommes dues au titre de l'impôt sur le revenu, des contributions
+sociales recouvrées comme en matière d'impôt sur le revenu, de la taxe
+d'habitation, des taxes foncières sur les propriétés bâties et non bâties, des
+impositions recouvrées comme les impositions précitées et de l'impôt sur la
+fortune immobilière.
+
+2. La majoration prévue au 1 s'applique :
+
+a. Aux sommes comprises dans un rôle ou mentionnées sur un avis de mise en
+recouvrement qui n'ont pas été acquittées dans les quarante-cinq jours suivant
+la date de mise en recouvrement du rôle ou de la notification de l'avis de
+mise en recouvrement, sans que cette majoration puisse être appliquée avant le
+15 septembre pour les impôts établis au titre de l'année en cours ;
+
+b. (Abrogé)
+
+c. (Abrogé).
+
+Les dispositions du a ne s'appliquent pas aux sommes déjà majorées en
+application du 1 ou du 2 de l'article 1729 G.
+
+3. (Abrogé)
+
+4. (Abrogé)
+
+5. Pour les personnes physiques qui acquittent par télérèglement les acomptes
+ou les soldes d'imposition dont elles sont redevables, les dates des
+majorations mentionnées au a du 2 peuvent être reportées dans la limite de
+quinze jours. La durée et les conditions de cette prorogation sont fixées par
+arrêté du ministre chargé du budget.
+
+### Version du 2023-01-01 au 2025-02-16 | LEGIARTI000041464736
+
+1. Donne lieu à l'application d'une majoration de 10 % tout retard dans le
+paiement des sommes dues au titre de l'impôt sur le revenu, des contributions
+sociales recouvrées comme en matière d'impôt sur le revenu, de la taxe
+d'habitation sur les résidences secondaires et autres locaux meublés non
+affectés à l'habitation principale, des taxes foncières sur les propriétés
+bâties et non bâties, des impositions recouvrées comme les impositions
+précitées et de l'impôt sur la fortune immobilière.
+
+2. La majoration prévue au 1 s'applique :
+
+a. Aux sommes comprises dans un rôle ou mentionnées sur un avis de mise en
+recouvrement qui n'ont pas été acquittées dans les quarante-cinq jours suivant
+la date de mise en recouvrement du rôle ou de la notification de l'avis de
+mise en recouvrement, sans que cette majoration puisse être appliquée avant le
+15 septembre pour les impôts établis au titre de l'année en cours ;
+
+b. (Abrogé)
+
+c. (Abrogé).
+
+Les dispositions du a ne s'appliquent pas aux sommes déjà majorées en
+application du 1 ou du 2 de l'article 1729 G.
+
+3. (Abrogé)
+
+4. (Abrogé)
+
+5. Pour les personnes physiques qui acquittent par télérèglement les acomptes
+ou les soldes d'imposition dont elles sont redevables, les dates des
+majorations mentionnées au a du 2 peuvent être reportées dans la limite de
+quinze jours. La durée et les conditions de cette prorogation sont fixées par
+arrêté du ministre chargé du budget.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051219475
+
+1. Donne lieu à l'application d'une majoration de 10 % tout retard dans le
+paiement des sommes dues au titre de l'impôt sur le revenu, des contributions
+sociales recouvrées comme en matière d'impôt sur le revenu, de la taxe
+d'habitation sur les résidences secondaires , des taxes foncières sur les
+propriétés bâties et non bâties, des impositions recouvrées comme les
+impositions précitées et de l'impôt sur la fortune immobilière.
+
+2. La majoration prévue au 1 s'applique :
+
+a. Aux sommes comprises dans un rôle ou mentionnées sur un avis de mise en
+recouvrement qui n'ont pas été acquittées dans les quarante-cinq jours suivant
+la date de mise en recouvrement du rôle ou de la notification de l'avis de
+mise en recouvrement, sans que cette majoration puisse être appliquée avant le
+15 septembre pour les impôts établis au titre de l'année en cours ;
+
+b. (Abrogé)
+
+c. (Abrogé).
+
+Les dispositions du a ne s'appliquent pas aux sommes déjà majorées en
+application du 1 ou du 2 de l'article 1729 G.
+
+3. (Abrogé)
+
+4. (Abrogé)
+
+5. Pour les personnes physiques qui acquittent par télérèglement les acomptes
+ou les soldes d'imposition dont elles sont redevables, les dates des
+majorations mentionnées au a du 2 peuvent être reportées dans la limite de
+quinze jours. La durée et les conditions de cette prorogation sont fixées par
+arrêté du ministre chargé du budget.
+
+### Règles calculées
+
+```catala
+champ d'application Majoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1. « tout retard dans le paiement des sommes dues au titre de l'impôt sur
+  # le revenu, des contributions sociales [...], de la taxe d'habitation [...],
+  # des taxes foncières sur les propriétés bâties et non bâties, des
+  # impositions recouvrées comme les impositions précitées et de l'impôt sur
+  # la fortune immobilière » ; 2. « Les dispositions du a ne s'appliquent pas
+  # aux sommes déjà majorées en application du 1 ou du 2 de l'article 1729
+  # G. »
+  définition concerné égal à
+    non (texte sous forme AucunTexte)
+    et non déjà_majorée_1729_g
+    et non (impôt sous forme AutreImpôt)
+
+  # 2, a. « qui n'ont pas été acquittées dans les quarante-cinq jours suivant
+  # la date de mise en recouvrement du rôle [...], sans que cette majoration
+  # puisse être appliquée avant le 15 septembre pour les impôts établis au
+  # titre de l'année en cours »
+  définition dernier_jour_sans_majoration égal à
+    soit quarante_cinq égal à date_appréciation + 45 jour dans
+    soit quatorze_septembre égal à
+      Date.depuis_année_mois_jour de année_imposition, 9, 14 dans
+    si année_imposition = Date.accès_année de date_appréciation
+       et quatorze_septembre > quarante_cinq
+    alors quatorze_septembre
+    sinon quarante_cinq
+
+  # 1. « une majoration de 10 % »
+  définition taux égal à si concerné alors 10 % sinon 0 %
+
+  définition majoration égal à
+    si concerné et date_paiement > dernier_jour_sans_majoration
+    alors somme_impayée * taux
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat foncière contenu Majoration
+  résultat à_temps contenu Majoration
+  résultat septembre contenu Majoration
+  résultat année_antérieure contenu Majoration
+  résultat grosse contenu Majoration
+  résultat autre contenu Majoration
+  résultat majorée contenu Majoration
+  résultat v2019 contenu Majoration
+
+champ d'application TestMajoration:
+  # Mise en recouvrement le 31 août 2026 : dernier jour le 15 octobre.
+  définition foncière égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-08-31| -- impôt: TaxesFoncières
+      -- année_imposition: 2026 -- somme_impayée: 1 234,56 €
+      -- date_paiement: |2026-10-16| -- déjà_majorée_1729_g: faux }
+  assertion foncière.dernier_jour_sans_majoration = |2026-10-15|
+  assertion foncière.taux = 10 %
+  assertion foncière.majoration = 123,46 €
+  définition à_temps égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-08-31| -- impôt: TaxesFoncières
+      -- année_imposition: 2026 -- somme_impayée: 1 234,56 €
+      -- date_paiement: |2026-10-15| -- déjà_majorée_1729_g: faux }
+  assertion à_temps.majoration = 0 €
+  # Mise en recouvrement le 30 juin : quarante-cinq jours tombent le 14
+  # août, mais pas de majoration avant le 15 septembre.
+  définition septembre égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-06-30| -- impôt: TaxeHabitation
+      -- année_imposition: 2026 -- somme_impayée: 500 €
+      -- date_paiement: |2026-09-14| -- déjà_majorée_1729_g: faux }
+  assertion septembre.dernier_jour_sans_majoration = |2026-09-14|
+  assertion septembre.majoration = 0 €
+  # Rôle d'une année antérieure : pas de report au 15 septembre.
+  définition année_antérieure égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-06-30| -- impôt: TaxesFoncières
+      -- année_imposition: 2025 -- somme_impayée: 500 €
+      -- date_paiement: |2026-08-15| -- déjà_majorée_1729_g: faux }
+  assertion année_antérieure.dernier_jour_sans_majoration = |2026-08-14|
+  assertion année_antérieure.majoration = 50 €
+  # Au-delà de 2^31 centimes.
+  définition grosse égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-08-31| -- impôt: TaxesFoncières
+      -- année_imposition: 2026 -- somme_impayée: 30 000 000,10 €
+      -- date_paiement: |2026-12-01| -- déjà_majorée_1729_g: faux }
+  assertion grosse.majoration = 3 000 000,01 €
+  définition autre égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-08-31| -- impôt: AutreImpôt
+      -- année_imposition: 2026 -- somme_impayée: 500 €
+      -- date_paiement: |2026-12-01| -- déjà_majorée_1729_g: faux }
+  assertion non autre.concerné
+  assertion autre.majoration = 0 €
+  définition majorée égal à résultat de Majoration avec
+    { -- date_appréciation: |2026-08-31| -- impôt: TaxesFoncières
+      -- année_imposition: 2026 -- somme_impayée: 500 €
+      -- date_paiement: |2026-12-01| -- déjà_majorée_1729_g: vrai }
+  assertion majorée.majoration = 0 €
+  définition v2019 égal à résultat de Majoration avec
+    { -- date_appréciation: |2019-08-31| -- impôt: TaxesFoncières
+      -- année_imposition: 2019 -- somme_impayée: 100 €
+      -- date_paiement: |2019-10-16| -- déjà_majorée_1729_g: faux }
+  assertion v2019.majoration = 10 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+  résultat v2_fin contenu Texte
+  résultat v3 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-12-31| }).texte
+  assertion v1 sous forme Cgi1730_2019_01_01
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion v2 sous forme Cgi1730_2023_01_01
+  définition v2_fin égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-15| }).texte
+  assertion v2_fin sous forme Cgi1730_2023_01_01
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte
+  assertion v3 sous forme Cgi1730_2025_02_16
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantMajoration:
+  résultat avant contenu Majoration
+
+champ d'application TestAvantMajoration:
+  définition avant égal à résultat de Majoration avec
+    { -- date_appréciation: |2018-12-31| -- impôt: TaxesFoncières
+      -- année_imposition: 2018 -- somme_impayée: 100 €
+      -- date_paiement: |2019-12-01| -- déjà_majorée_1729_g: faux }
+  assertion non avant.concerné
+  assertion avant.majoration = 0 €
+```
