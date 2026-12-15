@@ -501,7 +501,7 @@
         "non-resident-payments"
       ],
       "issue": "non-residents",
-      "frequency": "each payment, declared and paid by the 15th of the following month",
+      "frequency": "each payment, declared and paid by the 15th of the month after the calendar quarter of the payment (CGI 1671 A)",
       "kledg": {
         "status": "missing",
         "where": [],

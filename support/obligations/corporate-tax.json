@@ -353,11 +353,12 @@
       "frequency": "each exercice, with the return",
       "penalty": "5 % of the sums omitted from the relevé (CGI art. 1763, I, b)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/general-expenses/"
         ],
-        "note": "Simple case: the trigger, thresholds and number of persons come from generalExpensesStatement (CGI ann. IV 4 J); Kledg ranks the best-paid persons from the payslips, covers the five categories, produces the worksheet and the deadline with the liasse (no online extension, BOI-BIC-DECLA-30-20-10 § 230), with tests. The category accounts and the form frames stay LAW-MISSING (presentation). Also required: the second relevé of CGI 54 quater, of the expenses paid to persons established in a privileged tax regime (CGI art. 54 quater, 238 A, third paragraph). Partial: Kledg does not produce that second relevé (due only when the company pays such persons, outside the simple case)."
+        "note": "Simple case: the trigger, thresholds and number of persons come from generalExpensesStatement (CGI ann. IV 4 J); Kledg ranks the best-paid persons from the payslips, covers the five categories, produces the worksheet and the deadline with the liasse (no online extension, BOI-BIC-DECLA-30-20-10 § 230), with tests. The category accounts and the form frames stay LAW-MISSING (presentation). Also required: the second relevé of CGI 54 quater, of the expenses paid to persons established in a privileged tax regime (CGI art. 54 quater, 238 A, third paragraph). Partial: Kledg does not produce that second relevé (due only when the company pays such persons, outside the simple case).",
+        "evidence": "lib/general-expenses/rules.ts calls returnStatements (2067 due when the thresholds are met) and form2067Lines; the 238 A relevé of expenses paid in a non-cooperative State is never shown because Kledg holds no expense paid abroad. Tests: lib/general-expenses/__tests__"
       },
       "law": [
         "generalExpensesStatement",
@@ -603,13 +604,14 @@
       ],
       "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/partner-interest.ts",
           "lib/corporate-tax/checks.ts",
           "lib/corporate-tax/forms.ts"
         ],
-        "note": "Limit rate from partnerInterestLimitRate (TMP avis, CGI 39, 1, 3°), average of the sums left from the books, excess on line XZ or 330 (lib/corporate-tax/partner-interest.ts; vehicles-and-inputs.test.ts, simple-sasu.test.ts, simple-sasu.db.test.ts, corporate-tax.db.test.ts). Also required: the limit on interest paid to related enterprises (CGI art. 212, II) and the cap on net financial charges above 3 million euros (CGI art. 212 bis), each with its statement on the liasse. Partial: Kledg says it does not compute them (lib/corporate-tax/forms.ts, partner-interest.ts); they concern interest paid to related companies and net financial charges above 3 million euros, outside the simple case."
+        "note": "Limit rate from partnerInterestLimitRate (TMP avis, CGI 39, 1, 3°), average of the sums left from the books, excess on line XZ or 330 (lib/corporate-tax/partner-interest.ts; vehicles-and-inputs.test.ts, simple-sasu.test.ts, simple-sasu.db.test.ts, corporate-tax.db.test.ts). Also required: the limit on interest paid to related enterprises (CGI art. 212, II) and the cap on net financial charges above 3 million euros (CGI art. 212 bis), each with its statement on the liasse. Partial: Kledg says it does not compute them (lib/corporate-tax/forms.ts, partner-interest.ts); they concern interest paid to related companies and net financial charges above 3 million euros, outside the simple case.",
+        "evidence": "lib/corporate-tax/partner-interest.ts applies the CGI 39-1-3° rate cap then interestDeductionLimits (212 and 212 bis) on 661 against 762 to 765 and 768; checks interest-limits (above 3 M€, EBITDA by hand) and related-interest (associé legal person). Tests: lib/corporate-tax/__tests__/simple-sasu.test.ts, forms.test.ts"
       },
       "law": [
         "partnerInterestLimit",

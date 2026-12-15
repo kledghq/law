@@ -488,7 +488,7 @@
       "frequency": "event-driven, payment within nine months of the closing unless extended by the court",
       "penalty": "Fictitious dividends: 5 years' imprisonment and 375 000 € (C. com. art. L242-6, 1°, applied to the SAS président by L244-1)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/accounting/result-allocation/compute.ts",
           "lib/dividends/rules.ts",
@@ -497,7 +497,8 @@
           "lib/deadlines/engine.ts",
           "components/features/dividends/dividends-page.tsx"
         ],
-        "note": "Simple case: the allocation calls distributableProfit and distributionLimit; a distribution above what the allocation credited to 457 is refused (C. com. L232-11), with a database test; the payment flow, 2777 and IFU follow. Interim dividends are not in the simple case. Also required: interim dividends (acomptes, 1209) need a balance sheet drawn up during or at the end of the exercice and certified by a commissaire aux comptes showing a distributable profit, and cannot exceed it (C. com. art. L232-12, second paragraph). Partial: Kledg settles the interim dividends of 1209 in the allocation but does not check the certified interim balance sheet."
+        "note": "Simple case: the allocation calls distributableProfit and distributionLimit; a distribution above what the allocation credited to 457 is refused (C. com. L232-11), with a database test; the payment flow, 2777 and IFU follow. Interim dividends are not in the simple case. Also required: interim dividends (acomptes, 1209) need a balance sheet drawn up during or at the end of the exercice and certified by a commissaire aux comptes showing a distributable profit, and cannot exceed it (C. com. art. L232-12, second paragraph). Partial: Kledg settles the interim dividends of 1209 in the allocation but does not check the certified interim balance sheet.",
+        "evidence": "lib/accounting/result-allocation/compute.ts calls dividendAllowed on the allocation (blocks a dividend above the distributable profit) and interimDividendAllowed on account 1209 (warning in the allocation dialog, route and MCP allocate_result); dividendPaymentDeadline in lib/dividends/rules.ts. Kledg has no flow to pay interim dividends and checks them against the final distributable profit. Test: lib/accounting/result-allocation/__tests__/compute.test.ts"
       },
       "law": [
         "distributableProfit",

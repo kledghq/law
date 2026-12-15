@@ -48,22 +48,20 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 82,
+      "calls": 83,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -73,8 +71,8 @@
      "rules": 136,
      "counts": {
       "calls": 115,
-      "partial": 3,
-      "api-unused": 1,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -83,11 +81,10 @@
       "partial": [
        "IS-140",
        "IS-141",
+       "IS-144",
        "IS-138"
       ],
-      "api-unused": [
-       "IS-144"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -114,9 +111,9 @@
      "tagged": true,
      "rules": 105,
      "counts": {
-      "calls": 86,
+      "calls": 88,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -127,8 +124,6 @@
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": []
@@ -229,6 +224,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
@@ -239,8 +235,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -282,11 +280,7 @@
      "VAT-INVOICE-STORAGE-PLACE",
      "VAT-EXISTENCE"
     ],
-    "partial": [
-     "CO-DIVIDENDS",
-     "IS-2067",
-     "IS-PARTNER-INTEREST"
-    ],
+    "partial": [],
     "missing": [],
     "out-of-scope": [
      "CO-CHANGES",
@@ -340,22 +334,20 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 82,
+      "calls": 83,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -365,8 +357,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -376,13 +368,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -420,9 +412,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -432,14 +424,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -561,6 +549,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
@@ -571,8 +560,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -619,7 +610,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -627,10 +617,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -817,22 +805,20 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 82,
+      "calls": 83,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -842,8 +828,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -853,13 +839,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -897,9 +883,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -909,14 +895,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -1039,6 +1021,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
@@ -1049,8 +1032,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -1097,7 +1082,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -1105,10 +1089,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -1299,9 +1281,9 @@
      "tagged": true,
      "rules": 95,
      "counts": {
-      "calls": 86,
+      "calls": 87,
       "partial": 3,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 1
@@ -1312,9 +1294,7 @@
        "CO-058",
        "CO-063"
       ],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1324,8 +1304,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -1335,13 +1315,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -1379,9 +1359,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -1391,14 +1371,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -1520,6 +1496,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
@@ -1529,8 +1506,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -1577,7 +1556,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -1585,10 +1563,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -1780,22 +1756,20 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 79,
      "counts": {
-      "calls": 73,
+      "calls": 74,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1805,8 +1779,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -1816,13 +1790,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -1860,9 +1834,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -1872,14 +1846,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -2001,6 +1971,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
@@ -2010,8 +1981,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -2058,7 +2031,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -2066,10 +2038,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -2261,22 +2231,20 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 79,
      "counts": {
-      "calls": 73,
+      "calls": 74,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2323,9 +2291,9 @@
      "tagged": true,
      "rules": 94,
      "counts": {
-      "calls": 72,
-      "partial": 6,
-      "api-unused": 2,
+      "calls": 74,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 9,
       "no-rule": 3
@@ -2335,12 +2303,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
        "FRM-114"
       ],
       "missing": [
@@ -2457,6 +2423,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
@@ -2506,7 +2473,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -2707,9 +2673,9 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 82,
+      "calls": 83,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 1
@@ -2718,9 +2684,7 @@
       "partial": [
        "CO-058"
       ],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2730,8 +2694,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -2741,13 +2705,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -2785,9 +2749,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -2797,14 +2761,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -2926,6 +2886,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
@@ -2936,8 +2897,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -2985,7 +2948,6 @@
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
      "CO-SA-GOVERNANCE",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -2993,10 +2955,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -3187,9 +3147,9 @@
      "tagged": true,
      "rules": 95,
      "counts": {
-      "calls": 86,
+      "calls": 87,
       "partial": 3,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 1
@@ -3200,9 +3160,7 @@
        "CO-058",
        "CO-063"
       ],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3212,8 +3170,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -3223,13 +3181,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -3267,9 +3225,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -3279,14 +3237,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -3408,6 +3362,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
@@ -3417,8 +3372,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -3465,7 +3422,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -3473,10 +3429,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -3668,22 +3622,20 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 82,
+      "calls": 83,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3693,8 +3645,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -3704,13 +3656,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -3748,9 +3700,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -3760,14 +3712,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -3890,6 +3838,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
@@ -3900,8 +3849,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -3948,7 +3899,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -3956,10 +3906,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -4593,8 +4541,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -4604,13 +4552,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -4648,9 +4596,9 @@
      "tagged": true,
      "rules": 109,
      "counts": {
-      "calls": 87,
+      "calls": 89,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 8,
       "no-rule": 4
@@ -4664,8 +4612,6 @@
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -4790,8 +4736,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -4842,10 +4790,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
@@ -5889,9 +5835,9 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 82,
+      "calls": 83,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 1
@@ -5900,9 +5846,7 @@
       "partial": [
        "CO-058"
       ],
-      "api-unused": [
-       "CO-116"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5912,8 +5856,8 @@
      "rules": 153,
      "counts": {
       "calls": 118,
-      "partial": 4,
-      "api-unused": 14,
+      "partial": 8,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -5923,13 +5867,13 @@
        "IS-008",
        "IS-140",
        "IS-141",
-       "IS-138"
-      ],
-      "api-unused": [
        "IS-143",
        "IS-144",
        "IS-145",
        "IS-146",
+       "IS-138"
+      ],
+      "api-unused": [
        "IS-142",
        "IS-161",
        "IS-162",
@@ -5967,9 +5911,9 @@
      "tagged": true,
      "rules": 113,
      "counts": {
-      "calls": 87,
-      "partial": 6,
-      "api-unused": 4,
+      "calls": 91,
+      "partial": 5,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -5979,14 +5923,10 @@
        "FRM-009",
        "FRM-048",
        "FRM-065",
-       "FRM-100",
        "FRM-110",
        "FRM-115"
       ],
       "api-unused": [
-       "FRM-098",
-       "FRM-101",
-       "FRM-102",
        "FRM-114"
       ],
       "missing": [
@@ -6107,6 +6047,7 @@
      "CO-REGISTER",
      "CO-AGREEMENTS",
      "CO-LEGAL-RESERVE",
+     "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
@@ -6117,8 +6058,10 @@
      "IS-2571",
      "IS-2572",
      "IS-2573",
+     "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IR-PME-STATE",
@@ -6165,7 +6108,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-MANAGEMENT-REPORT",
-     "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-PARTICIPATIONS-DISCLOSURE",
@@ -6173,10 +6115,8 @@
      "IS-CRL",
      "IS-2039",
      "IS-CREDITS",
-     "IS-2067",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
