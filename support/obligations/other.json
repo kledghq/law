@@ -115,7 +115,8 @@
           "lib/dividends/rules.ts",
           "lib/dividends/law-missing.ts"
         ],
-        "note": "Payments to non-residents are withheld at a provisional rate of lib/dividends/law-missing.ts or at a treaty rate typed by the user and carried to the 2777 (tests dividends.test.ts). Missing: the CGI 187 rates from @kledg/law, the 75 % rate for non-cooperative States, forms 5000 and 5001, IFU boxes for non-residents."
+        "note": "Payments to non-residents are withheld at a provisional rate of lib/dividends/law-missing.ts or at a treaty rate typed by the user and carried to the 2777 (tests dividends.test.ts). Missing: the CGI 187 rates from @kledg/law, the 75 % rate for non-cooperative States, forms 5000 and 5001, IFU boxes for non-residents.",
+        "evidence": "withholdingOn in lib/dividends/rules.ts calls nonResidentDividendWithholding (scope, rate, amount); treaty rate typed by the user overrides it; 2777 cadre 7 via form2777Lines. Missing: separate beneficial owner, foreign funds, 111 a advances, forms 5000/5001, non-resident IFU boxes."
       },
       "law": [
         "nonResidentDividendWithholding",
@@ -503,9 +504,10 @@
       "issue": "non-residents",
       "frequency": "each payment, declared and paid by the 15th of the month after the calendar quarter of the payment (CGI 1671 A)",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "Kledg records the supplier's country but neither computes the withholding nor produces the 2494."
+        "note": "Kledg records the supplier's country but neither computes the withholding nor produces the 2494.",
+        "evidence": "lib/invoices/non-resident-withholding.ts calls nonResidentFeeWithholding: warning on purchase invoices from suppliers established abroad, booking on 4425 with the supplier owed the net when the tiers record says withhold (Tiers.nonResidentWithholding, migration 20270318090000), 2494-SD deadline per quarter (lib/deadlines). Missing: the 2494-SD form, the non-cooperative States list (75 %), the supplier legal form, the actual payment date."
       },
       "law": [
         "nonResidentFeeWithholding",
@@ -861,9 +863,10 @@
       "frequency": "each payment, paid by the 15th of the month after the quarter",
       "penalty": "the withholding not made is due by the payer with interest and 40 % or 80 % surcharges (CGI art. 1727 and 1729)",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "Not in Kledg (OTH-182B covers fees and royalties of CGI 182 B, not this one)."
+        "note": "Not in Kledg (OTH-182B covers fees and royalties of CGI 182 B, not this one).",
+        "evidence": "nonResidentArtistWithholding in lib/invoices/non-resident-withholding.ts when the supplier record says artist or sports; same booking and 2494 deadline. Missing: as OTH-182B."
       },
       "law": [
         "nonResidentArtistWithholding",
