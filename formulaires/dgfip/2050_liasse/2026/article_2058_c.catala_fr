@@ -679,6 +679,46 @@ champ d'application RenseignementsDivers:
     -- SociétéFiliale: 2
 ```
 
+### Taux servi aux associés
+
+Le champ d'application TauxServiAuxAssociés fait la case ZK à partir des
+sommes que les associés ont mises à la disposition de la société, selon la
+notice : « Les sommes mises à disposition de la société s'entendent non
+seulement des comptes courants mais encore des prêts, avances, créances non
+réclamées, etc... Le taux d'intérêt comprend, le cas échéant, le taux
+d'indexation et le taux de rémunération proprement dit. » Lecture retenue :
+pour chaque somme, le taux est la somme de son taux de rémunération et de
+son taux d'indexation, en pourcentage ; la case porte le plus élevé de ces
+taux, et 0 quand aucune somme n'est rémunérée. Le déclarant donne les taux
+de chaque somme (ce que la convention de compte courant ou de prêt stipule) ;
+le champ RenseignementsDivers reçoit ce taux en ligne_zk.
+
+```catala-metadata
+déclaration structure SommeMiseÀDisposition:
+  # Taux de rémunération proprement dit, en pourcentage (3,5 pour 3,50 %).
+  donnée taux_de_rémunération contenu décimal
+  # Taux d'indexation, le cas échéant, en pourcentage (0 sans indexation).
+  donnée taux_d_indexation contenu décimal
+
+déclaration champ d'application TauxServiAuxAssociés:
+  # Les sommes mises à la disposition de la société par les associés.
+  entrée sommes contenu liste de SommeMiseÀDisposition
+  # « Taux d'intérêt le plus élevé servi aux associés à raison des sommes
+  # mises à la disposition de la société * | ZK | % »
+  résultat ligne_zk contenu décimal
+```
+
+```catala
+champ d'application TauxServiAuxAssociés:
+  # « Le taux d'intérêt comprend, le cas échéant, le taux d'indexation et le
+  # taux de rémunération proprement dit » ; le plus élevé ; 0 sans somme
+  # rémunérée.
+  définition ligne_zk égal à
+    combine tout s parmi sommes dans plus_élevé initialement 0,0 avec
+      (soit taux égal à s.taux_de_rémunération + s.taux_d_indexation dans
+       si taux > plus_élevé alors taux sinon plus_élevé)
+```
+
 ### Revenu brut social
 
 Le champ d'application RevenuBrutSocial fait les cases JS et JT des
@@ -876,4 +916,23 @@ champ d'application TestRevenuBrutSocial:
   assertion associé.montant = -6 300 €
   assertion associé.ligne_js = 6 300 €
   assertion associé.ligne_jt = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxServiAuxAssociés:
+  résultat aucune contenu TauxServiAuxAssociés
+  résultat deux contenu TauxServiAuxAssociés
+
+champ d'application TestTauxServiAuxAssociés:
+  définition aucune égal à résultat de TauxServiAuxAssociés avec { -- sommes: [] }
+  # Compte courant à 3,5 % indexé de 0,75 % ; prêt à 4 % sans indexation.
+  définition deux égal à résultat de TauxServiAuxAssociés avec {
+    -- sommes: [
+      SommeMiseÀDisposition { -- taux_de_rémunération: 3,5 -- taux_d_indexation: 0,75 };
+      SommeMiseÀDisposition { -- taux_de_rémunération: 4,0 -- taux_d_indexation: 0,0 }
+    ]
+  }
+  assertion aucune.ligne_zk = 0,0
+  assertion deux.ligne_zk = 4,25
 ```

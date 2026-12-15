@@ -2311,7 +2311,8 @@ const C58_GROUP = ['JA', 'JK', 'JL', 'JM', 'JC', 'JD', 'JN', 'JO', 'JP', 'JF'] a
 
 /**
  * 2058-C-SD, cadres « Divers » and « Régime de groupe »: ZK (the highest
- * interest rate paid to the associés, in percent), ZR (1 when the company
+ * interest rate paid to the associés, in percent; given, or computed from
+ * `partnerSums`), ZR (1 when the company
  * has subsidiaries and holdings to list on the 2059-G-SD, else 0), RG (aid
  * received that gave the donor the reduction of CGI art. 238 bis, 4), RH
  * (investment received that gave the investor the exceptional depreciation
@@ -2325,6 +2326,15 @@ export function form2058CMiscellaneous(input: {
   millesime: number
   /** ZK, in percent, at most two decimals (3.5 for 3,50 %). */
   highestInterestRatePercent?: number
+  /**
+   * Instead of `highestInterestRatePercent`: the sums the associés put at
+   * the company's disposal (current accounts, loans, advances...), each with
+   * its remuneration rate and its indexation rate, in percent with at most
+   * two decimals; ZK is the highest of their sums (notice 2032-NOT-SD: « Le
+   * taux d'intérêt comprend, le cas échéant, le taux d'indexation et le taux
+   * de rémunération proprement dit »), 0 with none.
+   */
+  partnerSums?: { remunerationRatePercent: number; indexationRatePercent?: number }[]
   subsidiariesAndHoldings: boolean
   boxes?: Boxes<'RG' | 'RH' | (typeof C58_GROUP)[number]>
   groupRole?: 'none' | 'parent' | 'subsidiary'
@@ -2334,7 +2344,15 @@ export function form2058CMiscellaneous(input: {
     const m = pick(input.millesime, C58_25, C58)
     const Q = m.QualiteDansLeGroupe
     const role = { none: Q.HorsDuRegimeDeGroupe, parent: Q.SocieteMere, subsidiary: Q.SocieteFiliale }[input.groupRole ?? 'none'](null)
-    const zk = hundredths(input.highestInterestRatePercent ?? 0, 'highestInterestRatePercent')
+    if (input.partnerSums && input.highestInterestRatePercent !== undefined) throw new RangeError('give highestInterestRatePercent or partnerSums, not both')
+    const zk = input.partnerSums
+      ? m.tauxServiAuxAssocies({
+          sommesIn: input.partnerSums.map((x, i) => ({
+            tauxDeRemuneration: hundredths(x.remunerationRatePercent, `partnerSums[${i}].remunerationRatePercent`),
+            tauxDIndexation: hundredths(x.indexationRatePercent ?? 0, `partnerSums[${i}].indexationRatePercent`),
+          })),
+        }).ligneZk
+      : hundredths(input.highestInterestRatePercent ?? 0, 'highestInterestRatePercent')
     const r = m.renseignementsDivers({
       ligneZkIn: zk,
       filialesEtParticipationsIn: input.subsidiariesAndHoldings,
