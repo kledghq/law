@@ -111,6 +111,10 @@
  * - das2Columns, das2AmountToDeclare, das2BeneficiaryListed
  *   (formulaires-das2.ts): form DAS2-T-SD 2025 and 2026 and its remarks;
  *   apprenticeshipTax gives the rates of C. trav. L6241-2 (paie-autres.ts).
+ * - nonResidentFeeWithholding, nonResidentArtistWithholding,
+ *   nonResidentWithholdingPayment, nonResidentDividendWithholding
+ *   (retenues-non-residents.ts): withholdings on payments to non-residents,
+ *   CGI 182 B, 182 A bis, 1671 A, 119 bis (2) with 187.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -162,3 +166,4 @@ export * from './api/registres.js'
 export * from './api/facturation-electronique.js'
 export * from './api/travail-vigilance.js'
 export * from './api/taux-interet.js'
+export * from './api/retenues-non-residents.js'
