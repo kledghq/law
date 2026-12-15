@@ -77,8 +77,9 @@ Les autres champs disent où le formulaire et la notice placent un montant :
 
 La taxe des acquisitions intracommunautaires de la ligne B2 se reporte
 « impérativement » ligne 17, celle des importations déductible ligne 24 :
-ce sont des « dont » que le déclarant remplit (le champ
-LigneDeLaTvaDéductibleSurImportations nomme la ligne 24).
+ce sont des « dont » que le déclarant remplit (les champs
+LigneDeLaTvaDesAcquisitionsIntracommunautaires et
+LigneDeLaTvaDéductibleSurImportations nomment les lignes 17 et 24).
 
 ```catala-metadata
 déclaration champ d'application DécompteTva:
@@ -212,6 +213,9 @@ déclaration champ d'application LigneDuTaux:
   # La ligne de TVA brute imprimée pour ce taux ; Absent : aucune ligne ne
   # le nomme (la ligne 13, « Anciens taux », reste au déclarant).
   résultat ligne contenu optionnel de LigneDuCadreB
+
+déclaration champ d'application LigneDeLaTvaDesAcquisitionsIntracommunautaires:
+  résultat ligne contenu LigneDuCadreB
 
 déclaration champ d'application LigneDeLaTvaDéductibleSurImportations:
   # La ligne « dont » de la TVA déductible sur importations hors produits
@@ -748,6 +752,13 @@ correspondance, pour chaque période d’imposition :
 
 Doit être impérativement mentionnée ici la taxe brute correspondant aux
 acquisitions taxables déclarées ligne B2.
+
+```catala
+champ d'application LigneDeLaTvaDesAcquisitionsIntracommunautaires:
+  # « Doit être impérativement mentionnée ici la taxe brute correspondant
+  # aux acquisitions taxables déclarées ligne B2. »
+  définition ligne égal à Ligne17
+```
 
 ✔ Ligne 18 : (ne concerne pas les DOM)
 
@@ -1654,4 +1665,12 @@ déclaration champ d'application TestLigneImportations:
 champ d'application TestLigneImportations:
   définition r égal à résultat de LigneDeLaTvaDéductibleSurImportations
   assertion r.ligne = Ligne24
+
+#[test]
+déclaration champ d'application TestLigneAcquisitions:
+  résultat r contenu LigneDeLaTvaDesAcquisitionsIntracommunautaires
+
+champ d'application TestLigneAcquisitions:
+  définition r égal à résultat de LigneDeLaTvaDesAcquisitionsIntracommunautaires
+  assertion r.ligne = Ligne17
 ```

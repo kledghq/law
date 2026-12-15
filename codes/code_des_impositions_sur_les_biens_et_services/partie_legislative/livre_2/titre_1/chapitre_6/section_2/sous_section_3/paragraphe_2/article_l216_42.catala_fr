@@ -1,0 +1,153 @@
+> Module Cibs_l216_42
+
+## Code des impositions sur les biens et services, article L216-42
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre VI : CONSTATATION DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Obligations formelles ; Sous-section 3 : Fiabilisation des données fiscales ; Paragraphe 2 : Registres_
+
+**Registres des transports intra-européens de biens au départ du territoire
+de taxation.** Le champ Registre dit si l'assujetti doit tenir un registre
+des transports qu'il organise : dans le cadre d'une présence temporaire sur
+le territoire d'un autre État membre (article L. 211-114), ou, jusqu'au
+30 juin 2028, dans le cadre du régime des stocks sous contrat de dépôt
+(article L. 211-119).
+
+Lectures retenues. La date d'appréciation est celle du transport. Le
+périmètre et le contenu des registres sont renvoyés à un décret (article
+L. 216-41) : ils restent hors du champ.
+
+Versions tenues : du 1er janvier 2027 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21642_2027_01_01
+  -- Cibsl21642_2028_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Transport:
+  # Présence temporaire sur le territoire d'un autre État membre (article
+  # L. 211-114).
+  -- PrésenceTemporaire
+  # Régime des stocks sous contrat de dépôt (article L. 211-119).
+  -- StocksSousContratDeDépôt
+  -- AutreTransport
+
+déclaration champ d'application Registre:
+  # Date du transport.
+  entrée date_appréciation contenu date
+  entrée transport contenu Transport
+  interne texte contenu Texte
+  résultat dû contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21642_2027_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2028-07-01|
+  conséquence égal à Cibsl21642_2028_07_01
+```
+
+### Version du 2027-01-01 au 2028-07-01 | LEGIARTI000054525370
+
+L'assujetti tient des registres des transports intra-européens suivants de
+biens en provenance du territoire de taxation :
+
+1° Ceux qu'il organise dans le cadre d'une présence temporaire sur le
+territoire d'un autre Etat membre de l'Union européenne au sens de l'article
+L. 211-114 ;
+
+2° Ceux qu'il organise dans le cadre du régime de stocks sous contrat de dépôt
+au sens de l'article L. 211-119.
+
+```catala
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « L'assujetti tient des registres des transports intra-européens
+  # suivants » : 1° présence temporaire ; 2° stocks sous contrat de dépôt.
+  définition dû
+    sous condition texte sous forme Cibsl21642_2027_01_01
+  conséquence égal à
+    selon transport sous forme
+    -- PrésenceTemporaire: vrai
+    -- StocksSousContratDeDépôt: vrai
+    -- AutreTransport: faux
+
+  définition dû
+    sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+```
+### Version à compter du 2028-07-01 | LEGIARTI000054592997
+
+L'assujetti tient un registre des transports intra-européens de biens en
+provenance du territoire de taxation qu'il organise dans le cadre d'une
+présence temporaire sur le territoire d'un autre Etat membre de l'Union
+européenne au sens de l'article L. 211-114.
+
+```catala
+champ d'application Registre:
+  # « L'assujetti tient un registre des transports intra-européens [...]
+  # qu'il organise dans le cadre d'une présence temporaire ».
+  définition dû
+    sous condition texte sous forme Cibsl21642_2028_07_01
+  conséquence égal à transport sous forme PrésenceTemporaire
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestRegistre:
+  résultat avant contenu Registre
+  résultat temporaire contenu Registre
+  résultat dépôt contenu Registre
+  résultat autre contenu Registre
+  résultat dépôt_2028 contenu Registre
+  résultat temporaire_2028 contenu Registre
+
+champ d'application TestRegistre:
+  définition avant égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31| -- transport: PrésenceTemporaire }
+  définition temporaire égal à résultat de Registre avec {
+    -- date_appréciation: |2027-01-01| -- transport: PrésenceTemporaire }
+  définition dépôt égal à résultat de Registre avec {
+    -- date_appréciation: |2028-06-30| -- transport: StocksSousContratDeDépôt }
+  définition autre égal à résultat de Registre avec {
+    -- date_appréciation: |2028-06-30| -- transport: AutreTransport }
+  définition dépôt_2028 égal à résultat de Registre avec {
+    -- date_appréciation: |2028-07-01| -- transport: StocksSousContratDeDépôt }
+  définition temporaire_2028 égal à résultat de Registre avec {
+    -- date_appréciation: |2028-07-01| -- transport: PrésenceTemporaire }
+  assertion non avant.dû
+  assertion temporaire.dû
+  assertion dépôt.dû
+  assertion non autre.dû
+  assertion non dépôt_2028.dû
+  assertion temporaire_2028.dû
+```

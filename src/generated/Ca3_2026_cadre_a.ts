@@ -18,57 +18,88 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 39, 12, 39, 39, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P1 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 40, 12, 40, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P2 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 41, 12, 41, 43, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P3 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 42, 12, 42, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P4 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 43, 12, 43, 35, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P5 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 53, 12, 53, 18, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P6 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 90, 12, 90, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P7 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 95, 12, 95, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P8 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 316, 5, 318, 28, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P9 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 596, 5, 596, 66, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P10 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 597, 39, 597, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 599, 5, 599, 70, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 600, 39, 600, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 604, 45, 604, 77, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 612, 5, 614, 48, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 613, 47, 613, 85, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 621, 5, 648, 19, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 656, 12, 656, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 659, 23, 664, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 665, 3, 665, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 665, 13, 665, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 666, 3, 666, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 667, 3, 667, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 667, 13, 667, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 668, 3, 668, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 672, 12, 672, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 675, 23, 680, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 681, 3, 681, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 685, 12, 685, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 686, 12, 686, 16, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 689, 23, 694, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 695, 3, 695, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 697, 26, 702, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 703, 3, 703, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 707, 12, 707, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 708, 12, 708, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 709, 12, 709, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 712, 24, 712, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 713, 24, 713, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 714, 24, 714, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 715, 3, 715, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 716, 3, 716, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 717, 3, 717, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 721, 12, 721, 19, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 722, 12, 722, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 725, 29, 726, 43, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 727, 3, 727, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 727, 13, 727, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 728, 33, 729, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 730, 3, 730, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 730, 13, 730, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P0 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 43, 12, 43, 39, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P1 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 44, 12, 44, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P2 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 45, 12, 45, 43, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P3 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 46, 12, 46, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P4 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 47, 12, 47, 35, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P5 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 57, 12, 57, 18, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P6 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 108, 12, 108, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P7 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 113, 12, 113, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P8 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 313, 22, 313, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P9 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 345, 22, 345, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P10 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 348, 22, 348, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 393, 22, 393, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 416, 22, 416, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 518, 22, 518, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 543, 22, 543, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 592, 22, 592, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 675, 5, 675, 66, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 676, 39, 676, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 678, 5, 678, 70, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 679, 39, 679, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 683, 45, 683, 77, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 691, 5, 693, 48, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 692, 47, 692, 85, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 700, 5, 727, 19, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 735, 12, 735, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 738, 23, 743, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 744, 3, 744, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 744, 13, 744, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 745, 3, 745, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 746, 3, 746, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 746, 13, 746, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 747, 3, 747, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 751, 12, 751, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 754, 23, 759, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 760, 3, 760, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 764, 12, 764, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 765, 12, 765, 16, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 768, 23, 773, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 774, 3, 774, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 776, 26, 781, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 782, 3, 782, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 786, 12, 786, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 787, 12, 787, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 788, 12, 788, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 791, 24, 791, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 792, 24, 792, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 793, 24, 793, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 794, 3, 794, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 795, 3, 795, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 796, 3, 796, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 800, 12, 800, 19, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 801, 12, 801, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 802, 12, 802, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 803, 12, 803, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 804, 12, 804, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 805, 12, 805, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 806, 12, 806, 28, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 807, 12, 807, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 810, 29, 811, 43, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 812, 3, 812, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 812, 13, 812, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 813, 33, 814, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 815, 3, 815, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 815, 13, 815, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 816, 41, 817, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 818, 33, 819, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 820, 33, 821, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 822, 41, 823, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 824, 38, 825, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 826, 50, 827, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 828, 3, 828, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 828, 13, 828, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 829, 3, 829, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 829, 13, 829, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 830, 3, 830, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 830, 13, 830, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 831, 3, 831, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 831, 13, 831, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 832, 3, 832, 45, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 832, 13, 832, 45, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 833, 3, 833, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 833, 13, 833, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
 
 export type LigneDuCadreA =
   | R.Enum<"LigneA1", R.Unit>
@@ -126,10 +157,22 @@ export const LigneDuCadreA = {
 
 export type OperationParticuliere =
   | R.Enum<"CessionDImmobilisation", R.Unit>
-  | R.Enum<"Importation", R.Unit>;
+  | R.Enum<"Importation", R.Unit>
+  | R.Enum<"AchatDePrestationsAUnNonEtabli", R.Unit>
+  | R.Enum<"AcquisitionIntracommunautaire", R.Unit>
+  | R.Enum<"AchatAUnNonEtabliArticle283_1", R.Unit>
+  | R.Enum<"PrestationAUnPreneurEtabliALEtranger", R.Unit>
+  | R.Enum<"VenteADistanceTaxableDansUnAutreEtat", R.Unit>
+  | R.Enum<"LivraisonIntracommunautaire", R.Unit>;
 export const OperationParticuliere = {
   CessionDImmobilisation: (v: R.Unit): OperationParticuliere => R.inj("CessionDImmobilisation", v, 0),
   Importation: (v: R.Unit): OperationParticuliere => R.inj("Importation", v, 1),
+  AchatDePrestationsAUnNonEtabli: (v: R.Unit): OperationParticuliere => R.inj("AchatDePrestationsAUnNonEtabli", v, 2),
+  AcquisitionIntracommunautaire: (v: R.Unit): OperationParticuliere => R.inj("AcquisitionIntracommunautaire", v, 3),
+  AchatAUnNonEtabliArticle283_1: (v: R.Unit): OperationParticuliere => R.inj("AchatAUnNonEtabliArticle283_1", v, 4),
+  PrestationAUnPreneurEtabliALEtranger: (v: R.Unit): OperationParticuliere => R.inj("PrestationAUnPreneurEtabliALEtranger", v, 5),
+  VenteADistanceTaxableDansUnAutreEtat: (v: R.Unit): OperationParticuliere => R.inj("VenteADistanceTaxableDansUnAutreEtat", v, 6),
+  LivraisonIntracommunautaire: (v: R.Unit): OperationParticuliere => R.inj("LivraisonIntracommunautaire", v, 7),
 } as const
 
 export interface OperationsRealisees {
@@ -174,6 +217,12 @@ export interface TestCodesDeCases {
 export interface TestLignesDesOperations {
   readonly cession: LigneDeLOperation;
   readonly importation: LigneDeLOperation;
+  readonly servicesNonEtabli: LigneDeLOperation;
+  readonly acquisition: LigneDeLOperation;
+  readonly achat283_1: LigneDeLOperation;
+  readonly prestationEtranger: LigneDeLOperation;
+  readonly venteADistance: LigneDeLOperation;
+  readonly livraisonIntracommunautaire: LigneDeLOperation;
 }
 
 export interface OperationsRealiseesIn {
@@ -213,7 +262,7 @@ export interface TestCodesDeCasesIn {
 export interface TestLignesDesOperationsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81];
 
 export function operationsRealisees(operationsRealiseesIn: OperationsRealiseesIn): OperationsRealisees {
   let operationsTaxees!: readonly (R.Money)[];
@@ -240,7 +289,7 @@ export function operationsRealisees(operationsRealiseesIn: OperationsRealiseesIn
   operationsTaxeesArrondies__1 = (x: R.Money): R.Money => {
                                    return R.roundMoney(x);
   };
-  operationsTaxeesArrondies__2 = R.present([R.map(operationsTaxeesArrondies__1, operationsTaxees), loc[9]] as const);
+  operationsTaxeesArrondies__2 = R.present([R.map(operationsTaxeesArrondies__1, operationsTaxees), loc[16]] as const);
   if (operationsTaxeesArrondies__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -248,7 +297,7 @@ export function operationsRealisees(operationsRealiseesIn: OperationsRealiseesIn
     arg = operationsTaxeesArrondies__2.value;
     operationsTaxeesArrondies = arg[0];
   }
-  ligneB5Arrondie__1 = R.present([R.roundMoney(ligneB5), loc[10]] as const);
+  ligneB5Arrondie__1 = R.present([R.roundMoney(ligneB5), loc[17]] as const);
   if (ligneB5Arrondie__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -259,7 +308,7 @@ export function operationsRealisees(operationsRealiseesIn: OperationsRealiseesIn
   operationsNonTaxeesArrondies__1 = (x__1: R.Money): R.Money => {
                                       return R.roundMoney(x__1);
   };
-  operationsNonTaxeesArrondies__2 = R.present([R.map(operationsNonTaxeesArrondies__1, operationsNonTaxees), loc[11]] as const);
+  operationsNonTaxeesArrondies__2 = R.present([R.map(operationsNonTaxeesArrondies__1, operationsNonTaxees), loc[18]] as const);
   if (operationsNonTaxeesArrondies__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -267,7 +316,7 @@ export function operationsRealisees(operationsRealiseesIn: OperationsRealiseesIn
     arg = operationsNonTaxeesArrondies__2.value;
     operationsNonTaxeesArrondies = arg[0];
   }
-  ligneF8Arrondie__1 = R.present([R.roundMoney(ligneF8), loc[12]] as const);
+  ligneF8Arrondie__1 = R.present([R.roundMoney(ligneF8), loc[19]] as const);
   if (ligneF8Arrondie__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -275,7 +324,7 @@ export function operationsRealisees(operationsRealiseesIn: OperationsRealiseesIn
     arg = ligneF8Arrondie__1.value;
     ligneF8Arrondie = arg[0];
   }
-  regularisationNegative__1 = R.present([((ligneB5 < BigInt(0)) || (ligneF8 < BigInt(0))), loc[13]] as const);
+  regularisationNegative__1 = R.present([((ligneB5 < BigInt(0)) || (ligneF8 < BigInt(0))), loc[20]] as const);
   if (regularisationNegative__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -300,11 +349,11 @@ export function amendeTaxeAutoliquideeNonDeclaree(amendeTaxeAutoliquideeNonDecla
   coutsNonGreves = amendeTaxeAutoliquideeNonDeclareeIn.coutsNonGrevesIn;
   baseDImposition = amendeTaxeAutoliquideeNonDeclareeIn.baseDImpositionIn;
   if ((livraisonASoiMeme && (baseDImposition > BigInt(0)))) {
-    amende__1 = R.multMonRat(R.multMonRat(droitsADeductionNonDeclares, R.Decimal.of("1/20")), R.divMonMon(loc[15], coutsNonGreves, baseDImposition));
+    amende__1 = R.multMonRat(R.multMonRat(droitsADeductionNonDeclares, R.Decimal.of("1/20")), R.divMonMon(loc[22], coutsNonGreves, baseDImposition));
   } else {
      amende__1 = R.multMonRat(droitsADeductionNonDeclares, R.Decimal.of("1/20"));
   }
-  amende__2 = R.present([amende__1, loc[14]] as const);
+  amende__2 = R.present([amende__1, loc[21]] as const);
   if (amende__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -318,22 +367,263 @@ export function amendeTaxeAutoliquideeNonDeclaree(amendeTaxeAutoliquideeNonDecla
 export function ligneDeLOperation(ligneDeLOperationIn: LigneDeLOperationIn): LigneDeLOperation {
   let operation!: OperationParticuliere;
   let ligne!: LigneDuCadreA;
-  let ligne__1!: LigneDuCadreA;
+  let ligne__1!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne1!: boolean;
   let ligne__2!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne2!: boolean;
+  let ligne__3!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne3!: boolean;
+  let ligne__4!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne4!: boolean;
+  let ligne__5!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne5!: boolean;
+  let ligne__6!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne6!: boolean;
+  let ligne__7!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne7!: boolean;
+  let ligne__8!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne8!: boolean;
+  let ligne__9!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
   let arg!: readonly [LigneDuCadreA, R.SourcePosition];
   operation = ligneDeLOperationIn.operationIn;
   if (operation.tag === "CessionDImmobilisation") {
-    ligne__1 = R.inj("LigneA2", R.UNIT, 1);
+    ligne1 = false;
   }
   else if (operation.tag === "Importation") {
-    ligne__1 = R.inj("LigneA4", R.UNIT, 3);
+    ligne1 = false;
   }
-  ligne__2 = R.present([ligne__1, loc[8]] as const);
-  if (ligne__2.tag === "Absent") {
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne1 = true;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne1 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne1 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne1 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne1 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne1 = false;
+  }
+  if (ligne1) {
+    ligne__1 = R.present([R.inj("LigneA3", R.UNIT, 2), loc[8]] as const);
+  } else {
+     ligne__1 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne2 = true;
+  }
+  else if (operation.tag === "Importation") {
+    ligne2 = false;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne2 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne2 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne2 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne2 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne2 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne2 = false;
+  }
+  if (ligne2) {
+    ligne__2 = R.present([R.inj("LigneA2", R.UNIT, 1), loc[9]] as const);
+  } else {
+     ligne__2 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne3 = false;
+  }
+  else if (operation.tag === "Importation") {
+    ligne3 = true;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne3 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne3 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne3 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne3 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne3 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne3 = false;
+  }
+  if (ligne3) {
+    ligne__3 = R.present([R.inj("LigneA4", R.UNIT, 3), loc[10]] as const);
+  } else {
+     ligne__3 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne4 = false;
+  }
+  else if (operation.tag === "Importation") {
+    ligne4 = false;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne4 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne4 = true;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne4 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne4 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne4 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne4 = false;
+  }
+  if (ligne4) {
+    ligne__4 = R.present([R.inj("LigneB2", R.UNIT, 6), loc[11]] as const);
+  } else {
+     ligne__4 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne5 = false;
+  }
+  else if (operation.tag === "Importation") {
+    ligne5 = false;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne5 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne5 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne5 = true;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne5 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne5 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne5 = false;
+  }
+  if (ligne5) {
+    ligne__5 = R.present([R.inj("LigneB4", R.UNIT, 8), loc[12]] as const);
+  } else {
+     ligne__5 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne6 = false;
+  }
+  else if (operation.tag === "Importation") {
+    ligne6 = false;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne6 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne6 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne6 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne6 = true;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne6 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne6 = false;
+  }
+  if (ligne6) {
+    ligne__6 = R.present([R.inj("LigneE2", R.UNIT, 11), loc[13]] as const);
+  } else {
+     ligne__6 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne7 = false;
+  }
+  else if (operation.tag === "Importation") {
+    ligne7 = false;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne7 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne7 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne7 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne7 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne7 = true;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne7 = false;
+  }
+  if (ligne7) {
+    ligne__7 = R.present([R.inj("LigneE3", R.UNIT, 12), loc[14]] as const);
+  } else {
+     ligne__7 = R.absent;
+  }
+  if (operation.tag === "CessionDImmobilisation") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "Importation") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "AchatDePrestationsAUnNonEtabli") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "AcquisitionIntracommunautaire") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "AchatAUnNonEtabliArticle283_1") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "PrestationAUnPreneurEtabliALEtranger") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "VenteADistanceTaxableDansUnAutreEtat") {
+    ligne8 = false;
+  }
+  else if (operation.tag === "LivraisonIntracommunautaire") {
+    ligne8 = true;
+  }
+  if (ligne8) {
+    ligne__8 = R.present([R.inj("LigneF2", R.UNIT, 17), loc[15]] as const);
+  } else {
+     ligne__8 = R.absent;
+  }
+  ligne__9 = R.handleExceptions([ligne__1, ligne__2, ligne__3, ligne__4, ligne__5, ligne__6, ligne__7, ligne__8]);
+  if (ligne__9.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
-  else if (ligne__2.tag === "Present") {
-    arg = ligne__2.value;
+  else if (ligne__9.tag === "Present") {
+    arg = ligne__9.value;
     ligne = arg[0];
   }
   return { ligne: ligne };
@@ -421,7 +711,7 @@ export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
   else if (ligne.tag === "LigneF9") {
     code__1 = BigInt(61);
   }
-  code__2 = R.present([code__1, loc[16]] as const);
+  code__2 = R.present([code__1, loc[23]] as const);
   if (code__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -440,29 +730,29 @@ export function testArrondis(testArrondisIn: TestArrondisIn): TestArrondis {
   let arg!: readonly [OperationsRealisees, R.SourcePosition];
   result = operationsRealisees({ operationsTaxeesIn: [BigInt(1000049), BigInt(250050), BigInt(3000000050)], ligneB5In: BigInt(12050), operationsNonTaxeesIn: [BigInt(99949)], ligneF8In: BigInt(0) });
   result1 = { operationsTaxeesArrondies: result.operationsTaxeesArrondies, ligneB5Arrondie: result.ligneB5Arrondie, operationsNonTaxeesArrondies: result.operationsNonTaxeesArrondies, ligneF8Arrondie: result.ligneF8Arrondie, regularisationNegative: result.regularisationNegative };
-  r__1 = R.present([result1, loc[18]] as const);
+  r__1 = R.present([result1, loc[25]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[24]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[20], r.operationsTaxeesArrondies, [BigInt(1000000), BigInt(250100), BigInt(3000000100)]))) {
+  if ((!R.eq(loc[27], r.operationsTaxeesArrondies, [BigInt(1000000), BigInt(250100), BigInt(3000000100)]))) {
     r;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(r.ligneB5Arrondie === BigInt(12100)))) {
     r;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[28]);
   }
-  if ((!R.eq(loc[23], r.operationsNonTaxeesArrondies, [BigInt(99900)]))) {
+  if ((!R.eq(loc[30], r.operationsNonTaxeesArrondies, [BigInt(99900)]))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[29]);
   }
   if ((!(!r.regularisationNegative))) {
     r;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[31]);
   }
   return { r: r };
 }
@@ -475,9 +765,9 @@ export function testRegularisationNegative(testRegularisationNegativeIn: TestReg
   let arg!: readonly [OperationsRealisees, R.SourcePosition];
   result = operationsRealisees({ operationsTaxeesIn: [], ligneB5In: BigInt(0), operationsNonTaxeesIn: [], ligneF8In: BigInt(-1000) });
   result1 = { operationsTaxeesArrondies: result.operationsTaxeesArrondies, ligneB5Arrondie: result.ligneB5Arrondie, operationsNonTaxeesArrondies: result.operationsNonTaxeesArrondies, ligneF8Arrondie: result.ligneF8Arrondie, regularisationNegative: result.regularisationNegative };
-  r__1 = R.present([result1, loc[26]] as const);
+  r__1 = R.present([result1, loc[33]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[32]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -485,7 +775,7 @@ export function testRegularisationNegative(testRegularisationNegativeIn: TestReg
   }
   if ((!r.regularisationNegative)) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[34]);
   }
   return { r: r };
 }
@@ -502,9 +792,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   let lasm__1!: R.Option<readonly [AmendeTaxeAutoliquideeNonDeclaree, R.SourcePosition]>;
   result = amendeTaxeAutoliquideeNonDeclaree({ droitsADeductionNonDeclaresIn: BigInt(4000000000), livraisonASoiMemeIn: false, coutsNonGrevesIn: BigInt(0), baseDImpositionIn: BigInt(0) });
   result1 = { amende: result.amende };
-  r__1 = R.present([result1, loc[30]] as const);
+  r__1 = R.present([result1, loc[37]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[35]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -512,9 +802,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   result__1 = amendeTaxeAutoliquideeNonDeclaree({ droitsADeductionNonDeclaresIn: BigInt(2000000), livraisonASoiMemeIn: true, coutsNonGrevesIn: BigInt(2500000), baseDImpositionIn: BigInt(10000000) });
   result1__1 = { amende: result__1.amende };
-  lasm__1 = R.present([result1__1, loc[32]] as const);
+  lasm__1 = R.present([result1__1, loc[39]] as const);
   if (lasm__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[36]);
   }
   else if (lasm__1.tag === "Present") {
     arg = lasm__1.value;
@@ -522,11 +812,11 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   if ((!(r.amende === BigInt(200000000)))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(lasm.amende === BigInt(25000)))) {
     lasm;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[40]);
   }
   return { r: r, lasm: lasm };
 }
@@ -547,9 +837,9 @@ export function testCodesDeCases(testCodesDeCasesIn: TestCodesDeCasesIn): TestCo
   let f9__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
   result = codeDeCase({ ligneIn: R.inj("LigneA1", R.UNIT, 0) });
   result1 = { code: result.code };
-  a1__1 = R.present([result1, loc[37]] as const);
+  a1__1 = R.present([result1, loc[44]] as const);
   if (a1__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[41]);
   }
   else if (a1__1.tag === "Present") {
     arg = a1__1.value;
@@ -557,9 +847,9 @@ export function testCodesDeCases(testCodesDeCasesIn: TestCodesDeCasesIn): TestCo
   }
   result__1 = codeDeCase({ ligneIn: R.inj("LigneB2", R.UNIT, 6) });
   result1__1 = { code: result__1.code };
-  b2__1 = R.present([result1__1, loc[38]] as const);
+  b2__1 = R.present([result1__1, loc[45]] as const);
   if (b2__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[42]);
   }
   else if (b2__1.tag === "Present") {
     arg = b2__1.value;
@@ -567,9 +857,9 @@ export function testCodesDeCases(testCodesDeCasesIn: TestCodesDeCasesIn): TestCo
   }
   result__2 = codeDeCase({ ligneIn: R.inj("LigneF9", R.UNIT, 24) });
   result1__2 = { code: result__2.code };
-  f9__1 = R.present([result1__2, loc[39]] as const);
+  f9__1 = R.present([result1__2, loc[46]] as const);
   if (f9__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[43]);
   }
   else if (f9__1.tag === "Present") {
     arg = f9__1.value;
@@ -577,15 +867,15 @@ export function testCodesDeCases(testCodesDeCasesIn: TestCodesDeCasesIn): TestCo
   }
   if ((!(a1.code === BigInt(979)))) {
     a1;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(b2.code === BigInt(31)))) {
     b2;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(f9.code === BigInt(61)))) {
     f9;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { a1: a1, b2: b2, f9: f9 };
 }
@@ -600,11 +890,35 @@ export function testLignesDesOperations(testLignesDesOperationsIn: TestLignesDes
   let result__1!: LigneDeLOperation;
   let result1__1!: LigneDeLOperation;
   let importation__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let servicesNonEtabli!: LigneDeLOperation;
+  let result__2!: LigneDeLOperation;
+  let result1__2!: LigneDeLOperation;
+  let servicesNonEtabli__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let acquisition!: LigneDeLOperation;
+  let result__3!: LigneDeLOperation;
+  let result1__3!: LigneDeLOperation;
+  let acquisition__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let achat283_1!: LigneDeLOperation;
+  let result__4!: LigneDeLOperation;
+  let result1__4!: LigneDeLOperation;
+  let achat283_1__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let prestationEtranger!: LigneDeLOperation;
+  let result__5!: LigneDeLOperation;
+  let result1__5!: LigneDeLOperation;
+  let prestationEtranger__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let venteADistance!: LigneDeLOperation;
+  let result__6!: LigneDeLOperation;
+  let result1__6!: LigneDeLOperation;
+  let venteADistance__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let livraisonIntracommunautaire!: LigneDeLOperation;
+  let result__7!: LigneDeLOperation;
+  let result1__7!: LigneDeLOperation;
+  let livraisonIntracommunautaire__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
   result = ligneDeLOperation({ operationIn: R.inj("CessionDImmobilisation", R.UNIT, 0) });
   result1 = { ligne: result.ligne };
-  cession__1 = R.present([result1, loc[45]] as const);
+  cession__1 = R.present([result1, loc[58]] as const);
   if (cession__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[50]);
   }
   else if (cession__1.tag === "Present") {
     arg = cession__1.value;
@@ -612,23 +926,107 @@ export function testLignesDesOperations(testLignesDesOperationsIn: TestLignesDes
   }
   result__1 = ligneDeLOperation({ operationIn: R.inj("Importation", R.UNIT, 1) });
   result1__1 = { ligne: result__1.ligne };
-  importation__1 = R.present([result1__1, loc[48]] as const);
+  importation__1 = R.present([result1__1, loc[61]] as const);
   if (importation__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[51]);
   }
   else if (importation__1.tag === "Present") {
     arg = importation__1.value;
     importation = arg[0];
   }
-  if ((!R.eq(loc[47], cession.ligne, R.inj("LigneA2", R.UNIT, 1)))) {
+  result__2 = ligneDeLOperation({ operationIn: R.inj("AchatDePrestationsAUnNonEtabli", R.UNIT, 2) });
+  result1__2 = { ligne: result__2.ligne };
+  servicesNonEtabli__1 = R.present([result1__2, loc[64]] as const);
+  if (servicesNonEtabli__1.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (servicesNonEtabli__1.tag === "Present") {
+    arg = servicesNonEtabli__1.value;
+    servicesNonEtabli = arg[0];
+  }
+  result__3 = ligneDeLOperation({ operationIn: R.inj("AcquisitionIntracommunautaire", R.UNIT, 3) });
+  result1__3 = { ligne: result__3.ligne };
+  acquisition__1 = R.present([result1__3, loc[65]] as const);
+  if (acquisition__1.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (acquisition__1.tag === "Present") {
+    arg = acquisition__1.value;
+    acquisition = arg[0];
+  }
+  result__4 = ligneDeLOperation({ operationIn: R.inj("AchatAUnNonEtabliArticle283_1", R.UNIT, 4) });
+  result1__4 = { ligne: result__4.ligne };
+  achat283_1__1 = R.present([result1__4, loc[66]] as const);
+  if (achat283_1__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (achat283_1__1.tag === "Present") {
+    arg = achat283_1__1.value;
+    achat283_1 = arg[0];
+  }
+  result__5 = ligneDeLOperation({ operationIn: R.inj("PrestationAUnPreneurEtabliALEtranger", R.UNIT, 5) });
+  result1__5 = { ligne: result__5.ligne };
+  prestationEtranger__1 = R.present([result1__5, loc[67]] as const);
+  if (prestationEtranger__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (prestationEtranger__1.tag === "Present") {
+    arg = prestationEtranger__1.value;
+    prestationEtranger = arg[0];
+  }
+  result__6 = ligneDeLOperation({ operationIn: R.inj("VenteADistanceTaxableDansUnAutreEtat", R.UNIT, 6) });
+  result1__6 = { ligne: result__6.ligne };
+  venteADistance__1 = R.present([result1__6, loc[68]] as const);
+  if (venteADistance__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (venteADistance__1.tag === "Present") {
+    arg = venteADistance__1.value;
+    venteADistance = arg[0];
+  }
+  result__7 = ligneDeLOperation({ operationIn: R.inj("LivraisonIntracommunautaire", R.UNIT, 7) });
+  result1__7 = { ligne: result__7.ligne };
+  livraisonIntracommunautaire__1 = R.present([result1__7, loc[69]] as const);
+  if (livraisonIntracommunautaire__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (livraisonIntracommunautaire__1.tag === "Present") {
+    arg = livraisonIntracommunautaire__1.value;
+    livraisonIntracommunautaire = arg[0];
+  }
+  if ((!R.eq(loc[60], cession.ligne, R.inj("LigneA2", R.UNIT, 1)))) {
     cession;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[59]);
   }
-  if ((!R.eq(loc[50], importation.ligne, R.inj("LigneA4", R.UNIT, 3)))) {
+  if ((!R.eq(loc[63], importation.ligne, R.inj("LigneA4", R.UNIT, 3)))) {
     importation;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[62]);
   }
-  return { cession: cession, importation: importation };
+  if ((!R.eq(loc[71], servicesNonEtabli.ligne, R.inj("LigneA3", R.UNIT, 2)))) {
+    servicesNonEtabli;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!R.eq(loc[73], acquisition.ligne, R.inj("LigneB2", R.UNIT, 6)))) {
+    acquisition;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!R.eq(loc[75], achat283_1.ligne, R.inj("LigneB4", R.UNIT, 8)))) {
+    achat283_1;
+    R.error("AssertionFailed", loc[74]);
+  }
+  if ((!R.eq(loc[77], prestationEtranger.ligne, R.inj("LigneE2", R.UNIT, 11)))) {
+    prestationEtranger;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!R.eq(loc[79], venteADistance.ligne, R.inj("LigneE3", R.UNIT, 12)))) {
+    venteADistance;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!R.eq(loc[81], livraisonIntracommunautaire.ligne, R.inj("LigneF2", R.UNIT, 17)))) {
+    livraisonIntracommunautaire;
+    R.error("AssertionFailed", loc[80]);
+  }
+  return { cession: cession, importation: importation, servicesNonEtabli: servicesNonEtabli, acquisition: acquisition, achat283_1: achat283_1, prestationEtranger: prestationEtranger, venteADistance: venteADistance, livraisonIntracommunautaire: livraisonIntracommunautaire };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -730,6 +1128,30 @@ export const __tests: Record<string, () => unknown> = {
       R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[6], testLignesDesOperations1.importation.ligne, R.inj("LigneA4", R.UNIT, 3)))) {
+      testLignesDesOperations1;
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testLignesDesOperations1.servicesNonEtabli.ligne, R.inj("LigneA3", R.UNIT, 2)))) {
+      testLignesDesOperations1;
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testLignesDesOperations1.acquisition.ligne, R.inj("LigneB2", R.UNIT, 6)))) {
+      testLignesDesOperations1;
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testLignesDesOperations1.achat283_1.ligne, R.inj("LigneB4", R.UNIT, 8)))) {
+      testLignesDesOperations1;
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testLignesDesOperations1.prestationEtranger.ligne, R.inj("LigneE2", R.UNIT, 11)))) {
+      testLignesDesOperations1;
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testLignesDesOperations1.venteADistance.ligne, R.inj("LigneE3", R.UNIT, 12)))) {
+      testLignesDesOperations1;
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testLignesDesOperations1.livraisonIntracommunautaire.ligne, R.inj("LigneF2", R.UNIT, 17)))) {
       testLignesDesOperations1;
       R.error("AssertionFailed", loc[6], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }

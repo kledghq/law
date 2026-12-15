@@ -1,0 +1,346 @@
+> Module Cgi_298_sexdecies_f
+
+## Code général des impôts, article 298 sexdecies F
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; IX : Services fournis par voie électronique ; A : Régime particulier applicable aux prestations de services fournies par des assujettis non établis sur le territoire de l'Union européenne_
+
+**Régime particulier hors Union (guichet unique des assujettis non établis
+dans l'Union européenne).** Trois champs :
+
+- RégimeParticulier (1 et 5) : si un assujetti peut se prévaloir du régime
+  pour une prestation de services, c'est-à-dire s'il n'a ni le siège de son
+  activité ni d'établissement stable dans l'Union et fournit le service à
+  une personne non assujettie établie, domiciliée ou résidant dans un État
+  membre ; et la période de sa déclaration, le trimestre civil qui contient
+  la prestation, déposée même sans service fourni ;
+- ModificationDéclaration (5 bis) : la dernière date à laquelle une
+  déclaration ultérieure peut modifier une déclaration, trois ans après la
+  date à laquelle celle-ci devait être déposée ;
+- Registre (9) : la date jusqu'à laquelle le registre des opérations est
+  conservé, dix ans à compter du 31 décembre de l'année de l'opération.
+
+Lectures retenues. Le délai de dépôt de la déclaration n'est pas dans ce
+texte (article 369 septies de la directive 2006/112/CE, avant la fin du mois
+qui suit le trimestre) : il est une entrée. Le délai de trois ans court du
+lendemain de cette date et expire le même jour trois ans plus tard (le 28
+février pour un 29 février) ; celui de dix ans expire le 31 décembre de la
+dixième année qui suit celle de l'opération. L'ordonnance n° 2025-1247 du
+17 décembre 2025 abroge l'article au 1er janvier 2027 ; son article 15 en
+maintient les 1 à 8 bis jusqu'à leur reprise par voie réglementaire, pas
+le 9 : le registre n'a plus de règle ici pour une opération du 1er janvier
+2027 ou après (le code des impositions sur les biens et services renvoie
+les registres à un décret, article L. 216-41). Restent hors du champ :
+l'information de l'administration (2), le numéro d'identification (3),
+l'exclusion (4), les mentions de la déclaration, la monnaie, le paiement
+et la déduction (6 à 8 bis, 10).
+
+Versions tenues : du 1er juillet 2021 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi298sexdeciesf_2021_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RégimeParticulier:
+  # Date de la prestation.
+  entrée date_appréciation contenu date
+  # Siège de l'activité économique ou établissement stable dans l'Union.
+  entrée établi_dans_l_union contenu booléen
+  # Le destinataire est une personne non assujettie établie, domiciliée ou
+  # résidant dans un État membre.
+  entrée destinataire_non_assujetti_dans_l_union contenu booléen
+  interne texte contenu Texte
+  interne trimestre contenu entier
+  résultat peut_se_prévaloir contenu booléen
+  résultat début_période contenu date
+  résultat fin_période contenu date
+  résultat déclaration_même_sans_opération contenu booléen
+
+déclaration champ d'application ModificationDéclaration:
+  # Date de la déclaration ultérieure qui apporte la modification.
+  entrée date_appréciation contenu date
+  # Date à laquelle la déclaration initiale devait être déposée.
+  entrée date_limite_initiale contenu date
+  interne texte contenu Texte
+  résultat modification_prévue contenu booléen
+  résultat date_limite_modification contenu date
+  résultat dans_le_délai contenu booléen
+
+déclaration champ d'application Registre:
+  # Date de l'opération.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat prévu contenu booléen
+  résultat conservation_jusqu_au contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi298sexdeciesf_2021_07_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2021-07-01 au 2222-02-22 | LEGIARTI000042887609
+
+1. Tout assujetti non établi dans l'Union européenne qui fournit des
+prestations de services à une personne non assujettie qui est établie dans un
+Etat membre de l'Union européenne, y a son domicile ou sa résidence
+habituelle, peut se prévaloir du régime particulier exposé au présent article.
+Ce régime particulier est applicable à l'ensemble de ces services fournis dans
+l'Union européenne.
+
+Est considéré comme un assujetti non établi dans l'Union européenne un
+assujetti qui n'a pas établi le siège de son activité économique et ne dispose
+pas d'établissement stable sur le territoire de l'Union européenne.
+
+Est considéré comme Etat membre d'identification, l'Etat membre auquel
+l'assujetti non établi dans l'Union européenne choisit de notifier le moment
+où commence son activité en qualité d'assujetti sur le territoire de l'Union
+européenne conformément aux dispositions du présent article.
+
+On entend par Etat membre de consommation, l'Etat membre de l'Union européenne
+dans lequel, conformément au titre V du chapitre 3 de la directive 2006/112/CE
+du Conseil, du 28 novembre 2006, relative au système commun de taxe sur la
+valeur ajoutée, les prestations de services sont réputées avoir lieu.
+
+2. Il informe l'administration du moment où il commence son activité
+imposable, la cesse ou la modifie au point de ne plus pouvoir se prévaloir de
+ce régime particulier. Il communique cette information et notifie à
+l'administration toute modification par voie électronique dans les conditions
+fixées par arrêté.
+
+3. L'administration lui attribue et lui communique par voie électronique un
+numéro individuel d'identification aux fins de l'application du présent régime
+particulier dont les modalités sont fixées par décret.
+
+4. L'administration l'exclut du présent régime particulier dans les cas
+suivants :
+
+a. S'il notifie qu'il ne fournit plus de services mentionnés au 1 ;
+
+b. Ou si l'administration peut présumer, par d'autres moyens, que ses
+activités imposables ont pris fin ;
+
+c. Ou s'il ne remplit plus les conditions nécessaires pour être autorisé à se
+prévaloir du présent régime particulier ;
+
+d. Ou si, de manière systématique, il ne se conforme pas aux règles relatives
+au présent régime particulier
+
+Les modalités d'une telle exclusion sont fixées par décret.
+
+5. Pour chaque trimestre civil, il dépose, par voie électronique, une
+déclaration de taxe sur la valeur ajoutée, que des services couverts par le
+présent régime particulier aient été fournis ou non au titre de cette période.
+La déclaration de taxe sur la valeur ajoutée comporte le numéro
+d'identification mentionné au 3 et, pour chaque Etat membre de consommation
+dans lequel la taxe est due, la valeur totale hors taxe sur la valeur ajoutée
+des prestations de services mentionnées au 1 pour la période imposable et le
+montant total de la taxe correspondante ventilé par taux d'imposition. Les
+taux d'imposition applicables et le montant total de la taxe due sont
+également indiqués. Les modalités de cette déclaration sont fixées par arrêté.
+
+5 bis. Lorsqu'il est nécessaire d'apporter des modifications à la déclaration
+de taxe sur la valeur ajoutée après la transmission de celle-ci, ces
+modifications sont incluses dans une déclaration ultérieure, dans un délai de
+trois ans à compter de la date à laquelle la déclaration initiale devait être
+déposée conformément au 5. Cette déclaration de taxe sur la valeur ajoutée
+ultérieure précise l'Etat membre de consommation concerné, la période
+imposable et le montant de taxe sur la valeur ajoutée pour lequel des
+modifications sont nécessaires.
+
+6. La déclaration de taxe sur la valeur ajoutée est libellée en euros.
+
+7. Il acquitte la taxe sur la valeur ajoutée en mentionnant la déclaration de
+taxe sur la valeur ajoutée sur laquelle est liquidée la taxe, lorsqu'il dépose
+sa déclaration, au plus tard à l'expiration du délai dans lequel la
+déclaration doit être déposée. Le paiement est effectué sur un compte bancaire
+libellé en euros.
+
+8. Un assujetti qui se prévaut, dans un autre Etat membre, du régime
+particulier prévu à la section 2 du chapitre 6 du titre XII de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 précitée ne peut, en ce qui
+concerne ses activités imposables couvertes par ce régime particulier, déduire
+aucun montant de taxe sur la valeur ajoutée en France. La taxe afférente aux
+livraisons de biens et prestations de services couvertes par ce régime est
+remboursée selon les modalités prévues au d du V de l'article 271 du présent
+code.
+
+8 bis. Nonobstant les dispositions du 8 du présent article, si un assujetti
+qui se prévaut, dans un autre Etat membre, du régime particulier prévu à la
+section 2 du chapitre 6 du titre XII de la directive 2006/112/ CE du Conseil
+du 28 novembre 2006 précitée est tenu de se faire identifier en France pour
+des activités non couvertes par ce régime particulier, il opère la déduction
+de la taxe sur la valeur ajoutée afférente aux biens et services utilisés pour
+les besoins de ses opérations imposables couvertes par ce régime particulier
+conformément à l'article 271 du présent code.
+
+9. Il tient un registre des opérations relevant de ce régime particulier. Ce
+registre doit, sur demande, être mis par voie électronique à la disposition
+des administrations de l'Etat membre d'identification et de l'Etat membre de
+consommation. Il est suffisamment détaillé pour permettre à l'administration
+de l'Etat membre de consommation de vérifier l'exactitude de la déclaration de
+taxe sur la valeur ajoutée mentionnée au 5 du présent article dans les
+conditions déterminées par arrêté.
+
+Le registre est conservé pendant dix ans à compter du 31 décembre de l'année
+de l'opération.
+
+10. Les dispositions prévues à l'article 289 A ne s'appliquent pas aux
+assujettis non établis dans l'Union européenne et relevant de ce régime
+particulier.
+
+```catala
+champ d'application RégimeParticulier:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1 : « Tout assujetti non établi dans l'Union européenne qui fournit des
+  # prestations de services à une personne non assujettie qui est établie
+  # dans un Etat membre [...] peut se prévaloir du régime particulier » ;
+  # « un assujetti qui n'a pas établi le siège de son activité économique et
+  # ne dispose pas d'établissement stable sur le territoire de l'Union ».
+  définition peut_se_prévaloir égal à
+    non (texte sous forme AucunTexte)
+    et non établi_dans_l_union
+    et destinataire_non_assujetti_dans_l_union
+
+  # 5 : « Pour chaque trimestre civil, il dépose [...] une déclaration [...],
+  # que des services couverts par le présent régime particulier aient été
+  # fournis ou non au titre de cette période ».
+  définition déclaration_même_sans_opération égal à peut_se_prévaloir
+  définition trimestre égal à
+    soit numéro_mois égal à Date.accès_mois de date_appréciation dans
+    si numéro_mois <= 3 alors 0 sinon si numéro_mois <= 6 alors 1
+    sinon si numéro_mois <= 9 alors 2 sinon 3
+  définition début_période égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    soit premier_mois égal à trimestre * 3 + 1 dans
+    Date.depuis_année_mois_jour de millésime, premier_mois, 1
+  définition fin_période égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    soit dernier_mois égal à trimestre * 3 + 3 dans
+    Date.dernier_jour_du_mois de
+      (Date.depuis_année_mois_jour de millésime, dernier_mois, 1)
+
+champ d'application ModificationDéclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 5 bis : « dans un délai de trois ans à compter de la date à laquelle la
+  # déclaration initiale devait être déposée ».
+  définition modification_prévue égal à non (texte sous forme AucunTexte)
+  définition date_limite_modification égal à
+    Date.ajout_arrondi_inférieur de date_limite_initiale, 3 an
+  définition dans_le_délai égal à
+    modification_prévue et date_appréciation <= date_limite_modification
+
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 9 : « Le registre est conservé pendant dix ans à compter du 31 décembre
+  # de l'année de l'opération ». Le 9 n'est pas maintenu au-delà du
+  # 31 décembre 2026 (ordonnance n° 2025-1247, articles 9, 15 et 49).
+  définition prévu égal à
+    non (texte sous forme AucunTexte)
+    et date_appréciation < |2027-01-01|
+  définition conservation_jusqu_au égal à
+    Date.dernier_jour_de_l_année de
+      (Date.premier_jour_de_l_année de date_appréciation + 10 an)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-06-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestRégimeParticulier:
+  résultat avant contenu RégimeParticulier
+  résultat premier_jour contenu RégimeParticulier
+  résultat établi_en_france contenu RégimeParticulier
+  résultat assujetti contenu RégimeParticulier
+  résultat après_2027 contenu RégimeParticulier
+
+champ d'application TestRégimeParticulier:
+  définition avant égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2021-06-30| -- établi_dans_l_union: faux
+    -- destinataire_non_assujetti_dans_l_union: vrai }
+  définition premier_jour égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2021-07-01| -- établi_dans_l_union: faux
+    -- destinataire_non_assujetti_dans_l_union: vrai }
+  définition établi_en_france égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2025-11-30| -- établi_dans_l_union: vrai
+    -- destinataire_non_assujetti_dans_l_union: vrai }
+  définition assujetti égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2025-11-30| -- établi_dans_l_union: faux
+    -- destinataire_non_assujetti_dans_l_union: faux }
+  définition après_2027 égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2027-01-01| -- établi_dans_l_union: faux
+    -- destinataire_non_assujetti_dans_l_union: vrai }
+  assertion non avant.peut_se_prévaloir
+  assertion premier_jour.peut_se_prévaloir
+  assertion premier_jour.déclaration_même_sans_opération
+  assertion premier_jour.début_période = |2021-07-01|
+  assertion premier_jour.fin_période = |2021-09-30|
+  assertion non établi_en_france.peut_se_prévaloir
+  assertion établi_en_france.début_période = |2025-10-01|
+  assertion non assujetti.peut_se_prévaloir
+  assertion après_2027.peut_se_prévaloir
+  assertion après_2027.fin_période = |2027-03-31|
+
+#[test]
+déclaration champ d'application TestModificationEtRegistre:
+  résultat dernier_jour contenu ModificationDéclaration
+  résultat trop_tard contenu ModificationDéclaration
+  résultat avant contenu ModificationDéclaration
+  résultat registre_2026 contenu Registre
+  résultat registre_2027 contenu Registre
+
+champ d'application TestModificationEtRegistre:
+  définition dernier_jour égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2027-01-31| -- date_limite_initiale: |2024-01-31| }
+  définition trop_tard égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2027-02-01| -- date_limite_initiale: |2024-01-31| }
+  définition avant égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2021-06-30| -- date_limite_initiale: |2021-04-30| }
+  définition registre_2026 égal à résultat de Registre avec {
+    -- date_appréciation: |2026-12-31| }
+  définition registre_2027 égal à résultat de Registre avec {
+    -- date_appréciation: |2027-01-01| }
+  assertion dernier_jour.dans_le_délai
+  assertion dernier_jour.date_limite_modification = |2027-01-31|
+  assertion non trop_tard.dans_le_délai
+  assertion non avant.modification_prévue
+  assertion registre_2026.prévu
+  assertion registre_2026.conservation_jusqu_au = |2036-12-31|
+  assertion non registre_2027.prévu
+```

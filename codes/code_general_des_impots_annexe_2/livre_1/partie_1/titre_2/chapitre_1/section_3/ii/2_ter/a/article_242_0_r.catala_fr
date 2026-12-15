@@ -1,0 +1,156 @@
+> Module Cgian2_242_0_r
+
+## Code général des impôts, annexe II, article 242-0 R
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 2 ter : Remboursement de la taxe aux assujettis établis hors de France ; A : Assujettis établis dans l'Union européenne_
+
+**Délai de la demande de remboursement et copie des factures.** Le champ
+Demande donne le dernier jour pour introduire la demande de remboursement
+d'une période, le 30 septembre de l'année civile qui suit celle de la
+période (I), et dit si une copie de la facture ou du document d'importation
+y est jointe : quand sa base d'imposition est égale ou supérieure à
+1 000 €, ou à 250 € pour une facture de carburant (II).
+
+Lectures retenues. La date d'appréciation est le dernier jour de la période
+de remboursement : l'année civile qui la suit est celle de cette date plus
+un. Ces articles de l'annexe II (242-0 M à 242-0 Z ter) règlent la demande
+de remboursement de la taxe française par un assujetti établi dans un autre
+État membre ; ils transposent la directive 2008/9/CE du 12 février 2008,
+dont les autres États membres appliquent les mêmes règles aux demandes des
+assujettis établis en France (article 289 D du code général des impôts).
+
+Versions tenues : du 10 octobre 2018 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian22420r_2018_10_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Demande:
+  # Dernier jour de la période de remboursement.
+  entrée date_appréciation contenu date
+  # Base d'imposition de la facture ou du document d'importation.
+  entrée base_d_imposition contenu argent
+  entrée carburant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat copie_jointe contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-10-10|
+  conséquence égal à Cgian22420r_2018_10_10
+```
+
+### Version à compter du 2018-10-10 | LEGIARTI000037481380
+
+I. – Pour bénéficier du remboursement de la taxe sur la valeur ajoutée,
+l'assujetti non établi en France doit adresser au service des impôts une
+demande de remboursement. Cette demande est introduite par voie électronique
+au moyen du portail mis à sa disposition par l'Etat de l'Union européenne où
+l'assujetti est établi. La demande de remboursement est introduite au plus
+tard le 30 septembre de l'année civile qui suit la période à laquelle elle
+s'applique.
+
+La demande n'est réputée introduite qu'à la condition que le requérant ait
+fourni toutes les informations prévues au second alinéa de l'article 242-0 T.
+
+II. – L'assujetti mentionné au I doit joindre par voie électronique à la
+demande de remboursement une copie de la facture ou du document d'importation
+lorsque la base d'imposition figurant sur la facture ou le document
+d'importation est égale ou supérieure à un montant de 1 000 €. Toutefois,
+lorsque la facture porte sur des dépenses de carburant, ce seuil est fixé à
+250 €.
+
+```catala
+champ d'application Demande:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I : « au plus tard le 30 septembre de l'année civile qui suit la période
+  # à laquelle elle s'applique ».
+  définition date_limite égal à
+    soit année égal à Date.accès_année de date_appréciation + 1 dans
+    Date.depuis_année_mois_jour de année, 9, 30
+
+  # II : « une copie de la facture ou du document d'importation lorsque la
+  # base d'imposition [...] est égale ou supérieure à un montant de
+  # 1 000 € » ; « lorsque la facture porte sur des dépenses de carburant, ce
+  # seuil est fixé à 250 € ».
+  définition copie_jointe égal à
+    applicable et
+    base_d_imposition >= (si carburant alors 250 € sinon 1 000 €)
+```
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-10-09| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDemande:
+  résultat avant contenu Demande
+  résultat année_2025 contenu Demande
+  résultat seuil contenu Demande
+  résultat sous_le_seuil contenu Demande
+  résultat carburant contenu Demande
+  résultat carburant_sous_le_seuil contenu Demande
+  résultat au_delà_de_2_puissance_31 contenu Demande
+
+champ d'application TestDemande:
+  définition avant égal à résultat de Demande avec {
+    -- date_appréciation: |2018-10-09| -- base_d_imposition: 5 000 €
+    -- carburant: faux }
+  définition année_2025 égal à résultat de Demande avec {
+    -- date_appréciation: |2025-12-31| -- base_d_imposition: 1 000 €
+    -- carburant: faux }
+  définition seuil égal à résultat de Demande avec {
+    -- date_appréciation: |2026-03-31| -- base_d_imposition: 1 000 €
+    -- carburant: faux }
+  définition sous_le_seuil égal à résultat de Demande avec {
+    -- date_appréciation: |2026-03-31| -- base_d_imposition: 999,99 €
+    -- carburant: faux }
+  définition carburant égal à résultat de Demande avec {
+    -- date_appréciation: |2026-03-31| -- base_d_imposition: 250 €
+    -- carburant: vrai }
+  définition carburant_sous_le_seuil égal à résultat de Demande avec {
+    -- date_appréciation: |2026-03-31| -- base_d_imposition: 249,99 €
+    -- carburant: vrai }
+  définition au_delà_de_2_puissance_31 égal à résultat de Demande avec {
+    -- date_appréciation: |2018-10-10| -- base_d_imposition: 30 000 000 €
+    -- carburant: faux }
+  assertion non avant.applicable
+  assertion non avant.copie_jointe
+  assertion année_2025.date_limite = |2026-09-30|
+  assertion année_2025.copie_jointe
+  assertion seuil.date_limite = |2027-09-30|
+  assertion seuil.copie_jointe
+  assertion non sous_le_seuil.copie_jointe
+  assertion carburant.copie_jointe
+  assertion non carburant_sous_le_seuil.copie_jointe
+  assertion au_delà_de_2_puissance_31.copie_jointe
+  assertion au_delà_de_2_puissance_31.date_limite = |2019-09-30|
+```

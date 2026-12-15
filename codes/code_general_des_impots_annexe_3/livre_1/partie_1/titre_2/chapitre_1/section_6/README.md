@@ -2,14 +2,14 @@
 
 [Code général des impôts, annexe III](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'État](../../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../../README.md) › [Chapitre premier : Taxe sur la valeur ajoutée](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [1° : Entreprises de spectacles](1/README.md): 3 articles
 - [2° : Factures transmises par voie télématique](2/README.md): 8 articles
-- [3° : Déclaration des échanges de biens entre Etats membres de l'Union européenne](3/README.md): 3 articles
-- [4° : Déclaration européenne des services](4/README.md): 1 article
+- [3° : Déclaration des échanges de biens entre Etats membres de l'Union européenne](3/README.md): 3 articles, 1 in Catala
+- [4° : Déclaration européenne des services](4/README.md): 1 article, 1 in Catala
 - [5° : Demande de remboursement de la taxe sur la valeur ajoutée supportée dans un autre Etat membre de l'Union européenne](5/README.md): 1 article
 
 ## Articles
