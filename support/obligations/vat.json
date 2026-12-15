@@ -223,7 +223,8 @@
       "law": [
         "importVatCollection",
         "importVatOptionEligibility",
-        "importVatOptionPeriod"
+        "importVatOptionPeriod",
+        "ca3OperationLine"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
@@ -266,7 +267,9 @@
         "ossCorrectionDeadline",
         "distanceSalesThreshold",
         "distanceSalePlace",
-        "digitalServicePlace"
+        "digitalServicePlace",
+        "nonUnionOssScheme",
+        "nonUnionOssCorrectionDeadline"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
@@ -296,7 +299,9 @@
         "note": "Not in Kledg. Supporting it would take, for each EU customer with a VAT number (held on the invoice), the total of reverse-charged services of the month and a file for the customs portal; the law package has servicePlace."
       },
       "law": [
-        "servicePlace"
+        "servicePlace",
+        "euRecapitulativeStatement",
+        "vatFormalityFine"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
@@ -445,7 +450,10 @@
         "where": [],
         "note": "Kledg books intra-EU sales on the CA3 (exempt supplies line) but produces no état récapitulatif per customer and VAT number, and no file for the customs online service (DEBWEB2). Without it the exemption can be refused from 2027 (CIBS L216-8)."
       },
-      "law": [],
+      "law": [
+        "euRecapitulativeStatement",
+        "vatFormalityFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
     {
@@ -475,7 +483,14 @@
         ],
         "note": "Invoice.reverseCharge (INTRA_EU_ACQUISITION, FOREIGN_SERVICES, DOMESTIC) books the VAT due and deductible on posting, with the due day, and the CA3 carries it (lib/vat-returns/classify.ts, compute.ts). To check: the broadening of CIBS L215-5 from 2027 (operations supplied from outside the EU, goods located in France) and the 1788 A, 4 fine in the checks."
       },
-      "law": [],
+      "law": [
+        "vatLiablePerson",
+        "servicePlace",
+        "serviceCustomerTreatedAsTaxable",
+        "ca3OperationLine",
+        "ca3ReverseChargeFine",
+        "vatFormalityFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
     {
@@ -574,7 +589,10 @@
         "where": [],
         "note": "Not in Kledg."
       },
-      "law": [],
+      "law": [
+        "euGoodsRegister",
+        "vatFormalityFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
     {
@@ -624,7 +642,9 @@
         "where": [],
         "note": "Not in Kledg: foreign VAT is booked as a cost."
       },
-      "law": [],
+      "law": [
+        "euVatRefundClaim"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     }
   ]

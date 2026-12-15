@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1006 rules: 795 call `@kledg/law`.**
+**1015 rules: 795 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 2 | 0 | 32 | 18 | 198 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 4 | 0 | 8 | 5 | 67 |
-| [VAT](#vat) | 162 | 0 | 2 | 1 | 25 | 11 | 201 |
+| [VAT](#vat) | 162 | 1 | 10 | 1 | 25 | 11 | 210 |
 | [Corporate tax](#corporate-tax) | 116 | 3 | 9 | 0 | 17 | 3 | 148 |
 | [Local taxes](#local-taxes) | 40 | 1 | 0 | 0 | 5 | 1 | 47 |
 | [Forms](#forms) | 87 | 6 | 4 | 2 | 10 | 4 | 113 |
 | [Company law](#company-law) | 103 | 3 | 2 | 0 | 5 | 3 | 116 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 17 | 0 | 3 | 0 | 10 | 4 | 34 |
-| **Total** | **795** | **13** | **26** | **3** | **117** | **52** | **1006** |
+| **Total** | **795** | **14** | **34** | **3** | **117** | **52** | **1015** |
 
 ## Differences from the text
 
@@ -534,6 +534,15 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | VAT-203 | `lib/vat-returns/forms.ts:161` `CA12_LINES` | 3517-S-SD line 58 (instalments deducted) and 2025 net result codes | form 3517-S-SD; CGI art. 287, 3 | calls | `ca12InstalmentsDeducted`, `ca12BoxCodes` | ca12Line58 calls ca12InstalmentsDeducted; ca12BoxCodes |
 | VAT-196 | `lib/invoices/read-invoice-attachment.service.ts:26` `readInvoiceAttachment` | Invoices stored in France, or abroad electronically with online access in a mutual-assistance country; a place abroad declared with the return of results | LPF art. L102 C (not cited) | api-unused | `invoiceStoragePlace`, `invoiceStoragePlaceRule` | VAT-INVOICE-STORAGE-PLACE |
 | VAT-197 | `lib/deadlines/rules.ts:104` `RULES` | VAT existence declaration within fifteen days of the start of operations, and at cessation | CGI art. 286, I, 1° (not cited) | api-unused | `vatExistenceDeadline` | VAT-EXISTENCE; from 2027 CIBS L215-26 sends to a décret, not written |
+| VAT-204 | `lib/vat-returns/forms.ts:236` `ca3OperationLines` | CA3 lines of intra-EU and foreign operations: services bought from a supplier not established in France on A3, intra-EU acquisitions on B2 with their VAT on line 17, purchases of CGI 283, 1 on B4, services to a customer established abroad on E2, distance sales taxable in another member state on E3, intra-EU supplies on F2 | Notice 3310-CA3-SD (millésimes 2025 and 2026), cadre A lines A3, B2, B4, E2, E3, F2; cadre B line 17 (not cited) | partial | `ca3OperationLine` | VAT-REVERSE-CHARGE; ca3OperationLines calls ca3OperationLine for disposals and imports only (FRM-080, FRM-083); the lines of these operations still come from CA3_LINES and lib/vat-returns/classify.ts |
+| VAT-205 | `lib/invoices/reverse-charge.ts:113` `reverseChargeCitation` | Customer treated as taxable for the place of services: a taxable person for every service, a non-taxable legal person identified for VAT (until 2026) | CGI art. 259-0 (not cited) | api-unused | `serviceCustomerTreatedAsTaxable` | VAT-REVERSE-CHARGE; from 2027 CIBS L211-72 to L211-74, not written |
+| VAT-206 | `lib/vat-returns/checks.ts:115` `vatChecks` | Fine of 5 % of the deductible VAT not declared on the return (reverse charge), prorated for a self-supply | CGI art. 1788 A, 4 (not cited) | api-unused | `vatFormalityFine` | VAT-REVERSE-CHARGE; ca3ReverseChargeFine gives the same from the CA3 notice by millésime; vatFormalityFine by date, CIBS references from 2027 |
+| VAT-207 | `lib/deadlines/rules.ts:344` `RULES` | Déclaration européenne de services: due for each service whose customer owes the VAT in another member state, amounts per customer for the month the VAT became chargeable there, filed by the tenth working day of the next month; paper allowed under the franchise | CGI art. 289 B, I and III; CGI ann. III art. 96 N (not cited) | api-unused | `euRecapitulativeStatement` | VAT-DES; lands in a new lib/vat-returns/eu-statements.ts (statement per customer and VAT number) and a DES deadline in lib/deadlines/rules.ts; working day: Monday to Saturday but public holidays |
+| VAT-208 | `lib/deadlines/rules.ts:344` `RULES` | État récapitulatif of intra-EU supplies of goods (and call-off stock): amounts per customer for the month the VAT became chargeable in the other state, adjustments in the month notified, filed by the tenth working day of the next month, documents kept six years | CGI art. 289 B, I, II and IV; CGI ann. III art. 96 K (not cited) | api-unused | `euRecapitulativeStatement` | VAT-RECAP-GOODS; lands in a new lib/vat-returns/eu-statements.ts and a deadline in lib/deadlines/rules.ts; no threshold in the texts |
+| VAT-209 | `lib/vat-returns/checks.ts:115` `vatChecks` | Fines of the états récapitulatifs and registers: 750 € for a statement filed late (1 500 € after a formal notice), 15 € per omission (1 500 € at most), 750 € for registers not kept, 15 € per omission in them | CGI art. 1788 A, 1 and 2 (not cited) | api-unused | `vatFormalityFine` | VAT-DES, VAT-RECAP-GOODS, VAT-EU-REGISTERS; 1, a and 2, a repealed from 2030-07-01 |
+| VAT-210 | `lib/vat-returns/oss-return.ts:103` `ossQuarterOf` | Non-Union one-stop shop (supplier not established in the EU): eligibility, quarterly return even without supplies, corrections within three years, register kept ten years (until 2026) | CGI art. 298 sexdecies F (not cited) | api-unused | `nonUnionOssScheme`, `nonUnionOssCorrectionDeadline` | VAT-OSS; a company established in France never qualifies (ossScheme is its scheme); kept to say so |
+| VAT-211 | `lib/vat-returns/checks.ts:115` `vatChecks` | Registers of goods sent to another member state for temporary use or works, of call-off stock, of goods received for processing or works | CGI art. 286 quater; CIBS art. L216-42 and L216-43 (from 2027) (not cited) | api-unused | `euGoodsRegister` | VAT-EU-REGISTERS; the content of the registers (ann. IV art. 41 bis to 41 quinquies, from 2027 a decree under L216-41) is not written |
+| VAT-212 | `lib/deadlines/rules.ts:344` `RULES` | Refund of VAT paid in another member state through the French portal: by 30 September of the next year, period of three months to a year, at least 400 € (50 € for a year), invoice copies from 1 000 € (250 € for fuel) | CGI art. 289 D; CGI ann. II art. 242-0 R, 242-0 T and 242-0 U (Directive 2008/9/CE art. 15 to 17) (not cited) | api-unused | `euVatRefundClaim` | VAT-EU-REFUND; the ann. II articles are France's transposition for claims made to it, the same directive rules other states apply |
 
 ## Corporate tax
 
