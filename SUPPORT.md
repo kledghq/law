@@ -13,19 +13,19 @@ overstates what the profile needs.
 | Profile | Status | accounting | company-law | corporate-tax | fec | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
 | SASU at IS, simple | target | 🟡 195/196 | ✅ 91/91 | 🟡 133/136 | ✅ 67/67 | 🟡 102/105 | 🟡 45/46 | ✅ 34/34 | ✅ 68/68 | ✅ 199/199 |
-| SASU at IS | next | 🟡 195/196 | ✅ 91/91 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 68/68 | 🔴 208/210 |
-| SAS at IS | next | 🟡 195/196 | ✅ 91/91 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 68/68 | 🔴 208/210 |
-| SARL at IS | next | 🟡 195/196 | 🟡 92/95 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 82/82 | 🔴 208/210 |
-| EURL at IS (option, or a legal-person associé) | next | 🟡 195/196 | ✅ 79/79 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 82/82 | 🔴 208/210 |
+| SASU at IS | next | 🟡 195/196 | ✅ 91/91 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 68/68 | 🔴 208/210 |
+| SAS at IS | next | 🟡 195/196 | ✅ 91/91 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 68/68 | 🔴 208/210 |
+| SARL at IS | next | 🟡 195/196 | 🟡 92/95 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 82/82 | 🔴 208/210 |
+| EURL at IS (option, or a legal-person associé) | next | 🟡 195/196 | ✅ 79/79 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 82/82 | 🔴 208/210 |
 | EURL at IR (sole natural-person associé, CGI 8, 4°) | later | 🟡 193/194 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🔴 86/94 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
-| SA at IS | later | 🟡 195/196 | 🟡 88/89 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 68/68 | 🔴 208/210 |
-| SELARL at IS | later | 🟡 195/196 | 🟡 92/95 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 82/82 | 🔴 208/210 |
-| SELAS at IS | later | 🟡 195/196 | ✅ 91/91 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 68/68 | 🔴 208/210 |
+| SA at IS | later | 🟡 195/196 | 🟡 88/89 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 68/68 | 🔴 208/210 |
+| SELARL at IS | later | 🟡 195/196 | 🟡 92/95 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 82/82 | 🔴 208/210 |
+| SELAS at IS | later | 🟡 195/196 | ✅ 91/91 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 68/68 | 🔴 208/210 |
 | SCI at IR | later | 🟡 193/194 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
-| SCI at IS (option) | later | 🟡 195/196 | 🟡 50/51 | 🟡 142/153 | ✅ 67/67 | 🔴 101/109 | 🟡 45/46 | ✅ 39/39 | ✅ 82/82 | 🔴 208/210 |
+| SCI at IS (option) | later | 🟡 195/196 | 🟡 50/51 | 🟡 142/153 | ✅ 67/67 | 🔴 101/109 | 🟡 45/53 | 🟡 39/40 | ✅ 82/82 | 🔴 208/210 |
 | SNC at IR | later | 🟡 193/194 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
 | SCS at IR | later | 🟡 193/194 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
-| SCA at IS | later | 🟡 195/196 | 🟡 88/89 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/46 | ✅ 39/39 | ✅ 82/82 | 🔴 208/210 |
+| SCA at IS | later | 🟡 195/196 | 🟡 88/89 | 🟡 142/153 | ✅ 67/67 | 🔴 105/113 | 🟡 45/53 | 🟡 39/40 | ✅ 82/82 | 🔴 208/210 |
 | Individual entrepreneur at IR | later | 🟡 193/194 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🔴 82/90 | 🟡 46/47 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
 
 ## Obligations by profile
@@ -3403,7 +3403,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - accounting: partial: ACC-197
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### SAS at IS
@@ -3411,7 +3412,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - accounting: partial: ACC-197
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### SARL at IS
@@ -3420,7 +3422,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - company-law: partial: CO-006, CO-058, CO-063
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### EURL at IS (option, or a legal-person associé)
@@ -3428,7 +3431,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - accounting: partial: ACC-197
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### EURL at IR (sole natural-person associé, CGI 8, 4°)
@@ -3444,7 +3448,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - company-law: partial: CO-058
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### SELARL at IS
@@ -3453,7 +3458,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - company-law: partial: CO-006, CO-058, CO-063
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### SELAS at IS
@@ -3461,7 +3467,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - accounting: partial: ACC-197
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### SCI at IR
@@ -3478,7 +3485,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - company-law: partial: CO-058
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### SNC at IR
@@ -3501,7 +3509,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - company-law: partial: CO-058
 - corporate-tax: partial: IS-008, IS-141, IS-143, IS-144, IS-145, IS-146, IS-138, IS-162, IS-164, IS-167; api-unused: IS-142
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-110, FRM-114, FRM-115; missing: FRM-006, FRM-007
-- local-taxes: partial: LOC-053
+- local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
+- other: api-unused: OTH-040
 - vat: partial: VAT-210; missing: VAT-186
 
 ### Individual entrepreneur at IR

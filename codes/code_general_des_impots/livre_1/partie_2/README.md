@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../README.md)
 
-387 articles, 13 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+387 articles, 18 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre premier : Impositions communales](titre_1/README.md): 230 articles, 4 in Catala
+- [Titre premier : Impositions communales](titre_1/README.md): 230 articles, 9 in Catala
 - [Titre II : Impositions départementales](titre_2/README.md): 34 articles, 6 in Catala
 - [Titre II bis : Impositions perçues au profit des régions et de la collectivité territoriale de Corse](titre_2_bis/README.md): 9 articles
 - [Titre III : Impositions perçues au profit de certains établissements publics et d'organismes divers](titre_3/README.md): 55 articles, 1 in Catala

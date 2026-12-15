@@ -1,0 +1,618 @@
+> Module Cgi_990_e
+
+## Code général des impôts, article 990 E
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre III : Autres droits et taxes ; Section 0I bis : Taxe sur la valeur vénale des immeubles possédés en France par des entités juridiques_
+
+**Exonérations de la taxe de 3 % (art. 990 D).** Le champ Exonération dit
+si une entité juridique est exonérée de la taxe et à quel titre, dans
+l'ordre du texte : États et organisations internationales (1°) ; entité
+dont les actifs immobiliers situés en France représentent moins de 50 % de
+ses actifs français, sans compter ceux qu'elle affecte à sa propre activité
+professionnelle autre qu'immobilière (2°, a) ; entité cotée (2°, b) ; et
+pour une entité qui a son siège en France, dans l'Union européenne ou dans
+un État lié à la France par une convention d'assistance administrative
+(3°) : quote-part des immeubles inférieure à 100 000 € ou à 5 % de leur
+valeur vénale (a), régimes de retraite et organismes d'intérêt général
+(b), SPPICAV et fonds de placement immobilier (c), entité qui déclare
+chaque année, au plus tard le 15 mai depuis le 27 juin 2026, ses
+immeubles et les associés détenant plus de 1 % (d) — jusqu'au 26 juin
+2026, qui les communique chaque année ou prend et respecte l'engagement de
+les communiquer sur demande —, et, au prorata des droits des associés
+déclarés, celle qui déclare au plus tard le 15 mai les associés dont elle a
+connaissance (e). Il donne la part de la valeur vénale qui reste imposable
+: 0 si l'entité est exonérée, la part des droits détenus par des associés
+non déclarés au titre du e, 1 sinon.
+
+La date d'appréciation est un jour de l'année d'imposition.
+
+Lectures retenues. Les actifs immobiliers et les actifs français du 2°, a
+sont donnés par l'appelant, actifs affectés à l'activité professionnelle
+déjà exclus ; « moins de 50 % » est strict. La quote-part du 3°, a est
+comparée à 100 000 € et à 5 % de la valeur vénale des immeubles ; « est
+inférieure » est strict. La déclaration ou la communication du d s'entend
+de celle faite dans le délai. Restent à l'appelant : le contrôle
+majoritaire du 1°, le caractère significatif et régulier des négociations
+du 2°, b, la qualité des organismes du 3°, b et c. Rédactions en vigueur
+depuis le 4 janvier 2014 et le 27 juin 2026 ; avant, aucune règle tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi990e_2014_01_04
+  -- Cgi990e_2026_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration énumération Motif:
+  -- AucuneExonération
+  -- ÉtatOuOrganisationInternationale
+  -- ActifsImmobiliersMinoritaires
+  -- EntitéCotée
+  -- QuotePartFaible
+  -- RetraiteOuIntérêtGénéral
+  -- PlacementImmobilier
+  -- DéclarationAnnuelle
+  -- EngagementDeCommuniquer
+  -- DéclarationAuProrata
+
+déclaration champ d'application Exonération:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # 1° : État, organisation internationale, ou entité qu'ils contrôlent
+  # majoritairement.
+  entrée état_ou_organisation_internationale contenu booléen
+  # 2°, a : actifs immobiliers situés en France, hors ceux affectés à
+  # l'activité professionnelle autre qu'immobilière, et actifs français.
+  entrée actifs_immobiliers_en_france contenu argent
+  entrée actifs_français contenu argent
+  # 2°, b.
+  entrée cotée contenu booléen
+  # 3° : siège en France, dans l'Union européenne ou dans un pays ou
+  # territoire lié par une convention ou un traité du 3°.
+  entrée siège_qualifié contenu booléen
+  # 3°, a : quote-part des immeubles détenus et leur valeur vénale.
+  entrée quote_part_des_immeubles contenu argent
+  entrée valeur_vénale_des_immeubles contenu argent
+  # 3°, b et c.
+  entrée retraite_ou_intérêt_général contenu booléen
+  entrée placement_immobilier contenu booléen
+  # 3°, d : déclare (communique jusqu'au 26 juin 2026) chaque année les
+  # immeubles et les associés détenant plus de 1 %, dans le délai.
+  entrée déclare_chaque_année contenu booléen
+  # 3°, d, jusqu'au 26 juin 2026 : a pris et respecte l'engagement de
+  # communiquer ces informations sur demande.
+  entrée engagement_pris_et_respecté contenu booléen
+  # 3°, e : déclare au plus tard le 15 mai les associés dont elle a
+  # connaissance ; part des droits détenus au 1er janvier par les associés
+  # déclarés, entre 0 et 1.
+  entrée déclare_au_prorata contenu booléen
+  entrée part_des_droits_déclarés contenu décimal
+  interne texte contenu Texte
+  interne siège contenu booléen
+  résultat motif contenu Motif
+  résultat exonérée contenu booléen
+  # Exonérée en application du d ou du e du 3° (art. 990 F).
+  résultat exonérée_par_d_ou_e contenu booléen
+  résultat part_imposable contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-01-04|
+  conséquence égal à Cgi990e_2014_01_04
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Cgi990e_2026_06_27
+```
+
+### Version du 2014-01-04 au 2026-06-27 | LEGIARTI000028441448
+
+La taxe prévue à l'article 990 D n'est pas applicable :
+
+1° Aux organisations internationales, aux Etats souverains, à leurs
+subdivisions politiques et territoriales, ainsi qu'aux personnes morales,
+organismes, fiducies ou institutions comparables qu'ils contrôlent
+majoritairement ;
+
+2° Aux entités juridiques : personnes morales, organismes, fiducies ou
+institutions comparables,
+
+a) Dont les actifs immobiliers, au sens de l'article 990 D, situés en France,
+représentent moins de 50 % des actifs français détenus directement ou par
+l'intermédiaire d'une ou plusieurs entités juridiques. Pour l'application de
+cette disposition, ne sont pas inclus dans les actifs immobiliers les actifs
+détenus directement ou indirectement que les entités juridiques définies à
+l'article 990 D ou les entités juridiques interposées affectent directement ou
+indirectement à leur activité professionnelle autre qu'immobilière ou à celle
+d'une entité juridique avec laquelle elles ont un lien de dépendance au sens
+du 12 de l'article 39 ;
+
+b) Ou dont les actions, parts et autres droits font l'objet de négociations
+significatives et régulières sur un marché réglementé, ainsi qu'aux personnes
+morales dont ces entités détiennent directement ou indirectement la totalité
+du capital social ;
+
+3° Aux entités juridiques : personnes morales, organismes, fiducies ou
+institutions comparables qui ont leur siège en France, dans un Etat membre de
+l'Union européenne ou dans un pays ou territoire ayant conclu avec la France
+une convention d'assistance administrative en vue de lutter contre la fraude
+et l'évasion fiscales ou dans un Etat ayant conclu avec la France un traité
+leur permettant de bénéficier du même traitement que les entités qui ont leur
+siège en France :
+
+a) Dont la quote-part du ou des immeubles situés en France ou des droits réels
+détenus directement ou indirectement portant sur ces biens est inférieure à
+100 000 € ou à 5 % de la valeur vénale desdits biens ou autres droits ;
+
+b) Ou instituées en vue de gérer des régimes de retraite, à leurs groupements,
+ainsi que ceux, reconnus d'utilité publique ou dont la gestion est
+désintéressée, et dont l'activité ou le financement justifie la propriété des
+immeubles ou droits immobiliers ;
+
+c) Ou qui prennent la forme de sociétés de placement à prépondérance
+immobilière à capital variable ou de fonds de placement immobilier régis par
+les articles L. 214-33 et suivants du code monétaire et financier qui ne sont
+pas constitués sous la forme mentionnée à l'article L. 214-148 du même code ou
+ceux qui sont soumis à une réglementation équivalente dans l'Etat ou le
+territoire où ils sont établis ;
+
+d) Ou qui communiquent chaque année ou prennent et respectent l'engagement de
+communiquer à l'administration fiscale, sur sa demande, la situation, la
+consistance et la valeur des immeubles possédés au 1er janvier, l'identité et
+l'adresse de l'ensemble des actionnaires, associés ou autres membres qui
+détiennent, à quelque titre que ce soit, plus de 1 % des actions, parts ou
+autres droits, ainsi que le nombre des actions, parts ou autres droits détenus
+par chacun d'eux. L'engagement est pris à la date de l'acquisition par
+l'entité du bien ou droit immobilier ou de la participation mentionnés à
+l'article 990 D ou, pour les biens, droits ou participations déjà possédés au
+1er janvier 2008, au plus tard le 15 mai 2008 ;
+
+e) Ou qui déclarent chaque année au plus tard le 15 mai, au lieu fixé par
+l'arrêté prévu à l'article 990 F, la situation, la consistance et la valeur
+des immeubles possédés au 1er janvier, l'identité et l'adresse des
+actionnaires, associés ou autres membres qui détiennent plus de 1 % des
+actions, parts ou autres droits dont ils ont connaissance à la même date,
+ainsi que le nombre des actions, parts ou autres droits détenus par chacun
+d'eux, au prorata du nombre d'actions, parts ou autres droits détenus au 1er
+janvier par des actionnaires, associés ou autres membres dont l'identité et
+l'adresse ont été déclarées.
+
+### Version à compter du 2026-06-27 | LEGIARTI000054334448
+
+La taxe prévue à l'article 990 D n'est pas applicable :
+
+1° Aux organisations internationales, aux Etats souverains, à leurs
+subdivisions politiques et territoriales, ainsi qu'aux personnes morales,
+organismes, fiducies ou institutions comparables qu'ils contrôlent
+majoritairement ;
+
+2° Aux entités juridiques : personnes morales, organismes, fiducies ou
+institutions comparables,
+
+a) Dont les actifs immobiliers, au sens de l'article 990 D, situés en France,
+représentent moins de 50 % des actifs français détenus directement ou par
+l'intermédiaire d'une ou plusieurs entités juridiques. Pour l'application de
+cette disposition, ne sont pas inclus dans les actifs immobiliers les actifs
+détenus directement ou indirectement que les entités juridiques définies à
+l'article 990 D ou les entités juridiques interposées affectent directement ou
+indirectement à leur activité professionnelle autre qu'immobilière ou à celle
+d'une entité juridique avec laquelle elles ont un lien de dépendance au sens
+du 12 de l'article 39 ;
+
+b) Ou dont les actions, parts et autres droits font l'objet de négociations
+significatives et régulières sur un marché réglementé, ainsi qu'aux personnes
+morales dont ces entités détiennent directement ou indirectement la totalité
+du capital social ;
+
+3° Aux entités juridiques : personnes morales, organismes, fiducies ou
+institutions comparables qui ont leur siège en France, dans un Etat membre de
+l'Union européenne ou dans un pays ou territoire ayant conclu avec la France
+une convention d'assistance administrative en vue de lutter contre la fraude
+et l'évasion fiscales ou dans un Etat ayant conclu avec la France un traité
+leur permettant de bénéficier du même traitement que les entités qui ont leur
+siège en France :
+
+a) Dont la quote-part du ou des immeubles situés en France ou des droits réels
+détenus directement ou indirectement portant sur ces biens est inférieure à
+100 000 € ou à 5 % de la valeur vénale desdits biens ou autres droits ;
+
+b) Ou instituées en vue de gérer des régimes de retraite, à leurs groupements,
+ainsi que ceux, reconnus d'utilité publique ou dont la gestion est
+désintéressée, et dont l'activité ou le financement justifie la propriété des
+immeubles ou droits immobiliers ;
+
+c) Ou qui prennent la forme de sociétés de placement à prépondérance
+immobilière à capital variable ou de fonds de placement immobilier régis par
+les articles L. 214-33 et suivants du code monétaire et financier qui ne sont
+pas constitués sous la forme mentionnée à l'article L. 214-148 du même code ou
+ceux qui sont soumis à une réglementation équivalente dans l'Etat ou le
+territoire où ils sont établis ;
+
+d) Ou qui déclarent chaque année, au plus tard le 15 mai, au lieu fixé par
+l'arrêté prévu à l'article 990 F du présent code, la situation, la consistance
+et la valeur des immeubles possédés au 1er janvier, l'identité et l'adresse de
+l'ensemble des actionnaires, associés ou autres membres qui détiennent, à
+quelque titre que ce soit, plus de 1 % des actions, parts ou autres droits,
+ainsi que le nombre des actions, parts ou autres droits détenus par chacun
+d'eux ;
+
+e) Ou qui déclarent chaque année au plus tard le 15 mai, au lieu fixé par
+l'arrêté prévu à l'article 990 F, la situation, la consistance et la valeur
+des immeubles possédés au 1er janvier, l'identité et l'adresse des
+actionnaires, associés ou autres membres qui détiennent plus de 1 % des
+actions, parts ou autres droits dont ils ont connaissance à la même date,
+ainsi que le nombre des actions, parts ou autres droits détenus par chacun
+d'eux, au prorata du nombre d'actions, parts ou autres droits détenus au 1er
+janvier par des actionnaires, associés ou autres membres dont l'identité et
+l'adresse ont été déclarées.
+
+### Règles calculées
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition siège égal à
+    non (texte sous forme AucunTexte) et siège_qualifié
+
+  étiquette aucune
+  définition motif égal à AucuneExonération
+
+  # 3°, e (au prorata).
+  étiquette motif_e
+  exception aucune
+  définition motif sous condition siège et déclare_au_prorata
+  conséquence égal à DéclarationAuProrata
+
+  # 3°, d jusqu'au 26 juin 2026 : « ou prennent et respectent l'engagement
+  # de communiquer à l'administration fiscale, sur sa demande, [...] »
+  étiquette motif_engagement
+  exception motif_e
+  définition motif sous condition
+    siège et texte sous forme Cgi990e_2014_01_04
+    et engagement_pris_et_respecté
+  conséquence égal à EngagementDeCommuniquer
+
+  # 3°, d : « qui communiquent chaque année » (jusqu'au 26 juin 2026),
+  # « qui déclarent chaque année, au plus tard le 15 mai » (depuis).
+  étiquette motif_d
+  exception motif_engagement
+  définition motif sous condition siège et déclare_chaque_année
+  conséquence égal à DéclarationAnnuelle
+
+  # 3°, c.
+  étiquette motif_c
+  exception motif_d
+  définition motif sous condition siège et placement_immobilier
+  conséquence égal à PlacementImmobilier
+
+  # 3°, b.
+  étiquette motif_b
+  exception motif_c
+  définition motif sous condition siège et retraite_ou_intérêt_général
+  conséquence égal à RetraiteOuIntérêtGénéral
+
+  # 3°, a : « Dont la quote-part du ou des immeubles situés en France [...]
+  # est inférieure à 100 000 € ou à 5 % de la valeur vénale desdits biens »
+  étiquette motif_a
+  exception motif_b
+  définition motif sous condition
+    siège
+    et (quote_part_des_immeubles < 100 000 €
+        ou quote_part_des_immeubles < valeur_vénale_des_immeubles * 5 %)
+  conséquence égal à QuotePartFaible
+
+  # 2°, b.
+  étiquette motif_2b
+  exception motif_a
+  définition motif sous condition
+    non (texte sous forme AucunTexte) et cotée
+  conséquence égal à EntitéCotée
+
+  # 2°, a : « Dont les actifs immobiliers [...] situés en France,
+  # représentent moins de 50 % des actifs français »
+  étiquette motif_2a
+  exception motif_2b
+  définition motif sous condition
+    non (texte sous forme AucunTexte)
+    et actifs_immobiliers_en_france < actifs_français * 50 %
+  conséquence égal à ActifsImmobiliersMinoritaires
+
+  # 1°.
+  exception motif_2a
+  définition motif sous condition
+    non (texte sous forme AucunTexte) et état_ou_organisation_internationale
+  conséquence égal à ÉtatOuOrganisationInternationale
+
+  définition exonérée égal à
+    non (motif sous forme AucuneExonération
+         ou motif sous forme DéclarationAuProrata)
+
+  définition exonérée_par_d_ou_e égal à
+    motif sous forme DéclarationAnnuelle
+    ou motif sous forme EngagementDeCommuniquer
+    ou motif sous forme DéclarationAuProrata
+
+  # 3°, e : « au prorata du nombre d'actions, parts ou autres droits détenus
+  # au 1er janvier par des actionnaires, associés ou autres membres dont
+  # l'identité et l'adresse ont été déclarées »
+  définition part_imposable égal à
+    selon motif sous forme
+    -- AucuneExonération: 1,0
+    -- DéclarationAuProrata:
+      1,0 - (Décimal.max de 0,0, (Décimal.min de 1,0, part_des_droits_déclarés))
+    -- n'importe quel: 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-01-03| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat imposable contenu Exonération
+  résultat bureaux_propres contenu Exonération
+  résultat moitié contenu Exonération
+  résultat petite contenu Exonération
+  résultat cinq_pour_cent contenu Exonération
+  résultat déclare contenu Exonération
+  résultat engagement_2026 contenu Exonération
+  résultat engagement_juin contenu Exonération
+  résultat prorata contenu Exonération
+  résultat étrangère contenu Exonération
+  résultat cotée contenu Exonération
+  résultat souverain contenu Exonération
+  résultat grosse contenu Exonération
+  résultat avant contenu Exonération
+
+champ d'application TestExonération:
+  définition imposable égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion imposable.motif sous forme AucuneExonération
+  assertion imposable.part_imposable = 1,0
+  # Immeuble affecté à l'activité : hors actifs immobiliers du 2°, a.
+  définition bureaux_propres égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 0 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion bureaux_propres.motif sous forme ActifsImmobiliersMinoritaires
+  assertion bureaux_propres.exonérée
+  assertion bureaux_propres.part_imposable = 0,0
+  définition moitié égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 500 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 500 000 €
+      -- valeur_vénale_des_immeubles: 500 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion moitié.motif sous forme AucuneExonération
+  définition petite égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 99 999,99 € -- actifs_français: 100 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 99 999,99 €
+      -- valeur_vénale_des_immeubles: 99 999,99 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion petite.motif sous forme QuotePartFaible
+  définition cinq_pour_cent égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 300 000 € -- actifs_français: 300 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 149 999,99 €
+      -- valeur_vénale_des_immeubles: 3 000 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion cinq_pour_cent.motif sous forme QuotePartFaible
+  définition déclare égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: vrai
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion déclare.motif sous forme DéclarationAnnuelle
+  assertion déclare.exonérée_par_d_ou_e
+  # L'engagement n'exonère plus depuis le 27 juin 2026.
+  définition engagement_2026 égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-06-26|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: vrai
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion engagement_2026.motif sous forme EngagementDeCommuniquer
+  assertion engagement_2026.exonérée
+  définition engagement_juin égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-06-27|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: vrai
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion engagement_juin.motif sous forme AucuneExonération
+  définition prorata égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: vrai
+      -- part_des_droits_déclarés: 0,75 }
+  assertion prorata.motif sous forme DéclarationAuProrata
+  assertion non prorata.exonérée
+  assertion prorata.exonérée_par_d_ou_e
+  assertion prorata.part_imposable = 0,25
+  # Siège hors des États du 3° : seuls le 1° et le 2° jouent.
+  définition étrangère égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: faux
+      -- quote_part_des_immeubles: 50 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: vrai
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion étrangère.motif sous forme AucuneExonération
+  définition cotée égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: vrai -- siège_qualifié: faux
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion cotée.motif sous forme EntitéCotée
+  définition souverain égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: vrai
+      -- actifs_immobiliers_en_france: 900 000 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: faux
+      -- quote_part_des_immeubles: 900 000 €
+      -- valeur_vénale_des_immeubles: 900 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion souverain.motif sous forme ÉtatOuOrganisationInternationale
+  # Au-delà de 2^31 centimes.
+  définition grosse égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-01-01|
+      -- état_ou_organisation_internationale: faux
+      -- actifs_immobiliers_en_france: 40 000 000 € -- actifs_français: 100 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 40 000 000 €
+      -- valeur_vénale_des_immeubles: 40 000 000 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion grosse.motif sous forme ActifsImmobiliersMinoritaires
+  définition avant égal à résultat de Exonération avec
+    { -- date_appréciation: |2014-01-03|
+      -- état_ou_organisation_internationale: vrai
+      -- actifs_immobiliers_en_france: 0 € -- actifs_français: 1 000 000 €
+      -- cotée: faux -- siège_qualifié: vrai
+      -- quote_part_des_immeubles: 0 €
+      -- valeur_vénale_des_immeubles: 0 €
+      -- retraite_ou_intérêt_général: faux
+      -- placement_immobilier: faux
+      -- déclare_chaque_année: faux
+      -- engagement_pris_et_respecté: faux
+      -- déclare_au_prorata: faux
+      -- part_des_droits_déclarés: 0,0 }
+  assertion avant.motif sous forme AucuneExonération
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-06-26| }).texte
+  assertion v1 sous forme Cgi990e_2014_01_04
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-06-27| }).texte
+  assertion v2 sous forme Cgi990e_2026_06_27
+```

@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../../README.md) › [Chapitre II : Pénalités](../../../README.md) › [Section II : Dispositions particulières](../../README.md) › [A : Impôts directs et taxes assimilées](../README.md)
 
-22 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -26,5 +26,5 @@
 - [Article 1770 decies](article_1770_decies.md)
 - [Article 1770 duodecies](article_1770_duodecies.md)
 - [Article 1770 quaterdecies](article_1770_quaterdecies.md)
-- [Article 1770 terdecies](article_1770_terdecies.md)
+- [Article 1770 terdecies](article_1770_terdecies.catala_fr): in Catala, module Cgi_1770_terdecies
 - [Article 1770 undecies](article_1770_undecies.md)

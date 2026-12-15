@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../README.md) › [Livre II : Recouvrement de l'impôt](../../README.md) › [Chapitre II : Pénalités](../README.md)
 
-75 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+75 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [A : Impôts directs et taxes assimilées](a/README.md): 36 articles, 2 in Catala
+- [A : Impôts directs et taxes assimilées](a/README.md): 36 articles, 3 in Catala
 - [B : Taxes sur le chiffre d'affaires et taxes assimilées](b/README.md): 12 articles, 1 in Catala
 - [C : Contributions indirectes](c/README.md): 5 articles
 - [D : Enregistrement et publicité foncière](d/README.md): 13 articles

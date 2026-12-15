@@ -296,7 +296,9 @@
         "where": [],
         "note": "Not in Kledg; concerns an SCI or a company owning premises. Supporting it would take the property owned (value at 1 January) and the associés above 1 %, which Kledg holds."
       },
-      "law": [],
+      "law": [
+        "realEstateTax3Percent"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {

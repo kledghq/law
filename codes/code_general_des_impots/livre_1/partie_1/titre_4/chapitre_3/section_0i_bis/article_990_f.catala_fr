@@ -1,0 +1,252 @@
+> Module Cgi_990_f
+
+## Code général des impôts, article 990 F
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre III : Autres droits et taxes ; Section 0I bis : Taxe sur la valeur vénale des immeubles possédés en France par des entités juridiques_
+
+**Fait générateur, redevable et déclaration de la taxe de 3 %.** Le champ
+Déclaration dit, pour une entité juridique et une année d'imposition : si
+ses immeubles sont imposables, la taxe étant due à raison des immeubles ou
+droits possédés au 1er janvier, hors les biens inscrits en stock par un
+marchand de biens ou un promoteur-constructeur ; si elle doit déclarer la
+situation, la consistance et la valeur des immeubles (formulaire 2746) avec
+le paiement de la taxe ; et le dernier jour de cette déclaration, le 15
+mai. Doivent déclarer les redevables, et depuis le 27 juin 2026 aussi les
+entités exonérées au titre du d ou du e du 3° de l'article 990 E (déclaration
+annuelle qui exonère). Jusqu'au 26 juin 2026, l'entité qui, faute d'avoir
+respecté son engagement, est entrée dans le champ de la taxe peut s'en
+exonérer à compter de l'année où elle communique les informations et prend
+un nouvel engagement (deuxième alinéa).
+
+La date d'appréciation est un jour de l'année d'imposition.
+
+Lectures retenues. Le redevable est l'entité non exonérée par l'article 990
+E (module Cgi_990_e), ce que l'appelant donne ; une entité exonérée au
+prorata (990 E, 3°, e) reste redevable de la part non exonérée et déclare.
+Restent à l'appelant : la chaîne de participations et la solidarité des
+entités interposées (premier alinéa), le lieu de dépôt (arrêté), le
+recouvrement (règles des droits d'enregistrement), le représentant fiscal
+en cas de cession (dernier alinéa). Rédactions en vigueur depuis le 1er
+janvier 2015 et le 27 juin 2026 ; avant 2015, aucune règle tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi990f_2015_01_01
+  -- Cgi990f_2026_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Déclaration:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # L'entité possède des immeubles ou droits immobiliers en France au 1er
+  # janvier.
+  entrée possède_au_premier_janvier contenu booléen
+  # Biens régulièrement inscrits dans les stocks d'un marchand de biens ou
+  # d'un promoteur-constructeur.
+  entrée stock_de_marchand_de_biens contenu booléen
+  # Art. 990 E : entièrement exonérée, ou exonérée au titre du d ou du e du
+  # 3° (le e au prorata).
+  entrée exonérée contenu booléen
+  entrée exonérée_par_d_ou_e contenu booléen
+  interne texte contenu Texte
+  résultat imposable contenu booléen
+  résultat redevable contenu booléen
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+  # Deuxième alinéa, jusqu'au 26 juin 2026.
+  résultat régularisation_par_nouvel_engagement contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi990f_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Cgi990f_2026_06_27
+```
+
+### Version du 2015-01-01 au 2026-06-27 | LEGIARTI000030061776
+
+La taxe est due à raison des immeubles ou droits immobiliers possédés au 1er
+janvier de l'année d'imposition, à l'exception des biens régulièrement
+inscrits dans les stocks des personnes morales qui exercent la profession de
+marchand de biens ou de promoteur-constructeur. Lorsqu'il existe une chaîne de
+participations, la taxe est due par la ou les personnes morales qui, dans
+cette chaîne, sont les plus proches des immeubles ou droits immobiliers et qui
+ne sont pas exonérées en application du d ou e du 3° de l'article 990 E. Toute
+personne morale, organisme, fiducie ou institution comparable, interposé entre
+le ou les débiteurs de la taxe et les immeubles ou droits immobiliers est
+solidairement responsable du paiement de cette taxe.
+
+La personne morale, l'organisme, la fiducie ou l'institution comparable qui,
+faute d'avoir respecté l'engagement prévu au d du 3° de l'article 990 E, est
+entré dans le champ d'application de la taxe prévue à l'article 990 D, peut
+s'en exonérer à compter de l'année où il communique à l'administration fiscale
+les informations mentionnées audit d du 3° et prend un nouvel engagement de
+les lui communiquer ultérieurement sur sa demande.
+
+Les redevables doivent déclarer au plus tard le 15 mai de chaque année la
+situation, la consistance et la valeur des immeubles et droits immobiliers en
+cause. Cette déclaration, accompagnée du paiement de la taxe, est déposée au
+lieu fixé par arrêté du ministre chargé du budget.
+
+La taxe est recouvrée selon les règles et sous les sanctions et garanties
+applicables aux droits d'enregistrement. Sont également applicables à la taxe
+les dispositions de l'article 223 quinquies A.
+
+En cas de cession de l'immeuble par une personne morale, un organisme, une
+fiducie ou une institution comparable non établi dans un autre Etat membre de
+l'Union européenne ou dans un autre Etat partie à l'accord sur l'Espace
+économique européen ayant conclu avec la France une convention d'assistance
+administrative en vue de lutter contre la fraude et l'évasion fiscales ainsi
+qu'une convention d'assistance mutuelle en matière de recouvrement de l'impôt,
+le représentant visé au IV de l'article 244 bis A est responsable du paiement
+de la taxe restant due à cette date.
+
+### Version à compter du 2026-06-27 | LEGIARTI000054334436
+
+La taxe est due à raison des immeubles ou droits immobiliers possédés au 1er
+janvier de l'année d'imposition, à l'exception des biens régulièrement
+inscrits dans les stocks des personnes morales qui exercent la profession de
+marchand de biens ou de promoteur-constructeur. Lorsqu'il existe une chaîne de
+participations, la taxe est due par la ou les personnes morales qui, dans
+cette chaîne, sont les plus proches des immeubles ou droits immobiliers et qui
+ne sont pas exonérées en application du d ou e du 3° de l'article 990 E. Toute
+personne morale, organisme, fiducie ou institution comparable, interposé entre
+le ou les débiteurs de la taxe et les immeubles ou droits immobiliers est
+solidairement responsable du paiement de cette taxe.
+
+Les redevables ainsi que les entités juridiques mentionnées aux d ou e du 3°
+de l'article 990 E doivent déclarer au plus tard le 15 mai de chaque année la
+situation, la consistance et la valeur des immeubles et droits immobiliers en
+cause. Cette déclaration, accompagnée du paiement de la taxe, est déposée au
+lieu fixé par arrêté du ministre chargé du budget.
+
+La taxe est recouvrée selon les règles et sous les sanctions et garanties
+applicables aux droits d'enregistrement. Sont également applicables à la taxe
+les dispositions de l'article 223 quinquies A.
+
+En cas de cession de l'immeuble par une personne morale, un organisme, une
+fiducie ou une institution comparable non établi dans un autre Etat membre de
+l'Union européenne ou dans un autre Etat partie à l'accord sur l'Espace
+économique européen ayant conclu avec la France une convention d'assistance
+administrative en vue de lutter contre la fraude et l'évasion fiscales ainsi
+qu'une convention d'assistance mutuelle en matière de recouvrement de l'impôt,
+le représentant visé au IV de l'article 244 bis A est responsable du paiement
+de la taxe restant due à cette date.
+
+### Règles calculées
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « La taxe est due à raison des immeubles ou droits immobiliers possédés
+  # au 1er janvier de l'année d'imposition, à l'exception des biens
+  # régulièrement inscrits dans les stocks des personnes morales qui
+  # exercent la profession de marchand de biens ou de
+  # promoteur-constructeur. »
+  définition imposable égal à
+    non (texte sous forme AucunTexte)
+    et possède_au_premier_janvier et non stock_de_marchand_de_biens
+
+  définition redevable égal à imposable et non exonérée
+
+  # « Les redevables [ainsi que les entités juridiques mentionnées aux d ou
+  # e du 3° de l'article 990 E, depuis le 27 juin 2026] doivent déclarer au
+  # plus tard le 15 mai de chaque année la situation, la consistance et la
+  # valeur des immeubles et droits immobiliers en cause. »
+  définition déclaration_due égal à
+    redevable
+    ou (imposable et texte sous forme Cgi990f_2026_06_27
+        et exonérée_par_d_ou_e)
+
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation), 5, 15
+
+  définition régularisation_par_nouvel_engagement égal à
+    texte sous forme Cgi990f_2015_01_01
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat redevable contenu Déclaration
+  résultat exonérée_2026 contenu Déclaration
+  résultat déclarante_2027 contenu Déclaration
+  résultat exonérée_autre contenu Déclaration
+  résultat stock contenu Déclaration
+  résultat avant contenu Déclaration
+
+champ d'application TestDéclaration:
+  définition redevable égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-01-01| -- possède_au_premier_janvier: vrai
+      -- stock_de_marchand_de_biens: faux -- exonérée: faux
+      -- exonérée_par_d_ou_e: faux }
+  assertion redevable.redevable
+  assertion redevable.déclaration_due
+  assertion redevable.date_limite = |2026-05-15|
+  assertion redevable.régularisation_par_nouvel_engagement
+  # Exonérée par la déclaration du d : en 2026 la déclaration du d vaut
+  # communication (990 E), 990 F n'en demande pas d'autre.
+  définition exonérée_2026 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-06-26| -- possède_au_premier_janvier: vrai
+      -- stock_de_marchand_de_biens: faux -- exonérée: vrai
+      -- exonérée_par_d_ou_e: vrai }
+  assertion non exonérée_2026.redevable
+  assertion non exonérée_2026.déclaration_due
+  définition déclarante_2027 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-06-27| -- possède_au_premier_janvier: vrai
+      -- stock_de_marchand_de_biens: faux -- exonérée: vrai
+      -- exonérée_par_d_ou_e: vrai }
+  assertion déclarante_2027.déclaration_due
+  assertion non déclarante_2027.régularisation_par_nouvel_engagement
+  définition exonérée_autre égal à résultat de Déclaration avec
+    { -- date_appréciation: |2027-01-01| -- possède_au_premier_janvier: vrai
+      -- stock_de_marchand_de_biens: faux -- exonérée: vrai
+      -- exonérée_par_d_ou_e: faux }
+  assertion non exonérée_autre.déclaration_due
+  définition stock égal à résultat de Déclaration avec
+    { -- date_appréciation: |2027-01-01| -- possède_au_premier_janvier: vrai
+      -- stock_de_marchand_de_biens: vrai -- exonérée: faux
+      -- exonérée_par_d_ou_e: faux }
+  assertion non stock.imposable
+  assertion non stock.déclaration_due
+  définition avant égal à résultat de Déclaration avec
+    { -- date_appréciation: |2014-12-31| -- possède_au_premier_janvier: vrai
+      -- stock_de_marchand_de_biens: faux -- exonérée: faux
+      -- exonérée_par_d_ou_e: faux }
+  assertion non avant.déclaration_due
+```
