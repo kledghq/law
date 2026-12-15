@@ -20,8 +20,12 @@ déclarant reporte. Ce qui s'y calcule :
 
 Le classement d'une opération sur une ligne (A1 ou A2, E1, E2 ou F2...) est
 laissé au déclarant, sauf ce que la notice nomme : le champ LigneDeLOpération
-place une cession d'immobilisation ligne A2 et une importation (hors produits
-pétroliers) ligne A4.
+place une cession d'immobilisation ligne A2, une importation (hors produits
+pétroliers) ligne A4, un achat de services à un prestataire non établi en
+France ligne A3, une acquisition intracommunautaire ligne B2, un achat de
+l'article 283-1 du CGI ligne B4, une prestation à un preneur établi à
+l'étranger ligne E2, une vente à distance taxable dans l'État membre
+d'arrivée ligne E3 et une livraison intracommunautaire ligne F2.
 
 Le champ CodeDeCase donne le code de case que le formulaire imprime à côté
 de chaque ligne du cadre (A1 : 0979, B2 : 0031, F2 : 0034...).
@@ -84,6 +88,20 @@ déclaration énumération OpérationParticulière:
   -- CessionDImmobilisation
   # Importation autre que de produits pétroliers.
   -- Importation
+  # Achat de prestations de services à un prestataire non établi en France,
+  # imposables en France (articles 259-1° et 283-2 du CGI).
+  -- AchatDePrestationsÀUnNonÉtabli
+  # Acquisition intracommunautaire taxable.
+  -- AcquisitionIntracommunautaire
+  # Achat de biens ou de prestations de l'article 259 A du CGI à un
+  # assujetti non établi en France (article 283-1, second alinéa).
+  -- AchatÀUnNonÉtabliArticle283_1
+  # Prestation de services rendue à un preneur établi à l'étranger.
+  -- PrestationÀUnPreneurÉtabliÀLÉtranger
+  # Vente à distance taxable dans l'État membre d'arrivée.
+  -- VenteÀDistanceTaxableDansUnAutreÉtat
+  # Livraison intracommunautaire exonérée à une personne assujettie.
+  -- LivraisonIntracommunautaire
 
 déclaration champ d'application LigneDeLOpération:
   entrée opération contenu OpérationParticulière
@@ -285,6 +303,16 @@ Indiquer le montant hors TVA des achats de prestations de services fournies
 par un prestataire non établi en France et imposables en France sur le
 fondement des articles 259-1° et 283-2 du CGI.
 
+```catala
+champ d'application LigneDeLOpération:
+  # A3 : « le montant hors TVA des achats de prestations de services
+  # fournies par un prestataire non établi en France et imposables en France
+  # sur le fondement des articles 259-1° et 283-2 du CGI ».
+  définition ligne
+    sous condition opération sous forme AchatDePrestationsÀUnNonÉtabli
+  conséquence égal à LigneA3
+```
+
 **✔ Ligne A4 :**
 
 Indiquer le montant hors TVA des importations taxables autres que celles
@@ -312,10 +340,12 @@ champ d'application LigneDeLOpération:
   # cessions d'immobilisations » ; A4 : « le montant hors TVA des
   # importations taxables autres que celles portant sur les produits
   # pétroliers ».
-  définition ligne égal à
-    selon opération sous forme
-    -- CessionDImmobilisation: LigneA2
-    -- Importation: LigneA4
+  définition ligne
+    sous condition opération sous forme CessionDImmobilisation
+  conséquence égal à LigneA2
+  définition ligne
+    sous condition opération sous forme Importation
+  conséquence égal à LigneA4
 ```
 
 **✔ Ligne A5 :**
@@ -354,6 +384,15 @@ transfert de propriété dans la majorité des cas). Toutefois, l’exigibilité
 intervient à la date de la facture lorsque celle-ci est établie entre le fait
 générateur et le 15 du mois qui le suit.
 
+```catala
+champ d'application LigneDeLOpération:
+  # B2 : « Le montant total hors taxe sur la valeur ajoutée des acquisitions
+  # intracommunautaires taxables doit être mentionné sur cette ligne ».
+  définition ligne
+    sous condition opération sous forme AcquisitionIntracommunautaire
+  conséquence égal à LigneB2
+```
+
 **✔ Ligne B3 :**
 
 cf. AIDE AU REMPLISSAGE en début de chapitre IV
@@ -365,6 +404,17 @@ services mentionnés à l’article 259 A du CGI, réalisés auprès d’un assu
 non établi en France et au titre desquels vous êtes redevable de la TVA en
 application du deuxième alinéa de l’article 283-1 du CGI (cf. BOI-TVA-GEO et
 BOI-TVA-SECT).
+
+```catala
+champ d'application LigneDeLOpération:
+  # B4 : « le montant total hors TVA des achats de biens ou de prestations
+  # de services mentionnés à l'article 259 A du CGI, réalisés auprès d'un
+  # assujetti non établi en France et au titre desquels vous êtes redevable
+  # de la TVA en application du deuxième alinéa de l'article 283-1 ».
+  définition ligne
+    sous condition opération sous forme AchatÀUnNonÉtabliArticle283_1
+  conséquence égal à LigneB4
+```
 
 **✔ Ligne B5 :**
 
@@ -458,6 +508,16 @@ imposable des opérations dont la TVA est calculée sur la marge, prestations de
 services rendues à un preneur établi à l’étranger – même si elles sont taxées
 chez ce dernier).
 
+```catala
+champ d'application LigneDeLOpération:
+  # E2 : « les autres opérations non imposables (affaires exonérées [...],
+  # prestations de services rendues à un preneur établi à l'étranger – même
+  # si elles sont taxées chez ce dernier) ».
+  définition ligne
+    sous condition opération sous forme PrestationÀUnPreneurÉtabliÀLÉtranger
+  conséquence égal à LigneE2
+```
+
 **✔ Ligne E3 :**
 
 Le montant total des ventes à distance taxables dans l’État membre d'arrivée
@@ -473,6 +533,15 @@ l’article
 d’imposition soit situé dans l’État membre de destination (et qui
 
 sont déclarées dans l’État membre de consommation via le mini-guichet unique).
+
+```catala
+champ d'application LigneDeLOpération:
+  # E3 : « Le montant total des ventes à distance taxables dans l'État
+  # membre d'arrivée (non imposables en France) ».
+  définition ligne
+    sous condition opération sous forme VenteÀDistanceTaxableDansUnAutreÉtat
+  conséquence égal à LigneE3
+```
 
 **✔ Ligne E4 :**
 
@@ -512,6 +581,16 @@ ligne.
 
 Ces opérations sont susceptibles d’ouvrir droit à la procédure des achats,
 acquisitions intracommunautaires ou importations en franchise de taxe.
+
+```catala
+champ d'application LigneDeLOpération:
+  # F2 : « Le montant total hors taxe des livraisons de biens
+  # intracommunautaires exonérées constituant du chiffre d'affaires [...]
+  # doit être mentionné sur cette ligne ».
+  définition ligne
+    sous condition opération sous forme LivraisonIntracommunautaire
+  conséquence égal à LigneF2
+```
 
 **✔ Ligne F3 :**
 
@@ -720,6 +799,12 @@ champ d'application TestCodesDeCases:
 déclaration champ d'application TestLignesDesOpérations:
   résultat cession contenu LigneDeLOpération
   résultat importation contenu LigneDeLOpération
+  résultat services_non_établi contenu LigneDeLOpération
+  résultat acquisition contenu LigneDeLOpération
+  résultat achat_283_1 contenu LigneDeLOpération
+  résultat prestation_étranger contenu LigneDeLOpération
+  résultat vente_à_distance contenu LigneDeLOpération
+  résultat livraison_intracommunautaire contenu LigneDeLOpération
 
 champ d'application TestLignesDesOpérations:
   définition cession égal à résultat de LigneDeLOpération avec {
@@ -728,4 +813,22 @@ champ d'application TestLignesDesOpérations:
   définition importation égal à résultat de LigneDeLOpération avec {
     -- opération: Importation }
   assertion importation.ligne = LigneA4
+  définition services_non_établi égal à résultat de LigneDeLOpération avec {
+    -- opération: AchatDePrestationsÀUnNonÉtabli }
+  définition acquisition égal à résultat de LigneDeLOpération avec {
+    -- opération: AcquisitionIntracommunautaire }
+  définition achat_283_1 égal à résultat de LigneDeLOpération avec {
+    -- opération: AchatÀUnNonÉtabliArticle283_1 }
+  définition prestation_étranger égal à résultat de LigneDeLOpération avec {
+    -- opération: PrestationÀUnPreneurÉtabliÀLÉtranger }
+  définition vente_à_distance égal à résultat de LigneDeLOpération avec {
+    -- opération: VenteÀDistanceTaxableDansUnAutreÉtat }
+  définition livraison_intracommunautaire égal à résultat de LigneDeLOpération avec {
+    -- opération: LivraisonIntracommunautaire }
+  assertion services_non_établi.ligne = LigneA3
+  assertion acquisition.ligne = LigneB2
+  assertion achat_283_1.ligne = LigneB4
+  assertion prestation_étranger.ligne = LigneE2
+  assertion vente_à_distance.ligne = LigneE3
+  assertion livraison_intracommunautaire.ligne = LigneF2
 ```
