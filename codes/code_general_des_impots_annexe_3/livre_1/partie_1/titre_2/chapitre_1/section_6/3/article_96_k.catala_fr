@@ -1,0 +1,147 @@
+> Module Cgian3_96_k
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, annexe III, article 96 K
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VI : Obligations des redevables ; 3° : Déclaration des échanges de biens entre Etats membres de l'Union européenne_
+
+**Délai de transmission de l'état récapitulatif des livraisons de biens.**
+Le champ DélaiDeTransmission donne, pour un mois civil au cours duquel est
+née l'obligation de déclarer des opérations ou des régularisations (article
+289 B, II, du code général des impôts), le dernier jour pour transmettre
+l'état à l'administration des douanes : le dixième jour ouvrable du mois
+suivant.
+
+Lectures retenues. La date d'appréciation est un jour quelconque du mois
+considéré. Un jour ouvrable est un jour qui n'est ni un dimanche ni un jour
+férié légal (C. trav. L3133-1, module Travail_l3133_1) : le samedi compte.
+Le contenu de l'état et la personne qui le souscrit (article 96 J) restent
+hors du champ.
+
+Versions tenues : du 1er janvier 2022 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian396k_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiDeTransmission:
+  # Un jour du mois civil considéré.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne ouvrable contenu booléen dépend de jour_examiné contenu date
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgian396k_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000045131930
+
+L'état récapitulatif mentionné à l'article 96 J contient les informations
+prévues par les dispositions du II de l'article 289 B du code général des
+impôts relatives aux opérations et, le cas échéant, aux régularisations, pour
+lesquelles l'obligation de déclaration prévue par cet article est née au cours
+du même mois civil.
+
+L'état est transmis à l'administration des douanes au plus tard le dixième
+jour ouvrable du mois suivant le mois considéré. Il est souscrit, daté et
+signé par la personne mentionnée à l'article 96 J ou par la tierce personne
+mandatée à cet effet.
+
+```catala
+champ d'application DélaiDeTransmission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « jour ouvrable » : tout jour sauf le dimanche et les jours fériés
+  # légaux (C. trav. L3133-1).
+  définition ouvrable de jour_examiné égal à
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi
+          (résultat de Travail_l3133_1.JoursFériés avec
+            { -- date_appréciation: jour_examiné }).jours
+        tel que férié = jour_examiné)
+
+  # « au plus tard le dixième jour ouvrable du mois » suivant le mois considéré ».
+  définition date_limite égal à
+    soit premier égal à
+      Date.premier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois) dans
+    soit jours égal à
+      transforme chaque n parmi (Liste.séquence de 0, 20)
+      en premier + (n * 1 jour) dans
+    selon (Liste.nième_élément de
+             (liste de j parmi jours tel que ouvrable de j), 10)
+    sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDélai:
+  résultat avant contenu DélaiDeTransmission
+  résultat janvier_2022 contenu DélaiDeTransmission
+  résultat avril_2024 contenu DélaiDeTransmission
+  résultat octobre_2026 contenu DélaiDeTransmission
+  résultat décembre_2026 contenu DélaiDeTransmission
+
+champ d'application TestDélai:
+  définition avant égal à résultat de DélaiDeTransmission avec {
+    -- date_appréciation: |2021-12-31| }
+  définition janvier_2022 égal à résultat de DélaiDeTransmission avec {
+    -- date_appréciation: |2022-01-01| }
+  définition avril_2024 égal à résultat de DélaiDeTransmission avec {
+    -- date_appréciation: |2024-04-30| }
+  définition octobre_2026 égal à résultat de DélaiDeTransmission avec {
+    -- date_appréciation: |2026-10-15| }
+  définition décembre_2026 égal à résultat de DélaiDeTransmission avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non avant.applicable
+  assertion janvier_2022.applicable
+  # Février 2022 : du mardi 1er au samedi 12, sans les dimanches 6.
+  assertion janvier_2022.date_limite = |2022-02-11|
+  # Mai 2024 : 1er (fête du travail), 5 (dimanche), 8 (victoire 1945),
+  # 9 (Ascension) et 12 (dimanche) ne comptent pas : le samedi 4 et le
+  # samedi 11 comptent.
+  assertion avril_2024.date_limite = |2024-05-15|
+  # Novembre 2026 : 1er (Toussaint, dimanche), 8 (dimanche) et 11
+  # (armistice) ne comptent pas.
+  assertion octobre_2026.date_limite = |2026-11-13|
+  # Janvier 2027 : 1er (jour de l'an), 3 et 10 (dimanches).
+  assertion décembre_2026.date_limite = |2027-01-13|
+```
