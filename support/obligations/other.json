@@ -309,6 +309,11 @@
         "CSS art. L137-30",
         "CSS art. L137-32"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "sociétés anonymes, SAS, SARL, sociétés en commandite and the other entities of the article, with a turnover of 19 million euros or more",
       "cases": [
         "large-company"
@@ -320,7 +325,9 @@
         "where": [],
         "note": "Above the size of Kledg's companies."
       },
-      "law": [],
+      "law": [
+        "c3sContribution"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
@@ -550,6 +557,11 @@
       "source": [
         "CIBS art. L454-29"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if its turnover exceeds 763 000 € and it pays for printed advertising (prospectuses, catalogues, free newspapers) distributed in France",
       "cases": [
         "large-company"
@@ -562,6 +574,7 @@
         "note": "annex3310A of @kledg/law computes line 47; Kledg does not call it and does not fill the 3310-A except for the vehicle taxes."
       },
       "law": [
+        "printedAdvertisingTax",
         "annex3310A"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
@@ -574,6 +587,11 @@
         "CIBS art. L421-94, 1° bis",
         "CIBS art. L421-132-4"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if it uses a fleet of at least 100 light vehicles (cars and vans) and the share of low-emission vehicles it acquired in the year is below the target",
       "cases": [
         "large-company"
@@ -587,7 +605,11 @@
         ],
         "note": "The vehicle register computes the CO2 and pollutant taxes only; the fleet tax is listed as not computed (docs/impot-societes.md)."
       },
-      "law": [],
+      "law": [
+        "fleetIncentiveTax",
+        "fleetIncentiveTaxLiability",
+        "annex3310A"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
@@ -641,6 +663,11 @@
         "CGI art. 1004",
         "CGI art. 1708"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if it insures risks located in France with an insurer established abroad that collects no TSCA in France",
       "cases": [
         "non-resident-payments"
@@ -652,7 +679,9 @@
         "where": [],
         "note": "Kledg books insurance premiums (616) without the insurer's establishment."
       },
-      "law": [],
+      "law": [
+        "insurancePremiumTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
     {
@@ -841,6 +870,11 @@
         "CGI art. 1649 bis C",
         "CGI art. 1736, X"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "every legal entity established in France since the version of 31 December 2023 (no longer only non-commercial companies); with the 2065 of each exercice in which such a wallet existed",
       "cases": [
         "crypto-assets"
@@ -852,7 +886,10 @@
         "where": [],
         "note": "Not in Kledg. Would need: a question at closing (wallets with foreign providers) and the 3916-bis data with the liasse."
       },
-      "law": []
+      "law": [
+        "cryptoAssetAccountsDeclaration",
+        "cryptoAssetAccountsFine"
+      ]
     },
     {
       "id": "OTH-182A-BIS",

@@ -417,11 +417,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -437,7 +437,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -445,11 +448,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -460,7 +463,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -874,11 +882,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -894,7 +902,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -902,11 +913,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -917,7 +928,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -1336,11 +1352,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1356,7 +1372,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -1364,11 +1383,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1379,7 +1398,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -1797,11 +1821,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1817,7 +1841,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -1825,11 +1852,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1840,7 +1867,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -2438,21 +2470,13 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
-     "LOC-TASCOM",
      "LOC-IFER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
      "OTH-2746",
-     "OTH-C3S",
      "OTH-REGISTRATION-ACTS",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
@@ -2680,11 +2704,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -2700,7 +2724,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -2708,11 +2735,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2723,7 +2750,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -3142,11 +3174,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3162,7 +3194,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -3170,11 +3205,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3185,7 +3220,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -3603,11 +3643,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3623,7 +3663,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -3631,11 +3674,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3646,7 +3689,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -4228,21 +4276,13 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
-     "LOC-TASCOM",
      "LOC-IFER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
      "OTH-2746",
-     "OTH-C3S",
      "OTH-REGISTRATION-ACTS",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
@@ -4467,11 +4507,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -4487,7 +4527,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -4495,11 +4538,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4510,7 +4553,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -5082,21 +5130,13 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
-     "LOC-TASCOM",
      "LOC-IFER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
      "OTH-2746",
-     "OTH-C3S",
      "OTH-REGISTRATION-ACTS",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
@@ -5490,21 +5530,13 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
-     "LOC-TASCOM",
      "LOC-IFER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
      "OTH-2746",
-     "OTH-C3S",
      "OTH-REGISTRATION-ACTS",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
@@ -5732,11 +5764,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 56,
      "counts": {
       "calls": 39,
       "partial": 1,
-      "api-unused": 7,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -5752,7 +5784,10 @@
        "LOC-057",
        "LOC-058",
        "LOC-059",
-       "LOC-060"
+       "LOC-060",
+       "LOC-061",
+       "LOC-062",
+       "LOC-063"
       ],
       "missing": []
      }
@@ -5760,11 +5795,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 48,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 9,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5775,7 +5810,12 @@
        "OTH-040",
        "OTH-041",
        "OTH-042",
-       "OTH-043"
+       "OTH-043",
+       "OTH-044",
+       "OTH-045",
+       "OTH-046",
+       "OTH-047",
+       "OTH-048"
       ],
       "missing": []
      }
@@ -6360,21 +6400,13 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
-     "LOC-TASCOM",
      "LOC-IFER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
      "OTH-2746",
-     "OTH-C3S",
      "OTH-REGISTRATION-ACTS",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",

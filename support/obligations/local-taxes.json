@@ -297,6 +297,11 @@
         "Loi n° 72-657 du 13 juillet 1972, art. 3",
         "CGI art. 302 bis ZA"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if on 1 January it operates retail premises of more than 400 m² opened from 1960 with a retail turnover of at least 460 000 €, or premises controlled by a network whose total retail surface exceeds 4 000 m²",
       "cases": [
         "consumer-sales"
@@ -308,7 +313,9 @@
         "where": [],
         "note": "No deadline, surface or retail turnover in Kledg."
       },
-      "law": [],
+      "law": [
+        "tascom"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
     },
     {
@@ -440,6 +447,11 @@
         "CGI art. 1635 quater P",
         "C. patrimoine art. L524-2"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if the company is the holder of a building or development permit (construction, extension, change of use)",
       "cases": [
         "real-estate-owned"
@@ -452,7 +464,9 @@
         "where": [],
         "note": "Not in Kledg."
       },
-      "law": [],
+      "law": [
+        "developmentTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
@@ -462,6 +476,11 @@
       "source": [
         "CGI art. 1530"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if it owns commercial premises left unused for at least two years on 1 January in a commune that voted the tax",
       "cases": [
         "real-estate-owned"
@@ -474,7 +493,9 @@
         "where": [],
         "note": "Not in Kledg."
       },
-      "law": [],
+      "law": [
+        "commercialWastelandTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     }
   ]
