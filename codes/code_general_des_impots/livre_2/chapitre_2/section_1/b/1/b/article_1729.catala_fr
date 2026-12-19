@@ -1,0 +1,160 @@
+> Module Cgi_1729
+
+## Code général des impôts, article 1729
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 1 : Infractions relatives aux déclarations et actes comportant l'indication d'éléments à retenir pour l'assiette ou la liquidation de l'impôt ; b : Insuffisance de déclaration_
+
+**Majoration pour insuffisance de déclaration.** Le champ Majoration donne la
+majoration des inexactitudes ou omissions relevées dans une déclaration (et
+de la restitution indue d'une créance fiscale), selon le comportement : 40 %
+en cas de manquement délibéré (a), 80 % en cas d'abus de droit, ramenée à
+40 % lorsqu'il n'est pas établi que le contribuable a eu l'initiative
+principale des actes ou en a été le principal bénéficiaire (b), 80 % en cas
+de manœuvres frauduleuses ou de dissimulation d'une partie du prix (c) ; de
+bonne foi, aucune majoration de cet article (l'intérêt de retard de
+l'article 1727 reste dû). Lecture retenue : la majoration est arrondie au
+centime. Rédaction en vigueur depuis le 1er janvier 2009 ; avant, aucune
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1729_2009_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Comportement:
+  -- BonneFoi
+  -- ManquementDélibéré
+  -- AbusDeDroit
+  -- ManœuvresFrauduleuses
+
+déclaration champ d'application Majoration:
+  entrée date_appréciation contenu date
+  entrée comportement contenu Comportement
+  # b : le contribuable a eu l'initiative principale des actes constitutifs
+  # de l'abus de droit ou en a été le principal bénéficiaire.
+  entrée initiative_ou_principal_bénéficiaire contenu booléen
+  entrée droits contenu argent
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Cgi1729_2009_01_01
+```
+
+### Version à compter du 2009-01-01 | LEGIARTI000020051904
+
+Les inexactitudes ou les omissions relevées dans une déclaration ou un acte
+comportant l'indication d'éléments à retenir pour l'assiette ou la liquidation
+de l'impôt ainsi que la restitution d'une créance de nature fiscale dont le
+versement a été indûment obtenu de l'Etat entraînent l'application d'une
+majoration de :
+
+a. 40 % en cas de manquement délibéré ;
+
+b. 80 % en cas d'abus de droit au sens de l'article L. 64 du livre des
+procédures fiscales ; elle est ramenée à 40 % lorsqu'il n'est pas établi que
+le contribuable a eu l'initiative principale du ou des actes constitutifs de
+l'abus de droit ou en a été le principal bénéficiaire ;
+
+c. 80 % en cas de manœuvres frauduleuses ou de dissimulation d'une partie du
+prix stipulé dans un contrat ou en cas d'application de l'article 792 bis.
+
+### Règles
+
+```catala
+champ d'application Majoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0 %
+    sinon selon comportement sous forme
+    -- BonneFoi: 0 %
+    # « a. 40 % en cas de manquement délibéré »
+    -- ManquementDélibéré: 40 %
+    # « b. 80 % en cas d'abus de droit [...] ; elle est ramenée à 40 %
+    # lorsqu'il n'est pas établi que le contribuable a eu l'initiative
+    # principale du ou des actes constitutifs de l'abus de droit ou en a été
+    # le principal bénéficiaire »
+    -- AbusDeDroit:
+      si initiative_ou_principal_bénéficiaire alors 80 % sinon 40 %
+    # « c. 80 % en cas de manœuvres frauduleuses ou de dissimulation d'une
+    # partie du prix stipulé dans un contrat »
+    -- ManœuvresFrauduleuses: 80 %
+
+  définition majoration égal à droits * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat bonne_foi contenu Majoration
+  résultat délibéré contenu Majoration
+  résultat abus contenu Majoration
+  résultat abus_réduit contenu Majoration
+  résultat fraude contenu Majoration
+  résultat grand contenu Majoration
+  résultat avant contenu Majoration
+
+champ d'application TestMajoration:
+  définition bonne_foi égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-12-01| -- comportement: BonneFoi
+    -- initiative_ou_principal_bénéficiaire: faux -- droits: 1 000 € }
+  assertion bonne_foi.majoration = 0 €
+  définition délibéré égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-12-01| -- comportement: ManquementDélibéré
+    -- initiative_ou_principal_bénéficiaire: faux -- droits: 1 000 € }
+  assertion délibéré.majoration = 400 €
+  définition abus égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-12-01| -- comportement: AbusDeDroit
+    -- initiative_ou_principal_bénéficiaire: vrai -- droits: 1 000 € }
+  assertion abus.majoration = 800 €
+  définition abus_réduit égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-12-01| -- comportement: AbusDeDroit
+    -- initiative_ou_principal_bénéficiaire: faux -- droits: 1 000 € }
+  assertion abus_réduit.majoration = 400 €
+  définition fraude égal à résultat de Majoration avec {
+    -- date_appréciation: |2009-01-01| -- comportement: ManœuvresFrauduleuses
+    -- initiative_ou_principal_bénéficiaire: faux -- droits: 1 000 € }
+  assertion fraude.majoration = 800 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-12-01| -- comportement: ManquementDélibéré
+    -- initiative_ou_principal_bénéficiaire: faux -- droits: 30 000 000 € }
+  assertion grand.majoration = 12 000 000 €
+  définition avant égal à résultat de Majoration avec {
+    -- date_appréciation: |2008-12-31| -- comportement: ManœuvresFrauduleuses
+    -- initiative_ou_principal_bénéficiaire: faux -- droits: 1 000 € }
+  assertion avant.majoration = 0 €
+```
