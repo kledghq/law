@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1156 rules: 967 call `@kledg/law`.**
+**1160 rules: 967 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 152 | 0 | 0 | 0 | 32 | 18 | 202 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 54 | 0 | 0 | 0 | 8 | 5 | 67 |
 | [VAT](#vat) | 179 | 0 | 1 | 0 | 26 | 11 | 217 |
-| [Corporate tax](#corporate-tax) | 144 | 1 | 1 | 0 | 18 | 3 | 167 |
+| [Corporate tax](#corporate-tax) | 144 | 1 | 3 | 0 | 18 | 3 | 169 |
 | [Local taxes](#local-taxes) | 61 | 1 | 1 | 0 | 5 | 1 | 69 |
-| [Forms](#forms) | 98 | 2 | 2 | 0 | 10 | 4 | 116 |
+| [Forms](#forms) | 98 | 2 | 4 | 0 | 10 | 4 | 118 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 115 | 1 | 2 | 0 | 5 | 3 | 126 |
 | [Other](#other) | 55 | 1 | 2 | 0 | 10 | 4 | 72 |
-| **Total** | **967** | **9** | **9** | **0** | **119** | **52** | **1156** |
+| **Total** | **967** | **9** | **13** | **0** | **119** | **52** | **1160** |
 
 ## Differences from the text
 
@@ -726,6 +726,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-177 | `lib/corporate-tax/adjustments.ts:105` | Crédit d'impôt famille: 50 % of childcare establishment expenses, 25 % of aid for services to persons, 10 % of training and family leave expenses, net of grants, within 500 000 € | CGI art. 244 quater F | calls | `familyTaxCredit` |  |
 | IS-178 | `lib/corporate-tax/non-professional-assets.ts:39` | Taxe sur les actifs non professionnels: declared like the IS with an annex to the result return detailing II, paid spontaneously by the due date of the IS balance (CGI 1668, 2) | CGI art. 235 ter C, V, 1° and VII, 1°; CGI art. 1668, 2 | calls | `nonProfessionalAssetsTaxFiling` |  |
 | IS-179 | `lib/corporate-tax/law-missing.ts:17` `sumptuaryExpensesLine` | Sumptuary expenses of CGI art. 39-4 added back: line WF of the 2058-A, line 330 of the 2033-B | 2058-A-SD line WF; 2033-B-SD notice, line 330 (millésimes 2025, 2026) | api-unused | `liasseAdjustmentLine` | Kledg's provisional 322 on the 2033-B is the line of the non-deductible provisions; liasseAdjustmentLine({adjustment: 'sumptuaryExpenses'}) gives WF and 330 |
+| IS-180 | `lib/corporate-tax/load-corporate-tax.service.ts:1180` `loadCorporateTax (unanswered questions)` | Question copy: capital held for 75 % at least by natural persons, for the reduced rate | CGI art. 219, I, b | api-unused | `corporateTaxRates` | LAW-MISSING in Kledg says no parameter function gives the share: corporateTaxRates({asOf}).reducedRateNaturalPersonsShareMinPercent gives 75 (CGI art. 219, I, b); the question still writes « 75 % » |
+| IS-181 | `lib/corporate-tax/load-corporate-tax.service.ts:1273` `corporateTaxChecks (foreignTaxCents)` | Foreign tax on profits read from account 6954 | PCG art. 1121-1 (list of accounts): 6954 « Impôts dus à l'étranger » | api-unused | `pcgAccount` | LAW-MISSING in Kledg says the list names no subdivision of 695 for the foreign tax: the list of PCG art. 1121-1 (consolidation of 1 January 2026) has 6951 « Impôts dus en France », 6952 « Contribution additionnelle à l'impôt sur les bénéfices » and 6954 « Impôts dus à l'étranger », which pcgAccount('6954', asOf) gives; incomeTaxChargeAccounts gives the heading 695 of art. 1221-69 only |
 
 ## Local taxes
 
@@ -921,6 +923,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | FRM-119 | `lib/payroll-tax/rules.ts:194` `payroll tax 2502` | 2502-SD lines 22, 22 bis and 23 (surplus, equal to line 21) | form 2502-SD; CGI art. 231 | calls | `payrollTax2502` | payrollTax2502 lines 18 to 23 from the 2501 payments booked |
 | FRM-121 | `lib/corporate-tax/form-2069a.ts:25` | Boxes of the 2069-A-SD: research (lines 1 to 26b), collection (27 to 34b), credit up to 100 M€ (35a to 46b), innovation (65 to 80b), collaborative research (81 to 90) | form 2069-A-SD of millésime 2026 (cerfa 11081*28) and notice 2069-A-NOT-SD (50489#28) | calls | `form2069ALines` |  |
 | FRM-122 | `lib/dividends/law-missing.ts:72` `nonResidentIfuAmounts` | IFU 2561 of a payment to a non-resident: gross in BN, levy or withholding (social levies excluded, 0 when exempted) in BP, rounded to the euro | 2561 notice (millésime 2026) | api-unused | `ifuBoxes` | provisional local sort (LAW-MISSING); ifuBoxes takes nonResidentPayments and fills BN and BP (scope ZonesDuNonRésident of Ifu2561_2026_feuillet); forms 5000 and 5001 (line 87) are named only by the BOFiP, not written |
+| FRM-124 | `lib/liasse/capital.ts:260` `buildSubsidiariesForm` | Copy of the 2033-G-SD and 2059-G-SD: a company is listed from 10 % of its capital held directly | 2033-G-SD and 2059-G-SD, millésimes 2025 and 2026, and their notices | api-unused | `form2033GListingThreshold`, `form2059GListingThreshold` | LAW-MISSING in Kledg says no parameter function gives the 10 %: form2033GListingThreshold({millesime}) and form2059GListingThreshold({millesime}) give thresholdPercent (10, included), as form2033FListingThreshold does for the F forms; Kledg's listedHoldings already applies it through form2033GSubsidiaries and form2059GSubsidiaries |
+| FRM-125 | `lib/liasse/form-2065.ts:218` `buildCoverForm` | 2065-SD cadre plus-values: label 'Autres PV imposables à 19 %' with the rate written locally | 2065-SD 2026 and its notice (« Autres plus-values imposables au taux de 19 % »: 210 F, 219 IV second paragraph and 208, 3° nonies, 208 C); CGI art. 219, IV | api-unused | `article219IVRate` | LAW-MISSING in Kledg says longTermGainRate covers the long-term regime only: article219IVRate({asOf}).rateBp gives the 19 % of CGI art. 219, IV, the rate of the « autres plus-values imposables à 19 % » the notice lists (art. 210 F applies the rate of 219, IV); Kledg still writes « 19 % » in the label |
 
 ## Company law
 

@@ -12,20 +12,20 @@ overstates what the profile needs.
 
 | Profile | Status | accounting | company-law | corporate-tax | fec | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SASU at IS, simple | target | ✅ 200/200 | ✅ 92/92 | 🟡 137/138 | ✅ 67/67 | 🟡 104/105 | 🟡 48/49 | 🟡 41/44 | ✅ 70/70 | ✅ 201/201 |
-| SASU at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 161/163 | ✅ 67/67 | 🟡 112/115 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
-| SAS at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 161/163 | ✅ 67/67 | 🟡 112/115 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
-| SARL at IS | next | ✅ 200/200 | 🟡 92/95 | 🟡 161/163 | ✅ 67/67 | 🟡 112/116 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
-| EURL at IS (option, or a legal-person associé) | next | ✅ 200/200 | ✅ 79/79 | 🟡 161/163 | ✅ 67/67 | 🟡 112/116 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
+| SASU at IS, simple | target | ✅ 200/200 | ✅ 92/92 | 🟡 137/139 | ✅ 67/67 | 🟡 104/105 | 🟡 48/49 | 🟡 41/44 | ✅ 70/70 | ✅ 201/201 |
+| SASU at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 161/165 | ✅ 67/67 | 🟡 112/117 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
+| SAS at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 161/165 | ✅ 67/67 | 🟡 112/117 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
+| SARL at IS | next | ✅ 200/200 | 🟡 92/95 | 🟡 161/165 | ✅ 67/67 | 🟡 112/118 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
+| EURL at IS (option, or a legal-person associé) | next | ✅ 200/200 | ✅ 79/79 | 🟡 161/165 | ✅ 67/67 | 🟡 112/118 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
 | EURL at IR (sole natural-person associé, CGI 8, 4°) | later | ✅ 198/198 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🟡 91/94 | 🟡 48/49 | ✅ 36/36 | 🟡 120/123 | 🟡 211/212 |
-| SA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 161/163 | ✅ 67/67 | 🟡 112/115 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
-| SELARL at IS | later | ✅ 200/200 | 🟡 92/95 | 🟡 161/163 | ✅ 67/67 | 🟡 112/116 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
-| SELAS at IS | later | ✅ 200/200 | ✅ 95/95 | 🟡 161/163 | ✅ 67/67 | 🟡 112/115 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
+| SA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 161/165 | ✅ 67/67 | 🟡 112/117 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
+| SELARL at IS | later | ✅ 200/200 | 🟡 92/95 | 🟡 161/165 | ✅ 67/67 | 🟡 112/118 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
+| SELAS at IS | later | ✅ 200/200 | ✅ 95/95 | 🟡 161/165 | ✅ 67/67 | 🟡 112/117 | 🟡 66/68 | 🟡 69/72 | 🟡 109/112 | 🟡 216/217 |
 | SCI at IR | later | ✅ 198/198 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | 🟡 48/49 | ✅ 36/36 | 🟡 120/123 | 🟡 211/212 |
-| SCI at IS (option) | later | ✅ 200/200 | 🟡 50/51 | 🟡 161/163 | ✅ 67/67 | 🟡 108/112 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
+| SCI at IS (option) | later | ✅ 200/200 | 🟡 50/51 | 🟡 161/165 | ✅ 67/67 | 🟡 108/114 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
 | SNC at IR | later | ✅ 198/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | 🟡 48/49 | ✅ 36/36 | 🟡 120/123 | 🟡 211/212 |
 | SCS at IR | later | ✅ 198/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | 🟡 48/49 | ✅ 36/36 | 🟡 120/123 | 🟡 211/212 |
-| SCA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 161/163 | ✅ 67/67 | 🟡 112/116 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
+| SCA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 161/165 | ✅ 67/67 | 🟡 112/118 | 🟡 66/68 | 🟡 69/72 | 🟡 123/126 | 🟡 216/217 |
 | Individual entrepreneur at IR | later | ✅ 198/198 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | 🟡 49/50 | ✅ 36/36 | 🟡 120/123 | 🟡 211/212 |
 
 ## Obligations by profile
@@ -3402,15 +3402,15 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SASU at IS, simple
 
-- corporate-tax: api-unused: IS-179
+- corporate-tax: api-unused: IS-179, IS-180
 - forms: partial: FRM-114
 - local-taxes: api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 
 ### SASU at IS
 
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3418,8 +3418,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SAS at IS
 
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3428,8 +3428,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3437,8 +3437,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### EURL at IS (option, or a legal-person associé)
 
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3454,8 +3454,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SA at IS
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3464,8 +3464,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SELARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3473,8 +3473,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SELAS at IS
 
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3491,8 +3491,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCI at IS (option)
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
@@ -3515,8 +3515,8 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCA at IS
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-162; api-unused: IS-179
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122
+- corporate-tax: partial: IS-162; api-unused: IS-179, IS-180, IS-181
+- forms: partial: FRM-123, FRM-114; api-unused: FRM-006, FRM-122, FRM-124, FRM-125
 - local-taxes: partial: LOC-072; api-unused: LOC-075
 - other: partial: OTH-072; api-unused: OTH-070, OTH-071
 - payroll: partial: PAY-120; api-unused: PAY-117, PAY-119
