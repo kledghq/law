@@ -1,0 +1,11 @@
+## Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services, article 2-1
+
+_Chapitre Ier : Tarif normal de la fraction d'accise sur les énergies perçue sur les gaz naturels à usage combustible ; Section 2 : Produits autres que les charbons, les gaz naturels et l'électricité ; Sous-section 1 : Règles de conversion_
+
+### Version à compter du 2025-01-01 | LEGIARTI000050864678
+
+L'unité de la base d'imposition s'entend de l'unité déterminée en application
+de l'article L. 312-19 du code des impositions sur les biens et services.
+
+Les arrondis sont réalisés dans les conditions prévues à l'article L. 131-2 du
+même code.
