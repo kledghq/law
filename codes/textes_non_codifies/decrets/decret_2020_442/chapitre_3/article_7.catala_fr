@@ -1,0 +1,194 @@
+> Module Decret_2020_442_7
+
+## Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 7
+
+_Chapitre III : Acompte de la taxe_
+
+**Date de l'acompte de TGAP.** Le champ d'application `VersementDeLAcompte`
+donne, selon le régime de TVA du redevable, quand l'acompte est versé :
+réel normal, avec l'annexe à la déclaration de septembre (rédaction du 19
+avril 2020), puis par un formulaire déposé au plus tard à la date limite de
+la déclaration de TVA déposée en octobre (à compter du 18 avril 2021) ; réel
+simplifié, au plus tard le 24 octobre ; autres cas, au plus tard le 25
+octobre. Avant le 19 avril 2020, AucunTexte.
+
+Lecture retenue : pour le réel normal, la date limite de la déclaration de
+TVA n'est pas dans l'article (elle dépend du redevable) : `date_fixée` est
+faux et `date_limite` est le dernier jour d'octobre, borne que l'article
+donne seulement par le mois ; `date_limite` est le 24 ou le 25 octobre de
+l'année dans les autres cas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret20204427_2020_04_19
+  -- Decret20204427_2021_04_18
+  -- Decret20204427_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Régime:
+  -- RéelNormal
+  -- RéelSimplifié
+  -- AutresCas
+
+déclaration énumération Modalité:
+  -- AnnexeÀLaDéclarationDeSeptembre
+  -- FormulaireAvantLaDateLimiteDeLaDéclarationDOctobre
+  -- FormulaireÀDate
+
+déclaration champ d'application VersementDeLAcompte:
+  entrée date_appréciation contenu date
+  # Année du versement.
+  entrée année contenu entier
+  entrée régime contenu Régime
+  résultat texte contenu Texte
+  résultat modalité contenu Modalité
+  # Le jour est donné par l'article (faux : celui de la déclaration de TVA).
+  résultat date_fixée contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-04-19|
+  conséquence égal à Decret20204427_2020_04_19
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-04-18|
+  conséquence égal à Decret20204427_2021_04_18
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Decret20204427_2022_01_01
+```
+
+```catala
+champ d'application VersementDeLAcompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition modalité égal à
+    si régime sous forme RéelNormal alors
+      (si texte sous forme Decret20204427_2020_04_19
+       alors AnnexeÀLaDéclarationDeSeptembre
+       sinon FormulaireAvantLaDateLimiteDeLaDéclarationDOctobre)
+    sinon FormulaireÀDate
+  définition date_fixée égal à
+    non (texte sous forme AucunTexte) et non (régime sous forme RéelNormal)
+  définition date_limite égal à
+    si régime sous forme RéelSimplifié
+    alors Date.depuis_année_mois_jour de année, 10, 24
+    sinon si régime sous forme AutresCas
+    alors Date.depuis_année_mois_jour de année, 10, 25
+    sinon Date.depuis_année_mois_jour de année, 10, 31
+```
+
+### Version du 2020-04-19 au 2021-04-18 | LEGIARTI000041808960
+
+L'acompte prévu à l'article 5 est versé dans les conditions suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, lors du dépôt de l'annexe à la déclaration mentionnée au 1 du même
+article 287 déposée au titre du mois de septembre ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition, au plus tard le 24 octobre, lors du dépôt d'un
+formulaire conforme au modèle fixé par l'administration ;
+
+3° Dans les autres cas, au plus tard le 25 octobre, lors du dépôt de l'annexe
+à la déclaration prévue au 1 du même article 287, déposée auprès du service de
+recouvrement dont relève le siège ou le principal établissement du redevable.
+
+### Version du 2021-04-18 au 2022-01-01 | LEGIARTI000043394044
+
+L'acompte prévu à l'article 5 est versé dans les conditions suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, lors du dépôt d'un formulaire conforme au modèle fixé par
+l'administration avant la date limite de dépôt de la déclaration mentionnée
+aux 1 et 3 de l'article 287 du code général des impôts au cours du mois
+d'octobre ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition, au plus tard le 24 octobre, lors du dépôt d'un
+formulaire conforme au modèle fixé par l'administration ;
+
+3° Dans les autres cas, au plus tard le 25 octobre, lors du dépôt d'un
+formulaire conforme au modèle fixé par l'administration, déposée auprès du
+service de recouvrement dont relève le siège ou le principal établissement du
+redevable.
+
+### Version à compter du 2022-01-01 | LEGIARTI000044948905
+
+L'acompte prévu à l'article 5 est versé dans les conditions suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, lors du dépôt d'un formulaire conforme au modèle fixé par
+l'administration au plus tard à la date limite de dépôt de la déclaration
+mentionnée au 1 de l'article 287 du code général des impôts au cours du mois
+d'octobre ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition, au plus tard le 24 octobre, lors du dépôt d'un
+formulaire conforme au modèle fixé par l'administration ;
+
+3° Dans les autres cas, au plus tard le 25 octobre, lors du dépôt d'un
+formulaire conforme au modèle fixé par l'administration, déposée auprès du
+service de recouvrement dont relève le siège ou le principal établissement du
+redevable.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-04-18| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestVersement:
+  résultat normal_2020 contenu VersementDeLAcompte
+  résultat normal_2022 contenu VersementDeLAcompte
+  résultat simplifié contenu VersementDeLAcompte
+  résultat autres contenu VersementDeLAcompte
+
+champ d'application TestVersement:
+  définition normal_2020 égal à résultat de VersementDeLAcompte avec
+    { -- date_appréciation: |2020-10-01| -- année: 2020 -- régime: RéelNormal }
+  définition normal_2022 égal à résultat de VersementDeLAcompte avec
+    { -- date_appréciation: |2022-01-01| -- année: 2022 -- régime: RéelNormal }
+  définition simplifié égal à résultat de VersementDeLAcompte avec
+    { -- date_appréciation: |2025-10-01| -- année: 2025 -- régime: RéelSimplifié }
+  définition autres égal à résultat de VersementDeLAcompte avec
+    { -- date_appréciation: |2021-04-18| -- année: 2021 -- régime: AutresCas }
+  assertion normal_2020.modalité sous forme AnnexeÀLaDéclarationDeSeptembre
+  assertion non normal_2020.date_fixée
+  assertion normal_2022.modalité sous forme
+    FormulaireAvantLaDateLimiteDeLaDéclarationDOctobre
+  assertion normal_2022.texte sous forme Decret20204427_2022_01_01
+  assertion normal_2022.date_limite = |2022-10-31|
+  assertion simplifié.date_fixée et simplifié.date_limite = |2025-10-24|
+  assertion autres.date_limite = |2021-10-25|
+  assertion autres.texte sous forme Decret20204427_2021_04_18
+```

@@ -1,0 +1,292 @@
+> Module Decret_2020_442_6
+
+## Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6
+
+_Chapitre III : Acompte de la taxe_
+
+**Montant de l'acompte de TGAP.** Le champ d'application `Acompte` donne,
+pour les composantes de la taxe (article 1er), la valeur de chacune : le
+montant de la composante devenu exigible l'année précédente, majoré du taux
+du 1 bis de l'article 266 nonies du code des douanes (puis de l'article 299
+quater du code général des impôts) ; l'acompte est la somme de ces valeurs.
+Jusqu'au 17 avril 2021, la composante portant sur les huiles n'entre pas
+dans l'acompte. Le redevable peut minorer la valeur d'une composante (III) :
+la minoration est admise si le montant finalement dû n'excède pas de plus de
+20 % la valeur minorée ; sinon l'intérêt de retard (CGI, art. 1727) et la
+majoration (art. 1731) s'appliquent à la différence entre la valeur sans
+minoration et le montant versé (`base_des_pénalités`), que ce champ donne
+sans calculer l'intérêt ni la majoration.
+
+Lectures retenues. Le taux du 1 bis est l'inflation de l'année que l'article
+266 nonies ou 299 quater ne chiffre pas : il est une entrée. Les valeurs et
+l'acompte sont arrondis au centime le plus proche (l'arrondi n'est pas dans
+le texte). Une composante minorée est versée pour sa valeur minorée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret20204426_2020_04_19
+  -- Decret20204426_2021_04_18
+  -- Decret20204426_2026_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration structure Composante:
+  # Montant de la composante devenu exigible au cours de l'année précédente.
+  donnée montant_année_précédente contenu argent
+  donnée porte_sur_les_huiles contenu booléen
+  # Le redevable minore la valeur de la composante (III).
+  donnée minorée contenu booléen
+  donnée valeur_minorée contenu argent
+  # Montant finalement dû au titre de la composante (0 tant qu'il n'est pas
+  # connu).
+  donnée montant_finalement_dû contenu argent
+
+déclaration structure ValeurDeComposante:
+  # Valeur du II : montant de l'année précédente majoré du taux.
+  donnée valeur contenu argent
+  donnée compte_dans_l_acompte contenu booléen
+  # Le montant versé pour la composante.
+  donnée versé contenu argent
+  donnée minoration_admise contenu booléen
+  # Différence positive entre la valeur sans minoration et le montant versé,
+  # quand la minoration n'est pas admise.
+  donnée base_des_pénalités contenu argent
+
+déclaration champ d'application Acompte:
+  entrée date_appréciation contenu date
+  # Taux du 1 bis (inflation de l'année), que l'article ne chiffre pas.
+  entrée taux_du_1_bis contenu décimal
+  entrée composantes contenu liste de Composante
+  résultat texte contenu Texte
+  résultat valeurs contenu liste de ValeurDeComposante
+  résultat acompte contenu argent
+  résultat acompte_sans_minoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-04-19|
+  conséquence égal à Decret20204426_2020_04_19
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-04-18|
+  conséquence égal à Decret20204426_2021_04_18
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à Decret20204426_2026_03_31
+```
+
+```catala
+champ d'application Acompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition valeurs égal à
+    transforme chaque c parmi composantes en
+      (soit valeur égal à
+         arrondi de (c.montant_année_précédente * (1,0 + taux_du_1_bis)) dans
+       soit compte égal à
+         non (texte sous forme AucunTexte)
+         et non (texte sous forme Decret20204426_2020_04_19
+           et c.porte_sur_les_huiles) dans
+       soit versé égal à
+         si non compte alors 0 €
+         sinon si c.minorée alors c.valeur_minorée sinon valeur dans
+       soit admise égal à
+         non c.minorée
+         ou c.montant_finalement_dû <= c.valeur_minorée * 1,2 dans
+       ValeurDeComposante {
+         -- valeur: valeur
+         -- compte_dans_l_acompte: compte
+         -- versé: versé
+         -- minoration_admise: admise
+         -- base_des_pénalités:
+           si compte et non admise et valeur > versé alors valeur - versé
+           sinon 0 € })
+  définition acompte égal à
+    somme argent de (transforme chaque v parmi valeurs en v.versé)
+  définition acompte_sans_minoration égal à
+    somme argent de
+      (transforme chaque v parmi valeurs en
+        si v.compte_dans_l_acompte alors v.valeur sinon 0 €)
+```
+
+### Version du 2020-04-19 au 2021-04-18 | LEGIARTI000041808956
+
+I. - Le montant de l'acompte prévu à l'article 5 est égal à la somme des
+valeurs définies au II pour chacune des composantes définies à l'article 1er,
+à l'exception de la composante portant sur les huiles.
+
+II. - La valeur prise en compte pour le calcul de l'acompte est égale au
+montant de la composante devenue exigible au cours de l'année précédente,
+majorée dans une proportion égale au taux mentionné au 1 bis de l'article 266
+nonies du code des douanes.
+
+III. - Les redevables qui estiment que la valeur définie au II et relative à
+une composante conduirait à excéder le montant de la taxe définitivement dû au
+titre de cette composante peuvent la minorer, sous réserve que le montant
+finalement dû au titre de cette composante ne soit pas supérieur de plus de 20
+% à la valeur minorée.
+
+L'intérêt de retard prévu à l'article 1727 du code général des impôts et la
+majoration prévue à l'article 1731 du même code sont appliqués à la différence
+positive entre, d'une part, le montant qui aurait été versé en l'absence de
+modulation à la baisse et, d'autre part, le montant effectivement versé.
+
+### Version du 2021-04-18 au 2026-03-31 | LEGIARTI000043394048
+
+I. - Le montant de l'acompte prévu à l'article 5 est égal à la somme des
+valeurs définies au II pour chacune des composantes définies à l'article 1er.
+
+II. - La valeur prise en compte pour le calcul de l'acompte est égale au
+montant de la composante devenue exigible au cours de l'année précédente,
+majorée dans une proportion égale au taux mentionné au 1 bis de l'article 266
+nonies du code des douanes.
+
+III. - Les redevables qui estiment que la valeur définie au II et relative à
+une composante conduirait à excéder le montant de la taxe définitivement dû au
+titre de cette composante peuvent la minorer, sous réserve que le montant
+finalement dû au titre de cette composante ne soit pas supérieur de plus de 20
+% à la valeur minorée.
+
+L'intérêt de retard prévu à l'article 1727 du code général des impôts et la
+majoration prévue à l'article 1731 du même code sont appliqués à la différence
+positive entre, d'une part, le montant qui aurait été versé en l'absence de
+modulation à la baisse et, d'autre part, le montant effectivement versé.
+
+### Version à compter du 2026-03-31 | LEGIARTI000053189968
+
+I.-Le montant de l'acompte prévu à l'article 5 est égal à la somme des valeurs
+définies au II pour chacune des composantes définies à l'article 1er.
+
+II.-La valeur prise en compte pour le calcul de l'acompte est égale au montant
+de la composante devenue exigible au cours de l'année précédente, majorée dans
+une proportion égale au taux mentionné au 1 bis de l'article 299 quater du
+code général des impôts.
+
+III.-Les redevables qui estiment que la valeur définie au II et relative à une
+composante conduirait à excéder le montant de la taxe définitivement dû au
+titre de cette composante peuvent la minorer, sous réserve que le montant
+finalement dû au titre de cette composante ne soit pas supérieur de plus de 20
+% à la valeur minorée.
+
+L'intérêt de retard prévu à l'article 1727 du code général des impôts et la
+majoration prévue à l'article 1731 du même code sont appliqués à la différence
+positive entre, d'une part, le montant qui aurait été versé en l'absence de
+modulation à la baisse et, d'autre part, le montant effectivement versé.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-04-18| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAcompte:
+  résultat simple contenu Acompte
+  résultat huiles_2020 contenu Acompte
+  résultat huiles_2022 contenu Acompte
+  résultat minorée contenu Acompte
+  résultat gros contenu Acompte
+  résultat avant contenu Acompte
+
+champ d'application TestAcompte:
+  définition simple égal à résultat de Acompte avec
+    { -- date_appréciation: |2025-10-24|
+      -- taux_du_1_bis: 2 %
+      -- composantes: [Composante {
+          -- montant_année_précédente: 10 000 €
+          -- porte_sur_les_huiles: faux
+          -- minorée: faux
+          -- valeur_minorée: 0 €
+          -- montant_finalement_dû: 0 € }] }
+  définition huiles_2020 égal à résultat de Acompte avec
+    { -- date_appréciation: |2020-10-24|
+      -- taux_du_1_bis: 0 %
+      -- composantes: [Composante {
+          -- montant_année_précédente: 1 000 €
+          -- porte_sur_les_huiles: vrai
+          -- minorée: faux
+          -- valeur_minorée: 0 €
+          -- montant_finalement_dû: 0 € };
+        Composante {
+          -- montant_année_précédente: 500 €
+          -- porte_sur_les_huiles: faux
+          -- minorée: faux
+          -- valeur_minorée: 0 €
+          -- montant_finalement_dû: 0 € }] }
+  définition huiles_2022 égal à résultat de Acompte avec
+    { -- date_appréciation: |2021-04-18|
+      -- taux_du_1_bis: 0 %
+      -- composantes: [Composante {
+          -- montant_année_précédente: 1 000 €
+          -- porte_sur_les_huiles: vrai
+          -- minorée: faux
+          -- valeur_minorée: 0 €
+          -- montant_finalement_dû: 0 € }] }
+  définition minorée égal à résultat de Acompte avec
+    { -- date_appréciation: |2026-10-24|
+      -- taux_du_1_bis: 0 %
+      -- composantes: [Composante {
+          -- montant_année_précédente: 1 000 €
+          -- porte_sur_les_huiles: faux
+          -- minorée: vrai
+          -- valeur_minorée: 500 €
+          -- montant_finalement_dû: 601 € };
+        Composante {
+          -- montant_année_précédente: 1 000 €
+          -- porte_sur_les_huiles: faux
+          -- minorée: vrai
+          -- valeur_minorée: 500 €
+          -- montant_finalement_dû: 600 € }] }
+  définition gros égal à résultat de Acompte avec
+    { -- date_appréciation: |2026-10-24|
+      -- taux_du_1_bis: 1,5 %
+      -- composantes: [Composante {
+          -- montant_année_précédente: 30 000 000 €
+          -- porte_sur_les_huiles: faux
+          -- minorée: faux
+          -- valeur_minorée: 0 €
+          -- montant_finalement_dû: 0 € }] }
+  définition avant égal à résultat de Acompte avec
+    { -- date_appréciation: |2020-04-18|
+      -- taux_du_1_bis: 0 %
+      -- composantes: [Composante {
+          -- montant_année_précédente: 1 000 €
+          -- porte_sur_les_huiles: faux
+          -- minorée: faux
+          -- valeur_minorée: 0 €
+          -- montant_finalement_dû: 0 € }] }
+  assertion simple.acompte = 10 200 €
+  assertion huiles_2020.acompte = 500 €
+  assertion huiles_2022.acompte = 1 000 €
+  assertion huiles_2022.texte sous forme Decret20204426_2021_04_18
+  assertion minorée.acompte = 1 000 €
+  assertion minorée.acompte_sans_minoration = 2 000 €
+  assertion (transforme chaque v parmi minorée.valeurs en v.base_des_pénalités)
+    = [500 €; 0 €]
+  assertion minorée.texte sous forme Decret20204426_2026_03_31
+  assertion gros.acompte = 30 450 000 €
+  assertion avant.acompte = 0 €
+```
