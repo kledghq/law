@@ -1,0 +1,262 @@
+> Module Cgi_242_sexies
+
+> Usage de Cgi_223
+
+## Code général des impôts, article 242 sexies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XX ter : Déclaration des investissements réalisés outre-mer_
+
+**Ce que l'article calcule.** Le champ Déclaration dit si une société
+passible de l'impôt sur les sociétés qui réalise un investissement
+bénéficiant de l'un des régimes d'aide à l'investissement outre-mer
+énumérés (articles 199 undecies A, 199 undecies B, 199 undecies C, 217
+undecies, 217 duodecies depuis la rédaction du 31 décembre 2018, 244 quater
+W, 244 quater X, 244 quater Y depuis celle du 1er janvier 2022) doit le
+déclarer à l'administration (nature, lieu de situation, modalités de
+financement, conditions d'exploitation) ; si la déclaration indique
+l'identité du locataire, pour un investissement donné en location ; et sa
+date limite : celle de la déclaration de résultats de l'exercice au cours
+duquel l'investissement est réalisé, ou achevé pour un immeuble (article
+223, module Cgi_223).
+
+Lectures retenues. La date d'appréciation est la date de clôture de
+l'exercice au cours duquel l'investissement est réalisé ou, pour un
+immeuble, achevé ; la société est à l'impôt sur les sociétés (le délai de la
+déclaration de résultats est celui du 1 de l'article 223). Le modèle de la
+déclaration et ses éléments sont fixés par l'article 46 quaterdecies Y de
+l'annexe III ; l'administration l'a nommée n° 2083-SD. « Dans les cas
+prévus par la loi », la fraction de l'aide rétrocédée au locataire est
+indiquée : cette condition n'est pas calculée. Les amendes sont aux
+articles 1729 B et 1740-0 A. Avant le 1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi242sexies_2014_07_01
+  -- Cgi242sexies_2018_12_31
+  -- Cgi242sexies_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Le régime dont l'investissement bénéficie.
+déclaration énumération Régime:
+  -- Article199UndeciesA
+  -- Article199UndeciesB
+  -- Article199UndeciesC
+  -- Article217Undecies
+  -- Article217Duodecies
+  -- Article244QuaterW
+  -- Article244QuaterX
+  -- Article244QuaterY
+  -- AutreRégime
+
+déclaration champ d'application Déclaration:
+  # Clôture de l'exercice de réalisation (ou d'achèvement d'un immeuble).
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  # Investissement réalisé par une personne morale en vue d'être donné en
+  # location.
+  entrée donné_en_location contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat régime_visé contenu booléen
+  résultat déclaration_due contenu booléen
+  résultat identité_du_locataire contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Tenu à compter du 1er janvier 2018.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi242sexies_2014_07_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi242sexies_2018_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi242sexies_2022_01_01
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Rédaction du 1er juillet 2014 : « aux articles 199 undecies A, 199
+  # undecies B, 199 undecies C, 217 undecies, 244 quater W ou 244 quater X ».
+  étiquette régimes
+  définition régime_visé égal à
+    applicable
+    et (selon régime sous forme
+        -- Article217Duodecies: faux
+        -- Article244QuaterY: faux
+        -- AutreRégime: faux
+        -- n'importe quel: vrai)
+
+  définition déclaration_due égal à régime_visé
+
+  # « Lorsque les investissements sont réalisés par des personnes morales en
+  # vue d'être donnés en location, la déclaration indique l'identité du
+  # locataire ».
+  définition identité_du_locataire égal à déclaration_due et donné_en_location
+
+  # « dans le même délai que celui prévu pour le dépôt de la déclaration de
+  # résultats de l'exercice au cours duquel les investissements [...] sont
+  # réalisés ou achevés lorsqu'il s'agit d'immeubles ».
+  définition date_limite égal à
+    (résultat de Cgi_223.DélaiDéclaration avec
+      { -- date_appréciation: date_appréciation }).date_limite
+```
+
+### Version du 2014-07-01 au 2018-12-31 | LEGIARTI000028418204
+
+Les personnes qui réalisent des investissements bénéficiant des dispositions
+prévues aux articles 199 undecies A, 199 undecies B, 199 undecies C, 217
+undecies, 244 quater W ou 244 quater X déclarent à l'administration fiscale la
+nature, le lieu de situation, les modalités de financement et les conditions
+d'exploitation de ces investissements. Lorsque les investissements sont
+réalisés par des personnes morales en vue d'être donnés en location, la
+déclaration indique l'identité du locataire et, dans les cas prévus par la
+loi, le montant de la fraction de l'aide fiscale rétrocédée à ce dernier. La
+déclaration donne lieu à la délivrance d'un récépissé.
+
+Ces informations sont transmises sur un support électronique dans le même
+délai que celui prévu pour le dépôt de la déclaration de résultats de
+l'exercice au cours duquel les investissements mentionnés au premier alinéa
+sont réalisés ou achevés lorsqu'il s'agit d'immeubles, suivant des modalités
+fixées par décret.
+
+### Version du 2018-12-31 au 2022-01-01 | LEGIARTI000037992251
+
+Les personnes qui réalisent des investissements bénéficiant des dispositions
+prévues aux articles 199 undecies A, 199 undecies B, 199 undecies C, 217
+undecies, 217 duodecies, 244 quater W ou 244 quater X déclarent à
+l'administration fiscale la nature, le lieu de situation, les modalités de
+financement et les conditions d'exploitation de ces investissements. Lorsque
+les investissements sont réalisés par des personnes morales en vue d'être
+donnés en location, la déclaration indique l'identité du locataire et, dans
+les cas prévus par la loi, le montant de la fraction de l'aide fiscale
+rétrocédée à ce dernier. La déclaration donne lieu à la délivrance d'un
+récépissé.
+
+Ces informations sont transmises sur un support électronique dans le même
+délai que celui prévu pour le dépôt de la déclaration de résultats de
+l'exercice au cours duquel les investissements mentionnés au premier alinéa
+sont réalisés ou achevés lorsqu'il s'agit d'immeubles, suivant des modalités
+fixées par décret.
+
+```catala
+champ d'application Déclaration:
+  # « 217 undecies, 217 duodecies, 244 quater W ou 244 quater X ».
+  exception régimes
+  définition régime_visé sous condition texte sous forme Cgi242sexies_2018_12_31
+  conséquence égal à
+    selon régime sous forme
+    -- Article244QuaterY: faux
+    -- AutreRégime: faux
+    -- n'importe quel: vrai
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000042912640
+
+Les personnes qui réalisent des investissements bénéficiant des dispositions
+prévues aux articles 199 undecies A, 199 undecies B, 199 undecies C, 217
+undecies, 217 duodecies, 244 quater W , 244 quater X ou 244 quater Y déclarent
+à l'administration fiscale la nature, le lieu de situation, les modalités de
+financement et les conditions d'exploitation de ces investissements. Lorsque
+les investissements sont réalisés par des personnes morales en vue d'être
+donnés en location, la déclaration indique l'identité du locataire et, dans
+les cas prévus par la loi, le montant de la fraction de l'aide fiscale
+rétrocédée à ce dernier. La déclaration donne lieu à la délivrance d'un
+récépissé.
+
+Ces informations sont transmises sur un support électronique dans le même
+délai que celui prévu pour le dépôt de la déclaration de résultats de
+l'exercice au cours duquel les investissements mentionnés au premier alinéa
+sont réalisés ou achevés lorsqu'il s'agit d'immeubles, suivant des modalités
+fixées par décret.
+
+```catala
+champ d'application Déclaration:
+  # « 244 quater W , 244 quater X ou 244 quater Y ».
+  exception régimes
+  définition régime_visé sous condition texte sous forme Cgi242sexies_2022_01_01
+  conséquence égal à
+    selon régime sous forme
+    -- AutreRégime: faux
+    -- n'importe quel: vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat avant contenu Déclaration
+  résultat w_2018 contenu Déclaration
+  résultat duo_avant contenu Déclaration
+  résultat duo contenu Déclaration
+  résultat y_avant contenu Déclaration
+  résultat y contenu Déclaration
+  résultat undecies contenu Déclaration
+  résultat autre contenu Déclaration
+
+champ d'application TestDéclaration:
+  définition avant égal à résultat de Déclaration avec {
+    -- date_appréciation: |2017-12-31| -- régime: Article244QuaterW -- donné_en_location: faux }
+  définition w_2018 égal à résultat de Déclaration avec {
+    -- date_appréciation: |2018-01-01| -- régime: Article244QuaterW -- donné_en_location: vrai }
+  définition duo_avant égal à résultat de Déclaration avec {
+    -- date_appréciation: |2018-12-30| -- régime: Article217Duodecies -- donné_en_location: faux }
+  définition duo égal à résultat de Déclaration avec {
+    -- date_appréciation: |2018-12-31| -- régime: Article217Duodecies -- donné_en_location: faux }
+  définition y_avant égal à résultat de Déclaration avec {
+    -- date_appréciation: |2021-12-31| -- régime: Article244QuaterY -- donné_en_location: faux }
+  définition y égal à résultat de Déclaration avec {
+    -- date_appréciation: |2022-01-01| -- régime: Article244QuaterY -- donné_en_location: faux }
+  définition undecies égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-06-30| -- régime: Article217Undecies -- donné_en_location: vrai }
+  définition autre égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-12-31| -- régime: AutreRégime -- donné_en_location: faux }
+  assertion non avant.applicable et non avant.déclaration_due
+  # Clôture au 1er janvier 2018 (exercice d'un jour) : trois mois après.
+  assertion w_2018.déclaration_due et w_2018.identité_du_locataire
+  assertion w_2018.date_limite = |2018-04-01|
+  assertion non duo_avant.déclaration_due et duo.déclaration_due
+  # Clôture au 31 décembre 2018 : le deuxième jour ouvré après le 1er mai
+  # 2019 (le 3 mai).
+  assertion duo.date_limite = |2019-05-03|
+  assertion non y_avant.déclaration_due et y.déclaration_due
+  assertion undecies.déclaration_due et undecies.date_limite = |2026-09-30|
+  assertion non autre.déclaration_due
+```
