@@ -1,0 +1,270 @@
+> Module Cgi_1649_bis_c
+
+## Code général des impôts, article 1649 bis C
+
+_Livre premier : Assiette et liquidation de l'impôt ; Troisième partie : Dispositions communes aux première et deuxième parties ; Titre premier : Assiette et contrôle de l'impôt ; Chapitre premier : Obligations des contribuables ; I quater : Opérations réalisées sur les marchés à terme_
+
+**Déclaration des comptes d'actifs numériques ouverts à l'étranger
+(formulaire 3916-bis).** Le champ ObligationDéclarative dit si une personne
+doit déclarer, avec sa déclaration de revenus ou de résultats, les
+références des comptes (puis portefeuilles) d'actifs numériques, devenus
+crypto-actifs, ouverts, détenus, utilisés ou clos auprès d'organismes
+établis à l'étranger, et à compter du 1er juillet 2026 des crypto-actifs
+uniques et non fongibles détenus ou utilisés à l'étranger.
+
+- Rédaction du 1er janvier 2020 : seules les personnes physiques, les
+  associations et les sociétés n'ayant pas la forme commerciale, domiciliées
+  ou établies en France, y sont tenues ; une société commerciale (SAS, SARL,
+  SA...) ne l'est pas.
+- Rédactions du 31 décembre 2023 et suivantes : « les personnes ou les
+  entités juridiques, domiciliées ou établies en France », sociétés
+  commerciales comprises.
+
+Lectures retenues : la date d'appréciation est celle de la déclaration de
+résultats que la déclaration accompagne. La rédaction LEGIARTI000054335325
+(du 1er juillet 2026 au 27 juin 2026) n'a jamais été en vigueur et n'a pas
+d'étiquette. L'amende du défaut de déclaration est au X de l'article 1736
+(module Cgi_1736). Avant 2020, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1649bisc_2020_01_01
+  -- Cgi1649bisc_2023_12_31
+  -- Cgi1649bisc_2024_12_30
+  -- Cgi1649bisc_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Personne:
+  -- PersonnePhysique
+  -- Association
+  # Société n'ayant pas la forme commerciale (société civile...).
+  -- SociétéSansFormeCommerciale
+  # SAS, SASU, SARL, SA, SNC...
+  -- SociétéCommerciale
+  -- AutreEntitéJuridique
+
+déclaration champ d'application ObligationDéclarative:
+  # Jour de la déclaration de revenus ou de résultats.
+  entrée date_appréciation contenu date
+  entrée personne contenu Personne
+  entrée domiciliée_ou_établie_en_france contenu booléen
+  # Comptes ou portefeuilles ouverts, détenus, utilisés ou clos auprès
+  # d'organismes établis à l'étranger.
+  entrée comptes_à_l_étranger contenu booléen
+  # Crypto-actifs uniques et non fongibles détenus ou utilisés à l'étranger
+  # (rédaction du 1er juillet 2026).
+  entrée crypto_actifs_non_fongibles_à_l_étranger contenu booléen
+  interne texte contenu Texte
+  # La personne est de celles que l'article vise.
+  résultat personne_visée contenu booléen
+  résultat tenue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi1649bisc_2020_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi1649bisc_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-12-30|
+  conséquence égal à Cgi1649bisc_2024_12_30
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1649bisc_2026_07_01
+```
+
+### Version du 2020-01-01 au 2023-12-31 | LEGIARTI000037988279
+
+Les personnes physiques, les associations, les sociétés n'ayant pas la forme
+commerciale, domiciliées ou établies en France, sont tenues de déclarer, en
+même temps que leur déclaration de revenus ou de résultats, les références des
+comptes d'actifs numériques mentionnés à l'article 150 VH bis ouverts,
+détenus, utilisés ou clos auprès d'entreprises, personnes morales,
+institutions ou organismes établis à l'étranger.
+
+Les modalités d'application du présent article sont fixées par décret.
+
+### Version du 2023-12-31 au 2024-12-30 | LEGIARTI000048844130
+
+Les personnes ou les entités juridiques, domiciliées ou établies en France,
+sont tenues de déclarer, en même temps que leur déclaration de revenus ou de
+résultats, les références des comptes d'actifs numériques mentionnés à
+l'article L. 54-10-1 du code monétaire et financier ouverts, détenus, utilisés
+ou clos auprès d'entreprises, personnes morales, institutions ou organismes
+établis à l'étranger.
+
+Les modalités d'application du présent article sont fixées par décret.
+
+### Version du 2024-12-30 au 2026-07-01 | LEGIARTI000050367066
+
+Les personnes ou les entités juridiques, domiciliées ou établies en France,
+sont tenues de déclarer, en même temps que leur déclaration de revenus ou de
+résultats, les références des portefeuilles d'actifs numériques mentionnés à
+l'article L. 54-10-1 du code monétaire et financier ouverts, détenus, utilisés
+ou clos auprès d'entreprises, personnes morales, institutions ou organismes
+établis à l'étranger.
+
+Les modalités d'application du présent article sont fixées par décret.
+
+### Version du 2026-07-01 au 2026-06-27 | LEGIARTI000054335325
+
+Les personnes ou les entités juridiques, domiciliées ou établies en France,
+sont tenues de déclarer, en même temps que leur déclaration de revenus ou de
+résultats, les références des portefeuilles de crypto-actifs mentionnés à
+l'article L. 54-10-1 du code monétaire et financier ouverts, détenus, utilisés
+ou clos auprès d'entreprises, personnes morales, institutions ou organismes
+établis à l'étranger.
+
+Les modalités d'application du présent article sont fixées par décret.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054339286
+
+Les personnes ou les entités juridiques, domiciliées ou établies en France,
+sont tenues de déclarer, en même temps que leur déclaration de revenus ou de
+résultats, les références des portefeuilles de crypto-actifs soumis au
+règlement (UE) 2023/1114 du Parlement européen et du Conseil du 31 mai 2023
+sur les marchés de crypto-actifs, et modifiant les règlements (UE) n°
+1093/2010 et (UE) n° 1095/2010 et les directives 2013/36/UE et (UE) 2019/1937
+ouverts, détenus, utilisés ou clos auprès d'entreprises, personnes morales,
+institutions ou organismes établis à l'étranger ainsi que celles des
+crypto-actifs uniques et non fongibles, au sens du 3 de l'article 2 du même
+règlement, détenus ou utilisés à l'étranger.
+
+Les modalités d'application du présent article sont fixées par décret.
+
+```catala
+champ d'application ObligationDéclarative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2020 : « Les personnes physiques, les associations, les sociétés n'ayant
+  # pas la forme commerciale » ; à compter du 31 décembre 2023 : « Les
+  # personnes ou les entités juridiques ».
+  définition personne_visée égal à
+    domiciliée_ou_établie_en_france et
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgi1649bisc_2020_01_01:
+      (selon personne sous forme
+       -- PersonnePhysique: vrai
+       -- Association: vrai
+       -- SociétéSansFormeCommerciale: vrai
+       -- SociétéCommerciale: faux
+       -- AutreEntitéJuridique: faux)
+    -- Cgi1649bisc_2023_12_31: vrai
+    -- Cgi1649bisc_2024_12_30: vrai
+    -- Cgi1649bisc_2026_07_01: vrai
+
+  # Les crypto-actifs uniques et non fongibles n'entrent dans l'obligation
+  # qu'à compter du 1er juillet 2026.
+  définition tenue égal à
+    personne_visée et
+    (comptes_à_l_étranger ou
+     (crypto_actifs_non_fongibles_à_l_étranger et
+      texte sous forme Cgi1649bisc_2026_07_01))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu ObligationDéclarative
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  définition r égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2019-12-31| -- personne: PersonnePhysique
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: vrai
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  assertion texte sous forme AucunTexte
+  assertion non r.tenue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPersonnes:
+  résultat sas_2023 contenu ObligationDéclarative
+  résultat sas_fin_2023 contenu ObligationDéclarative
+  résultat sci_2020 contenu ObligationDéclarative
+  résultat sas_2025 contenu ObligationDéclarative
+  résultat étrangère contenu ObligationDéclarative
+  résultat sans_compte contenu ObligationDéclarative
+
+champ d'application TestPersonnes:
+  # Une SAS n'est pas visée par la rédaction de 2020, jusqu'au 30 décembre
+  # 2023.
+  définition sas_2023 égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2023-12-30| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: vrai
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  définition sas_fin_2023 égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2023-12-31| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: vrai
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  définition sci_2020 égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2020-01-01|
+    -- personne: SociétéSansFormeCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: vrai
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  définition sas_2025 égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2025-05-15| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: vrai
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  définition étrangère égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2025-05-15| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: faux -- comptes_à_l_étranger: vrai
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  définition sans_compte égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2025-05-15| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: faux
+    -- crypto_actifs_non_fongibles_à_l_étranger: faux }
+  assertion non sas_2023.personne_visée et non sas_2023.tenue
+  assertion sas_fin_2023.tenue
+  assertion sci_2020.tenue
+  assertion sas_2025.tenue
+  assertion non étrangère.tenue
+  assertion sans_compte.personne_visée et non sans_compte.tenue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNonFongibles:
+  résultat avant contenu ObligationDéclarative
+  résultat après contenu ObligationDéclarative
+
+champ d'application TestNonFongibles:
+  définition avant égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2026-06-30| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: faux
+    -- crypto_actifs_non_fongibles_à_l_étranger: vrai }
+  définition après égal à résultat de ObligationDéclarative avec {
+    -- date_appréciation: |2026-07-01| -- personne: SociétéCommerciale
+    -- domiciliée_ou_établie_en_france: vrai -- comptes_à_l_étranger: faux
+    -- crypto_actifs_non_fongibles_à_l_étranger: vrai }
+  assertion non avant.tenue
+  assertion après.tenue
+```

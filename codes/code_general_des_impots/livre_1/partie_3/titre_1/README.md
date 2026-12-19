@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../README.md) › [Troisième partie : Dispositions communes aux première et deuxième parties](../README.md)
 
-43 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+43 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre premier : Obligations des contribuables](chapitre_1/README.md): 28 articles
+- [Chapitre premier : Obligations des contribuables](chapitre_1/README.md): 28 articles, 1 in Catala
 - [Chapitre V : Départements d'outre-mer. Établissement et conservation du cadastre](chapitre_5/README.md): 1 article
 - [Chapitre IV : Exonérations fiscales contractuelles et agréments](chapitre_4/README.md): 3 articles
 - [Chapitre I bis : Mesures de contrôle des opérations réalisées en espèces et des transferts de sommes, titres ou valeurs](chapitre_1_bis/README.md): 1 article
