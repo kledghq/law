@@ -66,22 +66,20 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 137,
      "counts": {
-      "calls": 118,
+      "calls": 119,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "IS-175"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -356,9 +354,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -368,18 +366,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -406,9 +395,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -420,9 +409,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -557,13 +544,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -666,10 +656,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -821,9 +808,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -833,18 +820,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -871,9 +849,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -885,9 +863,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1023,13 +999,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -1132,10 +1111,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -1291,9 +1267,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1303,18 +1279,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1341,9 +1308,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -1355,9 +1322,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1490,13 +1455,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -1599,10 +1567,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -1760,9 +1725,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1772,18 +1737,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1810,9 +1766,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -1824,9 +1780,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1959,13 +1913,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -2068,10 +2025,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -2654,9 +2608,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2666,18 +2620,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2704,9 +2649,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -2718,9 +2663,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2854,13 +2797,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -2964,10 +2910,7 @@
      "ACC-ANTI-FRAUD",
      "CO-SA-GOVERNANCE",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -3124,9 +3067,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3136,18 +3079,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3174,9 +3108,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -3188,9 +3122,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3323,13 +3255,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -3432,10 +3367,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -3593,9 +3525,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3605,18 +3537,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3643,9 +3566,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -3657,9 +3580,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3795,13 +3716,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -3904,10 +3828,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -4468,9 +4389,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -4480,18 +4401,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4518,9 +4430,9 @@
      "tagged": true,
      "rules": 110,
      "counts": {
-      "calls": 91,
+      "calls": 92,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 8,
       "no-rule": 4
@@ -4532,9 +4444,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4658,13 +4568,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -4766,10 +4679,7 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
@@ -5747,9 +5657,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -5759,18 +5669,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5797,9 +5698,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
+      "calls": 94,
       "partial": 4,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -5811,9 +5712,7 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [
-       "FRM-121"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -5946,13 +5845,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -6055,10 +5957,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
