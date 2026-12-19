@@ -1,0 +1,704 @@
+> Module Cgi_182_a_ter
+
+> Usage de Cgi_182_a
+
+> Usage de Cgi_200_a
+
+## Code général des impôts, article 182 A ter
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; I : Retenue à la source de l'impôt sur le revenu_
+
+**Ce que l'article calcule.** Le champ Retenue donne la retenue à la
+source sur les avantages et gains de source française tirés d'options sur
+titres, d'actions gratuites et de bons de souscription de parts de créateur
+d'entreprise (BSPCE) réalisés par une personne qui n'est pas fiscalement
+domiciliée en France : s'ils entrent dans son champ (I), sa base (II), son
+taux (III et V) et son montant, et si elle est libératoire. Les gains des
+BSPCE sont retenus à 12,8 % (le taux forfaitaire du 1° du B du 1 de
+l'article 200 A depuis le 16 février 2025, module Cgi_200_a), ou à 30 %
+quand le bénéficiaire exerce dans la société depuis moins de trois ans,
+retenue libératoire ; les autres avantages, au tarif du III de l'article
+182 A (module Cgi_182_a) ; 75 % (libératoire, non remboursable) pour une
+personne domiciliée dans un État ou territoire non coopératif.
+
+Lectures retenues. La date d'appréciation est celle de l'événement qui rend
+la retenue due : la cession des titres (I, 1, premier alinéa), la levée des
+options (second alinéa), la souscription ou l'acquisition des titres (I,
+2). Au tarif de l'article 182 A, chaque débiteur applique le tarif annuel
+au total des avantages et gains dont il est redevable dans l'année
+(BOI-IR-DOMIC-10-20-20-40, § 60) : la retenue d'un gain est la retenue
+sur le total de l'année, ce gain compris, moins celle sur les gains
+antérieurs de l'année. Un gain de BSPCE est pris comme relevant du régime
+du I de l'article 163 bis G. L'option pour le régime des traitements et
+salaires n'est écrite qu'à compter du 16 février 2025. La base nette (II,
+2) est déterminée par l'appelant. Le versement est à l'article 1671 A (par
+la personne du IV). Non écrits ici : la régularisation des articles 197 A
+et 197 B. Avant le 1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi182ater_2018_01_01
+  -- Cgi182ater_2018_12_01
+  -- Cgi182ater_2021_01_01
+  -- Cgi182ater_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Avantage:
+  # I, 1, premier alinéa : avantages du I de l'article 80 bis (options) et
+  # du I de l'article 80 quaterdecies (actions gratuites), à la cession des
+  # titres.
+  -- AvantageÀLaCession
+  # I, 1, second alinéa : la différence du II de l'article 80 bis, à la
+  # levée des options.
+  -- DifférenceÀLaLevée
+  # I, 2 : attribution de titres à des conditions préférentielles hors des
+  # régimes du code de commerce, à la souscription ou l'acquisition.
+  -- AttributionPréférentielle
+  # Gain de BSPCE (article 163 bis G), à la cession des titres.
+  -- GainDeBspce
+  -- AutreSomme
+
+# Où le bénéficiaire est domicilié, au sens de l'article 238-0 A.
+déclaration énumération Territoire:
+  -- Coopératif
+  -- NonCoopératifDu2DuDeuxBis
+  -- NonCoopératif
+
+déclaration champ d'application Retenue:
+  entrée date_appréciation contenu date
+  entrée avantage contenu Avantage
+  entrée de_source_française contenu booléen
+  entrée bénéficiaire_non_domicilié contenu booléen
+  # Montant du gain de BSPCE (II, 1), montant net des autres avantages (II, 2).
+  entrée montant contenu argent
+  # Avantages et gains antérieurs de l'année soumis au tarif chez le même
+  # débiteur.
+  entrée gains_antérieurs_de_l_année contenu argent
+  # Le bénéficiaire exerce son activité dans la société depuis au moins
+  # trois ans à la date de la cession (BSPCE).
+  entrée activité_depuis_trois_ans contenu booléen
+  # Option pour le régime des traitements et salaires (BSPCE, à compter du
+  # 16 février 2025).
+  entrée option_traitements_et_salaires contenu booléen
+  entrée outre_mer contenu booléen
+  entrée territoire contenu Territoire
+  # Le débiteur prouve que les gains correspondent à des opérations réelles
+  # sans objet principal de localisation (V, à compter du 1er décembre 2018).
+  entrée preuve_du_débiteur contenu booléen
+  interne texte contenu Texte
+  interne gain_de_bspce_au_taux contenu booléen
+  interne taux_majoré contenu booléen
+  interne tarif_total contenu Cgi_182_a.Retenue
+  interne tarif_antérieur contenu Cgi_182_a.Retenue
+  résultat applicable contenu booléen
+  résultat dans_le_champ contenu booléen
+  résultat au_tarif contenu booléen
+  # Taux proportionnel (0 au tarif de l'article 182 A).
+  résultat taux contenu décimal
+  résultat retenue contenu argent
+  résultat libératoire contenu booléen
+  résultat non_remboursable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi182ater_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-12-01|
+  conséquence égal à Cgi182ater_2018_12_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi182ater_2021_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi182ater_2025_02_16
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application Retenue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : avantages et gains « de source française », réalisés « par des
+  # personnes qui ne sont pas fiscalement domiciliées en France ».
+  définition dans_le_champ égal à
+    non (texte sous forme AucunTexte)
+    et de_source_française et bénéficiaire_non_domicilié
+    et (selon avantage sous forme
+        -- AutreSomme: faux
+        -- n'importe quel: vrai)
+
+  # III, 1 : le gain de BSPCE à un taux proportionnel ; à compter du 16
+  # février 2025, « sauf option pour le régime d'imposition des traitements
+  # et salaires ».
+  étiquette bspce
+  définition gain_de_bspce_au_taux égal à avantage sous forme GainDeBspce
+
+  # V, rédaction du 1er janvier 2018 : « réalisés par des personnes
+  # domiciliées dans un Etat ou territoire non coopératif ».
+  étiquette majoré
+  définition taux_majoré égal à
+    selon territoire sous forme
+    -- Coopératif: faux
+    -- n'importe quel: vrai
+
+  # III, 2 : « la retenue est calculée conformément au III de l'article
+  # 182 A », au tarif annuel sur le total de l'année.
+  définition tarif_total égal à
+    résultat de Cgi_182_a.Retenue avec {
+      -- date_appréciation: date_appréciation
+      -- base: gains_antérieurs_de_l_année + montant
+      -- période: Cgi_182_a.Période.Année -- nombre_de_périodes: 1
+      -- sommes_de_source_française: vrai -- bénéficiaire_non_domicilié: vrai
+      -- salaires_de_l_article_182_a_bis: faux
+      -- gain_du_iv_de_l_article_163_bis_h: faux
+      -- outre_mer: outre_mer }
+  définition tarif_antérieur égal à
+    résultat de Cgi_182_a.Retenue avec {
+      -- date_appréciation: date_appréciation
+      -- base: gains_antérieurs_de_l_année
+      -- période: Cgi_182_a.Période.Année -- nombre_de_périodes: 1
+      -- sommes_de_source_française: vrai -- bénéficiaire_non_domicilié: vrai
+      -- salaires_de_l_article_182_a_bis: faux
+      -- gain_du_iv_de_l_article_163_bis_h: faux
+      -- outre_mer: outre_mer }
+
+  définition au_tarif égal à
+    dans_le_champ et non taux_majoré et non gain_de_bspce_au_taux
+
+  # III, 1, rédactions jusqu'au 15 février 2025 : « 12,8 % s'il est réalisé
+  # par une personne qui exerce son activité dans la société [...] depuis
+  # au moins trois ans à la date de la cession et de 30 % dans le cas
+  # contraire ».
+  étiquette taux_bspce
+  définition taux égal à
+    si non dans_le_champ ou au_tarif alors 0,0
+    sinon si taux_majoré alors 75 %
+    sinon si activité_depuis_trois_ans alors 12,8 % sinon 30 %
+
+  définition applicable égal à
+    non (texte sous forme AucunTexte)
+    et (non au_tarif ou tarif_total.applicable)
+
+  définition retenue égal à
+    si non dans_le_champ alors 0 €
+    sinon si au_tarif alors
+      (si tarif_total.applicable
+       alors tarif_total.retenue - tarif_antérieur.retenue sinon 0 €)
+    sinon montant * taux
+
+  # III, 1 : « La retenue à la source est alors libératoire » ; V :
+  # « libératoire de l'impôt sur le revenu et n'est pas remboursable ».
+  définition libératoire égal à
+    dans_le_champ et (taux_majoré ou gain_de_bspce_au_taux)
+  définition non_remboursable égal à dans_le_champ et taux_majoré
+```
+
+### Version du 2018-01-01 au 2018-12-01 | LEGIARTI000036427452
+
+I. – 1. Les avantages définis au I de l'article 80 bis et au I de l'article 80
+quaterdecies de source française, donnent lieu à l'application d'une retenue à
+la source lors de la cession des titres correspondants lorsqu'ils sont
+réalisés par des personnes qui ne sont pas fiscalement domiciliées en France.
+Il en est de même pour les gains nets de cession de titres souscrits en
+exercice de bons de souscription de parts de créateur d'entreprise mentionnés
+au II de l'article 163 bis G réalisés par les personnes précitées.
+
+L'avantage correspondant à la différence définie au II de l'article 80 bis, de
+source française, est également soumis à la retenue à la source lors de la
+levée des options pour les personnes qui ne sont pas fiscalement domiciliées
+en France au titre de l'année de ladite levée.
+
+2. La retenue à la source mentionnée au 1 est également applicable aux
+avantages salariaux, de source française, servis aux mêmes personnes sous
+forme d'attribution de titres à des conditions préférentielles, notamment
+d'options sur titres ou d'attributions d'actions gratuites qui ne répondent
+pas aux conditions prévues respectivement aux articles L. 225-177 à L. 225-186
+et L. 225-197-1 à L. 225-197-6 du code de commerce. La retenue à la source est
+alors due lors de la souscription ou l'acquisition des titres.
+
+II. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, la base de la retenue à la source
+correspond à son montant.
+
+2. Dans les situations autres que celles mentionnées au 1, la base de la
+retenue à la source est constituée par le montant net des avantages accordés,
+déterminé conformément aux règles de droit commun applicables aux traitements
+et salaires, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, le taux de la retenue à la source est de
+12,8 % s'il est réalisé par une personne qui exerce son activité dans la
+société dans laquelle elle a bénéficié de l'attribution des bons depuis au
+moins trois ans à la date de la cession et de 30 % dans le cas contraire. La
+retenue à la source est alors libératoire de l'impôt sur le revenu.
+
+2. Dans les situations autres que celles mentionnées au 1, la retenue est
+calculée conformément au III de l'article 182 A et régularisée dans les
+conditions mentionnées aux articles 197 A et 197 B.
+
+IV. – La retenue à la source est acquittée par la personne qui effectue le
+versement des sommes issues de la cession des titres dans les cas mentionnés
+au 1 du I ou qui constate l'avantage salarial dans les cas mentionnés au
+second alinéa du 1 et au 2 du I.
+
+V. – Par dérogation au III, le taux de la retenue à la source est porté à 75 %
+lorsque les avantages ou gains mentionnés au I sont réalisés par des personnes
+domiciliées dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A. Cette retenue est libératoire de l'impôt sur le revenu et n'est pas
+remboursable.
+
+### Version du 2018-12-01 au 2021-01-01 | LEGIARTI000037526799
+
+I. – 1. Les avantages définis au I de l'article 80 bis et au I de l'article 80
+quaterdecies de source française, donnent lieu à l'application d'une retenue à
+la source lors de la cession des titres correspondants lorsqu'ils sont
+réalisés par des personnes qui ne sont pas fiscalement domiciliées en France.
+Il en est de même pour les gains nets de cession de titres souscrits en
+exercice de bons de souscription de parts de créateur d'entreprise mentionnés
+au II de l'article 163 bis G réalisés par les personnes précitées.
+
+L'avantage correspondant à la différence définie au II de l'article 80 bis, de
+source française, est également soumis à la retenue à la source lors de la
+levée des options pour les personnes qui ne sont pas fiscalement domiciliées
+en France au titre de l'année de ladite levée.
+
+2. La retenue à la source mentionnée au 1 est également applicable aux
+avantages salariaux, de source française, servis aux mêmes personnes sous
+forme d'attribution de titres à des conditions préférentielles, notamment
+d'options sur titres ou d'attributions d'actions gratuites qui ne répondent
+pas aux conditions prévues respectivement aux articles L. 225-177 à L. 225-186
+et L. 225-197-1 à L. 225-197-6 du code de commerce. La retenue à la source est
+alors due lors de la souscription ou l'acquisition des titres.
+
+II. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, la base de la retenue à la source
+correspond à son montant.
+
+2. Dans les situations autres que celles mentionnées au 1, la base de la
+retenue à la source est constituée par le montant net des avantages accordés,
+déterminé conformément aux règles de droit commun applicables aux traitements
+et salaires, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, le taux de la retenue à la source est de
+12,8 % s'il est réalisé par une personne qui exerce son activité dans la
+société dans laquelle elle a bénéficié de l'attribution des bons depuis au
+moins trois ans à la date de la cession et de 30 % dans le cas contraire. La
+retenue à la source est alors libératoire de l'impôt sur le revenu.
+
+2. Dans les situations autres que celles mentionnées au 1, la retenue est
+calculée conformément au III de l'article 182 A et régularisée dans les
+conditions mentionnées aux articles 197 A et 197 B.
+
+IV. – La retenue à la source est acquittée par la personne qui effectue le
+versement des sommes issues de la cession des titres dans les cas mentionnés
+au 1 du I ou qui constate l'avantage salarial dans les cas mentionnés au
+second alinéa du 1 et au 2 du I.
+
+V. – Par dérogation au III, le taux de la retenue à la source est porté à 75 %
+lorsque les avantages ou gains mentionnés au I sont réalisés par des personnes
+domiciliées dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que ces avantages ou gains correspondent à
+des opérations réelles qui ont principalement un objet et un effet autres que
+de permettre leur localisation dans un Etat ou territoire non coopératif.
+Cette retenue est libératoire de l'impôt sur le revenu et n'est pas
+remboursable.
+
+```catala
+champ d'application Retenue:
+  # V : « autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A,
+  # sauf si le débiteur apporte la preuve » (rédactions à compter du 1er
+  # décembre 2018).
+  exception majoré
+  définition taux_majoré sous condition non (texte sous forme Cgi182ater_2018_01_01)
+  conséquence égal à
+    (territoire sous forme NonCoopératif) et non preuve_du_débiteur
+```
+
+### Version du 2021-01-01 au 2025-02-16 | LEGIARTI000042340433
+
+I. – 1. Les avantages définis au I de l'article 80 bis et au I de l'article 80
+quaterdecies de source française, donnent lieu à l'application d'une retenue à
+la source lors de la cession des titres correspondants lorsqu'ils sont
+réalisés par des personnes qui ne sont pas fiscalement domiciliées en France.
+Il en est de même pour les gains nets de cession de titres souscrits en
+exercice de bons de souscription de parts de créateur d'entreprise mentionnés
+au II de l'article 163 bis G réalisés par les personnes précitées.
+
+L'avantage correspondant à la différence définie au II de l'article 80 bis, de
+source française, est également soumis à la retenue à la source lors de la
+levée des options pour les personnes qui ne sont pas fiscalement domiciliées
+en France au titre de l'année de ladite levée.
+
+2. La retenue à la source mentionnée au 1 est également applicable aux
+avantages salariaux, de source française, servis aux mêmes personnes sous
+forme d'attribution de titres à des conditions préférentielles, notamment
+d'options sur titres ou d'attributions d'actions gratuites qui ne répondent
+pas aux conditions prévues respectivement aux articles L. 225-177 à L. 225-186
+et L. 225-197-1 à L. 225-197-5, L. 22-10-56, L. 22-10-57, L. 22-10-59 et L.
+22-10-60 du code de commerce. La retenue à la source est alors due lors de la
+souscription ou l'acquisition des titres.
+
+II. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, la base de la retenue à la source
+correspond à son montant.
+
+2. Dans les situations autres que celles mentionnées au 1, la base de la
+retenue à la source est constituée par le montant net des avantages accordés,
+déterminé conformément aux règles de droit commun applicables aux traitements
+et salaires, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, le taux de la retenue à la source est de
+12,8 % s'il est réalisé par une personne qui exerce son activité dans la
+société dans laquelle elle a bénéficié de l'attribution des bons depuis au
+moins trois ans à la date de la cession et de 30 % dans le cas contraire. La
+retenue à la source est alors libératoire de l'impôt sur le revenu.
+
+2. Dans les situations autres que celles mentionnées au 1, la retenue est
+calculée conformément au III de l'article 182 A et régularisée dans les
+conditions mentionnées aux articles 197 A et 197 B.
+
+IV. – La retenue à la source est acquittée par la personne qui effectue le
+versement des sommes issues de la cession des titres dans les cas mentionnés
+au 1 du I ou qui constate l'avantage salarial dans les cas mentionnés au
+second alinéa du 1 et au 2 du I.
+
+V. – Par dérogation au III, le taux de la retenue à la source est porté à 75 %
+lorsque les avantages ou gains mentionnés au I sont réalisés par des personnes
+domiciliées dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que ces avantages ou gains correspondent à
+des opérations réelles qui ont principalement un objet et un effet autres que
+de permettre leur localisation dans un Etat ou territoire non coopératif.
+Cette retenue est libératoire de l'impôt sur le revenu et n'est pas
+remboursable.
+
+### Version du 2023-01-01 au 2020-12-31 | LEGIARTI000041464424
+
+I. – 1. Les avantages définis au I de l'article 80 bis et au I de l'article 80
+quaterdecies de source française, donnent lieu à l'application d'une retenue à
+la source lors de la cession des titres correspondants lorsqu'ils sont
+réalisés par des personnes qui ne sont pas fiscalement domiciliées en France.
+Il en est de même pour les gains nets de cession de titres souscrits en
+exercice de bons de souscription de parts de créateur d'entreprise mentionnés
+au II de l'article 163 bis G réalisés par les personnes précitées.
+
+L'avantage correspondant à la différence définie au II de l'article 80 bis, de
+source française, est également soumis à la retenue à la source lors de la
+levée des options pour les personnes qui ne sont pas fiscalement domiciliées
+en France au titre de l'année de ladite levée.
+
+2. La retenue à la source mentionnée au 1 est également applicable aux
+avantages salariaux, de source française, servis aux mêmes personnes sous
+forme d'attribution de titres à des conditions préférentielles, notamment
+d'options sur titres ou d'attributions d'actions gratuites qui ne répondent
+pas aux conditions prévues respectivement aux articles L. 225-177 à L. 225-186
+et L. 225-197-1 à L. 225-197-6 du code de commerce. La retenue à la source est
+alors due lors de la souscription ou l'acquisition des titres.
+
+II. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, la base de la retenue à la source
+correspond à son montant.
+
+2. Dans les situations autres que celles mentionnées au 1, la base de la
+retenue à la source est constituée par le montant net des avantages accordés,
+déterminé conformément aux règles de droit commun applicables aux traitements
+et salaires, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels.
+
+III. – 1. Lorsque le gain net de cession de titres souscrits en exercice de
+bons de souscription de parts de créateur d'entreprise bénéficie du régime
+prévu au I de l'article 163 bis G, le taux de la retenue à la source est de
+12,8 % s'il est réalisé par une personne qui exerce son activité dans la
+société dans laquelle elle a bénéficié de l'attribution des bons depuis au
+moins trois ans à la date de la cession et de 30 % dans le cas contraire. La
+retenue à la source est alors libératoire de l'impôt sur le revenu.
+
+2. Dans les situations autres que celles mentionnées au 1, la retenue est
+calculée par l'application d'un taux proportionnel fixé dans les conditions
+prévues aux a et d du 1 du III de l'article 204 H.
+
+IV. – La retenue à la source est acquittée par la personne qui effectue le
+versement des sommes issues de la cession des titres dans les cas mentionnés
+au 1 du I ou qui constate l'avantage salarial dans les cas mentionnés au
+second alinéa du 1 et au 2 du I.
+
+V. – Par dérogation au III, le taux de la retenue à la source est porté à 75 %
+lorsque les avantages ou gains mentionnés au I sont réalisés par des personnes
+domiciliées dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que ces avantages ou gains correspondent à
+des opérations réelles qui ont principalement un objet et un effet autres que
+de permettre leur localisation dans un Etat ou territoire non coopératif.
+Cette retenue est libératoire de l'impôt sur le revenu et n'est pas
+remboursable.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051217999
+
+I. – 1. Les avantages définis au I de l'article 80 bis, au I de l'article 80
+quaterdecies et au I de l'article 163 bis G de source française, donnent lieu
+à l'application d'une retenue à la source lors de la cession des titres
+correspondants lorsqu'ils sont réalisés par des personnes qui ne sont pas
+fiscalement domiciliées en France.
+
+L'avantage correspondant à la différence définie au II de l'article 80 bis, de
+source française, est également soumis à la retenue à la source lors de la
+levée des options pour les personnes qui ne sont pas fiscalement domiciliées
+en France au titre de l'année de ladite levée.
+
+2. La retenue à la source mentionnée au 1 est également applicable aux
+avantages salariaux, de source française, servis aux mêmes personnes sous
+forme d'attribution de titres à des conditions préférentielles, notamment
+d'options sur titres ou d'attributions d'actions gratuites qui ne répondent
+pas aux conditions prévues respectivement aux articles L. 225-177 à L. 225-186
+et L. 225-197-1 à L. 225-197-5, L. 22-10-56, L. 22-10-57, L. 22-10-59 et L.
+22-10-60 du code de commerce. La retenue à la source est alors due lors de la
+souscription ou l'acquisition des titres.
+
+II. – 1. Pour l'avantage défini au I de l'article 163 bis G, la base de la
+retenue à la source correspond à son montant.
+
+2. Dans les situations autres que celle mentionnée au 1, la base de la retenue
+à la source est constituée par le montant net de l'avantage accordé, déterminé
+conformément aux règles de droit commun applicables aux traitements et
+salaires, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. – 1. Pour l'avantage défini au I de l'article 163 bis G, le taux de la
+retenue à la source est, selon le cas, celui mentionné au premier ou au
+deuxième alinéa du 1 du même I, sauf option pour le régime d'imposition des
+traitements et salaires. La retenue à la source est alors libératoire de
+l'impôt sur le revenu.
+
+2. Dans les situations autres que celles mentionnées au 1, la retenue est
+calculée conformément au III de l'article 182 A et régularisée dans les
+conditions mentionnées aux articles 197 A et 197 B.
+
+IV. – La retenue à la source est acquittée par la personne qui effectue le
+versement des sommes issues de la cession des titres dans les cas mentionnés
+au 1 du I ou qui constate l'avantage salarial dans les cas mentionnés au
+second alinéa du 1 et au 2 du I.
+
+V. – Par dérogation au III, le taux de la retenue à la source est porté à 75 %
+lorsque les avantages ou gains mentionnés au I sont réalisés par des personnes
+domiciliées dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que ces avantages ou gains correspondent à
+des opérations réelles qui ont principalement un objet et un effet autres que
+de permettre leur localisation dans un Etat ou territoire non coopératif.
+Cette retenue est libératoire de l'impôt sur le revenu et n'est pas
+remboursable.
+
+```catala
+champ d'application Retenue:
+  # III, 1 : « le taux de la retenue à la source est, selon le cas, celui
+  # mentionné au premier ou au deuxième alinéa du 1 du même I, sauf option
+  # pour le régime d'imposition des traitements et salaires » : le taux
+  # forfaitaire du 1° du B du 1 de l'article 200 A, ou 30 % quand le
+  # bénéficiaire exerce dans la société « depuis moins de trois ans ».
+  exception bspce
+  définition gain_de_bspce_au_taux sous condition texte sous forme Cgi182ater_2025_02_16
+  conséquence égal à
+    avantage sous forme GainDeBspce et non option_traitements_et_salaires
+
+  exception taux_bspce
+  définition taux sous condition texte sous forme Cgi182ater_2025_02_16
+  conséquence égal à
+    si non dans_le_champ ou au_tarif alors 0,0
+    sinon si taux_majoré alors 75 %
+    sinon si activité_depuis_trois_ans
+    alors (résultat de Cgi_200_a.ImpositionForfaitaire avec {
+      -- date_appréciation: date_appréciation
+      -- revenus_bruts: 0 € }).taux
+    sinon 30 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRetenue:
+  résultat avant contenu Retenue
+  résultat bspce_2018 contenu Retenue
+  résultat bspce_jeune contenu Retenue
+  résultat bspce_option_avant contenu Retenue
+  résultat bspce_2025 contenu Retenue
+  résultat bspce_option contenu Retenue
+  résultat levee contenu Retenue
+  résultat cession_cumul contenu Retenue
+  résultat nc_2018 contenu Retenue
+  résultat nc_preuve contenu Retenue
+  résultat nc_2bis contenu Retenue
+  résultat nc contenu Retenue
+  résultat resident contenu Retenue
+  résultat autre contenu Retenue
+  résultat grand contenu Retenue
+  résultat tarif_2027 contenu Retenue
+
+champ d'application TestRetenue:
+  définition avant égal à résultat de Retenue avec {
+    -- date_appréciation: |2017-12-31| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition bspce_2018 égal à résultat de Retenue avec {
+    -- date_appréciation: |2018-01-01| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition bspce_jeune égal à résultat de Retenue avec {
+    -- date_appréciation: |2024-06-30| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: faux
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition bspce_option_avant égal à résultat de Retenue avec {
+    -- date_appréciation: |2025-02-15| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: vrai -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition bspce_2025 égal à résultat de Retenue avec {
+    -- date_appréciation: |2025-02-16| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition bspce_option égal à résultat de Retenue avec {
+    -- date_appréciation: |2025-02-16| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 20 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: vrai -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition levee égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-03-31| -- avantage: DifférenceÀLaLevée -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 20 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition cession_cumul égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-09-30| -- avantage: AvantageÀLaCession -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 20 000 €
+    -- gains_antérieurs_de_l_année: 40 000 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition nc_2018 égal à résultat de Retenue avec {
+    -- date_appréciation: |2018-11-30| -- avantage: AvantageÀLaCession -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: NonCoopératifDu2DuDeuxBis -- preuve_du_débiteur: vrai }
+  définition nc_preuve égal à résultat de Retenue avec {
+    -- date_appréciation: |2018-12-01| -- avantage: AvantageÀLaCession -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: NonCoopératif -- preuve_du_débiteur: vrai }
+  définition nc_2bis égal à résultat de Retenue avec {
+    -- date_appréciation: |2018-12-01| -- avantage: AvantageÀLaCession -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: NonCoopératifDu2DuDeuxBis -- preuve_du_débiteur: faux }
+  définition nc égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-01-15| -- avantage: AttributionPréférentielle -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: NonCoopératif -- preuve_du_débiteur: faux }
+  définition resident égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-01-15| -- avantage: AvantageÀLaCession -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: faux -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition autre égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-01-15| -- avantage: AutreSomme -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition grand égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-01-15| -- avantage: GainDeBspce -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 30 000 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  définition tarif_2027 égal à résultat de Retenue avec {
+    -- date_appréciation: |2027-01-15| -- avantage: AvantageÀLaCession -- de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- montant: 10 000 €
+    -- gains_antérieurs_de_l_année: 0 € -- activité_depuis_trois_ans: vrai
+    -- option_traitements_et_salaires: faux -- outre_mer: faux
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  assertion non avant.applicable et non avant.dans_le_champ et avant.retenue = 0 €
+  assertion bspce_2018.taux = 12,8 % et bspce_2018.retenue = 1 280 € et bspce_2018.libératoire
+  assertion bspce_jeune.taux = 30 % et bspce_jeune.retenue = 3 000 €
+  # Pas d'option écrite avant le 16 février 2025.
+  assertion bspce_option_avant.taux = 12,8 % et non bspce_option_avant.au_tarif
+  assertion bspce_2025.taux = 12,8 % et bspce_2025.retenue = 1 280 €
+  # Option : tarif de 2025 (17 122 € et 49 667 €) : (20 000 - 17 122) × 12 %.
+  assertion bspce_option.au_tarif et bspce_option.retenue = 345,36 €
+  assertion non bspce_option.libératoire
+  # Tarif 2026 : (20 000 - 17 275) × 12 % = 327 €.
+  assertion levee.au_tarif et levee.retenue = 327 €
+  # Total 60 000 € : 3 940,44 + 1 977,60 ; avant, 40 000 € : 2 727 €.
+  assertion cession_cumul.retenue = 3 191,04 €
+  # Rédaction du 1er janvier 2018 : 75 % pour tout État non coopératif.
+  assertion nc_2018.taux = 75 % et nc_2018.retenue = 7 500 € et nc_2018.non_remboursable
+  assertion nc_preuve.au_tarif et non nc_preuve.non_remboursable
+  assertion nc_2bis.au_tarif
+  assertion nc.taux = 75 % et nc.retenue = 7 500 € et nc.libératoire
+  assertion non resident.dans_le_champ et resident.retenue = 0 €
+  assertion non autre.dans_le_champ
+  assertion grand.retenue = 3 840 000 €
+  # Le tarif de 2027 n'est pas écrit.
+  assertion non tarif_2027.applicable et tarif_2027.retenue = 0 €
+```
