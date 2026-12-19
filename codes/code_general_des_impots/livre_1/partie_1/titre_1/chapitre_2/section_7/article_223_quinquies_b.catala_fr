@@ -1,0 +1,257 @@
+> Module Cgi_223_quinquies_b
+
+> Usage de Cgi_223
+
+## Code général des impôts, article 223 quinquies B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section VII : Obligations des personnes morales_
+
+**Ce que l'article calcule.** Le champ Déclaration dit si une personne
+morale établie en France doit souscrire la déclaration relative à la
+politique de prix de transfert (formulaire n° 2257-SD) : chiffre d'affaires
+annuel hors taxe ou actif brut supérieur ou égal à 50 millions d'euros
+(1°), détention de plus de la moitié du capital ou des droits de vote d'une
+entité qui remplit cette condition (2°), détention de plus de la moitié de
+son capital ou de ses droits de vote par une telle entité (3°),
+appartenance à un groupe fiscal (articles 223 A et 223 A bis) qui comprend
+une personne morale remplissant l'une de ces conditions (4°) ; sa date
+limite, six mois après l'échéance de la déclaration de résultats (1 de
+l'article 223, module Cgi_223) ; et si la société mère la souscrit pour le
+compte de la société membre d'un groupe (II).
+
+Lectures retenues. La date d'appréciation est la date de clôture de
+l'exercice. Le chiffre d'affaires et l'actif brut sont ceux de l'exercice ;
+les détentions s'apprécient à la clôture (2° et 3°) et sont des entrées.
+« Dans le délai de six mois qui suit l'échéance » : le même jour du sixième
+mois qui suit la date limite de l'article 223 (sans le délai
+supplémentaire du dépôt en ligne). Le contenu de la déclaration (I bis) est
+dans le texte, non calculé ; le seuil de 100 000 € du b du 2° du I bis
+(opérations à récapituler) est donné. Le nom du formulaire (2257-SD) est
+celui que l'administration a fixé. Avant le 1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi223quinquiesb_2016_12_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Déclaration:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée chiffre_affaires_ht contenu argent
+  entrée actif_brut contenu argent
+  # 2° : détient à la clôture plus de la moitié du capital ou des droits de
+  # vote d'une entité qui remplit la condition du 1°.
+  entrée détient_une_entité_visée contenu booléen
+  # 3° : plus de la moitié de son capital ou de ses droits de vote est
+  # détenue à la clôture par une telle entité.
+  entrée détenue_par_une_entité_visée contenu booléen
+  # Membre d'un groupe des articles 223 A ou 223 A bis.
+  entrée membre_d_un_groupe_fiscal contenu booléen
+  # 4° : ce groupe comprend une personne morale qui remplit l'une des
+  # conditions des 1° à 3°.
+  entrée groupe_avec_une_entité_visée contenu booléen
+  interne texte contenu Texte
+  interne seuil contenu argent
+  résultat applicable contenu booléen
+  résultat condition_de_taille contenu booléen
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+  résultat souscrite_par_la_société_mère contenu booléen
+  # I bis, 2°, b : opérations récapitulées au-delà de ce montant agrégé par
+  # nature de transactions.
+  résultat seuil_des_opérations contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Tenu à compter du 1er janvier 2018.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi223quinquiesb_2016_12_11
+```
+
+### Version à compter du 2016-12-11 | LEGIARTI000033613616
+
+I. – Les personnes morales établies en France :
+
+1° Dont le chiffre d'affaires annuel hors taxe ou l'actif brut figurant au
+bilan est supérieur ou égal à 50 millions d'euros ;
+
+2° Ou détenant à la clôture de l'exercice, directement ou indirectement, plus
+de la moitié du capital ou des droits de vote d'une entité juridique (personne
+morale, organisme, fiducie ou institution comparable établie ou constituée en
+France ou hors de France) satisfaisant à l'une des conditions mentionnées au
+1° ;
+
+3° Ou dont plus de la moitié du capital ou des droits de vote est détenue à la
+clôture de l'exercice, directement ou indirectement, par une entité juridique
+satisfaisant à l'une des conditions mentionnées au 1° ;
+
+4° Ou appartenant à un groupe relevant du régime fiscal prévu à l'article 223
+A ou à l'article 223 A bis lorsque ce groupe comprend au moins une personne
+morale satisfaisant à l'une des conditions mentionnées aux 1° à 3° du présent
+I,
+
+souscrivent une déclaration, par voie électronique, dans le délai de six mois
+qui suit l'échéance prévue au 1 de l'article 223.
+
+I bis. – La déclaration comporte les informations suivantes :
+
+1° Des informations générales sur le groupe d'entreprises associées :
+
+a) Une description générale de l'activité déployée, incluant les changements
+intervenus au cours de l'exercice ;
+
+b) Une liste des principaux actifs incorporels détenus, notamment brevets,
+marques, noms commerciaux et savoir-faire, en relation avec l'entreprise
+déclarante ainsi que l'Etat ou le territoire d'implantation de l'entreprise
+propriétaire de ces actifs ;
+
+c) Une description générale de la politique de prix de transfert du groupe et
+les changements intervenus au cours de l'exercice ;
+
+2° Des informations spécifiques concernant l'entreprise :
+
+a) Une description de l'activité déployée, incluant les changements intervenus
+au cours de l'exercice ;
+
+b) Un état récapitulatif des opérations réalisées avec d'autres entreprises
+associées, lorsque le montant agrégé par nature de transactions excède 100 000
+€. Cet état indique la nature et le montant des transactions, ainsi que les
+Etats et territoires d'implantation des entreprises associées ;
+
+c) Une présentation de la ou des méthodes de détermination des prix de
+transfert dans le respect du principe de pleine concurrence en indiquant la
+principale méthode utilisée et les changements intervenus au cours de
+l'exercice.
+
+II. – La déclaration est souscrite, pour le compte des personnes morales
+appartenant à un groupe mentionné à l'article 223 A ou à l'article 223 A bis,
+par leur société mère.
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi223quinquiesb_2016_12_11
+
+  # 1° : « supérieur ou égal à 50 millions d'euros ».
+  définition seuil égal à 50 000 000 €
+  définition condition_de_taille égal à
+    chiffre_affaires_ht >= seuil ou actif_brut >= seuil
+
+  définition déclaration_due égal à
+    applicable
+    et (condition_de_taille ou détient_une_entité_visée
+        ou détenue_par_une_entité_visée
+        ou (membre_d_un_groupe_fiscal et groupe_avec_une_entité_visée))
+
+  # « dans le délai de six mois qui suit l'échéance prévue au 1 de l'article
+  # 223 ».
+  définition date_limite égal à
+    (résultat de Cgi_223.DélaiDéclaration avec
+      { -- date_appréciation: date_appréciation }).date_limite + 6 mois
+
+  # II : « souscrite, pour le compte des personnes morales appartenant à un
+  # groupe mentionné à l'article 223 A ou à l'article 223 A bis, par leur
+  # société mère ».
+  définition souscrite_par_la_société_mère égal à
+    déclaration_due et membre_d_un_groupe_fiscal
+
+  # I bis, 2°, b : « lorsque le montant agrégé par nature de transactions
+  # excède 100 000 € ».
+  définition seuil_des_opérations égal à 100 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat seuil contenu Déclaration
+  résultat sous_seuil contenu Déclaration
+  résultat actif contenu Déclaration
+  résultat filiale contenu Déclaration
+  résultat groupe contenu Déclaration
+  résultat groupe_sans contenu Déclaration
+  résultat juin contenu Déclaration
+  résultat avant contenu Déclaration
+
+champ d'application TestDéclaration:
+  définition seuil égal à résultat de Déclaration avec {
+    -- date_appréciation: |2024-12-31| -- chiffre_affaires_ht: 50 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux }
+  définition sous_seuil égal à résultat de Déclaration avec {
+    -- date_appréciation: |2024-12-31| -- chiffre_affaires_ht: 49 999 999,99 €
+    -- actif_brut: 49 999 999,99 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux }
+  définition actif égal à résultat de Déclaration avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires_ht: 0 €
+    -- actif_brut: 60 000 000 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux }
+  définition filiale égal à résultat de Déclaration avec {
+    -- date_appréciation: |2024-12-31| -- chiffre_affaires_ht: 1 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: vrai -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux }
+  définition groupe égal à résultat de Déclaration avec {
+    -- date_appréciation: |2024-12-31| -- chiffre_affaires_ht: 1 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: vrai
+    -- groupe_avec_une_entité_visée: vrai }
+  définition groupe_sans égal à résultat de Déclaration avec {
+    -- date_appréciation: |2024-12-31| -- chiffre_affaires_ht: 1 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: vrai
+    -- groupe_avec_une_entité_visée: faux }
+  définition juin égal à résultat de Déclaration avec {
+    -- date_appréciation: |2025-06-30| -- chiffre_affaires_ht: 80 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux }
+  définition avant égal à résultat de Déclaration avec {
+    -- date_appréciation: |2017-12-31| -- chiffre_affaires_ht: 80 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux }
+  # Clôture au 31 décembre 2024 : déclaration de résultats le 5 mai 2025
+  # (deuxième jour ouvré après le 1er mai), 2257 le 5 novembre 2025.
+  assertion seuil.déclaration_due et seuil.date_limite = |2025-11-05|
+  assertion non seuil.souscrite_par_la_société_mère
+  assertion non sous_seuil.déclaration_due
+  assertion actif.déclaration_due
+  assertion filiale.déclaration_due et non filiale.condition_de_taille
+  assertion groupe.déclaration_due et groupe.souscrite_par_la_société_mère
+  assertion non groupe_sans.déclaration_due
+  # Clôture au 30 juin 2025 : résultats le 30 septembre, 2257 le 30 mars 2026.
+  assertion juin.date_limite = |2026-03-30|
+  assertion non avant.applicable et non avant.déclaration_due
+  assertion seuil.seuil_des_opérations = 100 000 €
+```
