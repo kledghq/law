@@ -1,0 +1,251 @@
+> Module Travail_d5212_20
+> Usage de Travail_d5212_2
+> Usage de Travail_d5212_21
+
+## Code du travail, article D5212-20
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 2 : Modalités de mise en œuvre de l'obligation ; Sous-section 3 : Mise en œuvre par le versement d'une contribution annuelle_
+
+**Contribution annuelle à l'obligation d'emploi des travailleurs handicapés,
+avant déductions.** Contribution donne le nombre de bénéficiaires à employer
+(article D. 5212-2), le nombre de bénéficiaires manquants (écart avec
+l'effectif employé de l'article D. 5212-3), le montant par bénéficiaire
+manquant selon l'effectif d'assujettissement (400 fois le salaire horaire
+minimum de croissance brut de 20 à moins de 250 salariés, 500 fois de 250 à
+moins de 750, 600 fois à partir de 750 ; 1 500 fois dans le cas de l'article
+D. 5212-21) et la contribution avant les déductions des articles L. 5212-9,
+L. 5212-10-1 et L. 5212-11 (articles D. 5212-22 à D. 5212-24).
+
+Lectures retenues : la date d'appréciation est un jour de l'année au titre
+de laquelle la contribution est due ; le salaire horaire minimum de
+croissance brut au 31 décembre de cette année est une entrée ; sans
+bénéficiaire manquant, la contribution est nulle ; elle est au centime le
+plus proche. Rédactions en vigueur depuis le 1er janvier 2020 (la
+contribution des années antérieures suivait d'autres articles, non écrits) ;
+avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild521220_2020_01_01
+  -- Travaild521220_2023_04_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  entrée effectif_assujettissement contenu décimal
+  # Effectif des bénéficiaires employés (article D. 5212-3).
+  entrée bénéficiaires_employés contenu décimal
+  # Salaire horaire minimum de croissance brut au 31 décembre de l'année.
+  entrée smic_horaire contenu argent
+  # Conditions de l'article D. 5212-21.
+  entrée aucun_bénéficiaire_employé_trois_ans contenu booléen
+  entrée aucun_accord_l5212_8_trois_ans contenu booléen
+  entrée contrats_quatre_ans contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat nombre_obligatoire contenu entier
+  résultat manquants contenu décimal
+  résultat multiple_smic contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaild521220_2020_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-04-23|
+  conséquence égal à Travaild521220_2023_04_23
+```
+
+### Version du 2020-01-01 au 2023-04-23 | LEGIARTI000038562466
+
+La contribution annuelle, avant déductions prévues aux articles L. 5212-10-1,
+L. 5212-11 et au troisième alinéa de l'article L. 5212-9, est égale au produit
+:
+
+1° du nombre de travailleurs handicapés bénéficiaires de l'obligation d'emploi
+manquants, résultant de l'écart entre le nombre de bénéficiaires de
+l'obligation d'emploi devant être employés calculé en application des
+dispositions de l'article D. 5212-2 et le nombre de bénéficiaires de
+l'obligation d'emploi employés calculé en application des dispositions de
+l'article D. 5212-3 ;
+
+2° par les montants suivants, déterminés en fonction de l'effectif
+d'assujettissement de l'entreprise :
+
+1° 400 fois le salaire horaire minimum de croissance brut pour les entreprises
+de 20 à moins de 250 salariés ;
+
+2° 500 fois le salaire horaire minimum de croissance brut pour les entreprises
+de 250 à moins de 750 salariés ;
+
+3° 600 fois le salaire horaire minimum de croissance brut pour les entreprises
+de 750 salariés et plus.
+
+Le salaire horaire minimum de croissance brut applicable mentionné au
+deuxièmement est le salaire applicable au 31 décembre de l'année au titre de
+laquelle la contribution est due.
+
+### Version à compter du 2023-04-23 | LEGIARTI000047480923
+
+La contribution annuelle, avant déductions prévues aux articles L. 5212-10-1,
+L. 5212-11 et au troisième alinéa de l'article L. 5212-9, est égale au produit
+:
+
+1° du nombre de travailleurs handicapés bénéficiaires de l'obligation d'emploi
+manquants, résultant de l'écart entre le nombre de bénéficiaires de
+l'obligation d'emploi devant être employés calculé en application des
+dispositions de l'article D. 5212-2 et le nombre de bénéficiaires de
+l'obligation d'emploi employés calculé en application des dispositions de
+l'article D. 5212-3 ;
+
+2° par les montants suivants, déterminés en fonction de l'effectif
+d'assujettissement de l'entreprise :
+
+a) 400 fois le salaire horaire minimum de croissance brut pour les entreprises
+de 20 à moins de 250 salariés ;
+
+b) 500 fois le salaire horaire minimum de croissance brut pour les entreprises
+de 250 à moins de 750 salariés ;
+
+c) 600 fois le salaire horaire minimum de croissance brut pour les entreprises
+de 750 salariés et plus.
+
+Le coefficient applicable en fonction de l'effectif d'assujettissement de
+l'entreprise mentionné au III de l'article R. 243-15 du code de la sécurité
+sociale correspond aux montants définis au 2°.
+
+Le salaire horaire minimum de croissance brut applicable mentionné au
+deuxièmement est le salaire applicable au 31 décembre de l'année au titre de
+laquelle la contribution est due.
+
+### Règles
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition nombre_obligatoire égal à
+    (résultat de Travail_d5212_2.NombreObligatoire avec {
+      -- date_appréciation: date_appréciation
+      -- effectif_assujettissement: effectif_assujettissement }).nombre_dû
+
+  # 1° « l'écart entre le nombre de bénéficiaires de l'obligation d'emploi
+  # devant être employés [...] et le nombre de bénéficiaires de l'obligation
+  # d'emploi employés »
+  définition manquants égal à
+    si non applicable alors 0,0
+    sinon Décimal.max de ((décimal de nombre_obligatoire) - bénéficiaires_employés), 0,0
+
+  # 2° a à c, et article D. 5212-21.
+  définition multiple_smic égal à
+    soit majoration égal à résultat de Travail_d5212_21.MontantMajoré avec {
+      -- date_appréciation: date_appréciation
+      -- aucun_bénéficiaire_employé: aucun_bénéficiaire_employé_trois_ans
+      -- aucun_accord_l5212_8: aucun_accord_l5212_8_trois_ans
+      -- contrats_quatre_ans: contrats_quatre_ans
+      -- smic_horaire: smic_horaire } dans
+    si non applicable alors 0,0
+    sinon si majoration.majoré alors majoration.multiple_smic
+    sinon si effectif_assujettissement >= 750,0 alors 600,0
+    sinon si effectif_assujettissement >= 250,0 alors 500,0
+    sinon 400,0
+
+  définition contribution égal à
+    smic_horaire * (manquants * multiple_smic)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat petite contenu Contribution
+  résultat moyenne contenu Contribution
+  résultat grande contenu Contribution
+  résultat à_jour contenu Contribution
+  résultat majorée contenu Contribution
+  résultat avant contenu Contribution
+  résultat très_grande contenu Contribution
+
+champ d'application TestContribution:
+  # 30 salariés : 1 bénéficiaire dû, aucun employé ; 400 × 12,02 €.
+  définition petite égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 30,0
+    -- bénéficiaires_employés: 0,0 -- smic_horaire: 12,02 €
+    -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
+  assertion petite.nombre_obligatoire = 1
+  assertion petite.contribution = 4 808 €
+  définition moyenne égal à résultat de Contribution avec {
+    -- date_appréciation: |2023-04-22| -- effectif_assujettissement: 250,0
+    -- bénéficiaires_employés: 10,5 -- smic_horaire: 11,52 €
+    -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
+  assertion moyenne.nombre_obligatoire = 15
+  assertion moyenne.manquants = 4,5
+  assertion moyenne.contribution = 25 920 €
+  définition grande égal à résultat de Contribution avec {
+    -- date_appréciation: |2023-04-23| -- effectif_assujettissement: 749,99
+    -- bénéficiaires_employés: 40,0 -- smic_horaire: 11,52 €
+    -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
+  assertion grande.multiple_smic = 500,0
+  assertion grande.contribution = 23 040 €
+  définition à_jour égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 100,0
+    -- bénéficiaires_employés: 7,0 -- smic_horaire: 12,02 €
+    -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
+  assertion à_jour.contribution = 0 €
+  définition majorée égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 30,0
+    -- bénéficiaires_employés: 0,0 -- smic_horaire: 12,02 €
+    -- aucun_bénéficiaire_employé_trois_ans: vrai
+    -- aucun_accord_l5212_8_trois_ans: vrai -- contrats_quatre_ans: 0 € }
+  assertion majorée.contribution = 18 030 €
+  définition avant égal à résultat de Contribution avec {
+    -- date_appréciation: |2019-12-31| -- effectif_assujettissement: 30,0
+    -- bénéficiaires_employés: 0,0 -- smic_horaire: 10,03 €
+    -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  # Au-delà de 2^31 centimes : 500 000 salariés, aucun bénéficiaire.
+  définition très_grande égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 500000,0
+    -- bénéficiaires_employés: 0,0 -- smic_horaire: 12,02 €
+    -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
+  assertion très_grande.nombre_obligatoire = 30000
+  assertion très_grande.contribution = 216 360 000 €
+```

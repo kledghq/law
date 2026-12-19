@@ -1,0 +1,272 @@
+> Module Securite_sociale_l137_12
+
+## Code de la sécurité sociale, article L137-12
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 6 : Contribution sur les indemnités de mise à la retraite_
+
+**Contribution patronale sur les indemnités de mise à la retraite et, depuis
+le 1er septembre 2023, de rupture conventionnelle.** Contribution donne, pour
+une indemnité versée à la date d'appréciation, si elle porte la
+contribution, son assiette, son taux et son montant : jusqu'au 31 août 2023,
+50 % des indemnités de mise à la retraite à l'initiative de l'employeur (le
+taux de 25 % ne vise que les indemnités versées du 11 octobre 2007 au 31
+décembre 2008, avant toute version tenue) ; du 1er septembre 2023, 30 % de la
+part des indemnités de mise à la retraite ou de rupture conventionnelle
+exclue de l'assiette des cotisations (7° du II de l'article L. 242-1), 40 %
+à compter du 31 décembre 2025.
+
+Lectures retenues : la date d'appréciation est celle du versement de
+l'indemnité ; jusqu'au 31 août 2023 l'assiette est l'indemnité entière
+(« contribution sur les indemnités versées ») et la rupture conventionnelle
+n'est pas visée (son indemnité porte alors le forfait social, articles L.
+137-15 et L. 137-16) ; la part exclue de l'assiette des cotisations est une
+entrée (article L. 242-1) ; la contribution est au centime le plus proche.
+Rédactions en vigueur depuis le 23 décembre 2011 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13712_2011_12_23
+  -- Securitesocialel13712_2018_06_14
+  -- Securitesocialel13712_2023_09_01
+  -- Securitesocialel13712_2025_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CasRupture:
+  # Mise à la retraite d'un salarié à l'initiative de l'employeur (article
+  # L. 1237-5 du code du travail).
+  -- MiseÀLaRetraite
+  # Rupture conventionnelle (articles L. 1237-11 à L. 1237-15 du code du
+  # travail).
+  -- RuptureConventionnelle
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  entrée cas contenu CasRupture
+  # Montant total des indemnités versées.
+  entrée indemnité contenu argent
+  # Part exclue de l'assiette des cotisations de sécurité sociale (7° du II
+  # de l'article L. 242-1).
+  entrée part_exclue contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat concerné contenu booléen
+  résultat assiette contenu argent
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2011-12-23|
+  conséquence égal à Securitesocialel13712_2011_12_23
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-14|
+  conséquence égal à Securitesocialel13712_2018_06_14
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-09-01|
+  conséquence égal à Securitesocialel13712_2023_09_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-12-31|
+  conséquence égal à Securitesocialel13712_2025_12_31
+```
+
+### Version du 2011-12-23 au 2018-06-14 | LEGIARTI000025009577
+
+Il est institué, à la charge de l'employeur et au profit de la Caisse
+nationale d'assurance vieillesse des travailleurs salariés, une contribution
+sur les indemnités versées en cas de mise à la retraite d'un salarié à
+l'initiative de l'employeur.
+
+Le taux de cette contribution est fixé à 50 % ; toutefois, ce taux est limité
+à 25 % sur les indemnités versées du 11 octobre 2007 au 31 décembre 2008.
+
+### Version du 2018-06-14 au 2023-09-01 | LEGIARTI000037064371
+
+Il est institué, à la charge de l'employeur et au profit de la Caisse
+nationale d'assurance vieillesse, une contribution sur les indemnités versées
+en cas de mise à la retraite d'un salarié à l'initiative de l'employeur.
+
+Le taux de cette contribution est fixé à 50 % ; toutefois, ce taux est limité
+à 25 % sur les indemnités versées du 11 octobre 2007 au 31 décembre 2008.
+
+### Version du 2023-09-01 au 2025-12-31 | LEGIARTI000047452702
+
+Est instituée, à la charge de l'employeur et au profit de la Caisse nationale
+d'assurance vieillesse, une contribution assise sur les indemnités versées à
+l'occasion de :
+
+1° La mise à la retraite d'un salarié à l'initiative de l'employeur mentionnée
+à l'article L. 1237-5 du code du travail, pour la part exclue de l'assiette
+des cotisations de sécurité sociale en application du 7° du II de l'article L.
+242-1 du présent code ;
+
+2° La rupture conventionnelle mentionnée aux articles L. 1237-11 à L. 1237-15
+du code du travail, pour leur part exclue de l'assiette des cotisations de
+sécurité sociale en application du 7° du II de l'article L. 242-1 du présent
+code.
+
+Le taux de cette contribution est fixé à 30 %.
+
+### Version à compter du 2025-12-31 | LEGIARTI000053282399
+
+Est instituée, à la charge de l'employeur et au profit de la Caisse nationale
+d'assurance vieillesse, une contribution assise sur les indemnités versées à
+l'occasion de :
+
+1° La mise à la retraite d'un salarié à l'initiative de l'employeur mentionnée
+à l'article L. 1237-5 du code du travail, pour la part exclue de l'assiette
+des cotisations de sécurité sociale en application du 7° du II de l'article L.
+242-1 du présent code ;
+
+2° La rupture conventionnelle mentionnée aux articles L. 1237-11 à L. 1237-15
+du code du travail, pour leur part exclue de l'assiette des cotisations de
+sécurité sociale en application du 7° du II de l'article L. 242-1 du présent
+code.
+
+Le taux de cette contribution est fixé à 40 %.
+
+### Règles
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition concerné égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    # « une contribution sur les indemnités versées en cas de mise à la
+    # retraite d'un salarié à l'initiative de l'employeur »
+    -- Securitesocialel13712_2011_12_23: cas sous forme MiseÀLaRetraite
+    -- Securitesocialel13712_2018_06_14: cas sous forme MiseÀLaRetraite
+    # 1° et 2° : mise à la retraite et rupture conventionnelle.
+    -- Securitesocialel13712_2023_09_01: vrai
+    -- Securitesocialel13712_2025_12_31: vrai
+
+  définition assiette égal à
+    si non concerné alors 0 €
+    sinon si texte sous forme Securitesocialel13712_2011_12_23
+      ou texte sous forme Securitesocialel13712_2018_06_14
+    alors indemnité
+    # « pour la part exclue de l'assiette des cotisations de sécurité
+    # sociale en application du 7° du II de l'article L. 242-1 »
+    sinon part_exclue
+
+  définition taux égal à
+    selon texte sous forme
+    -- AucunTexte: 0,0
+    # « Le taux de cette contribution est fixé à 50 % »
+    -- Securitesocialel13712_2011_12_23: 50%
+    -- Securitesocialel13712_2018_06_14: 50%
+    # « Le taux de cette contribution est fixé à 30 %. »
+    -- Securitesocialel13712_2023_09_01: 30%
+    # « Le taux de cette contribution est fixé à 40 %. »
+    -- Securitesocialel13712_2025_12_31: 40%
+
+  définition contribution égal à
+    si concerné alors assiette * taux sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-12-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat retraite_2018 contenu Contribution
+  résultat rupture_2018 contenu Contribution
+  résultat rupture_août_2023 contenu Contribution
+  résultat rupture_septembre_2023 contenu Contribution
+  résultat retraite_30_décembre_2025 contenu Contribution
+  résultat retraite_31_décembre_2025 contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestContribution:
+  définition retraite_2018 égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-01-15| -- cas: MiseÀLaRetraite
+    -- indemnité: 30 000 € -- part_exclue: 20 000 € }
+  assertion retraite_2018.concerné
+  assertion retraite_2018.assiette = 30 000 €
+  assertion retraite_2018.contribution = 15 000 €
+  définition rupture_2018 égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-06-14| -- cas: RuptureConventionnelle
+    -- indemnité: 30 000 € -- part_exclue: 20 000 € }
+  assertion non rupture_2018.concerné
+  assertion rupture_2018.contribution = 0 €
+  définition rupture_août_2023 égal à résultat de Contribution avec {
+    -- date_appréciation: |2023-08-31| -- cas: RuptureConventionnelle
+    -- indemnité: 30 000 € -- part_exclue: 20 000 € }
+  assertion non rupture_août_2023.concerné
+  définition rupture_septembre_2023 égal à résultat de Contribution avec {
+    -- date_appréciation: |2023-09-01| -- cas: RuptureConventionnelle
+    -- indemnité: 30 000 € -- part_exclue: 20 000,05 € }
+  assertion rupture_septembre_2023.concerné
+  assertion rupture_septembre_2023.assiette = 20 000,05 €
+  assertion rupture_septembre_2023.contribution = 6 000,02 €
+  définition retraite_30_décembre_2025 égal à résultat de Contribution avec {
+    -- date_appréciation: |2025-12-30| -- cas: MiseÀLaRetraite
+    -- indemnité: 30 000 € -- part_exclue: 20 000 € }
+  assertion retraite_30_décembre_2025.taux = 30%
+  assertion retraite_30_décembre_2025.contribution = 6 000 €
+  définition retraite_31_décembre_2025 égal à résultat de Contribution avec {
+    -- date_appréciation: |2025-12-31| -- cas: MiseÀLaRetraite
+    -- indemnité: 30 000 € -- part_exclue: 20 000 € }
+  assertion retraite_31_décembre_2025.taux = 40%
+  assertion retraite_31_décembre_2025.contribution = 8 000 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-03-01| -- cas: RuptureConventionnelle
+    -- indemnité: 60 000 000 € -- part_exclue: 50 000 000 € }
+  assertion grand.contribution = 20 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat avant contenu Contribution
+  résultat veille_2018 contenu Texte
+  résultat jour_2018 contenu Texte
+
+champ d'application TestVersions:
+  définition avant égal à résultat de Contribution avec {
+    -- date_appréciation: |2011-12-22| -- cas: MiseÀLaRetraite
+    -- indemnité: 30 000 € -- part_exclue: 20 000 € }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  définition veille_2018 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-06-13| }).texte
+  assertion veille_2018 sous forme Securitesocialel13712_2011_12_23
+  définition jour_2018 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-06-14| }).texte
+  assertion jour_2018 sous forme Securitesocialel13712_2018_06_14
+```

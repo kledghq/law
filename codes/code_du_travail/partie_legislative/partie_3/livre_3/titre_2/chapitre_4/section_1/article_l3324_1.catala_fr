@@ -1,0 +1,255 @@
+> Module Travail_l3324_1
+
+## Code du travail, article L3324-1
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; LIVRE III : INTÉRESSEMENT, PARTICIPATION ET ÉPARGNE SALARIALE ; Titre II : Participation aux résultats de l'entreprise ; Chapitre IV : Calcul et gestion de la participation ; Section 1 : Calcul de la réserve spéciale de participation._
+
+**Réserve spéciale de participation : RSP = ½ (B − 5 % C) × S / VA.**
+RéserveSpéciale donne la réserve spéciale de participation d'un exercice :
+la moitié du bénéfice net (B : bénéfice fiscal réalisé en France, majoré des
+bénéfices exonérés des articles qu'énumère chaque version et du montant de
+la provision pour investissement, diminué de l'impôt correspondant) après
+déduction de 5 % des capitaux propres (C), multipliée par le rapport des
+salaires (S) à la valeur ajoutée (VA).
+
+Lectures retenues : le bénéfice net (déjà diminué de l'impôt et majoré des
+bénéfices exonérés et de la provision pour investissement), les capitaux
+propres, les salaires et la valeur ajoutée sont des entrées (articles D.
+3324-1 et suivants) ; quand le bénéfice net ne dépasse pas 5 % des capitaux
+propres, ou que la valeur ajoutée n'est pas positive, la réserve est nulle ;
+elle est au centime le plus proche. Les versions ne diffèrent que par la
+liste des bénéfices exonérés à ajouter. Rédactions en vigueur depuis le 1er
+janvier 2018 ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill33241_2018_01_01
+  -- Travaill33241_2022_01_01
+  -- Travaill33241_2026_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéserveSpéciale:
+  # Jour de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # B : bénéfice net (1° et 3°).
+  entrée bénéfice_net contenu argent
+  # C : capitaux propres.
+  entrée capitaux_propres contenu argent
+  # S : salaires.
+  entrée salaires contenu argent
+  # VA : valeur ajoutée.
+  entrée valeur_ajoutée contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat bénéfice_après_rémunération_capitaux contenu argent
+  résultat réserve contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Travaill33241_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill33241_2022_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Travaill33241_2026_01_01
+```
+
+### Version du 2018-01-01 au 2022-01-01 | LEGIARTI000035902467
+
+La réserve spéciale de participation des salariés est constituée comme suit :
+
+1° Les sommes affectées à cette réserve spéciale sont, après clôture des
+comptes de l'exercice, calculées sur le bénéfice réalisé en France
+métropolitaine et en Guadeloupe, en Guyane, en Martinique, à Mayotte, à La
+Réunion, à Saint-Barthélemy et à Saint-Martin, tel qu'il est retenu pour être
+imposé à l'impôt sur le revenu ou aux taux de l'impôt sur les sociétés prévus
+au deuxième alinéa et au b du I de l'article 219 du code général des impôts et
+majoré des bénéfices exonérés en application des dispositions des articles 44
+sexies, 44 sexies A, 44 septies, 44 octies, 44 octies A, 44 undecies et 208 C
+du code général des impôts. Ce bénéfice est diminué de l'impôt correspondant
+qui, pour les entreprises soumises à l'impôt sur le revenu, est déterminé dans
+les conditions déterminées par décret en Conseil d'Etat ;
+
+2° Une déduction représentant la rémunération au taux de 5 % des capitaux
+propres de l'entreprise est opérée sur le bénéfice net ainsi défini ;
+
+3° Le bénéfice net est augmenté du montant de la provision pour investissement
+prévue à l'article L. 3325-3. Si cette provision est rapportée au bénéfice
+imposable d'un exercice déterminé, son montant est exclu, pour le calcul de la
+réserve de participation, du bénéfice net à retenir au titre de l'exercice au
+cours duquel ce rapport a été opéré ;
+
+4° La réserve spéciale de participation des salariés est égale à la moitié du
+chiffre obtenu en appliquant au résultat des opérations effectuées
+conformément aux dispositions des 1° et 2° le rapport des salaires à la valeur
+ajoutée de l'entreprise.
+
+### Version du 2022-01-01 au 2026-01-01 | LEGIARTI000044990528
+
+La réserve spéciale de participation des salariés est constituée comme suit :
+
+1° Les sommes affectées à cette réserve spéciale sont, après clôture des
+comptes de l'exercice, calculées sur le bénéfice réalisé en France
+métropolitaine et en Guadeloupe, en Guyane, en Martinique, à Mayotte, à La
+Réunion, à Saint-Barthélemy et à Saint-Martin, tel qu'il est retenu pour être
+imposé à l'impôt sur le revenu ou aux taux de l'impôt sur les sociétés prévus
+au deuxième alinéa et au b du I de l'article 219 du code général des impôts et
+majoré des bénéfices exonérés en application des dispositions des articles 44
+sexies, 44 sexies A, 44 octies A, 44 undecies et 208 C du code général des
+impôts. Ce bénéfice est diminué de l'impôt correspondant qui, pour les
+entreprises soumises à l'impôt sur le revenu, est déterminé dans les
+conditions déterminées par décret en Conseil d'Etat ;
+
+2° Une déduction représentant la rémunération au taux de 5 % des capitaux
+propres de l'entreprise est opérée sur le bénéfice net ainsi défini ;
+
+3° Le bénéfice net est augmenté du montant de la provision pour investissement
+prévue à l'article L. 3325-3. Si cette provision est rapportée au bénéfice
+imposable d'un exercice déterminé, son montant est exclu, pour le calcul de la
+réserve de participation, du bénéfice net à retenir au titre de l'exercice au
+cours duquel ce rapport a été opéré ;
+
+4° La réserve spéciale de participation des salariés est égale à la moitié du
+chiffre obtenu en appliquant au résultat des opérations effectuées
+conformément aux dispositions des 1° et 2° le rapport des salaires à la valeur
+ajoutée de l'entreprise.
+
+### Version à compter du 2026-01-01 | LEGIARTI000053544617
+
+La réserve spéciale de participation des salariés est constituée comme suit :
+
+1° Les sommes affectées à cette réserve spéciale sont, après clôture des
+comptes de l'exercice, calculées sur le bénéfice réalisé en France
+métropolitaine et en Guadeloupe, en Guyane, en Martinique, à Mayotte, à La
+Réunion, à Saint-Barthélemy et à Saint-Martin, tel qu'il est retenu pour être
+imposé à l'impôt sur le revenu ou aux taux de l'impôt sur les sociétés prévus
+au deuxième alinéa et au b du I de l'article 219 du code général des impôts et
+majoré des bénéfices exonérés en application des dispositions des articles 44
+sexies, 44 sexies A, 44 octies A, 44 octies B, 44 duodecies à 44 septdecies et
+208 C du code général des impôts. Ce bénéfice est diminué de l'impôt
+correspondant qui, pour les entreprises soumises à l'impôt sur le revenu, est
+déterminé dans les conditions déterminées par décret en Conseil d'Etat ;
+
+2° Une déduction représentant la rémunération au taux de 5 % des capitaux
+propres de l'entreprise est opérée sur le bénéfice net ainsi défini ;
+
+3° Le bénéfice net est augmenté du montant de la provision pour investissement
+prévue à l'article L. 3325-3. Si cette provision est rapportée au bénéfice
+imposable d'un exercice déterminé, son montant est exclu, pour le calcul de la
+réserve de participation, du bénéfice net à retenir au titre de l'exercice au
+cours duquel ce rapport a été opéré ;
+
+4° La réserve spéciale de participation des salariés est égale à la moitié du
+chiffre obtenu en appliquant au résultat des opérations effectuées
+conformément aux dispositions des 1° et 2° le rapport des salaires à la valeur
+ajoutée de l'entreprise.
+
+### Règles
+
+```catala
+champ d'application RéserveSpéciale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 2° « Une déduction représentant la rémunération au taux de 5 % des
+  # capitaux propres de l'entreprise est opérée sur le bénéfice net »
+  définition bénéfice_après_rémunération_capitaux égal à
+    si applicable
+    alors Argent.max de (bénéfice_net - capitaux_propres * 5%), 0 €
+    sinon 0 €
+
+  # 4° « égale à la moitié du chiffre obtenu en appliquant au résultat des
+  # opérations effectuées conformément aux dispositions des 1° et 2° le
+  # rapport des salaires à la valeur ajoutée de l'entreprise »
+  définition réserve égal à
+    si non applicable ou valeur_ajoutée <= 0 € alors 0 €
+    sinon (bénéfice_après_rémunération_capitaux * (salaires / valeur_ajoutée)) * 50%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéserve:
+  résultat exemple contenu RéserveSpéciale
+  résultat faible contenu RéserveSpéciale
+  résultat avant contenu RéserveSpéciale
+  résultat grand contenu RéserveSpéciale
+
+champ d'application TestRéserve:
+  # B = 500 000, C = 1 000 000, S = 2 000 000, VA = 4 000 000 :
+  # ½ × 450 000 × 0,5.
+  définition exemple égal à résultat de RéserveSpéciale avec {
+    -- date_appréciation: |2026-12-31| -- bénéfice_net: 500 000 €
+    -- capitaux_propres: 1 000 000 € -- salaires: 2 000 000 €
+    -- valeur_ajoutée: 4 000 000 € }
+  assertion exemple.réserve = 112 500 €
+  définition faible égal à résultat de RéserveSpéciale avec {
+    -- date_appréciation: |2018-01-01| -- bénéfice_net: 40 000 €
+    -- capitaux_propres: 1 000 000 € -- salaires: 2 000 000 €
+    -- valeur_ajoutée: 4 000 000 € }
+  assertion faible.réserve = 0 €
+  définition avant égal à résultat de RéserveSpéciale avec {
+    -- date_appréciation: |2017-12-31| -- bénéfice_net: 500 000 €
+    -- capitaux_propres: 1 000 000 € -- salaires: 2 000 000 €
+    -- valeur_ajoutée: 4 000 000 € }
+  assertion non avant.applicable
+  assertion avant.réserve = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de RéserveSpéciale avec {
+    -- date_appréciation: |2026-12-31| -- bénéfice_net: 500 000 000 €
+    -- capitaux_propres: 1 000 000 000 € -- salaires: 300 000 000 €
+    -- valeur_ajoutée: 600 000 000 € }
+  assertion grand.réserve = 112 500 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v2021 contenu Texte
+  résultat v2022 contenu Texte
+  résultat v2026 contenu Texte
+
+champ d'application TestVersions:
+  définition v2021 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2021-12-31| }).texte
+  assertion v2021 sous forme Travaill33241_2018_01_01
+  définition v2022 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-01-01| }).texte
+  assertion v2022 sous forme Travaill33241_2022_01_01
+  définition v2026 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-01-01| }).texte
+  assertion v2026 sous forme Travaill33241_2026_01_01
+```

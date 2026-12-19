@@ -1,0 +1,214 @@
+> Module Travail_l5212_1
+
+## Code du travail, article L5212-1
+
+_Partie législative ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 1 : Champ d'application._
+
+**Employeurs soumis à l'obligation d'emploi des travailleurs handicapés.**
+Assujettissement dit si l'employeur est soumis à l'obligation d'emploi et à
+sa contribution (articles L. 5212-2 à L. 5212-17) : employeur occupant au
+moins vingt salariés, établissements publics industriels et commerciaux
+compris ; et, depuis le 1er janvier 2020, s'il déclare l'effectif de ses
+bénéficiaires de l'obligation d'emploi (tous les employeurs, premier
+alinéa). Lectures retenues : l'effectif est une entrée, calculé selon
+l'article L. 1111-2 du code du travail jusqu'en 2019, puis selon l'article
+L. 130-1 du code de la sécurité sociale sur l'année au titre de laquelle la
+contribution est due (sans les salariés mis à disposition ou portés des
+entreprises de travail temporaire, de portage et des groupements
+d'employeurs) ; le franchissement du seuil selon l'article L. 130-1 est une
+entrée distincte. Avant 2020, la déclaration n'était due qu'au-delà du seuil.
+Rédactions en vigueur depuis le 24 mars 2012 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill52121_2012_03_24
+  -- Travaill52121_2020_01_01
+  -- Travaill52121_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Assujettissement:
+  entrée date_appréciation contenu date
+  entrée effectif contenu décimal
+  # Seuil de vingt salariés franchi selon l'article L. 130-1 du code de la
+  # sécurité sociale (depuis 2020).
+  entrée seuil_vingt_franchi contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat assujetti contenu booléen
+  résultat déclaration_obligatoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Travaill52121_2012_03_24
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaill52121_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill52121_2022_01_01
+```
+
+### Version du 2012-03-24 au 2020-01-01 | LEGIARTI000025578829
+
+Les dispositions du présent chapitre s'appliquent à tout employeur, occupant
+au moins vingt salariés, y compris les établissements publics industriels et
+commerciaux.
+
+### Version du 2020-01-01 au 2019-05-24 | LEGIARTI000037388722
+
+La mobilisation en faveur de l'emploi des travailleurs handicapés concerne
+tous les employeurs. A ce titre, ces derniers déclarent l'effectif total des
+bénéficiaires de l'obligation d'emploi mentionnés à l'article L. 5212-13
+qu'ils emploient, selon des modalités fixées par décret.
+
+Les articles L. 5212-2 à L. 5212-17 s'appliquent à tout employeur occupant au
+moins vingt salariés, y compris les établissements publics industriels et
+commerciaux.
+
+### Version du 2020-01-01 au 2022-01-01 | LEGIARTI000038610114
+
+La mobilisation en faveur de l'emploi des travailleurs handicapés concerne
+tous les employeurs. A ce titre, ces derniers déclarent l'effectif total des
+bénéficiaires de l'obligation d'emploi mentionnés à l'article L. 5212-13
+qu'ils emploient, selon des modalités fixées par décret.
+
+Les articles L. 5212-2 à L. 5212-17 s'appliquent à tout employeur occupant au
+moins vingt salariés, y compris les établissements publics industriels et
+commerciaux.
+
+Pour l'application des dispositions du présent chapitre, l'effectif salarié et
+le franchissement de seuil sont déterminés selon les modalités prévues à
+l'article L. 130-1 du code de la sécurité sociale. Toutefois, dans les
+entreprises de travail temporaire, les entreprises de portage salarial et les
+groupements d'employeurs, l'effectif salarié ne prend pas en compte les
+salariés mis à disposition ou portés.
+
+Le nombre de bénéficiaires de l'obligation d'emploi est déterminé selon les
+modalités prévues au même article L. 130-1, sous réserve des dispositions
+particulières prévues aux articles L. 5212-6 à L. 5212-7-2 du présent code.
+
+### Version à compter du 2022-01-01 | LEGIARTI000044982351
+
+La mobilisation en faveur de l'emploi des travailleurs handicapés concerne
+tous les employeurs. A ce titre, ces derniers déclarent l'effectif total des
+bénéficiaires de l'obligation d'emploi mentionnés à l'article L. 5212-13
+qu'ils emploient, selon des modalités fixées par décret.
+
+Les articles L. 5212-2 à L. 5212-17 s'appliquent à tout employeur occupant au
+moins vingt salariés, y compris les établissements publics industriels et
+commerciaux.
+
+Pour l'application des dispositions du présent chapitre, l'effectif salarié et
+le franchissement de seuil sont déterminés selon les modalités prévues à
+l'article L. 130-1 du code de la sécurité sociale. Toutefois, dans les
+entreprises de travail temporaire, les entreprises de portage salarial et les
+groupements d'employeurs, l'effectif salarié ne prend pas en compte les
+salariés mis à disposition ou portés. Par dérogation au I de l'article L.
+130-1 du code de la sécurité sociale, la période à retenir pour apprécier le
+nombre de salariés est l'année au titre de laquelle la contribution prévue aux
+articles L. 5212-9 à L. 5212-11 du présent code est due.
+
+Le nombre de bénéficiaires de l'obligation d'emploi est déterminé selon les
+modalités prévues au même article L. 130-1, sous réserve des dispositions
+particulières prévues aux articles L. 5212-6 à L. 5212-7-2 du présent code.
+
+### Règles
+
+```catala
+champ d'application Assujettissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « à tout employeur occupant au moins vingt salariés » ; depuis 2020,
+  # « l'effectif salarié et le franchissement de seuil sont déterminés selon
+  # les modalités prévues à l'article L. 130-1 du code de la sécurité
+  # sociale ».
+  définition assujetti égal à
+    applicable et
+    (si texte sous forme Travaill52121_2012_03_24 alors effectif >= 20,0
+     sinon seuil_vingt_franchi)
+
+  # « La mobilisation en faveur de l'emploi des travailleurs handicapés
+  # concerne tous les employeurs. A ce titre, ces derniers déclarent
+  # l'effectif total des bénéficiaires de l'obligation d'emploi »
+  définition déclaration_obligatoire égal à
+    assujetti ou (applicable et non (texte sous forme Travaill52121_2012_03_24))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-03-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssujettissement:
+  résultat vingt_2019 contenu Assujettissement
+  résultat dix_neuf_2019 contenu Assujettissement
+  résultat dix_neuf_2020 contenu Assujettissement
+  résultat franchi_2022 contenu Assujettissement
+  résultat avant contenu Assujettissement
+
+champ d'application TestAssujettissement:
+  définition vingt_2019 égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2019-12-31| -- effectif: 20,0 -- seuil_vingt_franchi: faux }
+  assertion vingt_2019.assujetti
+  définition dix_neuf_2019 égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2019-12-31| -- effectif: 19,99 -- seuil_vingt_franchi: faux }
+  assertion non dix_neuf_2019.assujetti
+  assertion non dix_neuf_2019.déclaration_obligatoire
+  définition dix_neuf_2020 égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2020-01-01| -- effectif: 19,0 -- seuil_vingt_franchi: faux }
+  assertion non dix_neuf_2020.assujetti
+  assertion dix_neuf_2020.déclaration_obligatoire
+  définition franchi_2022 égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2022-01-01| -- effectif: 22,0 -- seuil_vingt_franchi: vrai }
+  assertion franchi_2022.assujetti
+  définition avant égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2012-03-23| -- effectif: 30,0 -- seuil_vingt_franchi: vrai }
+  assertion non avant.applicable
+  assertion non avant.assujetti
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille contenu Texte
+  résultat le_jour contenu Texte
+
+champ d'application TestVersions:
+  définition veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2021-12-31| }).texte
+  assertion veille sous forme Travaill52121_2020_01_01
+  définition le_jour égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-01-01| }).texte
+  assertion le_jour sous forme Travaill52121_2022_01_01
+```

@@ -1,0 +1,127 @@
+> Module Travail_d1226_4
+> Usage de Travail_d1226_2
+
+## Code du travail, article D1226-4
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 1 : Absences pour maladie ou accident_
+
+**Cumul des indemnisations sur douze mois.** DuréesRestantes donne les jours
+encore indemnisables à 90 % et aux deux tiers pour une nouvelle absence,
+compte tenu des jours indemnisés pendant les douze mois antérieurs, pour que
+la durée totale ne dépasse pas celle des articles D. 1226-1 et D. 1226-2.
+Lecture retenue : les jours déjà indemnisés à 90 % s'imputent sur la
+première période, ceux indemnisés aux deux tiers sur la seconde. Rédaction
+du 1er mai 2008 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild12264_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DuréesRestantes:
+  entrée date_appréciation contenu date
+  entrée années_ancienneté contenu entier
+  # Jours indemnisés pendant les douze mois antérieurs, à 90 % et aux deux
+  # tiers.
+  entrée jours_déjà_à_90 contenu entier
+  entrée jours_déjà_aux_deux_tiers contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat durée_période contenu entier
+  résultat restant_à_90 contenu entier
+  résultat restant_aux_deux_tiers contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild12264_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018537764
+
+Pour le calcul des indemnités dues au titre d'une période de paie, il est tenu
+compte des indemnités déjà perçues par l'intéressé durant les douze mois
+antérieurs, de telle sorte que si plusieurs absences pour maladie ou accident
+ont été indemnisées au cours de ces douze mois, la durée totale
+d'indemnisation ne dépasse pas celle applicable en application des articles D.
+1226-1 et D. 1226-2.
+
+### Règles
+
+```catala
+champ d'application DuréesRestantes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition durée_période égal à
+    si non applicable alors 0
+    sinon (résultat de Travail_d1226_2.Durées avec {
+      -- date_appréciation: date_appréciation
+      -- années_ancienneté: années_ancienneté }).durée_période
+
+  # « la durée totale d'indemnisation ne dépasse pas celle applicable en
+  # application des articles D. 1226-1 et D. 1226-2 »
+  définition restant_à_90 égal à
+    Entier.max de 0, (durée_période - jours_déjà_à_90)
+  définition restant_aux_deux_tiers égal à
+    Entier.max de 0, (durée_période - jours_déjà_aux_deux_tiers)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRestant:
+  résultat neuf contenu DuréesRestantes
+  résultat entamé contenu DuréesRestantes
+  résultat épuisé contenu DuréesRestantes
+  résultat avant contenu DuréesRestantes
+
+champ d'application TestRestant:
+  définition neuf égal à résultat de DuréesRestantes avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 3
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0 }
+  assertion neuf.restant_à_90 = 30
+  assertion neuf.restant_aux_deux_tiers = 30
+  définition entamé égal à résultat de DuréesRestantes avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 11
+    -- jours_déjà_à_90: 20 -- jours_déjà_aux_deux_tiers: 0 }
+  assertion entamé.restant_à_90 = 30
+  assertion entamé.restant_aux_deux_tiers = 50
+  définition épuisé égal à résultat de DuréesRestantes avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 3
+    -- jours_déjà_à_90: 30 -- jours_déjà_aux_deux_tiers: 45 }
+  assertion épuisé.restant_à_90 = 0
+  assertion épuisé.restant_aux_deux_tiers = 0
+  définition avant égal à résultat de DuréesRestantes avec {
+    -- date_appréciation: |2008-04-30| -- années_ancienneté: 3
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0 }
+  assertion non avant.applicable
+  assertion avant.restant_à_90 = 0
+```

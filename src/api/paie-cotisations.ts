@@ -470,22 +470,22 @@ export function crdsContribution(input: { asOf: string; baseCents: number }): Da
 
 export type ForfaitSocialSum = 'supplementary_benefits' | 'profit_sharing' | 'incentive_bonus' | 'savings_plan_payment' | 'agreed_termination' | 'other'
 
-/** Whether a sum paid by the employer, excluded from contributions and subject to CSG, bears the forfait social, by its nature, the headcount and the obligation to set up participation (CSS art. L137-15). */
+/** Whether a sum paid by the employer, excluded from contributions and subject to CSG, bears the forfait social, by its nature, the headcount and the obligation to set up participation (from 2019; before, participation, intéressement and savings plan payments always bear it) (CSS art. L137-15, from 2016). */
 export function forfaitSocialLiability(input: { asOf: string; sum: ForfaitSocialSum; headcount: number; participationRequired: boolean }): Dated<{ liable: boolean }> {
   const asOf = day(input.asOf)
   const { texte } = ForfaitLiability.texteApplicable({ dateAppreciationIn: asOf })
   const N = ForfaitLiability.NatureSomme
   const nature = { supplementary_benefits: N.PrevoyanceComplementaire, profit_sharing: N.Participation, incentive_bonus: N.Interessement, savings_plan_payment: N.VersementPlanEpargne, agreed_termination: N.RuptureConventionnelle, other: N.AutreSomme }[input.sum]
-  const ids: Versions<ForfaitLiability.Texte> = { Securitesocialel13715_2019_01_01: 'LEGIARTI000037947840', Securitesocialel13715_2020_01_01: 'LEGIARTI000038610242', Securitesocialel13715_2022_01_01: 'LEGIARTI000044626648', Securitesocialel13715_2023_09_01: 'LEGIARTI000047452686' }
+  const ids: Versions<ForfaitLiability.Texte> = { Securitesocialel13715_2016_01_01: 'LEGIARTI000031843575', Securitesocialel13715_2018_09_01: 'LEGIARTI000037074849', Securitesocialel13715_2018_12_24: 'LEGIARTI000038037421', Securitesocialel13715_2019_01_01: 'LEGIARTI000037947840', Securitesocialel13715_2020_01_01: 'LEGIARTI000038610242', Securitesocialel13715_2022_01_01: 'LEGIARTI000044626648', Securitesocialel13715_2023_09_01: 'LEGIARTI000047452686' }
   return dated(input.asOf, texte, 'CSS, art. L137-15', ids, () => {
     const r = ForfaitLiability.assujettissementForfaitSocial({ dateAppreciationIn: asOf, natureIn: nature(null), effectifIn: whole(input.headcount, 'headcount'), obligationParticipationIn: input.participationRequired })
     return { liable: r.assujetti }
   })
 }
 
-export type ForfaitSocialCategory = 'standard' | 'supplementary_benefits' | 'cooperative_participation_reserve' | 'company_shares_matching' | 'company_shares_unilateral' | 'retirement_savings_sme'
+export type ForfaitSocialCategory = 'standard' | 'supplementary_benefits' | 'cooperative_participation_reserve' | 'company_shares_matching' | 'company_shares_unilateral' | 'retirement_savings_sme' | 'first_agreement_sme'
 
-/** Forfait social on a base: 20 %, 8 % (prévoyance, SCOP reserve), 10 % (employer's payments to buy the company's shares; unilateral payments from 31 December 2020) or 16 % (retirement savings invested in SMEs) (CSS art. L137-16). */
+/** Forfait social on a base: 20 %, 8 % (prévoyance, SCOP reserve; until 2018 also participation and intéressement of a company not bound to participation in the six years of a first agreement, category first_agreement_sme), 10 % (employer's payments to buy the company's shares, from 2019; unilateral payments from 31 December 2020) or 16 % (retirement savings invested in SMEs) (CSS art. L137-16, from 8 August 2015). */
 export function forfaitSocial(input: { asOf: string; category?: ForfaitSocialCategory; baseCents: number }): Dated<{ rateBp: number; contributionCents: number }> {
   const asOf = day(input.asOf)
   const { texte } = Forfait.texteApplicable({ dateAppreciationIn: asOf })
@@ -497,8 +497,9 @@ export function forfaitSocial(input: { asOf: string; category?: ForfaitSocialCat
     company_shares_matching: C.AbondementTitresEntreprise,
     company_shares_unilateral: C.VersementUnilateralTitresEntreprise,
     retirement_savings_sme: C.EpargneRetraiteTitresPme,
+    first_agreement_sme: C.PremierAccordParticipationInteressement,
   }[input.category ?? 'standard']
-  const ids: Versions<Forfait.Texte> = { Securitesocialel13716_2019_01_01: 'LEGIARTI000037947832', Securitesocialel13716_2019_10_01: 'LEGIARTI000038611100', Securitesocialel13716_2020_12_31: 'LEGIARTI000042915221', Securitesocialel13716_2022_01_01: 'LEGIARTI000044626637' }
+  const ids: Versions<Forfait.Texte> = { Securitesocialel13716_2015_08_08: 'LEGIARTI000031012057', Securitesocialel13716_2019_01_01: 'LEGIARTI000037947832', Securitesocialel13716_2019_10_01: 'LEGIARTI000038611100', Securitesocialel13716_2020_12_31: 'LEGIARTI000042915221', Securitesocialel13716_2022_01_01: 'LEGIARTI000044626637' }
   return dated(input.asOf, texte, 'CSS, art. L137-16', ids, () => {
     const r = Forfait.forfaitSocial({ dateAppreciationIn: asOf, categorieIn: category(null), assietteIn: money(input.baseCents, 'baseCents') })
     return { rateBp: bp(r.taux), contributionCents: cents(r.contribution) }

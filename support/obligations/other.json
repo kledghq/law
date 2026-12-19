@@ -327,9 +327,13 @@
       "issue": "large-companies",
       "frequency": "each year",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Above the size of Kledg's companies."
+        "status": "supported",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "c3sContribution, shown only above 19 M€ of the previous year's accounts 70: amount and 15 May deadline (c3s). The mapping of Kledg legal forms to the C3S forms is local (LAW-MISSING)."
       },
       "law": [
         "c3sContribution"
@@ -581,9 +585,13 @@
       "issue": "large-companies",
       "frequency": "each year: 3310-A of the April return (normal regime), or the CA12",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "annex3310A of @kledg/law computes line 47; Kledg does not call it and does not fill the 3310-A except for the vehicle taxes."
+        "status": "partial",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "printedAdvertisingTax on the 6236 expenses of the previous year with annex3310A line 47; not carried onto the CA3 automatically (the user types it in the off-books amounts); the return for expenses from 2024 is taken as the April VAT return or the CA12 (LAW-MISSING)."
       },
       "law": [
         "printedAdvertisingTax",
@@ -611,11 +619,13 @@
       "issue": "large-companies",
       "frequency": "each year, on the 3310-A of January (line 119) or the CA12",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [
-          "lib/corporate-tax/forms.ts"
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
         ],
-        "note": "The vehicle register computes the CO2 and pollutant taxes only; the fleet tax is listed as not computed (docs/impot-societes.md)."
+        "note": "fleetIncentiveTaxLiability and fleetIncentiveTax from the vehicle register at 100 vehicles or more, declared with the January vehicle taxes; vans, the low-carbon criterion and short leases are not read."
       },
       "law": [
         "fleetIncentiveTax",
@@ -687,9 +697,13 @@
       "issue": "non-residents",
       "frequency": "each month, 2787-SD by the 15th of the following month for the premiums paid",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg books insurance premiums (616) without the insurer's establishment."
+        "status": "partial",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "insurancePremiumTax on the 616 premiums from a supplier outside France, grouped by month on the 2787 due the 15th of the next month (deadline tsca-2787). General rate and no tax representative assumed until the insurer is recorded; a foreign insurer without an address or VAT number is missed."
       },
       "law": [
         "insurancePremiumTax"
@@ -1019,9 +1033,13 @@
       "frequency": "each exercice, with the return of results",
       "penalty": "750 € per wallet or non-fungible crypto-asset not declared, or 125 € per omission (1 500 € and 250 € above 50 000 € of value), capped at 10 000 € per return (CGI art. 1736, X)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg. Would need: a question at closing (wallets with foreign providers) and the 3916-bis data with the liasse."
+        "status": "supported",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "Taxes diverses page: a question per exercice; with accounts abroad, a 3916-bis item due with the return of results (cryptoAssetAccountsDeclaration) and the fine once that date passes (cryptoAssetAccountsFine); deadline 3916-bis; MCP get_other_taxes and save_other_tax_facts."
       },
       "law": [
         "cryptoAssetAccountsDeclaration",

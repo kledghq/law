@@ -1,0 +1,104 @@
+> Module Travail_r3261_1
+
+## Code du travail, article R3261-1
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre VI : Avantages divers ; Chapitre Ier : Frais de transport ; Section 1 Prise en charge des frais de transports publics dans la région Ile-de-france_
+
+**Prise en charge par l'employeur de la moitié des abonnements de transport
+public et de location de vélos.** PriseEnCharge donne la part minimale du
+coût des titres d'abonnement du salarié que l'employeur prend en charge pour
+ses trajets entre sa résidence habituelle et son lieu de travail (article L.
+3261-2) : 50 %. Le coût est une entrée, sur la base des tarifs de deuxième
+classe et du trajet le plus court (article R. 3261-3) ; le temps partiel est
+à l'article R. 3261-9. Lecture retenue : la prise en charge est au centime le
+plus proche. Rédaction du 1er janvier 2009 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr32611_2009_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PriseEnCharge:
+  entrée date_appréciation contenu date
+  # Coût des titres d'abonnement pour le salarié, sur la période.
+  entrée coût_titres contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat prise_en_charge contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Travailr32611_2009_01_01
+```
+
+### Version à compter du 2009-01-01 | LEGIARTI000020080272
+
+La prise en charge par l'employeur des titres d'abonnement, prévue à l'article
+L. 3261-2, est égale à 50 % du coût de ces titres pour le salarié.
+
+### Règles
+
+```catala
+champ d'application PriseEnCharge:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « est égale à 50 % du coût de ces titres pour le salarié »
+  définition taux égal à si applicable alors 50% sinon 0,0
+  définition prise_en_charge égal à coût_titres * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPriseEnCharge:
+  résultat navigo contenu PriseEnCharge
+  résultat impair contenu PriseEnCharge
+  résultat avant contenu PriseEnCharge
+  résultat grand contenu PriseEnCharge
+
+champ d'application TestPriseEnCharge:
+  définition navigo égal à résultat de PriseEnCharge avec {
+    -- date_appréciation: |2026-01-01| -- coût_titres: 88,80 € }
+  assertion navigo.prise_en_charge = 44,40 €
+  définition impair égal à résultat de PriseEnCharge avec {
+    -- date_appréciation: |2009-01-01| -- coût_titres: 75,25 € }
+  assertion impair.prise_en_charge = 37,63 €
+  définition avant égal à résultat de PriseEnCharge avec {
+    -- date_appréciation: |2008-12-31| -- coût_titres: 75 € }
+  assertion non avant.applicable
+  assertion avant.prise_en_charge = 0 €
+  # Au-delà de 2^31 centimes (titres d'un grand nombre de salariés).
+  définition grand égal à résultat de PriseEnCharge avec {
+    -- date_appréciation: |2026-01-01| -- coût_titres: 50 000 000 € }
+  assertion grand.prise_en_charge = 25 000 000 €
+```

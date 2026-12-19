@@ -2,9 +2,9 @@
 
 [Code du travail](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../README.md) › [Livre II : Salaire et avantages divers](../README.md)
 
-72 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+72 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre Ier : Frais de transport](chapitre_1/README.md): 25 articles
+- [Chapitre Ier : Frais de transport](chapitre_1/README.md): 25 articles, 3 in Catala
 - [Chapitre II : Titres-restaurant](chapitre_2/README.md): 47 articles

@@ -1,0 +1,321 @@
+> Module Securite_sociale_d911_2
+
+## Code de la sécurité sociale, article D911-2
+
+_Partie réglementaire - Décrets simples ; Livre IX : Dispositions relatives à la protection sociale complémentaire des salariés et aux institutions à caractère paritaire ; Titre I : Dispositions générales relatives à la protection sociale complémentaire des salariés ; Chapitre Ier : Détermination des garanties complémentaires des salariés_
+
+**Dispenses d'adhésion à la complémentaire santé collective que le salarié
+peut demander de plein droit.** Dispense dit si le salarié peut, à son
+initiative, se dispenser de l'adhésion à la couverture « frais de santé » de
+l'entreprise, quel que soit l'acte qui l'a mise en place : bénéficiaire de la
+complémentaire santé solidaire (article L. 861-3) ou, jusqu'au 31 octobre
+2019, de l'aide à l'acquisition d'une complémentaire santé (article L.
+863-1), tant qu'il en bénéficie (1°) ; salarié couvert par une assurance
+individuelle au moment de la mise en place des garanties ou de l'embauche,
+jusqu'à l'échéance de ce contrat (2°) ; salarié bénéficiant pour les mêmes
+risques d'une couverture au titre d'un autre emploi dans l'un des
+dispositifs des a) à e) du 3°.
+
+Lectures retenues : la situation du salarié est une entrée ; « tant qu'il en
+bénéficie » et « jusqu'à échéance du contrat individuel » sont une même
+entrée (la couverture invoquée court encore) ; l'employeur doit pouvoir
+produire la demande de dispense (dernier alinéa), ce qui n'est pas vérifié
+ici. Les dispenses des salariés en contrat court du III de l'article L.
+911-7 et celles que l'acte peut prévoir (article R. 242-1-6) sont ailleurs.
+Rédactions en vigueur depuis le 1er janvier 2016 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed9112_2016_01_01
+  -- Securitesocialed9112_2018_09_30
+  -- Securitesocialed9112_2019_11_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération MotifDispense:
+  # 1° : complémentaire santé solidaire (article L. 861-3).
+  -- ComplémentaireSantéSolidaire
+  # 1° jusqu'au 31 octobre 2019 : aide à l'acquisition d'une complémentaire
+  # santé (article L. 863-1).
+  -- AideAcquisitionComplémentaire
+  # 2° : assurance individuelle de frais de santé au moment de la mise en
+  # place des garanties ou de l'embauche.
+  -- AssuranceIndividuelle
+  # 3° : couverture pour les mêmes risques au titre d'un autre emploi (a à
+  # e).
+  -- CouvertureAutreEmploi
+  # Tout autre motif.
+  -- AutreMotif
+
+déclaration champ d'application Dispense:
+  entrée date_appréciation contenu date
+  entrée motif contenu MotifDispense
+  # La couverture, l'aide ou le contrat individuel invoqué court encore à la
+  # date d'appréciation.
+  entrée couverture_en_cours contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dispense_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Securitesocialed9112_2016_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-09-30|
+  conséquence égal à Securitesocialed9112_2018_09_30
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-11-01|
+  conséquence égal à Securitesocialed9112_2019_11_01
+```
+
+### Version du 2016-01-01 au 2018-09-30 | LEGIARTI000031813720
+
+Sans préjudice des dispositions du deuxième alinéa du III de l'article L.
+911-7, peuvent se dispenser, à leur initiative, de l'obligation d'adhésion à
+la couverture en matière de remboursement complémentaire de frais occasionnés
+par une maladie, une maternité ou un accident mise en place dans leur
+entreprise :
+
+1° Les salariés bénéficiaires d'une couverture complémentaire en application
+de l'article L. 861-3 ou d'une aide à l'acquisition d'une complémentaire santé
+en application de l'article L. 863-1. La dispense ne peut jouer que jusqu'à la
+date à laquelle les salariés cessent de bénéficier de cette couverture ou de
+cette aide ;
+
+2° Les salariés couverts par une assurance individuelle de frais de santé au
+moment de la mise en place des garanties ou de l'embauche si elle est
+postérieure. La dispense ne peut jouer que jusqu'à échéance du contrat
+individuel ;
+
+3° Les salariés qui bénéficient, pour les mêmes risques, y compris en tant
+qu'ayants droit, de prestations servies au titre d'un autre emploi en tant que
+bénéficiaire de l'un ou l'autre des dispositifs suivants :
+
+a) Dispositif de garanties remplissant les conditions mentionnées au sixième
+alinéa de l'article L. 242-1 ;
+
+b) Dispositif de garanties prévu par le décret n° 2007-1373 du 19 septembre
+2007 relatif à la participation de l'Etat et de ses établissements publics au
+financement de la protection sociale complémentaire de leurs personnels ou par
+le décret n° 2011-1474 du 8 novembre 2011 relatif à la participation des
+collectivités territoriales et de leurs établissements publics au financement
+de la protection sociale complémentaire de leurs agents ;
+
+c) Contrats d'assurance de groupe issus de la loi n° 94-126 du 11 février 1994
+relative à l'initiative et à l'entreprise individuelle ;
+
+d) Régime local d'assurance maladie du Haut-Rhin, du Bas-Rhin et de la
+Moselle, en application des articles D. 325-6 et D. 325-7 du code de la
+sécurité sociale ;
+
+e) Régime complémentaire d'assurance maladie des industries électriques et
+gazières en application du décret n° 46-1541 du 22 juin 1946.
+
+Dans tous les cas, l'employeur doit être en mesure de produire la demande de
+dispense des salariés concernés.
+
+### Version du 2018-09-30 au 2019-11-01 | LEGIARTI000037456485
+
+Sans préjudice des dispositions du deuxième alinéa du III de l'article L.
+911-7, peuvent se dispenser, à leur initiative, de l'obligation d'adhésion à
+la couverture en matière de remboursement complémentaire de frais occasionnés
+par une maladie, une maternité ou un accident mise en place dans leur
+entreprise :
+
+1° Les salariés bénéficiaires d'une couverture complémentaire en application
+de l'article L. 861-3 ou d'une aide à l'acquisition d'une complémentaire santé
+en application de l'article L. 863-1. La dispense ne peut jouer que jusqu'à la
+date à laquelle les salariés cessent de bénéficier de cette couverture ou de
+cette aide ;
+
+2° Les salariés couverts par une assurance individuelle de frais de santé au
+moment de la mise en place des garanties ou de l'embauche si elle est
+postérieure. La dispense ne peut jouer que jusqu'à échéance du contrat
+individuel ;
+
+3° Les salariés qui bénéficient, pour les mêmes risques, y compris en tant
+qu'ayants droit, de prestations servies au titre d'un autre emploi en tant que
+bénéficiaire de l'un ou l'autre des dispositifs suivants :
+
+a) Dispositif de garanties remplissant les conditions mentionnées au 4° du II
+de l'article L. 242-1 ;
+
+b) Dispositif de garanties prévu par le décret n° 2007-1373 du 19 septembre
+2007 relatif à la participation de l'Etat et de ses établissements publics au
+financement de la protection sociale complémentaire de leurs personnels ou par
+le décret n° 2011-1474 du 8 novembre 2011 relatif à la participation des
+collectivités territoriales et de leurs établissements publics au financement
+de la protection sociale complémentaire de leurs agents ;
+
+c) Contrats d'assurance de groupe issus de la loi n° 94-126 du 11 février 1994
+relative à l'initiative et à l'entreprise individuelle ;
+
+d) Régime local d'assurance maladie du Haut-Rhin, du Bas-Rhin et de la
+Moselle, en application des articles D. 325-6 et D. 325-7 du code de la
+sécurité sociale ;
+
+e) Régime complémentaire d'assurance maladie des industries électriques et
+gazières en application du décret n° 46-1541 du 22 juin 1946.
+
+Dans tous les cas, l'employeur doit être en mesure de produire la demande de
+dispense des salariés concernés.
+
+### Version à compter du 2019-11-01 | LEGIARTI000038682723
+
+Sans préjudice des dispositions du deuxième alinéa du III de l'article L.
+911-7, peuvent se dispenser, à leur initiative, de l'obligation d'adhésion à
+la couverture en matière de remboursement complémentaire de frais occasionnés
+par une maladie, une maternité ou un accident mise en place dans leur
+entreprise :
+
+1° Les salariés bénéficiaires d'une couverture complémentaire en application
+de l'article L. 861-3 . La dispense ne peut jouer que jusqu'à la date à
+laquelle les salariés cessent de bénéficier de cette couverture ou de cette
+aide ;
+
+2° Les salariés couverts par une assurance individuelle de frais de santé au
+moment de la mise en place des garanties ou de l'embauche si elle est
+postérieure. La dispense ne peut jouer que jusqu'à échéance du contrat
+individuel ;
+
+3° Les salariés qui bénéficient, pour les mêmes risques, y compris en tant
+qu'ayants droit, de prestations servies au titre d'un autre emploi en tant que
+bénéficiaire de l'un ou l'autre des dispositifs suivants :
+
+a) Dispositif de garanties remplissant les conditions mentionnées au 4° du II
+de l'article L. 242-1 ;
+
+b) Dispositif de garanties prévu par le décret n° 2007-1373 du 19 septembre
+2007 relatif à la participation de l'Etat et de ses établissements publics au
+financement de la protection sociale complémentaire de leurs personnels ou par
+le décret n° 2011-1474 du 8 novembre 2011 relatif à la participation des
+collectivités territoriales et de leurs établissements publics au financement
+de la protection sociale complémentaire de leurs agents ;
+
+c) Contrats d'assurance de groupe issus de la loi n° 94-126 du 11 février 1994
+relative à l'initiative et à l'entreprise individuelle ;
+
+d) Régime local d'assurance maladie du Haut-Rhin, du Bas-Rhin et de la
+Moselle, en application des articles D. 325-6 et D. 325-7 du code de la
+sécurité sociale ;
+
+e) Régime complémentaire d'assurance maladie des industries électriques et
+gazières en application du décret n° 46-1541 du 22 juin 1946.
+
+Dans tous les cas, l'employeur doit être en mesure de produire la demande de
+dispense des salariés concernés.
+
+### Règles
+
+```catala
+champ d'application Dispense:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition dispense_possible égal à
+    applicable et couverture_en_cours et
+    (selon motif sous forme
+     -- ComplémentaireSantéSolidaire: vrai
+     # « ou d'une aide à l'acquisition d'une complémentaire santé en
+     # application de l'article L. 863-1 », retiré le 1er novembre 2019.
+     -- AideAcquisitionComplémentaire:
+       non (texte sous forme Securitesocialed9112_2019_11_01)
+     -- AssuranceIndividuelle: vrai
+     -- CouvertureAutreEmploi: vrai
+     -- AutreMotif: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDispense:
+  résultat css contenu Dispense
+  résultat css_fini contenu Dispense
+  résultat acs_octobre_2019 contenu Dispense
+  résultat acs_novembre_2019 contenu Dispense
+  résultat individuelle contenu Dispense
+  résultat autre_emploi contenu Dispense
+  résultat autre contenu Dispense
+  résultat avant contenu Dispense
+
+champ d'application TestDispense:
+  définition css égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-01-01| -- motif: ComplémentaireSantéSolidaire
+    -- couverture_en_cours: vrai }
+  assertion css.dispense_possible
+  définition css_fini égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-01-01| -- motif: ComplémentaireSantéSolidaire
+    -- couverture_en_cours: faux }
+  assertion non css_fini.dispense_possible
+  définition acs_octobre_2019 égal à résultat de Dispense avec {
+    -- date_appréciation: |2019-10-31| -- motif: AideAcquisitionComplémentaire
+    -- couverture_en_cours: vrai }
+  assertion acs_octobre_2019.dispense_possible
+  définition acs_novembre_2019 égal à résultat de Dispense avec {
+    -- date_appréciation: |2019-11-01| -- motif: AideAcquisitionComplémentaire
+    -- couverture_en_cours: vrai }
+  assertion non acs_novembre_2019.dispense_possible
+  définition individuelle égal à résultat de Dispense avec {
+    -- date_appréciation: |2018-09-30| -- motif: AssuranceIndividuelle
+    -- couverture_en_cours: vrai }
+  assertion individuelle.dispense_possible
+  définition autre_emploi égal à résultat de Dispense avec {
+    -- date_appréciation: |2016-01-01| -- motif: CouvertureAutreEmploi
+    -- couverture_en_cours: vrai }
+  assertion autre_emploi.dispense_possible
+  définition autre égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-01-01| -- motif: AutreMotif
+    -- couverture_en_cours: vrai }
+  assertion non autre.dispense_possible
+  définition avant égal à résultat de Dispense avec {
+    -- date_appréciation: |2015-12-31| -- motif: ComplémentaireSantéSolidaire
+    -- couverture_en_cours: vrai }
+  assertion non avant.applicable
+  assertion non avant.dispense_possible
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille contenu Texte
+  résultat le_jour contenu Texte
+
+champ d'application TestVersions:
+  définition veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-09-29| }).texte
+  assertion veille sous forme Securitesocialed9112_2016_01_01
+  définition le_jour égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-09-30| }).texte
+  assertion le_jour sous forme Securitesocialed9112_2018_09_30
+```

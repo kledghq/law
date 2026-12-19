@@ -1,0 +1,352 @@
+> Module Travail_d4163_2
+
+## Code du travail, article D4163-2
+
+_Partie réglementaire ; Quatrième partie : Santé et sécurité au travail ; Livre Ier : Dispositions générales ; Titre VI : Dispositions particulières à certains facteurs de risques professionnels et à la pénibilité ; Chapitre III : Accords en faveur de la prévention de la pénibilité ; Section 1 : Dispositions générales_
+
+**Seuils d'exposition aux facteurs de risques professionnels à déclarer pour
+le compte professionnel de prévention.** Exposition dit, pour un travailleur
+et une année, quels facteurs de risques dépassent les seuils de l'article
+(après mesures de protection collective et individuelle, article L.
+4163-1) et donc s'il faut les déclarer : activités en milieu hyperbare (au
+moins 1 200 hectopascals, 60 interventions ou travaux par an) ; températures
+extrêmes (au plus 5 °C ou au moins 30 °C, 900 heures par an) ; bruit (au
+moins 81 dB(A) sur huit heures, 600 heures par an, ou pression de crête d'au
+moins 135 dB(C), 120 fois par an) ; travail de nuit (une heure entre minuit
+et 5 heures, 120 nuits par an, 100 depuis le 1er septembre 2023) ; équipes
+successives alternantes (50 nuits par an, 30 depuis le 1er septembre 2023) ;
+travail répétitif (900 heures par an).
+
+Lectures retenues : les durées et nombres annuels, déjà réduits à ceux qui
+atteignent l'intensité minimale de chaque ligne, sont des entrées ; la durée
+minimale est atteinte à égalité (« au moins », « par an »). Rédactions en
+vigueur depuis le 1er janvier 2019 (avant, l'article portait sur l'accord de
+prévention de la pénibilité et les seuils étaient ailleurs, non écrits) ;
+avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild41632_2019_01_01
+  -- Travaild41632_2023_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exposition:
+  entrée date_appréciation contenu date
+  # Interventions ou travaux à au moins 1 200 hectopascals dans l'année.
+  entrée interventions_hyperbares contenu entier
+  # Heures à au plus 5 °C ou au moins 30 °C dans l'année.
+  entrée heures_températures_extrêmes contenu décimal
+  # Heures à au moins 81 dB(A) sur huit heures dans l'année.
+  entrée heures_bruit contenu décimal
+  # Expositions à une pression de crête d'au moins 135 dB(C) dans l'année.
+  entrée crêtes_bruit contenu entier
+  # Nuits avec au moins une heure de travail entre minuit et 5 heures.
+  entrée nuits_travail_de_nuit contenu entier
+  # Nuits en équipes successives alternantes avec au moins une heure entre
+  # minuit et 5 heures.
+  entrée nuits_équipes_alternantes contenu entier
+  # Heures de travail répétitif à la cadence de la ligne c du 2°.
+  entrée heures_travail_répétitif contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat hyperbare contenu booléen
+  résultat températures contenu booléen
+  résultat bruit contenu booléen
+  résultat travail_de_nuit contenu booléen
+  résultat équipes_alternantes contenu booléen
+  résultat travail_répétitif contenu booléen
+  résultat à_déclarer contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaild41632_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-09-01|
+  conséquence égal à Travaild41632_2023_09_01
+```
+
+### Version du 2019-01-01 au 2023-09-01 | LEGIARTI000036410046
+
+Les seuils associés aux facteurs de risques professionnels mentionnés au I de
+l'article L. 4163-1 sont ainsi fixés :
+
+1° Au titre de l'environnement physique agressif :
+
+FACTEUR DE RISQUES PROFESSIONNELS
+
+SEUIL
+
+Action ou situation
+
+Intensité minimale
+
+Durée minimale
+
+a) Activités exercées en milieu hyperbare définies à l'article R. 4461-1
+
+Interventions ou travaux
+
+1 200 hectopascals
+
+60 interventions
+
+ou travaux par an
+
+b) Températures extrêmes
+
+Température inférieure ou égale à 5 degrés Celsius ou au moins égale à 30
+degrés Celsius
+
+900 heures par an
+
+c) Bruit mentionné à l'article R. 4431-1
+
+Niveau d'exposition au bruit rapporté à une période de référence de huit
+heures d'au moins 81 décibels (A)
+
+600 heures par an
+
+Exposition à un niveau de pression acoustique de crête au moins égal à 135
+décibels (C)
+
+120 fois par an
+
+2° Au titre de certains rythmes de travail :
+
+FACTEUR DE RISQUES PROFESSIONNELS
+
+SEUIL
+
+Action ou situation
+
+Intensité minimale
+
+Durée minimale
+
+a) Travail de nuit dans les conditions fixées aux articles L. 3122-2 à L.
+3122-5
+
+Une heure de travail entre 24 heures et 5 heures
+
+120 nuits par an
+
+b) Travail en équipes successives alternantes
+
+Travail en équipes successives alternantes impliquant au minimum une heure de
+travail entre 24 heures et 5 heures
+
+50 nuits par an
+
+c) Travail répétitif caractérisé par la réalisation de travaux impliquant
+l'exécution de mouvements répétés, sollicitant tout ou partie du membre
+supérieur, à une fréquence élevée et sous cadence contrainte
+
+Temps de cycle inférieur ou égal à 30 secondes : 15 actions techniques ou plus
+
+900 heures par an
+
+Temps de cycle supérieur à 30 secondes, temps de cycle variable ou absence de
+temps de cycle : 30 actions techniques ou plus par minute
+
+### Version à compter du 2023-09-01 | LEGIARTI000047962458
+
+Les seuils associés aux facteurs de risques professionnels mentionnés au I de
+l'article L. 4163-1 sont ainsi fixés :
+
+1° Au titre de l'environnement physique agressif :
+
+FACTEUR DE RISQUES PROFESSIONNELS
+
+SEUIL
+
+Action ou situation
+
+Intensité minimale
+
+Durée minimale
+
+a) Activités exercées en milieu hyperbare définies à l'article R. 4461-1
+
+Interventions ou travaux
+
+1 200 hectopascals
+
+60 interventions
+
+ou travaux par an
+
+b) Températures extrêmes
+
+Température inférieure ou égale à 5 degrés Celsius ou au moins égale à 30
+degrés Celsius
+
+900 heures par an
+
+c) Bruit mentionné à l'article R. 4431-1
+
+Niveau d'exposition au bruit rapporté à une période de référence de huit
+heures d'au moins 81 décibels (A)
+
+600 heures par an
+
+Exposition à un niveau de pression acoustique de crête au moins égal à 135
+décibels (C)
+
+120 fois par an
+
+2° Au titre de certains rythmes de travail :
+
+FACTEUR DE RISQUES PROFESSIONNELS
+
+SEUIL
+
+Action ou situation
+
+Intensité minimale
+
+Durée minimale
+
+a) Travail de nuit dans les conditions fixées aux articles L. 3122-2 à L.
+3122-5
+
+Une heure de travail entre 24 heures et 5 heures
+
+100 nuits par an
+
+b) Travail en équipes successives alternantes
+
+Travail en équipes successives alternantes impliquant au minimum une heure de
+travail entre 24 heures et 5 heures
+
+30 nuits par an
+
+c) Travail répétitif caractérisé par la réalisation de travaux impliquant
+l'exécution de mouvements répétés, sollicitant tout ou partie du membre
+supérieur, à une fréquence élevée et sous cadence contrainte
+
+Temps de cycle inférieur ou égal à 30 secondes : 15 actions techniques ou plus
+
+900 heures par an
+
+Temps de cycle supérieur à 30 secondes, temps de cycle variable ou absence de
+temps de cycle : 30 actions techniques ou plus par minute
+
+### Règles
+
+```catala
+champ d'application Exposition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 1°, a) « 60 interventions ou travaux par an »
+  définition hyperbare égal à applicable et interventions_hyperbares >= 60
+  # 1°, b) « 900 heures par an »
+  définition températures égal à
+    applicable et heures_températures_extrêmes >= 900,0
+  # 1°, c) « 600 heures par an » ; « 120 fois par an »
+  définition bruit égal à
+    applicable et (heures_bruit >= 600,0 ou crêtes_bruit >= 120)
+  # 2°, a) « 120 nuits par an », puis « 100 nuits par an »
+  définition travail_de_nuit égal à
+    applicable et
+    (si texte sous forme Travaild41632_2023_09_01
+     alors nuits_travail_de_nuit >= 100
+     sinon nuits_travail_de_nuit >= 120)
+  # 2°, b) « 50 nuits par an », puis « 30 nuits par an »
+  définition équipes_alternantes égal à
+    applicable et
+    (si texte sous forme Travaild41632_2023_09_01
+     alors nuits_équipes_alternantes >= 30
+     sinon nuits_équipes_alternantes >= 50)
+  # 2°, c) « 900 heures par an »
+  définition travail_répétitif égal à
+    applicable et heures_travail_répétitif >= 900,0
+
+  définition à_déclarer égal à
+    hyperbare ou températures ou bruit ou travail_de_nuit
+    ou équipes_alternantes ou travail_répétitif
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExposition:
+  résultat nuit_100_2023 contenu Exposition
+  résultat nuit_100_2022 contenu Exposition
+  résultat équipes_30 contenu Exposition
+  résultat bruit_crêtes contenu Exposition
+  résultat aucun contenu Exposition
+  résultat avant contenu Exposition
+
+champ d'application TestExposition:
+  définition nuit_100_2023 égal à résultat de Exposition avec {
+    -- date_appréciation: |2023-09-01| -- interventions_hyperbares: 0
+    -- heures_températures_extrêmes: 0,0 -- heures_bruit: 0,0 -- crêtes_bruit: 0
+    -- nuits_travail_de_nuit: 100 -- nuits_équipes_alternantes: 0
+    -- heures_travail_répétitif: 0,0 }
+  assertion nuit_100_2023.travail_de_nuit
+  assertion nuit_100_2023.à_déclarer
+  définition nuit_100_2022 égal à résultat de Exposition avec {
+    -- date_appréciation: |2023-08-31| -- interventions_hyperbares: 0
+    -- heures_températures_extrêmes: 0,0 -- heures_bruit: 0,0 -- crêtes_bruit: 0
+    -- nuits_travail_de_nuit: 119 -- nuits_équipes_alternantes: 49
+    -- heures_travail_répétitif: 0,0 }
+  assertion non nuit_100_2022.à_déclarer
+  définition équipes_30 égal à résultat de Exposition avec {
+    -- date_appréciation: |2026-12-31| -- interventions_hyperbares: 59
+    -- heures_températures_extrêmes: 899,5 -- heures_bruit: 599,0 -- crêtes_bruit: 119
+    -- nuits_travail_de_nuit: 99 -- nuits_équipes_alternantes: 30
+    -- heures_travail_répétitif: 899,0 }
+  assertion équipes_30.équipes_alternantes
+  assertion non équipes_30.bruit
+  assertion non équipes_30.hyperbare
+  définition bruit_crêtes égal à résultat de Exposition avec {
+    -- date_appréciation: |2019-01-01| -- interventions_hyperbares: 0
+    -- heures_températures_extrêmes: 0,0 -- heures_bruit: 0,0 -- crêtes_bruit: 120
+    -- nuits_travail_de_nuit: 0 -- nuits_équipes_alternantes: 0
+    -- heures_travail_répétitif: 0,0 }
+  assertion bruit_crêtes.bruit
+  définition aucun égal à résultat de Exposition avec {
+    -- date_appréciation: |2026-12-31| -- interventions_hyperbares: 0
+    -- heures_températures_extrêmes: 0,0 -- heures_bruit: 0,0 -- crêtes_bruit: 0
+    -- nuits_travail_de_nuit: 0 -- nuits_équipes_alternantes: 0
+    -- heures_travail_répétitif: 0,0 }
+  assertion non aucun.à_déclarer
+  définition avant égal à résultat de Exposition avec {
+    -- date_appréciation: |2018-12-31| -- interventions_hyperbares: 100
+    -- heures_températures_extrêmes: 0,0 -- heures_bruit: 0,0 -- crêtes_bruit: 0
+    -- nuits_travail_de_nuit: 0 -- nuits_équipes_alternantes: 0
+    -- heures_travail_répétitif: 0,0 }
+  assertion non avant.applicable
+  assertion non avant.à_déclarer
+```

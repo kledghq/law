@@ -2,9 +2,9 @@
 
 [Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Cinquième partie : L'emploi](../../../README.md) › [Livre II : Dispositions applicables à certaines catégories de travailleurs](../../README.md) › [Titre Ier : Travailleurs handicapés](../README.md)
 
-30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles, 7 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Section 1 : Obligation d'emploi](section_1/README.md): 13 articles
-- [Section 2 : Modalités de mise en œuvre de l'obligation](section_2/README.md): 17 articles
+- [Section 1 : Obligation d'emploi](section_1/README.md): 13 articles, 2 in Catala
+- [Section 2 : Modalités de mise en œuvre de l'obligation](section_2/README.md): 17 articles, 5 in Catala

@@ -2,11 +2,11 @@
 
 [Code de la construction et de l'habitation](../../README.md) › [Partie législative](../README.md)
 
-238 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+238 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre Ier : Mesures tendant à favoriser la construction d'habitations.](titre_1/README.md): 93 articles
+- [Titre Ier : Mesures tendant à favoriser la construction d'habitations.](titre_1/README.md): 93 articles, 3 in Catala
 - [Titre préliminaire : Dispositions générales relatives aux politiques de l'habitat.](titre_preliminaire/README.md): 53 articles
 - [Titre II : Amélioration de l'habitat.](titre_2/README.md): 21 articles
 - [Titre IV : Reversement de l'aide de l'Etat.](titre_4/README.md): 23 articles

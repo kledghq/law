@@ -327,9 +327,13 @@
       "issue": "consumer-sales",
       "frequency": "each year, declaration and payment by 15 June",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "No deadline, surface or retail turnover in Kledg."
+        "status": "supported",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "A retail shop option on a premises (sales area, retail turnover); tascom gives the tax and the 3350-SD before 15 June (deadline tascom). Without a typed turnover, the 707 sales of the previous year are used for a single shop and marked estimated."
       },
       "law": [
         "tascom"
@@ -496,9 +500,13 @@
       "frequency": "event-driven",
       "penalty": "10 % or 40 % for a late declaration, 80 % for works without authorisation (CGI art. 1728, 1)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg."
+        "status": "partial",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "A permit per recorded works; developmentTax gives the value per m², the base, the archaeology tax and the 90-day declaration (deadline taxe-amenagement). The law package gives no tax amount: base times the voted rates is left to the user."
       },
       "law": [
         "developmentTax"
@@ -525,9 +533,13 @@
       "frequency": "each year, on the avis",
       "penalty": "late payment: 10 % (CGI art. 1730)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg."
+        "status": "supported",
+        "where": [
+          "lib/other-taxes/rules.ts",
+          "lib/premises/rules.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "A commercial premises without activity option on an owned premises; commercialWastelandTax gives the rate and the amount from the rental value (deadline taxe-friches)."
       },
       "law": [
         "commercialWastelandTax"
