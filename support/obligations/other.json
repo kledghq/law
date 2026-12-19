@@ -315,6 +315,11 @@
         "CSS art. L137-30",
         "CSS art. L137-32"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "sociétés anonymes, SAS, SARL, sociétés en commandite and the other entities of the article, with a turnover of 19 million euros or more",
       "cases": [
         "large-company"
@@ -326,7 +331,9 @@
         "where": [],
         "note": "Above the size of Kledg's companies."
       },
-      "law": [],
+      "law": [
+        "c3sContribution"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
@@ -562,6 +569,11 @@
       "source": [
         "CIBS art. L454-29"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if its turnover exceeds 763 000 € and it pays for printed advertising (prospectuses, catalogues, free newspapers) distributed in France",
       "cases": [
         "large-company"
@@ -574,6 +586,7 @@
         "note": "annex3310A of @kledg/law computes line 47; Kledg does not call it and does not fill the 3310-A except for the vehicle taxes."
       },
       "law": [
+        "printedAdvertisingTax",
         "annex3310A"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
@@ -586,6 +599,11 @@
         "CIBS art. L421-94, 1° bis",
         "CIBS art. L421-132-4"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if it uses a fleet of at least 100 light vehicles (cars and vans) and the share of low-emission vehicles it acquired in the year is below the target",
       "cases": [
         "large-company"
@@ -599,7 +617,11 @@
         ],
         "note": "The vehicle register computes the CO2 and pollutant taxes only; the fleet tax is listed as not computed (docs/impot-societes.md)."
       },
-      "law": [],
+      "law": [
+        "fleetIncentiveTax",
+        "fleetIncentiveTaxLiability",
+        "annex3310A"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
@@ -653,6 +675,11 @@
         "CGI art. 1004",
         "CGI art. 1708"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if it insures risks located in France with an insurer established abroad that collects no TSCA in France",
       "cases": [
         "non-resident-payments"
@@ -664,7 +691,9 @@
         "where": [],
         "note": "Kledg books insurance premiums (616) without the insurer's establishment."
       },
-      "law": [],
+      "law": [
+        "insurancePremiumTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
     {
@@ -867,9 +896,14 @@
       "frequency": "each return filed late, as soon as the delay is known",
       "penalty": "10 % of the duties, 40 % when not filed within 30 days of a mise en demeure, 80 % for a hidden activity (CGI art. 1728); interest of 0,20 % a month (CGI art. 1727); taxation d'office after the notice, at once for VAT (LPF art. L66 to L68); 150 € for other documents (CGI art. 1729 B)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg marks a deadline as overdue (lib/declarations/status.ts) without the risk: lateFilingSurcharge, officialAssessment and lateInterest give the surcharge stage, the notice deadline and the taxation d'office."
+        "status": "partial",
+        "where": [
+          "lib/late-obligations/assess.ts",
+          "lib/late-obligations/law.ts",
+          "components/features/late-obligations/late-obligations-view.tsx",
+          "lib/mcp/late-obligation-tools.ts"
+        ],
+        "note": "lib/late-obligations/assess.ts: lateFilingSurcharge in riskLinesAt, procedureOf and actionsOf, officialAssessment in procedureOf; the page Obligations en retard, the MCP tool list_late_obligations and the regularisation letters show the surcharge, its stage and the day the next stage starts. Not computed (shown as such): taxation d'office for the CVAE, CFE, withholding and vehicle-tax returns, which L66 does not name."
       },
       "law": [
         "lateFilingSurcharge",
@@ -901,9 +935,14 @@
       "frequency": "each payment made late",
       "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 10 % for roll taxes such as the CFE (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg records the payment of a declaration but computes no surcharge: latePaymentSurcharge (CGI 1731), rollTaxLatePayment (CGI 1730) and lateInterest give them; penaltyRemission says what the SIE can remit or settle."
+        "status": "partial",
+        "where": [
+          "lib/late-obligations/assess.ts",
+          "lib/late-obligations/law.ts",
+          "components/features/late-obligations/late-obligations-view.tsx",
+          "lib/mcp/late-obligation-tools.ts"
+        ],
+        "note": "lib/late-obligations/assess.ts: latePaymentSurcharge and lateInterest in riskLinesAt, penaltyRemission in remissionOf, directorTaxLiability in exposureOf. Missing: the CFE late payment (CGI 1731 via 1731 B), which the law package sends to the roll taxes of 1730 (GAPS)."
       },
       "law": [
         "latePaymentSurcharge",
@@ -940,9 +979,14 @@
       "frequency": "each error found, before the end of the reassessment limit (usually 31 December of the third year)",
       "penalty": "interest of 0,20 % a month (CGI art. 1727), 40 % or 80 % surcharge for a deliberate failure, an abuse of law or fraud (CGI art. 1729); tax fraud above the thresholds of CGI art. 1741",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg has no corrective return flow: lateInterest (spontaneous-return, audit-regularisation), inaccuracySurcharge, rightToError, reassessmentLimit and claimDeadline give the reduction, the surcharge, the limit to correct and the delay to claim."
+        "status": "partial",
+        "where": [
+          "lib/late-obligations/assess.ts",
+          "lib/late-obligations/law.ts",
+          "components/features/late-obligations/late-obligations-view.tsx",
+          "lib/mcp/late-obligation-tools.ts"
+        ],
+        "note": "lib/late-obligations/assess.ts: inaccuracySurcharge, rightToError and claimDeadline in actionsOf, reassessmentLimit in procedureOf, taxFraudOffence in exposureOf (information only). Kledg has no corrective-return flow, so the action shows the rates and the right to error, not amounts; the CFE claim deadline (LPF R*196-2) is not given by the law package."
       },
       "law": [
         "lateInterest",
@@ -961,6 +1005,11 @@
         "CGI art. 1649 bis C",
         "CGI art. 1736, X"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "every legal entity established in France since the version of 31 December 2023 (no longer only non-commercial companies); with the 2065 of each exercice in which such a wallet existed",
       "cases": [
         "crypto-assets"
@@ -972,7 +1021,10 @@
         "where": [],
         "note": "Not in Kledg. Would need: a question at closing (wallets with foreign providers) and the 3916-bis data with the liasse."
       },
-      "law": []
+      "law": [
+        "cryptoAssetAccountsDeclaration",
+        "cryptoAssetAccountsFine"
+      ]
     },
     {
       "id": "OTH-182A-BIS",

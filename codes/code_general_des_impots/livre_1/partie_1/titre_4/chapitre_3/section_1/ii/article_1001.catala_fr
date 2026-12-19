@@ -1,0 +1,1180 @@
+> Module Cgi_1001
+
+## Code général des impôts, article 1001
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre III : Autres droits et taxes ; Section I : Taxe sur les conventions d'assurances ; II : Tarif_
+
+**Taxe spéciale sur les conventions d'assurances : tarif.** Le champ Tarif
+donne le taux de la taxe pour une catégorie de contrat, et la taxe sur les
+sommes stipulées au profit de l'assureur :
+
+- incendie : 7 % (risques agricoles), 24 % (caisses départementales), 30 %
+  (autres) ; taux réduits pour les bâtiments administratifs des collectivités
+  (7 %) et, jusqu'au 15 février 2025, pour les biens affectés de façon
+  permanente et exclusive à une activité industrielle, commerciale,
+  artisanale ou agricole (7 %) ; à compter du 16 février 2025, pour les biens
+  affectés de façon permanente et exclusive à un usage professionnel autre
+  qu'agricole (12 %) ;
+- pertes d'exploitation consécutives à l'incendie : jusqu'au 15 février
+  2025, 7 % dans le cadre d'une activité industrielle, commerciale,
+  artisanale ou agricole ; ensuite 7 % (activité agricole) et 12 % (autres
+  activités professionnelles) ;
+- bateaux de sport ou de plaisance 19 % ; véhicules terrestres à moteur hors
+  assurance obligatoire 18 % ; protection juridique 13,4 % ; assurance
+  obligatoire des véhicules : 15 % (utilitaires de plus de 3,5 tonnes et
+  véhicules utilitaires agricoles), 33 % (autres) ; toutes autres assurances
+  9 %.
+
+Les tarifs sont réduits de moitié pour les risques situés à Mayotte.
+Lectures retenues : la date d'appréciation est l'échéance de la prime ; la
+catégorie est donnée en entrée ; jusqu'au 15 février 2025, les pertes
+d'exploitation d'une autre activité professionnelle (libérale) relèvent des
+« autres assurances » (9 %), et l'incendie de ses biens du taux de 30 % ; la
+taxe est arrondie au centime. Les rédactions de 2019 à 2023 n'ont changé que
+les renvois du 5° quater, celles du 31 décembre 2025 et suivantes que la
+numérotation (I et II). La répartition du produit n'est pas écrite. Avant
+2015, aucune règle (rédactions tenues à compter de celle en vigueur le 1er
+janvier 2018).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1001_2015_01_01
+  -- Cgi1001_2019_01_01
+  -- Cgi1001_2020_01_01
+  -- Cgi1001_2021_01_01
+  -- Cgi1001_2023_12_31
+  -- Cgi1001_2025_02_16
+  -- Cgi1001_2025_12_31
+  -- Cgi1001_2026_01_01
+  -- Cgi1001_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Catégorie:
+  -- IncendieRisquesAgricoles
+  -- IncendieCaissesDépartementales
+  -- IncendieBâtimentsAdministratifs
+  # Biens affectés de façon permanente et exclusive à une activité
+  # industrielle, commerciale ou artisanale.
+  -- IncendieBiensIndustrielsCommerciauxArtisanaux
+  # Biens affectés de façon permanente et exclusive à un autre usage
+  # professionnel non agricole.
+  -- IncendieBiensAutresUsagesProfessionnels
+  -- IncendieAutres
+  -- PertesExploitationAgricoles
+  -- PertesExploitationIndustriellesCommercialesArtisanales
+  -- PertesExploitationAutresActivitésProfessionnelles
+  -- NavigationPlaisance
+  -- VéhiculesHorsAssuranceObligatoire
+  -- ProtectionJuridique
+  -- AssuranceObligatoireUtilitairesLourds
+  -- AssuranceObligatoireAutresVéhicules
+  -- AutresAssurances
+
+déclaration champ d'application Tarif:
+  # Échéance de la prime.
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  entrée risque_à_mayotte contenu booléen
+  # Sommes stipulées au profit de l'assureur et accessoires.
+  entrée primes contenu argent
+  interne texte contenu Texte
+  interne avant_2025 contenu booléen
+  interne taux_plein contenu décimal
+  résultat taux contenu décimal
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi1001_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1001_2019_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi1001_2020_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi1001_2021_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi1001_2023_12_31
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1001_2025_02_16
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2025-12-31|
+  conséquence égal à Cgi1001_2025_12_31
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cgi1001_2026_01_01
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1001_2026_07_01
+```
+
+### Version du 2015-01-01 au 2019-01-01 | LEGIARTI000031780774
+
+Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois les taux de la taxe sont réduits à 7 % pour les assurances contre
+l'incendie des biens affectés de façon permanente et exclusive à une activité
+industrielle, commerciale, artisanale ou agricole, ainsi que des bâtiments
+administratifs des collectivités locales ;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie dans le cadre d'une activité industrielle, commerciale, artisanale
+ou agricole :
+
+A 7 % ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+Le produit de la taxe est affecté aux départements et, dans les conditions
+prévues au 2° de l'article L. 3662-1 du code général des collectivités
+territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au Conseil national des barreaux ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater,
+qui sont affectés dans les conditions prévues à l'article L. 131-8 du code de
+la sécurité sociale.
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037990693
+
+Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois les taux de la taxe sont réduits à 7 % pour les assurances contre
+l'incendie des biens affectés de façon permanente et exclusive à une activité
+industrielle, commerciale, artisanale ou agricole, ainsi que des bâtiments
+administratifs des collectivités locales ;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie dans le cadre d'une activité industrielle, commerciale, artisanale
+ou agricole :
+
+A 7 % ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+Le produit de la taxe est affecté aux départements et, dans les conditions
+prévues au 2° de l'article L. 3662-1 du code général des collectivités
+territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au Conseil national des barreaux ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater,
+qui sont affectés dans les conditions prévues à l'article L. 131-8 du code de
+la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté à la société mentionnée à l'article L. 313-19 du code
+de la construction et de l'habitation, dans la limite du plafond prévu au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012.
+Le produit annuel excédant ce plafond est reversé au budget de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département de
+Mayotte.
+
+### Version du 2020-01-01 au 2021-01-01 | LEGIARTI000041470032
+
+Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois les taux de la taxe sont réduits à 7 % pour les assurances contre
+l'incendie des biens affectés de façon permanente et exclusive à une activité
+industrielle, commerciale, artisanale ou agricole, ainsi que des bâtiments
+administratifs des collectivités locales ;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie dans le cadre d'une activité industrielle, commerciale, artisanale
+ou agricole :
+
+A 7 % ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+Le produit de la taxe est affecté aux départements et, dans les conditions
+prévues au 2° de l'article L. 3662-1 du code général des collectivités
+territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater,
+qui sont affectés dans les conditions prévues à l'article L. 131-8 du code de
+la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté a ̀ la société mentionnée a ̀ l'article L. 313-19 du code
+de la construction et de l'habitation, dans la limite du plafond prévu au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012.
+Le produit annuel excédant ce plafond est reverse ́ au budget de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département de
+Mayotte.
+
+### Version du 2021-01-01 au 2023-12-31 | LEGIARTI000042913873
+
+Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois les taux de la taxe sont réduits à 7 % pour les assurances contre
+l'incendie des biens affectés de façon permanente et exclusive à une activité
+industrielle, commerciale, artisanale ou agricole, ainsi que des bâtiments
+administratifs des collectivités locales ;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie dans le cadre d'une activité industrielle, commerciale, artisanale
+ou agricole :
+
+A 7 % ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater et
+au 11° bis de l'article 995 du présent code ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+Le produit de la taxe est affecté aux départements et, dans les conditions
+prévues au 2° de l'article L. 3662-1 du code général des collectivités
+territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater,
+qui sont affectés dans les conditions prévues à l'article L. 131-8 du code de
+la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté au budget général de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département de
+Mayotte.
+
+### Version du 2023-12-31 au 2025-02-16 | LEGIARTI000048835732
+
+Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois les taux de la taxe sont réduits à 7 % pour les assurances contre
+l'incendie des biens affectés de façon permanente et exclusive à une activité
+industrielle, commerciale, artisanale ou agricole, ainsi que des bâtiments
+administratifs des collectivités locales ;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie dans le cadre d'une activité industrielle, commerciale, artisanale
+ou agricole :
+
+A 7 % ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater et
+aux 11° bis et 11° ter de l'article 995 du présent code ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+Le produit de la taxe est affecté aux départements et, dans les conditions
+prévues au 2° de l'article L. 3662-1 du code général des collectivités
+territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater,
+qui sont affectés dans les conditions prévues à l'article L. 131-8 du code de
+la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté au budget général de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département de
+Mayotte.
+
+### Version du 2025-02-16 au 2025-12-31 | LEGIARTI000051202426
+
+Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois, les taux de la taxe sont réduits :
+
+a) A 7 % pour les assurances contre l'incendie des bâtiments administratifs
+des collectivités territoriales ;
+
+b) A 12 % pour les assurances contre l'incendie des biens affectés de façon
+permanente et exclusive à un usage professionnel autres que celles se
+rapportant aux risques agricoles mentionnées au deuxième alinéa du présent 1°
+;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie :
+
+a) A 7 % dans le cadre d'une activité agricole ;
+
+b) A 12 % dans le cadre des autres activités professionnelles ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater et
+aux 11° bis et 11° ter de l'article 995 du présent code ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+Le produit de la taxe est affecté aux départements et, dans les conditions
+prévues au 2° de l'article L. 3662-1 du code général des collectivités
+territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater
+ainsi que du prélèvement sur le produit de la taxe sur les conventions
+d'assurance perçu par les départements dans les conditions prévues au III de
+l'article 52 de la loi n° 2004-1484 du 30 décembre 2004 de finances pour 2005,
+défini au II de l'article 132 de la loi n° 2025-127 du 14 février 2025 de
+finances pour 2025 , qui sont affectés dans les conditions prévues à l'article
+L. 131-8 du code de la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté au budget général de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département de
+Mayotte.
+
+### Version du 2025-12-31 au 2026-01-01 | LEGIARTI000053285435
+
+I. - Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois, les taux de la taxe sont réduits :
+
+a) A 7 % pour les assurances contre l'incendie des bâtiments administratifs
+des collectivités territoriales ;
+
+b) A 12 % pour les assurances contre l'incendie des biens affectés de façon
+permanente et exclusive à un usage professionnel autres que celles se
+rapportant aux risques agricoles mentionnées au deuxième alinéa du présent 1°
+;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie :
+
+a) A 7 % dans le cadre d'une activité agricole ;
+
+b) A 12 % dans le cadre des autres activités professionnelles ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater et
+aux 11° bis et 11° ter de l'article 995 du présent code ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+II. - Le produit de la taxe est affecté aux départements et, dans les
+conditions prévues au 2° de l'article L. 3662-1 du code général des
+collectivités territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater
+ainsi que du prélèvement sur le produit de la taxe sur les conventions
+d'assurance perçu par les départements dans les conditions prévues au III de
+l'article 52 de la loi n° 2004-1484 du 30 décembre 2004 de finances pour 2005,
+défini au II de l'article 132 de la loi n° 2025-127 du 14 février 2025 de
+finances pour 2025 , qui sont affectés dans les conditions prévues à l'article
+L. 131-8 du code de la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté au budget général de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département de
+Mayotte.
+
+### Version du 2026-01-01 au 2026-07-01 | LEGIARTI000052093322
+
+I. - Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois, les taux de la taxe sont réduits :
+
+a) A 7 % pour les assurances contre l'incendie des bâtiments administratifs
+des collectivités territoriales ;
+
+b) A 12 % pour les assurances contre l'incendie des biens affectés de façon
+permanente et exclusive à un usage professionnel autres que celles se
+rapportant aux risques agricoles mentionnées au deuxième alinéa du présent 1°
+;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie :
+
+a) A 7 % dans le cadre d'une activité agricole ;
+
+b) A 12 % dans le cadre des autres activités professionnelles ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater et
+aux 11° bis et 11° ter de l'article 995 du présent code ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+II. - Le produit de la taxe est affecté aux départements et, dans les
+conditions prévues au 2° de l'article L. 3662-1 du code général des
+collectivités territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater
+ainsi que du prélèvement sur le produit de la taxe sur les conventions
+d'assurance perçu par les départements dans les conditions prévues au III de
+l'article 52 de la loi n° 2004-1484 du 30 décembre 2004 de finances pour 2005,
+défini au II de l'article 132 de la loi n° 2025-127 du 14 février 2025 de
+finances pour 2025, qui sont affectés dans les conditions prévues à l'article
+L. 131-8 du code de la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté au budget général de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du présent article sont réduits de moitié
+pour les primes afférentes à des risques situés dans le Département-Région de
+Mayotte.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373350
+
+I. - Le tarif de la taxe spéciale sur les contrats d'assurances est fixé :
+
+1° Pour les assurances contre l'incendie :
+
+A 7 % pour les assurances contre l'incendie relatives à des risques agricoles
+non exonérés ; sont, d'une manière générale, considérées comme présentant le
+caractère d'assurance de risques agricoles, les assurances de tous les risques
+des personnes physiques ou morales exerçant exclusivement ou principalement
+une profession agricole ou connexe à l'agriculture telles que ces professions
+sont définies par les articles L722-9 et L722-28 du code rural et de la pêche
+maritime, ainsi que les assurances des risques des membres de leurs familles
+vivant avec eux sur l'exploitation et de leur personnel et les assurances des
+risques, par leur nature, spécifiquement agricoles ou connexes ;
+
+A 24 % pour les assurances contre l'incendie souscrites auprès des caisses
+départementales ;
+
+A 30 % pour toutes les autres assurances contre l'incendie ;
+
+Toutefois, les taux de la taxe sont réduits :
+
+a) A 7 % pour les assurances contre l'incendie des bâtiments administratifs
+des collectivités territoriales ;
+
+b) A 12 % pour les assurances contre l'incendie des biens affectés de façon
+permanente et exclusive à un usage professionnel autres que celles se
+rapportant aux risques agricoles mentionnées au deuxième alinéa du présent 1°
+;
+
+2° Pour les assurances garantissant les pertes d'exploitation consécutives à
+l'incendie :
+
+a) A 7 % dans le cadre d'une activité agricole ;
+
+b) A 12 % dans le cadre des autres activités professionnelles ;
+
+2° bis (Abrogé) ;
+
+2° ter (Abrogé) ;
+
+3° A 19 % pour les assurances contre les risques de toute nature de navigation
+maritime ou fluviale des bateaux de sport ou de plaisance ;
+
+4° (Abrogé) ;
+
+5° (Abrogé) ;
+
+5° bis A 18 % pour les assurances contre les risques de toute nature relatifs
+aux véhicules terrestres à moteur autres que les assurances relatives à
+l'obligation d'assurance en matière de véhicules terrestres à moteur prévue à
+l'article L. 211-1 du code des assurances ;
+
+5° ter A 12,5 % pour les primes ou cotisations échues à compter du 1er janvier
+2016 et à 13,4 % pour les primes ou cotisations échues à compter du 1er
+janvier 2017, pour les assurances de protection juridique définies aux
+articles L. 127-1 du code des assurances et L. 224-1 du code de la mutualité,
+autres que celles ayant pour objet exclusif ou principal de prendre en charge
+la défense pénale et le recours de droit commun en vue d'obtenir la réparation
+d'un préjudice personnel de l'assuré, suite à un accident ;
+
+5° quater A 15 % pour les assurances relatives à l'obligation d'assurance en
+matière de véhicules terrestres à moteur prévue à l'article L. 211-1 du code
+des assurances et concernant les véhicules terrestres à moteur utilitaires
+d'un poids total autorisé en charge supérieur à 3,5 tonnes ainsi que les
+camions, camionnettes et fourgonnettes à utilisations exclusivement
+utilitaires des exploitations agricoles et exclusivement nécessaires au
+fonctionnement de celles-ci ;
+
+A 33 % pour les assurances relatives à l'obligation d'assurance en matière de
+véhicules terrestres à moteur instituée au même article L. 211-1 pour les
+véhicules autres que ceux mentionnés au premier alinéa du présent 5° quater et
+aux 11° bis et 11° ter de l'article 995 du présent code ;
+
+6° Pour toutes autres assurances :
+
+A 9 %.
+
+Les risques d'incendie couverts par des assurances ayant pour objet des
+risques de transport sont compris dans les risques désignés sous le 3° ou sous
+le 5° bis.
+
+II. - Le produit de la taxe est affecté aux départements et, dans les
+conditions prévues au 2° de l'article L. 3662-1 du code général des
+collectivités territoriales, à la métropole de Lyon, à l'exception :
+
+a) D'une fraction du produit de la taxe afférente aux contrats mentionnés au
+5° ter, qui est affectée, à hauteur de 35 millions d'euros en 2016 et de 45
+millions d'euros à compter de 2017, au budget général de l'Etat ;
+
+b) D'une fraction correspondant à un taux de 13,3 % du produit de la taxe au
+taux de 33 % et du produit de la taxe au taux de 15 % mentionnés au 5° quater
+ainsi que du prélèvement sur le produit de la taxe sur les conventions
+d'assurance perçu par les départements dans les conditions prévues au III de
+l'article 52 de la loi n° 2004-1484 du 30 décembre 2004 de finances pour 2005,
+défini au II de l'article 132 de la loi n° 2025-127 du 14 février 2025 de
+finances pour 2025, qui sont affectés dans les conditions prévues à l'article
+L. 131-8 du code de la sécurité sociale ;
+
+c) Du produit de la taxe afférente aux contrats d'assurance en cas de décès
+souscrits en garantie du remboursement d'un prêt mentionnés au 5° de l'article
+995, qui est affecté au budget général de l'Etat.
+
+Les tarifs mentionnés aux 1° à 6° du I du présent article sont réduits de
+moitié pour les primes afférentes à des risques situés dans le
+Département-Région de Mayotte.
+
+```catala
+champ d'application Tarif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Rédactions antérieures au 16 février 2025 : un seul taux réduit de 7 %.
+  définition avant_2025 égal à
+    selon texte sous forme
+    -- Cgi1001_2015_01_01: vrai
+    -- Cgi1001_2019_01_01: vrai
+    -- Cgi1001_2020_01_01: vrai
+    -- Cgi1001_2021_01_01: vrai
+    -- Cgi1001_2023_12_31: vrai
+    -- n'importe quel: faux
+
+  définition taux_plein égal à
+    si texte sous forme AucunTexte alors 0,0
+    sinon
+      selon catégorie sous forme
+      -- IncendieRisquesAgricoles: 7 %
+      -- IncendieCaissesDépartementales: 24 %
+      -- IncendieBâtimentsAdministratifs: 7 %
+      -- IncendieBiensIndustrielsCommerciauxArtisanaux:
+        (si avant_2025 alors 7 % sinon 12 %)
+      -- IncendieBiensAutresUsagesProfessionnels:
+        (si avant_2025 alors 30 % sinon 12 %)
+      -- IncendieAutres: 30 %
+      -- PertesExploitationAgricoles: 7 %
+      -- PertesExploitationIndustriellesCommercialesArtisanales:
+        (si avant_2025 alors 7 % sinon 12 %)
+      -- PertesExploitationAutresActivitésProfessionnelles:
+        (si avant_2025 alors 9 % sinon 12 %)
+      -- NavigationPlaisance: 19 %
+      -- VéhiculesHorsAssuranceObligatoire: 18 %
+      -- ProtectionJuridique: 13,4 %
+      -- AssuranceObligatoireUtilitairesLourds: 15 %
+      -- AssuranceObligatoireAutresVéhicules: 33 %
+      -- AutresAssurances: 9 %
+
+  # « réduits de moitié pour les primes afférentes à des risques situés dans
+  # le Département de Mayotte ».
+  définition taux égal à
+    si risque_à_mayotte alors taux_plein / 2,0 sinon taux_plein
+
+  définition taxe égal à primes * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Tarif
+
+champ d'application TestAvant:
+  définition r égal à résultat de Tarif avec {
+    -- date_appréciation: |2014-12-31| -- catégorie: AutresAssurances
+    -- risque_à_mayotte: faux -- primes: 1 000 € }
+  assertion r.taux = 0,0 et r.taxe = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat incendie_2024 contenu Tarif
+  résultat incendie_2025 contenu Tarif
+  résultat libéral_2025_avant contenu Tarif
+  résultat libéral_2025 contenu Tarif
+  résultat pertes_avant contenu Tarif
+  résultat pertes_après contenu Tarif
+  résultat rc_auto contenu Tarif
+  résultat mayotte contenu Tarif
+  résultat grande contenu Tarif
+
+champ d'application TestTarifs:
+  définition incendie_2024 égal à résultat de Tarif avec {
+    -- date_appréciation: |2025-02-15|
+    -- catégorie: IncendieBiensIndustrielsCommerciauxArtisanaux
+    -- risque_à_mayotte: faux -- primes: 1 234,56 € }
+  définition incendie_2025 égal à résultat de Tarif avec {
+    -- date_appréciation: |2025-02-16|
+    -- catégorie: IncendieBiensIndustrielsCommerciauxArtisanaux
+    -- risque_à_mayotte: faux -- primes: 1 234,56 € }
+  définition libéral_2025_avant égal à résultat de Tarif avec {
+    -- date_appréciation: |2018-01-01|
+    -- catégorie: IncendieBiensAutresUsagesProfessionnels
+    -- risque_à_mayotte: faux -- primes: 1 000 € }
+  définition libéral_2025 égal à résultat de Tarif avec {
+    -- date_appréciation: |2026-07-01|
+    -- catégorie: IncendieBiensAutresUsagesProfessionnels
+    -- risque_à_mayotte: faux -- primes: 1 000 € }
+  définition pertes_avant égal à résultat de Tarif avec {
+    -- date_appréciation: |2023-12-31|
+    -- catégorie: PertesExploitationAutresActivitésProfessionnelles
+    -- risque_à_mayotte: faux -- primes: 1 000 € }
+  définition pertes_après égal à résultat de Tarif avec {
+    -- date_appréciation: |2026-01-01|
+    -- catégorie: PertesExploitationAutresActivitésProfessionnelles
+    -- risque_à_mayotte: faux -- primes: 1 000 € }
+  définition rc_auto égal à résultat de Tarif avec {
+    -- date_appréciation: |2025-12-31|
+    -- catégorie: AssuranceObligatoireAutresVéhicules
+    -- risque_à_mayotte: faux -- primes: 800 € }
+  définition mayotte égal à résultat de Tarif avec {
+    -- date_appréciation: |2021-01-01| -- catégorie: AutresAssurances
+    -- risque_à_mayotte: vrai -- primes: 1 000 € }
+  # Primes au-delà de 2^31 centimes.
+  définition grande égal à résultat de Tarif avec {
+    -- date_appréciation: |2026-07-01| -- catégorie: AutresAssurances
+    -- risque_à_mayotte: faux -- primes: 30 000 000 € }
+  assertion incendie_2024.taux = 0,07 et incendie_2024.taxe = 86,42 €
+  assertion incendie_2025.taux = 0,12 et incendie_2025.taxe = 148,15 €
+  assertion libéral_2025_avant.taux = 0,30
+  assertion libéral_2025.taux = 0,12
+  assertion pertes_avant.taux = 0,09 et pertes_après.taux = 0,12
+  assertion rc_auto.taxe = 264 €
+  assertion mayotte.taux = 0,045 et mayotte.taxe = 45 €
+  assertion grande.taxe = 2 700 000 €
+```

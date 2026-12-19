@@ -1,0 +1,134 @@
+> Module Cibs_l454_37
+> Usage de Cibs_l454_36
+
+## Code des impositions sur les biens et services, article L454-37
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE ; Chapitre IV : PUBLICITÉ ; Section 3 : Taxe sur la publicité diffusée au moyen de documents imprimés_
+
+**Taxe sur les imprimés publicitaires et les journaux gratuits : montant.**
+Le champ Taxe donne la taxe d'une entreprise pour une année civile : la
+somme des dépenses engagées au cours de cette année pour la réalisation et
+la distribution de messages publicitaires sur un support taxable (article
+L454-30), hors celles des articles L454-35 et L454-36, multipliée par 1 %.
+L'exonération de l'article L454-36 (chiffre d'affaires de l'année
+précédente, module Cibs_l454_36) est appliquée ici.
+
+Lectures retenues : la date d'appréciation est dans l'année civile des
+dépenses ; les dépenses relevant de l'article L454-35 sont retirées en
+entrée ; la taxe est arrondie au centime. Elle se déclare sur l'annexe
+3310-A (ligne de la taxe sur les imprimés publicitaires) ; les règles de
+déclaration du code des impositions sur les biens et services ne sont pas
+écrites ici. Avant 2024, la taxe était à l'article 302 bis MA du code
+général des impôts (module Cgi_302_bis_ma) : aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl45437_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taxe:
+  # Un jour de l'année civile des dépenses.
+  entrée date_appréciation contenu date
+  # Dépenses de l'année, hors celles de l'article L454-35.
+  entrée dépenses contenu argent
+  # Chiffre d'affaires de l'année civile précédente (article L454-36).
+  entrée chiffre_affaires_année_précédente contenu argent
+  interne texte contenu Texte
+  résultat exonérée contenu booléen
+  résultat taux contenu décimal
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cibsl45437_2024_01_01
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048626367
+
+Le montant de la taxe est égal, pour chaque entreprise et chaque année civile,
+au produit des facteurs suivants :
+
+1° La somme des dépenses engagées au cours de cette année qui concourent aux
+finalités mentionnées à l'article L. 454-30 et ne relèvent pas de l'article L.
+454-35 ou de l'article L. 454-36 ;
+
+2° Le taux de 1 %.
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition exonérée égal à
+    (résultat de Cibs_l454_36.Exonération avec {
+      -- date_appréciation: date_appréciation
+      -- chiffre_affaires: chiffre_affaires_année_précédente }).exonérée
+
+  # 2° : « Le taux de 1 % ».
+  définition taux égal à
+    si texte sous forme AucunTexte ou exonérée alors 0,0 sinon 1 %
+
+  # 1° x 2°.
+  définition taxe égal à dépenses * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Taxe
+
+champ d'application TestAvant:
+  définition r égal à résultat de Taxe avec {
+    -- date_appréciation: |2023-12-31| -- dépenses: 10 000 €
+    -- chiffre_affaires_année_précédente: 2 000 000 € }
+  assertion r.taxe = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat ordinaire contenu Taxe
+  résultat exonérée contenu Taxe
+  résultat seuil_2026 contenu Taxe
+  résultat seuil_2027 contenu Taxe
+  résultat grande contenu Taxe
+
+champ d'application TestTaxe:
+  définition ordinaire égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-01-01| -- dépenses: 12 345,67 €
+    -- chiffre_affaires_année_précédente: 2 000 000 € }
+  définition exonérée égal à résultat de Taxe avec {
+    -- date_appréciation: |2025-06-01| -- dépenses: 12 345,67 €
+    -- chiffre_affaires_année_précédente: 500 000 € }
+  définition seuil_2026 égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-12-31| -- dépenses: 10 000 €
+    -- chiffre_affaires_année_précédente: 763 000 € }
+  définition seuil_2027 égal à résultat de Taxe avec {
+    -- date_appréciation: |2027-01-01| -- dépenses: 10 000 €
+    -- chiffre_affaires_année_précédente: 763 000 € }
+  # Dépenses au-delà de 2^31 centimes.
+  définition grande égal à résultat de Taxe avec {
+    -- date_appréciation: |2027-01-01| -- dépenses: 30 000 000 €
+    -- chiffre_affaires_année_précédente: 500 000 000 € }
+  assertion ordinaire.taxe = 123,46 €
+  assertion exonérée.exonérée et exonérée.taxe = 0 €
+  assertion seuil_2026.taxe = 100 €
+  assertion seuil_2027.taxe = 0 €
+  assertion grande.taxe = 300 000 €
+```

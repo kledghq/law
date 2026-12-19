@@ -1,0 +1,117 @@
+> Module Cgi_1635_quater_p
+
+## Code général des impôts, article 1635 quater P
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre IV : Impositions perçues au profit des collectivités territoriales et des établissements publics de coopération intercommunale ; Chapitre Ier ; Section 1 : Taxe d'aménagement ; Sous-section 8 : Obligations déclaratives_
+
+**Taxe d'aménagement : délai de déclaration.** Le champ Déclaration donne le
+dernier jour pour déclarer les éléments nécessaires à l'établissement de la
+taxe : dans les quatre-vingt-dix jours à compter de la date à laquelle elle
+devient exigible (article 1635 quater G, module Cgi_1635_quater_g) ; et, pour
+le redevable des acomptes, le dernier jour pour déclarer ceux-ci : avant le
+septième mois qui suit celui de la délivrance de l'autorisation d'urbanisme.
+La déclaration se fait sur le service « Gérer mes biens immobiliers » du
+site impots.gouv.fr (modalités du décret, non écrites).
+
+Lectures retenues : « dans les quatre-vingt-dix jours à compter de » : le
+jour d'exigibilité ne compte pas, le dernier jour est l'exigibilité plus 90
+jours ; « avant le septième mois qui suit celui de la délivrance » : le
+dernier jour est la veille du premier jour du septième mois qui suit le mois
+de la délivrance. Qui doit des acomptes (article 1679 octies) est donné en
+entrée. Avant le 1er septembre 2022, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1635quaterp_2022_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Déclaration:
+  entrée date_appréciation contenu date
+  entrée date_exigibilité contenu date
+  entrée redevable_des_acomptes contenu booléen
+  entrée date_autorisation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat date_limite_acomptes contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Cgi1635quaterp_2022_09_01
+```
+
+### Version à compter du 2022-09-01 | LEGIARTI000045913814
+
+Le redevable de la taxe d'aménagement déclare, suivant des modalités définies
+par décret, les éléments nécessaires à l'établissement de celle-ci dans les
+quatre-vingt-dix jours à compter de la date à laquelle la taxe devient
+exigible.
+
+Le redevable des acomptes de taxe d'aménagement déclare, suivant des modalités
+définies par décret, les éléments nécessaires à l'établissement de ceux-ci
+avant le septième mois qui suit celui de la délivrance de l'autorisation
+d'urbanisme.
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Premier alinéa.
+  définition date_limite égal à date_exigibilité + 90 jour
+
+  # Second alinéa ; sans acomptes, le jour d'autorisation.
+  définition date_limite_acomptes égal à
+    si redevable_des_acomptes alors
+      (Date.premier_jour_du_mois de date_autorisation) + 7 mois - 1 jour
+    sinon date_autorisation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Déclaration
+
+champ d'application TestAvant:
+  définition r égal à résultat de Déclaration avec {
+    -- date_appréciation: |2022-08-31| -- date_exigibilité: |2022-08-31|
+    -- redevable_des_acomptes: faux -- date_autorisation: |2021-01-01| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélais:
+  résultat simple contenu Déclaration
+  résultat acomptes contenu Déclaration
+
+champ d'application TestDélais:
+  définition simple égal à résultat de Déclaration avec {
+    -- date_appréciation: |2022-09-01| -- date_exigibilité: |2022-09-01|
+    -- redevable_des_acomptes: faux -- date_autorisation: |2021-03-15| }
+  # Autorisation du 31 janvier 2025 : septième mois suivant, août 2025.
+  définition acomptes égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-11-30| -- date_exigibilité: |2026-11-30|
+    -- redevable_des_acomptes: vrai -- date_autorisation: |2025-01-31| }
+  assertion simple.applicable et simple.date_limite = |2022-11-30|
+  assertion acomptes.date_limite = |2027-02-28|
+  assertion acomptes.date_limite_acomptes = |2025-07-31|
+```

@@ -358,9 +358,14 @@
       "frequency": "each exercice approved late, as soon as possible",
       "penalty": "failure to file: contravention of the fifth class and injunction under penalty payment (C. com. art. R247-3, L123-5-1); no court extension of the six months for an SAS (C. com. art. L227-1 excludes L225-100)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg gives the six-month deadline and the filing pack (CO-APPROVAL-SASU, CO-FILING) but not what to do once it passed: accountsApprovalDeadline (approvalBy, extensionPossible) and accountsFilingSanction give the late case."
+        "status": "supported",
+        "where": [
+          "lib/late-obligations/assess.ts",
+          "lib/late-obligations/law.ts",
+          "components/features/late-obligations/late-obligations-view.tsx",
+          "lib/mcp/late-obligation-tools.ts"
+        ],
+        "note": "lib/late-obligations/assess.ts: accountsApprovalDeadline and accountsFilingSanction in riskLinesAt and procedureOf: the approval date, no court extension for a SAS or SASU, and the filing sanction; for an SAS with several associates the statutes set the date and the page says so."
       },
       "law": [
         "accountsApprovalDeadline",

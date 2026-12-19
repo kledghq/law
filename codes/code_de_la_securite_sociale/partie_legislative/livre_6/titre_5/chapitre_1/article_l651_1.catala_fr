@@ -1,0 +1,200 @@
+> Module Securite_sociale_l651_1
+
+## Code de la sécurité sociale, article L651-1
+
+_Partie législative ; Livre 6 : Régimes des travailleurs non salariés ; Titre 5 : Dispositions communes à l'assurance maladie, maternité et à l'assurance vieillesse ; Chapitre 1er : Contributions d'équilibre_
+
+**Redevables de la contribution sociale de solidarité des sociétés, jusqu'au
+13 juin 2018.** Le champ Redevable dit si une société est à la charge de la
+contribution selon sa forme : sociétés anonymes et sociétés par actions
+simplifiées (1°), sociétés à responsabilité limitée (2°), sociétés en
+commandite (3°), sociétés en nom collectif (6°), groupements d'intérêt
+économique (7°). Les autres redevables de l'article (personnes morales de
+droit public, groupements d'intérêt public, personnes morales étrangères,
+établissements de crédit, assurances, coopératives, sociétés européennes)
+ne sont pas écrits : forme AutreForme, non redevable ici.
+
+L'ordonnance n° 2018-470 du 12 juin 2018 a déplacé ces règles à l'article
+L137-30 (module Securite_sociale_l137_30) à compter du 14 juin 2018 ; la
+rédaction de l'article L651-1 en vigueur depuis cette date porte sur
+l'affiliation des avocats à la caisse nationale des barreaux français et ne
+régit plus la contribution (visé faux). Rédaction tenue : celle du 8 avril
+2017, en vigueur le 1er janvier 2018.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel6511_2017_04_08
+  -- Securitesocialel6511_2018_06_14
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Forme:
+  # 1° ; la société par actions simplifiée unipersonnelle en est une.
+  -- SociétéAnonyme
+  -- SociétéParActionsSimplifiée
+  # 2° ; l'EURL en est une.
+  -- SociétéÀResponsabilitéLimitée
+  -- SociétéEnCommandite
+  -- SociétéEnNomCollectif
+  -- GroupementDIntérêtÉconomique
+  -- AutreForme
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  entrée forme contenu Forme
+  interne texte contenu Texte
+  # La rédaction applicable institue la contribution.
+  résultat visé contenu booléen
+  résultat redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-04-08|
+  conséquence égal à Securitesocialel6511_2017_04_08
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-14|
+  conséquence égal à Securitesocialel6511_2018_06_14
+```
+
+### Version du 2017-04-08 au 2018-06-14 | LEGIARTI000034387625
+
+Il est institué une contribution sociale de solidarité à la charge :
+
+1°) Des sociétés anonymes et des sociétés par actions simplifiées, quelles que
+soient, le cas échéant, la nature et la répartition de leur capital ;
+
+2°) Des sociétés à responsabilité limitée ;
+
+3°) Des sociétés en commandite ;
+
+4°) Des personnes morales de droit public dans les limites de leur activité
+concurrentielle ;
+
+4° bis) Des groupements d'intérêt public assujettis à la taxe sur la valeur
+ajoutée en application de dispositions du chapitre Ier du titre II de la
+première partie du livre Ier du code général des impôts autres que celles de
+l'article 256 B ;
+
+5°) Des personnes morales dont le siège est situé hors du territoire de la
+France métropolitaine ou des départements d'outre-mer, à raison des affaires
+réalisées sur ce territoire et le rendant passibles de l'impôt sur les
+sociétés ;
+
+6°) Des sociétés en nom collectif ;
+
+7°) Des groupements d'intérêt économique ;
+
+8°) Des groupements européens d'intérêt économique à raison des affaires
+réalisées sur le territoire de la France métropolitaine ou des départements
+d'outre-mer ;
+
+9°) Indépendamment de leur forme juridique, des établissements et entreprises
+mentionnés aux I et II de l'article L. 511-1 du code monétaire et financier et
+relevant des chapitres Ier à VII ainsi que de la section 2 du chapitre VIII du
+titre Ier du livre V du même code ;
+
+9° bis) Indépendamment de leur forme juridique, des entreprises ou sociétés
+d'assurance, de capitalisation et de réassurance de toute nature régies par le
+code des assurances, des mutuelles et unions de mutuelles relevant du livre II
+du code de la mutualité, des institutions de prévoyance et unions
+d'institutions de prévoyance relevant du titre III du livre IX du présent code
+ou du titre VII du livre VII du code rural et de la pêche maritime ;
+
+9° ter Indépendamment de leur forme juridique, des fonds de retraite
+professionnelle supplémentaire mentionnés à l'article L. 381-1 du code des
+assurances, des mutuelles ou unions de retraite professionnelle supplémentaire
+mentionnées à l'article L. 222-12 du code de la mutualité et des institutions
+de retraite professionnelle supplémentaire ;
+
+10°) Des sociétés ou organismes non visés aux 1° à 9° bis qui sont régis par
+la loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération, à
+l'exception de ceux visés à l'article L. 521-1 du code rural et de la pêche
+maritime, au titre Ier de la loi n° 83-657 du 20 juillet 1983 relative au
+développement de certaines activités d'économie sociale, aux articles L.
+3441-2 et L. 4431-2 du code des transports et aux articles L. 931-5,
+
+L. 931-24 et L. 931-28 du code rural et de la pêche maritime ;
+
+11°) Des sociétés européennes au sens de l'article L. 229-1 du code de
+commerce et des sociétés coopératives européennes, au sens du règlement (CE)
+1435/2003 du Conseil du 22 juillet 2003 relatif au statut de la société
+coopérative européenne.
+
+### Version à compter du 2018-06-14 | LEGIARTI000037062765
+
+Sont affiliés de plein droit à la caisse nationale des barreaux français, les
+avocats au Conseil d'Etat et à la Cour de cassation et tous les avocats et
+avocats stagiaires en activité dans les barreaux de la métropole et des
+collectivités mentionnées à l'article L. 751-1.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition visé égal à texte sous forme Securitesocialel6511_2017_04_08
+
+  # 1°, 2°, 3°, 6° et 7°.
+  définition redevable égal à
+    visé et
+    selon forme sous forme
+    -- SociétéAnonyme: vrai
+    -- SociétéParActionsSimplifiée: vrai
+    -- SociétéÀResponsabilitéLimitée: vrai
+    -- SociétéEnCommandite: vrai
+    -- SociétéEnNomCollectif: vrai
+    -- GroupementDIntérêtÉconomique: vrai
+    -- AutreForme: faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-04-07| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat sas contenu Redevable
+  résultat sarl contenu Redevable
+  résultat autre contenu Redevable
+  résultat après contenu Redevable
+
+champ d'application TestRedevable:
+  définition sas égal à résultat de Redevable avec {
+    -- date_appréciation: |2018-01-01| -- forme: SociétéParActionsSimplifiée }
+  définition sarl égal à résultat de Redevable avec {
+    -- date_appréciation: |2018-06-13| -- forme: SociétéÀResponsabilitéLimitée }
+  définition autre égal à résultat de Redevable avec {
+    -- date_appréciation: |2018-01-01| -- forme: AutreForme }
+  # La rédaction du 14 juin 2018 ne régit plus la contribution.
+  définition après égal à résultat de Redevable avec {
+    -- date_appréciation: |2018-06-14| -- forme: SociétéParActionsSimplifiée }
+  assertion sas.visé et sas.redevable
+  assertion sarl.redevable
+  assertion autre.visé et non autre.redevable
+  assertion non après.visé et non après.redevable
+```

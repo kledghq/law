@@ -1,0 +1,143 @@
+> Module Cibs_l454_36
+
+## Code des impositions sur les biens et services, article L454-36
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE ; Chapitre IV : PUBLICITÉ ; Section 3 : Taxe sur la publicité diffusée au moyen de documents imprimés_
+
+**Taxe sur les imprimés publicitaires et les journaux gratuits :
+exonération des petites entreprises.** Le champ Exonération dit si la
+réalisation et la distribution de messages publicitaires pour les besoins
+d'une personne sont exonérées, selon son chiffre d'affaires de l'année
+civile précédente :
+
+- rédaction du 1er janvier 2024 : chiffre d'affaires, évalué selon les I et
+  III de l'article 293 D du code général des impôts, « inférieur à
+  763 000 € » ;
+- rédaction du 1er janvier 2027 : plafond de 763 000 € « n'est pas dépassé »,
+  apprécié comme le plafond de franchise des articles L233-14 à L233-17.
+
+Lectures retenues : la date d'appréciation est dans l'année civile où les
+dépenses sont engagées ; le chiffre d'affaires est donné en entrée, évalué
+comme le texte le dit. Au seuil exact de 763 000 €, la personne n'est pas
+exonérée de 2024 à 2026 (« inférieur ») et l'est à compter de 2027 (« n'est
+pas dépassé »). La rédaction LEGIARTI000053150560 (du 1er janvier 2027 au
+29 juillet 2026) n'a jamais été en vigueur et n'a pas d'étiquette. Avant
+2024, la taxe était à l'article 302 bis MA du code général des impôts
+(module Cgi_302_bis_ma) : aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl45436_2024_01_01
+  -- Cibsl45436_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Un jour de l'année civile des dépenses.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires de l'année civile précédente.
+  entrée chiffre_affaires contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cibsl45436_2024_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl45436_2027_01_01
+```
+
+### Version du 2024-01-01 au 2027-01-01 | LEGIARTI000048626365
+
+Sont exonérées la réalisation et la distribution de messages publicitaires
+pour les besoins de la personne dont le chiffre d'affaires, évalué au cours de
+l'année civile précédente dans les conditions prévues aux I et III de
+l'article 293 D du code général des impôts, est inférieur à 763 000 €.
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053150560
+
+Sont exonérées la réalisation et la distribution de messages publicitaires
+pour les besoins de la personne pour laquelle n'est pas dépassé, au cours de
+l'année civile précédente, le plafond de 763 000 € de chiffre d'affaires
+apprécié dans les conditions prévues pour le plafond de franchise français par
+les articles L. 223-14 à L. 223-16 et compte tenu, le cas échéant, de
+l'article L. 223-17.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567322
+
+Sont exonérées la réalisation et la distribution de messages publicitaires
+pour les besoins de la personne pour laquelle n'est pas dépassé, au cours de
+l'année civile précédente, le plafond de 763 000 € de chiffre d'affaires
+apprécié dans les conditions prévues pour le plafond de franchise français par
+les articles L. 233-14 à L. 233-16 et compte tenu, le cas échéant, de
+l'article L. 233-17.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition exonérée égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    # « est inférieur à 763 000 € »
+    -- Cibsl45436_2024_01_01: chiffre_affaires < 763 000 €
+    # « n'est pas dépassé [...] le plafond de 763 000 € »
+    -- Cibsl45436_2027_01_01: chiffre_affaires <= 763 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Exonération
+
+champ d'application TestAvant:
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2023-12-31| -- chiffre_affaires: 100 000 € }
+  assertion non r.applicable et non r.exonérée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuil:
+  résultat petite contenu Exonération
+  résultat seuil_2026 contenu Exonération
+  résultat seuil_2027 contenu Exonération
+  résultat grande contenu Exonération
+
+champ d'application TestSeuil:
+  définition petite égal à résultat de Exonération avec {
+    -- date_appréciation: |2024-01-01| -- chiffre_affaires: 762 999,99 € }
+  définition seuil_2026 égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- chiffre_affaires: 763 000 € }
+  définition seuil_2027 égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- chiffre_affaires: 763 000 € }
+  # Chiffre d'affaires au-delà de 2^31 centimes.
+  définition grande égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-06-01| -- chiffre_affaires: 25 000 000 € }
+  assertion petite.exonérée
+  assertion non seuil_2026.exonérée
+  assertion seuil_2027.exonérée
+  assertion non grande.exonérée
+```

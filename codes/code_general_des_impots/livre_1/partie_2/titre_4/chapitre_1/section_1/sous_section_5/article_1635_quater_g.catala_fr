@@ -1,0 +1,100 @@
+> Module Cgi_1635_quater_g
+
+## Code général des impôts, article 1635 quater G
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre IV : Impositions perçues au profit des collectivités territoriales et des établissements publics de coopération intercommunale ; Chapitre Ier ; Section 1 : Taxe d'aménagement ; Sous-section 5 : Exigibilité de la taxe_
+
+**Taxe d'aménagement : exigibilité.** Le champ Exigibilité donne le jour où
+la taxe devient exigible : la date d'achèvement des opérations imposables
+(réalisation définitive au sens du I de l'article 1406), ou la date du
+procès-verbal constatant l'achèvement (2°, opérations réalisées sans
+autorisation ou en infraction). Lecture retenue : le procès-verbal, quand il
+y en a un, l'emporte ; les deux dates sont données en entrée. Avant le 1er
+septembre 2022, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1635quaterg_2022_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exigibilité:
+  entrée date_appréciation contenu date
+  entrée date_achèvement contenu date
+  entrée constaté_par_procès_verbal contenu booléen
+  entrée date_procès_verbal contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exigible_le contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Cgi1635quaterg_2022_09_01
+```
+
+### Version à compter du 2022-09-01 | LEGIARTI000045913769
+
+La taxe d'aménagement est exigible, selon le cas :
+
+1° A la date d'achèvement des opérations imposables. Cette date s'entend de la
+date de réalisation définitive des opérations au sens du I de l'article 1406
+du présent code ;
+
+2° A la date du procès-verbal constatant l'achèvement.
+
+```catala
+champ d'application Exigibilité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition exigible_le égal à
+    si constaté_par_procès_verbal alors date_procès_verbal
+    sinon date_achèvement
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Exigibilité
+
+champ d'application TestAvant:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2022-08-31| -- date_achèvement: |2022-08-31|
+    -- constaté_par_procès_verbal: faux -- date_procès_verbal: |2022-08-31| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExigibilité:
+  résultat achèvement contenu Exigibilité
+  résultat procès_verbal contenu Exigibilité
+
+champ d'application TestExigibilité:
+  définition achèvement égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2022-09-01| -- date_achèvement: |2022-09-01|
+    -- constaté_par_procès_verbal: faux -- date_procès_verbal: |2023-01-01| }
+  définition procès_verbal égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2025-03-10| -- date_achèvement: |2025-01-15|
+    -- constaté_par_procès_verbal: vrai -- date_procès_verbal: |2025-03-10| }
+  assertion achèvement.applicable
+  assertion achèvement.exigible_le = |2022-09-01|
+  assertion procès_verbal.exigible_le = |2025-03-10|
+```

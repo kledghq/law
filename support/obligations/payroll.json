@@ -84,9 +84,14 @@
       "frequency": "each payment made late; the remission request once the contributions are paid or a payment plan signed",
       "penalty": "5 % of the contributions plus 0,2 % a month or fraction of a month (CSS art. R243-16; 0,4 % until 11 March 2018, CSS art. R243-18)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg computes no late surcharge: socialLateSurcharge gives it and socialSurchargeRemission whether it can be remitted (the 0,2 % only when paid within 30 days)."
+        "status": "supported",
+        "where": [
+          "lib/late-obligations/assess.ts",
+          "lib/late-obligations/law.ts",
+          "components/features/late-obligations/late-obligations-view.tsx",
+          "lib/mcp/late-obligation-tools.ts"
+        ],
+        "note": "lib/late-obligations/assess.ts: socialLateSurcharge in riskLinesAt, socialSurchargeRemission in remissionOf; the contributions come from the tracker or the URSSAF lines of the payslips (socialFactsOf in load-late-obligations.service.ts), the payment day is the DSN filing unless recorded, and the page says so."
       },
       "law": [
         "socialLateSurcharge",
@@ -114,9 +119,14 @@
       "frequency": "each DSN filed late",
       "penalty": "1,5 % of the monthly social security ceiling per employee and per month or fraction of a month late, capped at 150 % of the ceiling for a delay of five days or less once a year (CSS art. R243-12)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg computes no DSN penalty: dsnLatePenalty gives it from the due and filing days and the headcount."
+        "status": "supported",
+        "where": [
+          "lib/late-obligations/assess.ts",
+          "lib/late-obligations/law.ts",
+          "components/features/late-obligations/late-obligations-view.tsx",
+          "lib/mcp/late-obligation-tools.ts"
+        ],
+        "note": "lib/late-obligations/assess.ts: dsnLatePenalty (CSS R243-12) in riskLinesAt, headcount from the payslips of the month, else a minimum for one employee shown as « au moins ». An exported DSN is treated as filed (GAPS)."
       },
       "law": [
         "dsnLatePenalty",

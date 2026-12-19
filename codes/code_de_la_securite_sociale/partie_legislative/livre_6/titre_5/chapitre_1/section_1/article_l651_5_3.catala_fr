@@ -1,0 +1,168 @@
+> Module Securite_sociale_l651_5_3
+> Usage de Securite_sociale_l651_3
+
+## Code de la sécurité sociale, article L651-5-3
+
+_Partie législative ; Livre 6 : Régimes des travailleurs non salariés ; Titre 5 : Dispositions communes à l'assurance maladie, maternité et à l'assurance vieillesse ; Chapitre 1er : Contributions d'équilibre ; Section 1 : Contribution sociale de solidarité à la charge des sociétés._
+
+**Déclaration et paiement dématérialisés de la contribution sociale de
+solidarité des sociétés.** Le champ DéclarationEtPaiement dit si une
+entreprise doit déclarer son chiffre d'affaires et payer la contribution :
+quand ce chiffre d'affaires dépasse l'abattement du premier alinéa de
+l'article L651-3 (19 millions d'euros, module Securite_sociale_l651_3), au
+plus tard le 15 mai de l'année qui suit celle où il a été réalisé, par voie
+dématérialisée. Il donne les deux majorations de 0,2 % : du montant de la
+contribution, quand la déclaration n'est pas transmise par voie
+dématérialisée (deuxième alinéa) ; des sommes versées autrement (troisième
+alinéa).
+
+Lectures retenues : la date d'appréciation est le 1er janvier de l'année au
+titre de laquelle la contribution est due, comme pour l'article L651-3 ;
+« supérieur au montant de l'abattement » : un chiffre d'affaires égal à 19
+millions d'euros n'oblige pas à déclarer ; les majorations sont arrondies au
+centime. À compter du 14 juin 2018, la règle est à l'article L137-35
+(module Securite_sociale_l137_35) ; ici, aucune règle avant le 1er janvier
+2018 ni à compter du 14 juin 2018.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel65153_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationEtPaiement:
+  # Le 1er janvier de l'année au titre de laquelle la contribution est due.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires de l'article L651-5, réalisé l'année précédente.
+  entrée chiffre_affaires contenu argent
+  entrée contribution contenu argent
+  entrée déclaration_dématérialisée contenu booléen
+  # Sommes versées autrement que par voie dématérialisée.
+  entrée sommes_versées_autrement contenu argent
+  interne texte contenu Texte
+  résultat tenue contenu booléen
+  résultat date_limite contenu date
+  résultat majoration_déclaration contenu argent
+  résultat majoration_paiement contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialel65153_2018_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-14|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2018-01-01 au 2018-06-14 | LEGIARTI000036390511
+
+Les sociétés, entreprises et établissements dont le chiffre d'affaires défini
+à l'article L. 651-5 est supérieur au montant de l'abattement mentionné au
+premier alinéa de l'article L. 651-3 sont tenues d'effectuer la déclaration
+prévue à l'article L. 651-5 et le paiement de la contribution sociale de
+solidarité par voie dématérialisée auprès de l'organisme chargé du
+recouvrement mentionné à l'article L. 651-4 au plus tard le 15 mai de l'année
+qui suit celle au cours de laquelle a été réalisé le chiffre d'affaires sur
+lequel la contribution est assise. Pour se conformer à cette obligation, les
+sociétés, entreprises et établissements utilisent les services de
+télédéclaration et de télérèglement mis à disposition dans les conditions
+prévues à l'article L. 133-5.
+
+Lorsque la transmission de la déclaration n'est pas faite suivant les
+modalités définies à l'alinéa précédent, il est appliqué une majoration de 0,2
+% du montant de la contribution sociale de solidarité dont est redevable la
+société, l'entreprise ou l'établissement.
+
+Il est également appliqué une majoration de 0,2 % du montant des sommes dont
+le versement a été effectué dans des conditions différentes de celles prévues
+au premier alinéa.
+
+```catala
+champ d'application DéclarationEtPaiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « dont le chiffre d'affaires [...] est supérieur au montant de
+  # l'abattement mentionné au premier alinéa de l'article L. 651-3 ».
+  définition tenue égal à
+    non (texte sous forme AucunTexte) et
+    chiffre_affaires >
+      (résultat de Securite_sociale_l651_3.Contribution avec {
+        -- date_appréciation: date_appréciation
+        -- chiffre_affaires: chiffre_affaires }).abattement
+
+  # « au plus tard le 15 mai de l'année qui suit celle au cours de laquelle a
+  # été réalisé le chiffre d'affaires ».
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation), 5, 15
+
+  # Deuxième et troisième alinéas.
+  définition majoration_déclaration égal à
+    si tenue et non déclaration_dématérialisée alors contribution * 0,2 %
+    sinon 0 €
+
+  définition majoration_paiement égal à
+    si tenue alors sommes_versées_autrement * 0,2 % sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-14| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat petite contenu DéclarationEtPaiement
+  résultat seuil contenu DéclarationEtPaiement
+  résultat grande contenu DéclarationEtPaiement
+  résultat papier contenu DéclarationEtPaiement
+
+champ d'application TestDéclaration:
+  définition petite égal à résultat de DéclarationEtPaiement avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires: 500 000 €
+    -- contribution: 0 € -- déclaration_dématérialisée: faux
+    -- sommes_versées_autrement: 0 € }
+  définition seuil égal à résultat de DéclarationEtPaiement avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires: 19 000 000 €
+    -- contribution: 0 € -- déclaration_dématérialisée: vrai
+    -- sommes_versées_autrement: 0 € }
+  # Chiffre d'affaires au-delà de 2^31 centimes.
+  définition grande égal à résultat de DéclarationEtPaiement avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires: 25 000 000 €
+    -- contribution: 9 600 € -- déclaration_dématérialisée: vrai
+    -- sommes_versées_autrement: 0 € }
+  définition papier égal à résultat de DéclarationEtPaiement avec {
+    -- date_appréciation: |2018-06-13| -- chiffre_affaires: 25 000 000 €
+    -- contribution: 9 600 € -- déclaration_dématérialisée: faux
+    -- sommes_versées_autrement: 9 600 € }
+  assertion non petite.tenue et petite.majoration_déclaration = 0 €
+  assertion non seuil.tenue
+  assertion grande.tenue et grande.date_limite = |2018-05-15|
+  assertion grande.majoration_déclaration = 0 €
+  assertion papier.majoration_déclaration = 19,20 €
+  assertion papier.majoration_paiement = 19,20 €
+```

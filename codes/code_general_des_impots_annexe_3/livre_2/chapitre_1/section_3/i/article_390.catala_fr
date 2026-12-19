@@ -1,0 +1,130 @@
+> Module Cgian3_390
+
+## Code général des impôts, annexe III, article 390
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section III : Enregistrement, publicité foncière, timbre ; I : Taxe spéciale sur les conventions d'assurances_
+
+**Taxe spéciale sur les conventions d'assurances versée par l'assuré.** Le
+champ VersementParLAssuré dit si la taxe est versée par l'assuré lui-même :
+dans les cas autres que ceux des articles 385 à 388 (assureur établi en
+France, ou assureur étranger représenté en France, et intermédiaire établi en
+France tenu au paiement), et donne le dernier jour du versement : dans les
+quinze premiers jours du mois qui suit celui où se place chaque échéance des
+sommes stipulées au profit de l'assureur. L'assuré verse au service des
+impôts du lieu de son domicile, de sa résidence ou de la situation du risque,
+sur déclaration (formulaire n° 2787) de la date, de la nature et de la durée
+de la convention, de l'assureur, du capital assuré, des sommes stipulées et
+de leurs échéances.
+
+Lectures retenues : les cas des articles 385 à 388 sont donnés en entrée
+(l'assureur, ou son représentant, est tenu au paiement ; un intermédiaire
+l'est) ; le dernier jour est le 15 du mois qui suit l'échéance. Rédaction
+tenue : celle du 1er janvier 2006 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian3390_2006_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application VersementParLAssuré:
+  # Échéance de la prime.
+  entrée date_appréciation contenu date
+  # Articles 385 à 387 : l'assureur, ou son représentant, est tenu au
+  # paiement.
+  entrée assureur_tenu_au_paiement contenu booléen
+  # Article 388 : un intermédiaire est tenu au paiement pour la période.
+  entrée intermédiaire_tenu_au_paiement contenu booléen
+  interne texte contenu Texte
+  résultat versée_par_l_assuré contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Cgian3390_2006_01_01
+```
+
+### Version à compter du 2006-01-01 | LEGIARTI000006299711
+
+Dans les autres cas que ceux visés aux articles 385 à 388, ainsi que pour les
+années ou périodes pour lesquelles, dans les cas visés à l'article 388,
+l'intermédiaire n'est pas tenu au paiement de la taxe la taxe est versée par
+l'assuré au service des impôts du lieu de son domicile ou de sa résidence ou
+du lieu de la situation matérielle ou présumée du risque suivant les
+distinctions résultant de l'article 1000 du code général des impôts dans les
+quinze premiers jours du mois qui suit celui où se place chaque échéance des
+sommes stipulée au profit de l'assureur sur déclaration faisant connaître la
+date la nature et la durée de la convention l'assureur le montant du capital
+assuré celui des sommes stipulées au profit de l'assureur et de leurs
+accessoires et la date de leurs échéances.
+
+```catala
+champ d'application VersementParLAssuré:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition versée_par_l_assuré égal à
+    non (texte sous forme AucunTexte)
+    et non assureur_tenu_au_paiement
+    et non intermédiaire_tenu_au_paiement
+
+  # « dans les quinze premiers jours du mois qui suit celui où se place
+  # chaque échéance ».
+  définition date_limite égal à
+    (Date.premier_jour_du_mois de date_appréciation) + 1 mois + 14 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu VersementParLAssuré
+
+champ d'application TestAvant:
+  définition r égal à résultat de VersementParLAssuré avec {
+    -- date_appréciation: |2005-12-31| -- assureur_tenu_au_paiement: faux
+    -- intermédiaire_tenu_au_paiement: faux }
+  assertion non r.versée_par_l_assuré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersement:
+  résultat assuré contenu VersementParLAssuré
+  résultat fin_d_année contenu VersementParLAssuré
+  résultat assureur contenu VersementParLAssuré
+  résultat intermédiaire contenu VersementParLAssuré
+
+champ d'application TestVersement:
+  définition assuré égal à résultat de VersementParLAssuré avec {
+    -- date_appréciation: |2026-01-31| -- assureur_tenu_au_paiement: faux
+    -- intermédiaire_tenu_au_paiement: faux }
+  définition fin_d_année égal à résultat de VersementParLAssuré avec {
+    -- date_appréciation: |2025-12-01| -- assureur_tenu_au_paiement: faux
+    -- intermédiaire_tenu_au_paiement: faux }
+  définition assureur égal à résultat de VersementParLAssuré avec {
+    -- date_appréciation: |2026-01-31| -- assureur_tenu_au_paiement: vrai
+    -- intermédiaire_tenu_au_paiement: faux }
+  définition intermédiaire égal à résultat de VersementParLAssuré avec {
+    -- date_appréciation: |2026-01-31| -- assureur_tenu_au_paiement: faux
+    -- intermédiaire_tenu_au_paiement: vrai }
+  assertion assuré.versée_par_l_assuré
+  assertion assuré.date_limite = |2026-02-15|
+  assertion fin_d_année.date_limite = |2026-01-15|
+  assertion non assureur.versée_par_l_assuré
+  assertion non intermédiaire.versée_par_l_assuré
+```
