@@ -278,3 +278,6 @@ repository.
 | 261 | The unfitness dismissal of occupational origin does not compute the compensatory indemnity equal to the notice; the payslip asks the user to enter it. | `lib/payroll/end-of-contract.ts` | C. trav. L1226-14 | medium | open |
 | 262 | End of contract takes 26 working days for the month, Kledg holds no working schedule. | `lib/payroll/end-of-contract.ts` | C. trav. L3141-24 | low | open |
 | 263 | The TGAP instalment reduction and the cessation case are not offered in the UI. | `components/features/other-taxes` | CGI 266 undecies | low | open |
+| 264 | Kledg does not put the DAS2 total or the IFU dividends into the declarations tracker, so the CGI 1736 fine needs the user to enter the sums. | `lib/late-obligations/assess.ts` | CGI 1736, I | medium | open |
+| 265 | The invoice detail throws for an invoice at 0 % outside France issued before 2013-04-26, the first version of the 12° the law holds. | `lib/invoices/zero-rated.ts` | CGI ann. II 242 nonies A | low | open |
+| 266 | The CVAE deadlines read empty books as zero turnover and dropped the 1330-CVAE of companies whose books are kept elsewhere (fixed on feat/catala-tax-rules). | `lib/local-taxes/cvae-deadline-facts.service.ts` | CGI 1586 octies | medium | fixed |
