@@ -2,14 +2,14 @@
 
 [Code de l'environnement](../../../README.md) › [Partie législative](../../README.md) › [Livre II : Milieux physiques](../README.md)
 
-209 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+209 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Chapitre Ier : Surveillance de la qualité de l'air et information du public](chapitre_1/README.md): 11 articles
 - [Chapitre II : Planification](chapitre_2/README.md): 17 articles
 - [Chapitre III : Mesures d'urgence](chapitre_3/README.md): 2 articles
-- [Chapitre IV : Mesures techniques nationales de prévention de la pollution atmosphérique et d'utilisation rationnelle de l'énergie](chapitre_4/README.md): 44 articles
+- [Chapitre IV : Mesures techniques nationales de prévention de la pollution atmosphérique et d'utilisation rationnelle de l'énergie](chapitre_4/README.md): 44 articles, 2 in Catala
 - [Chapitre V : Dispositions financières et fiscales](chapitre_5/README.md): 2 articles
 - [Chapitre VI : Contrôles et sanctions](chapitre_6/README.md): 8 articles
 - [Chapitre VII : Dispositions particulières aux pollutions causées par des substances radioactives](chapitre_7/README.md): 1 article

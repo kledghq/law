@@ -344,13 +344,13 @@
       "issue": "salaries",
       "frequency": "event-driven",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/payroll/dsn/write-signal.ts",
-          "lib/payroll/dsn/dsn-events.service.ts",
-          "docs/paie.md"
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/end-of-contract-documents.service.ts",
+          "lib/payroll/end-of-contract.ts"
         ],
-        "note": "The attestation for France Travail goes through the DSN signalement de fin du contrat de travail unique (C. trav. art. R1234-9; nature 07, see PAY-DSN-EVENT), which Kledg writes from the pay of the month of the end. The certificat de travail and the reçu pour solde de tout compte are not in Kledg, nor the indemnities of the law package on the payslip. Reviewed against the code on 2026-12-14 (Kledg branch claude/dsn-events). Also required: the mention of the portabilité of health and death cover on the certificat de travail (CSS art. L911-8)."
+        "note": "lib/payroll/end-of-contract.ts calls the dismissal indemnity rules, conventionalTerminationFloor, paidLeaveAccrual and paidLeaveIndemnity on the last payslip (lib/payroll/compute-payslip.ts); healthCoverPortability is in the payslip and the drafts; the certificat de travail, the reçu pour solde de tout compte and the France Travail data are drafted as PDF on the DSN page (lib/payroll/end-of-contract-documents.service.ts), never sent; MCP get_payroll and export_payroll_file."
       },
       "law": [
         "dismissalIndemnity",
@@ -382,16 +382,11 @@
       "issue": "vat-franchise-and-exempt",
       "frequency": "each year, by 15 January of the following year (sixty days after a cessation)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/payroll-tax/rules.ts",
-          "lib/payroll-tax/load-payroll-tax.service.ts",
-          "lib/payroll-tax/prepare-payroll-tax-entry.service.ts",
-          "lib/payroll-tax/schemas.ts",
-          "components/features/payroll-tax/payroll-tax-page.tsx",
-          "lib/deadlines/engine.ts"
+          "lib/payroll-tax/rules.ts"
         ],
-        "note": "payrollTax2502, payrollTaxRelief, payrollTaxAssociationAbatement and payrollTaxLiability give the lines of the 2502, payrollTaxAnnualReturnDueDate the deadline, and an entry 6311/447 is drafted (tests rules.test.ts, save-payroll-tax.test.ts). Missing: the annual base of each employee is still typed (schemas.ts), not read from the payslips Kledg now computes in lib/payroll; the relevés already paid are not deducted; overseas rates, the exemptions of CGI 231 bis and distinct sectors are not covered; no PDF or export of the 2502."
+        "note": "lib/payroll-tax/rules.ts calls payrollTaxOnEmployee on bases read from the payslips (plus months kept outside Kledg); the 2502 data downloads as PDF or CSV; MCP get_payroll_tax."
       },
       "law": [
         "payrollTax2502",
@@ -426,13 +421,11 @@
       "issue": "vat-franchise-and-exempt",
       "frequency": "within the first fifteen days of the following month or quarter (none for December or the fourth quarter)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/payroll-tax/rules.ts",
-          "lib/payroll-tax/load-payroll-tax.service.ts",
-          "lib/deadlines/engine.ts"
+          "lib/payroll-tax/rules.ts"
         ],
-        "note": "The frequency (payrollTaxPaymentFrequency) and the dates of the relevés (payrollTaxPaymentDueDate) come from the law package (tests rules.test.ts), once a payroll-tax year is entered. Missing: the amount of each relevé (the page says the month-by-month computation is not covered) and the relevé itself; the payslips of lib/payroll are not read."
+        "note": "releveAmounts in lib/payroll-tax/rules.ts calls payrollTaxOnEmployee per relevé period on the payslip bases; each relevé amount and due date is in the schedule and the calendar. Proration of the relevé and the CGI 231 bis exemptions are LAW-MISSING."
       },
       "law": [
         "payrollTaxPaymentFrequency",
@@ -496,13 +489,12 @@
       "issue": "salaries",
       "frequency": "each calendar year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/payroll/compute-payslip.ts",
-          "lib/payroll/payroll-settings.service.ts",
-          "lib/approval/size.ts"
+          "lib/annexe/headcount.ts",
+          "lib/payroll/headcount.ts"
         ],
-        "note": "The payroll settings ask the annual headcount and that of the five previous years, which compute-payslip.ts passes to employerThresholds, fnalContribution and trainingContribution; the approval asks the average headcount for the size category. Missing: Kledg never computes the headcount from the employees and contracts it holds (annualHeadcount, monthlyHeadcountShare, headcountThreshold and headcountThresholds are not called), nor shows the thresholds crossed; no test."
+        "note": "lib/payroll/headcount.ts calls headcountThresholds and employerThresholds on the headcount computed from the payslips (lib/annexe/headcount.ts calls annualHeadcount and monthlyHeadcountShare): the annual payroll card shows the headcount and each threshold, and it feeds the pay period defaults, the five-year rule and the accounts-approval size. The decimal headcount is rounded down for the payslip functions (GAPS)."
       },
       "law": [
         "annualHeadcount",
@@ -935,13 +927,11 @@
       "issue": "headcount-thresholds",
       "frequency": "each month, with the DSN",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/payroll/compute-payslip.ts",
-          "lib/payroll/dsn/codes.ts",
-          "docs/paie.md"
+          "lib/payroll/compute-payslip.ts"
         ],
-        "note": "Kledg computes it on the payslip with mobilityPaymentLiability and mobilityPayment from the rate and population the user enters each month; the DSN export does not write it (no code in lib/payroll/dsn/codes.ts) and docs/paie.md says the versement mobilité blocks the export."
+        "note": "lib/payroll/compute-payslip.ts calls mobilityPaymentLiability and mobilityPayment; DSN contribution code 900 is written. The local AOM rate is typed (LAW-MISSING)."
       },
       "law": [
         "mobilityPaymentLiability",
@@ -1092,12 +1082,11 @@
       "issue": "salaries",
       "frequency": "each month, with the DSN",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/payroll/compute-payslip.ts",
-          "lib/payroll/dsn/codes.ts"
+          "lib/payroll/compute-payslip.ts"
         ],
-        "note": "Computed on the payslip of a fixed-term contract with fixedTermTrainingContribution and written in the DSN (CTP 987)."
+        "note": "lib/payroll/compute-payslip.ts calls fixedTermTrainingContribution on fixed-term contracts; DSN code 987, individual code 129."
       },
       "law": [
         "fixedTermTrainingContribution"
@@ -1594,11 +1583,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/payroll/schemas.ts",
-          "lib/payroll/manage-employees.service.ts",
-          "lib/payroll/export-payslip.service.tsx"
+          "lib/payroll/compute-payslip.ts"
         ],
-        "note": "Kledg stores the IDCC (lib/payroll/schemas.ts, manage-employees.service.ts) and prints it on the payslip (export-payslip.service.tsx); it does not check the agreement's minimum wages or other clauses (prévoyance, seniority bonuses)."
+        "note": "lib/payroll/compute-payslip.ts calls minimumWageTopUp (SMIC by age) and notes on the payslip that the agreement minima of any IDCC other than 9999 are not checked. Missing: the agreement minimum wages, LAW-MISSING."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1905,9 +1892,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/payroll/payroll-entry.ts"
+          "lib/payroll/salary-payment.ts"
         ],
-        "note": "Kledg books the net pay payment (payroll-entry.ts) and records the payment date in the DSN; no check of the payment means."
+        "note": "lib/payroll/salary-payment.ts, called from the pay period, checks the payment method and the payment date and warns on cash above the limit and late pay. Missing: the cash limit (C. trav. D3241-1) and the monthly payment rule (L3242-1) in the law package, LAW-MISSING."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"

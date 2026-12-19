@@ -364,12 +364,11 @@
       "issue": "vat-franchise-and-exempt",
       "frequency": "each year (with the return of April, or the CA12) and on each event",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/vat-returns/compute.ts",
-          "lib/fixed-assets"
+          "lib/vat-returns/compute.ts"
         ],
-        "note": "Fixed assets through deductionCoefficient, annualVatRegularisation, globalVatRegularisation, residualTaxOnExit (sector transfers and deemed supplies included); vatRepaymentDeadline gives the date for paying back VAT on vanished or untaxed stocks and services (CA3 line 15, CA12 line 18). Missing: the amount for goods other than fixed assets (CGI ann. II 207 IV 2 and VI, CIBS L223-38 from 2027), LAW-MISSING."
+        "note": "lib/vat-returns/compute.ts calls vatRegularisationNonFixedAssets in stockRegularisationOf: stock that vanished, was used for untaxed operations or remains at cessation is recorded on the stock regularisations card of the VAT return page, which computes the VAT to repay or deduct, its line and deadline, and prepares a draft entry; the CIBS deemed supply on cessation from 2027 is shown as such; MCP get_vat_stock_regularisations and manage_vat_stock_regularisations (migration 20270403090000). The regularisation of fixed assets was already supported."
       },
       "law": [
         "deductionCoefficient",

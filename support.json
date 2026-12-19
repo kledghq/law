@@ -70,22 +70,20 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 137,
      "counts": {
-      "calls": 118,
+      "calls": 119,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "IS-175"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -150,9 +148,9 @@
     "other": {
      "state": "supported",
      "tagged": true,
-     "rules": 39,
+     "rules": 40,
      "counts": {
-      "calls": 25,
+      "calls": 26,
       "partial": 0,
       "api-unused": 0,
       "missing": 0,
@@ -184,23 +182,20 @@
      }
     },
     "vat": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 201,
      "counts": {
-      "calls": 163,
+      "calls": 165,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 25,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "api-unused": [],
       "missing": []
      }
     }
@@ -260,7 +255,9 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -281,10 +278,7 @@
      "VAT-INVOICE-STORAGE-PLACE",
      "VAT-EXISTENCE"
     ],
-    "partial": [
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN"
-    ],
+    "partial": [],
     "missing": [],
     "out-of-scope": [
      "CO-CHANGES",
@@ -364,9 +358,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -376,18 +370,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -414,9 +399,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -425,12 +410,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -440,11 +423,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -454,9 +437,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -464,11 +448,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -476,11 +460,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -488,9 +474,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 96,
+     "rules": 101,
      "counts": {
-      "calls": 80,
+      "calls": 85,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -515,22 +501,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -573,13 +559,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -619,13 +608,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -633,15 +626,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -663,6 +662,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -676,30 +676,14 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -715,6 +699,8 @@
      "CO-TRANSFORMATION",
      "CO-MERGER",
      "CO-PRESIDENT-PAY-DECISION",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -841,9 +827,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -853,18 +839,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -891,9 +868,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -902,12 +879,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -917,11 +892,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -931,9 +906,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -941,11 +917,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -953,11 +929,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -965,9 +943,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 96,
+     "rules": 101,
      "counts": {
-      "calls": 80,
+      "calls": 85,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -992,22 +970,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -1051,13 +1029,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -1097,13 +1078,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -1111,15 +1096,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -1141,6 +1132,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -1154,30 +1146,14 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -1193,6 +1169,8 @@
      "CO-TRANSFORMATION",
      "CO-MERGER",
      "CO-PRESIDENT-PAY-DECISION",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -1323,9 +1301,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1335,18 +1313,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1373,9 +1342,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -1384,12 +1353,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -1399,11 +1366,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1413,9 +1380,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -1423,11 +1391,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1435,11 +1403,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -1447,9 +1417,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 110,
+     "rules": 115,
      "counts": {
-      "calls": 94,
+      "calls": 99,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -1474,22 +1444,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -1530,13 +1500,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -1576,13 +1549,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -1590,15 +1567,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -1620,6 +1603,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -1633,32 +1617,16 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -1678,6 +1646,8 @@
      "CO-CONTRIBUTION-IN-KIND",
      "CO-TRANSFORMATION",
      "CO-MERGER",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -1804,9 +1774,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1816,18 +1786,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1854,9 +1815,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -1865,12 +1826,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -1880,11 +1839,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1894,9 +1853,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -1904,11 +1864,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1916,11 +1876,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -1928,9 +1890,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 110,
+     "rules": 115,
      "counts": {
-      "calls": 94,
+      "calls": 99,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -1955,22 +1917,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -2011,13 +1973,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -2057,13 +2022,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2071,15 +2040,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -2101,6 +2076,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -2114,32 +2090,16 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -2159,6 +2119,8 @@
      "CO-CONTRIBUTION-IN-KIND",
      "CO-TRANSFORMATION",
      "CO-MERGER",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -2321,8 +2283,8 @@
      "tagged": true,
      "rules": 93,
      "counts": {
-      "calls": 76,
-      "partial": 4,
+      "calls": 77,
+      "partial": 3,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 9,
@@ -2332,7 +2294,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -2364,9 +2325,9 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
-      "calls": 20,
+      "calls": 21,
       "partial": 0,
       "api-unused": 1,
       "missing": 0,
@@ -2376,7 +2337,7 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-060"
+       "OTH-065"
       ],
       "missing": []
      }
@@ -2384,9 +2345,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 107,
+     "rules": 112,
      "counts": {
-      "calls": 91,
+      "calls": 96,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -2413,21 +2374,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -2489,9 +2445,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2499,15 +2457,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -2529,6 +2493,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -2549,18 +2514,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
@@ -2715,9 +2671,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2727,18 +2683,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2765,9 +2712,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -2776,12 +2723,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -2791,11 +2736,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -2805,9 +2750,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -2815,11 +2761,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2827,11 +2773,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -2839,9 +2787,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 96,
+     "rules": 101,
      "counts": {
-      "calls": 80,
+      "calls": 85,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -2866,22 +2814,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -2923,13 +2871,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -2969,13 +2920,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2983,15 +2938,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -3013,6 +2974,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -3027,30 +2989,14 @@
      "ACC-ANTI-FRAUD",
      "CO-SA-GOVERNANCE",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "CO-SA-FIVE-YEARS"
@@ -3067,6 +3013,8 @@
      "CO-CONTRIBUTION-IN-KIND",
      "CO-TRANSFORMATION",
      "CO-MERGER",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -3197,9 +3145,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3209,18 +3157,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3247,9 +3186,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -3258,12 +3197,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -3273,11 +3210,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3287,9 +3224,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -3297,11 +3235,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3309,11 +3247,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -3321,9 +3261,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 110,
+     "rules": 115,
      "counts": {
-      "calls": 94,
+      "calls": 99,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -3348,22 +3288,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -3404,13 +3344,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -3450,13 +3393,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -3464,15 +3411,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -3494,6 +3447,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -3507,32 +3461,16 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -3552,6 +3490,8 @@
      "CO-CONTRIBUTION-IN-KIND",
      "CO-TRANSFORMATION",
      "CO-MERGER",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -3678,9 +3618,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3690,18 +3630,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3728,9 +3659,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -3739,12 +3670,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -3754,11 +3683,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3768,9 +3697,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -3778,11 +3708,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3790,11 +3720,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -3802,9 +3734,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 96,
+     "rules": 101,
      "counts": {
-      "calls": 80,
+      "calls": 85,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -3829,22 +3761,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -3888,13 +3820,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -3934,13 +3869,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -3948,15 +3887,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -3978,6 +3923,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -3991,30 +3937,14 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -4030,6 +3960,8 @@
      "CO-TRANSFORMATION",
      "CO-MERGER",
      "CO-PRESIDENT-PAY-DECISION",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -4195,8 +4127,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -4206,7 +4138,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -4238,9 +4169,9 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
-      "calls": 20,
+      "calls": 21,
       "partial": 0,
       "api-unused": 1,
       "missing": 0,
@@ -4250,7 +4181,7 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-060"
+       "OTH-065"
       ],
       "missing": []
      }
@@ -4258,9 +4189,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 107,
+     "rules": 112,
      "counts": {
-      "calls": 91,
+      "calls": 96,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -4287,21 +4218,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -4354,9 +4280,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -4364,15 +4292,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -4394,6 +4328,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -4410,18 +4345,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-PARTNERS",
@@ -4570,9 +4496,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -4582,18 +4508,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4620,9 +4537,9 @@
      "tagged": true,
      "rules": 110,
      "counts": {
-      "calls": 91,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 93,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 8,
       "no-rule": 4
@@ -4631,12 +4548,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -4646,11 +4561,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -4660,9 +4575,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -4670,11 +4586,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4682,11 +4598,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -4694,9 +4612,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 110,
+     "rules": 115,
      "counts": {
-      "calls": 94,
+      "calls": 99,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -4721,22 +4639,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -4768,13 +4686,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -4814,13 +4735,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -4828,15 +4753,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -4858,6 +4789,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -4870,30 +4802,14 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -4911,6 +4827,8 @@
      "CO-CONTRIBUTION-IN-KIND",
      "CO-TRANSFORMATION",
      "CO-MERGER",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -5073,8 +4991,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -5084,7 +5002,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -5116,9 +5033,9 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
-      "calls": 20,
+      "calls": 21,
       "partial": 0,
       "api-unused": 1,
       "missing": 0,
@@ -5128,7 +5045,7 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-060"
+       "OTH-065"
       ],
       "missing": []
      }
@@ -5136,9 +5053,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 107,
+     "rules": 112,
      "counts": {
-      "calls": 91,
+      "calls": 96,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -5165,21 +5082,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -5232,9 +5144,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -5242,15 +5156,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -5272,6 +5192,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -5290,18 +5211,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
@@ -5489,8 +5401,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -5500,7 +5412,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -5532,9 +5443,9 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
-      "calls": 20,
+      "calls": 21,
       "partial": 0,
       "api-unused": 1,
       "missing": 0,
@@ -5544,7 +5455,7 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-060"
+       "OTH-065"
       ],
       "missing": []
      }
@@ -5552,9 +5463,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 107,
+     "rules": 112,
      "counts": {
-      "calls": 91,
+      "calls": 96,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -5581,21 +5492,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -5648,9 +5554,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -5658,15 +5566,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -5688,6 +5602,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -5706,18 +5621,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
@@ -5871,9 +5777,9 @@
      "tagged": true,
      "rules": 162,
      "counts": {
-      "calls": 132,
-      "partial": 7,
-      "api-unused": 5,
+      "calls": 140,
+      "partial": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -5883,18 +5789,9 @@
        "IS-008",
        "IS-143",
        "IS-145",
-       "IS-146",
-       "IS-162",
-       "IS-164",
-       "IS-167"
+       "IS-162"
       ],
-      "api-unused": [
-       "IS-142",
-       "IS-175",
-       "IS-176",
-       "IS-177",
-       "IS-178"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5921,9 +5818,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 4,
-      "api-unused": 2,
+      "calls": 95,
+      "partial": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 10,
       "no-rule": 4
@@ -5932,12 +5829,10 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007",
-       "FRM-121"
+       "FRM-007"
       ],
       "missing": [
        "FRM-006"
@@ -5947,11 +5842,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 66,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -5961,9 +5856,10 @@
        "LOC-053"
       ],
       "api-unused": [
-       "LOC-071",
        "LOC-072",
-       "LOC-073"
+       "LOC-073",
+       "LOC-074",
+       "LOC-071"
       ],
       "missing": []
      }
@@ -5971,11 +5867,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 68,
      "counts": {
-      "calls": 45,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5983,11 +5879,13 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
-       "OTH-060",
-       "OTH-062",
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
+       "OTH-061",
        "OTH-063",
-       "OTH-064"
+       "OTH-062"
       ],
       "missing": []
      }
@@ -5995,9 +5893,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 110,
+     "rules": 115,
      "counts": {
-      "calls": 94,
+      "calls": 99,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -6022,22 +5920,22 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 214,
+     "rules": 217,
      "counts": {
-      "calls": 174,
+      "calls": 176,
       "partial": 1,
       "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210"
+       "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216"
+       "VAT-218",
+       "VAT-219"
       ],
       "missing": [
        "VAT-186"
@@ -6078,13 +5976,16 @@
      "IS-CRL",
      "IS-2573",
      "IS-2039",
+     "IS-CREDITS",
      "IS-2067",
+     "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
      "IS-2257",
      "IS-PARTNER-INTEREST",
+     "IS-209B",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
      "IS-TP-DOC",
@@ -6124,13 +6025,17 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
+     "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -6138,15 +6043,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -6168,6 +6079,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -6181,30 +6093,14 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "IS-CREDITS",
-     "IS-ASSETS-TAX",
-     "IS-GROUP",
-     "IS-209B",
-     "IS-54-SEPTIES",
      "LOC-1329-DEF",
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-LATE-RETURN",
-     "OTH-CORRECTIVE-RETURN",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "CO-APPROVAL-SCA",
@@ -6226,6 +6122,8 @@
      "CO-CONTRIBUTION-IN-KIND",
      "CO-TRANSFORMATION",
      "CO-MERGER",
+     "IS-GROUP",
+     "IS-54-SEPTIES",
      "IS-2258",
      "IS-PILLAR2",
      "OTH-DAC6",
@@ -6388,8 +6286,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -6399,7 +6297,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -6431,9 +6328,9 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
-      "calls": 20,
+      "calls": 21,
       "partial": 0,
       "api-unused": 1,
       "missing": 0,
@@ -6443,7 +6340,7 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-060"
+       "OTH-065"
       ],
       "missing": []
      }
@@ -6451,9 +6348,9 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 107,
+     "rules": 112,
      "counts": {
-      "calls": 91,
+      "calls": 96,
       "partial": 0,
       "api-unused": 8,
       "missing": 0,
@@ -6480,21 +6377,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -6543,9 +6435,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -6553,15 +6447,21 @@
      "PAY-DSN-EVENT",
      "PAY-PAS",
      "PAY-PAYSLIP",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TS-2502",
+     "PAY-TS-2501",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-HEADCOUNT",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
      "PAY-HEALTH-COVER",
+     "PAY-MOBILITY",
      "PAY-FNAL",
      "PAY-PEEC",
      "PAY-TA-BALANCE",
      "PAY-CSA",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "PAY-FOREIGN-WORKER-TAX",
@@ -6583,6 +6483,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -6603,18 +6504,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
-     "PAY-END-OF-CONTRACT",
-     "PAY-TS-2502",
-     "PAY-TS-2501",
-     "PAY-HEADCOUNT",
-     "PAY-MOBILITY",
-     "PAY-CPF-CDD",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",

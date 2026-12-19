@@ -14,6 +14,14 @@ droit public, groupements d'intérêt public, personnes morales étrangères,
 établissements de crédit, assurances, coopératives, sociétés européennes)
 ne sont pas écrits : forme AutreForme, non redevable ici.
 
+Le champ FormeVisée rattache la forme juridique d'une entreprise à une
+forme de l'article : la société par actions simplifiée unipersonnelle et la
+société d'exercice libéral par actions simplifiée au 1°, l'entreprise
+unipersonnelle et la société d'exercice libéral à responsabilité limitée au
+2°, la société en commandite simple et la société en commandite par actions
+au 3° ; la société civile et l'entrepreneur individuel à aucune (non
+redevables par leur forme).
+
 L'ordonnance n° 2018-470 du 12 juin 2018 a déplacé ces règles à l'article
 L137-30 (module Securite_sociale_l137_30) à compter du 14 juin 2018 ; la
 rédaction de l'article L651-1 en vigueur depuis cette date porte sur
@@ -42,12 +50,47 @@ déclaration énumération Forme:
   -- GroupementDIntérêtÉconomique
   -- AutreForme
 
+# Formes juridiques d'une entreprise, rattachées à une forme de l'article par
+# le champ FormeVisée.
+déclaration énumération FormeJuridique:
+  -- SA
+  -- SAS
+  # Société par actions simplifiée unipersonnelle (C. com., art. L227-1 : la
+  # société par actions simplifiée peut être instituée par une seule
+  # personne).
+  -- SASU
+  # Société d'exercice libéral par actions simplifiée (loi n° 90-1258 du 31
+  # décembre 1990, art. 1er : une société par actions simplifiée).
+  -- SELAS
+  -- SARL
+  # Entreprise unipersonnelle à responsabilité limitée (C. com., art. L223-1 :
+  # la société à responsabilité limitée d'une seule personne).
+  -- EURL
+  # Société d'exercice libéral à responsabilité limitée (loi n° 90-1258, art.
+  # 1er : une société à responsabilité limitée).
+  -- SELARL
+  # Société en commandite simple et société en commandite par actions.
+  -- SCS
+  -- SCA
+  -- SNC
+  -- GIE
+  # Société civile (dont la société civile immobilière).
+  -- SociétéCivile
+  # Entrepreneur individuel : une personne physique, pas une société.
+  -- EntrepreneurIndividuel
+  -- Autre
+
 déclaration champ d'application Redevable:
   entrée date_appréciation contenu date
   entrée forme contenu Forme
   interne texte contenu Texte
   # La rédaction applicable institue la contribution.
   résultat visé contenu booléen
+  résultat redevable contenu booléen
+déclaration champ d'application FormeVisée:
+  entrée date_appréciation contenu date
+  entrée forme_juridique contenu FormeJuridique
+  résultat forme contenu Forme
   résultat redevable contenu booléen
 ```
 
@@ -161,6 +204,34 @@ champ d'application Redevable:
     -- AutreForme: faux
 ```
 
+```catala
+champ d'application FormeVisée:
+  # La SASU et la SELAS sont des sociétés par actions simplifiées (1°),
+  # l'EURL et la SELARL des sociétés à responsabilité limitée (2°), la
+  # société en commandite simple et la société en commandite par actions des
+  # sociétés en commandite (3°) ; la société civile et l'entrepreneur
+  # individuel ne sont pas des formes de l'article.
+  définition forme égal à
+    selon forme_juridique sous forme
+    -- SA: SociétéAnonyme
+    -- SAS: SociétéParActionsSimplifiée
+    -- SASU: SociétéParActionsSimplifiée
+    -- SELAS: SociétéParActionsSimplifiée
+    -- SARL: SociétéÀResponsabilitéLimitée
+    -- EURL: SociétéÀResponsabilitéLimitée
+    -- SELARL: SociétéÀResponsabilitéLimitée
+    -- SCS: SociétéEnCommandite
+    -- SCA: SociétéEnCommandite
+    -- SNC: SociétéEnNomCollectif
+    -- GIE: GroupementDIntérêtÉconomique
+    -- SociétéCivile: AutreForme
+    -- EntrepreneurIndividuel: AutreForme
+    -- Autre: AutreForme
+  définition redevable égal à
+    (résultat de Redevable avec {
+      -- date_appréciation: date_appréciation -- forme: forme }).redevable
+```
+
 ### Tests
 
 ```catala
@@ -197,4 +268,35 @@ champ d'application TestRedevable:
   assertion sarl.redevable
   assertion autre.visé et non autre.redevable
   assertion non après.visé et non après.redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormeVisée:
+  résultat sasu contenu FormeVisée
+  résultat eurl contenu FormeVisée
+  résultat scs contenu FormeVisée
+  résultat sci contenu FormeVisée
+  résultat ei contenu FormeVisée
+  résultat avant contenu FormeVisée
+
+champ d'application TestFormeVisée:
+  définition sasu égal à résultat de FormeVisée avec {
+    -- date_appréciation: |2018-06-13| -- forme_juridique: SASU }
+  assertion sasu.forme sous forme SociétéParActionsSimplifiée et sasu.redevable
+  définition eurl égal à résultat de FormeVisée avec {
+    -- date_appréciation: |2018-06-13| -- forme_juridique: EURL }
+  assertion eurl.forme sous forme SociétéÀResponsabilitéLimitée et eurl.redevable
+  définition scs égal à résultat de FormeVisée avec {
+    -- date_appréciation: |2018-06-13| -- forme_juridique: SCS }
+  assertion scs.forme sous forme SociétéEnCommandite et scs.redevable
+  définition sci égal à résultat de FormeVisée avec {
+    -- date_appréciation: |2018-06-13| -- forme_juridique: SociétéCivile }
+  assertion non sci.redevable
+  définition ei égal à résultat de FormeVisée avec {
+    -- date_appréciation: |2018-06-13| -- forme_juridique: EntrepreneurIndividuel }
+  assertion non ei.redevable
+  définition avant égal à résultat de FormeVisée avec {
+    -- date_appréciation: |2017-04-07| -- forme_juridique: SASU }
+  assertion non avant.redevable
 ```
