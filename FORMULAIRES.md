@@ -6,7 +6,7 @@ Catala of the part computes or describes them. Written by
 stale. The rule (what counts as a box, when it is covered) is in
 [formulaires/README.md](formulaires/README.md#coverage).
 
-Total: 3926 of 3926 boxes (100 %).
+Total: 3929 of 3929 boxes (100 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
@@ -30,6 +30,7 @@ Total: 3926 of 3926 boxes (100 %).
 | [2065-SD](formulaires/dgfip/2065_sd/2025/README.md) | 2025 | 2 of 2 | 0 | 0 | – |
 | [2067-SD](formulaires/dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 14 | 100 |
 | [2069-RCI-SD](formulaires/dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
+| [2494-SD](formulaires/dgfip/2494_sd/2026/README.md) | 2026 | 1 of 1 | 3 | 3 | 100 |
 | [2502-SD](formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
 | [2502-SD](formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
 | [2561](formulaires/dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 83 | 100 |
@@ -44,8 +45,8 @@ Total: 3926 of 3926 boxes (100 %).
 | [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2026/README.md) | 2026 | 3 of 3 | 104 | 104 | 100 |
 | [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2025/README.md) | 2025 | 3 of 3 | 104 | 104 | 100 |
 | [3514-SD](formulaires/dgfip/3514_sd/2015/README.md) | 2015 | 1 of 1 | 8 | 8 | 100 |
-| [3517-S-SD](formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 8 of 8 | 155 | 155 | 100 |
-| [3517-S-SD](formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 8 of 8 | 164 | 164 | 100 |
+| [3517-S-SD](formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 9 of 9 | 155 | 155 | 100 |
+| [3517-S-SD](formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 9 of 9 | 164 | 164 | 100 |
 | [3519-SD](formulaires/dgfip/3519_sd/2017/README.md) | 2017 | 1 of 1 | 0 | 0 | – |
 | [DAS2-T-SD](formulaires/dgfip/das2_t_sd/2026/README.md) | 2026 | 1 of 1 | 0 | 0 | – |
 | [DAS2-T-SD](formulaires/dgfip/das2_t_sd/2025/README.md) | 2025 | 1 of 1 | 0 | 0 | – |
@@ -124,6 +125,7 @@ Total: 3926 of 3926 boxes (100 %).
 ### 3517-S-SD 2026
 
 - [arrondis](formulaires/dgfip/3517_s_sd/2026/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
+- [importations](formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr) (in Catala): 0 of 0 boxes
 - [cadre I](formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr) (in Catala): 28 of 28 boxes
   - in Catala: 01, 04, 02, 03, 3A, 4B, 3B, 0029, 5A, 5B, 06, 6C, 07, 08, 09, 9A, 10, AA, AB, AC, 11, 12, 13, 16, 17, 18, AD, 19
 - [cadre II](formulaires/dgfip/3517_s_sd/2026/article_cadre_ii.catala_fr) (in Catala): 9 of 9 boxes
@@ -152,6 +154,10 @@ Total: 3926 of 3926 boxes (100 %).
 
 - [feuillet n° 2561](formulaires/dgfip/2561/2026/article_feuillet.catala_fr) (in Catala): 83 of 83 boxes
   - in Catala: ZM, ZN, ZO, AB, ZP, AQ, ZQ, BO, ZR, AG, CR, AI, ZS, AH, ZT, BR, ZX, ZW, ZZ, ZY, ZC, AC, ZD, CU, ZE, AE, ZF, ZG, AF, ZH, ZI, CT, ZJ, AW, AR, AZ, AS, BA, BW, KR, AY, KS, BJ, BB, AN, AK, BN, BP, BC, BV, BQ, BT, BS, BD, DQ, BE, BU, BF, BI, BX, BH, BZ, BM, CV, AV, CX, AX, CY, AT, JA, AP, JB, BG, AJ, AM, AA, AL, AD, BK, KB, BL, KC, KA
+### 2494-SD 2026
+
+- [déclaration](formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr) (in Catala): 3 of 3 boxes
+  - in Catala: 10, 11, 12
 ### 2572-SD 2026
 
 - [relevé](formulaires/dgfip/2572_sd/2026/article_releve.catala_fr) (in Catala): 102 of 102 boxes
@@ -228,6 +234,7 @@ Total: 3926 of 3926 boxes (100 %).
 ### 3517-S-SD 2025
 
 - [arrondis](formulaires/dgfip/3517_s_sd/2025/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
+- [importations](formulaires/dgfip/3517_s_sd/2025/article_importations.catala_fr) (in Catala): 0 of 0 boxes
 - [cadre I](formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr) (in Catala): 29 of 29 boxes
   - in Catala: 01, 04, 02, 03, 3A, 4B, 3B, 4D, 0029, 5A, 5B, 06, 6C, 07, 08, 09, 9A, 10, AA, AB, AC, 11, 12, 13, 16, 17, 18, AD, 19
 - [cadre II](formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr) (in Catala): 9 of 9 boxes

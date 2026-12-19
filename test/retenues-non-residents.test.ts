@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import {
   equityGainStatement,
+  form2494,
+  form2494LineOf,
   nonResidentArtistWithholding,
   nonResidentDividendWithholding,
   nonResidentEquityWithholding,
@@ -235,5 +237,47 @@ describe('equityGainStatement (CGI ann. III art. 38 septdecies, 41 V bis)', () =
     expect(r.sources[0].label).toBe('CGI, ann. III, art. 38 septdecies')
     const b = applied(equityGainStatement({ asOf: '2026-06-15', kind: 'bspce', inDsn: false, accountKeptElsewhere: true, saleDate: '2026-11-02' }))
     expect(b).toMatchObject({ statementDue: true, dueDate: '2027-03-01', duplicateToTaxOffice: true, copyToAccountKeeper: true, copyDueDate: '2026-11-02' })
+  })
+})
+
+describe('form2494 (2494-SD, millésime 2026)', () => {
+  it('holds only 2026', () => {
+    expect(form2494({ millesime: 2025, year: 2025, quarter: 1 })).toEqual({ available: false, millesime: 2025 })
+  })
+  it('fills pages 3 and 4 and the recapitulation from the withholdings', () => {
+    const fee = nonResidentFeeWithholding({ asOf: '2026-05-10', grossCents: 100_040, kind: 'royalties' })
+    const artist = nonResidentArtistWithholding({ asOf: '2026-05-12', grossCents: 200_000 })
+    const lines = [form2494LineOf({ kind: 'royalties', grossCents: 100_040, result: fee }), form2494LineOf({ kind: 'artistic', grossCents: 200_000, result: artist })]
+    expect(lines[1]).toMatchObject({ basisCents: 180_000, ratePercent: 15, withholdingCents: 27_000, column: 'artisticOrSports' })
+    const r = form2494({
+      millesime: 2026,
+      year: 2026,
+      quarter: 2,
+      salaryLines: [{ amountCents: 2_000_000, basisCents: 1_800_000, at0Cents: 1_727_500, at12Cents: 72_500, at20Cents: 0 }],
+      lines: lines.filter((l) => l !== null),
+    })
+    if (!r.available) throw new Error('2026 held')
+    expect(r.page3[0]).toMatchObject({ column9Cents: 8_700, column10Cents: 0, column11Cents: 8_700 })
+    expect(r.salariesCents).toBe(8_700)
+    expect(r.artisticOrSportsCents).toBe(27_000)
+    // 1 000,40 € at 25 %: 250,10 €, carried as 250 €.
+    expect(applied(fee).withholdingCents).toBe(25_010)
+    expect(r.otherIncomeCents).toBe(25_000)
+    expect(r.totalCents).toBe(r.salariesCents + r.artisticOrSportsCents + r.otherIncomeCents)
+    expect(r.page4Totals.column3Cents).toBe(300_000)
+    expect(r.dueDate).toBe('2026-07-15')
+    expect(r.chequeSurchargeCents).toBe(0)
+  })
+  it('applies the overseas rates, the January due date and the 60 € minimum surcharge', () => {
+    const r = form2494({ millesime: 2026, year: 2026, quarter: 4, paidByCheque: true, salaryLines: [{ amountCents: 6_000_000, basisCents: 5_400_000, at0Cents: 0, at12Cents: 100_000, at20Cents: 100_300, overseas: true }] })
+    if (!r.available) throw new Error('2026 held')
+    expect(r).toMatchObject({ salariesCents: 22_400, totalCents: 22_400, dueDate: '2027-01-15', chequeSurchargeCents: 6_000 })
+  })
+  it('gives no line without a withholding, and works above 2^31 cents', () => {
+    expect(form2494LineOf({ kind: 'services', grossCents: 100, result: { applicable: false, asOf: '2017-01-01' } })).toBeNull()
+    const r = form2494({ millesime: 2026, year: 2026, quarter: 1, paidByCheque: true, lines: [{ grossCents: 2 ** 33, basisCents: 2 ** 33, ratePercent: 25, withholdingCents: 2 ** 31, column: 'other' }] })
+    if (!r.available) throw new Error('2026 held')
+    expect(r).toMatchObject({ otherIncomeCents: 2_147_483_600, totalCents: 2_147_483_600, dueDate: '2026-04-15', chequeSurchargeCents: 4_294_967 })
+    expect(r.page4[0].column5Percent).toBe(25)
   })
 })
