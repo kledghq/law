@@ -1,0 +1,601 @@
+> Module Lpf_l13_aa
+
+## Livre des procédures fiscales, article L13 AA
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section I : Dispositions générales ; 2° : Dispositions relatives aux vérifications des comptabilités_
+
+**Ce que l'article calcule.** Le champ Documentation dit si une personne
+morale établie en France doit tenir à la disposition de l'administration la
+documentation de sa politique de prix de transfert (un fichier principal et
+un fichier local, II) : chiffre d'affaires annuel hors taxes ou actif brut
+supérieur ou égal à 400 millions d'euros, puis à 150 millions d'euros dans la
+rédaction du 1er janvier 2024 (a), détention de plus de la moitié d'une
+entité qui remplit cette condition (b), détention de plus de la moitié de
+son capital par une telle entité (c), appartenance à un groupe fiscal qui
+comprend une telle personne morale (e), quand elle réalise des transactions
+avec des entreprises associées établies ou constituées hors de France ; et,
+une fois mise en demeure de la produire ou de la compléter, le dernier jour
+du délai de trente jours (III).
+
+Lectures retenues. La date d'appréciation est le premier jour de l'exercice
+(la rédaction du 1er janvier 2024 vise les exercices ouverts à compter de
+cette date). La documentation est exigible « à la date d'engagement de la
+vérification de comptabilité » (III), date qui n'est pas calculée. Le délai
+de trente jours court du jour où la mise en demeure est reçue, entrée ; le
+dernier jour est ce jour plus trente jours. Le d (« Périmé ») ne joue plus.
+Le contenu des deux fichiers (II) est dans le texte, non calculé. Avant le
+1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl13aa_2018_01_01
+  -- Lpfl13aa_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Documentation:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  entrée chiffre_affaires_ht contenu argent
+  entrée actif_brut contenu argent
+  entrée détient_une_entité_visée contenu booléen
+  entrée détenue_par_une_entité_visée contenu booléen
+  entrée membre_d_un_groupe_fiscal contenu booléen
+  entrée groupe_avec_une_entité_visée contenu booléen
+  # Transactions de toute nature avec des entités liées (12 de l'article 39
+  # du code général des impôts) établies ou constituées hors de France.
+  entrée transactions_avec_des_entreprises_associées contenu booléen
+  # Jour où la mise en demeure de l'administration est reçue.
+  entrée date_mise_en_demeure contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuil contenu argent
+  résultat condition_de_taille contenu booléen
+  résultat personne_visée contenu booléen
+  résultat documentation_due contenu booléen
+  résultat date_limite_mise_en_demeure contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Lpfl13aa_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Lpfl13aa_2024_01_01
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application Documentation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition condition_de_taille égal à
+    applicable et (chiffre_affaires_ht >= seuil ou actif_brut >= seuil)
+
+  définition personne_visée égal à
+    applicable
+    et (condition_de_taille ou détient_une_entité_visée
+        ou détenue_par_une_entité_visée
+        ou (membre_d_un_groupe_fiscal et groupe_avec_une_entité_visée))
+
+  # « une documentation permettant de justifier la politique de prix de
+  # transfert pratiquée dans le cadre de transactions de toute nature
+  # réalisées avec des entités juridiques liées [...] établies ou
+  # constituées hors de France ».
+  définition documentation_due égal à
+    personne_visée et transactions_avec_des_entreprises_associées
+
+  # III : « une mise en demeure de la produire ou de la compléter dans un
+  # délai de trente jours ».
+  définition date_limite_mise_en_demeure égal à date_mise_en_demeure + 30 jour
+```
+
+### Version du 2018-01-01 au 2024-01-01 | LEGIARTI000036432380
+
+I. – Les personnes morales établies en France :
+
+a) Dont le chiffre d'affaires annuel hors taxes ou l'actif brut figurant au
+bilan est supérieur ou égal à 400 millions d'euros, ou
+
+b) Détenant à la clôture de l'exercice, directement ou indirectement, plus de
+la moitié du capital ou des droits de vote d'une entité juridique – personne
+morale, organisme, fiducie ou institution comparable établie ou constituée en
+France ou hors de France – satisfaisant à l'une des conditions mentionnées au
+a, ou
+
+c) Dont plus de la moitié du capital ou des droits de vote est détenue, à la
+clôture de l'exercice, directement ou indirectement, par une entité juridique
+satisfaisant à l'une des conditions mentionnées au a, ou
+
+d) (Périmé)
+
+e) Appartenant à un groupe relevant du régime fiscal prévu à l'article 223 A
+ou à l'article 223 A bis du même code lorsque ce groupe comprend au moins une
+personne morale satisfaisant l'une des conditions mentionnées aux a, b, c ou
+d,
+
+doivent tenir à disposition de l'administration une documentation permettant
+de justifier la politique de prix de transfert pratiquée dans le cadre de
+transactions de toute nature réalisées avec des entités juridiques liées au
+sens du 12 de l'article 39 du même code établies ou constituées hors de
+France, ci-après désignées par les termes : " entreprises associées ”.
+
+II. - La documentation mentionnée au I comprend deux parties. La première
+partie constitue le fichier principal et comprend des informations sur le
+groupe d'entreprises associées et la seconde partie constitue le fichier local
+et comprend des informations sur l'entreprise vérifiée.
+
+1. Le fichier principal comprend :
+
+a) Un schéma illustrant la structure juridique et capitalistique du groupe
+ainsi que la situation géographique des entités opérationnelles ;
+
+b) Les sources importantes de bénéfices du groupe ;
+
+c) Une description de la chaîne d'approvisionnement des cinq principaux biens
+et services offerts par des entreprises du groupe ainsi que de tout autre bien
+et service représentant plus de 5 % du chiffre d'affaires du groupe ;
+
+d) Une liste et une description des accords importants de prestations de
+services entre entreprises associées, à l'exclusion des accords afférents à
+des services de recherche et développement. Ces informations incluent une
+description des capacités des principaux sites fournissant les services
+importants et des politiques appliquées en matière de prix de transfert pour
+répartir les coûts des services et déterminer les prix facturés pour les
+services intra-groupe ;
+
+e) Une description des principaux marchés géographiques sur lesquels les biens
+et services du groupe sont vendus ;
+
+f) Une analyse fonctionnelle décrivant les principales contributions des
+différentes entités du groupe à la création de valeur, c'est-à-dire les
+fonctions-clés exercées, les risques importants assumés et les actifs
+importants utilisés ;
+
+g) Une description des opérations importantes de réorganisations d'entreprises
+ainsi que d'acquisitions et de cessions d'éléments d'actif intervenues au
+cours de l'exercice ;
+
+h) Une description générale de la stratégie du groupe en matière de mise au
+point, de propriété et d'exploitation des actifs incorporels. Cette
+description comporte notamment la localisation des principales installations
+de recherche et développement et celle de la direction des activités de
+recherche et développement ;
+
+i) Une liste des actifs incorporels ou des catégories d'actifs incorporels qui
+sont importants pour l'établissement des prix de transfert ainsi que des
+entités qui en sont légalement propriétaires ;
+
+j) Une liste des accords importants entre entreprises associées relatifs aux
+actifs incorporels, y compris les accords de répartition de coûts, les
+principaux accords de services de recherche et les accords de licence ;
+
+k) Une description générale des éventuels transferts importants de parts
+d'actifs incorporels entre entreprises associées, mentionnant les pays et les
+rémunérations correspondantes ;
+
+l) Une description générale de la façon dont le groupe est financé, y compris
+une description des accords de financement importants conclus avec des
+prêteurs indépendants du groupe ;
+
+m) L'identification de tous les membres du groupe multinational exerçant une
+fonction de centrale de financement pour le groupe, y compris du pays de
+constitution des entités considérées et de leur siège de direction effective ;
+
+n) Une description générale des politiques du groupe en matière de prix de
+transfert relatives aux accords de financement entre entreprises associées ;
+
+o) Les états financiers consolidés annuels du groupe pour l'exercice fiscal
+s'ils sont préparés par ailleurs à des fins d'information financière,
+réglementaires, de gestion interne, fiscales ou autres ;
+
+p) Une liste et une description des accords préalables en matière de prix de
+transfert unilatéraux conclus par le groupe et des autres décisions des
+autorités fiscales concernant la répartition des bénéfices entre pays.
+
+2. Le fichier local comprend :
+
+a) Une description de la structure de gestion et un organigramme de
+l'entreprise ;
+
+b) Une description des activités effectuées et de la stratégie d'entreprise
+mise en œuvre en indiquant notamment si l'entreprise a été impliquée dans ou
+affectée par des réorganisations d'entreprises ou des transferts d'actifs
+incorporels pendant l'exercice ou l'exercice précédent et en expliquant les
+aspects de ces transactions qui affectent l'entreprise ;
+
+c) Une description des transactions importantes avec des entreprises associées
+et des conditions dans lesquelles elles sont réalisées. Cette description
+porte notamment sur les achats de services de fabrication, les acquisitions de
+biens, la fourniture de services, les prêts, les garanties financières et
+garanties de bonne exécution, la concession de licences portant des actifs
+incorporels ;
+
+d) Les montants des paiements et recettes intra-groupes pour chaque catégorie
+de transactions impliquant l'entreprise vérifiée ventilés en fonction de la
+juridiction fiscale du payeur ou du bénéficiaire étranger ;
+
+e) Une identification des entreprises associées impliquées dans chaque
+catégorie de transactions contrôlées et des relations qu'elles entretiennent
+avec l'entreprise vérifiée ;
+
+f) Une copie de tous les accords intra-groupes importants conclus par
+l'entreprise vérifiée ;
+
+g) Une analyse de comparabilité et une analyse fonctionnelle détaillées de
+l'entreprise vérifiée et des entreprises associées pour chaque catégorie de
+transactions, y compris les éventuels changements par rapport aux exercices
+précédents ;
+
+h) Une indication de la méthode de détermination des prix de transfert la plus
+adaptée pour chaque catégorie de transactions et des raisons pour lesquelles
+cette méthode a été choisie ;
+
+i) Une indication de l'entreprise associée qui a été choisie comme partie
+testée, le cas échéant, et une explication des raisons de cette sélection ;
+
+j) Une synthèse des hypothèses importantes qui ont été posées pour appliquer
+les méthodes de fixation des prix de transfert ;
+
+k) Le cas échéant, une explication des raisons pour lesquelles une analyse
+pluriannuelle des méthodes de prix de transfert a été appliquée ;
+
+l) Une liste et une description des transactions comparables sur le marché
+libre et des indicateurs financiers relatifs à des entreprises indépendantes
+utilisés dans le cadre de l'analyse des prix de transfert, y compris une
+description de la méthode de recherche de données comparables avec
+l'indication de la source de ces informations ;
+
+m) Une description des éventuels ajustements effectués en indiquant si ces
+ajustements ont été apportés aux résultats de la partie testée, aux
+transactions comparables sur le marché libre ou aux deux ;
+
+n) Une description des raisons pour lesquelles il a été conclu que les prix
+des transactions avaient été établis conformément au principe de pleine
+concurrence en application de la méthode de prix de transfert retenue ;
+
+o) Une synthèse des informations financières utilisées pour appliquer la
+méthode de détermination des prix de transfert ;
+
+p) Une copie des accords de fixation préalable des prix de transfert
+unilatéraux, bilatéraux et multilatéraux existants ainsi que des décisions
+d'autres autorités fiscales et qui sont liés à des transactions contrôlées
+avec l'entreprise vérifiée ;
+
+q) Les comptes financiers annuels de l'entreprise vérifiée ;
+
+r) Des informations et des tableaux de répartition indiquant comment les
+données financières utilisées pour appliquer la méthode de détermination des
+prix de transfert peuvent être reliées aux états financiers annuels ;
+
+s) Des tableaux synthétiques des données financières se rapportant aux
+transactions comparables utilisées avec l'indication des sources dont ces
+données sont tirées.
+
+III. – Cette documentation, qui ne se substitue pas aux justificatifs
+afférents à chaque transaction, est tenue à la disposition de l'administration
+à la date d'engagement de la vérification de comptabilité.
+
+Si la documentation requise n'est pas mise à sa disposition à cette date, ou
+ne l'est que partiellement, l'administration adresse à la personne morale
+mentionnée au I une mise en demeure de la produire ou de la compléter dans un
+délai de trente jours, en précisant la nature des documents ou compléments
+attendus. Cette mise en demeure doit indiquer les sanctions applicables en
+l'absence de réponse ou en cas de réponse partielle.
+
+```catala
+champ d'application Documentation:
+  # a : « supérieur ou égal à 400 millions d'euros ».
+  définition seuil sous condition texte sous forme Lpfl13aa_2018_01_01
+  conséquence égal à 400 000 000 €
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048838902
+
+I. – Les personnes morales établies en France :
+
+a) Dont le chiffre d'affaires annuel hors taxes ou l'actif brut figurant au
+bilan est supérieur ou égal à 150 millions d'euros, ou
+
+b) Détenant à la clôture de l'exercice, directement ou indirectement, plus de
+la moitié du capital ou des droits de vote d'une entité juridique – personne
+morale, organisme, fiducie ou institution comparable établie ou constituée en
+France ou hors de France – satisfaisant à l'une des conditions mentionnées au
+a, ou
+
+c) Dont plus de la moitié du capital ou des droits de vote est détenue, à la
+clôture de l'exercice, directement ou indirectement, par une entité juridique
+satisfaisant à l'une des conditions mentionnées au a, ou
+
+d) (Périmé)
+
+e) Appartenant à un groupe relevant du régime fiscal prévu à l'article 223 A
+ou à l'article 223 A bis du même code lorsque ce groupe comprend au moins une
+personne morale satisfaisant l'une des conditions mentionnées aux a, b, c ou
+d,
+
+doivent tenir à disposition de l'administration une documentation permettant
+de justifier la politique de prix de transfert pratiquée dans le cadre de
+transactions de toute nature réalisées avec des entités juridiques liées au
+sens du 12 de l'article 39 du même code établies ou constituées hors de
+France, ci-après désignées par les termes : " entreprises associées ”.
+
+II. - La documentation mentionnée au I comprend deux parties. La première
+partie constitue le fichier principal et comprend des informations sur le
+groupe d'entreprises associées et la seconde partie constitue le fichier local
+et comprend des informations sur l'entreprise vérifiée.
+
+1. Le fichier principal comprend :
+
+a) Un schéma illustrant la structure juridique et capitalistique du groupe
+ainsi que la situation géographique des entités opérationnelles ;
+
+b) Les sources importantes de bénéfices du groupe ;
+
+c) Une description de la chaîne d'approvisionnement des cinq principaux biens
+et services offerts par des entreprises du groupe ainsi que de tout autre bien
+et service représentant plus de 5 % du chiffre d'affaires du groupe ;
+
+d) Une liste et une description des accords importants de prestations de
+services entre entreprises associées, à l'exclusion des accords afférents à
+des services de recherche et développement. Ces informations incluent une
+description des capacités des principaux sites fournissant les services
+importants et des politiques appliquées en matière de prix de transfert pour
+répartir les coûts des services et déterminer les prix facturés pour les
+services intra-groupe ;
+
+e) Une description des principaux marchés géographiques sur lesquels les biens
+et services du groupe sont vendus ;
+
+f) Une analyse fonctionnelle décrivant les principales contributions des
+différentes entités du groupe à la création de valeur, c'est-à-dire les
+fonctions-clés exercées, les risques importants assumés et les actifs
+importants utilisés ;
+
+g) Une description des opérations importantes de réorganisations d'entreprises
+ainsi que d'acquisitions et de cessions d'éléments d'actif intervenues au
+cours de l'exercice ;
+
+h) Une description générale de la stratégie du groupe en matière de mise au
+point, de propriété et d'exploitation des actifs incorporels. Cette
+description comporte notamment la localisation des principales installations
+de recherche et développement et celle de la direction des activités de
+recherche et développement ;
+
+i) Une liste des actifs incorporels ou des catégories d'actifs incorporels qui
+sont importants pour l'établissement des prix de transfert ainsi que des
+entités qui en sont légalement propriétaires ;
+
+j) Une liste des accords importants entre entreprises associées relatifs aux
+actifs incorporels, y compris les accords de répartition de coûts, les
+principaux accords de services de recherche et les accords de licence ;
+
+k) Une description générale des éventuels transferts importants de parts
+d'actifs incorporels entre entreprises associées, mentionnant les pays et les
+rémunérations correspondantes ;
+
+l) Une description générale de la façon dont le groupe est financé, y compris
+une description des accords de financement importants conclus avec des
+prêteurs indépendants du groupe ;
+
+m) L'identification de tous les membres du groupe multinational exerçant une
+fonction de centrale de financement pour le groupe, y compris du pays de
+constitution des entités considérées et de leur siège de direction effective ;
+
+n) Une description générale des politiques du groupe en matière de prix de
+transfert relatives aux accords de financement entre entreprises associées ;
+
+o) Les états financiers consolidés annuels du groupe pour l'exercice fiscal
+s'ils sont préparés par ailleurs à des fins d'information financière,
+réglementaires, de gestion interne, fiscales ou autres ;
+
+p) Une liste et une description des accords préalables en matière de prix de
+transfert unilatéraux conclus par le groupe et des autres décisions des
+autorités fiscales concernant la répartition des bénéfices entre pays.
+
+2. Le fichier local comprend :
+
+a) Une description de la structure de gestion et un organigramme de
+l'entreprise ;
+
+b) Une description des activités effectuées et de la stratégie d'entreprise
+mise en œuvre en indiquant notamment si l'entreprise a été impliquée dans ou
+affectée par des réorganisations d'entreprises ou des transferts d'actifs
+incorporels pendant l'exercice ou l'exercice précédent et en expliquant les
+aspects de ces transactions qui affectent l'entreprise ;
+
+c) Une description des transactions importantes avec des entreprises associées
+et des conditions dans lesquelles elles sont réalisées. Cette description
+porte notamment sur les achats de services de fabrication, les acquisitions de
+biens, la fourniture de services, les prêts, les garanties financières et
+garanties de bonne exécution, la concession de licences portant des actifs
+incorporels ;
+
+d) Les montants des paiements et recettes intra-groupes pour chaque catégorie
+de transactions impliquant l'entreprise vérifiée ventilés en fonction de la
+juridiction fiscale du payeur ou du bénéficiaire étranger ;
+
+e) Une identification des entreprises associées impliquées dans chaque
+catégorie de transactions contrôlées et des relations qu'elles entretiennent
+avec l'entreprise vérifiée ;
+
+f) Une copie de tous les accords intra-groupes importants conclus par
+l'entreprise vérifiée ;
+
+g) Une analyse de comparabilité et une analyse fonctionnelle détaillées de
+l'entreprise vérifiée et des entreprises associées pour chaque catégorie de
+transactions, y compris les éventuels changements par rapport aux exercices
+précédents ;
+
+h) Une indication de la méthode de détermination des prix de transfert la plus
+adaptée pour chaque catégorie de transactions et des raisons pour lesquelles
+cette méthode a été choisie ;
+
+i) Une indication de l'entreprise associée qui a été choisie comme partie
+testée, le cas échéant, et une explication des raisons de cette sélection ;
+
+j) Une synthèse des hypothèses importantes qui ont été posées pour appliquer
+les méthodes de fixation des prix de transfert ;
+
+k) Le cas échéant, une explication des raisons pour lesquelles une analyse
+pluriannuelle des méthodes de prix de transfert a été appliquée ;
+
+l) Une liste et une description des transactions comparables sur le marché
+libre et des indicateurs financiers relatifs à des entreprises indépendantes
+utilisés dans le cadre de l'analyse des prix de transfert, y compris une
+description de la méthode de recherche de données comparables avec
+l'indication de la source de ces informations ;
+
+m) Une description des éventuels ajustements effectués en indiquant si ces
+ajustements ont été apportés aux résultats de la partie testée, aux
+transactions comparables sur le marché libre ou aux deux ;
+
+n) Une description des raisons pour lesquelles il a été conclu que les prix
+des transactions avaient été établis conformément au principe de pleine
+concurrence en application de la méthode de prix de transfert retenue ;
+
+o) Une synthèse des informations financières utilisées pour appliquer la
+méthode de détermination des prix de transfert ;
+
+p) Une copie des accords de fixation préalable des prix de transfert
+unilatéraux, bilatéraux et multilatéraux existants ainsi que des décisions
+d'autres autorités fiscales et qui sont liés à des transactions contrôlées
+avec l'entreprise vérifiée ;
+
+q) Les comptes financiers annuels de l'entreprise vérifiée ;
+
+r) Des informations et des tableaux de répartition indiquant comment les
+données financières utilisées pour appliquer la méthode de détermination des
+prix de transfert peuvent être reliées aux états financiers annuels ;
+
+s) Des tableaux synthétiques des données financières se rapportant aux
+transactions comparables utilisées avec l'indication des sources dont ces
+données sont tirées.
+
+III. – Cette documentation, qui ne se substitue pas aux justificatifs
+afférents à chaque transaction, est tenue à la disposition de l'administration
+à la date d'engagement de la vérification de comptabilité.
+
+Si la documentation requise n'est pas mise à sa disposition à cette date, ou
+ne l'est que partiellement, l'administration adresse à la personne morale
+mentionnée au I une mise en demeure de la produire ou de la compléter dans un
+délai de trente jours, en précisant la nature des documents ou compléments
+attendus. Cette mise en demeure doit indiquer les sanctions applicables en
+l'absence de réponse ou en cas de réponse partielle.
+
+```catala
+champ d'application Documentation:
+  # a : « supérieur ou égal à 150 millions d'euros ».
+  étiquette seuil_2024
+  définition seuil sous condition texte sous forme Lpfl13aa_2024_01_01
+  conséquence égal à 150 000 000 €
+
+  étiquette seuil_aucun
+  définition seuil sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDocumentation:
+  résultat avant contenu Documentation
+  résultat ancien contenu Documentation
+  résultat ancien_haut contenu Documentation
+  résultat nouveau contenu Documentation
+  résultat sous contenu Documentation
+  résultat sans_transactions contenu Documentation
+  résultat groupe contenu Documentation
+  résultat detenue contenu Documentation
+
+champ d'application TestDocumentation:
+  définition avant égal à résultat de Documentation avec {
+    -- date_appréciation: |2017-12-31| -- chiffre_affaires_ht: 500 000 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition ancien égal à résultat de Documentation avec {
+    -- date_appréciation: |2023-12-31| -- chiffre_affaires_ht: 200 000 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition ancien_haut égal à résultat de Documentation avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires_ht: 400 000 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition nouveau égal à résultat de Documentation avec {
+    -- date_appréciation: |2024-01-01| -- chiffre_affaires_ht: 150 000 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition sous égal à résultat de Documentation avec {
+    -- date_appréciation: |2024-01-01| -- chiffre_affaires_ht: 149 999 999,99 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition sans_transactions égal à résultat de Documentation avec {
+    -- date_appréciation: |2024-01-01| -- chiffre_affaires_ht: 500 000 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: faux
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition groupe égal à résultat de Documentation avec {
+    -- date_appréciation: |2025-01-01| -- chiffre_affaires_ht: 1 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: faux
+    -- membre_d_un_groupe_fiscal: vrai -- groupe_avec_une_entité_visée: vrai
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-03-01| }
+  définition detenue égal à résultat de Documentation avec {
+    -- date_appréciation: |2025-01-01| -- chiffre_affaires_ht: 1 000 € -- actif_brut: 0 €
+    -- détient_une_entité_visée: faux -- détenue_par_une_entité_visée: vrai
+    -- membre_d_un_groupe_fiscal: faux -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-12-15| }
+  assertion non avant.applicable et non avant.documentation_due
+  # Jusqu'aux exercices ouverts le 31 décembre 2023 : 400 millions.
+  assertion non ancien.documentation_due et ancien.seuil = 400 000 000 €
+  assertion ancien_haut.documentation_due
+  assertion nouveau.documentation_due et nouveau.seuil = 150 000 000 €
+  assertion non sous.documentation_due
+  assertion sans_transactions.personne_visée et non sans_transactions.documentation_due
+  assertion groupe.documentation_due
+  assertion detenue.documentation_due
+  assertion nouveau.date_limite_mise_en_demeure = |2026-03-31|
+  assertion detenue.date_limite_mise_en_demeure = |2027-01-14|
+```
