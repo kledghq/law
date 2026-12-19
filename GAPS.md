@@ -232,8 +232,8 @@ repository.
 | 215 | `lib/payroll/compute-payslip.ts`, `lib/mcp/payroll-tools.ts` and a payroll test import @kledg/law as a namespace (`import * as law`), so the inventory cannot see which rules they call. | `lib/payroll`, `lib/mcp/payroll-tools.ts` | | low | fixed in Kledg |
 | 216 | The manual IS adjustments hard-code the 2058-A lines '330' and 'WQ' instead of taking them from the law package. | `lib/corporate-tax/adjustments.ts` | | low | partly fixed in Kledg (law line missing) |
 | 217 | The 209 B profit of a controlled foreign company is not added to the 2058-A: the law package has no line for it, so the user enters a manual reintegration. | `lib/corporate-tax/international.ts` | CGI 209 B (`controlledForeignCompany`) | low | partly fixed in Kledg (law line missing) |
-| 218 | DSN event reports (dsn-signalement) still leave the calendar on export: an export is not a filing. | `lib/deadlines`, `lib/payroll/dsn/dsn-events.service.ts` | | medium | open |
-| 219 | The printed advertising tax is computed but not carried onto the CA3 line 47 automatically. | `lib/other-taxes/rules.ts`, `lib/vat-returns` | CGI 302 bis MA, CIBS L454-36 (`printedAdvertisingTax`) | low | open |
+| 218 | DSN event reports (dsn-signalement) still leave the calendar on export: an export is not a filing. | `lib/deadlines`, `lib/payroll/dsn/dsn-events.service.ts` | | medium | fixed in Kledg |
+| 219 | The printed advertising tax is computed but not carried onto the CA3 line 47 automatically. | `lib/other-taxes/rules.ts`, `lib/vat-returns` | CGI 302 bis MA, CIBS L454-36 (`printedAdvertisingTax`) | low | fixed in Kledg |
 | 220 | The 75 % withholding on dividends paid in a non-cooperative State is offered only for non-resident beneficiaries; CGI 187, 2 also covers a resident paid there. | `lib/dividends/rules.ts` | CGI 187, 2 | low | open |
 | 221 | nonResidentWithholdingPayment is never given feeWithholding, so the 8 € threshold rule before 2020-12-31 would not cover 182 B; no effect while the 182 B rule starts 2022-05-07. | `lib/deadlines/engine.ts` | CGI 182 B, 1959 | low | open |
 | 222 | payrollSettings.previousHeadcounts stores whole numbers with no year: index 0 is read as the year before, and averages such as 12,5 cannot be stored. | `lib/payroll/annual/annual.service.ts` | CSS L130-1 | low | open |
@@ -247,3 +247,6 @@ repository.
 | 230 | The CFE avis date is used as the date the roll goes into collection; the Impôts locaux page does not say so. | `lib/local-taxes` | CGI 1731 B | low | open |
 | 231 | The auditor-required company check builds the whole approval pack of the last exercice on every dashboard load. | `lib/company-checks` |  | low | open |
 | 232 | A holding typed by the user and not followed in Kledg is assumed to have its seat in France in the L233-15 table. | `lib/annexe/build-annexe.ts` | C. com. L233-15 | low | open |
+| 233 | The fleet incentive tax counted the whole fleet for the renewal gap; CIBS L421-132-4 counts only vehicles that joined from year−3. | `lib/other-taxes/rules.ts` | CIBS L421-132-4 | low | fixed in Kledg |
+| 234 | The facts of a share transfer (CGI 726, II case, real-estate company) can only be set when it is inscribed, not edited afterwards. | `lib/registers` | CGI 726 | low | open |
+| 235 | Kledg's text promised ZFU and ZRR reduced rates on a business purchase; since 2026 CGI 722 bis names only the FRR zones. | `lib/registration-duties/rules.ts` | CGI 722 bis | low | fixed in Kledg |

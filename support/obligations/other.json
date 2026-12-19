@@ -476,13 +476,11 @@
       "issue": "rare-events",
       "frequency": "event-driven, within one month of the transfer",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/registration-duties/rules.ts",
-          "lib/registers/documents.ts",
-          "lib/deadlines/rules.ts"
+          "lib/registration-duties/rules.ts"
         ],
-        "note": "shareTransferDuty and registrationDutyPayer: the duty on the ordre de mouvement, a warning when a transfer is recorded, and the deadline enregistrement-cession-titres (2759 within one month without a deed). Missing: the 726, II exemptions (same group, safeguard) and the real-estate company case (5 %) are not offered."
+        "note": "shareTransferDuty in lib/registration-duties/rules.ts on each transfer of the share register, with the CGI 726, II case and the real-estate company box (migration 20270329090000): the warning, the ordre de mouvement, the deadline enregistrement-cession-titres and record_share_movement. The facts can only be set when the transfer is inscribed (gap)."
       },
       "law": [
         "shareTransferDuty",
@@ -506,13 +504,11 @@
       "issue": "rare-events",
       "frequency": "event-driven, within one month of the act",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/registration-duties/rules.ts",
-          "lib/company-changes/record-company-change.service.ts",
-          "lib/deadlines/rules.ts"
+          "lib/registration-duties/rules.ts"
         ],
-        "note": "corporateActRegistration on the capital changes Kledg records (cash increase, reduction: registered free, CGI 810 and 814 C), shown on each change and as a warning; deadline enregistrement-acte. Missing: Kledg has no transformation or contribution in kind change."
+        "note": "corporateActRegistration in lib/registration-duties/rules.ts on the capital and statute changes Kledg records: cash increase, reduction, transformation (within one month), contribution in kind (2.2 % or 809 regime) and increase by reserves; shown on the change and as a warning with the deadline enregistrement-acte."
       },
       "law": [
         "corporateActRegistration"
@@ -591,10 +587,9 @@
         "status": "partial",
         "where": [
           "lib/other-taxes/rules.ts",
-          "lib/premises/rules.ts",
-          "lib/deadlines/rules.ts"
+          "lib/vat-returns/annexes.ts"
         ],
-        "note": "printedAdvertisingTax on the 6236 expenses of the previous year with annex3310A line 47; not carried onto the CA3 automatically (the user types it in the off-books amounts); the return for expenses from 2024 is taken as the April VAT return or the CA12 (LAW-MISSING)."
+        "note": "printedAdvertisingOfYear in lib/other-taxes/rules.ts calls printedAdvertisingTax on the 6236 expenses; lib/vat-returns/annexes.ts calls annex3310A and fills line 47 of the 3310-A on the March or first-quarter CA3 (and a CA12 line), lines 29/55, the PDF, CSV and MCP. Missing: which return carries the tax for expenses from 2024 is a local reading (D454-9, D161-27, A161-28) and the CA12 line is provisional, LAW-MISSING."
       },
       "law": [
         "printedAdvertisingTax",
@@ -622,13 +617,11 @@
       "issue": "large-companies",
       "frequency": "each year, on the 3310-A of January (line 119) or the CA12",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/other-taxes/rules.ts",
-          "lib/premises/rules.ts",
-          "lib/deadlines/rules.ts"
+          "lib/other-taxes/rules.ts"
         ],
-        "note": "fleetIncentiveTaxLiability and fleetIncentiveTax from the vehicle register at 100 vehicles or more, declared with the January vehicle taxes; vans, the low-carbon criterion and short leases are not read."
+        "note": "lib/other-taxes/rules.ts calls fleetIncentiveTaxLiability and fleetIncentiveTax from the vehicle register: a « Flotte » card with each car's low-carbon footprint and lease under a year, the vans, the renewal fleet of CIBS L421-132-4 (vehicles joined from year−3), saved in companies.otherTaxFacts and through save_other_tax_facts; declared with the January vehicle taxes."
       },
       "law": [
         "fleetIncentiveTax",
@@ -705,13 +698,11 @@
       "issue": "non-residents",
       "frequency": "each month, 2787-SD by the 15th of the following month for the premiums paid",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/other-taxes/rules.ts",
-          "lib/premises/rules.ts",
-          "lib/deadlines/rules.ts"
+          "lib/other-taxes/rules.ts"
         ],
-        "note": "insurancePremiumTax on the 616 premiums from a supplier outside France, grouped by month on the 2787 due the 15th of the next month (deadline tsca-2787). General rate and no tax representative assumed until the insurer is recorded; a foreign insurer without an address or VAT number is missed."
+        "note": "insurancePremiumTax in lib/other-taxes/rules.ts on the 616 premiums paid to an insurer abroad, with the contract class and the place of the risk recorded on the insurer; suppliers on 616 with no address or VAT number listed to be marked; the 2787 due the 15th of the next month (deadline tsca-2787)."
       },
       "law": [
         "insurancePremiumTax"
@@ -1097,13 +1088,11 @@
       "frequency": "event-driven, within one month of the act",
       "penalty": "10 % for late registration, 40 % after a formal notice (CGI art. 1728), and interest (CGI art. 1727)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/registration-duties/rules.ts",
-          "lib/fixed-assets/create-fixed-asset.service.ts",
-          "lib/deadlines/rules.ts"
+          "lib/registration-duties/rules.ts"
         ],
-        "note": "businessPurchaseDuty on a 206/207 asset: state, departmental and communal parts, 25 € minimum, entry lines 6354/447, 2672 without a deed, deadline enregistrement-fonds. Missing: the commune and the 722 bis zone are not held (assumes a commune over 5 000 inhabitants and states the other total); no draft entry."
+        "note": "businessPurchaseDuty in lib/registration-duties/rules.ts on a 206/207 purchase, with the commune size, the CGI 722 bis zone and the five-year and de minimis conditions asked on the fixed asset form; entry lines 6354/447, 2672 without a deed, deadline enregistrement-fonds."
       },
       "law": [
         "businessPurchaseDuty"

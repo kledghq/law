@@ -504,11 +504,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/other-taxes/rules.ts",
-          "lib/premises/rules.ts",
-          "lib/deadlines/rules.ts"
+          "lib/premises/rules.ts"
         ],
-        "note": "A permit per recorded works; developmentTax gives the value per m², the base, the archaeology tax and the 90-day declaration (deadline taxe-amenagement). The law package gives no tax amount: base times the voted rates is left to the user."
+        "note": "developmentTax in lib/premises/rules.ts gives the value per m², the base, the archaeology tax and the 90-day declaration; developmentTaxParts multiplies the base by the communal, departmental and regional rates typed on the permit. Missing: the amount (base × voted rates, CGI 1635 quater H, L to N) is computed in Kledg, not by the law package, LAW-MISSING."
       },
       "law": [
         "developmentTax"
