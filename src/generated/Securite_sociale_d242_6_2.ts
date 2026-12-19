@@ -19,32 +19,35 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 24, 12, 24, 17, ["Code de la sécurité sociale, article D242-6-2"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 37, 12, 37, 22, ["Code de la sécurité sociale, article D242-6-2"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 38, 12, 38, 16, ["Code de la sécurité sociale, article D242-6-2"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 46, 27, 46, 37, ["Texte applicable", "Code de la sécurité sociale, article D242-6-2"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 51, 22, 51, 54, ["Texte applicable", "Code de la sécurité sociale, article D242-6-2"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 74, 5, 75, 57, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 76, 32, 76, 65, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 76, 37, 76, 42, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 80, 26, 80, 31, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 85, 22, 85, 32, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 90, 22, 90, 34, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 98, 12, 98, 17, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 102, 5, 103, 52, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 104, 3, 104, 40, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 110, 12, 110, 15, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 111, 12, 111, 15, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 112, 12, 112, 16, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 113, 12, 113, 16, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 116, 25, 117, 59, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 118, 25, 119, 59, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 120, 26, 121, 60, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 122, 26, 123, 60, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 124, 3, 124, 27, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 125, 3, 125, 43, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 126, 3, 126, 38, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 127, 3, 127, 39, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 128, 3, 128, 46, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 38, 12, 38, 22, ["Code de la sécurité sociale, article D242-6-2"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 39, 12, 39, 16, ["Code de la sécurité sociale, article D242-6-2"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 47, 27, 47, 37, ["Texte applicable", "Code de la sécurité sociale, article D242-6-2"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 52, 22, 52, 54, ["Texte applicable", "Code de la sécurité sociale, article D242-6-2"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 75, 5, 76, 57, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 77, 32, 77, 65, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 77, 37, 77, 42, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 81, 26, 81, 31, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 86, 22, 86, 32, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 91, 22, 91, 34, ["Règles", "Code de la sécurité sociale, article D242-6-2"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 99, 12, 99, 17, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 103, 5, 104, 52, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 105, 3, 105, 40, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 111, 12, 111, 15, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 112, 12, 112, 15, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 113, 12, 113, 16, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 114, 12, 114, 16, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 117, 25, 118, 61, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 119, 25, 120, 61, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 121, 26, 122, 62, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 123, 26, 124, 62, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 125, 3, 125, 27, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 126, 3, 126, 43, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 127, 3, 127, 38, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 128, 3, 128, 39, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 129, 3, 129, 46, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 135, 12, 135, 13, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 139, 23, 140, 62, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_4/article_d242_6_2.catala_fr", 141, 3, 141, 41, ["Tests", "Code de la sécurité sociale, article D242-6-2"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -84,13 +87,17 @@ export interface TestSeuils {
   readonly e150: ModeTarification;
 }
 
+export interface TestEffectifDecimal {
+  readonly r: ModeTarification;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
 export interface ModeTarificationIn {
   readonly dateAppreciationIn: R.CDate;
-  readonly effectifIn: R.Integer;
+  readonly effectifIn: R.Decimal;
 }
 
 export interface TestAvantIn {
@@ -99,7 +106,10 @@ export interface TestAvantIn {
 export interface TestSeuilsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26];
+export interface TestEffectifDecimalIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -133,7 +143,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
 
 export function modeTarification(modeTarificationIn: ModeTarificationIn): ModeTarification {
   let dateAppreciation!: R.CDate;
-  let effectif!: R.Integer;
+  let effectif!: R.Decimal;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
@@ -174,12 +184,12 @@ export function modeTarification(modeTarificationIn: ModeTarificationIn): ModeTa
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  if ((effectif < BigInt(20))) {
+  if ((R.compareRat(effectif, R.Decimal.of("20")) < 0)) {
     mode1 = R.present([R.inj("Collective", R.UNIT, 0), loc[9]] as const);
   } else {
      mode1 = R.absent;
   }
-  if ((effectif >= BigInt(150))) {
+  if ((R.compareRat(effectif, R.Decimal.of("150")) >= 0)) {
     mode1__1 = R.present([R.inj("Individuelle", R.UNIT, 2), loc[10]] as const);
   } else {
      mode1__1 = R.absent;
@@ -258,7 +268,7 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   let testSeuils3!: Tarification;
   let testSeuils__4!: boolean;
   let testSeuils4!: Tarification;
-  result = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(19) });
+  result = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("19") });
   result1 = { applicable: result.applicable, mode: result.mode };
   e19__1 = R.present([result1, loc[18]] as const);
   if (e19__1.tag === "Absent") {
@@ -268,7 +278,7 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
     arg = e19__1.value;
     e19 = arg[0];
   }
-  result__1 = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(20) });
+  result__1 = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("20") });
   result1__1 = { applicable: result__1.applicable, mode: result__1.mode };
   e20__1 = R.present([result1__1, loc[19]] as const);
   if (e20__1.tag === "Absent") {
@@ -278,7 +288,7 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
     arg = e20__1.value;
     e20 = arg[0];
   }
-  result__2 = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(149) });
+  result__2 = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("149") });
   result1__2 = { applicable: result__2.applicable, mode: result__2.mode };
   e149__1 = R.present([result1__2, loc[20]] as const);
   if (e149__1.tag === "Absent") {
@@ -288,7 +298,7 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
     arg = e149__1.value;
     e149 = arg[0];
   }
-  result__3 = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(150) });
+  result__3 = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("150") });
   result1__3 = { applicable: result__3.applicable, mode: result__3.mode };
   e150__1 = R.present([result1__3, loc[21]] as const);
   if (e150__1.tag === "Absent") {
@@ -361,6 +371,41 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   return { e19: e19, e20: e20, e149: e149, e150: e150 };
 }
 
+export function testEffectifDecimal(testEffectifDecimalIn: TestEffectifDecimalIn): TestEffectifDecimal {
+  let r!: ModeTarification;
+  let result!: ModeTarification;
+  let result1!: ModeTarification;
+  let r__1!: R.Option<readonly [ModeTarification, R.SourcePosition]>;
+  let arg!: readonly [ModeTarification, R.SourcePosition];
+  let testEffectifDecimal__1!: boolean;
+  let testEffectifDecimal1!: Tarification;
+  result = modeTarification({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("1999/100") });
+  result1 = { applicable: result.applicable, mode: result.mode };
+  r__1 = R.present([result1, loc[28]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  testEffectifDecimal1 = r.mode;
+  if (testEffectifDecimal1.tag === "Collective") {
+    testEffectifDecimal__1 = true;
+  }
+  else if (testEffectifDecimal1.tag === "Mixte") {
+    testEffectifDecimal__1 = false;
+  }
+  else if (testEffectifDecimal1.tag === "Individuelle") {
+    testEffectifDecimal__1 = false;
+  }
+  if ((!testEffectifDecimal__1)) {
+    r;
+    R.error("AssertionFailed", loc[29]);
+  }
+  return { r: r };
+}
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
   "TestAvant": () => {
@@ -412,6 +457,21 @@ export const __tests: Record<string, () => unknown> = {
     }
     testSeuilsTest = testSeuils1;
     return testSeuilsTest;
+  },
+  "TestEffectifDécimal": () => {
+    let testEffectifDecimal1!: TestEffectifDecimal;
+    let testEffectifDecimalTest!: TestEffectifDecimal;
+    testEffectifDecimal1 = testEffectifDecimal({  });
+    if ((!(testEffectifDecimal1.r.applicable === true))) {
+      testEffectifDecimal1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testEffectifDecimal1.r.mode, R.inj("Collective", R.UNIT, 0)))) {
+      testEffectifDecimal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for mode: inconsistency between interpreter and runtime detected");
+    }
+    testEffectifDecimalTest = testEffectifDecimal1;
+    return testEffectifDecimalTest;
   },
 }
 

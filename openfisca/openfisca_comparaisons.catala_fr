@@ -357,7 +357,7 @@ champ d'application TestPaieTaux2026:
   définition fnal_49 égal à
     résultat de Construction_et_de_l_habitation_l813_5.ContributionFnal avec {
       -- date_appréciation: |2026-06-30|
-      -- effectif: 49
+      -- effectif: 49,0
       -- employeur_agricole: faux
       -- assiette_plafonnée: 4 000 €
       -- assiette_totale: 5 000 €
@@ -365,7 +365,7 @@ champ d'application TestPaieTaux2026:
   définition fnal_50 égal à
     résultat de Construction_et_de_l_habitation_l813_5.ContributionFnal avec {
       -- date_appréciation: |2026-06-30|
-      -- effectif: 50
+      -- effectif: 50,0
       -- employeur_agricole: faux
       -- assiette_plafonnée: 4 000 €
       -- assiette_totale: 5 000 €
@@ -472,7 +472,7 @@ champ d'application TestPaieForfaitSocialEtMobilité:
       General_des_collectivites_territoriales_l2333_64.AssujettissementVersementMobilité
       avec {
         -- date_appréciation: |2026-06-30|
-        -- effectif: 10
+        -- effectif: 10,0
         -- organisme_social_reconnu_utilité_publique: faux
         -- association_intermédiaire: faux
         -- rang_année_franchissement: 0
@@ -482,7 +482,7 @@ champ d'application TestPaieForfaitSocialEtMobilité:
       General_des_collectivites_territoriales_l2333_64.AssujettissementVersementMobilité
       avec {
         -- date_appréciation: |2026-06-30|
-        -- effectif: 11
+        -- effectif: 11,0
         -- organisme_social_reconnu_utilité_publique: faux
         -- association_intermédiaire: faux
         -- rang_année_franchissement: 0

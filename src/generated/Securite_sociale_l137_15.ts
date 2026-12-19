@@ -19,98 +19,98 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 45, 12, 45, 17, ["Code de la sécurité sociale, article L137-15"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 74, 12, 74, 22, ["Code de la sécurité sociale, article L137-15"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 75, 12, 75, 21, ["Code de la sécurité sociale, article L137-15"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 82, 12, 82, 22, ["Code de la sécurité sociale, article L137-15"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 84, 12, 84, 17, ["Code de la sécurité sociale, article L137-15"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 92, 27, 92, 37, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 97, 22, 97, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 102, 22, 102, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 107, 22, 107, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 112, 22, 112, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 117, 22, 117, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 122, 22, 122, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 127, 22, 127, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 542, 5, 543, 57, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 544, 32, 544, 65, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 544, 37, 544, 42, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 547, 5, 547, 10, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 547, 5, 549, 57, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 548, 8, 548, 13, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 549, 8, 549, 13, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 552, 5, 568, 26, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 559, 24, 559, 34, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 563, 8, 563, 18, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 565, 31, 565, 41, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 567, 38, 567, 43, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 574, 5, 575, 57, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 576, 32, 576, 65, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 576, 37, 576, 42, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 578, 27, 578, 29, ["Règles", "Code de la sécurité sociale, article L137-15"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 586, 12, 586, 17, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 590, 5, 591, 52, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 592, 3, 592, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 598, 12, 598, 25, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 599, 12, 599, 25, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 600, 12, 600, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 601, 12, 601, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 602, 12, 602, 28, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 603, 12, 603, 28, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 604, 12, 604, 29, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 605, 12, 605, 29, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 606, 12, 606, 29, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 607, 12, 607, 34, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 608, 12, 608, 17, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 612, 5, 617, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 619, 5, 624, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 626, 5, 631, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 633, 5, 638, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 640, 5, 645, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 647, 5, 652, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 654, 5, 659, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 661, 5, 666, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 668, 5, 673, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 675, 5, 680, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 682, 5, 687, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 688, 3, 688, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 689, 3, 689, 36, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 690, 3, 690, 56, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 691, 3, 691, 52, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 692, 3, 692, 43, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 693, 3, 693, 43, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 694, 3, 694, 44, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 695, 3, 695, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 696, 3, 696, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 697, 3, 697, 49, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 698, 3, 698, 28, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 704, 12, 704, 17, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 705, 12, 705, 24, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 706, 12, 706, 20, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 709, 27, 710, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 711, 34, 712, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 713, 30, 714, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 715, 3, 715, 33, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 716, 3, 716, 36, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 717, 3, 717, 36, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 718, 3, 718, 32, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 724, 12, 724, 30, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 725, 12, 725, 30, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 726, 12, 726, 26, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 727, 12, 727, 27, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 728, 12, 728, 30, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 729, 12, 729, 20, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 733, 5, 735, 58, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 737, 5, 739, 59, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 741, 5, 743, 57, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 745, 5, 747, 58, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 749, 5, 751, 58, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 753, 5, 754, 52, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 755, 3, 755, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 756, 3, 756, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 757, 3, 757, 37, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 758, 3, 758, 42, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 759, 3, 759, 45, ["Tests", "Code de la sécurité sociale, article L137-15"])
-const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 760, 3, 760, 65, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 75, 12, 75, 22, ["Code de la sécurité sociale, article L137-15"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 76, 12, 76, 21, ["Code de la sécurité sociale, article L137-15"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 83, 12, 83, 22, ["Code de la sécurité sociale, article L137-15"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 85, 12, 85, 17, ["Code de la sécurité sociale, article L137-15"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 93, 27, 93, 37, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 98, 22, 98, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 103, 22, 103, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 108, 22, 108, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 113, 22, 113, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 118, 22, 118, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 123, 22, 123, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 128, 22, 128, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-15"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 543, 5, 544, 57, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 545, 32, 545, 65, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 545, 37, 545, 42, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 548, 5, 548, 10, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 548, 5, 550, 57, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 549, 8, 549, 13, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 550, 8, 550, 13, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 553, 5, 569, 26, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 560, 24, 560, 34, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 564, 8, 564, 18, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 566, 31, 566, 41, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 568, 38, 568, 43, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 575, 5, 576, 57, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 577, 32, 577, 65, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 577, 37, 577, 42, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 579, 27, 579, 29, ["Règles", "Code de la sécurité sociale, article L137-15"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 587, 12, 587, 17, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 591, 5, 592, 52, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 593, 3, 593, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 599, 12, 599, 25, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 600, 12, 600, 25, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 601, 12, 601, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 602, 12, 602, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 603, 12, 603, 28, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 604, 12, 604, 28, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 605, 12, 605, 29, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 606, 12, 606, 29, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 607, 12, 607, 29, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 608, 12, 608, 34, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 609, 12, 609, 17, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 613, 5, 618, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 620, 5, 625, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 627, 5, 632, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 634, 5, 639, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 641, 5, 646, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 648, 5, 653, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 655, 5, 660, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 662, 5, 667, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 669, 5, 674, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 676, 5, 681, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 683, 5, 688, 6, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 689, 3, 689, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 690, 3, 690, 36, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 691, 3, 691, 56, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 692, 3, 692, 52, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 693, 3, 693, 43, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 694, 3, 694, 43, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 695, 3, 695, 44, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 696, 3, 696, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 697, 3, 697, 40, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 698, 3, 698, 49, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 699, 3, 699, 28, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 705, 12, 705, 17, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 706, 12, 706, 24, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 707, 12, 707, 20, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 710, 27, 711, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 712, 34, 713, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 714, 30, 715, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 716, 3, 716, 33, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 717, 3, 717, 36, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 718, 3, 718, 36, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 719, 3, 719, 32, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 725, 12, 725, 30, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 726, 12, 726, 30, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 727, 12, 727, 26, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 728, 12, 728, 27, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 729, 12, 729, 30, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 730, 12, 730, 20, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 734, 5, 736, 60, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 738, 5, 740, 61, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 742, 5, 744, 59, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 746, 5, 748, 60, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 750, 5, 752, 60, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 754, 5, 755, 52, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 756, 3, 756, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 757, 3, 757, 41, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 758, 3, 758, 37, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 759, 3, 759, 42, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 760, 3, 760, 45, ["Tests", "Code de la sécurité sociale, article L137-15"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr", 761, 3, 761, 65, ["Tests", "Code de la sécurité sociale, article L137-15"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -202,7 +202,7 @@ export interface TexteApplicableIn {
 export interface AssujettissementForfaitSocialIn {
   readonly dateAppreciationIn: R.CDate;
   readonly natureIn: NatureSomme;
-  readonly effectifIn: R.Integer;
+  readonly effectifIn: R.Decimal;
   readonly obligationParticipationIn: boolean;
 }
 
@@ -329,7 +329,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
 export function assujettissementForfaitSocial(assujettissementForfaitSocialIn: AssujettissementForfaitSocialIn): AssujettissementForfaitSocial {
   let dateAppreciation!: R.CDate;
   let nature!: NatureSomme;
-  let effectif!: R.Integer;
+  let effectif!: R.Decimal;
   let obligationParticipation!: boolean;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
@@ -492,7 +492,7 @@ export function assujettissementForfaitSocial(assujettissementForfaitSocialIn: A
     applicable = arg[0];
   }
   if (nature.tag === "PrevoyanceComplementaire") {
-    assujetti__1 = (effectif >= BigInt(11));
+    assujetti__1 = (R.compareRat(effectif, R.Decimal.of("11")) >= 0);
   }
   else if (nature.tag === "Participation") {
     if (avant2019.tag === "Absent") {
@@ -512,7 +512,7 @@ export function assujettissementForfaitSocial(assujettissementForfaitSocialIn: A
       arg = avant2019.value;
       assujetti1 = arg[0];
     }
-    assujetti__1 = (assujetti1 || (obligationParticipation && (!((effectif >= BigInt(50)) && (effectif < BigInt(250))))));
+    assujetti__1 = (assujetti1 || (obligationParticipation && (!((R.compareRat(effectif, R.Decimal.of("50")) >= 0) && (R.compareRat(effectif, R.Decimal.of("250")) < 0)))));
   }
   else if (nature.tag === "VersementPlanEpargne") {
     if (avant2019.tag === "Absent") {
@@ -732,7 +732,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   let result__10!: AssujettissementForfaitSocial;
   let result1__10!: AssujettissementForfaitSocial;
   let autre__1!: R.Option<readonly [AssujettissementForfaitSocial, R.SourcePosition]>;
-  result = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("PrevoyanceComplementaire", R.UNIT, 0), effectifIn: BigInt(10), obligationParticipationIn: false });
+  result = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("PrevoyanceComplementaire", R.UNIT, 0), effectifIn: R.Decimal.of("10"), obligationParticipationIn: false });
   result1 = { applicable: result.applicable, assujetti: result.assujetti };
   prevoyance10__1 = R.present([result1, loc[43]] as const);
   if (prevoyance10__1.tag === "Absent") {
@@ -742,7 +742,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = prevoyance10__1.value;
     prevoyance10 = arg[0];
   }
-  result__1 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("PrevoyanceComplementaire", R.UNIT, 0), effectifIn: BigInt(11), obligationParticipationIn: false });
+  result__1 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("PrevoyanceComplementaire", R.UNIT, 0), effectifIn: R.Decimal.of("11"), obligationParticipationIn: false });
   result1__1 = { applicable: result__1.applicable, assujetti: result__1.assujetti };
   prevoyance11__1 = R.present([result1__1, loc[44]] as const);
   if (prevoyance11__1.tag === "Absent") {
@@ -752,7 +752,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = prevoyance11__1.value;
     prevoyance11 = arg[0];
   }
-  result__2 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2019, 1, 1), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: BigInt(30), obligationParticipationIn: false });
+  result__2 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2019, 1, 1), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: R.Decimal.of("30"), obligationParticipationIn: false });
   result1__2 = { applicable: result__2.applicable, assujetti: result__2.assujetti };
   participationSansObligation__1 = R.present([result1__2, loc[45]] as const);
   if (participationSansObligation__1.tag === "Absent") {
@@ -762,7 +762,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = participationSansObligation__1.value;
     participationSansObligation = arg[0];
   }
-  result__3 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: BigInt(60), obligationParticipationIn: true });
+  result__3 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: R.Decimal.of("60"), obligationParticipationIn: true });
   result1__3 = { applicable: result__3.applicable, assujetti: result__3.assujetti };
   participationAvecObligation__1 = R.present([result1__3, loc[46]] as const);
   if (participationAvecObligation__1.tag === "Absent") {
@@ -772,7 +772,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = participationAvecObligation__1.value;
     participationAvecObligation = arg[0];
   }
-  result__4 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: BigInt(49), obligationParticipationIn: false });
+  result__4 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: R.Decimal.of("49"), obligationParticipationIn: false });
   result1__4 = { applicable: result__4.applicable, assujetti: result__4.assujetti };
   interessement49__1 = R.present([result1__4, loc[47]] as const);
   if (interessement49__1.tag === "Absent") {
@@ -782,7 +782,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = interessement49__1.value;
     interessement49 = arg[0];
   }
-  result__5 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: BigInt(50), obligationParticipationIn: true });
+  result__5 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: R.Decimal.of("50"), obligationParticipationIn: true });
   result1__5 = { applicable: result__5.applicable, assujetti: result__5.assujetti };
   interessement50__1 = R.present([result1__5, loc[48]] as const);
   if (interessement50__1.tag === "Absent") {
@@ -792,7 +792,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = interessement50__1.value;
     interessement50 = arg[0];
   }
-  result__6 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: BigInt(249), obligationParticipationIn: true });
+  result__6 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: R.Decimal.of("249"), obligationParticipationIn: true });
   result1__6 = { applicable: result__6.applicable, assujetti: result__6.assujetti };
   interessement249__1 = R.present([result1__6, loc[49]] as const);
   if (interessement249__1.tag === "Absent") {
@@ -802,7 +802,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = interessement249__1.value;
     interessement249 = arg[0];
   }
-  result__7 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: BigInt(250), obligationParticipationIn: true });
+  result__7 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: R.Decimal.of("250"), obligationParticipationIn: true });
   result1__7 = { applicable: result__7.applicable, assujetti: result__7.assujetti };
   interessement250__1 = R.present([result1__7, loc[50]] as const);
   if (interessement250__1.tag === "Absent") {
@@ -812,7 +812,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = interessement250__1.value;
     interessement250 = arg[0];
   }
-  result__8 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2023, 8, 31), natureIn: R.inj("RuptureConventionnelle", R.UNIT, 4), effectifIn: BigInt(5), obligationParticipationIn: false });
+  result__8 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2023, 8, 31), natureIn: R.inj("RuptureConventionnelle", R.UNIT, 4), effectifIn: R.Decimal.of("5"), obligationParticipationIn: false });
   result1__8 = { applicable: result__8.applicable, assujetti: result__8.assujetti };
   ruptureAout2023__1 = R.present([result1__8, loc[51]] as const);
   if (ruptureAout2023__1.tag === "Absent") {
@@ -822,7 +822,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = ruptureAout2023__1.value;
     ruptureAout2023 = arg[0];
   }
-  result__9 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2023, 9, 1), natureIn: R.inj("RuptureConventionnelle", R.UNIT, 4), effectifIn: BigInt(5), obligationParticipationIn: false });
+  result__9 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2023, 9, 1), natureIn: R.inj("RuptureConventionnelle", R.UNIT, 4), effectifIn: R.Decimal.of("5"), obligationParticipationIn: false });
   result1__9 = { applicable: result__9.applicable, assujetti: result__9.assujetti };
   ruptureSeptembre2023__1 = R.present([result1__9, loc[52]] as const);
   if (ruptureSeptembre2023__1.tag === "Absent") {
@@ -832,7 +832,7 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
     arg = ruptureSeptembre2023__1.value;
     ruptureSeptembre2023 = arg[0];
   }
-  result__10 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("AutreSomme", R.UNIT, 5), effectifIn: BigInt(5), obligationParticipationIn: false });
+  result__10 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), natureIn: R.inj("AutreSomme", R.UNIT, 5), effectifIn: R.Decimal.of("5"), obligationParticipationIn: false });
   result1__10 = { applicable: result__10.applicable, assujetti: result__10.assujetti };
   autre__1 = R.present([result1__10, loc[53]] as const);
   if (autre__1.tag === "Absent") {
@@ -979,7 +979,7 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
   let result1__5!: TexteApplicable;
   let versions__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let testAvant2019__1!: boolean;
-  result = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2018, 12, 31), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: BigInt(30), obligationParticipationIn: false });
+  result = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2018, 12, 31), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: R.Decimal.of("30"), obligationParticipationIn: false });
   result1 = { applicable: result.applicable, assujetti: result.assujetti };
   participation2018__1 = R.present([result1, loc[81]] as const);
   if (participation2018__1.tag === "Absent") {
@@ -989,7 +989,7 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
     arg = participation2018__1.value;
     participation2018 = arg[0];
   }
-  result__1 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2018, 9, 1), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: BigInt(100), obligationParticipationIn: true });
+  result__1 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2018, 9, 1), natureIn: R.inj("Interessement", R.UNIT, 2), effectifIn: R.Decimal.of("100"), obligationParticipationIn: true });
   result1__1 = { applicable: result__1.applicable, assujetti: result__1.assujetti };
   interessement2018__1 = R.present([result1__1, loc[82]] as const);
   if (interessement2018__1.tag === "Absent") {
@@ -999,7 +999,7 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
     arg = interessement2018__1.value;
     interessement2018 = arg[0];
   }
-  result__2 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2016, 1, 1), natureIn: R.inj("VersementPlanEpargne", R.UNIT, 3), effectifIn: BigInt(5), obligationParticipationIn: false });
+  result__2 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2016, 1, 1), natureIn: R.inj("VersementPlanEpargne", R.UNIT, 3), effectifIn: R.Decimal.of("5"), obligationParticipationIn: false });
   result1__2 = { applicable: result__2.applicable, assujetti: result__2.assujetti };
   versement2016__1 = R.present([result1__2, loc[83]] as const);
   if (versement2016__1.tag === "Absent") {
@@ -1009,7 +1009,7 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
     arg = versement2016__1.value;
     versement2016 = arg[0];
   }
-  result__3 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2018, 6, 30), natureIn: R.inj("PrevoyanceComplementaire", R.UNIT, 0), effectifIn: BigInt(10), obligationParticipationIn: false });
+  result__3 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2018, 6, 30), natureIn: R.inj("PrevoyanceComplementaire", R.UNIT, 0), effectifIn: R.Decimal.of("10"), obligationParticipationIn: false });
   result1__3 = { applicable: result__3.applicable, assujetti: result__3.assujetti };
   prevoyance2018__1 = R.present([result1__3, loc[84]] as const);
   if (prevoyance2018__1.tag === "Absent") {
@@ -1019,7 +1019,7 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
     arg = prevoyance2018__1.value;
     prevoyance2018 = arg[0];
   }
-  result__4 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2019, 1, 1), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: BigInt(30), obligationParticipationIn: false });
+  result__4 = assujettissementForfaitSocial({ dateAppreciationIn: R.date(2019, 1, 1), natureIn: R.inj("Participation", R.UNIT, 1), effectifIn: R.Decimal.of("30"), obligationParticipationIn: false });
   result1__4 = { applicable: result__4.applicable, assujetti: result__4.assujetti };
   participation2019__1 = R.present([result1__4, loc[85]] as const);
   if (participation2019__1.tag === "Absent") {

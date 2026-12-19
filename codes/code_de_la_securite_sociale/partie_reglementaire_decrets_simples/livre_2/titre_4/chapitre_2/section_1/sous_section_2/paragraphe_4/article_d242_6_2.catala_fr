@@ -31,7 +31,8 @@ déclaration énumération Tarification:
 déclaration champ d'application ModeTarification:
   entrée date_appréciation contenu date
   # Effectif global de l'entreprise (article R. 130-1).
-  entrée effectif contenu entier
+  # Effectif décimal (code de la sécurité sociale, article L. 130-1).
+  entrée effectif contenu décimal
   interne texte contenu Texte
   # Une rédaction de l'article est en vigueur à la date d'appréciation.
   résultat applicable contenu booléen
@@ -81,12 +82,12 @@ champ d'application ModeTarification:
 
   # 1° : moins de 20 salariés.
   exception mixte
-  définition mode sous condition effectif < 20
+  définition mode sous condition effectif < 20,0
   conséquence égal à Collective
 
   # 2° : au moins 150 salariés.
   exception mixte
-  définition mode sous condition effectif >= 150
+  définition mode sous condition effectif >= 150,0
   conséquence égal à Individuelle
 ```
 
@@ -114,16 +115,28 @@ déclaration champ d'application TestSeuils:
 
 champ d'application TestSeuils:
   définition e19 égal à résultat de ModeTarification avec
-    { -- date_appréciation: |2026-06-30| -- effectif: 19 }
+    { -- date_appréciation: |2026-06-30| -- effectif: 19,0 }
   définition e20 égal à résultat de ModeTarification avec
-    { -- date_appréciation: |2026-06-30| -- effectif: 20 }
+    { -- date_appréciation: |2026-06-30| -- effectif: 20,0 }
   définition e149 égal à résultat de ModeTarification avec
-    { -- date_appréciation: |2026-06-30| -- effectif: 149 }
+    { -- date_appréciation: |2026-06-30| -- effectif: 149,0 }
   définition e150 égal à résultat de ModeTarification avec
-    { -- date_appréciation: |2026-06-30| -- effectif: 150 }
+    { -- date_appréciation: |2026-06-30| -- effectif: 150,0 }
   assertion e19.applicable
   assertion e19.mode sous forme Collective
   assertion e20.mode sous forme Mixte
   assertion e149.mode sous forme Mixte
   assertion e150.mode sous forme Individuelle
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEffectifDécimal:
+  résultat r contenu ModeTarification
+
+champ d'application TestEffectifDécimal:
+  # Effectif de 19,99 : sous le seuil de vingt salariés.
+  définition r égal à résultat de ModeTarification avec
+    { -- date_appréciation: |2026-06-30| -- effectif: 19,99 }
+  assertion r.mode sous forme Collective
 ```

@@ -40,7 +40,8 @@ déclaration champ d'application TexteApplicable:
 déclaration champ d'application AssujettissementVersementMobilité:
   entrée date_appréciation contenu date
   # Effectif salarié employé dans la zone où le versement est institué.
-  entrée effectif contenu entier
+  # Effectif décimal (code de la sécurité sociale, article L. 130-1).
+  entrée effectif contenu décimal
   # Fondation ou association reconnue d'utilité publique à but non lucratif
   # dont l'activité est de caractère social.
   entrée organisme_social_reconnu_utilité_publique contenu booléen
@@ -227,7 +228,7 @@ champ d'application AssujettissementVersementMobilité:
     ou (association_intermédiaire et texte sous forme Generaldescollectivitesterritorialesl233364_2020_12_31)
 
   # I, premier alinéa : au moins onze salariés.
-  définition assujetti égal à applicable et non exonéré et effectif >= 11
+  définition assujetti égal à applicable et non exonéré et effectif >= 11,0
 
   étiquette versement_entier
   définition fraction_due égal à si assujetti alors 1,0 sinon 0,0
@@ -283,14 +284,14 @@ déclaration champ d'application TestAssujettissement:
 champ d'application TestAssujettissement:
   définition e10 égal à résultat de AssujettissementVersementMobilité avec {
     -- date_appréciation: |2026-06-30|
-    -- effectif: 10
+    -- effectif: 10,0
     -- organisme_social_reconnu_utilité_publique: faux
     -- association_intermédiaire: faux
     -- rang_année_franchissement: 0
   }
   définition e11 égal à résultat de AssujettissementVersementMobilité avec {
     -- date_appréciation: |2026-06-30|
-    -- effectif: 11
+    -- effectif: 11,0
     -- organisme_social_reconnu_utilité_publique: faux
     -- association_intermédiaire: faux
     -- rang_année_franchissement: 0
@@ -298,7 +299,7 @@ champ d'application TestAssujettissement:
   définition fondation égal à
     résultat de AssujettissementVersementMobilité avec {
       -- date_appréciation: |2026-06-30|
-      -- effectif: 200
+      -- effectif: 200,0
       -- organisme_social_reconnu_utilité_publique: vrai
       -- association_intermédiaire: faux
       -- rang_année_franchissement: 0
@@ -306,7 +307,7 @@ champ d'application TestAssujettissement:
   définition intermédiaire_2020 égal à
     résultat de AssujettissementVersementMobilité avec {
       -- date_appréciation: |2020-12-30|
-      -- effectif: 20
+      -- effectif: 20,0
       -- organisme_social_reconnu_utilité_publique: faux
       -- association_intermédiaire: vrai
       -- rang_année_franchissement: 0
@@ -314,7 +315,7 @@ champ d'application TestAssujettissement:
   définition intermédiaire_2021 égal à
     résultat de AssujettissementVersementMobilité avec {
       -- date_appréciation: |2020-12-31|
-      -- effectif: 20
+      -- effectif: 20,0
       -- organisme_social_reconnu_utilité_publique: faux
       -- association_intermédiaire: vrai
       -- rang_année_franchissement: 0
@@ -323,7 +324,7 @@ champ d'application TestAssujettissement:
   définition dispense_2019 égal à
     résultat de AssujettissementVersementMobilité avec {
       -- date_appréciation: |2019-06-30|
-      -- effectif: 12
+      -- effectif: 12,0
       -- organisme_social_reconnu_utilité_publique: faux
       -- association_intermédiaire: faux
       -- rang_année_franchissement: 2
@@ -332,7 +333,7 @@ champ d'application TestAssujettissement:
   définition réduit_2019 égal à
     résultat de AssujettissementVersementMobilité avec {
       -- date_appréciation: |2019-06-30|
-      -- effectif: 12
+      -- effectif: 12,0
       -- organisme_social_reconnu_utilité_publique: faux
       -- association_intermédiaire: faux
       -- rang_année_franchissement: 5
@@ -342,7 +343,7 @@ champ d'application TestAssujettissement:
   définition rang_2020 égal à
     résultat de AssujettissementVersementMobilité avec {
       -- date_appréciation: |2020-01-01|
-      -- effectif: 12
+      -- effectif: 12,0
       -- organisme_social_reconnu_utilité_publique: faux
       -- association_intermédiaire: faux
       -- rang_année_franchissement: 2
@@ -378,4 +379,21 @@ champ d'application TestSeuilEffectif:
   assertion premier_jour.applicable
   assertion premier_jour.seuil = 11
   assertion fin_2026.seuil = 11
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEffectifDécimal:
+  résultat r contenu AssujettissementVersementMobilité
+
+champ d'application TestEffectifDécimal:
+  # Effectif de 10,99 : moins de onze salariés.
+  définition r égal à résultat de AssujettissementVersementMobilité avec {
+    -- date_appréciation: |2026-06-30|
+    -- effectif: 10,99
+    -- organisme_social_reconnu_utilité_publique: faux
+    -- association_intermédiaire: faux
+    -- rang_année_franchissement: 0
+  }
+  assertion non r.assujetti
 ```
