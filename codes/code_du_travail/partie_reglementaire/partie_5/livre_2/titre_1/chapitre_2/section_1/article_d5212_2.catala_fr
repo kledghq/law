@@ -1,0 +1,107 @@
+> Module Travail_d5212_2
+> Usage de Travail_l5212_2
+
+## Code du travail, article D5212-2
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 1 : Obligation d'emploi_
+
+**Nombre de bénéficiaires de l'obligation d'emploi à employer.**
+NombreObligatoire donne le produit de l'effectif d'assujettissement par le
+taux d'obligation d'emploi de l'article L. 5212-2 (6 %), arrondi à l'entier
+inférieur. Lecture retenue : l'effectif d'assujettissement est une entrée
+(article D. 5212-1). Rédaction du 1er janvier 2020 seule tenue ; avant,
+aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild52122_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application NombreObligatoire:
+  entrée date_appréciation contenu date
+  entrée effectif_assujettissement contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat nombre_dû contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaild52122_2020_01_01
+```
+
+### Version à compter du 2020-01-01 | LEGIARTI000038626744
+
+Le nombre de bénéficiaires de l'obligation d'emploi devant être employés
+résulte du produit de l'effectif d'assujettissement par le taux d'obligation
+d'emploi défini à l'article L. 5212-2, arrondi à l'entier inférieur.
+
+### Règles
+
+```catala
+champ d'application NombreObligatoire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « résulte du produit de l'effectif d'assujettissement par le taux
+  # d'obligation d'emploi défini à l'article L. 5212-2, arrondi à l'entier
+  # inférieur »
+  définition nombre_dû égal à
+    si non applicable alors 0
+    sinon entier de (Décimal.arrondi_par_défaut de
+      (effectif_assujettissement
+       * (résultat de Travail_l5212_2.Taux avec {
+            -- date_appréciation: date_appréciation }).taux))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNombre:
+  résultat vingt contenu NombreObligatoire
+  résultat seize contenu NombreObligatoire
+  résultat cent contenu NombreObligatoire
+  résultat avant contenu NombreObligatoire
+
+champ d'application TestNombre:
+  définition vingt égal à résultat de NombreObligatoire avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 20,0 }
+  assertion vingt.nombre_dû = 1
+  définition seize égal à résultat de NombreObligatoire avec {
+    -- date_appréciation: |2020-01-01| -- effectif_assujettissement: 16,66 }
+  assertion seize.nombre_dû = 0
+  définition cent égal à résultat de NombreObligatoire avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 116,5 }
+  assertion cent.nombre_dû = 6
+  définition avant égal à résultat de NombreObligatoire avec {
+    -- date_appréciation: |2019-12-31| -- effectif_assujettissement: 100,0 }
+  assertion non avant.applicable
+  assertion avant.nombre_dû = 0
+```
