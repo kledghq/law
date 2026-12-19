@@ -435,24 +435,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -479,9 +475,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -490,10 +486,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -605,8 +598,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -618,6 +613,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -635,13 +631,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -656,8 +650,7 @@
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
      "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
-     "VAT-CESSATION"
+     "PAY-VALUE-SHARING-11"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -883,24 +876,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -927,9 +916,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -938,10 +927,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -1054,8 +1040,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -1067,6 +1055,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -1084,13 +1073,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -1105,8 +1092,7 @@
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
      "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
-     "VAT-CESSATION"
+     "PAY-VALUE-SHARING-11"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -1336,24 +1322,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1380,9 +1362,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -1391,10 +1373,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -1505,8 +1484,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -1520,6 +1501,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -1537,13 +1519,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -1562,8 +1542,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -1788,24 +1767,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1832,9 +1807,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -1843,10 +1818,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -1957,8 +1929,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -1972,6 +1946,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -1989,13 +1964,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -2014,8 +1987,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -2376,8 +2348,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -2389,6 +2363,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -2411,13 +2386,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -2436,8 +2409,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -2662,24 +2634,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2706,9 +2674,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -2717,10 +2685,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -2833,8 +2798,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -2846,6 +2813,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -2864,13 +2832,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -2885,8 +2851,7 @@
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
      "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
-     "VAT-CESSATION"
+     "PAY-VALUE-SHARING-11"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -3115,24 +3080,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3159,9 +3120,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -3170,10 +3131,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -3284,8 +3242,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -3299,6 +3259,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -3316,13 +3277,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -3341,8 +3300,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -3567,24 +3525,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3611,9 +3565,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -3622,10 +3576,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -3738,8 +3689,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -3751,6 +3704,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -3768,13 +3722,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -3789,8 +3741,7 @@
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
      "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
-     "VAT-CESSATION"
+     "PAY-VALUE-SHARING-11"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -4142,8 +4093,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -4155,6 +4108,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -4174,13 +4128,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -4198,8 +4150,7 @@
      "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
-     "TNS-CFP",
-     "VAT-CESSATION"
+     "TNS-CFP"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -4422,24 +4373,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4466,9 +4413,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -4477,10 +4424,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -4581,8 +4525,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -4594,6 +4540,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -4611,13 +4558,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -4636,8 +4581,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -4985,8 +4929,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -4998,6 +4944,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -5019,13 +4966,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -5044,8 +4989,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -5393,8 +5337,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -5406,6 +5352,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -5427,13 +5374,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -5452,8 +5397,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -5678,24 +5622,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 26,
+      "calls": 29,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-041",
-       "OTH-042",
-       "OTH-043"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5722,9 +5662,9 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
+      "calls": 174,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -5733,10 +5673,7 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [
-       "VAT-213",
-       "VAT-214"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -5847,8 +5784,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -5860,6 +5799,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -5879,13 +5819,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -5904,8 +5842,7 @@
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -6253,8 +6190,10 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
+     "OTH-REGISTRATION-ACTS",
      "OTH-182B",
      "OTH-182A-BIS",
+     "OTH-REGISTRATION-BUSINESS",
      "PAY-END-OF-CONTRACT",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -6266,6 +6205,7 @@
      "VAT-IMPORT",
      "VAT-REGULARISATION",
      "VAT-REVERSE-CHARGE",
+     "VAT-CESSATION",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -6288,13 +6228,11 @@
      "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-C3S",
-     "OTH-REGISTRATION-ACTS",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
      "OTH-3916-BIS",
-     "OTH-REGISTRATION-BUSINESS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -6315,8 +6253,7 @@
      "TNS-CFP",
      "TNS-MICRO-DECLARATION",
      "TNS-MICRO-BANK-ACCOUNT",
-     "TNS-CNAVPL",
-     "VAT-CESSATION"
+     "TNS-CNAVPL"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",

@@ -542,9 +542,13 @@
       "frequency": "once, within thirty days of the cessation",
       "penalty": "10 % to 80 % for late filing (CGI art. 1728), interest (CGI art. 1727)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg (CO-DISSOLUTION and IS-CESSATION are missing too)."
+        "status": "partial",
+        "where": [
+          "lib/deadlines/rules.ts",
+          "lib/fixed-assets/record-disposal.service.ts",
+          "components/features/companies/company-informations-schemas.ts"
+        ],
+        "note": "vatCessation: deadline tva-cessation (30 days, 60 at the simplified regime) from the end of VAT activity or the liquidation; vatBusinessTransfer at disposal: a transfer of a universality exempts the regularisation. Missing: the transfer is not stored on the disposal, regularisations on movable goods and stocks (257) not written."
       },
       "law": [
         "vatCessation",

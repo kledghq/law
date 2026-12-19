@@ -467,9 +467,11 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/registers/documents.ts"
+          "lib/registration-duties/rules.ts",
+          "lib/registers/documents.ts",
+          "lib/deadlines/rules.ts"
         ],
-        "note": "The share register notes on a transfer that the 2759 is due within the month; Kledg computes no duty and produces no 2759."
+        "note": "shareTransferDuty and registrationDutyPayer: the duty on the ordre de mouvement, a warning when a transfer is recorded, and the deadline enregistrement-cession-titres (2759 within one month without a deed). Missing: the 726, II exemptions (same group, safeguard) and the real-estate company case (5 %) are not offered."
       },
       "law": [
         "shareTransferDuty",
@@ -493,9 +495,13 @@
       "issue": "rare-events",
       "frequency": "event-driven, within one month of the act",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg holds the capital changes only as accounting entries."
+        "status": "partial",
+        "where": [
+          "lib/registration-duties/rules.ts",
+          "lib/company-changes/record-company-change.service.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "corporateActRegistration on the capital changes Kledg records (cash increase, reduction: registered free, CGI 810 and 814 C), shown on each change and as a warning; deadline enregistrement-acte. Missing: Kledg has no transformation or contribution in kind change."
       },
       "law": [
         "corporateActRegistration"
@@ -906,9 +912,13 @@
       "frequency": "event-driven, within one month of the act",
       "penalty": "10 % for late registration, 40 % after a formal notice (CGI art. 1728), and interest (CGI art. 1727)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg records the purchase as fixed assets. Missing: the registration and the duties computed from the price."
+        "status": "partial",
+        "where": [
+          "lib/registration-duties/rules.ts",
+          "lib/fixed-assets/create-fixed-asset.service.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "businessPurchaseDuty on a 206/207 asset: state, departmental and communal parts, 25 € minimum, entry lines 6354/447, 2672 without a deed, deadline enregistrement-fonds. Missing: the commune and the 722 bis zone are not held (assumes a commune over 5 000 inhabitants and states the other total); no draft entry."
       },
       "law": [
         "businessPurchaseDuty"
