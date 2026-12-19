@@ -1,0 +1,232 @@
+> Module Agirc_arrco_32
+
+## Accord national interprofessionnel du 17 novembre 2017 relatif au régime AGIRC-ARRCO de retraite complémentaire, article 32
+
+_Chapitre III Cotisations et recouvrement ; Section 1 Cotisations ; Sous-section 1 Assiette de cotisation_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682
+
+**What this article computes.** Tranches donne les tranches de l'assiette des
+cotisations AGIRC-ARRCO (paragraphe 1) : la tranche 1, part de l'assiette qui
+n'excède pas le plafond fixé en application de l'article L. 241-3 du code de
+la sécurité sociale, et la tranche 2, part comprise entre ce plafond et 8 fois
+ce plafond. L'assiette (articles 30 et 31) et le plafond de la période sont
+des entrées. Les trois versions ne changent que les assiettes dérogatoires du
+paragraphe 2, qui ne sont pas tenues. Avant le 1er janvier 2019, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrco_2019_01_01
+  -- Agircarrco_2024_12_18
+  -- Agircarrco_2025_06_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Tranches:
+  entrée date_appréciation contenu date
+  # Assiette de cotisation des articles 30 et 31.
+  entrée assiette contenu argent
+  # Plafond de l'article L. 241-3 du code de la sécurité sociale pour la
+  # période.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  interne base contenu argent
+  résultat applicable contenu booléen
+  résultat tranche_1 contenu argent
+  résultat tranche_2 contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Agircarrco_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-12-18|
+  conséquence égal à Agircarrco_2024_12_18
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Agircarrco_2025_06_19
+```
+
+### Version du 2019-01-01 au 2024-12-18 | KALIARTI000036731893
+
+1. Pour la détermination des cotisations relevant du présent régime,
+l'assiette de cotisation telle que définie aux articles 30 et 31 est
+constituée comme suit :
+
+– la tranche 1 des rémunérations (dite T1) est constituée de l'ensemble des
+éléments de l'assiette dont le montant n'excède pas le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale ;
+
+– la tranche 2 des rémunérations (dite T2) est constituée de l'ensemble des
+éléments de l'assiette dont le montant est compris entre le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale et le montant
+égal à 8 fois ce même plafond.
+
+2. Par dérogation, les entreprises ou les secteurs professionnels appliquant,
+au 31 décembre 2018, des assiettes de cotisation supérieures à celles définies
+aux paragraphes ci-dessus, en application d'une obligation (adhésion, accord
+collectif, convention collective, reprise d'entreprise…) née antérieurement au
+2 janvier 1993 continuent à les appliquer sauf à opter pour l'une des trois
+solutions suivantes :
+
+– revenir aux assiettes mentionnées au paragraphe 1. sous réserve du versement
+d'une contribution de maintien de droits calculée de façon actuarielle ;
+
+– revenir aux assiettes mentionnées au paragraphe 1. et leur appliquer un taux
+de cotisation dit d'équivalence déterminé de façon actuarielle ;
+
+– revenir aux assiettes mentionnées au paragraphe 1. en application d'une
+décision de démission soit par accord collectif, soit par accord entre
+l'employeur et les 2/3 des votants au sein de l'entreprise. Cette solution
+implique la suppression des droits calculés sur la fraction d'assiette non
+maintenue et le versement d'une indemnité de démission calculée dans les
+conditions précisées à l'article 42.
+
+### Version du 2024-12-18 au 2025-06-19 | KALIARTI000051451421
+
+1. Pour la détermination des cotisations relevant du présent régime,
+l'assiette de cotisation telle que définie aux articles 30 et 31 est
+constituée comme suit :
+
+– la tranche 1 des rémunérations (dite T1) est constituée de l'ensemble des
+éléments de l'assiette dont le montant n'excède pas le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale ;
+
+– la tranche 2 des rémunérations (dite T2) est constituée de l'ensemble des
+éléments de l'assiette dont le montant est compris entre le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale et le montant
+égal à 8 fois ce même plafond.
+
+2. Par dérogation, les entreprises ou les secteurs professionnels appliquant,
+au 31 décembre 2018, des assiettes de cotisation supérieures à celles définies
+aux paragraphes ci-dessus, en application d'une obligation (adhésion, accord
+collectif, convention collective, reprise d'entreprise…) née antérieurement au
+2 janvier 1993 continuent à les appliquer sauf à opter, par accord collectif,
+pour l'une des trois solutions suivantes :
+
+– revenir aux assiettes mentionnées au paragraphe 1. sous réserve du versement
+d'une contribution de maintien de droits calculée de façon actuarielle ;
+
+– revenir aux assiettes mentionnées au paragraphe 1. et leur appliquer un taux
+de cotisation dit d'équivalence déterminé dans les mêmes conditions que celles
+précisées au B de l'article 40 pour la définition du taux moyen ;
+
+– revenir aux assiettes mentionnées au paragraphe 1. en application d'une
+décision de démission soit par accord collectif, soit par accord entre
+l'employeur et les 2/3 des votants au sein de l'entreprise. Cette solution
+implique la suppression des droits calculés sur la fraction d'assiette non
+maintenue et le versement d'une indemnité de démission calculée dans les
+conditions précisées à l'article 42.
+
+### Version à compter du 2025-06-19 | KALIARTI000052361580
+
+1. Pour la détermination des cotisations relevant du présent régime,
+l'assiette de cotisation telle que définie aux articles 30 et 31 est
+constituée comme suit :
+
+– la tranche 1 des rémunérations (dite T1) est constituée de l'ensemble des
+éléments de l'assiette dont le montant n'excède pas le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale ;
+
+– la tranche 2 des rémunérations (dite T2) est constituée de l'ensemble des
+éléments de l'assiette dont le montant est compris entre le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale et le montant
+égal à 8 fois ce même plafond.
+
+2. Par dérogation, les entreprises ou les secteurs professionnels appliquant,
+au 31 décembre 2018, des assiettes de cotisation supérieures à celles définies
+aux paragraphes ci-dessus, en application d'une obligation (adhésion, accord
+collectif, convention collective, reprise d'entreprise…) née antérieurement au
+2 janvier 1993 continuent à les appliquer sauf à opter, par accord collectif,
+pour l'une des deux solutions suivantes :
+
+– revenir aux assiettes mentionnées au paragraphe 1. sous réserve du versement
+d'une contribution de maintien de droits calculée de façon actuarielle ;
+
+– revenir aux assiettes mentionnées au paragraphe 1. et leur appliquer un taux
+de cotisation dit d'équivalence déterminé dans les mêmes conditions que celles
+précisées au B de l'article 40 pour la définition du taux moyen.
+
+### Règles
+
+```catala
+# Le paragraphe 1 est le même dans les trois versions.
+champ d'application Tranches:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition base égal à
+    si non applicable ou assiette < 0 € alors 0 € sinon assiette
+  # « dont le montant n'excède pas le plafond »
+  définition tranche_1 égal à si base > plafond alors plafond sinon base
+  # « compris entre le plafond [...] et le montant égal à 8 fois ce même
+  # plafond »
+  définition tranche_2 égal à
+    si base <= plafond alors 0 €
+    sinon (si base > plafond * 8,0 alors plafond * 7,0 sinon base - plafond)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Tranches
+
+champ d'application TestAvant:
+  définition r égal à résultat de Tranches avec {
+    -- date_appréciation: |2018-12-31|
+    -- assiette: 5 000 €
+    -- plafond: 3 311 € }
+  assertion non r.applicable
+  assertion r.tranche_1 = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTranches:
+  résultat sous_plafond contenu Tranches
+  résultat entre contenu Tranches
+  résultat au_delà_de_8 contenu Tranches
+  résultat au_delà_de_2_puissance_31 contenu Tranches
+
+champ d'application TestTranches:
+  définition sous_plafond égal à résultat de Tranches avec {
+    -- date_appréciation: |2019-01-01|
+    -- assiette: 2 000 €
+    -- plafond: 3 377 € }
+  définition entre égal à résultat de Tranches avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 10 000 €
+    -- plafond: 4 005 € }
+  définition au_delà_de_8 égal à résultat de Tranches avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 40 000 €
+    -- plafond: 4 005 € }
+  définition au_delà_de_2_puissance_31 égal à résultat de Tranches avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 50 000 000 €
+    -- plafond: 30 000 000 € }
+  assertion sous_plafond.tranche_1 = 2 000 €
+  assertion sous_plafond.tranche_2 = 0 €
+  assertion entre.tranche_1 = 4 005 €
+  assertion entre.tranche_2 = 5 995 €
+  assertion au_delà_de_8.tranche_2 = 28 035 €
+  assertion au_delà_de_2_puissance_31.tranche_2 = 20 000 000 €
+```
