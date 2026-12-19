@@ -1,0 +1,162 @@
+> Module Arrete_2009_11_18_334833_1
+
+## Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs du
+plafond de la sécurité sociale fixées par ce texte : annuelle (34 620 €),
+trimestrielle (8 655 €), mensuelle (2 885 €), par quinzaine (1 443 €),
+hebdomadaire (666 €), journalière (159 €), horaire (22 €), pour les
+rémunérations ou gains versés du 1er janvier au 31 décembre 2010, la date
+d'appréciation étant celle du versement. LEGI date la fin du texte au
+2010-11-29, avant la fin de la période ; le texte fixe lui-même la période à
+laquelle ses valeurs s'appliquent : en_vigueur suit cette période, pourvu que
+le texte soit en vigueur le premier jour de la période. Le texte est en
+vigueur à compter du 2009-11-27 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete200911183348331_2009_11_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne texte_au_premier_jour contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_annuelle contenu argent
+  résultat valeur_trimestrielle contenu argent
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_quinzaine contenu argent
+  résultat valeur_hebdomadaire contenu argent
+  résultat valeur_journalière contenu argent
+  résultat valeur_horaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-11-27|
+  conséquence égal à Arrete200911183348331_2009_11_27
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2010-11-29|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2009-11-27 au 2010-11-29 | LEGIARTI000021336227
+
+Sous réserve de l'application des dispositions du 1° de l'article R. 243-6 et
+de l'article R. 243-10 du code la sécurité sociale, les cotisations dues dans
+la limite du plafond de la sécurité sociale sont, en application de l'article
+D. 242-17 dudit code et conformément aux estimations de l'évolution moyenne
+annuelle des salaires moyens par tête prévues par le rapport sur la situation
+et les perspectives économiques, sociales et financières annexé au projet de
+loi de finances pour 2010, calculées lors de chaque échéance de paie jusqu'à
+concurrence des sommes suivantes :
+
+34 620 euros si les rémunérations ou gains sont versés par année ;
+
+8 655 euros si les rémunérations ou gains sont versés par trimestre ;
+
+2 885 euros si les rémunérations ou gains sont versés par mois ;
+
+1 443 euros si les rémunérations ou gains sont versés par quinzaine ;
+
+666 euros si les rémunérations ou gains sont versés par semaine ;
+
+159 euros si les rémunérations ou gains sont versés par jour ;
+
+22 euros si les rémunérations ou gains sont versés par heure pour une durée de
+travail inférieure à cinq heures,
+
+pour les rémunérations ou gains versés du 1er janvier au 31 décembre 2010.
+
+### Règles
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition texte_au_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-01-01| }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « pour les rémunérations ou gains versés du 1er janvier au 31 décembre
+  # 2010 ».
+  définition date_effet égal à |2010-01-01|
+  définition en_vigueur égal à
+    non (texte_au_premier_jour sous forme AucunTexte)
+    et date_appréciation >= |2010-01-01|
+    et date_appréciation <= |2010-12-31|
+  définition valeur_annuelle égal à 34 620 €
+  définition valeur_trimestrielle égal à 8 655 €
+  définition valeur_mensuelle égal à 2 885 €
+  définition valeur_quinzaine égal à 1 443 €
+  définition valeur_hebdomadaire égal à 666 €
+  définition valeur_journalière égal à 159 €
+  # Versés par heure « pour une durée de travail inférieure à cinq heures ».
+  définition valeur_horaire égal à 22 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-11-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2009-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2010-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2010-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2011-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_annuelle = 34 620 €
+  assertion premier_jour.valeur_trimestrielle = 8 655 €
+  assertion premier_jour.valeur_mensuelle = 2 885 €
+  assertion premier_jour.valeur_quinzaine = 1 443 €
+  assertion premier_jour.valeur_hebdomadaire = 666 €
+  assertion premier_jour.valeur_journalière = 159 €
+  assertion premier_jour.valeur_horaire = 22 €
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.valeur_annuelle = 34 620 €
+  assertion non fin_d_année.en_vigueur
+```
