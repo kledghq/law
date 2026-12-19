@@ -241,14 +241,14 @@
       "issue": "large-companies",
       "frequency": "each exercice",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/approval/pack.ts",
           "lib/approval/size.ts",
           "lib/approval/documents/build.ts",
           "components/features/approval/approval-form.tsx"
         ],
-        "note": "managementReport decides the exemption of C. com. L232-1, IV for a micro or small company from the category companySize proposes from the books, and when the report is required managementReportDocument writes it as PDF with the turnover, result, allocation, stakes taken and CGI 39, 4 expenses (tests pack.test.ts, size.test.ts, stakes.test.ts, approval-routes.db.test.ts). Missing: the payment delays table (pack.ts says Kledg does not generate it yet); the average headcount is typed and the category confirmed by the user before the exemption is decided. Also required: a small or micro company whose activity is managing shareholdings or securities (a holding) is not exempt from the management report (C. com. art. L232-1, IV; same IV in the version from 1 January 2027): it concerns large-company or group, which `cases` cannot express."
+        "note": "managementReport decides the exemption of C. com. L232-1, IV for a micro or small company from the category companySize proposes from the books, and when the report is required managementReportDocument writes it as PDF with the turnover, result, allocation, stakes taken and CGI 39, 4 expenses (tests pack.test.ts, size.test.ts, stakes.test.ts, approval-routes.db.test.ts). The payment-delay tables of D441-6 I are in the report since law/is-partials (lib/late-payments/payment-delays.ts, paymentDelaysReport; CO-PAYMENT-DELAYS)."
       },
       "law": [
         "managementReport",
