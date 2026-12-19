@@ -541,13 +541,13 @@
       "issue": "groups-and-holdings",
       "frequency": "each exercice of the group",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [
           "lib/group/tax-integration.ts",
           "lib/group/get-group-tax.service.ts",
           "components/features/group/tax-view.tsx"
         ],
-        "note": "tax-integration.ts simulates the perimeter (groupHolding, groupMemberExercice), the result of the group with groupDividendDeduction and its tax, as an indicative view (tests tax-integration.test.ts). Missing: the option, the group return (result of the group and its neutralisations, 2058-A-SD to 2058-ES), the group box of the 2065, the instalments and balance of the parent for the group; groupIndirectHolding is not called."
+        "note": "tax-integration.ts simulates the perimeter (groupHolding, groupMemberExercice), the result of the group with groupDividendDeduction and its tax, as an indicative view (tests tax-integration.test.ts). Missing: the option, the group return (result of the group and its neutralisations, 2058-A-SD to 2058-ES), the group box of the 2065, the instalments and balance of the parent for the group; groupIndirectHolding is not called. Out of scope by the user's decision of 2026-12-19, to be implemented later: a single SASU cannot reach the tax integration group, which needs a parent holding at least 95 % of the capital, the option and a group return."
       },
       "law": [
         "groupHolding",
@@ -675,9 +675,9 @@
       "issue": "rare-events",
       "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg records no restructuring operation and no deferred gain.",
+        "note": "Kledg records no restructuring operation and no deferred gain. Out of scope by the user's decision of 2026-12-19, to be implemented later: the statement of CGI art. 54 septies only follows a merger, a contribution or a split, which Kledg does not record; Kledg warns when the books show such an operation.",
         "evidence": "deferredGainsStatements and missingStatementFine in lib/corporate-tax/checks.ts warn when merger/contribution gains or transferred deficits are known. Missing: the statement and the register themselves."
       },
       "law": [
