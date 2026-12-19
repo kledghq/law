@@ -390,15 +390,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/training-report/compute.ts",
-          "lib/training-report/deadline.ts",
-          "lib/training-report/load-training-report.service.ts",
-          "lib/training-report/export-training-report.service.ts",
-          "lib/training-report/origins.ts",
-          "lib/deadlines/engine.ts",
-          "components/features/training-report/training-report-page.tsx"
+          "lib/training-report/compute.ts"
         ],
-        "note": "Frame C comes from trainingReportFrameC and TRAINING_REPORT_C_LINES with the revenue assigned by customer or account, frame D from trainingReportFrameD, and the deadline from trainingReportDeadline for establishments with a declaration number (tests compute.test.ts, deadline.test.ts, training-organisation.db.test.ts). Missing: frames E, F-1 to F-4 and G (trainers, trainees, hours) are typed; frame D takes every class 6 charge unless typed; the output is a CSV worksheet, no filled form; the millésime is fixed at 2026."
+        "note": "lib/training-report/compute.ts calls trainingReportFrameC, trainingReportFrameD and trainingReportFrameDAccounts with the millésime of the filing year; frames E, F-1 and G are proposed from Kledg's data. Missing: the box layout of the form (no PDF) and frames E/F/G from the law, LAW-MISSING."
       },
       "law": [
         "trainingReportFrameC",
@@ -668,9 +662,11 @@
       "issue": "regulated-activities",
       "frequency": "each year: balance by April or May (according to the VAT regime), instalment in October",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not tracked."
+        "status": "partial",
+        "where": [
+          "lib/other-taxes/tgap.ts"
+        ],
+        "note": "tgapYear in lib/other-taxes/tgap.ts calls tgapLiability, tgap, wasteTax and tgapCalendar on the components and quantities recorded on the Taxes diverses page: rate and amount per line, a typed rate where the law gives an indexed rate as not provided, the return by VAT regime and the instalments in the calendar, MCP get_tgap and save_tgap_facts. Missing: the operations of each TGAP component, the instalments from 2020 and the calendar of the CIBS waste taxes, LAW-MISSING."
       },
       "law": [
         "tgapLiability",

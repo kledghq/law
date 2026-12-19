@@ -251,3 +251,7 @@ repository.
 | 234 | The facts of a share transfer (CGI 726, II case, real-estate company) can only be set when it is inscribed, not edited afterwards. | `lib/registers` | CGI 726 | low | open |
 | 235 | Kledg's text promised ZFU and ZRR reduced rates on a business purchase; since 2026 CGI 722 bis names only the FRR zones. | `lib/registration-duties/rules.ts` | CGI 722 bis | low | fixed in Kledg |
 | 236 | The DSN declares the forfait social under CTP 479 with base 05; the 2026 DSN data types and URSSAF give, for the 20 % rate, individual code 071, base 14, establishment code 045 and CTP 012 (dsnContributionCodes). | `lib/payroll/dsn/codes.ts` | CSS L137-15, DSN CT2026 | medium | open |
+| 237 | A new fiscal year can be created without a chart of accounts, so prepared entries fall back to root codes such as 512. | `lib/accounting` | PCG art. 932-1 | low | open |
+| 238 | The ledger seal covers the whole year when it is made, not the archived period: the archive adds its own hash of the period's entries. | `lib/accounting/integrity` | CGI art. 286, I, 3° bis | low | open |
+| 239 | Law package: on 2026-01-31 tgap gives storage-other as rateGiven false (rate 6500, version Douanes266nonies2026_01_01) although the 2025 rate is given; the rate should hold until 1 March 2026. | `src/api/tgap.ts` (law package) | C. douanes art. 266 nonies | medium | open |
+| 240 | IFER on gas, rail and telecom installations (CGI 1519 HA, HB, I, 1599 quater A and B) is not covered. | `lib/local-taxes/ifer.ts` | CGI art. 1519 HA | low | open |

@@ -158,15 +158,13 @@
       "issue": "large-companies",
       "frequency": "two instalments a year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/local-taxes/cvae-deadline-facts.service.ts",
           "lib/local-taxes/cvae.ts",
-          "lib/local-taxes/load-local-taxes.service.ts",
-          "lib/local-taxes/export-local-taxes.service.tsx",
-          "lib/pdf/templates/local-taxes-pdf.tsx",
-          "lib/deadlines/engine.ts"
+          "lib/local-taxes/prepare-cvae-entry.service.ts"
         ],
-        "note": "cvaeAcomptes calls cvaeInstalments, then cvaeInstalment1329Ac (millésimes 2025 and 2026) or cvaeRate, cvaeValueAddedCap, cvae and cvaeChamberTax for other years, on last year's value added from the books (tests local-taxes.test.ts, local-taxes-law.test.ts, local-taxes-export.test.ts). Missing: the export is a worksheet without the box letters of the relevé (LAW-MISSING); boxes J and K (adjustment of the first instalment) are not computed and G and H are typed; no entries; the deadline needs the cvaeAcomptes setting (off by default)."
+        "note": "lib/local-taxes/cvae.ts calls cvaeInstalment1329Ac, cvaeInstalmentRules and corporateTaxReturnDue; lib/local-taxes/cvae-deadline-facts.service.ts calls cvaeLiability, cvaeRate and cvaeInstalments: the June and September instalments with boxes J and K on the Impôts locaux page, the deadlines from the liability read in the books, draft entries from lib/local-taxes/prepare-cvae-entry.service.ts, MCP get_local_taxes and prepare_cvae_entry. The box letters are Kledg's (LAW-MISSING)."
       },
       "law": [
         "cvaeInstalments",
@@ -194,14 +192,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/local-taxes/cvae.ts",
-          "lib/local-taxes/value-added.ts",
-          "lib/local-taxes/load-local-taxes.service.ts",
-          "lib/local-taxes/export-local-taxes.service.tsx",
-          "lib/pdf/templates/local-taxes-pdf.tsx",
-          "lib/deadlines/engine.ts"
+          "lib/local-taxes/cvae.ts"
         ],
-        "note": "computeCvae calls cvaeLiability, cvaeRate, cvaeValueAddedCap, cvae, cvaeDue, cvaeChamberTax and cetCap, and reads the boxes from cvaeLiquidation1329Def for the millésimes it holds (tests local-taxes.test.ts, local-taxes-law.test.ts, local-taxes.db.test.ts). Missing: the liquidation stops before the instalments paid (no balance to pay or excess); box letters are absent from the worksheet; G, H and the value-added adjustments are typed; no CVAE entries; the deadline needs the cvaeDue setting (off by default)."
+        "note": "cvaeLiquidation1329Def in lib/local-taxes/cvae.ts with the instalments paid (63513 included) gives the settlement (box M, line 27 or 28) and the draft entry of the balance or the excess; the deadline follows the books. Missing: the composed settlement for millésimes other than 2024 and 2025, the exemptions G/H (CGI 1586 nonies) and the box letters, LAW-MISSING."
       },
       "law": [
         "cvae",
@@ -377,9 +370,12 @@
       "issue": "regulated-activities",
       "frequency": "each year, on the 1447-M by the second working day after 1 May; paid with the CFE (instalment by 15 June, balance by 15 December)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg has no IFER; the CFE avis amount is entered by the user and IFER would come on the same avis without being identified."
+        "status": "supported",
+        "where": [
+          "lib/deadlines/rules.ts",
+          "lib/local-taxes/ifer.ts"
+        ],
+        "note": "iferYear in lib/local-taxes/ifer.ts calls ifer and taxRoundedToEuro on the installations held on 1 January recorded on the Impôts locaux page (migration 20270331090000): tariff and amount per installation, total, the IFER part of the CFE avis, the 1447-M deadline (ifer-1447m in lib/deadlines/rules.ts), MCP get_ifer and save_ifer_installations. Gas, rail and telecom installations are not covered."
       },
       "law": [
         "ifer"
