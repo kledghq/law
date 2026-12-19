@@ -1,0 +1,146 @@
+> Module Arrete_2022_12_13_820130_10_13
+
+> Usage de Douanes_266_nonies
+
+## Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services, article 10-13
+
+_Chapitre III ter : Taxe générale sur les activités polluantes_
+
+**Tarif de l'année 2026 de la TGAP sur les déchets non dangereux réceptionnés
+dans une installation de stockage.** Le champ d'application `TarifDeLAnnée`
+donne, pour une opération du a du A du 1 de l'article 266 nonies du code des
+douanes (puis de l'article 299 quater du code général des impôts), le tarif
+que l'arrêté constate pour l'année 2026 : 66,20 € par tonne.
+
+Lecture retenue : l'arrêté constate le tarif « pour l'année 2026 » ; il vaut
+pour toute opération imposable de l'année 2026, y compris avant sa
+publication (29 janvier 2026). La rédaction en vigueur au 29 janvier 2026 est
+lue pour une opération antérieure de l'année. Une opération d'une autre
+année n'a pas de tarif constaté par cet article. Les opérations du a du A
+sont les réceptions et transferts de déchets vers une installation de
+stockage (`Stockage...`).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202212138201301013_2026_01_29
+  -- Arrete202212138201301013_2026_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifDeLAnnée:
+  # Jour de l'opération imposable.
+  entrée date_appréciation contenu date
+  entrée opération contenu Douanes_266_nonies.Opération
+  résultat texte contenu Texte
+  # L'article constate un tarif pour l'opération à ce jour.
+  résultat constaté contenu booléen
+  # Le tarif constaté, en euros par tonne (0 quand rien n'est constaté).
+  résultat tarif contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-01-29|
+  conséquence égal à Arrete202212138201301013_2026_01_29
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à Arrete202212138201301013_2026_03_31
+```
+
+```catala
+champ d'application TarifDeLAnnée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+          si Date.accès_année de date_appréciation = 2026
+            et date_appréciation < |2026-01-29|
+          alors |2026-01-29| sinon date_appréciation }).texte
+
+  définition constaté égal à
+    Date.accès_année de date_appréciation = 2026
+    et non (texte sous forme AucunTexte)
+    et (opération sous forme Douanes_266_nonies.Opération.StockageIso14001
+      ou opération sous forme Douanes_266_nonies.Opération.StockageBiogaz
+      ou opération sous forme Douanes_266_nonies.Opération.StockageBioréacteur
+      ou opération sous forme Douanes_266_nonies.Opération.StockageBiogazBioréacteur
+      ou opération sous forme Douanes_266_nonies.Opération.StockageAutre)
+
+  définition tarif égal à 0,0
+  exception définition tarif sous condition constaté conséquence égal à 66,20
+```
+
+### Version du 2026-01-29 au 2026-03-31 | LEGIARTI000053409982
+
+Le tarif de la taxe générale sur les activités polluantes prévu au a du A du 1
+de l'article 266 nonies du code des douanes est, pour l'année 2026, 66,20 €
+par tonne.
+
+### Version à compter du 2026-03-31 | LEGIARTI000053410170
+
+Le tarif de la taxe générale sur les activités polluantes prévu au a du A du 1
+de l'article 299 quater du code général des impôts est, pour l'année 2026,
+66,20 € par tonne.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-01-28| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTarif:
+  résultat janvier contenu TarifDeLAnnée
+  résultat publication contenu TarifDeLAnnée
+  résultat cgi contenu TarifDeLAnnée
+  résultat avant contenu TarifDeLAnnée
+  résultat après contenu TarifDeLAnnée
+  résultat incinération contenu TarifDeLAnnée
+
+champ d'application TestTarif:
+  définition janvier égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-01-31|
+      -- opération: Douanes_266_nonies.Opération.StockageAutre }
+  définition publication égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-01-29|
+      -- opération: Douanes_266_nonies.Opération.StockageBiogaz }
+  définition cgi égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-03-31|
+      -- opération: Douanes_266_nonies.Opération.StockageAutre }
+  définition avant égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2025-12-31|
+      -- opération: Douanes_266_nonies.Opération.StockageAutre }
+  définition après égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2027-01-01|
+      -- opération: Douanes_266_nonies.Opération.StockageAutre }
+  définition incinération égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-01-31|
+      -- opération: Douanes_266_nonies.Opération.IncinérationAutre }
+  assertion janvier.constaté et janvier.tarif = 66,20
+  assertion janvier.texte sous forme Arrete202212138201301013_2026_01_29
+  assertion publication.constaté et publication.tarif = 66,20
+  assertion cgi.texte sous forme Arrete202212138201301013_2026_03_31
+  assertion cgi.tarif = 66,20
+  assertion non avant.constaté et avant.tarif = 0,0
+  assertion non après.constaté et après.tarif = 0,0
+  assertion non incinération.constaté
+```

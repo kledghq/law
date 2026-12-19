@@ -1,0 +1,568 @@
+> Module Arrete_2022_12_13_820130_10_16
+
+> Usage de Douanes_266_nonies
+
+## Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services, article 10-16
+
+_Chapitre III ter : Taxe générale sur les activités polluantes_
+
+**Tarifs de l'année 2026 de la TGAP du B (déchets dangereux, substances émises
+dans l'atmosphère, lessives, matériaux d'extraction).** Le champ
+d'application `TarifDeLAnnée` donne, pour une opération du B du 1 de
+l'article 266 nonies du code des douanes (puis de l'article 299 quater du
+code général des impôts), le tarif que l'arrêté constate pour l'année 2026,
+dans l'unité de taxation du tableau (tonne ; kilogramme pour l'arsenic, le
+sélénium, le mercure, le benzène, les hydrocarbures aromatiques
+polycycliques et les métaux).
+
+Lecture retenue : l'arrêté constate les tarifs « pour l'année 2026 » ; ils
+valent pour toute opération imposable de l'année 2026, y compris avant sa
+publication (29 janvier 2026), lue alors dans la rédaction du 29 janvier
+2026. Une opération d'une autre année, ou que le tableau ne nomme pas (les
+lubrifiants), n'a pas de tarif constaté par cet article.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202212138201301016_2026_01_29
+  -- Arrete202212138201301016_2026_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifDeLAnnée:
+  # Jour de l'opération imposable.
+  entrée date_appréciation contenu date
+  entrée opération contenu Douanes_266_nonies.Opération
+  résultat texte contenu Texte
+  # L'article constate un tarif pour l'opération à ce jour.
+  résultat constaté contenu booléen
+  # Le tarif constaté, en euros par unité de taxation (0 quand rien n'est constaté).
+  résultat tarif contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-01-29|
+  conséquence égal à Arrete202212138201301016_2026_01_29
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à Arrete202212138201301016_2026_03_31
+```
+
+```catala
+champ d'application TarifDeLAnnée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+          si Date.accès_année de date_appréciation = 2026
+            et date_appréciation < |2026-01-29|
+          alors |2026-01-29| sinon date_appréciation }).texte
+
+  définition constaté égal à
+    Date.accès_année de date_appréciation = 2026
+    et non (texte sous forme AucunTexte)
+    et (opération sous forme Douanes_266_nonies.Opération.DangereuxTraitementThermique ou
+      opération sous forme Douanes_266_nonies.Opération.DangereuxStockage ou
+      opération sous forme Douanes_266_nonies.Opération.OxydesDeSoufre ou
+      opération sous forme Douanes_266_nonies.Opération.AcideChlorhydrique ou
+      opération sous forme Douanes_266_nonies.Opération.ProtoxydeDAzote ou
+      opération sous forme Douanes_266_nonies.Opération.OxydesDAzote ou
+      opération sous forme Douanes_266_nonies.Opération.ComposésOrganiquesVolatils ou
+      opération sous forme Douanes_266_nonies.Opération.Poussières ou
+      opération sous forme Douanes_266_nonies.Opération.Arsenic ou
+      opération sous forme Douanes_266_nonies.Opération.Sélénium ou
+      opération sous forme Douanes_266_nonies.Opération.Mercure ou
+      opération sous forme Douanes_266_nonies.Opération.Benzène ou
+      opération sous forme Douanes_266_nonies.Opération.HydrocarburesAromatiquesPolycycliques ou
+      opération sous forme Douanes_266_nonies.Opération.Plomb ou
+      opération sous forme Douanes_266_nonies.Opération.Zinc ou
+      opération sous forme Douanes_266_nonies.Opération.Chrome ou
+      opération sous forme Douanes_266_nonies.Opération.Cuivre ou
+      opération sous forme Douanes_266_nonies.Opération.Nickel ou
+      opération sous forme Douanes_266_nonies.Opération.Cadmium ou
+      opération sous forme Douanes_266_nonies.Opération.Vanadium ou
+      opération sous forme Douanes_266_nonies.Opération.LessivesMoinsDe5 ou
+      opération sous forme Douanes_266_nonies.Opération.LessivesDe5À30 ou
+      opération sous forme Douanes_266_nonies.Opération.LessivesPlusDe30 ou
+      opération sous forme Douanes_266_nonies.Opération.MatériauxExtraction)
+
+  étiquette aucun
+  définition tarif égal à 0,0
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.DangereuxTraitementThermique
+  conséquence égal à 15,18
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.DangereuxStockage
+  conséquence égal à 30,36
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.OxydesDeSoufre
+  conséquence égal à 166,33
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.AcideChlorhydrique
+  conséquence égal à 56,61
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.ProtoxydeDAzote
+  conséquence égal à 84,95
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.OxydesDAzote
+  conséquence égal à 200,77
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.ComposésOrganiquesVolatils
+  conséquence égal à 166,33
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Poussières
+  conséquence égal à 317,80
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Arsenic
+  conséquence égal à 611,47
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Sélénium
+  conséquence égal à 611,47
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Mercure
+  conséquence égal à 1222,91
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Benzène
+  conséquence égal à 6,13
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.HydrocarburesAromatiquesPolycycliques
+  conséquence égal à 61,16
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Plomb
+  conséquence égal à 12,00
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Zinc
+  conséquence égal à 6,00
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Chrome
+  conséquence égal à 24,00
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Cuivre
+  conséquence égal à 6,00
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Nickel
+  conséquence égal à 120,01
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Cadmium
+  conséquence égal à 600,07
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.Vanadium
+  conséquence égal à 6,00
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.LessivesMoinsDe5
+  conséquence égal à 51,73
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.LessivesDe5À30
+  conséquence égal à 222,84
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.LessivesPlusDe30
+  conséquence égal à 371,42
+  exception aucun définition tarif sous condition
+    constaté et opération sous forme Douanes_266_nonies.Opération.MatériauxExtraction
+  conséquence égal à 0,23
+```
+
+### Version du 2026-01-29 au 2026-03-31 | LEGIARTI000053409988
+
+Les tarifs de la taxe générale sur les activités polluantes prévus au B du 1
+de l'article 266 nonies du code des douanes sont, pour l'année 2026, les
+suivants :
+
+MATIERES OU OPERATIONS IMPOSABLES
+
+UNITE DE TAXATION
+
+TARIFS
+
+(€)
+
+Déchets réceptionnés dans une installation autorisée de traitement thermique
+de déchets dangereux ou transférés vers une telle installation située dans un
+autre Etat
+
+tonne
+
+15,18
+
+Déchets réceptionnés dans une installation autorisée de stockage de déchets
+dangereux ou transférés vers une telle installation située dans un autre Etat
+
+tonne
+
+30,36
+
+Oxydes de soufre et autres composés soufrés
+
+tonne
+
+166,33
+
+Acide chlorhydrique
+
+tonne
+
+56,61
+
+Protoxyde d'azote
+
+tonne
+
+84,95
+
+Oxydes d'azote et autres composés oxygénés de l'azote, à l'exception du
+protoxyde d'azote
+
+tonne
+
+200,77
+
+Hydrocarbures non méthaniques, solvants et autres composés organiques volatils
+
+tonne
+
+166,33
+
+Poussières totales en suspension
+
+tonne
+
+317,80
+
+Arsenic
+
+kilogramme
+
+611,47
+
+Sélénium
+
+kilogramme
+
+611,47
+
+Mercure
+
+kilogramme
+
+1222,91
+
+Benzène
+
+kilogramme
+
+6,13
+
+Hydrocarbures aromatiques polycycliques
+
+kilogramme
+
+61,16
+
+Plomb
+
+kilogramme
+
+12,00
+
+Zinc
+
+kilogramme
+
+6,00
+
+Chrome
+
+kilogramme
+
+24,00
+
+Cuivre
+
+kilogramme
+
+6,00
+
+Nickel
+
+kilogramme
+
+120,01
+
+Cadmium
+
+kilogramme
+
+600,07
+
+Vanadium
+
+kilogramme
+
+6,00
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge dont la teneur en
+phosphate est inférieure à 5 % du poids
+
+tonne
+
+51,73
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge dont la teneur en
+phosphate est comprise entre 5 % et 30 % du poids
+
+tonne
+
+222,84
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge dont la teneur en
+phosphate est supérieure à 30 % du poids
+
+tonne
+
+371,42
+
+Matériaux d'extraction
+
+tonne
+
+0,23
+
+### Version à compter du 2026-03-31 | LEGIARTI000053410265
+
+Les tarifs de la taxe générale sur les activités polluantes prévus au B du 1
+de l'article 299 quater du code général des impôts sont, pour l'année 2026,
+les suivants :
+
+MATIERES OU OPERATIONS IMPOSABLES
+
+UNITE DE TAXATION
+
+TARIFS
+
+(€)
+
+Déchets réceptionnés dans une installation autorisée de traitement thermique
+de déchets dangereux ou transférés vers une telle installation située dans un
+autre Etat
+
+tonne
+
+15,18
+
+Déchets réceptionnés dans une installation autorisée de stockage de déchets
+dangereux ou transférés vers une telle installation située dans un autre Etat
+
+tonne
+
+30,36
+
+Oxydes de soufre et autres composés soufrés
+
+tonne
+
+166,33
+
+Acide chlorhydrique
+
+tonne
+
+56,61
+
+Protoxyde d'azote
+
+tonne
+
+84,95
+
+Oxydes d'azote et autres composés oxygénés de l'azote, à l'exception du
+protoxyde d'azote
+
+tonne
+
+200,77
+
+Hydrocarbures non méthaniques, solvants et autres composés organiques volatils
+
+tonne
+
+166,33
+
+Poussières totales en suspension
+
+tonne
+
+317,80
+
+Arsenic
+
+kilogramme
+
+611,47
+
+Sélénium
+
+kilogramme
+
+611,47
+
+Mercure
+
+kilogramme
+
+1222,91
+
+Benzène
+
+kilogramme
+
+6,13
+
+Hydrocarbures aromatiques polycycliques
+
+kilogramme
+
+61,16
+
+Plomb
+
+kilogramme
+
+12,00
+
+Zinc
+
+kilogramme
+
+6,00
+
+Chrome
+
+kilogramme
+
+24,00
+
+Cuivre
+
+kilogramme
+
+6,00
+
+Nickel
+
+kilogramme
+
+120,01
+
+Cadmium
+
+kilogramme
+
+600,07
+
+Vanadium
+
+kilogramme
+
+6,00
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge dont la teneur en
+phosphate est inférieure à 5 % du poids
+
+tonne
+
+51,73
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge dont la teneur en
+phosphate est comprise entre 5 % et 30 % du poids
+
+tonne
+
+222,84
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge dont la teneur en
+phosphate est supérieure à 30 % du poids
+
+tonne
+
+371,42
+
+Matériaux d'extraction
+
+tonne
+
+0,23
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-01-28| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTarif:
+  résultat soufre contenu TarifDeLAnnée
+  résultat mercure contenu TarifDeLAnnée
+  résultat extraction contenu TarifDeLAnnée
+  résultat cgi contenu TarifDeLAnnée
+  résultat avant contenu TarifDeLAnnée
+  résultat après contenu TarifDeLAnnée
+  résultat lubrifiants contenu TarifDeLAnnée
+
+champ d'application TestTarif:
+  définition soufre égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-01-01|
+      -- opération: Douanes_266_nonies.Opération.OxydesDeSoufre }
+  définition mercure égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-03-30|
+      -- opération: Douanes_266_nonies.Opération.Mercure }
+  définition extraction égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-12-31|
+      -- opération: Douanes_266_nonies.Opération.MatériauxExtraction }
+  définition cgi égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-03-31|
+      -- opération: Douanes_266_nonies.Opération.LessivesDe5À30 }
+  définition avant égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2025-12-31|
+      -- opération: Douanes_266_nonies.Opération.OxydesDeSoufre }
+  définition après égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2027-01-01|
+      -- opération: Douanes_266_nonies.Opération.OxydesDeSoufre }
+  définition lubrifiants égal à résultat de TarifDeLAnnée avec
+    { -- date_appréciation: |2026-06-01|
+      -- opération: Douanes_266_nonies.Opération.Lubrifiants }
+  assertion soufre.constaté et soufre.tarif = 166,33
+  assertion soufre.texte sous forme Arrete202212138201301016_2026_01_29
+  assertion mercure.tarif = 1222,91
+  assertion mercure.texte sous forme Arrete202212138201301016_2026_01_29
+  assertion extraction.tarif = 0,23
+  assertion extraction.texte sous forme Arrete202212138201301016_2026_03_31
+  assertion cgi.tarif = 222,84
+  assertion non avant.constaté et avant.tarif = 0,0
+  assertion non après.constaté
+  assertion non lubrifiants.constaté et lubrifiants.tarif = 0,0
+```
