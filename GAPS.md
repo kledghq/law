@@ -255,3 +255,9 @@ repository.
 | 238 | The ledger seal covers the whole year when it is made, not the archived period: the archive adds its own hash of the period's entries. | `lib/accounting/integrity` | CGI art. 286, I, 3° bis | low | open |
 | 239 | Law package: on 2026-01-31 tgap gives storage-other as rateGiven false (rate 6500, version Douanes266nonies2026_01_01) although the 2025 rate is given; the rate should hold until 1 March 2026. | `src/api/tgap.ts` (law package) | C. douanes art. 266 nonies | medium | open |
 | 240 | IFER on gas, rail and telecom installations (CGI 1519 HA, HB, I, 1599 quater A and B) is not covered. | `lib/local-taxes/ifer.ts` | CGI art. 1519 HA | low | open |
+| 241 | Law package: the payslip functions take the headcount as a whole number, but the CSS L130-1 headcount is decimal; Kledg rounds it down. | `src/api/paie.ts (law package)` | CSS art. L130-1 | low | open |
+| 242 | The indemnité compensatrice de congés payés is not declared as its own DSN line. | `lib/payroll/dsn` | DSN cahier technique | medium | open |
+| 243 | Dismissal for professional unfitness (code 092, C. trav. L1226-14) should double the legal indemnity; not handled. | `lib/payroll/end-of-contract.ts` | C. trav. art. L1226-14 | medium | open |
+| 244 | Law package: a rupture conventionnelle under 8 months of seniority gets no floor, because the dismissal seniority condition is applied to it. | `src/api/paie.ts (law package)` | C. trav. art. L1237-13 | medium | open |
+| 245 | A taxe sur les salaires row typed without a linked employee is added to the payslip bases; Kledg warns of a double count but does not prevent it. | `lib/payroll-tax/load-payroll-tax.service.ts` | CGI art. 231 | low | open |
+| 246 | Cash pay above 1 500 € is checked against the whole net pay, not per payment. | `lib/payroll/salary-payment.ts` | C. trav. art. D3241-1 | low | open |

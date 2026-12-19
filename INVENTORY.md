@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1113 rules: 907 call `@kledg/law`.**
+**1118 rules: 912 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ fails when a `calls` row's file no longer imports the function named.
 | [Local taxes](#local-taxes) | 57 | 1 | 0 | 0 | 5 | 1 | 64 |
 | [Forms](#forms) | 93 | 4 | 1 | 2 | 10 | 4 | 114 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
-| [Remuneration and payroll](#remuneration-and-payroll) | 94 | 0 | 8 | 0 | 5 | 3 | 110 |
+| [Remuneration and payroll](#remuneration-and-payroll) | 99 | 0 | 8 | 0 | 5 | 3 | 115 |
 | [Other](#other) | 44 | 0 | 1 | 0 | 10 | 4 | 59 |
-| **Total** | **907** | **16** | **17** | **3** | **118** | **52** | **1113** |
+| **Total** | **912** | **16** | **17** | **3** | **118** | **52** | **1118** |
 
 ## Differences from the text
 
@@ -1126,7 +1126,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | PAY-084 | `lib/late-obligations/law.ts:24` `deriveStatus` | DSN filed late: 1,5 % of the monthly ceiling per employee and per month or fraction, capped at 150 % of the ceiling within five days once a year | CSS art. R243-12 (not cited) | calls | `dsnLatePenalty` | an overdue DSN gets no penalty; dsnLatePenalty (Securite_sociale_r243_12) with the ceiling of the due date (PAY-LATE-DSN) |
 | PAY-088 | `lib/payroll/compute-payslip.ts:99` `computePayslip` | Employer contribution on the indemnity of a mise à la retraite (50 %, then 30 %) and, from 2023-09-01, of a rupture conventionnelle (30 %) on the part excluded from contributions | CSS art. L137-12 (not cited) | calls | `terminationContribution` | the payslip computes no termination contribution; terminationContribution (Securite_sociale_l137_12) gives base, rate and amount by date (PAY-TERMINATION-CONTRIBUTION) |
 | PAY-089 | `lib/payroll/equity-gains.ts:33` `computePayslip` | Employer contribution on stock options (30 %) and free shares (20 %, 30 % for decisions from 2025-03-01) with the SME exemption; employee contribution of 10 % on gains taxed as salary | CSS art. L137-13, L137-14 (not cited) | calls | `equityGrantContribution`, `equityGainContribution` | Kledg records no grant; the special report of C. com. L225-197-4 is not computable and not written (PAY-EQUITY-GRANTS) |
-| PAY-090 | `lib/payroll/compute-payslip.ts:77` `computePayslip` | Collective health cover: employer share of 50 % at least, membership waivers (R242-1-6, D911-2) and free continuation after the contract (portabilité, up to twelve months) | CSS art. L911-7, L911-8, R242-1-6, D911-2 (not cited) | calls | `healthCoverEmployerShare`, `healthCoverPortability` | the payslip has no mutuelle line, no waiver and no portabilité (PAY-HEALTH-COVER) |
+| PAY-090 | `lib/payroll/compute-payslip.ts:77` `computePayslip` | Collective health cover: employer share of 50 % at least, membership waivers (R242-1-6, D911-2) and free continuation after the contract (portabilité, up to twelve months) | CSS art. L911-7, L911-8, R242-1-6, D911-2 (not cited) | calls | `healthCoverEmployerShare`, `healthCoverPortability` | healthCoverPortability called on the last payslip (compute-payslip.ts) and in the end-of-contract documents (end-of-contract-documents.service.ts) |
 | PAY-091 | `lib/payroll/compute-payslip.ts:101` `computePayslip` | Employer pays half of the public transport passes (in proportion below half time), refunded by the end of the next month | C. trav. art. R3261-1, R3261-4, R3261-9 (not cited) | calls | `transportPassRefund`, `transportRefundSchedule` | no transport reimbursement line on the payslip (PAY-TRANSPORT) |
 | PAY-092 | `lib/payroll/compute-payslip.ts:95` `computePayslip` | Employer top-up of sick pay after one year of service: seven waiting days (none for work accidents), 90 % then two thirds for 30 days each, longer with service, less the daily allowances | C. trav. art. L1226-1, D1226-1 to D1226-5 (not cited) | calls | `sickPayEntitlement`, `sickPay` | work stoppages are recorded for the DSN event but no top-up is computed (PAY-SICK-PAY) |
 | PAY-093 | `lib/payroll/annual/obligations.ts:38` `oeth` | Employment of disabled workers: bound from 20 employees, 6 % rate, required count rounded down, annual contribution (400/500/600 or 1 500 hourly minimum wages per missing beneficiary) less its deductions | C. trav. art. L5212-1, L5212-2, D5212-2, D5212-3, D5212-20 to D5212-24 (not cited) | calls | `disabledEmploymentObligation`, `disabledEmploymentContribution` | the DSN export declares no OETH data; the regime before 2020 (former D5212-19 ff.) is not written (PAY-OETH) |
@@ -1147,6 +1147,11 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | PAY-108 | `lib/payroll/annual/obligations.ts:60` `CSA_LARGE_EMPLOYER` | Higher rates of the contribution supplémentaire à l'apprentissage above 2 000 employees | C. trav. art. L6242-1 | api-unused | `yearlyObligationThreshold` | yearlyObligationThreshold 'apprenticeship_contribution_higher_rate' gives 2 000, strictlyAbove (« excède »), versions from 2022 |
 | PAY-109 | `lib/payroll/annual/obligations.ts:62` `OETH_DSN_MONTH` | The annual declaration of the employment obligation of disabled workers goes in the DSN of the period of April of the next year (February until 22 April 2023), with the contribution | C. trav. art. D5212-8 | api-unused | `disabledEmploymentDeclarationPeriod` | disabledEmploymentDeclarationPeriod gives the period (yyyy-mm) by date; the CSA month is not in the texts held |
 | PAY-110 | `lib/payroll/annual/obligations.ts:62` `OETH_DSN_MONTH` | Risk factors declared in the DSN at the latest with the December pay (or the last pay of a contract of one month or more ending in the year), correctable until 5 or 15 April of the next year | C. trav. art. R4163-8 | api-unused | `riskExposureDeclaration` | riskExposureDeclaration gives due, latestPayPeriod and correctionDeadline; the correction in the employee's favour over three years (IV, 2°) is not computed |
+| PAY-111 | `lib/payroll/end-of-contract.ts:13` `endOfContract` | End-of-contract indemnities: dismissal, rupture conventionnelle floor, paid-leave indemnity | C. trav. L1234-9, R1234-2, L1237-13, L3141-28 (not cited) | calls | `conventionalTerminationFloor`, `dismissalIndemnity`, `dismissalIndemnityEntitlement`, `dismissalReferenceSalary`, `paidLeaveAccrual`, `paidLeaveIndemnity`, `type`, `type`, `type` |  |
+| PAY-112 | `lib/payroll/headcount.ts:23` `employerHeadcount` | Employer headcount and thresholds | CSS L130-1 (not cited) | calls | `headcountThresholds`, `employerThresholds` |  |
+| PAY-113 | `lib/payroll/compute-payslip.ts:84` `computePayslip` | Pay topped up to the SMIC by age | C. trav. L3231-2, D3231-3 (not cited) | calls | `minimumWageTopUp` |  |
+| PAY-114 | `lib/payroll/compute-payslip.ts:86` `computePayslip` | Versement mobilité on the payslip | CGCT L2333-64 (not cited) | calls | `mobilityPaymentLiability`, `mobilityPayment` |  |
+| PAY-115 | `lib/payroll/compute-payslip.ts:68` `computePayslip` | CPF-CDD contribution | C. trav. L6131-2 (not cited) | calls | `fixedTermTrainingContribution` |  |
 
 ## Other
 
