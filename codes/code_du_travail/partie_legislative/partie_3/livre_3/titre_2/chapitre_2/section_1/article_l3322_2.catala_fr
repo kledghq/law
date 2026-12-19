@@ -26,6 +26,9 @@ cinq. La base et le calcul sont fixés par accord (deuxième alinéa) ; la
 réserve spéciale est à l'article L. 3324-1. Rédactions en vigueur depuis le
 8 août 2015 ; avant, aucune règle.
 
+Le champ SeuilEffectif donne le seuil de cinquante salariés de la
+rédaction en vigueur à une date.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -49,6 +52,15 @@ déclaration champ d'application Obligation:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat obligation contenu booléen
+
+# Nombre de salariés à partir duquel l'article s'applique.
+déclaration champ d'application SeuilEffectif:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
 ```
 
 ### Texte applicable
@@ -124,6 +136,18 @@ champ d'application Obligation:
     -- Travaill33222_2019_01_01: années_consécutives_au_moins_50 >= 5
 ```
 
+
+```catala
+champ d'application SeuilEffectif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les entreprises employant habituellement au moins cinquante salariés »
+  # (2015), « employant au moins cinquante salariés » (2019).
+  définition seuil égal à 50
+```
+
 ### Tests
 
 ```catala
@@ -169,4 +193,30 @@ champ d'application TestObligation:
     -- années_consécutives_au_moins_50: 5 }
   assertion non avant.applicable
   assertion non avant.obligation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilEffectif:
+  résultat s_avant contenu SeuilEffectif
+  résultat s_premier contenu SeuilEffectif
+  résultat s_milieu contenu SeuilEffectif
+  résultat s_dernier contenu SeuilEffectif
+
+champ d'application TestSeuilEffectif:
+  définition s_avant égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2015-08-07| }
+  définition s_premier égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2015-08-08| }
+  définition s_milieu égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2019-01-01| }
+  définition s_dernier égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non s_avant.applicable
+  assertion s_premier.applicable
+  assertion s_premier.seuil = 50
+  assertion s_milieu.applicable
+  assertion s_milieu.seuil = 50
+  assertion s_dernier.applicable
+  assertion s_dernier.seuil = 50
 ```

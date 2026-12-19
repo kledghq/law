@@ -17,6 +17,9 @@ describe('headcountThresholds', () => {
       forfait_social_supplementary_benefits: 11,
       fnal_full_rate: 50,
       mobility_payment: 11,
+      disabled_employment: 20,
+      profit_sharing: 50,
+      housing_contribution: 50,
     })
     expect(r.thresholds.find((t) => t.measure === 'apprenticeship_tax_apprentices')?.fiveYearRule).toBe(false)
     expect(r.thresholds.find((t) => t.measure === 'fnal_full_rate')?.source.label).toBe('CCH, art. L813-5')
@@ -25,7 +28,8 @@ describe('headcountThresholds', () => {
     const r = applied(headcountThresholds({ asOf: '2019-10-01' }))
     expect(r.thresholds.find((t) => t.measure === 'fnal_full_rate')?.threshold).toBe(20)
     expect(r.thresholds.find((t) => t.measure === 'apprenticeship_tax_apprentices')).toBeUndefined()
-    expect(headcountThresholds({ asOf: '2014-01-01' }).applicable).toBe(false)
+    expect(r.thresholds.find((t) => t.measure === 'housing_contribution')?.threshold).toBe(20)
+    expect(headcountThresholds({ asOf: '2012-01-01' }).applicable).toBe(false)
   })
 })
 
