@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1118 rules: 912 call `@kledg/law`.**
+**1129 rules: 912 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ fails when a `calls` row's file no longer imports the function named.
 | [Local taxes](#local-taxes) | 57 | 1 | 0 | 0 | 5 | 1 | 64 |
 | [Forms](#forms) | 93 | 4 | 1 | 2 | 10 | 4 | 114 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
-| [Remuneration and payroll](#remuneration-and-payroll) | 99 | 0 | 8 | 0 | 5 | 3 | 115 |
+| [Remuneration and payroll](#remuneration-and-payroll) | 99 | 0 | 19 | 0 | 5 | 3 | 126 |
 | [Other](#other) | 44 | 0 | 1 | 0 | 10 | 4 | 59 |
-| **Total** | **912** | **16** | **17** | **3** | **118** | **52** | **1118** |
+| **Total** | **912** | **16** | **28** | **3** | **118** | **52** | **1129** |
 
 ## Differences from the text
 
@@ -1152,6 +1152,17 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | PAY-113 | `lib/payroll/compute-payslip.ts:84` `computePayslip` | Pay topped up to the SMIC by age | C. trav. L3231-2, D3231-3 (not cited) | calls | `minimumWageTopUp` |  |
 | PAY-114 | `lib/payroll/compute-payslip.ts:86` `computePayslip` | Versement mobilité on the payslip | CGCT L2333-64 (not cited) | calls | `mobilityPaymentLiability`, `mobilityPayment` |  |
 | PAY-115 | `lib/payroll/compute-payslip.ts:68` `computePayslip` | CPF-CDD contribution | C. trav. L6131-2 (not cited) | calls | `fixedTermTrainingContribution` |  |
+| PAY-116 | `lib/payroll/salary-payment.ts:23` `CASH_PAYMENT_LIMIT_CENTS` | Monthly cash limit of the salary (1 500 €), cash owed on request below it, crossed cheque or transfer to the employee's account above it; cash advances when the whole pay is within the limit | C. trav. art. L3241-1; décret n° 85-1073 du 7 octobre 1985, art. 1 and 2 | api-unused | `salaryCashLimit`, `salaryPaymentMethod`, `salaryCashAdvances` | LAW-MISSING in Kledg: the 1 500 € comes from décret n° 85-1073 art. 1 (D3241-1 does not exist in LEGI); salaryPaymentMethod checks the month's pay, all payments together, as Kledg already does per payslip |
+| PAY-117 | `lib/payroll/salary-payment.ts:37` `salaryPaymentChecks` | Salary paid at least once a month, at most one month after the previous payment, with a half-month advance on request | C. trav. art. L3242-1 | api-unused | `monthlySalaryPayment` | LAW-MISSING in Kledg: it checks the date is within the next month; monthlySalaryPayment gives the last day admitted from the previous payment and the advance |
+| PAY-118 | `lib/payroll-tax/rules.ts:212` `computePayrollTax` | Pay exempt of the taxe sur les salaires by kind (apprentices, partial activity and unemployment allowances, CAE and contrat d'avenir, CFA teachers, reserved capital increase, technical centres, consular schools, charity events, home employees, impatriates) | CGI art. 231 bis D, I, L, N, P, Q, R, S, U, V | api-unused | `payrollTaxExemption` | LAW-MISSING in Kledg; payrollTaxExemption gives the exempt and taxable parts by the caller's qualification of the pay |
+| PAY-119 | `lib/payroll-tax/rules.ts:213` `computePayrollTax` | Distinct sectors of activity: each sector's pay at its own rapport, the common pay at the general rapport | BOI-TPS-TS-20-30, § 190 and § 200 (doctrine; no CGI article gives the rule) | api-unused | `payrollTaxSectorBase` | LAW-MISSING in Kledg (it cites CGI ann. III art. 52, which does not give the rule); payrollTaxSectorBase applies the doctrine from 5 February 2025 |
+| PAY-120 | `lib/payroll-tax/rules.ts:563` `releveAmounts` | Tax of a monthly or quarterly relevé 2501 on the twelfths of the yearly thresholds, and the annual regularisation of the higher rates for part of a year | CGI ann. II art. 142 and 143 | api-unused | `payrollTaxReleve`, `payrollTaxRegularisation` | LAW-MISSING in Kledg: it annualises payrollTaxOnEmployee; payrollTaxReleve gives the relevé tax for 1 or 3 months, payrollTaxRegularisation the higher-rate duties within their ceiling (2023 to 2026) |
+| PAY-121 | `lib/payroll/headcount.ts:97` `employerHeadcountOf` | Decimal annual headcount used by the payslip thresholds (FNAL 50, AT/MP 20 and 150, forfait social 11, versement mobilité 11, construction effort 20) | CSS art. L130-1, R130-1; CCH L813-5, L313-1; CSS D242-6-2, L137-15; CGCT L2333-64 | api-unused | `fnalContribution`, `workAccidentPricingMode`, `forfaitSocialLiability`, `mobilityPaymentLiability`, `constructionEffort` | Kledg rounds the headcount down (payslipHeadcount, Math.floor); these functions now take the decimal headcount, so 49.99 stays under 50 |
+| PAY-122 | `lib/payroll/headcount.ts:91` `employerHeadcountOf` | Headcount of the year of the first hire: the headcount at the end of the month of that hire | CSS art. L130-1, I | api-unused | `yearHeadcount` | yearHeadcount gives it, and the R130-1 average in other years |
+| PAY-123 | `lib/payroll/end-of-contract.ts:123` `agreedTerminationShortfall` | Floor of the rupture conventionnelle indemnity under eight months of seniority: the R1234-2 amount in proportion of the complete months | C. trav. art. L1237-13, R1234-2 | api-unused | `conventionalTerminationMinimum` | Kledg applies the eight-month entitlement of L1234-9 to the rupture conventionnelle (043) and finds no floor; conventionalTerminationMinimum computes the floor whatever the seniority |
+| PAY-124 | `lib/payroll/end-of-contract.ts:89` `legalDismissalIndemnity` | Dismissal for unfitness of occupational origin (092): special indemnity of twice the legal one and compensatory indemnity equal to the notice indemnity, on the average of the last three months | C. trav. art. L1226-14, L1226-16, R1234-2 | api-unused | `unfitnessDismissalIndemnities`, `unfitnessReferenceSalary` | Kledg pays the ordinary legal indemnity for 092 |
+| PAY-125 | `lib/payroll/end-of-contract.ts:151` `compensatoryLeave` | Pay maintained during the leave: the month's pay in proportion of the leave days to the days of the employee's schedule | C. trav. art. L3141-24, II | api-unused | `paidLeaveMaintainedPay` | LAW-MISSING in Kledg: it divides by 26 working days; paidLeaveMaintainedPay uses the employee's own schedule (a reading, the text gives no divisor) |
+| PAY-126 | `lib/payroll/compute-payslip.ts:884` `computePayslip` | Highest rate of the versement mobilité an authority may vote, by population | CGCT art. L2333-67 | api-unused | `mobilityPaymentMaxRate` | The local rate is a deliberation of the mobility authority, not in LEGI: it stays typed; mobilityPaymentMaxRate gives the cap to check it |
 
 ## Other
 

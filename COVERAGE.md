@@ -11,70 +11,183 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**36 of 85 rule modules covered (42 %).** 0 constants named like legal values remain in modules that call `@kledg/law`.
+**170 of 199 rule modules covered (85 %).** 73 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Not suited | 9 |
-| No rule | 27 |
-| Local | 49 |
+| Calls @kledg/law | 126 |
+| Not suited | 8 |
+| No rule | 36 |
+| Local, parity-tested (should call @kledg/law) | 15 |
+| Local | 14 |
 
 ## Local
 
-- `lib/accounting/result-allocation/compute.ts`
+- `lib/companies/payment-terms.service.ts`
+- `lib/corporate-tax/export-corporate-tax.service.tsx`
+- `lib/e-invoicing/load-document.service.ts`
+- `lib/mcp/drafts/e-invoicing.ts`
+- `lib/mcp/drafts/small-returns.ts`
+- `lib/mcp/group-tools.ts`
+- `lib/payroll/dsn/deadline-facts.service.ts`: `MAX_MONTHS`
+- `lib/payroll/payslip-layout.ts`
+- `lib/payroll/salary-payment.ts`: `CASH_PAYMENT_LIMIT_CENTS`
+- `lib/payroll/schemas.ts`: `MONTH`
+- `lib/pdf/templates/article-117-answer-pdf.tsx`
+- `lib/pdf/templates/payslip-pdf.tsx`
+- `lib/registers/record-decision.service.ts`
+- `lib/simple/expenses-to-review.service.ts`: `HISTORY_DAYS`
+
+## Local, parity-tested (should call @kledg/law)
+
+- `lib/annexe/schemas.ts`
+- `lib/e-invoicing/document.ts`
+- `lib/e-invoicing/e-reporting.ts`
+- `lib/e-invoicing/lifecycle.ts`
+- `lib/e-invoicing/load-e-invoicing.service.ts`
+- `lib/e-invoicing/validate.ts`
+- `lib/fees-return/rules.ts`
+- `lib/general-expenses/load-general-expenses.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/late-payments/documents.ts`
+- `lib/loans/rules.ts`
+- `lib/payroll/annual/annual.service.ts`: `DEADLINE_YEARS`
+- `lib/payroll/dsn/write-dsn.ts`
+- `lib/payroll/pay-period.service.ts`
+- `lib/payroll/payroll-settings.service.ts`
+- `lib/registers/share-ledger.ts`
+
+## Calls @kledg/law
+
+- `lib/accounting/integrity/anti-fraud-law-missing.ts`: `MISSING_ATTESTATION_FINE_CENTS`, `COMPLY_WITHIN_DAYS`
+- `lib/accounting/pcg-labels.ts`: `PARIS_DAY`
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
-- `lib/annexe/schemas.ts`
+- `lib/annexe/headcount.ts`
+- `lib/approval/auditor.ts`
 - `lib/approval/documents/build.ts`
 - `lib/approval/equity.ts`
+- `lib/approval/get-approval.service.ts`
+- `lib/approval/legal-regime.ts`
 - `lib/approval/pack.ts`
-- `lib/banking/bank-vat.ts`: `MAX_BANK_VAT_RATE_PERCENT`
+- `lib/approval/participations-disclosure.ts`
+- `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
+- `lib/approval/stakes.ts`
+- `lib/approval/votes.ts`
+- `lib/banking/bank-vat.ts`
+- `lib/companies/regime-turnover.ts`
+- `lib/companies/siren-lookup.ts`: `ISO_DAY`
 - `lib/corporate-tax/acomptes.ts`
-- `lib/corporate-tax/adjustments.ts`
+- `lib/corporate-tax/adjustments.ts`: `LIST_DAY`
 - `lib/corporate-tax/compute.ts`
-- `lib/corporate-tax/non-professional-assets.ts`: `NON_PROFESSIONAL_ASSETS_THRESHOLD_CENTS`
-- `lib/corporate-tax/rules.ts`: `NORMAL_RATE_BP`, `REDUCED_RATE_BP`, `REDUCED_RATE_PROFIT_CEILING_CENTS`, `REDUCED_RATE_TURNOVER_CEILING_CENTS`, `SOCIAL_CONTRIBUTION_RATE_BP`, `SOCIAL_CONTRIBUTION_ALLOWANCE_CENTS`, `SOCIAL_CONTRIBUTION_TURNOVER_CENTS`, `DEFICIT_CAP_BASE_CENTS`, `DEFICIT_CAP_EXCESS_SHARE_BP`, `ACOMPTE_EXEMPTION_CENTS`, `PARENT_SUBSIDIARY_MIN_STAKE_BP`, `PARENT_QUOTE_PART_BP`
-- `lib/deadlines/engine.ts`: `QUARTERLY_CA3_PREVIOUS_YEAR_CENTS`, `QUARTERLY_CA3_CURRENT_YEAR_CENTS`, `CFE_ACOMPTE_THRESHOLD_CENTS`, `SIMPLIFIED_MONTHLY_VAT_CENTS`, `QUARTER_MONTHS`
-- `lib/deadlines/french-holidays.ts`
+- `lib/corporate-tax/form-2572.ts`
+- `lib/corporate-tax/forms.ts`
+- `lib/corporate-tax/international.ts`
+- `lib/corporate-tax/law-missing.ts`
+- `lib/corporate-tax/non-professional-assets.ts`
+- `lib/corporate-tax/partner-interest.ts`
+- `lib/corporate-tax/rules.ts`
+- `lib/corporate-tax/vehicle-depreciation.ts`
+- `lib/corporate-tax/vehicle-register.service.ts`
+- `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `SUMMARY_DAY`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `CVAE_INSTALMENT_SHARE`, `IS_INSTALMENT_EXEMPT_CENTS`, `SA_MINIMUM_CAPITAL_CENTS`, `APPROVAL_MONTHS`, `FILING_MONTHS`, `DAS2_PAPER_FINE_CENTS` and 7 more
+- `lib/declarations/electronic-means.ts`: `RATE_PROBE_CENTS`
+- `lib/dividends/load-dividends.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/dividends/rules.ts`
 - `lib/expense-reports/amounts.ts`
+- `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
 - `lib/expense-reports/exploitant-meals.ts`
-- `lib/expense-reports/vat-recovery.ts`: `SIMPLIFIED_RECEIPT_MAX_EXCL_TAX_CENTS`, `GIFT_MAX_INCL_TAX_CENTS`, `FUEL_RECOVERY_PERCENT`, `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`
+- `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
+- `lib/fees-return/load-fees-return.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/fixed-assets/depreciation-plan.ts`: `ART22_SCAN_DAYS`, `DECLINING_ANNUITY_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
-- `lib/fixed-assets/manage-depreciation-records.service.ts`
-- `lib/group/periods.ts`
-- `lib/group/tax-integration.ts`: `GROUP_QUOTE_PART_BP`, `NON_PARENT_DEDUCTION_BP`, `INTEGRATION_MIN_BP`
+- `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_DEBITS_FR`
+- `lib/general-expenses/rules.ts`
+- `lib/group/export-space.ts`
+- `lib/group/tax-integration.ts`
+- `lib/import/fec/parser.ts`: `TOLERATED_SENSE`
+- `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
-- `lib/invoices/amounts.ts`: `FRENCH_VAT_RATES_BP`, `COMMON_VAT_RATES_BP`
+- `lib/invoices/amounts.ts`
+- `lib/invoices/create-in-qonto.service.ts`
+- `lib/invoices/form-2494.ts`
+- `lib/invoices/non-resident-withholding.ts`: `NON_RESIDENT_THRESHOLD_WORDING`
 - `lib/invoices/posting-plan.ts`
-- `lib/liasse/capital.ts`: `DECLARATION_THRESHOLD_HUNDREDTHS`
-- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
-- `lib/local-taxes/cfe.ts`: `CFE_MINIMUM_EXEMPT_TURNOVER_CENTS`
-- `lib/local-taxes/cvae.ts`: `CVAE_DECLARATION_THRESHOLD_CENTS`, `CVAE_PAYMENT_THRESHOLD_CENTS`, `CVAE_ACOMPTE_THRESHOLD_CENTS`, `CVAE_FRANCHISE_CENTS`, `DEGREVEMENT_TURNOVER_CENTS`, `VA_CAP_TURNOVER_CENTS`
-- `lib/payroll-tax/rules.ts`: `RATE_BASE`, `RATE_FIRST`, `RATE_SECOND`, `FRANCHISE_CENTS`, `DECOTE_LIMIT_CENTS`, `MONTHLY_ABOVE_CENTS`, `QUARTERLY_FROM_CENTS`, `FRANCHISE_TOTAL_CEILING_CENTS`, `FRANCHISE_SERVICES_CEILING_CENTS`
-- `lib/provisions/rules.ts`
-- `lib/reconciliation/bank-line-match.ts`
-- `lib/reconciliation/prefill.ts`: `KNOWN_VAT_RATES`
-- `lib/reconciliation/validation.ts`: `MAX_VAT_RATE_PERCENT`
+- `lib/invoices/reverse-charge.ts`
+- `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
+- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `NO_VAT_BP`
+- `lib/late-obligations/assess.ts`: `PROJECTION_DAYS`
+- `lib/late-payments/law-missing.ts`
+- `lib/late-payments/load-late-payments.service.ts`
+- `lib/late-payments/payment-delays.ts`
+- `lib/late-payments/rules.ts`
+- `lib/liasse/form-2058c.ts`
+- `lib/liasse/form-2065.ts`
+- `lib/loans/load-loans.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/local-taxes/cfe-check.ts`
+- `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
+- `lib/local-taxes/export-local-taxes.service.tsx`
+- `lib/local-taxes/law-missing.ts`: `BOI_CFE_MINIMUM`, `CFE_MAX_RATE_OF_BASE`
+- `lib/mcp/drafts/expense-reports.ts`: `TICKET_CEILING`, `GIFT_CEILING`, `FUEL_SHARE`
+- `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
+- `lib/mcp/drafts/vat-returns.ts`
+- `lib/mcp/expense-report-tools.ts`: `TICKET_CEILING`
+- `lib/mcp/full-control/settings.ts`
+- `lib/mcp/simple-mode-tools.ts`: `LOW_VALUE_CEILING`
+- `lib/mcp/tools.ts`
+- `lib/other-taxes/rules.ts`
+- `lib/other-taxes/tgap.ts`
+- `lib/payroll-tax/rules.ts`
+- `lib/payroll-tax/sources.ts`
+- `lib/payroll/annual/obligations.ts`: `OETH_THRESHOLD`, `PARTICIPATION_THRESHOLD`, `PEEC_THRESHOLD`, `OETH_DSN_MONTH`, `CSA_DSN_MONTH`, `C2P_DSN_MONTH`
+- `lib/payroll/annual/rules.ts`: `SAMPLE_DAY`, `PEEC_CONTRIBUTION_BP`
+- `lib/payroll/compute-payslip.ts`: `FIRST_PAYROLL_MONTH`, `MONTH`
+- `lib/payroll/dsn/dsn.service.ts`
+- `lib/payroll/end-of-contract.ts`
+- `lib/payroll/headcount.ts`
+- `lib/pcg/assets/depreciation.ts`
+- `lib/pdf/templates/corporate-tax-pdf.tsx`
+- `lib/premises/load-premises.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/premises/rules.ts`
+- `lib/provisions/rules.ts`: `DEFAULT_ALLOWANCE_ACCOUNTS`
+- `lib/provisions/tax.ts`
+- `lib/reconciliation/validation.ts`
+- `lib/registers/beneficial-owners.ts`
+- `lib/registers/decision-text.ts`
+- `lib/registers/load-registers.service.ts`
+- `lib/registers/sme-statement.ts`
+- `lib/registration-duties/rules.ts`
+- `lib/remuneration/breakdown.ts`
 - `lib/remuneration/income-tax.ts`
-- `lib/remuneration/rules.ts`: `PASS_CENTS`
+- `lib/remuneration/rules.ts`: `ASSIETTE_UNIQUE_FIRST_DAY`
 - `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`
-- `lib/reports/capital-composition/compute.ts`: `DECLARATION_THRESHOLD`
-- `lib/reports/third-parties/payment-terms.ts`: `MAX_PAYMENT_DAYS`, `MAX_END_OF_MONTH_DAYS`, `MAX_TERMS_DAYS`
-- `lib/rules-library/manage-rule-templates.service.ts`: `SUGGESTION_TRANSACTION_CAP`, `SUGGESTION_DAYS`
-- `lib/simple/categories.ts`: `ASSET_THRESHOLD_EXCL_TAX_CENTS`
-- `lib/simple/posting.ts`: `SELF_ASSESSED_RATE_BP`
+- `lib/remuneration/sources.ts`
+- `lib/reports/capital-composition/compute.ts`
+- `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
+- `lib/rules-library/template.ts`: `PCG_LIST_DAY`
+- `lib/simple/categories.ts`
+- `lib/tax-audit/audit-rules.ts`: `PROBE_DUTIES_CENTS`
+- `lib/tax-audit/distribution-inquiry.ts`
+- `lib/tax-audit/export-audit-pack.service.ts`
+- `lib/tax-audit/law-missing.ts`
+- `lib/training-report/compute.ts`
+- `lib/vat-deduction/fixed-asset-regularisation.ts`
 - `lib/vat-deduction/share.ts`
-- `lib/vat-returns/classify.ts`: `DECLARED_RATES_BP`
-- `lib/vat-returns/compute.ts`: `ACOMPTE_THRESHOLD_EUROS`, `FORM_RATE_ORDER`
+- `lib/vat-returns/annexes.ts`
+- `lib/vat-returns/compute.ts`
 - `lib/vat-returns/franchise.ts`
+- `lib/vat-returns/imports.ts`
+- `lib/vat-returns/instalments.service.ts`: `NOTICE_MONTHS`
+- `lib/vat-returns/instalments.ts`
+- `lib/vat-returns/oss-return.ts`
+- `lib/vigilance/rules.ts`: `EXPIRING_DAYS`
+- `lib/year-end/accruals.ts`
+- `lib/year-end/foreign-currency.ts`: `CLOSING_RATE_PATTERN`
 
 ## Not suited
 
-- `lib/accounting/fiscal-year-duration.ts`: `FISCAL_YEAR_MAX_MONTHS` (24 months is the registries' practice; no text held here sets it)
-- `lib/companies/company-wizard.ts`: `FIRST_FISCAL_YEAR_MAX_MONTHS`, `MAX_SHAREHOLDERS` (same 24-month practice for the first fiscal year; shareholder count is a product limit)
+- `lib/companies/company-wizard.ts`: `MAX_SHAREHOLDERS` (same 24-month practice for the first fiscal year; shareholder count is a product limit)
 - `lib/invoices/oss.ts`: `MAX_EU_VAT_RATE_BP` (highest standard rate of the member states (27 %); the other states' laws are not held here)
 - `lib/lettering/rules.ts` (which accounts are lettered is bookkeeping practice: PCG 1214-40 and 1214-46 describe the accounts, not lettering)
 - `lib/management-fees/rules.ts`: `USUAL_MARKUP_RANGE_BP` (usual markup of 5 to 10 % is administrative practice on intra-group services, not a text)
@@ -85,17 +198,23 @@ constants: they are listed under it, and counted below.
 
 ## No rule
 
+- `lib/accounting/fiscal-year-closure/close-fiscal-year.service.ts` (books the closing and opening entries; the result in euros is a display conversion)
 - `lib/accounting/services/entry-lifecycle.service.ts` (entry workflow; cites the texts on records, computes no legal value)
 - `lib/annexe/get-annexe.service.ts` (loads the annex; converts a rate for display)
-- `lib/approval/schemas.ts` (input schema; MAX_SHARE_CATEGORIES is a form limit, the legal quorums are votes.ts's (@kledg/law))
+- `lib/approval/schemas.ts`: `MAX_SHARE_CATEGORIES` (input schema; MAX_SHARE_CATEGORIES is a form limit, the legal quorums are votes.ts's (@kledg/law))
 - `lib/budgets/report.ts` (budget variance, a management figure)
 - `lib/cash-forecast/flows.ts`: `CADENCE_MONTHS` (cadence of recurring flows)
+- `lib/corporate-tax/checks.ts` (messages on figures computed elsewhere, by @kledg/law)
 - `lib/corporate-tax/deadline-links.ts`: `CORPORATE_TAX_DEADLINE_PATTERN` (links deadlines to the page; a pattern, no value)
 - `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS` (loads the worksheet; MAX_SHAREHOLDERS is a query bound, the deadlines come from the calendar)
+- `lib/corporate-tax/record-corporate-tax.service.ts` (stores the user's answers within input bounds)
 - `lib/deadlines/load-deadlines.service.ts`: `WIDGET_HORIZON_DAYS` (loads the facts; the rules are in engine.ts)
 - `lib/fixed-assets/create-fixed-asset.service.ts` (stores an asset; the rules are in plan-rules.ts and depreciation-plan.ts)
 - `lib/fixed-assets/depreciation-entries.ts` (books the allowances depreciation-plan.ts computes)
+- `lib/invoices/manage-invoices.service.ts` (invoice workflow; the rules are in vat-rates.ts, status.ts, reverse-charge.ts and vat-regime-on.ts)
 - `lib/invoices/stripe-mapping.ts` (converts Stripe's tax percentages to basis points)
+- `lib/liasse/get-liasse.service.ts` (loads the liasse; converts a share percentage)
+- `lib/local-taxes/load-local-taxes.service.ts` (loads the page; the rules are in cfe.ts and cvae.ts)
 - `lib/management-fees/compute.ts` (invoice line rounding of a contractual fee)
 - `lib/mcp/corporate-tax-tools.ts` (tool output in euros)
 - `lib/mcp/full-control/chart.ts` (upload size limit)
@@ -108,7 +227,10 @@ constants: they are listed under it, and counted below.
 - `lib/remuneration/load-remuneration.service.ts`: `MAX_SHAREHOLDERS` (loads the simulator inputs)
 - `lib/reports/get-monthly-pnl.service.ts`: `MAX_PNL_MONTHS`, `DEFAULT_PNL_MONTHS` (report window in months)
 - `lib/rules-library/catalog/sources.ts` (labels and links of sources)
-- `lib/utils/money.ts`: `MAX_CENTS` (generic money arithmetic)
 - `lib/vat-deduction/coefficient.ts` (loads the coefficients; the rules are in rules.ts)
 - `lib/vat-deduction/load-vat-deduction.service.ts` (loads the coefficients; the rules are in rules.ts and fixed-asset-regularisation.ts)
+- `lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts` (drafts the entries fixed-asset-regularisation.ts computes)
+- `lib/vat-returns/load-vat-return.service.ts`: `DEADLINE_HORIZON_DAYS` (loads the return; DEADLINE_HORIZON_DAYS is how far ahead the calendar is read)
 - `lib/vat-returns/periods.ts` (months and quarters of the periods vatFilingAt (deadline engine) decides)
+- `lib/vat-returns/record-vat-filing.service.ts` (records a filing; the rules are in compute.ts and checks.ts)
+- `lib/year-end/set-closing-rate.service.ts`: `CLOSING_RATE_INVALID` (stores a closing rate; CLOSING_RATE_INVALID is an error message)

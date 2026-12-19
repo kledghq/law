@@ -358,7 +358,11 @@
         "fixedTermEndIndemnity",
         "paidLeaveIndemnity",
         "conventionalTerminationFloor",
-        "conventionalTerminationDates"
+        "conventionalTerminationDates",
+        "conventionalTerminationMinimum",
+        "unfitnessDismissalIndemnities",
+        "unfitnessReferenceSalary",
+        "paidLeaveMaintainedPay"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
@@ -398,7 +402,10 @@
         "payrollTaxVatGroupExemption",
         "payrollTaxAnnualReturnDueDate",
         "payrollTaxStatementRequired",
-        "payrollTaxFilingExemption"
+        "payrollTaxFilingExemption",
+        "payrollTaxRegularisation",
+        "payrollTaxExemption",
+        "payrollTaxSectorBase"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
@@ -429,7 +436,10 @@
       },
       "law": [
         "payrollTaxPaymentFrequency",
-        "payrollTaxPaymentDueDate"
+        "payrollTaxPaymentDueDate",
+        "payrollTaxReleve",
+        "payrollTaxExemption",
+        "payrollTaxSectorBase"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
@@ -501,7 +511,8 @@
         "monthlyHeadcountShare",
         "headcountThreshold",
         "headcountThresholds",
-        "employerThresholds"
+        "employerThresholds",
+        "yearHeadcount"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
@@ -935,7 +946,8 @@
       },
       "law": [
         "mobilityPaymentLiability",
-        "mobilityPayment"
+        "mobilityPayment",
+        "mobilityPaymentMaxRate"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
@@ -1896,7 +1908,12 @@
         ],
         "note": "lib/payroll/salary-payment.ts, called from the pay period, checks the payment method and the payment date and warns on cash above the limit and late pay. Missing: the cash limit (C. trav. D3241-1) and the monthly payment rule (L3242-1) in the law package, LAW-MISSING."
       },
-      "law": [],
+      "law": [
+        "salaryCashLimit",
+        "salaryPaymentMethod",
+        "salaryCashAdvances",
+        "monthlySalaryPayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
