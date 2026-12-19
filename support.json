@@ -394,14 +394,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -411,11 +411,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -843,14 +842,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -860,11 +859,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -1297,14 +1295,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -1314,11 +1312,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -1750,14 +1747,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -1767,11 +1764,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -2198,14 +2194,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 93,
      "counts": {
       "calls": 78,
       "partial": 2,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 9,
       "no-rule": 3
      },
@@ -2214,10 +2210,10 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
@@ -2616,14 +2612,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -2633,11 +2629,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -3070,14 +3065,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -3087,11 +3082,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -3523,14 +3517,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -3540,11 +3534,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -3971,14 +3964,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 76,
       "partial": 2,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -3987,10 +3980,10 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
@@ -4370,14 +4363,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 111,
      "counts": {
       "calls": 95,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 8,
       "no-rule": 4
      },
@@ -4387,11 +4380,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -4804,14 +4796,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 76,
       "partial": 2,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -4820,10 +4812,10 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
@@ -5203,14 +5195,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 76,
       "partial": 2,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -5219,10 +5211,10 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
@@ -5609,14 +5601,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 115,
      "counts": {
       "calls": 97,
       "partial": 2,
-      "api-unused": 1,
-      "missing": 1,
+      "api-unused": 2,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -5626,11 +5618,10 @@
        "FRM-114"
       ],
       "api-unused": [
+       "FRM-006",
        "FRM-122"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
@@ -6057,14 +6048,14 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 76,
       "partial": 2,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -6073,10 +6064,10 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {

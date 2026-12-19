@@ -27,11 +27,11 @@ fails when a `calls` row's file no longer imports the function named.
 | [VAT](#vat) | 179 | 0 | 1 | 0 | 26 | 11 | 217 |
 | [Corporate tax](#corporate-tax) | 143 | 2 | 1 | 0 | 18 | 3 | 167 |
 | [Local taxes](#local-taxes) | 61 | 1 | 1 | 0 | 5 | 1 | 69 |
-| [Forms](#forms) | 97 | 2 | 1 | 1 | 10 | 4 | 115 |
+| [Forms](#forms) | 97 | 2 | 2 | 0 | 10 | 4 | 115 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 115 | 1 | 2 | 0 | 5 | 3 | 126 |
 | [Other](#other) | 55 | 1 | 2 | 0 | 10 | 4 | 72 |
-| **Total** | **965** | **10** | **8** | **1** | **119** | **52** | **1155** |
+| **Total** | **965** | **10** | **9** | **0** | **119** | **52** | **1155** |
 
 ## Differences from the text
 
@@ -810,7 +810,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | FRM-003 | `components/features/corporate-tax/is-law-figures.ts:156` `instalmentCreditLabel` | Map of 2571-SD imputation lines A07 to A16 to tax credits (CICE, carry-back claim, Corse, CIR, mécénat, outre-mer, PTZ mobilité, excess) | 2571-SD, lines A07-A18 (not cited) | calls | `isInstalmentCreditLine` | line of each credit from isInstalmentCreditLine; kind ids keep the old line names as stored keys |
 | FRM-004 | `components/features/corporate-tax/is-law-figures.ts:280` `DeficitField` | Copy: deficits brought forward read from 2033-B line 370 / table 2058-B | 2033-B-SD line 370; 2058-B-SD (not cited) | calls | `deficitTableBoxes` | box labels 2033-B line 370 / 2058-B in copy; form2033BTaxResult and form2058BDeficits give amounts, not labels (LAW-MISSING in Kledg) The corporate tax page names the previous deficits box from deficitTableBoxes (2033-D box 870, 2058-B box YK). |
 | FRM-005 | `components/features/corporate-tax/is-law-figures.ts:110` `instalmentFormFigures` | 2571-SD calculation aid: line A01 at 6,25 %, A02 at 3,75 %, A04, each rounded to the euro | 2571-SD notice, lines A01-A04 (not cited) | calls | `isInstalment2571Rates` | A01/A02 rates from isInstalment2571; shown in corporate-tax-page.tsx:739 |
-| FRM-006 | `components/features/group/indicators-pages.tsx:20` `CHIFFRE_AFFAIRES` | Turnover row sourced as 'Comptes 70 (2052 FL)' | 2052-SD, line FL (not cited) | missing |  | box label '2052 FL' in the source column; form2052IncomeStatement gives amounts, not labels (LAW-MISSING in Kledg) |
+| FRM-006 | `components/features/group/indicators-pages.tsx:20` `CHIFFRE_AFFAIRES` | Turnover row sourced as 'Comptes 70 (2052 FL)' | 2052-SD, line FL (not cited) | api-unused | `formBoxLabels` | formBoxLabels({millesime, table: '2052'}).labels.FL gives « Chiffres d'affaires nets », the label printed on the line of FJ, FK and FL of the 2052-SD of the millésime (also 2050-SD, 2051-SD and 2053-SD; not the 2033-A-SD and 2033-B-SD); the page still writes '2052 FL' without it |
 | FRM-007 | `lib/local-taxes/cvae-form-lines.ts:11` `CvaeForm` | 1329-DEF box mapping in labels: D0 (no cap), G (exemptions), J0 (exempt company), 1329-AC boxes G, H, M0 | 1329-DEF-SD, 1329-AC-SD (not cited) | calls | `cvae1329DefBoxes`, `cvae1329AcBoxes` | The local-taxes page takes its labels from cvae-form-lines.ts |
 | FRM-008 | `components/features/onboarding/company-wizard.tsx:70` `IS_OPTIONS` | Simplified IS regime files the 2033 liasse, normal regime the 2050 to 2059 | CGI art. 302 septies A bis; ann. III art. 38 (not cited) | calls | `returnAttachments` | returnAttachments (CGI ann. III art. 38 II and III): the documents of each regime; the table numbers are DGFiP practice |
 | FRM-009 | `components/features/training-report/training-report-page.tsx:25` `FrameC` | Line 10 of cadre C of the BPF: products from another training provider | cerfa 10443, cadre C, ligne 10 (not cited) | calls | `TRAINING_REPORT_C_LINES` | The page takes the frame C lines from the law; frames C, E, F and G are computed by lib/training-report/compute.ts, which calls trainingReportFrameC, E, F and G (OTH-065) |
