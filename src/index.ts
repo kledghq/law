@@ -115,6 +115,12 @@
  *   nonResidentWithholdingPayment, nonResidentDividendWithholding
  *   (retenues-non-residents.ts): withholdings on payments to non-residents,
  *   CGI 182 B, 182 A bis, 1671 A, 119 bis (2) with 187.
+ * - shareTransferDuty, corporateActRegistration, businessPurchaseDuty,
+ *   registrationDutyPayer, vatCessation, vatBusinessTransfer
+ *   (enregistrement.ts): registration duties, CGI 635, 638, 638 A, 639,
+ *   674, 675, 719, 722 bis, 726, 810, 811, 812, 814 C, 816, 1584, 1595,
+ *   1595 bis, 1705, 1712; VAT on a sale or cessation, CGI 286, 287, 4,
+ *   257 bis, CIBS L211-107 and L211-108.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -167,3 +173,4 @@ export * from './api/facturation-electronique.js'
 export * from './api/travail-vigilance.js'
 export * from './api/taux-interet.js'
 export * from './api/retenues-non-residents.js'
+export * from './api/enregistrement.js'
