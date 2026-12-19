@@ -1,5 +1,7 @@
 > Module Cgi_1731_b
 
+> Usage de Cgi_1731
+
 ## Code général des impôts, article 1731 B
 
 _Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 3 : Retard de paiement des impôts_
@@ -13,15 +15,26 @@ l'année en cours (la majoration ne peut s'appliquer avant le 15 septembre)
 limite de paiement du solde que cite la doctrine, BOI-IF-CFE-40, qui part
 d'une mise en recouvrement en octobre). Le champ Acompte donne le dernier
 jour pour verser un acompte : le 15 du mois suivant celui de son exigibilité
-(2°). Les dates de mise en recouvrement et d'exigibilité sont des entrées. Le
-report au premier jour ouvrable d'une date qui tombe un samedi, un dimanche
-ou un jour férié (annexe IV, article 199-0) n'est pas fait ici. Le 3° et le
-taux de la majoration (article 1731, 1) ne sont pas écrits. Une rédaction,
-depuis le 1er janvier 2011 ; avant, aucune règle.
+(2°). Le champ MajorationCfe dit si la majoration de 5 % de l'article 1731,
+1 s'applique et la calcule : aux sommes du rôle non acquittées le lendemain
+de ce dernier jour, sauf celles déjà majorées au titre du 2° ; à l'acompte
+non versé le 15 du mois suivant son exigibilité ; à la totalité de l'acompte
+dont le contribuable s'est dispensé quand, après la mise en recouvrement du
+rôle, les versements sont inexacts de plus du dixième (3°), sauf quand la
+différence résulte d'une loi entrée en vigueur après le dépôt de la
+déclaration de l'article 1679 quinquies (dernier alinéa). Les dates de mise
+en recouvrement et d'exigibilité sont des entrées. Le report au premier jour
+ouvrable d'une date qui tombe un samedi, un dimanche ou un jour férié
+(annexe IV, article 199-0) n'est pas fait ici. Une rédaction, depuis le
+1er janvier 2011 ; avant, aucune règle.
 
 Lecture retenue : « dans les quarante-cinq jours suivant la date de mise en
 recouvrement » compte les jours à partir du lendemain ; le quarante-cinquième
-est le dernier jour sans majoration.
+est le dernier jour sans majoration. Pour le champ MajorationCfe, la date
+d'appréciation est le jour du paiement, ou le jour où les sommes restent
+impayées ; le 3° (versements inexacts de plus du dixième) et l'exception du
+dernier alinéa, qui porte sur la « différence constatée » du 3°, sont des
+entrées ; le taux est celui de l'article 1731, 1 à cette date.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -59,6 +72,39 @@ déclaration champ d'application ParamètresMajoration:
   résultat mois_plancher contenu entier
   résultat jour_plancher contenu entier
   résultat jour_acompte contenu entier
+
+déclaration énumération CasCfe:
+  # 1° : sommes mentionnées sur un rôle.
+  -- SommesDuRôle
+  # 2° : acompte non versé.
+  -- AcompteNonVersé
+  # 3° : acompte dont le contribuable s'est dispensé du paiement.
+  -- AcompteDispensé
+
+déclaration champ d'application MajorationCfe:
+  # Jour du paiement, ou jour où les sommes restent impayées.
+  entrée date_appréciation contenu date
+  entrée cas contenu CasCfe
+  # 1° : date de mise en recouvrement du rôle ; 2° : date à laquelle
+  # l'acompte est devenu exigible.
+  entrée date_de_départ contenu date
+  # 1° : impôt établi au titre de l'année de la mise en recouvrement.
+  entrée impôt_de_l_année_en_cours contenu booléen
+  # Sommes en cause (sommes du rôle, acompte).
+  entrée montant contenu argent
+  # 1° : sommes déjà majorées en application du 2°.
+  entrée déjà_majorées_au_2 contenu booléen
+  # 3° : à la suite de la mise en recouvrement du rôle, les versements
+  # effectués sont inexacts de plus du dixième.
+  entrée inexacts_de_plus_du_dixième contenu booléen
+  # Dernier alinéa : la différence résulte d'une loi entrée en vigueur après
+  # le dépôt de la déclaration de l'article 1679 quinquies.
+  entrée différence_due_à_une_loi_postérieure contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat dernier_jour_sans_majoration contenu date
+  résultat taux contenu décimal
+  résultat majoration contenu argent
 ```
 
 ### Texte applicable
@@ -161,6 +207,54 @@ Toutefois, aucune majoration n'est appliquée lorsque la différence constatée
 résulte d'une loi entrée en vigueur postérieurement à la date du dépôt de la
 déclaration prévue au quatrième alinéa de l'article 1679 quinquies.
 
+```catala
+champ d'application MajorationCfe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition dernier_jour_sans_majoration égal à
+    selon cas sous forme
+    -- SommesDuRôle:
+      (résultat de Rôle avec {
+        -- date_appréciation: date_de_départ
+        -- impôt_de_l_année_en_cours: impôt_de_l_année_en_cours }).dernier_jour_sans_majoration
+    -- AcompteNonVersé:
+      (résultat de Acompte avec {
+        -- date_appréciation: date_de_départ }).dernier_jour_sans_majoration
+    # 3° : pas de date, la majoration suit la mise en recouvrement du rôle.
+    -- AcompteDispensé: date_de_départ
+  définition concerné égal à
+    non (texte sous forme AucunTexte) et
+    selon cas sous forme
+    # 1°, et « Le 1° ne s'applique pas aux sommes déjà majorées en
+    # application du présent 2° »
+    -- SommesDuRôle:
+      date_appréciation > dernier_jour_sans_majoration
+      et non déjà_majorées_au_2
+    # 2°
+    -- AcompteNonVersé: date_appréciation > dernier_jour_sans_majoration
+    # 3°, et « Toutefois, aucune majoration n'est appliquée lorsque la
+    # différence constatée résulte d'une loi entrée en vigueur
+    # postérieurement [...] »
+    -- AcompteDispensé:
+      inexacts_de_plus_du_dixième
+      et non différence_due_à_une_loi_postérieure
+  # « la majoration prévue au 1 de l'article 1731 » : son taux au jour dit,
+  # pour un retard d'un jour sur la date limite.
+  définition taux égal à
+    si concerné
+    alors (résultat de Cgi_1731.Majoration avec {
+      -- date_appréciation: date_appréciation
+      -- versement: Cgi_1731.Versement.ImpositionAutreQueLArticle1730
+      -- date_limite: date_appréciation - 1 jour
+      -- date_paiement: date_appréciation
+      -- montant: montant
+      -- dépôt_tardif_avec_paiement_intégral: faux
+      -- inexacts_de_plus_du_dixième: faux }).taux
+    sinon 0 %
+  définition majoration égal à montant * taux
+```
+
 ### Tests
 
 ```catala
@@ -203,4 +297,73 @@ champ d'application TestRôle:
   assertion juin_année_passée.dernier_jour_sans_majoration = |2026-07-16|
   assertion acompte.dernier_jour_sans_majoration = |2026-06-15|
   assertion non avant.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajorationCfe:
+  résultat rôle_à_temps contenu MajorationCfe
+  résultat rôle_en_retard contenu MajorationCfe
+  résultat rôle_déjà_majoré contenu MajorationCfe
+  résultat acompte_en_retard contenu MajorationCfe
+  résultat acompte_à_temps contenu MajorationCfe
+  résultat dispensé contenu MajorationCfe
+  résultat dispensé_loi contenu MajorationCfe
+  résultat avant contenu MajorationCfe
+
+champ d'application TestMajorationCfe:
+  # Rôle du 31 octobre 2026 : dernier jour le 15 décembre ; 25 000 000 €,
+  # au-delà de 2^31 centimes.
+  définition rôle_à_temps égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-12-15| -- cas: SommesDuRôle
+    -- date_de_départ: |2026-10-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 25 000 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: faux -- différence_due_à_une_loi_postérieure: faux }
+  définition rôle_en_retard égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-12-16| -- cas: SommesDuRôle
+    -- date_de_départ: |2026-10-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 25 000 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: faux -- différence_due_à_une_loi_postérieure: faux }
+  définition rôle_déjà_majoré égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-12-16| -- cas: SommesDuRôle
+    -- date_de_départ: |2026-10-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 1 000 € -- déjà_majorées_au_2: vrai
+    -- inexacts_de_plus_du_dixième: faux -- différence_due_à_une_loi_postérieure: faux }
+  # Acompte exigible le 31 mai : dernier jour le 15 juin.
+  définition acompte_en_retard égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-06-16| -- cas: AcompteNonVersé
+    -- date_de_départ: |2026-05-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 1 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: faux -- différence_due_à_une_loi_postérieure: faux }
+  définition acompte_à_temps égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-06-15| -- cas: AcompteNonVersé
+    -- date_de_départ: |2026-05-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 1 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: faux -- différence_due_à_une_loi_postérieure: faux }
+  définition dispensé égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-12-16| -- cas: AcompteDispensé
+    -- date_de_départ: |2026-10-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 2 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: vrai -- différence_due_à_une_loi_postérieure: faux }
+  définition dispensé_loi égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2026-12-16| -- cas: AcompteDispensé
+    -- date_de_départ: |2026-10-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 2 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: vrai -- différence_due_à_une_loi_postérieure: vrai }
+  définition avant égal à résultat de MajorationCfe avec {
+    -- date_appréciation: |2010-12-31| -- cas: AcompteDispensé
+    -- date_de_départ: |2010-10-31| -- impôt_de_l_année_en_cours: vrai
+    -- montant: 2 000 € -- déjà_majorées_au_2: faux
+    -- inexacts_de_plus_du_dixième: vrai -- différence_due_à_une_loi_postérieure: faux }
+  assertion non rôle_à_temps.concerné
+  assertion rôle_à_temps.majoration = 0 €
+  assertion rôle_en_retard.dernier_jour_sans_majoration = |2026-12-15|
+  assertion rôle_en_retard.taux = 5 %
+  assertion rôle_en_retard.majoration = 1 250 000 €
+  assertion rôle_déjà_majoré.majoration = 0 €
+  assertion acompte_en_retard.majoration = 50 €
+  assertion non acompte_à_temps.concerné
+  assertion dispensé.majoration = 100 €
+  assertion non dispensé_loi.concerné
+  assertion non avant.concerné
 ```
