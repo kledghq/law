@@ -1,0 +1,139 @@
+> Module Entree_et_du_sejour_des_etrangers_et_du_droit_d_asile_d436_1
+
+## Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-1
+
+_Partie réglementaire ; Livre IV : SÉJOUR EN FRANCE ; Titre III : PROCÉDURE ADMINISTRATIVE ; Chapitre VI : DISPOSITIONS FISCALES_
+
+**Montant de la taxe sur l'emploi d'un travailleur étranger pour un emploi
+temporaire de trois à douze mois, ou pour un jeune professionnel.**
+MontantDécret donne le montant de la taxe de l'article L. 436-10 : 74 €
+lorsque le salaire est au plus égal au salaire minimum de croissance mensuel
+à temps plein, 210 € jusqu'à une fois et demie ce montant, 300 € au-delà ;
+72 € pour un jeune professionnel recruté dans le cadre d'un accord bilatéral
+d'échanges. Lectures retenues : le salaire comparé est le salaire mensuel
+brut (comme le précise l'article L. 436-10 depuis 2023) ; le salaire minimum
+mensuel à temps plein est une entrée. Rédaction du 1er mai 2021 seule tenue ;
+avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Entreeetdusejourdesetrangersetdudroitdasiled4361_2021_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantDécret:
+  entrée date_appréciation contenu date
+  entrée salaire_mensuel contenu argent
+  entrée smic_mensuel contenu argent
+  entrée jeune_professionnel contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-05-01|
+  conséquence égal à Entreeetdusejourdesetrangersetdudroitdasiled4361_2021_05_01
+```
+
+### Version à compter du 2021-05-01 | LEGIARTI000042806780
+
+Tout employeur qui embauche un travailleur étranger pour un emploi temporaire
+d'une durée supérieure à trois mois et inférieure à douze mois acquitte la
+taxe mentionnée à l'article L. 436-10 selon les modalités suivantes :
+
+1° 74 euros lorsque le salaire versé à ce travailleur étranger est inférieur
+ou égal au montant mensuel à temps plein du salaire minimum de croissance ;
+
+2° 210 euros lorsque le salaire versé à ce travailleur étranger est supérieur
+au montant mensuel à temps plein du salaire minimum de croissance et inférieur
+ou égal à une fois et demie le montant mensuel à temps plein du salaire
+minimum de croissance ;
+
+3° 300 euros lorsque le salaire versé à ce travailleur étranger est supérieur
+à une fois et demie le montant mensuel à temps plein du salaire minimum de
+croissance.
+
+Lorsque l'embauche intervient pour un jeune professionnel recruté dans le
+cadre d'un accord bilatéral d'échanges de jeunes professionnels, le montant de
+la taxe prévue à l'article L. 436-10 est de 72 euros.
+
+### Règles
+
+```catala
+champ d'application MontantDécret:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition montant égal à
+    si non applicable alors 0 €
+    # « le montant de la taxe [...] est de 72 euros »
+    sinon si jeune_professionnel alors 72 €
+    # 1° « inférieur ou égal au montant mensuel à temps plein du salaire
+    # minimum de croissance »
+    sinon si salaire_mensuel <= smic_mensuel alors 74 €
+    # 2° « inférieur ou égal à une fois et demie »
+    sinon si salaire_mensuel <= smic_mensuel * 1,5 alors 210 €
+    # 3°
+    sinon 300 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontant:
+  résultat au_smic contenu MontantDécret
+  résultat une_fois_et_demie contenu MontantDécret
+  résultat au_dela contenu MontantDécret
+  résultat jeune contenu MontantDécret
+  résultat avant contenu MontantDécret
+
+champ d'application TestMontant:
+  définition au_smic égal à résultat de MontantDécret avec {
+    -- date_appréciation: |2026-01-01| -- salaire_mensuel: 1 823,03 €
+    -- smic_mensuel: 1 823,03 € -- jeune_professionnel: faux }
+  assertion au_smic.montant = 74 €
+  définition une_fois_et_demie égal à résultat de MontantDécret avec {
+    -- date_appréciation: |2021-05-01| -- salaire_mensuel: 2 333,28 €
+    -- smic_mensuel: 1 555,52 € -- jeune_professionnel: faux }
+  assertion une_fois_et_demie.montant = 210 €
+  définition au_dela égal à résultat de MontantDécret avec {
+    -- date_appréciation: |2026-01-01| -- salaire_mensuel: 3 000 €
+    -- smic_mensuel: 1 823,03 € -- jeune_professionnel: faux }
+  assertion au_dela.montant = 300 €
+  définition jeune égal à résultat de MontantDécret avec {
+    -- date_appréciation: |2026-01-01| -- salaire_mensuel: 3 000 €
+    -- smic_mensuel: 1 823,03 € -- jeune_professionnel: vrai }
+  assertion jeune.montant = 72 €
+  définition avant égal à résultat de MontantDécret avec {
+    -- date_appréciation: |2021-04-30| -- salaire_mensuel: 3 000 €
+    -- smic_mensuel: 1 555,52 € -- jeune_professionnel: faux }
+  assertion non avant.applicable
+  assertion avant.montant = 0 €
+```
