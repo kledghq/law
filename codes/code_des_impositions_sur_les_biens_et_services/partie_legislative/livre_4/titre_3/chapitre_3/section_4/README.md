@@ -2,13 +2,13 @@
 
 [Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre IV : AUTRES IMPOSITIONS SECTORIELLES](../../../README.md) › [Titre III : ENVIRONNEMENT](../../README.md) › [Chapitre III : Sûreté et déchets](../README.md)
 
-29 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+29 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Sous-section 1 : Champ d'application](sous_section_1/README.md): 9 articles
+- [Sous-section 1 : Champ d'application](sous_section_1/README.md): 9 articles, 1 in Catala
 - [Sous-section 2 : Fait générateur](sous_section_2/README.md): 2 articles
-- [Sous-section 3 : Montant](sous_section_3/README.md): 8 articles
+- [Sous-section 3 : Montant](sous_section_3/README.md): 8 articles, 2 in Catala
 - [Sous-section 4 : Exigibilité](sous_section_4/README.md): 1 article
 - [Sous-section 5 : Personnes soumises à l'obligation fiscale](sous_section_5/README.md): 3 articles
 - [Sous-section 6 : Constatation de la taxe](sous_section_6/README.md): 2 articles
