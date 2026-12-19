@@ -1,0 +1,270 @@
+> Module Cgi_1731
+
+## Code général des impôts, article 1731
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 3 : Retard de paiement des impôts_
+
+**Majoration pour paiement tardif.** Le champ Majoration donne la majoration
+de 5 % d'un retard de paiement des sommes à verser aux comptables de
+l'administration fiscale au titre des impositions autres que celles de
+l'article 1730 (1) : pas de majoration lorsque le dépôt tardif de la
+déclaration est accompagné du paiement de la totalité des droits (2) ; la
+majoration s'applique aux acomptes minorés de l'article 1679 septies inexacts
+de plus du dixième (3, jusqu'au 31 décembre 2029) et, à compter du 1er
+janvier 2019, aux versements de l'article 1671 (prélèvement à la source)
+effectués après les délais (4). L'appelant écarte les impositions de
+l'article 1730, qui ont leur propre majoration. Lecture retenue : la
+majoration est arrondie au centime. Rédactions en vigueur depuis le 1er
+janvier 2011 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1731_2011_01_01
+  -- Cgi1731_2019_01_01
+  -- Cgi1731_2030_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Versement:
+  # Impôt versé au comptable sur déclaration ou avis (impôt sur les
+  # sociétés, taxe sur la valeur ajoutée, CFE, CVAE...).
+  -- ImpositionAutreQueLArticle1730
+  # 3 : acomptes minorés en application de l'article 1679 septies.
+  -- AcomptesMinorés
+  # 4 : versements de l'article 1671 (retenue à la source).
+  -- VersementDeLArticle1671
+
+déclaration champ d'application Majoration:
+  entrée date_appréciation contenu date
+  entrée versement contenu Versement
+  entrée date_limite contenu date
+  entrée date_paiement contenu date
+  entrée montant contenu argent
+  # 2 : dépôt tardif de la déclaration accompagné du paiement de la totalité
+  # des droits.
+  entrée dépôt_tardif_avec_paiement_intégral contenu booléen
+  # 3 : versements inexacts de plus du dixième à la liquidation définitive.
+  entrée inexacts_de_plus_du_dixième contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat taux contenu décimal
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1731_2011_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1731_2019_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à Cgi1731_2030_01_01
+```
+
+### Version du 2011-01-01 au 2019-01-01 | LEGIARTI000023380883
+
+1. Donne lieu à l'application d'une majoration de 5 % tout retard dans le
+paiement des sommes qui doivent être versées aux comptables de
+l'administration fiscale au titre des impositions autres que celles
+mentionnées à l'article 1730.
+
+2. La majoration prévue au 1 n'est pas applicable lorsque le dépôt tardif
+d'une déclaration ou d'un acte comportant l'indication d'éléments à retenir
+pour l'assiette ou la liquidation de l'impôt est accompagné du paiement de la
+totalité des droits correspondants.
+
+3. La majoration prévue au 1 s'applique au contribuable qui a minoré ses
+acomptes dans les conditions prévues à l'article 1679 septies lorsqu'à la
+suite de la liquidation définitive les versements effectués sont inexacts de
+plus du dixième.
+
+### Version du 2019-01-01 au 2030-01-01 | LEGIARTI000033812315
+
+1. Donne lieu à l'application d'une majoration de 5 % tout retard dans le
+paiement des sommes qui doivent être versées aux comptables de
+l'administration fiscale au titre des impositions autres que celles
+mentionnées à l'article 1730.
+
+2. La majoration prévue au 1 n'est pas applicable lorsque le dépôt tardif
+d'une déclaration ou d'un acte comportant l'indication d'éléments à retenir
+pour l'assiette ou la liquidation de l'impôt est accompagné du paiement de la
+totalité des droits correspondants.
+
+3. La majoration prévue au 1 s'applique au contribuable qui a minoré ses
+acomptes dans les conditions prévues à l'article 1679 septies lorsqu'à la
+suite de la liquidation définitive les versements effectués sont inexacts de
+plus du dixième.
+
+4. La majoration prévue au 1 s'applique aux versements prévus à l'article 1671
+qui n'ont pas été effectués dans les délais prescrits.
+
+### Version à compter du 2030-01-01 | LEGIARTI000046875399
+
+1. Donne lieu à l'application d'une majoration de 5 % tout retard dans le
+paiement des sommes qui doivent être versées aux comptables de
+l'administration fiscale au titre des impositions autres que celles
+mentionnées à l'article 1730.
+
+2. La majoration prévue au 1 n'est pas applicable lorsque le dépôt tardif
+d'une déclaration ou d'un acte comportant l'indication d'éléments à retenir
+pour l'assiette ou la liquidation de l'impôt est accompagné du paiement de la
+totalité des droits correspondants.
+
+3. (Abrogé).
+
+4. La majoration prévue au 1 s'applique aux versements prévus à l'article 1671
+qui n'ont pas été effectués dans les délais prescrits.
+
+### Règles
+
+```catala
+champ d'application Majoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à
+    selon versement sous forme
+    # « 1. [...] tout retard dans le paiement des sommes qui doivent être
+    # versées aux comptables de l'administration fiscale au titre des
+    # impositions autres que celles mentionnées à l'article 1730 » ; « 2. La
+    # majoration prévue au 1 n'est pas applicable lorsque le dépôt tardif
+    # [...] est accompagné du paiement de la totalité des droits
+    # correspondants. »
+    -- ImpositionAutreQueLArticle1730:
+      non (texte sous forme AucunTexte)
+      et date_paiement > date_limite
+      et non dépôt_tardif_avec_paiement_intégral
+    # « 3. La majoration prévue au 1 s'applique au contribuable qui a minoré
+    # ses acomptes [...] lorsqu'à la suite de la liquidation définitive les
+    # versements effectués sont inexacts de plus du dixième. »
+    -- AcomptesMinorés:
+      (texte sous forme Cgi1731_2011_01_01 ou texte sous forme Cgi1731_2019_01_01)
+      et inexacts_de_plus_du_dixième
+    # « 4. La majoration prévue au 1 s'applique aux versements prévus à
+    # l'article 1671 qui n'ont pas été effectués dans les délais prescrits. »
+    -- VersementDeLArticle1671:
+      (texte sous forme Cgi1731_2019_01_01 ou texte sous forme Cgi1731_2030_01_01)
+      et date_paiement > date_limite
+
+  # « une majoration de 5 % »
+  définition taux égal à si concerné alors 5 % sinon 0 %
+
+  définition majoration égal à montant * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat tardif contenu Majoration
+  résultat à_temps contenu Majoration
+  résultat avec_paiement contenu Majoration
+  résultat acomptes contenu Majoration
+  résultat acomptes_2030 contenu Majoration
+  résultat pas_2018 contenu Majoration
+  résultat pas_2019 contenu Majoration
+  résultat grand contenu Majoration
+  résultat avant contenu Majoration
+
+champ d'application TestMajoration:
+  définition tardif égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-05-16| -- versement: ImpositionAutreQueLArticle1730
+    -- date_limite: |2026-05-15| -- date_paiement: |2026-05-16| -- montant: 2 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: faux }
+  assertion tardif.majoration = 100 €
+  définition à_temps égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-05-15| -- versement: ImpositionAutreQueLArticle1730
+    -- date_limite: |2026-05-15| -- date_paiement: |2026-05-15| -- montant: 2 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: faux }
+  assertion à_temps.majoration = 0 €
+  définition avec_paiement égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-06-16| -- versement: ImpositionAutreQueLArticle1730
+    -- date_limite: |2026-05-15| -- date_paiement: |2026-06-16| -- montant: 2 000 €
+    -- dépôt_tardif_avec_paiement_intégral: vrai -- inexacts_de_plus_du_dixième: faux }
+  assertion non avec_paiement.concerné
+  définition acomptes égal à résultat de Majoration avec {
+    -- date_appréciation: |2029-12-31| -- versement: AcomptesMinorés
+    -- date_limite: |2029-05-15| -- date_paiement: |2029-05-15| -- montant: 1 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: vrai }
+  assertion acomptes.majoration = 50 €
+  définition acomptes_2030 égal à résultat de Majoration avec {
+    -- date_appréciation: |2030-01-01| -- versement: AcomptesMinorés
+    -- date_limite: |2029-05-15| -- date_paiement: |2029-05-15| -- montant: 1 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: vrai }
+  assertion acomptes_2030.majoration = 0 €
+  définition pas_2018 égal à résultat de Majoration avec {
+    -- date_appréciation: |2018-12-31| -- versement: VersementDeLArticle1671
+    -- date_limite: |2018-12-25| -- date_paiement: |2018-12-31| -- montant: 1 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: faux }
+  assertion pas_2018.majoration = 0 €
+  définition pas_2019 égal à résultat de Majoration avec {
+    -- date_appréciation: |2019-01-01| -- versement: VersementDeLArticle1671
+    -- date_limite: |2018-12-25| -- date_paiement: |2019-01-01| -- montant: 1 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: faux }
+  assertion pas_2019.majoration = 50 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-05-16| -- versement: ImpositionAutreQueLArticle1730
+    -- date_limite: |2026-05-15| -- date_paiement: |2026-05-16| -- montant: 50 000 000,10 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: faux }
+  assertion grand.majoration = 2 500 000,01 €
+  définition avant égal à résultat de Majoration avec {
+    -- date_appréciation: |2010-12-31| -- versement: ImpositionAutreQueLArticle1730
+    -- date_limite: |2010-05-15| -- date_paiement: |2010-12-31| -- montant: 1 000 €
+    -- dépôt_tardif_avec_paiement_intégral: faux -- inexacts_de_plus_du_dixième: faux }
+  assertion avant.majoration = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+  résultat veille_1 contenu Texte
+  résultat jour_1 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-12-31| }).texte
+  assertion veille_0 sous forme Cgi1731_2011_01_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-01-01| }).texte
+  assertion jour_0 sous forme Cgi1731_2019_01_01
+  définition veille_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2029-12-31| }).texte
+  assertion veille_1 sous forme Cgi1731_2019_01_01
+  définition jour_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2030-01-01| }).texte
+  assertion jour_1 sous forme Cgi1731_2030_01_01
+```

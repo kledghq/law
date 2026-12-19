@@ -1,0 +1,157 @@
+> Module Relations_entre_le_public_et_l_administration_l123_1
+
+## Code des relations entre le public et l'administration, article L123-1
+
+_Livre Ier : LES ÉCHANGES AVEC L'ADMINISTRATION ; Titre II : LE DROIT DE PRÉSENTER DES OBSERVATIONS AVANT L'INTERVENTION DE CERTAINES DÉCISIONS ; Chapitre III : Droit à régularisation en cas d'erreur_
+
+**Droit à l'erreur.** Le champ Sanction dit si l'administration peut
+sanctionner une personne qui a méconnu pour la première fois une règle
+applicable à sa situation ou commis une erreur matérielle en renseignant sa
+situation : non, si elle a régularisé de sa propre initiative ou dans le
+délai indiqué par l'administration (premier alinéa) ; oui en cas de mauvaise
+foi ou de fraude, sans invitation à régulariser (deuxième alinéa) ; le droit
+à l'erreur ne vaut pas pour les sanctions requises par le droit de l'Union,
+celles qui protègent la santé, la sécurité ou l'environnement, les sanctions
+contractuelles et celles des autorités de régulation (troisième alinéa,
+1° à 4°). L'article L. 123-2 définit la mauvaise foi comme la méconnaissance
+délibérée d'une règle. Le code ne s'applique qu'en l'absence de dispositions
+spéciales (article L. 100-1) : les pénalités fiscales ont les leurs (code
+général des impôts, 1727, V ; livre des procédures fiscales, L. 62). Rédaction
+en vigueur depuis le 12 août 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Relationsentrelepublicetladministrationl1231_2018_08_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Sanction:
+  entrée date_appréciation contenu date
+  # Première méconnaissance d'une règle, ou erreur matérielle.
+  entrée première_fois_ou_erreur_matérielle contenu booléen
+  # Régularisée de sa propre initiative ou dans le délai indiqué par
+  # l'administration.
+  entrée régularisée contenu booléen
+  entrée mauvaise_foi_ou_fraude contenu booléen
+  # Troisième alinéa, 1° à 4°.
+  entrée sanction_exclue_du_droit_à_l_erreur contenu booléen
+  interne texte contenu Texte
+  résultat sanction_écartée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-08-12|
+  conséquence égal à Relationsentrelepublicetladministrationl1231_2018_08_12
+```
+
+### Version à compter du 2018-08-12 | LEGIARTI000037309224
+
+Une personne ayant méconnu pour la première fois une règle applicable à sa
+situation ou ayant commis une erreur matérielle lors du renseignement de sa
+situation ne peut faire l'objet, de la part de l'administration, d'une
+sanction, pécuniaire ou consistant en la privation de tout ou partie d'une
+prestation due, si elle a régularisé sa situation de sa propre initiative ou
+après avoir été invitée à le faire par l'administration dans le délai que
+celle-ci lui a indiqué.
+
+La sanction peut toutefois être prononcée, sans que la personne en cause ne
+soit invitée à régulariser sa situation, en cas de mauvaise foi ou de fraude.
+
+Les premier et deuxième alinéas ne sont pas applicables :
+
+1° Aux sanctions requises pour la mise en œuvre du droit de l'Union européenne
+;
+
+2° Aux sanctions prononcées en cas de méconnaissance des règles préservant
+directement la santé publique, la sécurité des personnes et des biens ou
+l'environnement ;
+
+3° Aux sanctions prévues par un contrat ;
+
+4° Aux sanctions prononcées par les autorités de régulation à l'égard des
+professionnels soumis à leur contrôle.
+
+### Règles
+
+```catala
+champ d'application Sanction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « ne peut faire l'objet, de la part de l'administration, d'une sanction
+  # [...] si elle a régularisé sa situation de sa propre initiative ou après
+  # avoir été invitée à le faire par l'administration dans le délai que
+  # celle-ci lui a indiqué » ; « La sanction peut toutefois être prononcée
+  # [...] en cas de mauvaise foi ou de fraude. » ; « Les premier et deuxième
+  # alinéas ne sont pas applicables : [...] »
+  définition sanction_écartée égal à
+    non (texte sous forme AucunTexte)
+    et première_fois_ou_erreur_matérielle
+    et régularisée
+    et non mauvaise_foi_ou_fraude
+    et non sanction_exclue_du_droit_à_l_erreur
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-11| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSanction:
+  résultat écartée contenu Sanction
+  résultat mauvaise_foi contenu Sanction
+  résultat non_régularisée contenu Sanction
+  résultat exclue contenu Sanction
+  résultat récidive contenu Sanction
+
+champ d'application TestSanction:
+  définition écartée égal à résultat de Sanction avec {
+    -- date_appréciation: |2018-08-12| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: faux }
+  assertion écartée.sanction_écartée
+  définition mauvaise_foi égal à résultat de Sanction avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: vrai
+    -- sanction_exclue_du_droit_à_l_erreur: faux }
+  assertion non mauvaise_foi.sanction_écartée
+  définition non_régularisée égal à résultat de Sanction avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: faux -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: faux }
+  assertion non non_régularisée.sanction_écartée
+  définition exclue égal à résultat de Sanction avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: vrai }
+  assertion non exclue.sanction_écartée
+  définition récidive égal à résultat de Sanction avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: faux
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: faux }
+  assertion non récidive.sanction_écartée
+```

@@ -846,6 +846,114 @@
       ]
     },
     {
+      "id": "OTH-LATE-RETURN",
+      "domain": "other",
+      "label": "Regularise a tax return filed late or not filed (IS, VAT, CVAE, taxe sur les salaires): file it at once, within 30 days of a mise en demeure at the latest, to stay at the 10 % surcharge and keep the procedure contradictory",
+      "source": [
+        "CGI art. 1728",
+        "CGI art. 1727",
+        "LPF art. L66",
+        "LPF art. L67",
+        "LPF art. L68",
+        "CGI art. 1729 B"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if a tax return was not filed by its due date",
+      "cases": [],
+      "frequency": "each return filed late, as soon as the delay is known",
+      "penalty": "10 % of the duties, 40 % when not filed within 30 days of a mise en demeure, 80 % for a hidden activity (CGI art. 1728); interest of 0,20 % a month (CGI art. 1727); taxation d'office after the notice, at once for VAT (LPF art. L66 to L68); 150 € for other documents (CGI art. 1729 B)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg marks a deadline as overdue (lib/declarations/status.ts) without the risk: lateFilingSurcharge, officialAssessment and lateInterest give the surcharge stage, the notice deadline and the taxation d'office."
+      },
+      "law": [
+        "lateFilingSurcharge",
+        "officialAssessment",
+        "lateInterest",
+        "lateDocumentFine",
+        "directorTaxLiability"
+      ]
+    },
+    {
+      "id": "OTH-LATE-PAYMENT",
+      "domain": "other",
+      "label": "Pay a tax paid late with its surcharge and the intérêt de retard",
+      "source": [
+        "CGI art. 1731",
+        "CGI art. 1727",
+        "CGI art. 1730",
+        "LPF art. L247",
+        "LPF art. L251",
+        "LPF art. L267"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if a tax was paid after its due date",
+      "cases": [],
+      "frequency": "each payment made late",
+      "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 10 % for roll taxes such as the CFE (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records the payment of a declaration but computes no surcharge: latePaymentSurcharge (CGI 1731), rollTaxLatePayment (CGI 1730) and lateInterest give them; penaltyRemission says what the SIE can remit or settle."
+      },
+      "law": [
+        "latePaymentSurcharge",
+        "rollTaxLatePayment",
+        "lateInterest",
+        "penaltyRemission",
+        "directorTaxLiability"
+      ]
+    },
+    {
+      "id": "OTH-CORRECTIVE-RETURN",
+      "domain": "other",
+      "label": "Correct an error or omission of a filed tax return by a corrective return paid with the duties (interest halved), or regularise it during an audit (interest reduced by 30 %)",
+      "source": [
+        "CGI art. 1727, V",
+        "LPF art. L62",
+        "CGI art. 1729",
+        "CRPA art. L123-1",
+        "LPF art. L169",
+        "LPF art. L174",
+        "LPF art. L176",
+        "LPF art. L180",
+        "LPF art. L186",
+        "LPF art. R*196-1",
+        "CGI art. 1741"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if a filed return proves wrong, until the reassessment limit runs out",
+      "cases": [],
+      "frequency": "each error found, before the end of the reassessment limit (usually 31 December of the third year)",
+      "penalty": "interest of 0,20 % a month (CGI art. 1727), 40 % or 80 % surcharge for a deliberate failure, an abuse of law or fraud (CGI art. 1729); tax fraud above the thresholds of CGI art. 1741",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg has no corrective return flow: lateInterest (spontaneous-return, audit-regularisation), inaccuracySurcharge, rightToError, reassessmentLimit and claimDeadline give the reduction, the surcharge, the limit to correct and the delay to claim."
+      },
+      "law": [
+        "lateInterest",
+        "inaccuracySurcharge",
+        "rightToError",
+        "reassessmentLimit",
+        "claimDeadline",
+        "taxFraudOffence"
+      ]
+    },
+    {
       "id": "OTH-3916-BIS",
       "domain": "other",
       "label": "Declare with the return of results the references of crypto-asset wallets opened, held, used or closed with providers established abroad (form 3916-bis)",

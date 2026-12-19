@@ -1,0 +1,266 @@
+> Module Lpf_l174
+
+## Livre des procédures fiscales, article L174
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre IV : Les délais de prescription ; Section I : Impôts directs et taxes assimilées ; II : Impôts directs locaux et taxes assimilées_
+
+**Délai de reprise des impôts locaux des entreprises.** Le champ
+DroitDeReprise donne le dernier jour où l'administration peut réparer les
+omissions ou erreurs : l'expiration de la troisième année suivant celle au
+titre de laquelle l'imposition est due, pour la cotisation foncière des
+entreprises, la cotisation sur la valeur ajoutée des entreprises (jusqu'au
+31 décembre 2029) et, du 27 juin 2026 au 31 décembre 2029, la taxe sur la
+vacance des locaux d'habitation et la taxe d'habitation sur les résidences
+secondaires ; la fin de la dixième année en cas d'activité occulte ou de
+procès-verbal de flagrance fiscale dressé au titre d'une année postérieure
+(jusqu'au 31 décembre 2029). Rédactions en vigueur depuis le 1er janvier
+2010 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl174_2010_01_01
+  -- Lpfl174_2023_01_01
+  -- Lpfl174_2026_06_27
+  -- Lpfl174_2030_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Imposition:
+  -- CotisationFoncièreDesEntreprises
+  -- CotisationSurLaValeurAjoutéeDesEntreprises
+  -- TaxeSurLaVacanceDesLocaux
+  -- TaxeDHabitationSurLesRésidencesSecondaires
+
+déclaration champ d'application DroitDeReprise:
+  entrée date_appréciation contenu date
+  entrée imposition contenu Imposition
+  entrée année_imposition contenu entier
+  # Activité occulte, ou procès-verbal de flagrance fiscale au titre d'une
+  # année postérieure.
+  entrée activité_occulte_ou_flagrance contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat années contenu entier
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Lpfl174_2010_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Lpfl174_2023_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Lpfl174_2026_06_27
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à Lpfl174_2030_01_01
+```
+
+### Version du 2010-01-01 au 2023-01-01 | LEGIARTI000021641196
+
+Les omissions ou les erreurs concernant la taxe professionnelle, la cotisation
+foncière des entreprises et la cotisation sur la valeur ajoutée des
+entreprises peuvent être réparées par l'administration jusqu'à l'expiration de
+la troisième année suivant celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsque l'administration a dressé un
+procès-verbal de flagrance fiscale dans les conditions prévues à l'article L.
+16-0 BA au titre d'une année postérieure ou lorsque le contribuable exerce une
+activité occulte. L'activité occulte est réputée exercée lorsque le
+contribuable n'a pas déposé dans le délai légal les déclarations qu'il était
+tenu de souscrire et soit n'a pas fait connaître son activité à un centre de
+formalités des entreprises ou au greffe du tribunal de commerce, soit s'est
+livré à une activité illicite. (1)
+
+### Version du 2023-01-01 au 2026-06-27 | LEGIARTI000038595830
+
+Les omissions ou les erreurs concernant la taxe professionnelle, la cotisation
+foncière des entreprises et la cotisation sur la valeur ajoutée des
+entreprises peuvent être réparées par l'administration jusqu'à l'expiration de
+la troisième année suivant celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsque l'administration a dressé un
+procès-verbal de flagrance fiscale dans les conditions prévues à l'article L.
+16-0 BA au titre d'une année postérieure ou lorsque le contribuable exerce une
+activité occulte. L'activité occulte est réputée exercée lorsque le
+contribuable n'a pas déposé dans le délai légal les déclarations qu'il était
+tenu de souscrire et soit n'a pas fait connaître son activité à l'organisme
+mentionné au deuxième alinéa de l'article L. 123-33 du code de commerce, soit
+s'est livré à une activité illicite.
+
+### Version du 2026-06-27 au 2030-01-01 | LEGIARTI000054334492
+
+Par dérogation à l'article L. 173, les omissions ou les erreurs concernant la
+taxe sur la vacance des locaux d'habitation mentionnée à l'article 1406 bis du
+code général des impôts, la taxe d'habitation sur les résidences secondaires
+mentionnée à l'article 1407 du même code, la taxe professionnelle, la
+cotisation foncière des entreprises et la cotisation sur la valeur ajoutée des
+entreprises peuvent être réparées par l'administration jusqu'à l'expiration de
+la troisième année suivant celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsque l'administration a dressé un
+procès-verbal de flagrance fiscale dans les conditions prévues à l'article L.
+16-0 BA au titre d'une année postérieure ou lorsque le contribuable exerce une
+activité occulte. L'activité occulte est réputée exercée lorsque le
+contribuable n'a pas déposé dans le délai légal les déclarations qu'il était
+tenu de souscrire et soit n'a pas fait connaître son activité à l'organisme
+mentionné au deuxième alinéa de l'article L. 123-33 du code de commerce, soit
+s'est livré à une activité illicite.
+
+### Version à compter du 2030-01-01 | LEGIARTI000046901234
+
+Les omissions ou les erreurs concernant la cotisation foncière des entreprises
+peuvent être réparées par l'administration jusqu'à l'expiration de la
+troisième année suivant celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsque l'administration a dressé un
+procès-verbal de flagrance fiscale dans les conditions prévues à l'article L.
+16-0 BA au titre d'une année postérieure ou lorsque le contribuable exerce une
+activité occulte. L'activité occulte est réputée exercée lorsque le
+contribuable n'a pas déposé dans le délai légal les déclarations qu'il était
+tenu de souscrire et soit n'a pas fait connaître son activité à l'organisme
+mentionné au deuxième alinéa de l'article L. 123-33 du code de commerce, soit
+s'est livré à une activité illicite.
+
+### Règles
+
+```catala
+champ d'application DroitDeReprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Lpfl174_2030_01_01:
+      imposition sous forme CotisationFoncièreDesEntreprises
+    -- Lpfl174_2026_06_27: vrai
+    -- n'importe quel:
+      imposition sous forme CotisationFoncièreDesEntreprises
+      ou imposition sous forme CotisationSurLaValeurAjoutéeDesEntreprises
+
+  # « jusqu'à l'expiration de la troisième année suivant celle au titre de
+  # laquelle l'imposition est due » ; « jusqu'à la fin de la dixième année
+  # [...] lorsque l'administration a dressé un procès-verbal de flagrance
+  # fiscale [...] ou lorsque le contribuable exerce une activité occulte »
+  # (jusqu'au 31 décembre 2029).
+  définition années égal à
+    si activité_occulte_ou_flagrance
+       et non (texte sous forme Lpfl174_2030_01_01)
+    alors 10 sinon 3
+
+  définition dernier_jour égal à
+    Date.depuis_année_mois_jour de (année_imposition + années), 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestReprise:
+  résultat cfe contenu DroitDeReprise
+  résultat cvae_occulte contenu DroitDeReprise
+  résultat vacance_avant contenu DroitDeReprise
+  résultat vacance contenu DroitDeReprise
+  résultat cvae_2030 contenu DroitDeReprise
+  résultat cfe_2030 contenu DroitDeReprise
+
+champ d'application TestReprise:
+  définition cfe égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: CotisationFoncièreDesEntreprises
+    -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
+  assertion cfe.concerné
+  assertion cfe.dernier_jour = |2028-12-31|
+  définition cvae_occulte égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2022-12-31| -- imposition: CotisationSurLaValeurAjoutéeDesEntreprises
+    -- année_imposition: 2020 -- activité_occulte_ou_flagrance: vrai }
+  assertion cvae_occulte.dernier_jour = |2030-12-31|
+  définition vacance_avant égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-06-26| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
+  assertion non vacance_avant.concerné
+  définition vacance égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-06-27| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
+  assertion vacance.concerné
+  définition cvae_2030 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2030-01-01| -- imposition: CotisationSurLaValeurAjoutéeDesEntreprises
+    -- année_imposition: 2027 -- activité_occulte_ou_flagrance: faux }
+  assertion non cvae_2030.concerné
+  définition cfe_2030 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2030-01-01| -- imposition: CotisationFoncièreDesEntreprises
+    -- année_imposition: 2027 -- activité_occulte_ou_flagrance: vrai }
+  assertion cfe_2030.dernier_jour = |2030-12-31|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+  résultat veille_1 contenu Texte
+  résultat jour_1 contenu Texte
+  résultat veille_2 contenu Texte
+  résultat jour_2 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-12-31| }).texte
+  assertion veille_0 sous forme Lpfl174_2010_01_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion jour_0 sous forme Lpfl174_2023_01_01
+  définition veille_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-06-26| }).texte
+  assertion veille_1 sous forme Lpfl174_2023_01_01
+  définition jour_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-06-27| }).texte
+  assertion jour_1 sous forme Lpfl174_2026_06_27
+  définition veille_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2029-12-31| }).texte
+  assertion veille_2 sous forme Lpfl174_2026_06_27
+  définition jour_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2030-01-01| }).texte
+  assertion jour_2 sous forme Lpfl174_2030_01_01
+```

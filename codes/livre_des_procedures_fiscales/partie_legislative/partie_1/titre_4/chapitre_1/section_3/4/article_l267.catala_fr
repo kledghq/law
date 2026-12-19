@@ -1,0 +1,200 @@
+> Module Lpf_l267
+
+## Livre des procédures fiscales, article L267
+
+_Partie législative ; Première partie : Partie législative ; Titre IV : Le recouvrement de l'impôt ; Chapitre premier : Les procédures de recouvrement ; Section III : Mesures particulières ; 4° : Responsabilité des dirigeants et gérants de sociétés_
+
+**Responsabilité solidaire du dirigeant.** Le champ Responsabilité dit si un
+dirigeant (de droit ou de fait) peut être déclaré solidairement responsable
+du paiement des impositions et pénalités de la société par le président du
+tribunal de grande instance (tribunal judiciaire à compter du 1er janvier
+2020) : lorsqu'il est responsable de manœuvres frauduleuses ou de
+l'inobservation grave et répétée des obligations fiscales qui ont rendu
+impossible le recouvrement, et s'il n'est pas déjà tenu des dettes sociales
+par une autre disposition. Le comptable public l'assigne devant le président
+du tribunal du lieu du siège ; les recours ne font pas obstacle aux mesures
+conservatoires. Ce sont les conditions du texte, que l'appelant établit ; la
+règle ne juge pas les faits. Rédactions en vigueur depuis le 1er mai 2010 ;
+avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl267_2010_05_01
+  -- Lpfl267_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Juridiction:
+  -- AucuneJuridiction
+  -- TribunalDeGrandeInstance
+  -- TribunalJudiciaire
+
+déclaration champ d'application Responsabilité:
+  entrée date_appréciation contenu date
+  # Manœuvres frauduleuses, ou inobservation grave et répétée des
+  # obligations fiscales.
+  entrée manœuvres_ou_inobservation_grave_et_répétée contenu booléen
+  # Ces faits ont rendu impossible le recouvrement des impositions et
+  # pénalités de la société.
+  entrée recouvrement_rendu_impossible contenu booléen
+  entrée déjà_tenu_par_une_autre_disposition contenu booléen
+  interne texte contenu Texte
+  résultat responsabilité_solidaire_possible contenu booléen
+  résultat juridiction contenu Juridiction
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-05-01|
+  conséquence égal à Lpfl267_2010_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Lpfl267_2020_01_01
+```
+
+### Version du 2010-05-01 au 2020-01-01 | LEGIARTI000022175305
+
+Lorsqu'un dirigeant d'une société, d'une personne morale ou de tout autre
+groupement, est responsable des manoeuvres frauduleuses ou de l'inobservation
+grave et répétée des obligations fiscales qui ont rendu impossible le
+recouvrement des impositions et des pénalités dues par la société, la personne
+morale ou le groupement, ce dirigeant peut, s'il n'est pas déjà tenu au
+paiement des dettes sociales en application d'une autre disposition, être
+déclaré solidairement responsable du paiement de ces impositions et pénalités
+par le président du tribunal de grande instance. A cette fin, le comptable
+public compétent assigne le dirigeant devant le président du tribunal de
+grande instance du lieu du siège social. Cette disposition est applicable à
+toute personne exerçant en droit ou en fait, directement ou indirectement, la
+direction effective de la société, de la personne morale ou du groupement.
+
+Les voies de recours qui peuvent être exercées contre la décision du président
+du tribunal de grande instance ne font pas obstacle à ce que le comptable
+prenne à leur encontre des mesures conservatoires en vue de préserver le
+recouvrement de la créance du Trésor.
+
+### Version à compter du 2020-01-01 | LEGIARTI000039278622
+
+Lorsqu'un dirigeant d'une société, d'une personne morale ou de tout autre
+groupement, est responsable des manoeuvres frauduleuses ou de l'inobservation
+grave et répétée des obligations fiscales qui ont rendu impossible le
+recouvrement des impositions et des pénalités dues par la société, la personne
+morale ou le groupement, ce dirigeant peut, s'il n'est pas déjà tenu au
+paiement des dettes sociales en application d'une autre disposition, être
+déclaré solidairement responsable du paiement de ces impositions et pénalités
+par le président du tribunal judiciaire. A cette fin, le comptable public
+compétent assigne le dirigeant devant le président du tribunal judiciaire du
+lieu du siège social. Cette disposition est applicable à toute personne
+exerçant en droit ou en fait, directement ou indirectement, la direction
+effective de la société, de la personne morale ou du groupement.
+
+Les voies de recours qui peuvent être exercées contre la décision du président
+du tribunal judiciaire ne font pas obstacle à ce que le comptable prenne à
+leur encontre des mesures conservatoires en vue de préserver le recouvrement
+de la créance du Trésor.
+
+### Règles
+
+```catala
+champ d'application Responsabilité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « est responsable des manoeuvres frauduleuses ou de l'inobservation grave
+  # et répétée des obligations fiscales qui ont rendu impossible le
+  # recouvrement des impositions et des pénalités dues par la société [...],
+  # ce dirigeant peut, s'il n'est pas déjà tenu au paiement des dettes
+  # sociales en application d'une autre disposition, être déclaré
+  # solidairement responsable »
+  définition responsabilité_solidaire_possible égal à
+    non (texte sous forme AucunTexte)
+    et manœuvres_ou_inobservation_grave_et_répétée
+    et recouvrement_rendu_impossible
+    et non déjà_tenu_par_une_autre_disposition
+
+  # « par le président du tribunal de grande instance » ; « par le président
+  # du tribunal judiciaire » (à compter du 1er janvier 2020).
+  définition juridiction égal à
+    selon texte sous forme
+    -- AucunTexte: AucuneJuridiction
+    -- Lpfl267_2010_05_01: TribunalDeGrandeInstance
+    -- Lpfl267_2020_01_01: TribunalJudiciaire
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestResponsabilité:
+  résultat possible contenu Responsabilité
+  résultat recouvrable contenu Responsabilité
+  résultat déjà_tenu contenu Responsabilité
+  résultat tgi contenu Responsabilité
+
+champ d'application TestResponsabilité:
+  définition possible égal à résultat de Responsabilité avec {
+    -- date_appréciation: |2020-01-01|
+    -- manœuvres_ou_inobservation_grave_et_répétée: vrai
+    -- recouvrement_rendu_impossible: vrai
+    -- déjà_tenu_par_une_autre_disposition: faux }
+  assertion possible.responsabilité_solidaire_possible
+  assertion possible.juridiction sous forme TribunalJudiciaire
+  définition recouvrable égal à résultat de Responsabilité avec {
+    -- date_appréciation: |2026-12-19|
+    -- manœuvres_ou_inobservation_grave_et_répétée: vrai
+    -- recouvrement_rendu_impossible: faux
+    -- déjà_tenu_par_une_autre_disposition: faux }
+  assertion non recouvrable.responsabilité_solidaire_possible
+  définition déjà_tenu égal à résultat de Responsabilité avec {
+    -- date_appréciation: |2026-12-19|
+    -- manœuvres_ou_inobservation_grave_et_répétée: vrai
+    -- recouvrement_rendu_impossible: vrai
+    -- déjà_tenu_par_une_autre_disposition: vrai }
+  assertion non déjà_tenu.responsabilité_solidaire_possible
+  définition tgi égal à résultat de Responsabilité avec {
+    -- date_appréciation: |2019-12-31|
+    -- manœuvres_ou_inobservation_grave_et_répétée: vrai
+    -- recouvrement_rendu_impossible: vrai
+    -- déjà_tenu_par_une_autre_disposition: faux }
+  assertion tgi.juridiction sous forme TribunalDeGrandeInstance
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-12-31| }).texte
+  assertion veille_0 sous forme Lpfl267_2010_05_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2020-01-01| }).texte
+  assertion jour_0 sous forme Lpfl267_2020_01_01
+```

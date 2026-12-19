@@ -1,0 +1,1102 @@
+> Module Cgi_1727
+
+## Code général des impôts, article 1727
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; A : Intérêt de retard_
+
+**Intérêt de retard.** Le champ IntérêtDeRetard donne l'intérêt de retard
+d'une créance fiscale acquittée après le délai légal : 0,20 % par mois (III),
+décompté du premier jour du mois qui suit celui où l'impôt devait être
+acquitté jusqu'au dernier jour du mois du paiement (IV, 1), ou du mois où le
+décompte s'arrête (dépôt de la déclaration ou proposition de rectification,
+IV, 3 et 4 : l'appelant donne ce jour) ; l'exonération de l'indication
+expresse (II, 1 ; II, 2 avant le 12 août 2018) et celle de l'insuffisance
+n'excédant pas le vingtième de la base en impôt sur le revenu et en impôt sur
+les sociétés, sauf manquement délibéré (II, 4) ; la réduction de 50 % de la
+déclaration rectificative spontanée (V, à compter du 12 août 2018). Lectures
+retenues : le nombre de mois est la différence entre le mois du dernier jour
+décompté et le mois où l'impôt devait être acquitté ; une « infraction
+exclusive de bonne foi » est un manquement délibéré (une infraction qui
+exclut la bonne foi) ; « l'insuffisance des chiffres déclarés » et la « base
+d'imposition » sont des montants de base, la seconde rectifiée ; l'intérêt
+est arrondi au centime une fois, sur le produit du taux par le nombre de
+mois. Les mois courus avant le 1er janvier 2018 relevaient d'un taux de
+0,40 % (loi n° 2017-1775, art. 55) : un décompte qui commence avant cette
+date n'est pas tenu (hors_versions). Les cas des droits d'enregistrement
+(II, 3), de la valeur locative (II, 2 bis), du rescrit (II, 2) et des
+règles propres aux mutations (IV, 7 et 8) ne sont pas écrits. Rédactions en
+vigueur depuis le 1er janvier 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1727_2018_01_01
+  -- Cgi1727_2018_08_12
+  -- Cgi1727_2022_01_01
+  -- Cgi1727_2025_02_16
+  -- Cgi1727_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application IntérêtDeRetard:
+  # Le jour où la règle est lue (jour du paiement ou du dépôt).
+  entrée date_appréciation contenu date
+  # Le jour où l'impôt devait être acquitté (IV, 1) ; pour une créance
+  # acquittée auprès d'un comptable sur déclaration, la date limite de dépôt
+  # de la déclaration (IV, 5).
+  entrée date_exigibilité contenu date
+  # Un jour du dernier mois décompté : le paiement (IV, 1), le dépôt de la
+  # déclaration ou la proposition de rectification (IV, 3 et 4).
+  entrée date_arrêt contenu date
+  # Créance mise à la charge du contribuable ou dont le versement a été
+  # différé (III).
+  entrée montant contenu argent
+  # II, 1 : indication expresse des motifs portée sur la déclaration.
+  entrée indication_expresse contenu booléen
+  # II, 4 : impôt sur le revenu ou impôt sur les sociétés.
+  entrée impôt_sur_le_revenu_ou_les_sociétés contenu booléen
+  entrée manquement_délibéré contenu booléen
+  # II, 4 : insuffisance des chiffres déclarés et base d'imposition.
+  entrée insuffisance contenu argent
+  entrée base_imposition contenu argent
+  # V : déclaration rectificative déposée spontanément avant l'expiration du
+  # délai de reprise, accompagnée du paiement des droits simples (ou d'un
+  # plan de règlement accepté par le comptable public).
+  entrée déclaration_rectificative_spontanée contenu booléen
+  entrée avant_expiration_du_droit_de_reprise contenu booléen
+  entrée droits_payés_ou_plan_accepté contenu booléen
+  interne texte contenu Texte
+  résultat hors_versions contenu booléen
+  résultat exonéré contenu booléen
+  résultat début_du_décompte contenu date
+  résultat nombre_de_mois contenu entier
+  résultat taux_mensuel contenu décimal
+  résultat intérêt_avant_réduction contenu argent
+  résultat réduction contenu décimal
+  résultat intérêt contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi1727_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-08-12|
+  conséquence égal à Cgi1727_2018_08_12
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1727_2022_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1727_2025_02_16
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi1727_2027_01_01
+```
+
+### Version du 2018-01-01 au 2018-08-12 | LEGIARTI000036428673
+
+I. – Toute créance de nature fiscale, dont l'établissement ou le recouvrement
+incombe aux administrations fiscales, qui n'a pas été acquittée dans le délai
+légal donne lieu au versement d'un intérêt de retard. A cet intérêt
+s'ajoutent, le cas échéant, les sanctions prévues au présent code.
+
+II. – L'intérêt de retard n'est pas dû :
+
+1. Lorsque sont applicables les sanctions prévues aux articles 1791 à 1825 F ;
+
+2. Au titre des éléments d'imposition pour lesquels un contribuable fait
+connaître, par une indication expresse portée sur la déclaration ou l'acte, ou
+dans une note annexée, les motifs de droit ou de fait qui le conduisent à ne
+pas les mentionner en totalité ou en partie, ou à leur donner une
+qualification qui entraînerait, si elle était fondée, une taxation atténuée,
+ou fait état de déductions qui sont ultérieurement reconnues injustifiées ;
+
+2 bis. Au titre des éléments d'imposition afférents à une déclaration
+souscrite dans les délais prescrits, lorsque le principe ou les modalités de
+la déclaration de ces éléments se heurtent, soit à une difficulté
+d'interprétation d'une disposition fiscale entrée en vigueur à compter du 1er
+janvier de l'année précédant l'échéance déclarative, soit à une difficulté de
+détermination des incidences fiscales d'une règle comptable, et que les
+conditions suivantes sont remplies :
+
+1° Le contribuable de bonne foi a joint à sa déclaration la copie de la
+demande, déposée avant l'expiration du délai de déclaration, par laquelle il a
+sollicité de l'administration, de manière précise et complète, une prise de
+position sur la question sans obtenir de réponse ;
+
+2° L'administration n'a pas formellement pris position sur la question avant
+l'expiration du délai de déclaration.
+
+2 ter. Si la cause du rehaussement poursuivi par l'administration est un
+différend sur la valeur locative des biens mentionnés au I de l'article 1496
+et à l'article 1498 et s'il est démontré, d'une part, que le contribuable de
+bonne foi a acquitté l'imposition sur la base du rôle établi par
+l'administration et, d'autre part, que celui-ci ne résultait ni d'un défaut ni
+d'une inexactitude de déclaration.
+
+3. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés,
+appréciée pour chaque bien, n'excède pas le dixième de la base d'imposition en
+ce qui concerne les droits d'enregistrement ou la taxe de publicité foncière ;
+
+4. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés
+n'excède pas le vingtième de la base d'imposition en ce qui concerne l'impôt
+sur le revenu et l'impôt sur les sociétés.
+
+Sont assimilées à une insuffisance de déclaration lorsqu'elles ne sont pas
+justifiées :
+
+a. les dépenses de tenue de comptabilité et d'adhésion à un centre de gestion
+ou à une association agréés ouvrant droit à la réduction d'impôt prévue à
+l'article 199 quater B ;
+
+b. les charges ouvrant droit aux réductions d'impôt prévues à l'article 199
+septies ;
+
+c. les dépenses ouvrant droit aux crédits d'impôts prévus aux articles 200
+quater et 200 quater A ;
+
+d. les dépenses de recherche ouvrant droit au crédit d'impôt prévu à l'article
+244 quater B.
+
+En cas de rectifications apportées aux résultats des sociétés appartenant à
+des groupes mentionnés à l'article 223 A ou à l'article 223 A bis,
+l'insuffisance des chiffres déclarés s'apprécie pour chaque société.
+
+III. – Le taux de l'intérêt de retard est de 0,20 % par mois. Il s'applique
+sur le montant des créances de nature fiscale mises à la charge du
+contribuable ou dont le versement a été différé.
+
+IV. – 1. L'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel l'impôt devait être acquitté jusqu'au dernier
+jour du mois du paiement.
+
+Toutefois, en matière d'impôt sur le revenu et à l'exception de l'impôt
+afférent aux plus-values réalisées sur les biens mentionnés aux articles 150 U
+à 150 UC, le point de départ du calcul de l'intérêt de retard est le 1er
+juillet de l'année suivant celle au titre de laquelle l'imposition est
+établie.
+
+En matière d'impôt sur la fortune immobilière, le point de départ du calcul de
+l'intérêt de retard est le 1er juillet de l'année au titre de laquelle
+l'imposition est établie.
+
+En cas d'imposition établie dans les conditions fixées aux articles 201 à 204,
+le point de départ du calcul de l'intérêt de retard est le premier jour du
+quatrième mois suivant celui de l'expiration du délai de déclaration.
+
+2. L'intérêt de retard cesse d'être décompté lorsque la majoration prévue à
+l'article 1730 est applicable.
+
+3. Lorsqu'il est fait application de l'article 1728, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou du mois au cours duquel la déclaration ou l'acte a été
+déposé.
+
+4. Lorsqu'il est fait application de l'article 1729, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou, en cas d'échelonnement des impositions supplémentaires, du
+mois au cours duquel le rôle doit être mis en recouvrement.
+
+5. En cas de retard de paiement d'une créance de nature fiscale devant être
+acquittée auprès d'un comptable des administrations fiscales, l'intérêt de
+retard est calculé à compter du premier jour du mois qui suit la date limite
+de dépôt de la déclaration ou de l'acte comportant reconnaissance par le
+contribuable de sa dette ou, à défaut, la réception de l'avis de mise en
+recouvrement émis par le comptable. Pour toute créance de nature fiscale
+devant être acquittée sans déclaration préalable, l'intérêt est calculé à
+partir du premier jour du mois suivant celui au cours duquel le principal
+aurait dû être acquitté jusqu'au dernier jour du mois du paiement.
+
+6. Lorsqu'il est fait application de l'article L. 188 A du livre des
+procédures fiscales, le décompte de l'intérêt de retard est arrêté au dernier
+jour du mois de la proposition de rectification intervenue dans le délai
+initial de reprise ou, à défaut, au dernier jour de ce délai.
+
+7. En cas de manquement aux engagements pris en application des b du 2° et 7°
+du 2 de l'article 793, l'intérêt de retard est décompté au taux prévu au III
+pour les cinq premières annuités de retard, ce taux étant pour les annuités
+suivantes réduit respectivement d'un cinquième, d'un quart ou d'un tiers selon
+que le manquement est constaté avant l'expiration de la dixième, vingtième ou
+trentième année suivant la mutation.
+
+8. Lorsque la convention prévue au premier alinéa de l'article 795 A prend fin
+dans les conditions définies par les dispositions types mentionnées au même
+alinéa, l'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel la convention a pris fin.
+
+### Version du 2018-08-12 au 2022-01-01 | LEGIARTI000037312401
+
+I. – Toute créance de nature fiscale, dont l'établissement ou le recouvrement
+incombe aux administrations fiscales, qui n'a pas été acquittée dans le délai
+légal donne lieu au versement d'un intérêt de retard. A cet intérêt
+s'ajoutent, le cas échéant, les sanctions prévues au présent code.
+
+II. – L'intérêt de retard n'est pas dû :
+
+1. Au titre des éléments d'imposition pour lesquels un contribuable fait
+connaître, par une indication expresse portée sur la déclaration ou l'acte, ou
+dans une note annexée, les motifs de droit ou de fait qui le conduisent à ne
+pas les mentionner en totalité ou en partie, ou à leur donner une
+qualification qui entraînerait, si elle était fondée, une taxation atténuée,
+ou fait état de déductions qui sont ultérieurement reconnues injustifiées ;
+(1)
+
+2. Au titre des éléments d'imposition afférents à une déclaration souscrite
+dans les délais prescrits, lorsque le principe ou les modalités de la
+déclaration de ces éléments se heurtent, soit à une difficulté
+d'interprétation d'une disposition fiscale entrée en vigueur à compter du 1er
+janvier de l'année précédant l'échéance déclarative, soit à une difficulté de
+détermination des incidences fiscales d'une règle comptable, et que les
+conditions suivantes sont remplies :
+
+1° Le contribuable de bonne foi a joint à sa déclaration la copie de la
+demande, déposée avant l'expiration du délai de déclaration, par laquelle il a
+sollicité de l'administration, de manière précise et complète, une prise de
+position sur la question sans obtenir de réponse ;
+
+2° L'administration n'a pas formellement pris position sur la question avant
+l'expiration du délai de déclaration ; (1)
+
+2 bis. Si la cause du rehaussement poursuivi par l'administration est un
+différend sur la valeur locative des biens mentionnés au I de l'article 1496
+et à l'article 1498 et s'il est démontré, d'une part, que le contribuable de
+bonne foi a acquitté l'imposition sur la base du rôle établi par
+l'administration et, d'autre part, que celui-ci ne résultait ni d'un défaut ni
+d'une inexactitude de déclaration ; (1)
+
+3. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés,
+appréciée pour chaque bien, n'excède pas le dixième de la base d'imposition en
+ce qui concerne les droits d'enregistrement ou la taxe de publicité foncière ;
+
+4. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés
+n'excède pas le vingtième de la base d'imposition en ce qui concerne l'impôt
+sur le revenu et l'impôt sur les sociétés.
+
+Sont assimilées à une insuffisance de déclaration lorsqu'elles ne sont pas
+justifiées :
+
+a. les dépenses de tenue de comptabilité et d'adhésion à un centre de gestion
+ou à une association agréés ouvrant droit à la réduction d'impôt prévue à
+l'article 199 quater B ;
+
+b. les charges ouvrant droit aux réductions d'impôt prévues à l'article 199
+septies ;
+
+c. les dépenses ouvrant droit aux crédits d'impôts prévus aux articles 200
+quater et 200 quater A ;
+
+d. les dépenses de recherche ouvrant droit au crédit d'impôt prévu à l'article
+244 quater B.
+
+En cas de rectifications apportées aux résultats des sociétés appartenant à
+des groupes mentionnés à l'article 223 A ou à l'article 223 A bis,
+l'insuffisance des chiffres déclarés s'apprécie pour chaque société.
+
+III. – Le taux de l'intérêt de retard est de 0,20 % par mois. Il s'applique
+sur le montant des créances de nature fiscale mises à la charge du
+contribuable ou dont le versement a été différé.
+
+IV. – 1. L'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel l'impôt devait être acquitté jusqu'au dernier
+jour du mois du paiement.
+
+Toutefois, en matière d'impôt sur le revenu et à l'exception de l'impôt
+afférent aux plus-values réalisées sur les biens mentionnés aux articles 150 U
+à 150 UC, le point de départ du calcul de l'intérêt de retard est le 1er
+juillet de l'année suivant celle au titre de laquelle l'imposition est
+établie.
+
+En matière d'impôt sur la fortune immobilière, le point de départ du calcul de
+l'intérêt de retard est le 1er juillet de l'année au titre de laquelle
+l'imposition est établie.
+
+En cas d'imposition établie dans les conditions fixées aux articles 201 à 204,
+le point de départ du calcul de l'intérêt de retard est le premier jour du
+quatrième mois suivant celui de l'expiration du délai de déclaration.
+
+2. L'intérêt de retard cesse d'être décompté lorsque la majoration prévue à
+l'article 1730 est applicable.
+
+3. Lorsqu'il est fait application de l'article 1728, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou du mois au cours duquel la déclaration ou l'acte a été
+déposé.
+
+4. Lorsqu'il est fait application de l'article 1729, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou, en cas d'échelonnement des impositions supplémentaires, du
+mois au cours duquel le rôle doit être mis en recouvrement.
+
+5. En cas de retard de paiement d'une créance de nature fiscale devant être
+acquittée auprès d'un comptable des administrations fiscales, l'intérêt de
+retard est calculé à compter du premier jour du mois qui suit la date limite
+de dépôt de la déclaration ou de l'acte comportant reconnaissance par le
+contribuable de sa dette ou, à défaut, la réception de l'avis de mise en
+recouvrement émis par le comptable. Pour toute créance de nature fiscale
+devant être acquittée sans déclaration préalable, l'intérêt est calculé à
+partir du premier jour du mois suivant celui au cours duquel le principal
+aurait dû être acquitté jusqu'au dernier jour du mois du paiement.
+
+6. Lorsqu'il est fait application de l'article L. 188 A du livre des
+procédures fiscales, le décompte de l'intérêt de retard est arrêté au dernier
+jour du mois de la proposition de rectification intervenue dans le délai
+initial de reprise ou, à défaut, au dernier jour de ce délai.
+
+7. En cas de manquement aux engagements pris en application des b du 2° et 7°
+du 2 de l'article 793, l'intérêt de retard est décompté au taux prévu au III
+pour les cinq premières annuités de retard, ce taux étant pour les annuités
+suivantes réduit respectivement d'un cinquième, d'un quart ou d'un tiers selon
+que le manquement est constaté avant l'expiration de la dixième, vingtième ou
+trentième année suivant la mutation.
+
+8. Lorsque la convention prévue au premier alinéa de l'article 795 A prend fin
+dans les conditions définies par les dispositions types mentionnées au même
+alinéa, l'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel la convention a pris fin.
+
+V. – Le montant dû au titre de l'intérêt de retard est réduit de 50 % en cas
+de dépôt spontané par le contribuable, avant l'expiration du délai prévu pour
+l'exercice par l'administration de son droit de reprise, d'une déclaration
+rectificative à condition, d'une part, que la régularisation ne concerne pas
+une infraction exclusive de bonne foi et, d'autre part, que la déclaration
+soit accompagnée du paiement des droits simples ou, s'agissant des impositions
+recouvrées par voie de rôle, que le paiement soit effectué au plus tard à la
+date limite de paiement portée sur l'avis d'imposition.
+
+A défaut de paiement immédiat des droits simples ou, s'agissant des
+impositions recouvrées par voie de rôle, de paiement effectué au plus tard à
+la date limite de paiement portée sur l'avis d'imposition, le bénéfice de la
+réduction de 50 % de l'intérêt de retard prévu au premier alinéa du présent V
+est conservé en cas d'acceptation par le comptable public d'un plan de
+règlement des droits simples. (1)
+
+### Version du 2022-01-01 au 2025-02-16 | LEGIARTI000044992184
+
+I. – Toute créance de nature fiscale, dont l'établissement ou le recouvrement
+incombe aux administrations fiscales, qui n'a pas été acquittée dans le délai
+légal donne lieu au versement d'un intérêt de retard. A cet intérêt
+s'ajoutent, le cas échéant, les sanctions prévues au présent code.
+
+II. – L'intérêt de retard n'est pas dû :
+
+1. Au titre des éléments d'imposition pour lesquels un contribuable fait
+connaître, par une indication expresse portée sur la déclaration ou l'acte, ou
+dans une note annexée, les motifs de droit ou de fait qui le conduisent à ne
+pas les mentionner en totalité ou en partie, ou à leur donner une
+qualification qui entraînerait, si elle était fondée, une taxation atténuée,
+ou fait état de déductions qui sont ultérieurement reconnues injustifiées ;
+
+2. Au titre des éléments d'imposition afférents à une déclaration souscrite
+dans les délais prescrits, lorsque le principe ou les modalités de la
+déclaration de ces éléments se heurtent, soit à une difficulté
+d'interprétation d'une disposition fiscale entrée en vigueur à compter du 1er
+janvier de l'année précédant l'échéance déclarative, soit à une difficulté de
+détermination des incidences fiscales d'une règle comptable, et que les
+conditions suivantes sont remplies :
+
+1° Le contribuable de bonne foi a joint à sa déclaration la copie de la
+demande, déposée avant l'expiration du délai de déclaration, par laquelle il a
+sollicité de l'administration, de manière précise et complète, une prise de
+position sur la question sans obtenir de réponse ;
+
+2° L'administration n'a pas formellement pris position sur la question avant
+l'expiration du délai de déclaration ;
+
+2 bis. Si la cause du rehaussement poursuivi par l'administration est un
+différend sur la valeur locative des biens mentionnés au I de l'article 1496
+et à l'article 1498 et s'il est démontré, d'une part, que le contribuable de
+bonne foi a acquitté l'imposition sur la base du rôle établi par
+l'administration et, d'autre part, que celui-ci ne résultait ni d'un défaut ni
+d'une inexactitude de déclaration ;
+
+3. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés,
+appréciée pour chaque bien, n'excède pas le dixième de la base d'imposition en
+ce qui concerne les droits d'enregistrement ou la taxe de publicité foncière ;
+
+4. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés
+n'excède pas le vingtième de la base d'imposition en ce qui concerne l'impôt
+sur le revenu et l'impôt sur les sociétés.
+
+Sont assimilées à une insuffisance de déclaration lorsqu'elles ne sont pas
+justifiées :
+
+a. les dépenses de tenue de comptabilité et d'adhésion à un centre de gestion
+ou à une association agréés ouvrant droit à la réduction d'impôt prévue à
+l'article 199 quater B ;
+
+b. les charges ouvrant droit aux réductions d'impôt prévues à l'article 199
+septies ;
+
+c. les dépenses ouvrant droit aux crédits d'impôts prévus aux articles 200
+quater et 200 quater A ;
+
+d. les dépenses de recherche ouvrant droit au crédit d'impôt prévu à l'article
+244 quater B ;
+
+e. Les dépenses de recherche collaborative ouvrant droit au crédit d'impôt
+prévu à l'article 244 quater B bis.
+
+En cas de rectifications apportées aux résultats des sociétés appartenant à
+des groupes mentionnés à l'article 223 A ou à l'article 223 A bis,
+l'insuffisance des chiffres déclarés s'apprécie pour chaque société.
+
+III. – Le taux de l'intérêt de retard est de 0,20 % par mois. Il s'applique
+sur le montant des créances de nature fiscale mises à la charge du
+contribuable ou dont le versement a été différé.
+
+IV. – 1. L'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel l'impôt devait être acquitté jusqu'au dernier
+jour du mois du paiement.
+
+Toutefois, en matière d'impôt sur le revenu et à l'exception de l'impôt
+afférent aux plus-values réalisées sur les biens mentionnés aux articles 150 U
+à 150 UC, le point de départ du calcul de l'intérêt de retard est le 1er
+juillet de l'année suivant celle au titre de laquelle l'imposition est
+établie.
+
+En matière d'impôt sur la fortune immobilière, le point de départ du calcul de
+l'intérêt de retard est le 1er juillet de l'année au titre de laquelle
+l'imposition est établie.
+
+En cas d'imposition établie dans les conditions fixées aux articles 201 à 204,
+le point de départ du calcul de l'intérêt de retard est le premier jour du
+quatrième mois suivant celui de l'expiration du délai de déclaration.
+
+2. L'intérêt de retard cesse d'être décompté lorsque la majoration prévue à
+l'article 1730 est applicable.
+
+3. Lorsqu'il est fait application de l'article 1728, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou du mois au cours duquel la déclaration ou l'acte a été
+déposé.
+
+4. Lorsqu'il est fait application de l'article 1729, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou, en cas d'échelonnement des impositions supplémentaires, du
+mois au cours duquel le rôle doit être mis en recouvrement.
+
+5. En cas de retard de paiement d'une créance de nature fiscale devant être
+acquittée auprès d'un comptable des administrations fiscales, l'intérêt de
+retard est calculé à compter du premier jour du mois qui suit la date limite
+de dépôt de la déclaration ou de l'acte comportant reconnaissance par le
+contribuable de sa dette ou, à défaut, la réception de l'avis de mise en
+recouvrement émis par le comptable. Pour toute créance de nature fiscale
+devant être acquittée sans déclaration préalable, l'intérêt est calculé à
+partir du premier jour du mois suivant celui au cours duquel le principal
+aurait dû être acquitté jusqu'au dernier jour du mois du paiement.
+
+6. Lorsqu'il est fait application de l'article L. 188 A du livre des
+procédures fiscales, le décompte de l'intérêt de retard est arrêté au dernier
+jour du mois de la proposition de rectification intervenue dans le délai
+initial de reprise ou, à défaut, au dernier jour de ce délai.
+
+7. En cas de manquement aux engagements pris en application des b du 2° et 7°
+du 2 de l'article 793, l'intérêt de retard est décompté au taux prévu au III
+pour les cinq premières annuités de retard, ce taux étant pour les annuités
+suivantes réduit respectivement d'un cinquième, d'un quart ou d'un tiers selon
+que le manquement est constaté avant l'expiration de la dixième, vingtième ou
+trentième année suivant la mutation.
+
+8. Lorsque la convention prévue au premier alinéa de l'article 795 A prend fin
+dans les conditions définies par les dispositions types mentionnées au même
+alinéa, l'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel la convention a pris fin.
+
+V. – Le montant dû au titre de l'intérêt de retard est réduit de 50 % en cas
+de dépôt spontané par le contribuable, avant l'expiration du délai prévu pour
+l'exercice par l'administration de son droit de reprise, d'une déclaration
+rectificative à condition, d'une part, que la régularisation ne concerne pas
+une infraction exclusive de bonne foi et, d'autre part, que la déclaration
+soit accompagnée du paiement des droits simples ou, s'agissant des impositions
+recouvrées par voie de rôle, que le paiement soit effectué au plus tard à la
+date limite de paiement portée sur l'avis d'imposition.
+
+A défaut de paiement immédiat des droits simples ou, s'agissant des
+impositions recouvrées par voie de rôle, de paiement effectué au plus tard à
+la date limite de paiement portée sur l'avis d'imposition, le bénéfice de la
+réduction de 50 % de l'intérêt de retard prévu au premier alinéa du présent V
+est conservé en cas d'acceptation par le comptable public d'un plan de
+règlement des droits simples.
+
+### Version du 2025-02-16 au 2027-01-01 | LEGIARTI000051213330
+
+I. – Toute créance de nature fiscale, dont l'établissement ou le recouvrement
+incombe aux administrations fiscales, qui n'a pas été acquittée dans le délai
+légal donne lieu au versement d'un intérêt de retard. A cet intérêt
+s'ajoutent, le cas échéant, les sanctions prévues au présent code.
+
+II. – L'intérêt de retard n'est pas dû :
+
+1. Au titre des éléments d'imposition pour lesquels un contribuable fait
+connaître, par une indication expresse portée sur la déclaration ou l'acte, ou
+dans une note annexée, les motifs de droit ou de fait qui le conduisent à ne
+pas les mentionner en totalité ou en partie, ou à leur donner une
+qualification qui entraînerait, si elle était fondée, une taxation atténuée,
+ou fait état de déductions qui sont ultérieurement reconnues injustifiées ;
+
+2. Au titre des éléments d'imposition afférents à une déclaration souscrite
+dans les délais prescrits, lorsque le principe ou les modalités de la
+déclaration de ces éléments se heurtent, soit à une difficulté
+d'interprétation d'une disposition fiscale entrée en vigueur à compter du 1er
+janvier de l'année précédant l'échéance déclarative, soit à une difficulté de
+détermination des incidences fiscales d'une règle comptable, et que les
+conditions suivantes sont remplies :
+
+1° Le contribuable de bonne foi a joint à sa déclaration la copie de la
+demande, déposée avant l'expiration du délai de déclaration, par laquelle il a
+sollicité de l'administration, de manière précise et complète, une prise de
+position sur la question sans obtenir de réponse ;
+
+2° L'administration n'a pas formellement pris position sur la question avant
+l'expiration du délai de déclaration ;
+
+2 bis. Si la cause du rehaussement poursuivi par l'administration est un
+différend sur la valeur locative des biens mentionnés au I de l'article 1496
+et à l'article 1498 et s'il est démontré, d'une part, que le contribuable de
+bonne foi a acquitté l'imposition sur la base du rôle établi par
+l'administration et, d'autre part, que celui-ci ne résultait ni d'un défaut ni
+d'une inexactitude de déclaration ;
+
+3. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés,
+appréciée pour chaque bien, n'excède pas le dixième de la base d'imposition en
+ce qui concerne les droits d'enregistrement ou la taxe de publicité foncière ;
+
+4. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés
+n'excède pas le vingtième de la base d'imposition en ce qui concerne l'impôt
+sur le revenu et l'impôt sur les sociétés.
+
+Sont assimilées à une insuffisance de déclaration lorsqu'elles ne sont pas
+justifiées :
+
+a. (Abrogé) ;
+
+b. les charges ouvrant droit aux réductions d'impôt prévues à l'article 199
+septies ;
+
+c. les dépenses ouvrant droit aux crédits d'impôts prévus aux articles 200
+quater et 200 quater A ;
+
+d. les dépenses de recherche ouvrant droit au crédit d'impôt prévu à l'article
+244 quater B ;
+
+e. Les dépenses de recherche collaborative ouvrant droit au crédit d'impôt
+prévu à l'article 244 quater B bis.
+
+En cas de rectifications apportées aux résultats des sociétés appartenant à
+des groupes mentionnés à l'article 223 A ou à l'article 223 A bis,
+l'insuffisance des chiffres déclarés s'apprécie pour chaque société.
+
+III. – Le taux de l'intérêt de retard est de 0,20 % par mois. Il s'applique
+sur le montant des créances de nature fiscale mises à la charge du
+contribuable ou dont le versement a été différé.
+
+IV. – 1. L'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel l'impôt devait être acquitté jusqu'au dernier
+jour du mois du paiement.
+
+Toutefois, en matière d'impôt sur le revenu et à l'exception de l'impôt
+afférent aux plus-values réalisées sur les biens mentionnés aux articles 150 U
+à 150 UC, le point de départ du calcul de l'intérêt de retard est le 1er
+juillet de l'année suivant celle au titre de laquelle l'imposition est
+établie.
+
+En matière d'impôt sur la fortune immobilière, le point de départ du calcul de
+l'intérêt de retard est le 1er juillet de l'année au titre de laquelle
+l'imposition est établie.
+
+En cas d'imposition établie dans les conditions fixées aux articles 201 à 204,
+le point de départ du calcul de l'intérêt de retard est le premier jour du
+quatrième mois suivant celui de l'expiration du délai de déclaration.
+
+2. L'intérêt de retard cesse d'être décompté lorsque la majoration prévue à
+l'article 1730 est applicable.
+
+3. Lorsqu'il est fait application de l'article 1728, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou du mois au cours duquel la déclaration ou l'acte a été
+déposé.
+
+4. Lorsqu'il est fait application de l'article 1729, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou, en cas d'échelonnement des impositions supplémentaires, du
+mois au cours duquel le rôle doit être mis en recouvrement.
+
+5. En cas de retard de paiement d'une créance de nature fiscale devant être
+acquittée auprès d'un comptable des administrations fiscales, l'intérêt de
+retard est calculé à compter du premier jour du mois qui suit la date limite
+de dépôt de la déclaration ou de l'acte comportant reconnaissance par le
+contribuable de sa dette ou, à défaut, la réception de l'avis de mise en
+recouvrement émis par le comptable. Pour toute créance de nature fiscale
+devant être acquittée sans déclaration préalable, l'intérêt est calculé à
+partir du premier jour du mois suivant celui au cours duquel le principal
+aurait dû être acquitté jusqu'au dernier jour du mois du paiement.
+
+6. Lorsqu'il est fait application de l'article L. 188 A du livre des
+procédures fiscales, le décompte de l'intérêt de retard est arrêté au dernier
+jour du mois de la proposition de rectification intervenue dans le délai
+initial de reprise ou, à défaut, au dernier jour de ce délai.
+
+7. En cas de manquement aux engagements pris en application des b du 2° et 7°
+du 2 de l'article 793, l'intérêt de retard est décompté au taux prévu au III
+pour les cinq premières annuités de retard, ce taux étant pour les annuités
+suivantes réduit respectivement d'un cinquième, d'un quart ou d'un tiers selon
+que le manquement est constaté avant l'expiration de la dixième, vingtième ou
+trentième année suivant la mutation.
+
+8. Lorsque la convention prévue au premier alinéa de l'article 795 A prend fin
+dans les conditions définies par les dispositions types mentionnées au même
+alinéa, l'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel la convention a pris fin.
+
+V. – Le montant dû au titre de l'intérêt de retard est réduit de 50 % en cas
+de dépôt spontané par le contribuable, avant l'expiration du délai prévu pour
+l'exercice par l'administration de son droit de reprise, d'une déclaration
+rectificative à condition, d'une part, que la régularisation ne concerne pas
+une infraction exclusive de bonne foi et, d'autre part, que la déclaration
+soit accompagnée du paiement des droits simples ou, s'agissant des impositions
+recouvrées par voie de rôle, que le paiement soit effectué au plus tard à la
+date limite de paiement portée sur l'avis d'imposition.
+
+A défaut de paiement immédiat des droits simples ou, s'agissant des
+impositions recouvrées par voie de rôle, de paiement effectué au plus tard à
+la date limite de paiement portée sur l'avis d'imposition, le bénéfice de la
+réduction de 50 % de l'intérêt de retard prévu au premier alinéa du présent V
+est conservé en cas d'acceptation par le comptable public d'un plan de
+règlement des droits simples.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053188950
+
+I. – Toute créance de nature fiscale, dont l'établissement ou le recouvrement
+incombe aux administrations fiscales, qui n'a pas été acquittée dans le délai
+légal donne lieu au versement d'un intérêt de retard. A cet intérêt
+s'ajoutent, le cas échéant, les sanctions prévues au présent code.
+
+Le premier alinéa est également applicable à la sortie de biens d'un régime
+fiscal autorisé d'exonération de la taxe sur la valeur ajoutée au sens de
+l'article L. 211-59 du code des impositions sur les biens et services, lorsque
+les conditions de placement et de maintien sous ce régime n'ont pas été
+respectés.
+
+II. – L'intérêt de retard n'est pas dû :
+
+1. Au titre des éléments d'imposition pour lesquels un contribuable fait
+connaître, par une indication expresse portée sur la déclaration ou l'acte, ou
+dans une note annexée, les motifs de droit ou de fait qui le conduisent à ne
+pas les mentionner en totalité ou en partie, ou à leur donner une
+qualification qui entraînerait, si elle était fondée, une taxation atténuée,
+ou fait état de déductions qui sont ultérieurement reconnues injustifiées ;
+
+2. Au titre des éléments d'imposition afférents à une déclaration souscrite
+dans les délais prescrits, lorsque le principe ou les modalités de la
+déclaration de ces éléments se heurtent, soit à une difficulté
+d'interprétation d'une disposition fiscale entrée en vigueur à compter du 1er
+janvier de l'année précédant l'échéance déclarative, soit à une difficulté de
+détermination des incidences fiscales d'une règle comptable, et que les
+conditions suivantes sont remplies :
+
+1° Le contribuable de bonne foi a joint à sa déclaration la copie de la
+demande, déposée avant l'expiration du délai de déclaration, par laquelle il a
+sollicité de l'administration, de manière précise et complète, une prise de
+position sur la question sans obtenir de réponse ;
+
+2° L'administration n'a pas formellement pris position sur la question avant
+l'expiration du délai de déclaration ;
+
+2 bis. Si la cause du rehaussement poursuivi par l'administration est un
+différend sur la valeur locative des biens mentionnés au I de l'article 1496
+et à l'article 1498 et s'il est démontré, d'une part, que le contribuable de
+bonne foi a acquitté l'imposition sur la base du rôle établi par
+l'administration et, d'autre part, que celui-ci ne résultait ni d'un défaut ni
+d'une inexactitude de déclaration ;
+
+3. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés,
+appréciée pour chaque bien, n'excède pas le dixième de la base d'imposition en
+ce qui concerne les droits d'enregistrement ou la taxe de publicité foncière ;
+
+4. Sauf manquement délibéré, lorsque l'insuffisance des chiffres déclarés
+n'excède pas le vingtième de la base d'imposition en ce qui concerne l'impôt
+sur le revenu et l'impôt sur les sociétés.
+
+Sont assimilées à une insuffisance de déclaration lorsqu'elles ne sont pas
+justifiées :
+
+a. (Abrogé) ;
+
+b. les charges ouvrant droit aux réductions d'impôt prévues à l'article 199
+septies ;
+
+c. les dépenses ouvrant droit aux crédits d'impôts prévus aux articles 200
+quater et 200 quater A ;
+
+d. les dépenses de recherche ouvrant droit au crédit d'impôt prévu à l'article
+244 quater B ;
+
+e. Les dépenses de recherche collaborative ouvrant droit au crédit d'impôt
+prévu à l'article 244 quater B bis.
+
+En cas de rectifications apportées aux résultats des sociétés appartenant à
+des groupes mentionnés à l'article 223 A ou à l'article 223 A bis,
+l'insuffisance des chiffres déclarés s'apprécie pour chaque société.
+
+III. – Le taux de l'intérêt de retard est de 0,20 % par mois. Il s'applique
+sur le montant des créances de nature fiscale mises à la charge du
+contribuable ou dont le versement a été différé.
+
+IV. – 1. L'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel l'impôt devait être acquitté jusqu'au dernier
+jour du mois du paiement.
+
+Pour l'application du premier alinéa du présent 1 au cas mentionné au second
+alinéa du I du présent article, la date à laquelle l'impôt devait être
+acquitté est remplacée par celle de l'exigibilité de la taxe sur la valeur
+ajoutée à laquelle est soumise l'opération exonérée
+
+Toutefois, en matière d'impôt sur le revenu et à l'exception de l'impôt
+afférent aux plus-values réalisées sur les biens mentionnés aux articles 150 U
+à 150 UC, le point de départ du calcul de l'intérêt de retard est le 1er
+juillet de l'année suivant celle au titre de laquelle l'imposition est
+établie.
+
+En matière d'impôt sur la fortune immobilière, le point de départ du calcul de
+l'intérêt de retard est le 1er juillet de l'année au titre de laquelle
+l'imposition est établie.
+
+En cas d'imposition établie dans les conditions fixées aux articles 201 à 204,
+le point de départ du calcul de l'intérêt de retard est le premier jour du
+quatrième mois suivant celui de l'expiration du délai de déclaration.
+
+2. L'intérêt de retard cesse d'être décompté lorsque la majoration prévue à
+l'article 1730 est applicable.
+
+3. Lorsqu'il est fait application de l'article 1728, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou du mois au cours duquel la déclaration ou l'acte a été
+déposé.
+
+4. Lorsqu'il est fait application de l'article 1729, le décompte de l'intérêt
+de retard est arrêté au dernier jour du mois de la proposition de
+rectification ou, en cas d'échelonnement des impositions supplémentaires, du
+mois au cours duquel le rôle doit être mis en recouvrement.
+
+5. En cas de retard de paiement d'une créance de nature fiscale devant être
+acquittée auprès d'un comptable des administrations fiscales, l'intérêt de
+retard est calculé à compter du premier jour du mois qui suit la date limite
+de dépôt de la déclaration ou de l'acte comportant reconnaissance par le
+contribuable de sa dette ou, à défaut, la réception de l'avis de mise en
+recouvrement émis par le comptable. Pour toute créance de nature fiscale
+devant être acquittée sans déclaration préalable, l'intérêt est calculé à
+partir du premier jour du mois suivant celui au cours duquel le principal
+aurait dû être acquitté jusqu'au dernier jour du mois du paiement.
+
+6. Lorsqu'il est fait application de l'article L. 188 A du livre des
+procédures fiscales, le décompte de l'intérêt de retard est arrêté au dernier
+jour du mois de la proposition de rectification intervenue dans le délai
+initial de reprise ou, à défaut, au dernier jour de ce délai.
+
+7. En cas de manquement aux engagements pris en application des b du 2° et 7°
+du 2 de l'article 793, l'intérêt de retard est décompté au taux prévu au III
+pour les cinq premières annuités de retard, ce taux étant pour les annuités
+suivantes réduit respectivement d'un cinquième, d'un quart ou d'un tiers selon
+que le manquement est constaté avant l'expiration de la dixième, vingtième ou
+trentième année suivant la mutation.
+
+8. Lorsque la convention prévue au premier alinéa de l'article 795 A prend fin
+dans les conditions définies par les dispositions types mentionnées au même
+alinéa, l'intérêt de retard est calculé à compter du premier jour du mois
+suivant celui au cours duquel la convention a pris fin.
+
+V. – Le montant dû au titre de l'intérêt de retard est réduit de 50 % en cas
+de dépôt spontané par le contribuable, avant l'expiration du délai prévu pour
+l'exercice par l'administration de son droit de reprise, d'une déclaration
+rectificative à condition, d'une part, que la régularisation ne concerne pas
+une infraction exclusive de bonne foi et, d'autre part, que la déclaration
+soit accompagnée du paiement des droits simples ou, s'agissant des impositions
+recouvrées par voie de rôle, que le paiement soit effectué au plus tard à la
+date limite de paiement portée sur l'avis d'imposition.
+
+A défaut de paiement immédiat des droits simples ou, s'agissant des
+impositions recouvrées par voie de rôle, de paiement effectué au plus tard à
+la date limite de paiement portée sur l'avis d'imposition, le bénéfice de la
+réduction de 50 % de l'intérêt de retard prévu au premier alinéa du présent V
+est conservé en cas d'acceptation par le comptable public d'un plan de
+règlement des droits simples.
+
+### Règles
+
+```catala
+champ d'application IntérêtDeRetard:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # IV, 1. « à compter du premier jour du mois suivant celui au cours duquel
+  # l'impôt devait être acquitté jusqu'au dernier jour du mois du paiement »
+  définition début_du_décompte égal à
+    Date.premier_jour_du_mois de date_exigibilité + 1 mois
+
+  définition hors_versions égal à
+    texte sous forme AucunTexte ou début_du_décompte < |2018-01-01|
+
+  définition nombre_de_mois égal à
+    soit n égal à
+      (Date.accès_année de date_arrêt - Date.accès_année de date_exigibilité) * 12
+      + Date.accès_mois de date_arrêt - Date.accès_mois de date_exigibilité
+    dans
+    si hors_versions ou n < 0 alors 0 sinon n
+
+  # II. « L'intérêt de retard n'est pas dû : 1. Au titre des éléments
+  # d'imposition pour lesquels un contribuable fait connaître, par une
+  # indication expresse portée sur la déclaration [...] » ; « 4. Sauf
+  # manquement délibéré, lorsque l'insuffisance des chiffres déclarés
+  # n'excède pas le vingtième de la base d'imposition en ce qui concerne
+  # l'impôt sur le revenu et l'impôt sur les sociétés. »
+  définition exonéré égal à
+    indication_expresse
+    ou (impôt_sur_le_revenu_ou_les_sociétés
+        et non manquement_délibéré
+        et insuffisance > 0 €
+        et insuffisance * 20,0 <= base_imposition)
+
+  # III. « Le taux de l'intérêt de retard est de 0,20 % par mois. »
+  définition taux_mensuel égal à
+    si hors_versions alors 0 % sinon 0,20 %
+
+  définition intérêt_avant_réduction égal à
+    si exonéré alors 0 €
+    sinon montant * (taux_mensuel * (décimal de nombre_de_mois))
+
+  # V. « Le montant dû au titre de l'intérêt de retard est réduit de 50 % en
+  # cas de dépôt spontané [...] d'une déclaration rectificative à condition
+  # [...] que la régularisation ne concerne pas une infraction exclusive de
+  # bonne foi et [...] que la déclaration soit accompagnée du paiement des
+  # droits simples » (à compter du 12 août 2018).
+  définition réduction égal à
+    si (texte sous forme Cgi1727_2018_08_12
+        ou texte sous forme Cgi1727_2022_01_01
+        ou texte sous forme Cgi1727_2025_02_16
+        ou texte sous forme Cgi1727_2027_01_01)
+       et déclaration_rectificative_spontanée
+       et avant_expiration_du_droit_de_reprise
+       et non manquement_délibéré
+       et droits_payés_ou_plan_accepté
+    alors 50 %
+    sinon 0 %
+
+  définition intérêt égal à
+    intérêt_avant_réduction * (1,0 - réduction)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIntérêt:
+  résultat simple contenu IntérêtDeRetard
+  résultat même_mois contenu IntérêtDeRetard
+  résultat expresse contenu IntérêtDeRetard
+  résultat vingtième contenu IntérêtDeRetard
+  résultat vingtième_dépassé contenu IntérêtDeRetard
+  résultat délibéré contenu IntérêtDeRetard
+  résultat spontanée contenu IntérêtDeRetard
+  résultat spontanée_veille contenu IntérêtDeRetard
+  résultat spontanée_délibérée contenu IntérêtDeRetard
+  résultat grand contenu IntérêtDeRetard
+  résultat avant_2018 contenu IntérêtDeRetard
+  résultat début_2018 contenu IntérêtDeRetard
+
+champ d'application TestIntérêt:
+  # Solde d'IS dû le 15 mai 2025, payé le 3 octobre 2025 : juin à octobre,
+  # cinq mois, 1 % de 10 000 €.
+  définition simple égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2025-10-03| -- date_exigibilité: |2025-05-15|
+    -- date_arrêt: |2025-10-03| -- montant: 10 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion simple.début_du_décompte = |2025-06-01|
+  assertion simple.nombre_de_mois = 5
+  assertion simple.intérêt = 100 €
+  # Payé le 31 mai : aucun mois.
+  définition même_mois égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2025-05-31| -- date_exigibilité: |2025-05-15|
+    -- date_arrêt: |2025-05-31| -- montant: 10 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion même_mois.nombre_de_mois = 0
+  assertion même_mois.intérêt = 0 €
+  définition expresse égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2025-10-03| -- date_exigibilité: |2025-05-15|
+    -- date_arrêt: |2025-10-03| -- montant: 10 000 €
+    -- indication_expresse: vrai -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion expresse.exonéré
+  assertion expresse.intérêt = 0 €
+  # Insuffisance de 5 000 € sur une base de 100 000 € : le vingtième, pas au-delà.
+  définition vingtième égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2026-03-01| -- date_exigibilité: |2025-05-15|
+    -- date_arrêt: |2026-03-01| -- montant: 1 250 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 5 000 €
+    -- base_imposition: 100 000 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion vingtième.exonéré
+  assertion vingtième.intérêt = 0 €
+  définition vingtième_dépassé égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2026-03-01| -- date_exigibilité: |2025-05-15|
+    -- date_arrêt: |2026-03-01| -- montant: 1 250,25 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 5 000,01 €
+    -- base_imposition: 100 000 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion non vingtième_dépassé.exonéré
+  # Dix mois (juin 2025 à mars 2026) : 2 % de 1 250,25 € = 25,005 €, arrondi.
+  assertion vingtième_dépassé.nombre_de_mois = 10
+  assertion vingtième_dépassé.intérêt = 25,01 €
+  définition délibéré égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2026-03-01| -- date_exigibilité: |2025-05-15|
+    -- date_arrêt: |2026-03-01| -- montant: 1 250 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: vrai -- insuffisance: 5 000 €
+    -- base_imposition: 100 000 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion non délibéré.exonéré
+  assertion délibéré.intérêt = 25 €
+  # V : réduction de moitié à compter du 12 août 2018.
+  définition spontanée égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2018-08-12| -- date_exigibilité: |2018-02-20|
+    -- date_arrêt: |2018-08-12| -- montant: 1 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: faux
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: vrai
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion spontanée.nombre_de_mois = 6
+  assertion spontanée.intérêt_avant_réduction = 12 €
+  assertion spontanée.réduction = 50 %
+  assertion spontanée.intérêt = 6 €
+  définition spontanée_veille égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2018-08-11| -- date_exigibilité: |2018-02-20|
+    -- date_arrêt: |2018-08-11| -- montant: 1 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: faux
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: vrai
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion spontanée_veille.réduction = 0 %
+  assertion spontanée_veille.intérêt = 12 €
+  définition spontanée_délibérée égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2026-12-01| -- date_exigibilité: |2026-02-20|
+    -- date_arrêt: |2026-12-01| -- montant: 1 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: faux
+    -- manquement_délibéré: vrai -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: vrai
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion spontanée_délibérée.réduction = 0 %
+  assertion spontanée_délibérée.intérêt = 20 €
+  # Au-delà de 2^31 centimes : 30 000 000 € sur douze mois, 2,4 %.
+  définition grand égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2027-01-10| -- date_exigibilité: |2026-01-15|
+    -- date_arrêt: |2027-01-10| -- montant: 30 000 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion grand.nombre_de_mois = 12
+  assertion grand.intérêt = 720 000 €
+  # Exigible en novembre 2017 : le décompte commencerait le 1er décembre 2017.
+  définition avant_2018 égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2018-03-01| -- date_exigibilité: |2017-11-15|
+    -- date_arrêt: |2018-03-01| -- montant: 1 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: faux
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion avant_2018.hors_versions
+  assertion avant_2018.intérêt = 0 €
+  définition début_2018 égal à résultat de IntérêtDeRetard avec {
+    -- date_appréciation: |2018-03-01| -- date_exigibilité: |2017-12-15|
+    -- date_arrêt: |2018-03-01| -- montant: 1 000 €
+    -- indication_expresse: faux -- impôt_sur_le_revenu_ou_les_sociétés: faux
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion non début_2018.hors_versions
+  assertion début_2018.nombre_de_mois = 3
+  assertion début_2018.intérêt = 6 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+  résultat v3 contenu Texte
+  résultat v4 contenu Texte
+  résultat v5 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-08-11| }).texte
+  assertion v1 sous forme Cgi1727_2018_01_01
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2021-12-31| }).texte
+  assertion v2 sous forme Cgi1727_2018_08_12
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-01-01| }).texte
+  assertion v3 sous forme Cgi1727_2022_01_01
+  définition v4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-12-31| }).texte
+  assertion v4 sous forme Cgi1727_2025_02_16
+  définition v5 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2027-01-01| }).texte
+  assertion v5 sous forme Cgi1727_2027_01_01
+```

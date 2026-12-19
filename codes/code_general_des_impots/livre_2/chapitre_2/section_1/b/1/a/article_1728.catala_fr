@@ -1,0 +1,463 @@
+> Module Cgi_1728
+
+## Code général des impôts, article 1728
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 1 : Infractions relatives aux déclarations et actes comportant l'indication d'éléments à retenir pour l'assiette ou la liquidation de l'impôt ; a : Défaut ou retard de déclaration_
+
+**Majoration pour dépôt tardif.** Le champ Majoration donne la majoration du
+défaut de production dans les délais d'une déclaration comportant les
+éléments de l'assiette ou de la liquidation de l'impôt, sur les droits mis à
+la charge du contribuable ou résultant de la déclaration déposée tardivement
+(1) : 10 % sans mise en demeure ou en cas de dépôt dans les trente jours de
+la réception d'une mise en demeure (a), 40 % sans dépôt dans ces trente
+jours (b), 80 % en cas de découverte d'une activité occulte (c) ; et le
+dernier jour du délai de la mise en demeure. Lectures retenues : « dans les
+trente jours suivant la réception » finit le trentième jour après la
+réception ; tant que ce délai court, ou que la déclaration n'est pas encore
+due, la majoration reste celle du a ; la majoration est arrondie au centime.
+Les règles propres aux déclarations de succession (2), à la formalité
+fusionnée (3), à l'impôt sur le revenu (4) et à l'impôt sur la fortune
+immobilière (5) ne sont pas écrites. Le 21 février 2026, la mise en demeure
+n'a plus à être notifiée par pli recommandé. Rédactions en vigueur depuis le
+1er janvier 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1728_2018_01_01
+  -- Cgi1728_2022_09_01
+  -- Cgi1728_2026_01_01
+  -- Cgi1728_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Stade:
+  # Déclaration déposée dans le délai, ou pas encore due.
+  -- DansLeDélai
+  # a : sans mise en demeure, ou dépôt dans les trente jours de la mise en demeure.
+  -- DépôtTardif
+  # b : pas de dépôt dans les trente jours de la mise en demeure.
+  -- AprèsMiseEnDemeure
+  # c : découverte d'une activité occulte.
+  -- ActivitéOcculte
+
+déclaration champ d'application Majoration:
+  # Le jour où la règle est lue (jour du dépôt, ou aujourd'hui).
+  entrée date_appréciation contenu date
+  entrée date_limite contenu date
+  entrée déposée contenu booléen
+  entrée date_dépôt contenu date
+  entrée mise_en_demeure_reçue contenu booléen
+  entrée date_réception_mise_en_demeure contenu date
+  entrée activité_occulte contenu booléen
+  # Droits mis à la charge du contribuable ou résultant de la déclaration.
+  entrée droits contenu argent
+  interne texte contenu Texte
+  résultat stade contenu Stade
+  résultat date_limite_mise_en_demeure contenu date
+  résultat taux contenu décimal
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi1728_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Cgi1728_2022_09_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cgi1728_2026_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1728_2026_02_21
+```
+
+### Version du 2018-01-01 au 2022-09-01 | LEGIARTI000036428656
+
+1. Le défaut de production dans les délais prescrits d'une déclaration ou d'un
+acte comportant l'indication d'éléments à retenir pour l'assiette ou la
+liquidation de l'impôt entraîne l'application, sur le montant des droits mis à
+la charge du contribuable ou résultant de la déclaration ou de l'acte déposé
+tardivement, d'une majoration de :
+
+a. 10 % en l'absence de mise en demeure ou en cas de dépôt de la déclaration
+ou de l'acte dans les trente jours suivant la réception d'une mise en demeure,
+notifiée par pli recommandé, d'avoir à le produire dans ce délai ;
+
+b. 40 % lorsque la déclaration ou l'acte n'a pas été déposé dans les trente
+jours suivant la réception d'une mise en demeure, notifiée par pli recommandé,
+d'avoir à le produire dans ce délai ;
+
+c. 80 % en cas de découverte d'une activité occulte.
+
+2. Pour les déclarations prévues à l'article 800, la majoration de 10 % est
+applicable à partir du premier jour du septième mois suivant celui de
+l'expiration des délais de six mois et de vingt-quatre mois prévus
+respectivement aux articles 641 et 641 bis.
+
+La majoration de 40 % s'applique lorsque cette déclaration n'a pas été déposée
+dans les quatre-vingt-dix jours suivant la réception d'une mise en demeure,
+notifiée par pli recommandé d'avoir, à la produire dans ce délai.
+
+3. En cas de retard dans l'exécution de la formalité fusionnée prévue à
+l'article 647, il n'est pas tenu compte de la période comprise entre le dépôt
+de l'acte refusé et la nouvelle présentation à la formalité si celle-ci
+intervient dans le mois de la notification du refus.
+
+4. Lorsque la déclaration d'ensemble des revenus prévue à l'article 170
+déposée hors délai comporte des éléments provenant d'une ou plusieurs
+déclarations de revenus catégoriels également déposées hors délai et que
+plusieurs majorations de taux différents sont encourues, ces dernières sont
+appliquées à l'impôt sur le revenu réparti proportionnellement aux revenus
+représentatifs de chaque infraction. Toutefois, le taux de la majoration
+encourue au titre de la déclaration d'ensemble des revenus s'applique à la
+totalité de l'impôt lorsqu'il est supérieur à celui applicable au titre des
+autres déclarations.
+
+5. Pour les obligations déclaratives prévues à l'article 982 , la majoration
+de 10 % prévue au a du 1 du présent article est portée à 40 % lorsque le dépôt
+fait suite à la révélation d'avoirs à l'étranger qui n'ont pas fait l'objet
+des obligations déclaratives prévues aux articles 1649 A, 1649 AA et 1649 AB.
+
+### Version du 2022-09-01 au 2026-01-01 | LEGIARTI000045916890
+
+1. Le défaut de production dans les délais prescrits d'une déclaration ou d'un
+acte comportant l'indication d'éléments à retenir pour l'assiette ou la
+liquidation de l'impôt entraîne l'application, sur le montant des droits mis à
+la charge du contribuable ou résultant de la déclaration ou de l'acte déposé
+tardivement, d'une majoration de :
+
+a. 10 % en l'absence de mise en demeure ou en cas de dépôt de la déclaration
+ou de l'acte dans les trente jours suivant la réception d'une mise en demeure,
+notifiée par pli recommandé, d'avoir à le produire dans ce délai ;
+
+b. 40 % lorsque la déclaration ou l'acte n'a pas été déposé dans les trente
+jours suivant la réception d'une mise en demeure, notifiée par pli recommandé,
+d'avoir à le produire dans ce délai ;
+
+c. 80 % en cas de découverte d'une activité occulte ou, s'agissant de la taxe
+d'aménagement prévue à l'article 1635 quater A, en cas de construction ou
+d'aménagement sans autorisation.
+
+2. Pour les déclarations prévues à l'article 800, la majoration de 10 % est
+applicable à partir du premier jour du septième mois suivant celui de
+l'expiration des délais de six mois et de vingt-quatre mois prévus
+respectivement aux articles 641 et 641 bis.
+
+La majoration de 40 % s'applique lorsque cette déclaration n'a pas été déposée
+dans les quatre-vingt-dix jours suivant la réception d'une mise en demeure,
+notifiée par pli recommandé d'avoir, à la produire dans ce délai.
+
+3. En cas de retard dans l'exécution de la formalité fusionnée prévue à
+l'article 647, il n'est pas tenu compte de la période comprise entre le dépôt
+de l'acte refusé et la nouvelle présentation à la formalité si celle-ci
+intervient dans le mois de la notification du refus.
+
+4. Lorsque la déclaration d'ensemble des revenus prévue à l'article 170
+déposée hors délai comporte des éléments provenant d'une ou plusieurs
+déclarations de revenus catégoriels également déposées hors délai et que
+plusieurs majorations de taux différents sont encourues, ces dernières sont
+appliquées à l'impôt sur le revenu réparti proportionnellement aux revenus
+représentatifs de chaque infraction. Toutefois, le taux de la majoration
+encourue au titre de la déclaration d'ensemble des revenus s'applique à la
+totalité de l'impôt lorsqu'il est supérieur à celui applicable au titre des
+autres déclarations.
+
+5. Pour les obligations déclaratives prévues à l'article 982 , la majoration
+de 10 % prévue au a du 1 du présent article est portée à 40 % lorsque le dépôt
+fait suite à la révélation d'avoirs à l'étranger qui n'ont pas fait l'objet
+des obligations déclaratives prévues aux articles 1649 A, 1649 AA et 1649 AB.
+
+### Version du 2026-01-01 au 2026-02-21 | LEGIARTI000053577191
+
+1. Le défaut de production dans les délais prescrits d'une déclaration ou d'un
+acte comportant l'indication d'éléments à retenir pour l'assiette ou la
+liquidation de l'impôt entraîne l'application, sur le montant des droits mis à
+la charge du contribuable ou résultant de la déclaration ou de l'acte déposé
+tardivement, d'une majoration de :
+
+a. 10 % en l'absence de mise en demeure ou en cas de dépôt de la déclaration
+ou de l'acte dans les trente jours suivant la réception d'une mise en demeure,
+notifiée par pli recommandé, d'avoir à le produire dans ce délai ;
+
+b. 40 % lorsque la déclaration ou l'acte n'a pas été déposé dans les trente
+jours suivant la réception d'une mise en demeure, notifiée par pli recommandé,
+d'avoir à le produire dans ce délai ;
+
+c. 80 % en cas de découverte d'une activité occulte ou, s'agissant de la taxe
+d'aménagement prévue à l'article 1635 quater A, en cas de construction,
+d'aménagement ou d'opération de transformation de bâtiments à destination
+autre que d'habitation en bâtiments à destination d'habitation sans
+autorisation.
+
+2. Pour les déclarations prévues à l'article 800, la majoration de 10 % est
+applicable à partir du premier jour du septième mois suivant celui de
+l'expiration des délais de six mois et de vingt-quatre mois prévus
+respectivement aux articles 641 et 641 bis.
+
+La majoration de 40 % s'applique lorsque cette déclaration n'a pas été déposée
+dans les quatre-vingt-dix jours suivant la réception d'une mise en demeure,
+notifiée par pli recommandé d'avoir, à la produire dans ce délai.
+
+3. En cas de retard dans l'exécution de la formalité fusionnée prévue à
+l'article 647, il n'est pas tenu compte de la période comprise entre le dépôt
+de l'acte refusé et la nouvelle présentation à la formalité si celle-ci
+intervient dans le mois de la notification du refus.
+
+4. Lorsque la déclaration d'ensemble des revenus prévue à l'article 170
+déposée hors délai comporte des éléments provenant d'une ou plusieurs
+déclarations de revenus catégoriels également déposées hors délai et que
+plusieurs majorations de taux différents sont encourues, ces dernières sont
+appliquées à l'impôt sur le revenu réparti proportionnellement aux revenus
+représentatifs de chaque infraction. Toutefois, le taux de la majoration
+encourue au titre de la déclaration d'ensemble des revenus s'applique à la
+totalité de l'impôt lorsqu'il est supérieur à celui applicable au titre des
+autres déclarations.
+
+5. Pour les obligations déclaratives prévues à l'article 982 , la majoration
+de 10 % prévue au a du 1 du présent article est portée à 40 % lorsque le dépôt
+fait suite à la révélation d'avoirs à l'étranger qui n'ont pas fait l'objet
+des obligations déclaratives prévues aux articles 1649 A, 1649 AA et 1649 AB.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053546784
+
+1. Le défaut de production dans les délais prescrits d'une déclaration ou d'un
+acte comportant l'indication d'éléments à retenir pour l'assiette ou la
+liquidation de l'impôt entraîne l'application, sur le montant des droits mis à
+la charge du contribuable ou résultant de la déclaration ou de l'acte déposé
+tardivement, d'une majoration de :
+
+a. 10 % en l'absence de mise en demeure ou en cas de dépôt de la déclaration
+ou de l'acte dans les trente jours suivant la réception d'une mise en demeure
+d'avoir à le produire dans ce délai ;
+
+b. 40 % lorsque la déclaration ou l'acte n'a pas été déposé dans les trente
+jours suivant la réception d'une mise en demeure d'avoir à le produire dans ce
+délai ;
+
+c. 80 % en cas de découverte d'une activité occulte ou, s'agissant de la taxe
+d'aménagement prévue à l'article 1635 quater A, en cas de construction,
+d'aménagement ou d'opération de transformation de bâtiments à destination
+autre que d'habitation en bâtiments à destination d'habitation sans
+autorisation.
+
+2. Pour les déclarations prévues à l'article 800, la majoration de 10 % est
+applicable à partir du premier jour du septième mois suivant celui de
+l'expiration des délais de six mois et de vingt-quatre mois prévus
+respectivement aux articles 641 et 641 bis.
+
+La majoration de 40 % s'applique lorsque cette déclaration n'a pas été déposée
+dans les quatre-vingt-dix jours suivant la réception d'une mise en demeure
+d'avoir à la produire dans ce délai.
+
+3. En cas de retard dans l'exécution de la formalité fusionnée prévue à
+l'article 647, il n'est pas tenu compte de la période comprise entre le dépôt
+de l'acte refusé et la nouvelle présentation à la formalité si celle-ci
+intervient dans le mois de la notification du refus.
+
+4. Lorsque la déclaration d'ensemble des revenus prévue à l'article 170
+déposée hors délai comporte des éléments provenant d'une ou plusieurs
+déclarations de revenus catégoriels également déposées hors délai et que
+plusieurs majorations de taux différents sont encourues, ces dernières sont
+appliquées à l'impôt sur le revenu réparti proportionnellement aux revenus
+représentatifs de chaque infraction. Toutefois, le taux de la majoration
+encourue au titre de la déclaration d'ensemble des revenus s'applique à la
+totalité de l'impôt lorsqu'il est supérieur à celui applicable au titre des
+autres déclarations.
+
+5. Pour les obligations déclaratives prévues à l'article 982, la majoration de
+10 % prévue au a du 1 du présent article est portée à 40 % lorsque le dépôt
+fait suite à la révélation d'avoirs à l'étranger qui n'ont pas fait l'objet
+des obligations déclaratives prévues aux articles 1649 A, 1649 AA et 1649 AB.
+
+### Règles
+
+```catala
+champ d'application Majoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition date_limite_mise_en_demeure égal à
+    date_réception_mise_en_demeure + 30 jour
+
+  définition stade égal à
+    soit tardive égal à
+      si déposée alors date_dépôt > date_limite
+      sinon date_appréciation > date_limite
+    dans
+    soit hors_délai_de_la_mise_en_demeure égal à
+      mise_en_demeure_reçue
+      et (si déposée alors date_dépôt > date_limite_mise_en_demeure
+          sinon date_appréciation > date_limite_mise_en_demeure)
+    dans
+    si texte sous forme AucunTexte ou non tardive alors DansLeDélai
+    sinon si activité_occulte alors ActivitéOcculte
+    sinon si hors_délai_de_la_mise_en_demeure alors AprèsMiseEnDemeure
+    sinon DépôtTardif
+
+  # « a. 10 % en l'absence de mise en demeure ou en cas de dépôt de la
+  # déclaration ou de l'acte dans les trente jours suivant la réception d'une
+  # mise en demeure [...] ; b. 40 % lorsque la déclaration ou l'acte n'a pas
+  # été déposé dans les trente jours suivant la réception d'une mise en
+  # demeure [...] ; c. 80 % en cas de découverte d'une activité occulte »
+  définition taux égal à
+    selon stade sous forme
+    -- DansLeDélai: 0 %
+    -- DépôtTardif: 10 %
+    -- AprèsMiseEnDemeure: 40 %
+    -- ActivitéOcculte: 80 %
+
+  définition majoration égal à droits * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat à_temps contenu Majoration
+  résultat pas_encore contenu Majoration
+  résultat tardive contenu Majoration
+  résultat dans_les_trente contenu Majoration
+  résultat trente_et_un contenu Majoration
+  résultat non_déposée contenu Majoration
+  résultat délai_en_cours contenu Majoration
+  résultat occulte contenu Majoration
+  résultat grand contenu Majoration
+  résultat v2018 contenu Majoration
+
+champ d'application TestMajoration:
+  définition à_temps égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-05-20| -- date_limite: |2026-05-20|
+    -- déposée: vrai -- date_dépôt: |2026-05-20|
+    -- mise_en_demeure_reçue: faux -- date_réception_mise_en_demeure: |2026-05-20|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion à_temps.stade sous forme DansLeDélai
+  assertion à_temps.majoration = 0 €
+  définition pas_encore égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-05-01| -- date_limite: |2026-05-20|
+    -- déposée: faux -- date_dépôt: |2026-05-01|
+    -- mise_en_demeure_reçue: faux -- date_réception_mise_en_demeure: |2026-05-01|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion pas_encore.stade sous forme DansLeDélai
+  définition tardive égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-05-21| -- date_limite: |2026-05-20|
+    -- déposée: vrai -- date_dépôt: |2026-05-21|
+    -- mise_en_demeure_reçue: faux -- date_réception_mise_en_demeure: |2026-05-21|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion tardive.stade sous forme DépôtTardif
+  assertion tardive.majoration = 1 000 €
+  # Mise en demeure reçue le 1er juillet : délai jusqu'au 31 juillet.
+  définition dans_les_trente égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-07-31| -- date_limite: |2026-05-20|
+    -- déposée: vrai -- date_dépôt: |2026-07-31|
+    -- mise_en_demeure_reçue: vrai -- date_réception_mise_en_demeure: |2026-07-01|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion dans_les_trente.date_limite_mise_en_demeure = |2026-07-31|
+  assertion dans_les_trente.stade sous forme DépôtTardif
+  assertion dans_les_trente.majoration = 1 000 €
+  définition trente_et_un égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-08-01| -- date_limite: |2026-05-20|
+    -- déposée: vrai -- date_dépôt: |2026-08-01|
+    -- mise_en_demeure_reçue: vrai -- date_réception_mise_en_demeure: |2026-07-01|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion trente_et_un.stade sous forme AprèsMiseEnDemeure
+  assertion trente_et_un.majoration = 4 000 €
+  définition non_déposée égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-09-01| -- date_limite: |2026-05-20|
+    -- déposée: faux -- date_dépôt: |2026-09-01|
+    -- mise_en_demeure_reçue: vrai -- date_réception_mise_en_demeure: |2026-07-01|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion non_déposée.stade sous forme AprèsMiseEnDemeure
+  définition délai_en_cours égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-07-15| -- date_limite: |2026-05-20|
+    -- déposée: faux -- date_dépôt: |2026-07-15|
+    -- mise_en_demeure_reçue: vrai -- date_réception_mise_en_demeure: |2026-07-01|
+    -- activité_occulte: faux -- droits: 10 000 € }
+  assertion délai_en_cours.stade sous forme DépôtTardif
+  définition occulte égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-09-01| -- date_limite: |2025-05-20|
+    -- déposée: faux -- date_dépôt: |2026-09-01|
+    -- mise_en_demeure_reçue: faux -- date_réception_mise_en_demeure: |2026-09-01|
+    -- activité_occulte: vrai -- droits: 10 000 € }
+  assertion occulte.stade sous forme ActivitéOcculte
+  assertion occulte.majoration = 8 000 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Majoration avec {
+    -- date_appréciation: |2026-08-01| -- date_limite: |2026-05-20|
+    -- déposée: vrai -- date_dépôt: |2026-08-01|
+    -- mise_en_demeure_reçue: vrai -- date_réception_mise_en_demeure: |2026-07-01|
+    -- activité_occulte: faux -- droits: 25 000 000,05 € }
+  assertion grand.majoration = 10 000 000,02 €
+  définition v2018 égal à résultat de Majoration avec {
+    -- date_appréciation: |2018-01-01| -- date_limite: |2017-12-20|
+    -- déposée: vrai -- date_dépôt: |2018-01-01|
+    -- mise_en_demeure_reçue: faux -- date_réception_mise_en_demeure: |2018-01-01|
+    -- activité_occulte: faux -- droits: 100 € }
+  assertion v2018.majoration = 10 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+  résultat v3 contenu Texte
+  résultat v3_fin contenu Texte
+  résultat v4 contenu Texte
+  résultat avant contenu Majoration
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-08-31| }).texte
+  assertion v1 sous forme Cgi1728_2018_01_01
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-09-01| }).texte
+  assertion v2 sous forme Cgi1728_2022_09_01
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-01-01| }).texte
+  assertion v3 sous forme Cgi1728_2026_01_01
+  définition v3_fin égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-02-20| }).texte
+  assertion v3_fin sous forme Cgi1728_2026_01_01
+  définition v4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-02-21| }).texte
+  assertion v4 sous forme Cgi1728_2026_02_21
+  définition avant égal à résultat de Majoration avec {
+    -- date_appréciation: |2017-12-31| -- date_limite: |2017-12-20|
+    -- déposée: vrai -- date_dépôt: |2017-12-31|
+    -- mise_en_demeure_reçue: faux -- date_réception_mise_en_demeure: |2017-12-31|
+    -- activité_occulte: faux -- droits: 100 € }
+  assertion avant.majoration = 0 €
+```

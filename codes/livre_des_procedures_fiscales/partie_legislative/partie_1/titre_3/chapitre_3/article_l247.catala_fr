@@ -1,0 +1,531 @@
+> Module Lpf_l247
+
+## Livre des procédures fiscales, article L247
+
+_Partie législative ; Première partie : Partie législative ; Titre III : Le contentieux de l'impôt ; Chapitre III : Les remises et transactions à titre gracieux_
+
+**Remise gracieuse et transaction.** Le champ Remise dit ce que
+l'administration peut accorder sur la demande du contribuable pour un
+élément de sa dette : remise totale ou partielle d'impôts directs
+régulièrement établis en cas d'impossibilité de payer par suite de gêne ou
+d'indigence (1°) ; remise d'amendes ou de majorations lorsque ces pénalités
+et les impositions auxquelles elles s'ajoutent sont définitives (2°) ;
+remise des frais de poursuites et des intérêts moratoires (2° bis) ;
+transaction atténuant amendes et majorations lorsqu'elles ne sont pas
+définitives (3°) ; les 2° et 3° valent pour l'intérêt de retard de l'article
+1727 du code général des impôts. Aucune remise des droits d'enregistrement,
+de la taxe sur le chiffre d'affaires et des taxes assimilées (taxes sur les
+biens et services à compter de 2027) ; pas de transaction en cas de
+manœuvres dilatoires, ni, jusqu'au 24 octobre 2018, lorsque l'administration
+envisage l'action publique. Lecture retenue : l'impôt sur les sociétés et la
+cotisation foncière des entreprises sont des impôts directs. La dérogation
+pour les rappels de taxe sur la valeur ajoutée d'un établissement stable
+d'une entreprise étrangère et la décharge des personnes tenues au paiement
+de l'impôt d'un tiers ne sont pas écrites. Rédactions en vigueur depuis le
+30 mai 2014 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl247_2014_05_30
+  -- Lpfl247_2018_10_25
+  -- Lpfl247_2018_12_31
+  -- Lpfl247_2022_01_01
+  -- Lpfl247_2024_06_02
+  -- Lpfl247_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Élément:
+  # Impôt direct (impôt sur les sociétés, CFE...).
+  -- ImpôtDirect
+  # Droits d'enregistrement, taxe sur le chiffre d'affaires, contributions
+  # indirectes et taxes assimilées (taxes sur les biens et services en 2027).
+  -- ImpôtSansRemise
+  -- AmendeOuMajoration
+  # Intérêt de retard de l'article 1727 du code général des impôts.
+  -- IntérêtDeRetard
+  # Frais de poursuites et intérêts moratoires (2° bis).
+  -- FraisDePoursuites
+
+déclaration champ d'application Remise:
+  entrée date_appréciation contenu date
+  entrée élément contenu Élément
+  # Les pénalités et les impositions auxquelles elles s'ajoutent sont
+  # définitives.
+  entrée définitives contenu booléen
+  # 1° : impossibilité de payer par suite de gêne ou d'indigence.
+  entrée gêne_ou_indigence contenu booléen
+  entrée manœuvres_dilatoires contenu booléen
+  # Jusqu'au 24 octobre 2018 : l'administration envisage de mettre en
+  # mouvement l'action publique.
+  entrée action_publique_envisagée contenu booléen
+  interne texte contenu Texte
+  résultat remise_gracieuse_possible contenu booléen
+  résultat transaction_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-05-30|
+  conséquence égal à Lpfl247_2014_05_30
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-10-25|
+  conséquence égal à Lpfl247_2018_10_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Lpfl247_2018_12_31
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Lpfl247_2022_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Lpfl247_2024_06_02
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Lpfl247_2027_01_01
+```
+
+### Version du 2014-05-30 au 2018-10-25 | LEGIARTI000029012242
+
+L'administration peut accorder sur la demande du contribuable ;
+
+1° Des remises totales ou partielles d'impôts directs régulièrement établis
+lorsque le contribuable est dans l'impossibilité de payer par suite de gêne ou
+d'indigence ;
+
+2° Des remises totales ou partielles d'amendes fiscales ou de majorations
+d'impôts lorsque ces pénalités et, le cas échéant, les impositions auxquelles
+elles s'ajoutent sont définitives ;
+
+2° bis Des remises totales ou partielles des frais de poursuites mentionnés à
+l'article 1912 du code général des impôts et des intérêts moratoires prévus à
+l'article L. 209 du présent livre ;
+
+3° Par voie de transaction, une atténuation d'amendes fiscales ou de
+majorations d'impôts lorsque ces pénalités et, le cas échéant, les impositions
+auxquelles elles s'ajoutent ne sont pas définitives.
+
+Les dispositions des 2° et 3° sont le cas échéant applicables s'agissant des
+sommes dues au titre de l'intérêt de retard visé à l'article 1727 du code
+général des impôts.
+
+L'administration peut également décharger de leur responsabilité les personnes
+tenues au paiement d'impositions dues par un tiers.
+
+Aucune autorité publique ne peut accorder de remise totale ou partielle de
+droits d'enregistrement, de taxe de publicité foncière, de droits de timbre,
+de taxes sur le chiffre d'affaires, de contributions indirectes et de taxes
+assimilées à ces droits, taxes et contributions.
+
+L'administration ne peut transiger :
+
+1°) Lorsqu'elle envisage de mettre en mouvement l'action publique pour les
+infractions mentionnées au code général des impôts ;
+
+2°) Lorsque le contribuable met en œuvre des manœuvres dilatoires visant à
+nuire au bon déroulement du contrôle.
+
+### Version du 2018-10-25 au 2018-12-31 | LEGIARTI000037526861
+
+L'administration peut accorder sur la demande du contribuable ;
+
+1° Des remises totales ou partielles d'impôts directs régulièrement établis
+lorsque le contribuable est dans l'impossibilité de payer par suite de gêne ou
+d'indigence ;
+
+2° Des remises totales ou partielles d'amendes fiscales ou de majorations
+d'impôts lorsque ces pénalités et, le cas échéant, les impositions auxquelles
+elles s'ajoutent sont définitives ;
+
+2° bis Des remises totales ou partielles des frais de poursuites mentionnés à
+l'article 1912 du code général des impôts et des intérêts moratoires prévus à
+l'article L. 209 du présent livre ;
+
+3° Par voie de transaction, une atténuation d'amendes fiscales ou de
+majorations d'impôts lorsque ces pénalités et, le cas échéant, les impositions
+auxquelles elles s'ajoutent ne sont pas définitives.
+
+Les dispositions des 2° et 3° sont le cas échéant applicables s'agissant des
+sommes dues au titre de l'intérêt de retard visé à l'article 1727 du code
+général des impôts.
+
+L'administration peut également décharger de leur responsabilité les personnes
+tenues au paiement d'impositions dues par un tiers.
+
+Aucune autorité publique ne peut accorder de remise totale ou partielle de
+droits d'enregistrement, de taxe de publicité foncière, de droits de timbre,
+de taxes sur le chiffre d'affaires, de contributions indirectes et de taxes
+assimilées à ces droits, taxes et contributions.
+
+L'administration ne peut transiger lorsque le contribuable met en œuvre des
+manœuvres dilatoires visant à nuire au bon déroulement du contrôle.
+
+### Version du 2018-12-31 au 2022-01-01 | LEGIARTI000037988586
+
+L'administration peut accorder sur la demande du contribuable ;
+
+1° Des remises totales ou partielles d'impôts directs régulièrement établis
+lorsque le contribuable est dans l'impossibilité de payer par suite de gêne ou
+d'indigence ;
+
+2° Des remises totales ou partielles d'amendes fiscales ou de majorations
+d'impôts lorsque ces pénalités et, le cas échéant, les impositions auxquelles
+elles s'ajoutent sont définitives ;
+
+2° bis Des remises totales ou partielles des frais de poursuites mentionnés à
+l'article 1912 du code général des impôts et des intérêts moratoires prévus à
+l'article L. 209 du présent livre ;
+
+3° Par voie de transaction, une atténuation d'amendes fiscales ou de
+majorations d'impôts lorsque ces pénalités et, le cas échéant, les impositions
+auxquelles elles s'ajoutent ne sont pas définitives.
+
+Les dispositions des 2° et 3° sont le cas échéant applicables s'agissant des
+sommes dues au titre de l'intérêt de retard visé à l'article 1727 du code
+général des impôts.
+
+L'administration peut également décharger de leur responsabilité les personnes
+tenues au paiement d'impositions dues par un tiers.
+
+Aucune autorité publique ne peut accorder de remise totale ou partielle de
+droits d'enregistrement, d'impôt sur la fortune immobilière, de taxe de
+publicité foncière, de droits de timbre, de taxes sur le chiffre d'affaires,
+de contributions indirectes et de taxes assimilées à ces droits, taxes et
+contributions. Par dérogation, l'administration fiscale peut accorder une
+remise totale ou partielle des rappels de taxe sur la valeur ajoutée résultant
+de la caractérisation d'un établissement stable en France d'une entreprise
+étrangère, sous réserve que le montant de la taxe sur la valeur ajoutée
+rappelé ait été acquitté au titre des mêmes opérations par le preneur des
+biens et services fournis et n'ait pas été contesté par celui-ci dans le délai
+imparti pour l'introduction d'un recours contentieux.
+
+L'administration ne peut transiger lorsque le contribuable met en œuvre des
+manœuvres dilatoires visant à nuire au bon déroulement du contrôle.
+
+### Version du 2022-01-01 au 2024-06-02 | LEGIARTI000044874424
+
+L'administration peut accorder sur la demande du contribuable ;
+
+1° Des remises totales ou partielles d'impôts directs régulièrement établis
+lorsque le contribuable est dans l'impossibilité de payer par suite de gêne ou
+d'indigence ;
+
+2° Des remises totales ou partielles d'amendes fiscales ou de majorations
+d'impôts lorsque ces pénalités et, le cas échéant, les impositions auxquelles
+elles s'ajoutent sont définitives ;
+
+2° bis Des remises totales ou partielles des frais de poursuites mentionnés à
+l'article 1912 du code général des impôts et des intérêts moratoires prévus à
+l'article L. 209 du présent livre ;
+
+3° Par voie de transaction, une atténuation d'amendes fiscales ou de
+majorations d'impôts lorsque ces pénalités et, le cas échéant, les impositions
+auxquelles elles s'ajoutent ne sont pas définitives.
+
+Les dispositions des 2° et 3° sont le cas échéant applicables s'agissant des
+sommes dues au titre de l'intérêt de retard visé à l'article 1727 du code
+général des impôts.
+
+L'administration peut également décharger de leur responsabilité les personnes
+tenues au paiement d'impositions dues par un tiers.
+
+Aucune autorité publique ne peut accorder de remise totale ou partielle de
+droits d'enregistrement, d'impôt sur la fortune immobilière, de taxe de
+publicité foncière, de droits de timbre, de taxes sur le chiffre d'affaires,
+de contributions indirectes, des taxes mentionnées aux articles L. 256 B à L.
+256 D et de taxes assimilées à ces droits, taxes et contributions. Par
+dérogation, l'administration fiscale peut accorder une remise totale ou
+partielle des rappels de taxe sur la valeur ajoutée résultant de la
+caractérisation d'un établissement stable en France d'une entreprise
+étrangère, sous réserve que le montant de la taxe sur la valeur ajoutée
+rappelé ait été acquitté au titre des mêmes opérations par le preneur des
+biens et services fournis et n'ait pas été contesté par celui-ci dans le délai
+imparti pour l'introduction d'un recours contentieux.
+
+L'administration ne peut transiger lorsque le contribuable met en œuvre des
+manœuvres dilatoires visant à nuire au bon déroulement du contrôle.
+
+### Version du 2024-06-02 au 2027-01-01 | LEGIARTI000049633806
+
+L'administration peut accorder sur la demande du contribuable ;
+
+1° Des remises totales ou partielles d'impôts directs régulièrement établis
+lorsque le contribuable est dans l'impossibilité de payer par suite de gêne ou
+d'indigence ;
+
+2° Des remises totales ou partielles d'amendes fiscales ou de majorations
+d'impôts lorsque ces pénalités et, le cas échéant, les impositions auxquelles
+elles s'ajoutent sont définitives ;
+
+2° bis Des remises totales ou partielles des frais de poursuites mentionnés à
+l'article 1912 du code général des impôts et des intérêts moratoires prévus à
+l'article L. 209 du présent livre ;
+
+3° Par voie de transaction, une atténuation d'amendes fiscales ou de
+majorations d'impôts lorsque ces pénalités et, le cas échéant, les impositions
+auxquelles elles s'ajoutent ne sont pas définitives.
+
+Les dispositions des 2° et 3° sont le cas échéant applicables s'agissant des
+sommes dues au titre de l'intérêt de retard visé à l'article 1727 du code
+général des impôts.
+
+L'administration peut également décharger de leur responsabilité les personnes
+tenues au paiement d'impositions dues par un tiers. Peut être considérée comme
+une personne tenue au paiement d'impositions dues par un tiers la personne
+remplissant les conditions fixées aux 1 et 3 du II de l'article 1691 bis du
+même code.
+
+Aucune autorité publique ne peut accorder de remise totale ou partielle de
+droits d'enregistrement, d'impôt sur la fortune immobilière, de taxe de
+publicité foncière, de droits de timbre, de taxes sur le chiffre d'affaires,
+de contributions indirectes, des taxes mentionnées aux articles L. 256 B à L.
+256 D et de taxes assimilées à ces droits, taxes et contributions. Par
+dérogation, l'administration fiscale peut accorder une remise totale ou
+partielle des rappels de taxe sur la valeur ajoutée résultant de la
+caractérisation d'un établissement stable en France d'une entreprise
+étrangère, sous réserve que le montant de la taxe sur la valeur ajoutée
+rappelé ait été acquitté au titre des mêmes opérations par le preneur des
+biens et services fournis et n'ait pas été contesté par celui-ci dans le délai
+imparti pour l'introduction d'un recours contentieux.
+
+L'administration ne peut transiger lorsque le contribuable met en œuvre des
+manœuvres dilatoires visant à nuire au bon déroulement du contrôle.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053189729
+
+L'administration peut accorder sur la demande du contribuable ;
+
+1° Des remises totales ou partielles d'impôts directs régulièrement établis
+lorsque le contribuable est dans l'impossibilité de payer par suite de gêne ou
+d'indigence ;
+
+2° Des remises totales ou partielles d'amendes fiscales ou de majorations
+d'impôts lorsque ces pénalités et, le cas échéant, les impositions auxquelles
+elles s'ajoutent sont définitives ;
+
+2° bis Des remises totales ou partielles des frais de poursuites mentionnés à
+l'article 1912 du code général des impôts et des intérêts moratoires prévus à
+l'article L. 209 du présent livre ;
+
+3° Par voie de transaction, une atténuation d'amendes fiscales ou de
+majorations d'impôts lorsque ces pénalités et, le cas échéant, les impositions
+auxquelles elles s'ajoutent ne sont pas définitives.
+
+Les dispositions des 2° et 3° sont le cas échéant applicables s'agissant des
+sommes dues au titre de l'intérêt de retard visé à l'article 1727 du code
+général des impôts.
+
+L'administration peut également décharger de leur responsabilité les personnes
+tenues au paiement d'impositions dues par un tiers. Peut être considérée comme
+une personne tenue au paiement d'impositions dues par un tiers la personne
+remplissant les conditions fixées aux 1 et 3 du II de l'article 1691 bis du
+même code.
+
+Aucune autorité publique ne peut accorder de remise totale ou partielle de
+taxes sur les biens et services ou de taxes relevant du second alinéa de
+l'article L. 199. Par dérogation, l'administration fiscale peut accorder une
+remise totale ou partielle des rappels de taxe sur la valeur ajoutée résultant
+de la caractérisation d'un établissement stable en France d'une entreprise
+étrangère, sous réserve que le montant de la taxe sur la valeur ajoutée
+rappelé ait été acquitté au titre des mêmes opérations par le preneur des
+biens et services fournis et n'ait pas été contesté par celui-ci dans le délai
+imparti pour l'introduction d'un recours contentieux.
+
+L'administration ne peut transiger lorsque le contribuable met en œuvre des
+manœuvres dilatoires visant à nuire au bon déroulement du contrôle.
+
+### Règles
+
+```catala
+champ d'application Remise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition remise_gracieuse_possible égal à
+    non (texte sous forme AucunTexte)
+    et (selon élément sous forme
+        # 1° « Des remises totales ou partielles d'impôts directs
+        # régulièrement établis lorsque le contribuable est dans
+        # l'impossibilité de payer par suite de gêne ou d'indigence »
+        -- ImpôtDirect: gêne_ou_indigence
+        # « Aucune autorité publique ne peut accorder de remise totale ou
+        # partielle de droits d'enregistrement [...] de taxes sur le chiffre
+        # d'affaires [...] »
+        -- ImpôtSansRemise: faux
+        # 2° « Des remises totales ou partielles d'amendes fiscales ou de
+        # majorations d'impôts lorsque ces pénalités et, le cas échéant, les
+        # impositions auxquelles elles s'ajoutent sont définitives » ; « Les
+        # dispositions des 2° et 3° sont le cas échéant applicables
+        # s'agissant des sommes dues au titre de l'intérêt de retard »
+        -- AmendeOuMajoration: définitives
+        -- IntérêtDeRetard: définitives
+        # 2° bis « Des remises totales ou partielles des frais de poursuites
+        # [...] et des intérêts moratoires »
+        -- FraisDePoursuites: vrai)
+
+  # 3° « Par voie de transaction, une atténuation d'amendes fiscales ou de
+  # majorations d'impôts lorsque ces pénalités et, le cas échéant, les
+  # impositions auxquelles elles s'ajoutent ne sont pas définitives » ;
+  # « L'administration ne peut transiger lorsque le contribuable met en œuvre
+  # des manœuvres dilatoires [...] » (et, jusqu'au 24 octobre 2018,
+  # « Lorsqu'elle envisage de mettre en mouvement l'action publique »).
+  définition transaction_possible égal à
+    non (texte sous forme AucunTexte)
+    et (élément sous forme AmendeOuMajoration
+        ou élément sous forme IntérêtDeRetard)
+    et non définitives
+    et non manœuvres_dilatoires
+    et non (texte sous forme Lpfl247_2014_05_30 et action_publique_envisagée)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-05-29| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRemise:
+  résultat majoration_définitive contenu Remise
+  résultat majoration_en_cours contenu Remise
+  résultat intérêt contenu Remise
+  résultat dilatoire contenu Remise
+  résultat tva contenu Remise
+  résultat is_gêne contenu Remise
+  résultat is_sans_gêne contenu Remise
+  résultat action_2018 contenu Remise
+  résultat action_après contenu Remise
+  résultat frais contenu Remise
+
+champ d'application TestRemise:
+  définition majoration_définitive égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: AmendeOuMajoration
+    -- définitives: vrai -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion majoration_définitive.remise_gracieuse_possible
+  assertion non majoration_définitive.transaction_possible
+  définition majoration_en_cours égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: AmendeOuMajoration
+    -- définitives: faux -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion non majoration_en_cours.remise_gracieuse_possible
+  assertion majoration_en_cours.transaction_possible
+  définition intérêt égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: IntérêtDeRetard
+    -- définitives: faux -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion intérêt.transaction_possible
+  définition dilatoire égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: AmendeOuMajoration
+    -- définitives: faux -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: vrai -- action_publique_envisagée: faux }
+  assertion non dilatoire.transaction_possible
+  définition tva égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: ImpôtSansRemise
+    -- définitives: vrai -- gêne_ou_indigence: vrai
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion non tva.remise_gracieuse_possible
+  définition is_gêne égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: ImpôtDirect
+    -- définitives: vrai -- gêne_ou_indigence: vrai
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion is_gêne.remise_gracieuse_possible
+  définition is_sans_gêne égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: ImpôtDirect
+    -- définitives: vrai -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion non is_sans_gêne.remise_gracieuse_possible
+  définition action_2018 égal à résultat de Remise avec {
+    -- date_appréciation: |2018-10-24| -- élément: AmendeOuMajoration
+    -- définitives: faux -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: vrai }
+  assertion non action_2018.transaction_possible
+  définition action_après égal à résultat de Remise avec {
+    -- date_appréciation: |2018-10-25| -- élément: AmendeOuMajoration
+    -- définitives: faux -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: vrai }
+  assertion action_après.transaction_possible
+  définition frais égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- élément: FraisDePoursuites
+    -- définitives: faux -- gêne_ou_indigence: faux
+    -- manœuvres_dilatoires: faux -- action_publique_envisagée: faux }
+  assertion frais.remise_gracieuse_possible
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+  résultat veille_1 contenu Texte
+  résultat jour_1 contenu Texte
+  résultat veille_2 contenu Texte
+  résultat jour_2 contenu Texte
+  résultat veille_3 contenu Texte
+  résultat jour_3 contenu Texte
+  résultat veille_4 contenu Texte
+  résultat jour_4 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-10-24| }).texte
+  assertion veille_0 sous forme Lpfl247_2014_05_30
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-10-25| }).texte
+  assertion jour_0 sous forme Lpfl247_2018_10_25
+  définition veille_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-12-30| }).texte
+  assertion veille_1 sous forme Lpfl247_2018_10_25
+  définition jour_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-12-31| }).texte
+  assertion jour_1 sous forme Lpfl247_2018_12_31
+  définition veille_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2021-12-31| }).texte
+  assertion veille_2 sous forme Lpfl247_2018_12_31
+  définition jour_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-01-01| }).texte
+  assertion jour_2 sous forme Lpfl247_2022_01_01
+  définition veille_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-06-01| }).texte
+  assertion veille_3 sous forme Lpfl247_2022_01_01
+  définition jour_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-06-02| }).texte
+  assertion jour_3 sous forme Lpfl247_2024_06_02
+  définition veille_4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-12-31| }).texte
+  assertion veille_4 sous forme Lpfl247_2024_06_02
+  définition jour_4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2027-01-01| }).texte
+  assertion jour_4 sous forme Lpfl247_2027_01_01
+```

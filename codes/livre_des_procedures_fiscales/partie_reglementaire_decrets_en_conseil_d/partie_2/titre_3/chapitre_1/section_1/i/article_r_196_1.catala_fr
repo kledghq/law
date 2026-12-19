@@ -1,0 +1,214 @@
+> Module Lpf_r_196_1
+
+## Livre des procédures fiscales, article R*196-1
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Deuxième partie : Partie réglementaire, décrets ; Titre III : Le contentieux de l'impôt ; Chapitre premier : Le contentieux de l'établissement de l'impôt et les dégrèvements d'office ; Section I : Procédure préalable auprès de l'administration ; I : Délais de réclamation_
+
+**Délai de réclamation.** Le champ Délai donne le dernier jour pour présenter
+une réclamation relative aux impôts autres que les impôts directs locaux :
+le 31 décembre de la deuxième année suivant celle de la mise en recouvrement
+du rôle ou de la notification de l'avis de mise en recouvrement (a), du
+versement de l'impôt contesté sans rôle ni avis (b), ou de l'événement qui
+motive la réclamation (c) ; et, jusqu'au 29 juillet 2026, le 31 décembre de
+l'année suivant celle de la réception d'un nouvel avis réparant des erreurs
+d'expédition, des retenues à la source contestées, ou de la connaissance
+certaine de cotisations directes établies à tort ou en double. Le 30 juillet
+2026, ces trois cas sortent de l'article : il ne donne plus de délai pour
+eux. Lecture retenue : la réclamation des impôts directs locaux (CFE), qui
+relève d'un autre article, n'est pas couverte. Rédactions en vigueur depuis
+le 21 juillet 2013 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfr1961_2013_07_21
+  -- Lpfr1961_2026_07_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Point:
+  # a : mise en recouvrement du rôle ou notification de l'avis de mise en
+  # recouvrement.
+  -- MiseEnRecouvrement
+  # b : versement de l'impôt contesté (sans rôle ni avis).
+  -- Versement
+  # c : réalisation de l'événement qui motive la réclamation.
+  -- Événement
+  # Jusqu'au 29 juillet 2026 : nouvel avis réparant les erreurs d'expédition.
+  -- NouvelAvis
+  # Jusqu'au 29 juillet 2026 : retenues à la source et prélèvements opérés.
+  -- RetenueÀLaSource
+  # Jusqu'au 29 juillet 2026 : connaissance de cotisations établies à tort.
+  -- CotisationÀTort
+
+déclaration champ d'application Délai:
+  entrée date_appréciation contenu date
+  entrée point_de_départ contenu Point
+  entrée date_point_de_départ contenu date
+  entrée impôt_direct_local contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2013-07-21|
+  conséquence égal à Lpfr1961_2013_07_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-07-30|
+  conséquence égal à Lpfr1961_2026_07_30
+```
+
+### Version du 2013-07-21 au 2026-07-30 | LEGIARTI000027734505
+
+Pour être recevables, les réclamations relatives aux impôts autres que les
+impôts directs locaux et les taxes annexes à ces impôts, doivent être
+présentées à l'administration au plus tard le 31 décembre de la deuxième année
+suivant celle, selon le cas :
+
+a) De la mise en recouvrement du rôle ou de la notification d'un avis de mise
+en recouvrement ;
+
+b) Du versement de l'impôt contesté lorsque cet impôt n'a pas donné lieu à
+l'établissement d'un rôle ou à la notification d'un avis de mise en
+recouvrement ;
+
+c) De la réalisation de l'événement qui motive la réclamation. Ne constitue
+pas un tel événement une décision juridictionnelle ou un avis mentionné aux
+troisième et cinquième alinéas de l'article L. 190.
+
+Toutefois, dans les cas suivants, les réclamations doivent être présentées au
+plus tard le 31 décembre de l'année suivant celle, selon le cas :
+
+a) De la réception par le contribuable d'un nouvel avis d'imposition réparant
+les erreurs d'expédition que contenait celui adressé précédemment ;
+
+b) Au cours de laquelle les retenues à la source et les prélèvements ont été
+opérés s'il s'agit de contestations relatives à l'application de ces retenues
+;
+
+c) Au cours de laquelle le contribuable a eu connaissance certaine de
+cotisations d'impôts directs établies à tort ou faisant double emploi.
+
+### Version à compter du 2026-07-30 | LEGIARTI000054553358
+
+Pour être recevables, les réclamations relatives aux impôts autres que les
+impôts directs locaux et les taxes annexes à ces impôts, doivent être
+présentées à l'administration au plus tard le 31 décembre de la deuxième année
+suivant celle, selon le cas :
+
+a) De la mise en recouvrement du rôle ou de la notification d'un avis de mise
+en recouvrement ;
+
+b) Du versement de l'impôt contesté lorsque cet impôt n'a pas donné lieu à
+l'établissement d'un rôle ou à la notification d'un avis de mise en
+recouvrement ;
+
+c) De la réalisation de l'événement qui motive la réclamation. Ne constitue
+pas un tel événement une décision juridictionnelle ou un avis mentionné aux
+troisième et cinquième alinéas de l'article L. 190.
+
+### Règles
+
+```catala
+champ d'application Délai:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à
+    non (texte sous forme AucunTexte)
+    et non impôt_direct_local
+    et (selon point_de_départ sous forme
+        -- MiseEnRecouvrement: vrai
+        -- Versement: vrai
+        -- Événement: vrai
+        -- n'importe quel: texte sous forme Lpfr1961_2013_07_21)
+
+  # « au plus tard le 31 décembre de la deuxième année suivant celle » (a, b,
+  # c) ; « au plus tard le 31 décembre de l'année suivant celle » (cas du
+  # second alinéa, jusqu'au 29 juillet 2026).
+  définition dernier_jour égal à
+    soit année égal à Date.accès_année de date_point_de_départ dans
+    selon point_de_départ sous forme
+    -- MiseEnRecouvrement: Date.depuis_année_mois_jour de (année + 2), 12, 31
+    -- Versement: Date.depuis_année_mois_jour de (année + 2), 12, 31
+    -- Événement: Date.depuis_année_mois_jour de (année + 2), 12, 31
+    -- n'importe quel: Date.depuis_année_mois_jour de (année + 1), 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-07-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélai:
+  résultat avis contenu Délai
+  résultat versement contenu Délai
+  résultat retenue contenu Délai
+  résultat retenue_2026 contenu Délai
+  résultat local contenu Délai
+
+champ d'application TestDélai:
+  définition avis égal à résultat de Délai avec {
+    -- date_appréciation: |2026-12-19| -- point_de_départ: MiseEnRecouvrement
+    -- date_point_de_départ: |2026-03-10| -- impôt_direct_local: faux }
+  assertion avis.concerné
+  assertion avis.dernier_jour = |2028-12-31|
+  définition versement égal à résultat de Délai avec {
+    -- date_appréciation: |2026-12-19| -- point_de_départ: Versement
+    -- date_point_de_départ: |2025-05-15| -- impôt_direct_local: faux }
+  assertion versement.dernier_jour = |2027-12-31|
+  définition retenue égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-29| -- point_de_départ: RetenueÀLaSource
+    -- date_point_de_départ: |2025-05-15| -- impôt_direct_local: faux }
+  assertion retenue.concerné
+  assertion retenue.dernier_jour = |2026-12-31|
+  définition retenue_2026 égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-30| -- point_de_départ: RetenueÀLaSource
+    -- date_point_de_départ: |2025-05-15| -- impôt_direct_local: faux }
+  assertion non retenue_2026.concerné
+  définition local égal à résultat de Délai avec {
+    -- date_appréciation: |2026-12-19| -- point_de_départ: MiseEnRecouvrement
+    -- date_point_de_départ: |2026-03-10| -- impôt_direct_local: vrai }
+  assertion non local.concerné
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-07-29| }).texte
+  assertion veille_0 sous forme Lpfr1961_2013_07_21
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-07-30| }).texte
+  assertion jour_0 sous forme Lpfr1961_2026_07_30
+```

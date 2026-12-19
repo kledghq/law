@@ -1,0 +1,194 @@
+> Module Securite_sociale_r243_16
+
+## Code de la sécurité sociale, article R243-16
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
+
+**Majorations de retard des cotisations (à compter de 2020).** Le champ
+MajorationDeRetard donne, pour les cotisations et contributions recouvrées
+par les URSSAF (organismes des articles L. 213-1 et L. 752-4) non versées
+aux dates limites d'exigibilité, la majoration de retard de 5 % (I) et la
+majoration complémentaire de 0,2 % par mois ou fraction de mois écoulé à
+compter de la date d'exigibilité (II). Lectures retenues : un mois est
+compté dès qu'une fraction en est écoulée après la date d'exigibilité, de
+quantième à quantième (le mois écoulé finit le même quantième du mois
+suivant, ou au dernier jour d'un mois plus court) ; les deux majorations
+sont arrondies au centime chacune. Jusqu'au 31 décembre 2019, l'article
+renvoie au III de l'article R. 133-14 pour les manquements déclaratifs ; la
+majoration de retard est alors à l'article R. 243-18. Rédactions en vigueur
+depuis le 24 novembre 2016 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer24316_2016_11_24
+  -- Securitesocialer24316_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application MajorationDeRetard:
+  entrée date_appréciation contenu date
+  entrée date_exigibilité contenu date
+  entrée date_paiement contenu date
+  entrée cotisations contenu argent
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat taux_initial contenu décimal
+  résultat taux_mensuel contenu décimal
+  résultat nombre_de_mois contenu entier
+  résultat majoration_initiale contenu argent
+  résultat majoration_complémentaire contenu argent
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-11-24|
+  conséquence égal à Securitesocialer24316_2016_11_24
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialer24316_2020_01_01
+```
+
+### Version du 2016-11-24 au 2020-01-01 | LEGIARTI000033476822
+
+Les manquements aux obligations de déclaration mentionnées à l'article R.
+243-13 sont sanctionnés dans les conditions prévues au III de l'article R.
+133-14.
+
+### Version à compter du 2020-01-01 | LEGIARTI000039222580
+
+I.-Il est appliqué une majoration de retard de 5 % du montant des cotisations
+et contributions recouvrées par les organismes mentionnés à l'article L. 213-1
+et L. 752-4 qui n'ont pas été versées aux dates limites d'exigibilité.
+
+II.-A cette majoration s'ajoute une majoration complémentaire de 0,2 % du
+montant des cotisations et contributions dues, par mois ou fraction de mois
+écoulé, à compter de la date d'exigibilité des cotisations et contributions.
+
+### Règles
+
+```catala
+champ d'application MajorationDeRetard:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à
+    texte sous forme Securitesocialer24316_2020_01_01
+    et date_paiement > date_exigibilité
+
+  # I. « Il est appliqué une majoration de retard de 5 % du montant des
+  # cotisations et contributions [...] qui n'ont pas été versées aux dates
+  # limites d'exigibilité. »
+  définition taux_initial égal à si concerné alors 5 % sinon 0 %
+
+  # II. « A cette majoration s'ajoute une majoration complémentaire de 0,2 %
+  # du montant des cotisations et contributions dues, par mois ou fraction de
+  # mois écoulé, à compter de la date d'exigibilité »
+  définition taux_mensuel égal à si concerné alors 0,2 % sinon 0 %
+
+  définition nombre_de_mois égal à
+    soit n égal à
+      (Date.accès_année de date_paiement - Date.accès_année de date_exigibilité) * 12
+      + Date.accès_mois de date_paiement - Date.accès_mois de date_exigibilité
+    dans
+    si non concerné alors 0
+    sinon si Date.ajout_arrondi_inférieur de date_exigibilité, (n * 1 mois)
+             >= date_paiement
+    alors n
+    sinon n + 1
+
+  définition majoration_initiale égal à cotisations * taux_initial
+  définition majoration_complémentaire égal à
+    cotisations * (taux_mensuel * (décimal de nombre_de_mois))
+  définition majoration égal à majoration_initiale + majoration_complémentaire
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-11-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat un_jour contenu MajorationDeRetard
+  résultat un_mois contenu MajorationDeRetard
+  résultat un_mois_et_un_jour contenu MajorationDeRetard
+  résultat fin_de_mois contenu MajorationDeRetard
+  résultat à_temps contenu MajorationDeRetard
+  résultat grand contenu MajorationDeRetard
+  résultat v2019 contenu MajorationDeRetard
+
+champ d'application TestMajoration:
+  définition un_jour égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2026-02-16| -- date_exigibilité: |2026-02-15|
+    -- date_paiement: |2026-02-16| -- cotisations: 10 000 € }
+  assertion un_jour.nombre_de_mois = 1
+  assertion un_jour.majoration = 520 €
+  définition un_mois égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2026-03-15| -- date_exigibilité: |2026-02-15|
+    -- date_paiement: |2026-03-15| -- cotisations: 10 000 € }
+  assertion un_mois.nombre_de_mois = 1
+  définition un_mois_et_un_jour égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2026-03-16| -- date_exigibilité: |2026-02-15|
+    -- date_paiement: |2026-03-16| -- cotisations: 10 000 € }
+  assertion un_mois_et_un_jour.nombre_de_mois = 2
+  assertion un_mois_et_un_jour.majoration = 540 €
+  # Exigible le 31 janvier, payé le 28 février : un mois.
+  définition fin_de_mois égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2026-02-28| -- date_exigibilité: |2026-01-31|
+    -- date_paiement: |2026-02-28| -- cotisations: 10 000 € }
+  assertion fin_de_mois.nombre_de_mois = 1
+  définition à_temps égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2026-02-15| -- date_exigibilité: |2026-02-15|
+    -- date_paiement: |2026-02-15| -- cotisations: 10 000 € }
+  assertion à_temps.majoration = 0 €
+  # Au-delà de 2^31 centimes : douze mois.
+  définition grand égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2027-02-15| -- date_exigibilité: |2026-02-15|
+    -- date_paiement: |2027-02-15| -- cotisations: 30 000 000 € }
+  assertion grand.nombre_de_mois = 12
+  assertion grand.majoration = 2 220 000 €
+  définition v2019 égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2019-12-31| -- date_exigibilité: |2019-11-15|
+    -- date_paiement: |2019-12-31| -- cotisations: 10 000 € }
+  assertion non v2019.concerné
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-12-31| }).texte
+  assertion veille_0 sous forme Securitesocialer24316_2016_11_24
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2020-01-01| }).texte
+  assertion jour_0 sous forme Securitesocialer24316_2020_01_01
+```

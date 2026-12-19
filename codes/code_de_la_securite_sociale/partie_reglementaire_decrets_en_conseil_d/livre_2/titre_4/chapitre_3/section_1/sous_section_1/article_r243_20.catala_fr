@@ -1,0 +1,369 @@
+> Module Securite_sociale_r243_20
+
+## Code de la sécurité sociale, article R243-20
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
+
+**Remise des majorations et pénalités de retard des cotisations.** Le champ
+Remise dit si le cotisant peut demander la remise d'une majoration ou d'une
+pénalité, si sa demande est recevable et si la remise peut être totale.
+Jusqu'au 31 décembre 2019 : demande gracieuse « en réduction » des
+majorations et pénalités (dont la majoration de 5 % et la pénalité de la
+déclaration sociale nominative), recevable après règlement de la totalité
+des cotisations ; la majoration complémentaire seulement si les cotisations
+ont été acquittées dans les trente jours de la date limite d'exigibilité ou
+en cas d'événements irrésistibles et extérieurs ; aucune remise pour les
+rémunérations réintégrées après constat de travail dissimulé (II). À
+compter du 1er janvier 2020 : remise « totale ou partielle » des majorations
+et pénalités du 1° de l'article R. 243-19 (dont celles des articles R. 243-12
+et R. 243-16), recevable après règlement des cotisations ou souscription
+d'un plan d'apurement ; même condition des trente jours pour la majoration
+complémentaire ; aucune remise de celles du 2° (travail dissimulé,
+manquement réitéré, obstacle au contrôle). Lectures retenues : « totale ou
+partielle » permet la remise totale, « en réduction » non ; les trente jours
+finissent le trentième jour après la date limite d'exigibilité. Le
+directeur ou la commission de recours amiable statue ; la décision n'est
+pas calculée. Rédactions en vigueur depuis le 24 novembre 2016 ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer24320_2016_11_24
+  -- Securitesocialer24320_2018_03_12
+  -- Securitesocialer24320_2019_07_08
+  -- Securitesocialer24320_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Majoration:
+  # Majoration de retard de 5 % (R. 243-16, I ; R. 243-18, premier alinéa).
+  -- MajorationInitiale
+  # Majoration complémentaire par mois (R. 243-16, II ; R. 243-18, deuxième
+  # alinéa).
+  -- MajorationComplémentaire
+  # Pénalité de la déclaration sociale nominative (R. 243-12 ; R. 133-14,
+  # III) et autres pénalités du 1° de l'article R. 243-19.
+  -- PénalitéDéclarative
+  # Majorations du 2° de l'article R. 243-19 (travail dissimulé, manquement
+  # réitéré, obstacle au contrôle) ; avant 2020, cotisations des rémunérations
+  # réintégrées après constat de travail dissimulé.
+  -- TravailDissimuléOuRéitération
+
+déclaration champ d'application Remise:
+  entrée date_appréciation contenu date
+  entrée majoration contenu Majoration
+  entrée cotisations_réglées contenu booléen
+  # Plan d'apurement souscrit avec l'organisme (à compter de 2020).
+  entrée plan_d_apurement contenu booléen
+  entrée date_limite_exigibilité contenu date
+  entrée date_paiement contenu date
+  # Événements présentant un caractère irrésistible et extérieur.
+  entrée force_majeure contenu booléen
+  interne texte contenu Texte
+  résultat demande_recevable contenu booléen
+  résultat remise_possible contenu booléen
+  résultat remise_totale_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-11-24|
+  conséquence égal à Securitesocialer24320_2016_11_24
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-03-12|
+  conséquence égal à Securitesocialer24320_2018_03_12
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-07-08|
+  conséquence égal à Securitesocialer24320_2019_07_08
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialer24320_2020_01_01
+```
+
+### Version du 2016-11-24 au 2018-03-12 | LEGIARTI000033476773
+
+I.-Les employeurs peuvent formuler une demande gracieuse en réduction des
+majorations et pénalités prévues à l'article L. 133-5-5, au III de l'article
+R. 133-14, aux articles R. 242-5 et R. 243-16 et au premier alinéa de
+l'article R. 243-18. Cette requête n'est recevable qu'après règlement de la
+totalité des cotisations ayant donné lieu à application des majorations.
+
+La majoration de 0,4 % mentionnée à l'article R. 243-18 peut faire l'objet de
+remise lorsque les cotisations ont été acquittées dans le délai de trente
+jours qui suit la date limite d'exigibilité ou à titre exceptionnel, en cas
+d'événements présentant un caractère irrésistible et extérieur.
+
+Le directeur de l'organisme de recouvrement est compétent pour statuer sur les
+demandes portant sur des montants inférieurs à un seuil fixé par arrêté du
+ministre chargé de la sécurité sociale. A partir de ce seuil, il est statué
+sur proposition du directeur par la commission de recours amiable.
+
+Les décisions tant du directeur que de la commission de recours amiable sont
+motivées.
+
+II.-Par dérogation aux dispositions du I, il ne peut pas être accordé de
+remise des majorations et des pénalités au titre du montant des cotisations et
+contributions afférentes aux rémunérations réintégrées à la suite du constat
+de l'infraction de travail dissimulé définie aux articles L. 8221-3 et L.
+8221-5 du code du travail.
+
+### Version du 2018-03-12 au 2019-07-08 | LEGIARTI000036703536
+
+I.-Les employeurs peuvent formuler une demande gracieuse en réduction des
+majorations et pénalités prévues à l'article L. 133-5-5, au III de l'article
+R. 133-14, aux articles R. 242-5 et R. 243-16 et au premier alinéa de
+l'article R. 243-18. Cette requête n'est recevable qu'après règlement de la
+totalité des cotisations ayant donné lieu à application des majorations.
+
+La majoration mentionnée aux deuxième et troisième alinéas de l'article R.
+243-18 peut faire l'objet de remise lorsque les cotisations ont été acquittées
+dans le délai de trente jours qui suit la date limite d'exigibilité ou à titre
+exceptionnel, en cas d'événements présentant un caractère irrésistible et
+extérieur.
+
+Le directeur de l'organisme de recouvrement est compétent pour statuer sur les
+demandes portant sur des montants inférieurs à un seuil fixé par arrêté du
+ministre chargé de la sécurité sociale. A partir de ce seuil, il est statué
+sur proposition du directeur par la commission de recours amiable.
+
+Les décisions tant du directeur que de la commission de recours amiable sont
+motivées.
+
+II.-Par dérogation aux dispositions du I, il ne peut pas être accordé de
+remise des majorations et des pénalités au titre du montant des cotisations et
+contributions afférentes aux rémunérations réintégrées à la suite du constat
+de l'infraction de travail dissimulé définie aux articles L. 8221-3 et L.
+8221-5 du code du travail.
+
+### Version du 2019-07-08 au 2020-01-01 | LEGIARTI000038787071
+
+I.-Les employeurs peuvent formuler une demande gracieuse en réduction des
+majorations et pénalités prévues à l'article L. 133-5-5, au III de l'article
+R. 133-14, aux articles R. 242-5 et R. 243-16 et au premier alinéa de
+l'article R. 243-18. Cette requête n'est recevable qu'après règlement de la
+totalité des cotisations ayant donné lieu à application des majorations.
+
+La majoration mentionnée aux deuxième et troisième alinéas de l'article R.
+243-18 peut faire l'objet de remise lorsque les cotisations ont été acquittées
+dans le délai de trente jours qui suit la date limite d'exigibilité ou à titre
+exceptionnel, en cas d'événements présentant un caractère irrésistible et
+extérieur.
+
+Le directeur de l'organisme de recouvrement est compétent pour statuer sur les
+demandes portant sur des montants inférieurs à un seuil fixé par arrêté du
+ministre chargé de la sécurité sociale. A partir de ce seuil, il est statué
+sur proposition du directeur par la commission de recours amiable. L'arrêté
+mentionné au présent alinéa peut fixer un seuil spécifique pour les
+travailleurs indépendants.
+
+Les décisions tant du directeur que de la commission de recours amiable sont
+motivées.
+
+II.-Par dérogation aux dispositions du I, il ne peut pas être accordé de
+remise des majorations et des pénalités au titre du montant des cotisations et
+contributions afférentes aux rémunérations réintégrées à la suite du constat
+de l'infraction de travail dissimulé définie aux articles L. 8221-3 et L.
+8221-5 du code du travail.
+
+### Version à compter du 2020-01-01 | LEGIARTI000039222642
+
+Les cotisants peuvent formuler une demande gracieuse en remise totale ou
+partielle des majorations et pénalités mentionnées au 1° de l'article R.
+243-19. Cette requête n'est recevable qu'après règlement de la totalité des
+cotisations et contributions ayant donné lieu à application des majorations ou
+lorsque le cotisant a souscrit un plan d'apurement avec l'organisme de
+recouvrement dont il relève. Dans ce dernier cas, la décision accordant une
+remise peut être prise avant le paiement desdites cotisations et
+contributions, cette remise n'est toutefois acquise que sous réserve du
+respect du plan.
+
+Néanmoins, la majoration mentionnée au deuxième alinéa de l'article R. 243-16
+ne peut faire l'objet d'une remise que lorsque les cotisations ont été
+acquittées dans le délai de trente jours qui suit la date limite d'exigibilité
+ou à titre exceptionnel, en cas d'événements présentant un caractère
+irrésistible et extérieur.
+
+Il ne peut pas être accordé de remise des majorations et des pénalités
+mentionnées au 2° de l'article R. 243-19.
+
+Le directeur de l'organisme de recouvrement est compétent pour statuer sur les
+demandes portant sur des montants inférieurs à un seuil fixé par arrêté du
+ministre chargé de la sécurité sociale. A partir de ce seuil, il est statué
+sur proposition du directeur par la commission de recours amiable. L'arrêté
+mentionné au présent alinéa peut fixer un seuil spécifique pour les
+travailleurs indépendants.
+
+Les décisions tant du directeur que de la commission de recours amiable sont
+motivées.
+
+### Règles
+
+```catala
+champ d'application Remise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Cette requête n'est recevable qu'après règlement de la totalité des
+  # cotisations [...] ou lorsque le cotisant a souscrit un plan d'apurement »
+  # (le plan, à compter de 2020).
+  définition demande_recevable égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Securitesocialer24320_2020_01_01: cotisations_réglées ou plan_d_apurement
+    -- n'importe quel: cotisations_réglées
+
+  définition remise_possible égal à
+    demande_recevable
+    et (selon majoration sous forme
+        -- MajorationInitiale: vrai
+        -- PénalitéDéclarative: vrai
+        # « ne peut faire l'objet d'une remise que lorsque les cotisations ont
+        # été acquittées dans le délai de trente jours qui suit la date
+        # limite d'exigibilité ou à titre exceptionnel, en cas d'événements
+        # présentant un caractère irrésistible et extérieur »
+        -- MajorationComplémentaire:
+          date_paiement <= date_limite_exigibilité + 30 jour ou force_majeure
+        # « il ne peut pas être accordé de remise »
+        -- TravailDissimuléOuRéitération: faux)
+
+  # « une demande gracieuse en réduction » (jusqu'en 2019) ; « en remise
+  # totale ou partielle » (à compter de 2020).
+  définition remise_totale_possible égal à
+    remise_possible et texte sous forme Securitesocialer24320_2020_01_01
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-11-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRemise:
+  résultat initiale contenu Remise
+  résultat non_réglées contenu Remise
+  résultat plan contenu Remise
+  résultat plan_2019 contenu Remise
+  résultat complémentaire_30 contenu Remise
+  résultat complémentaire_31 contenu Remise
+  résultat force_majeure contenu Remise
+  résultat dissimulé contenu Remise
+  résultat dsn_2019 contenu Remise
+
+champ d'application TestRemise:
+  définition initiale égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- majoration: MajorationInitiale
+    -- cotisations_réglées: vrai -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2026-03-15| -- date_paiement: |2026-06-01|
+    -- force_majeure: faux }
+  assertion initiale.remise_possible
+  assertion initiale.remise_totale_possible
+  définition non_réglées égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- majoration: MajorationInitiale
+    -- cotisations_réglées: faux -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2026-03-15| -- date_paiement: |2026-06-01|
+    -- force_majeure: faux }
+  assertion non non_réglées.demande_recevable
+  définition plan égal à résultat de Remise avec {
+    -- date_appréciation: |2020-01-01| -- majoration: PénalitéDéclarative
+    -- cotisations_réglées: faux -- plan_d_apurement: vrai
+    -- date_limite_exigibilité: |2019-12-15| -- date_paiement: |2020-01-01|
+    -- force_majeure: faux }
+  assertion plan.remise_possible
+  définition plan_2019 égal à résultat de Remise avec {
+    -- date_appréciation: |2019-12-31| -- majoration: PénalitéDéclarative
+    -- cotisations_réglées: faux -- plan_d_apurement: vrai
+    -- date_limite_exigibilité: |2019-12-15| -- date_paiement: |2019-12-31|
+    -- force_majeure: faux }
+  assertion non plan_2019.demande_recevable
+  définition complémentaire_30 égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- majoration: MajorationComplémentaire
+    -- cotisations_réglées: vrai -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2026-03-15| -- date_paiement: |2026-04-14|
+    -- force_majeure: faux }
+  assertion complémentaire_30.remise_possible
+  définition complémentaire_31 égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- majoration: MajorationComplémentaire
+    -- cotisations_réglées: vrai -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2026-03-15| -- date_paiement: |2026-04-15|
+    -- force_majeure: faux }
+  assertion non complémentaire_31.remise_possible
+  définition force_majeure égal à résultat de Remise avec {
+    -- date_appréciation: |2018-03-12| -- majoration: MajorationComplémentaire
+    -- cotisations_réglées: vrai -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2017-03-15| -- date_paiement: |2018-01-15|
+    -- force_majeure: vrai }
+  assertion force_majeure.remise_possible
+  assertion non force_majeure.remise_totale_possible
+  définition dissimulé égal à résultat de Remise avec {
+    -- date_appréciation: |2026-12-19| -- majoration: TravailDissimuléOuRéitération
+    -- cotisations_réglées: vrai -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2026-03-15| -- date_paiement: |2026-03-20|
+    -- force_majeure: faux }
+  assertion non dissimulé.remise_possible
+  définition dsn_2019 égal à résultat de Remise avec {
+    -- date_appréciation: |2019-07-08| -- majoration: PénalitéDéclarative
+    -- cotisations_réglées: vrai -- plan_d_apurement: faux
+    -- date_limite_exigibilité: |2019-06-15| -- date_paiement: |2019-07-01|
+    -- force_majeure: faux }
+  assertion dsn_2019.remise_possible
+  assertion non dsn_2019.remise_totale_possible
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+  résultat veille_1 contenu Texte
+  résultat jour_1 contenu Texte
+  résultat veille_2 contenu Texte
+  résultat jour_2 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-03-11| }).texte
+  assertion veille_0 sous forme Securitesocialer24320_2016_11_24
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-03-12| }).texte
+  assertion jour_0 sous forme Securitesocialer24320_2018_03_12
+  définition veille_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-07-07| }).texte
+  assertion veille_1 sous forme Securitesocialer24320_2018_03_12
+  définition jour_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-07-08| }).texte
+  assertion jour_1 sous forme Securitesocialer24320_2019_07_08
+  définition veille_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-12-31| }).texte
+  assertion veille_2 sous forme Securitesocialer24320_2019_07_08
+  définition jour_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2020-01-01| }).texte
+  assertion jour_2 sous forme Securitesocialer24320_2020_01_01
+```

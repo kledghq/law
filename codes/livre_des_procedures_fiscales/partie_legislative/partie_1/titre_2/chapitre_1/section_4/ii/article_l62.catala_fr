@@ -1,0 +1,359 @@
+> Module Lpf_l62
+
+## Livre des procédures fiscales, article L62
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section IV : Procédures de rectification ; II : Procédure de régularisation_
+
+**Régularisation en cours de contrôle.** Le champ Régularisation dit si le
+contribuable peut régulariser, au cours d'un contrôle, les erreurs de
+déclarations souscrites dans les délais, jusqu'à quel jour il peut le
+demander et déposer la déclaration complémentaire, et ce qu'il doit alors :
+70 % de l'intérêt de retard de l'article 1727 du code général des impôts.
+Rédaction de 2017 : au cours d'une vérification de comptabilité avant toute
+proposition de rectification, ou d'un examen de comptabilité dans les trente
+jours de la réception de la proposition. À compter du 12 août 2018 : dans
+les trente jours de la réception d'une demande des articles L. 10, L. 16 ou
+L. 23 A ou d'une proposition de rectification, ou avant toute proposition au
+cours d'une vérification de comptabilité ou d'un examen de situation fiscale
+personnelle ; le plan de règlement accepté conserve la réduction. Lectures
+retenues : « dans un délai de trente jours à compter de la réception » et
+« dans les trente jours de la demande » finissent le trentième jour suivant ;
+une « infraction exclusive de bonne foi » est un manquement délibéré ; les 70
+% sont arrondis au centime. L'appelant donne l'intérêt de l'article 1727 et
+dit si la demande précède toute proposition. Rédactions en vigueur depuis le
+1er janvier 2017 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl62_2017_01_01
+  -- Lpfl62_2018_08_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Cadre:
+  # Vérification de comptabilité, avant toute proposition de rectification.
+  -- VérificationDeComptabilité
+  # Examen de situation fiscale personnelle, avant toute proposition (2018).
+  -- ExamenDeSituationFiscalePersonnelle
+  # Examen de comptabilité : réception de la proposition de rectification.
+  -- ExamenDeComptabilité
+  # Réception d'une proposition de rectification (2018).
+  -- PropositionDeRectification
+  # Réception d'une demande des articles L. 10, L. 16 ou L. 23 A (2018).
+  -- DemandeDeLAdministration
+
+déclaration champ d'application Régularisation:
+  # Le jour de la demande de régularisation.
+  entrée date_appréciation contenu date
+  entrée cadre contenu Cadre
+  # Réception de la demande ou de la proposition (sans effet pour les cadres
+  # « avant toute proposition »).
+  entrée date_réception contenu date
+  # Pour les cadres « avant toute proposition » : aucune proposition reçue.
+  entrée avant_toute_proposition contenu booléen
+  entrée déclarations_souscrites_dans_les_délais contenu booléen
+  entrée manquement_délibéré contenu booléen
+  entrée date_déclaration_complémentaire contenu date
+  # Droits simples et intérêts payés au dépôt (ou à la date limite de l'avis
+  # pour un rôle).
+  entrée paiement_intégral contenu booléen
+  # Plan de règlement des droits simples accepté par le comptable (2018).
+  entrée plan_de_règlement_accepté contenu booléen
+  # Intérêt de retard de l'article 1727 du code général des impôts.
+  entrée intérêt_de_retard contenu argent
+  interne texte contenu Texte
+  résultat cadre_ouvert contenu booléen
+  résultat date_limite_demande contenu date
+  résultat date_limite_déclaration contenu date
+  résultat applicable contenu booléen
+  résultat intérêt_dû contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Lpfl62_2017_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-08-12|
+  conséquence égal à Lpfl62_2018_08_12
+```
+
+### Version du 2017-01-01 au 2018-08-12 | LEGIARTI000033815137
+
+Au cours d'une vérification de comptabilité ou d'un examen de comptabilité et
+pour les impôts sur lesquels porte cette vérification ou cet examen, le
+contribuable peut régulariser les erreurs, inexactitudes, omissions ou
+insuffisances dans les déclarations souscrites dans les délais, moyennant le
+paiement d'un intérêt de retard égal à 70 % de l'intérêt de retard prévu à
+l'article 1727 du code général des impôts.
+
+Cette procédure de régularisation spontanée ne peut être appliquée que si :
+
+1° Le contribuable en fait la demande, en cas de vérification de comptabilité,
+avant toute proposition de rectification et, en cas d'examen de comptabilité,
+dans un délai de trente jours à compter de la réception de la proposition de
+rectification ;
+
+2° La régularisation ne concerne pas une infraction exclusive de bonne foi ;
+
+3° Le contribuable dépose une déclaration complémentaire dans les trente jours
+de sa demande et acquitte l'intégralité des suppléments de droits simples et
+des intérêts de retard au moment du dépôt de la déclaration, ou à la date
+limite de paiement portée sur l'avis d'imposition en cas de mise en
+recouvrement par voie de rôle.
+
+### Version à compter du 2018-08-12 | LEGIARTI000037312536
+
+Si, dans un délai de trente jours à compter de la réception d'une demande
+mentionnée aux articles L. 10, L. 16 ou L. 23 A du présent code ou de la
+réception d'une proposition de rectification ou, dans le cadre d'une
+vérification de comptabilité ou d'un examen de situation fiscale personnelle,
+avant toute proposition de rectification, le contribuable demande à
+régulariser les erreurs, inexactitudes, omissions ou insuffisances dans les
+déclarations souscrites dans les délais, il est redevable d'un montant égal à
+70 % de l'intérêt de retard prévu à l'article 1727 du code général des impôts.
+
+Cette procédure de régularisation ne peut être appliquée que si :
+
+1° Elle ne concerne pas une infraction exclusive de bonne foi ;
+
+2° Le contribuable dépose une déclaration complémentaire dans les trente jours
+de la demande de régularisation mentionnée au premier alinéa du présent
+article et s'acquitte de l'intégralité des suppléments de droits simples dus
+et des intérêts de retard calculés en application du même premier alinéa soit
+au moment du dépôt de cette déclaration complémentaire, soit, en cas de mise
+en recouvrement par voie de rôle, au plus tard à la date limite de paiement
+portée sur l'avis d'imposition.
+
+A défaut de paiement immédiat des droits simples ou, s'agissant des
+impositions recouvrées par voie de rôle, de paiement effectué au plus tard à
+la date limite de paiement portée sur l'avis d'imposition, le bénéfice de la
+réduction de l'intérêt de retard est conservé en cas d'acceptation par le
+comptable public d'un plan de règlement des droits simples.
+
+### Règles
+
+```catala
+champ d'application Régularisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition cadre_ouvert égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    # « au cours d'une vérification de comptabilité ou d'un examen de
+    # comptabilité [...] 1° [...] en cas de vérification de comptabilité,
+    # avant toute proposition de rectification et, en cas d'examen de
+    # comptabilité, dans un délai de trente jours à compter de la réception de
+    # la proposition de rectification »
+    -- Lpfl62_2017_01_01:
+      (selon cadre sous forme
+      -- VérificationDeComptabilité: avant_toute_proposition
+      -- ExamenDeComptabilité: date_appréciation <= date_limite_demande
+      -- ExamenDeSituationFiscalePersonnelle: faux
+      -- PropositionDeRectification: faux
+      -- DemandeDeLAdministration: faux)
+    # « dans un délai de trente jours à compter de la réception d'une demande
+    # mentionnée aux articles L. 10, L. 16 ou L. 23 A [...] ou de la réception
+    # d'une proposition de rectification ou, dans le cadre d'une vérification
+    # de comptabilité ou d'un examen de situation fiscale personnelle, avant
+    # toute proposition de rectification »
+    -- Lpfl62_2018_08_12:
+      (selon cadre sous forme
+      -- VérificationDeComptabilité: avant_toute_proposition
+      -- ExamenDeSituationFiscalePersonnelle: avant_toute_proposition
+      -- ExamenDeComptabilité: date_appréciation <= date_limite_demande
+      -- PropositionDeRectification: date_appréciation <= date_limite_demande
+      -- DemandeDeLAdministration: date_appréciation <= date_limite_demande)
+
+  définition date_limite_demande égal à date_réception + 30 jour
+
+  # « dépose une déclaration complémentaire dans les trente jours de [la]
+  # demande »
+  définition date_limite_déclaration égal à date_appréciation + 30 jour
+
+  définition applicable égal à
+    cadre_ouvert
+    et déclarations_souscrites_dans_les_délais
+    et non manquement_délibéré
+    et date_déclaration_complémentaire <= date_limite_déclaration
+    et (paiement_intégral
+        ou (plan_de_règlement_accepté
+            et texte sous forme Lpfl62_2018_08_12))
+
+  # « moyennant le paiement d'un intérêt de retard égal à 70 % » (2017) ;
+  # « il est redevable d'un montant égal à 70 % de l'intérêt de retard prévu
+  # à l'article 1727 » (2018).
+  définition intérêt_dû égal à
+    si applicable alors intérêt_de_retard * 70 % sinon intérêt_de_retard
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégularisation:
+  résultat proposition contenu Régularisation
+  résultat proposition_tard contenu Régularisation
+  résultat proposition_2017 contenu Régularisation
+  résultat examen_2017 contenu Régularisation
+  résultat vérification contenu Régularisation
+  résultat vérification_après contenu Régularisation
+  résultat délibéré contenu Régularisation
+  résultat plan contenu Régularisation
+  résultat plan_2017 contenu Régularisation
+  résultat déclaration_tard contenu Régularisation
+  résultat grand contenu Régularisation
+
+champ d'application TestRégularisation:
+  # Proposition reçue le 2 mars 2026 : demande au plus tard le 1er avril.
+  définition proposition égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-04-01| -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-05-01|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 1 000 € }
+  assertion proposition.date_limite_demande = |2026-04-01|
+  assertion proposition.date_limite_déclaration = |2026-05-01|
+  assertion proposition.applicable
+  assertion proposition.intérêt_dû = 700 €
+  définition proposition_tard égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-04-02| -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-04-10|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 1 000 € }
+  assertion non proposition_tard.applicable
+  assertion proposition_tard.intérêt_dû = 1 000 €
+  # Avant le 12 août 2018, une proposition hors examen de comptabilité
+  # n'ouvre pas la procédure.
+  définition proposition_2017 égal à résultat de Régularisation avec {
+    -- date_appréciation: |2018-08-11| -- cadre: PropositionDeRectification
+    -- date_réception: |2018-08-01| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2018-08-20|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 1 000 € }
+  assertion non proposition_2017.applicable
+  définition examen_2017 égal à résultat de Régularisation avec {
+    -- date_appréciation: |2018-08-11| -- cadre: ExamenDeComptabilité
+    -- date_réception: |2018-08-01| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2018-08-20|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 1 000 € }
+  assertion examen_2017.applicable
+  assertion examen_2017.intérêt_dû = 700 €
+  définition vérification égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-06-10| -- cadre: VérificationDeComptabilité
+    -- date_réception: |2026-06-10| -- avant_toute_proposition: vrai
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-06-30|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 333,33 € }
+  assertion vérification.applicable
+  assertion vérification.intérêt_dû = 233,33 €
+  définition vérification_après égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-06-10| -- cadre: VérificationDeComptabilité
+    -- date_réception: |2026-06-10| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-06-30|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 333,33 € }
+  assertion non vérification_après.applicable
+  définition délibéré égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-04-01| -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: vrai
+    -- date_déclaration_complémentaire: |2026-04-10|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 1 000 € }
+  assertion non délibéré.applicable
+  définition plan égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-04-01| -- cadre: DemandeDeLAdministration
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-04-10|
+    -- paiement_intégral: faux -- plan_de_règlement_accepté: vrai
+    -- intérêt_de_retard: 1 000 € }
+  assertion plan.applicable
+  définition plan_2017 égal à résultat de Régularisation avec {
+    -- date_appréciation: |2018-08-11| -- cadre: ExamenDeComptabilité
+    -- date_réception: |2018-08-01| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2018-08-20|
+    -- paiement_intégral: faux -- plan_de_règlement_accepté: vrai
+    -- intérêt_de_retard: 1 000 € }
+  assertion non plan_2017.applicable
+  définition déclaration_tard égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-04-01| -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-05-02|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 1 000 € }
+  assertion non déclaration_tard.applicable
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-04-01| -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-04-10|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux
+    -- intérêt_de_retard: 40 000 000 € }
+  assertion grand.intérêt_dû = 28 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-08-11| }).texte
+  assertion v1 sous forme Lpfl62_2017_01_01
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-08-12| }).texte
+  assertion v2 sous forme Lpfl62_2018_08_12
+```

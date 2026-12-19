@@ -1,0 +1,113 @@
+> Module Lpf_l251
+
+## Livre des procédures fiscales, article L251
+
+_Partie législative ; Première partie : Partie législative ; Titre III : Le contentieux de l'impôt ; Chapitre III : Les remises et transactions à titre gracieux_
+
+**Effets de la transaction.** Le champ Transaction dit qu'une transaction
+devenue définitive, après accomplissement de ses obligations et approbation
+de l'autorité compétente, ferme toute procédure contentieuse sur les
+pénalités transigées et sur les droits eux-mêmes (premier alinéa) ; refusée
+puis portée devant le tribunal, le tribunal fixe le taux des majorations en
+même temps que la base de l'impôt (second alinéa). Rédaction en vigueur
+depuis le 1er janvier 1982 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl251_1982_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Transaction:
+  entrée date_appréciation contenu date
+  # Obligations accomplies et approbation de l'autorité compétente.
+  entrée définitive contenu booléen
+  # Transaction proposée refusée et litige porté devant le tribunal.
+  entrée refusée_et_portée_au_tribunal contenu booléen
+  interne texte contenu Texte
+  résultat contentieux_fermé contenu booléen
+  résultat taux_fixé_par_le_tribunal contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1982-01-01|
+  conséquence égal à Lpfl251_1982_01_01
+```
+
+### Version à compter du 1982-01-01 | LEGIARTI000006315536
+
+Lorsqu'une transaction est devenue définitive après accomplissement des
+obligations qu'elle prévoit et approbation de l'autorité compétente, aucune
+procédure contentieuse ne peut plus être engagée ou reprise pour remettre en
+cause les pénalités qui ont fait l'objet de la transaction ou les droits
+eux-mêmes.
+
+Dans le cas où le contribuable refuse la transaction qui lui a été proposée
+par l'administration et porte ultérieurement le litige devant le tribunal
+compétent, celui-ci fixe le taux des majorations ou pénalités en même temps
+que la base de l'impôt.
+
+### Règles
+
+```catala
+champ d'application Transaction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « aucune procédure contentieuse ne peut plus être engagée ou reprise pour
+  # remettre en cause les pénalités qui ont fait l'objet de la transaction ou
+  # les droits eux-mêmes »
+  définition contentieux_fermé égal à
+    non (texte sous forme AucunTexte) et définitive
+
+  # « celui-ci fixe le taux des majorations ou pénalités en même temps que la
+  # base de l'impôt »
+  définition taux_fixé_par_le_tribunal égal à
+    non (texte sous forme AucunTexte) et refusée_et_portée_au_tribunal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1981-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransaction:
+  résultat définitive contenu Transaction
+  résultat refusée contenu Transaction
+
+champ d'application TestTransaction:
+  définition définitive égal à résultat de Transaction avec {
+    -- date_appréciation: |2026-12-19| -- définitive: vrai
+    -- refusée_et_portée_au_tribunal: faux }
+  assertion définitive.contentieux_fermé
+  assertion non définitive.taux_fixé_par_le_tribunal
+  définition refusée égal à résultat de Transaction avec {
+    -- date_appréciation: |2026-12-19| -- définitive: faux
+    -- refusée_et_portée_au_tribunal: vrai }
+  assertion non refusée.contentieux_fermé
+  assertion refusée.taux_fixé_par_le_tribunal
+```

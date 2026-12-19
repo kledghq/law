@@ -1,0 +1,119 @@
+> Module Lpf_l180
+
+## Livre des procédures fiscales, article L180
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre IV : Les délais de prescription ; Section IV : Droits d'enregistrement, taxe de publicité foncière, impôt de solidarité sur la fortune, droits de timbre, droits et taxes assimilés ; I : Dispositions générales_
+
+**Délai de reprise des droits d'enregistrement.** Le champ DroitDeReprise
+donne le dernier jour du droit de reprise des droits d'enregistrement, de la
+taxe de publicité foncière, des droits de timbre et des taxes assimilées :
+l'expiration de la troisième année suivant celle de l'enregistrement de
+l'acte ou de la déclaration (ou de la formalité fusionnée), à condition que
+l'exigibilité des droits ait été suffisamment révélée par le document sans
+recherches ultérieures (second alinéa) ; sinon le délai n'est pas opposable
+à l'administration, et le délai général de l'article L. 186 s'applique. Le
+délai propre à l'impôt sur la fortune immobilière n'est pas écrit.
+Rédaction en vigueur depuis le 1er janvier 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl180_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application DroitDeReprise:
+  entrée date_appréciation contenu date
+  entrée date_enregistrement contenu date
+  entrée exigibilité_suffisamment_révélée contenu booléen
+  interne texte contenu Texte
+  résultat délai_opposable contenu booléen
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Lpfl180_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000036428464
+
+Pour les droits d'enregistrement, la taxe de publicité foncière, les droits de
+timbre, ainsi que les taxes, redevances et autres impositions assimilées, le
+droit de reprise de l'administration s'exerce jusqu'à l'expiration de la
+troisième année suivant celle de l'enregistrement d'un acte ou d'une
+déclaration ou de l'accomplissement de la formalité fusionnée définie à
+l'article 647 du code général des impôts ou, pour l'impôt sur la fortune
+immobilière des redevables ayant respecté l'obligation prévue à l'article 982
+du même code, jusqu'à l'expiration de la troisième année suivant celle au
+titre de laquelle l'imposition est due.
+
+Toutefois, ce délai n'est opposable à l'administration que si l'exigibilité
+des droits et taxes a été suffisamment révélée par le document enregistré ou
+présenté à la formalité ou, pour l'impôt sur la fortune immobilière, par le
+dépôt de la déclaration et des annexes mentionnées au même article 982, sans
+qu'il soit nécessaire de procéder à des recherches ultérieures.
+
+### Règles
+
+```catala
+champ d'application DroitDeReprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Toutefois, ce délai n'est opposable à l'administration que si
+  # l'exigibilité des droits et taxes a été suffisamment révélée par le
+  # document enregistré ou présenté à la formalité [...] »
+  définition délai_opposable égal à
+    non (texte sous forme AucunTexte) et exigibilité_suffisamment_révélée
+
+  # « jusqu'à l'expiration de la troisième année suivant celle de
+  # l'enregistrement d'un acte ou d'une déclaration »
+  définition dernier_jour égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_enregistrement + 3), 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestReprise:
+  résultat révélée contenu DroitDeReprise
+  résultat cachée contenu DroitDeReprise
+
+champ d'application TestReprise:
+  définition révélée égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- date_enregistrement: |2024-02-10|
+    -- exigibilité_suffisamment_révélée: vrai }
+  assertion révélée.délai_opposable
+  assertion révélée.dernier_jour = |2027-12-31|
+  définition cachée égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- date_enregistrement: |2024-02-10|
+    -- exigibilité_suffisamment_révélée: faux }
+  assertion non cachée.délai_opposable
+```
