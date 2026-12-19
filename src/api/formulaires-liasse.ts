@@ -2431,9 +2431,15 @@ export type LiasseAdjustment =
   | 'participationNetLoss'
   /** Share of costs of 12 % of the gross gains under the 0 % rate (added back). */
   | 'participationCostShare'
+  /** Any other add-back the table does not name (« Divers à réintégrer », « Réintégrations diverses »). */
+  | 'otherAddBack'
+  /** Any other deduction the table does not name (« Divers à déduire », « Déductions diverses »). */
+  | 'otherDeduction'
+  /** Profits of an entity established in a privileged tax country (CGI art. 209 B), added back. */
+  | 'controlledForeignCompanyProfit'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, WD, WE, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
+  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, L7, WD, WE, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
   line: string
   /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG), 2A (2058-A, the cost share netted in XA) or M8 (2058-A, under WQ); null when none. */
   dont: string | null
@@ -2455,6 +2461,10 @@ export interface LiasseAdjustmentLine {
  * The long-term items of the 0 % rate: net gain WH / 350 (deducted), net
  * loss ZN / 330, share of costs of 12 % WQ dont M8 / 330 (notices
  * 2032-NOT-SD and 2033-NOT-SD).
+ * Any other add-back or deduction: 330 / WQ and 350 / XG. The profits of
+ * article 209 B of the CGI: L7 on the 2058-A (« Résultats bénéficiaires
+ * visés à l'article 209 B du CGI », part of K7); on the 2033-B, which names
+ * no line for them, 330 (reading).
  */
 export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
   if (input.regime === 'simplified') {
@@ -2477,6 +2487,9 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         participationNetGain: m.Retraitement.PlusValueNetteParticipations(null),
         participationNetLoss: m.Retraitement.MoinsValueNetteParticipations(null),
         participationCostShare: m.Retraitement.QuotePartSurPlusValues(null),
+        otherAddBack: m.Retraitement.ReintegrationDiverse(null),
+        otherDeduction: m.Retraitement.DeductionDiverse(null),
+        controlledForeignCompanyProfit: m.Retraitement.BeneficesArticle209B(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -2501,6 +2514,9 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       participationNetGain: m.Retraitement.PlusValueNetteParticipations(null),
       participationNetLoss: m.Retraitement.MoinsValueNetteParticipations(null),
       participationCostShare: m.Retraitement.QuotePartSurPlusValues(null),
+      otherAddBack: m.Retraitement.ReintegrationDiverse(null),
+      otherDeduction: m.Retraitement.DeductionDiverse(null),
+      controlledForeignCompanyProfit: m.Retraitement.BeneficesArticle209B(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
     return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : r.dontM8 ? 'M8' : null, addBack: r.reintegration }
