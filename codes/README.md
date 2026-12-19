@@ -1,6 +1,6 @@
 # Codes
 
-Articles in force on 2026-12-15 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
