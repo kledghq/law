@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../../README.md) › [TITRE III : Dispositions communes aux diverses sociétés commerciales.](../../README.md) › [Chapitre III : Des filiales, des participations et des sociétés contrôlées](../README.md)
 
-12 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -15,6 +15,6 @@
 - [Article L233-10-1](article_l233_10_1.md)
 - [Article L233-11](article_l233_11.md)
 - [Article L233-12](article_l233_12.md)
-- [Article L233-13](article_l233_13.md)
+- [Article L233-13](article_l233_13.catala_fr): in Catala, module Ccom_l233_13
 - [Article L233-14](article_l233_14.md)
-- [Article L233-15](article_l233_15.md)
+- [Article L233-15](article_l233_15.catala_fr): in Catala, module Ccom_l233_15
