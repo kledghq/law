@@ -10,9 +10,25 @@ jour où toute personne assujettie souscrit au bureau désigné la déclaration
 de commencement de ses opérations : dans les quinze jours de leur
 commencement, et dit qu'une déclaration est également obligatoire en cas de
 cessation d'entreprise. Lecture retenue : « dans les quinze jours du
-commencement », le quinzième jour après le premier jour des opérations. Non
-écrits ici : les autres obligations du I (renseignements, livre, logiciels
-de caisse, communication), le II et les suivants. Rédactions en vigueur
+commencement », le quinzième jour après le premier jour des opérations. 
+
+**Logiciels et systèmes de caisse (I, 3° bis ; II, 2 ; III).** Le champ
+LogicielDeCaisse dit si l'assujetti qui effectue des livraisons de biens et
+des prestations de services ne donnant pas lieu à facturation (article 289)
+et les enregistre au moyen d'un logiciel ou d'un système de caisse doit
+utiliser un logiciel ou système satisfaisant aux quatre conditions
+(inaltérabilité, sécurisation, conservation, archivage des données), et par
+quelle pièce elles sont attestées : certificat d'un organisme accrédité
+(C. consom., art. L. 433-4) ou attestation individuelle de l'éditeur
+conforme au modèle de l'administration (absente de la rédaction du 16
+février 2025 au 20 février 2026) ; à compter du 27 juin 2026, les données
+archivées sont restituées dans un format répondant aux normes de
+l'administration. Dispensés (II, 2) : la franchise de l'article 293 B (et
+293 B bis à compter de 2025), le remboursement forfaitaire (298 quater et
+298 quinquies), les assujettis n'effectuant que des opérations exonérées.
+Lecture retenue pour le III : le membre d'un assujetti unique (256 C) est
+tenu au 3° bis comme un assujetti ; il n'a pas d'entrée propre. Non écrits
+ici : les autres obligations du I (renseignements, livre, communication). Rédactions en vigueur
 depuis le 1er janvier 2022, identiques sur le 1° du I ; la dernière est
 datée par LEGI jusqu'au 22 février 2222, date conventionnelle de fin ; à
 compter du 1er janvier 2027 l'information du début d'activité relève aussi
@@ -40,6 +56,34 @@ déclaration champ d'application DéclarationDExistence:
   résultat applicable contenu booléen
   résultat date_limite contenu date
   résultat déclaration_de_cessation contenu booléen
+
+déclaration énumération Condition:
+  -- Inaltérabilité
+  -- Sécurisation
+  -- Conservation
+  -- Archivage
+
+déclaration champ d'application LogicielDeCaisse:
+  entrée date_appréciation contenu date
+  # Livraisons de biens et prestations de services ne donnant pas lieu à
+  # facturation conformément à l'article 289.
+  entrée opérations_sans_facture contenu booléen
+  entrée enregistrées_par_logiciel_ou_caisse contenu booléen
+  entrée franchise_293_b contenu booléen
+  entrée franchise_293_b_bis contenu booléen
+  entrée remboursement_forfaitaire contenu booléen
+  entrée exclusivement_exonérées contenu booléen
+  résultat texte contenu Texte
+  # L'assujetti est dispensé par le II, 2.
+  résultat dispensé contenu booléen
+  résultat obligation contenu booléen
+  # Les conditions que le logiciel ou système satisfait (vide sans
+  # obligation).
+  résultat conditions contenu liste de Condition
+  résultat certificat_admis contenu booléen
+  résultat attestation_de_l_éditeur_admise contenu booléen
+  # Données archivées restituées au format des normes de l'administration.
+  résultat restitution_au_format_de_l_administration contenu booléen
 ```
 
 ### Texte applicable
@@ -590,6 +634,35 @@ champ d'application DéclarationDExistence:
   définition déclaration_de_cessation égal à applicable
 ```
 
+```catala
+champ d'application LogicielDeCaisse:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # II, 2 : 293 B bis à compter de la rédaction du 1er janvier 2025.
+  définition dispensé égal à
+    non (texte sous forme AucunTexte)
+    et (franchise_293_b ou remboursement_forfaitaire ou exclusivement_exonérées
+      ou (franchise_293_b_bis et non (texte sous forme Cgi286_2022_01_01)))
+  définition obligation égal à
+    non (texte sous forme AucunTexte)
+    et opérations_sans_facture et enregistrées_par_logiciel_ou_caisse
+    et non dispensé
+  définition conditions égal à
+    si obligation
+    alors [Inaltérabilité; Sécurisation; Conservation; Archivage]
+    sinon []
+  définition certificat_admis égal à obligation
+  # « ou par une attestation individuelle de l'éditeur » : absente de la
+  # rédaction du 16 février 2025 (loi n° 2025-127) jusqu'au 20 février 2026.
+  définition attestation_de_l_éditeur_admise égal à
+    obligation
+    et non (texte sous forme Cgi286_2025_02_16
+      ou texte sous forme Cgi286_2025_06_19)
+  définition restitution_au_format_de_l_administration égal à
+    obligation et texte sous forme Cgi286_2026_06_27
+```
+
 ### Tests
 
 ```catala
@@ -622,4 +695,78 @@ champ d'application TestExistence:
   assertion r.déclaration_de_cessation
   assertion r2022.date_limite = |2022-01-16|
   assertion non veille.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLogicielDeCaisse:
+  résultat commerce contenu LogicielDeCaisse
+  résultat certificat_seul contenu LogicielDeCaisse
+  résultat retour contenu LogicielDeCaisse
+  résultat format contenu LogicielDeCaisse
+  résultat franchise contenu LogicielDeCaisse
+  résultat franchise_bis_2022 contenu LogicielDeCaisse
+  résultat franchise_bis_2025 contenu LogicielDeCaisse
+  résultat factures contenu LogicielDeCaisse
+  résultat avant contenu LogicielDeCaisse
+
+champ d'application TestLogicielDeCaisse:
+  définition commerce égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2022-01-01| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition certificat_seul égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2025-02-16| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition retour égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2026-02-21| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition format égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2026-06-27| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition franchise égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2026-12-19| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: vrai
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition franchise_bis_2022 égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2024-12-31| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: vrai -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition franchise_bis_2025 égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2025-01-01| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: vrai -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition factures égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2026-12-19| -- opérations_sans_facture: faux
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  définition avant égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2021-12-31| -- opérations_sans_facture: vrai
+    -- enregistrées_par_logiciel_ou_caisse: vrai -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux -- remboursement_forfaitaire: faux
+    -- exclusivement_exonérées: faux }
+  assertion commerce.obligation et nombre de commerce.conditions = 4
+  assertion commerce.certificat_admis et commerce.attestation_de_l_éditeur_admise
+  assertion non commerce.restitution_au_format_de_l_administration
+  assertion certificat_seul.obligation
+  assertion non certificat_seul.attestation_de_l_éditeur_admise
+  assertion retour.attestation_de_l_éditeur_admise
+  assertion format.restitution_au_format_de_l_administration
+  assertion franchise.dispensé et non franchise.obligation
+  assertion nombre de franchise.conditions = 0
+  assertion franchise_bis_2022.obligation
+  assertion franchise_bis_2025.dispensé
+  assertion non factures.obligation
+  assertion non avant.obligation
 ```
