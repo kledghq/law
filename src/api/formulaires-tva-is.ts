@@ -277,7 +277,12 @@ export function ca3ReverseChargeFine(input: Ca3ReverseChargeFineInput): ForMille
 
 export interface Annex3310AInput {
   millesime: number
-  /** Tax of each line served, 47 to 133, in cents before rounding. */
+  /**
+   * Tax of each other line served (47 to 133), in cents before rounding:
+   * every line the annex does not compute here. A line whose base is given
+   * below (47, 90A and, millésime 2025, 51) enters the total from its base:
+   * do not repeat it in `taxesCents`, or it counts twice.
+   */
   taxesCents?: number[]
   /** Line 47: base of the tax on printed advertising (1 %). */
   printedAdvertisingBaseCents?: number
@@ -289,7 +294,11 @@ export interface Annex3310AInput {
 }
 
 export interface Annex3310A {
-  /** Total of lines 47 to 133, to carry to line 29 of the CA3. */
+  /**
+   * Total of lines 47 to 133, to carry to line 29 of the CA3: lines 47, 90A
+   * (and 51 in 2025) computed from their bases, plus `taxesCents`, each
+   * rounded to the euro.
+   */
   totalLines47To133: number
   line47: number
   line90A: number
@@ -297,30 +306,40 @@ export interface Annex3310A {
   line51?: number
 }
 
-/** Annex 3310-A-SD: its total (lines 47 to 133, to line 29 of the CA3) and the two lines whose rate it prints. */
+/**
+ * Annex 3310-A-SD: its total (lines 47 to 133, to line 29 of the CA3) and
+ * the lines whose rate it prints. Since @kledg/law 0.40 the total includes
+ * the lines computed from the bases given (47, 90A, 51 in 2025); before, it
+ * summed `taxesCents` only and a caller added line 47 to `taxesCents`
+ * itself. A call that gives no base totals `taxesCents` as before.
+ */
 export function annex3310A(input: Annex3310AInput): ForMillesime<Annex3310A> {
   const sources = sourcesOf('a3310', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
   if (input.millesime !== 2025 && input.capitalReductionBaseCents !== undefined) {
     throw new RangeError(`the 3310-A-SD ${input.millesime} prints no rate for line 51: capitalReductionBaseCents is for the millésime 2025`)
   }
-  const A3310M = input.millesime === 2025 ? A3310_2025 : A3310
-  return {
-    available: true,
-    millesime: input.millesime,
-    sources,
-    ...(input.millesime === 2025
-      ? { line51: euros(A3310_2025.taxeReductionsCapital({ baseImposableIn: m0(input.capitalReductionBaseCents, 'capitalReductionBaseCents') }).ligne51) }
-      : {}),
-    totalLines47To133: euros(A3310M.taxesAssimilees({ taxesIn: list(input.taxesCents, 'taxesCents') }).totalLignes47A133),
-    line47: euros(A3310M.taxePubliciteImprimes({ baseImposableIn: m0(input.printedAdvertisingBaseCents, 'printedAdvertisingBaseCents') }).ligne47),
-    line90A: euros(
-      A3310M.taxeProduitsPhytopharmaceutiques({
-        baseAIn: m0(input.plantProtectionBaseACents, 'plantProtectionBaseACents'),
-        baseBIn: m0(input.plantProtectionBaseBCents, 'plantProtectionBaseBCents'),
-      }).ligne90a,
-    ),
+  const bases = {
+    baseLigne47In: m0(input.printedAdvertisingBaseCents, 'printedAdvertisingBaseCents'),
+    baseLigne90aAIn: m0(input.plantProtectionBaseACents, 'plantProtectionBaseACents'),
+    baseLigne90aBIn: m0(input.plantProtectionBaseBCents, 'plantProtectionBaseBCents'),
+    autresTaxesIn: list(input.taxesCents, 'taxesCents'),
   }
+  if (input.millesime === 2025) {
+    const r = A3310_2025.totalDeLAnnexe({ ...bases, baseLigne51In: m0(input.capitalReductionBaseCents, 'capitalReductionBaseCents') })
+    return { available: true, millesime: input.millesime, sources, line51: euros(r.ligne51), totalLines47To133: euros(r.totalLignes47A133), line47: euros(r.ligne47), line90A: euros(r.ligne90a) }
+  }
+  const r = A3310.totalDeLAnnexe(bases)
+  return { available: true, millesime: input.millesime, sources, totalLines47To133: euros(r.totalLignes47A133), line47: euros(r.ligne47), line90A: euros(r.ligne90a) }
+}
+
+/** The line and box code of the tax on printed advertising: line 47, code 4213, on the annex 3310-A and on the CA12 (3517-S). */
+export function printedAdvertisingTaxLine(input: { form: '3310-A' | '3517-S'; millesime: number }): ForMillesime<{ line: string; code: number }> {
+  const sources = sourcesOf(input.form === '3310-A' ? 'a3310' : 'ca12', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.form === '3310-A' ? (input.millesime === 2025 ? A3310_2025 : A3310) : input.millesime === 2025 ? Ca12IV_2025 : Ca12IV
+  const r = m.ligneDeTaxeSurLaPubliciteImprimee({})
+  return { available: true, millesime: input.millesime, sources, line: lineName(r.ligne.tag), code: Number(r.code) }
 }
 
 export interface Annex3310APenaltiesInput {

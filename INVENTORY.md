@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1106 rules: 894 call `@kledg/law`.**
+**1113 rules: 894 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 148 | 0 | 0 | 0 | 32 | 18 | 198 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 54 | 0 | 0 | 0 | 8 | 5 | 67 |
-| [VAT](#vat) | 174 | 1 | 0 | 1 | 25 | 11 | 212 |
+| [VAT](#vat) | 174 | 2 | 2 | 1 | 25 | 11 | 215 |
 | [Corporate tax](#corporate-tax) | 133 | 7 | 5 | 0 | 18 | 3 | 166 |
-| [Local taxes](#local-taxes) | 50 | 1 | 5 | 0 | 5 | 1 | 62 |
+| [Local taxes](#local-taxes) | 50 | 1 | 6 | 0 | 5 | 1 | 63 |
 | [Forms](#forms) | 93 | 4 | 1 | 2 | 10 | 4 | 114 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 94 | 0 | 8 | 0 | 5 | 3 | 110 |
-| [Other](#other) | 39 | 0 | 4 | 0 | 10 | 4 | 57 |
-| **Total** | **894** | **16** | **23** | **3** | **118** | **52** | **1106** |
+| [Other](#other) | 39 | 0 | 7 | 0 | 10 | 4 | 60 |
+| **Total** | **894** | **17** | **29** | **3** | **118** | **52** | **1113** |
 
 ## Differences from the text
 
@@ -545,6 +545,9 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | VAT-212 | `lib/deadlines/rules.ts:344` `RULES` | Refund of VAT paid in another member state through the French portal: by 30 September of the next year, period of three months to a year, at least 400 € (50 € for a year), invoice copies from 1 000 € (250 € for fuel) | CGI art. 289 D; CGI ann. II art. 242-0 R, 242-0 T and 242-0 U (Directive 2008/9/CE art. 15 to 17) (not cited) | calls | `euVatRefundClaim` | deadline tva-remboursement-ue and a check |
 | VAT-213 | `lib/deadlines/rules.ts:430` `RULES (no VAT cessation rule)` | On a sale or cessation of the activity: the declaration of cessation and the last VAT return within thirty days, sixty at the simplified regime | CGI art. 286, I, 1°; 287, 4 (not cited) | calls | `vatCessation` | Kledg has the IS cessation deadline (is-cessation) but none for VAT; vatCessation (scope DéclarationDeCessation of Cgi_287, Cgi_286) gives the days and the last day from the date of the cessation |
 | VAT-214 | `lib/fixed-assets/record-disposal.service.ts:861` `computeVatReturn` | Transfer of a universality of goods (a whole business or an autonomous branch): no supply, the beneficiary continues the transferor, who makes no regularisation of deductions; otherwise the regularisations of ann. II 207 apply | CGI art. 257 bis; CGI ann. II art. 207, III, 4, 1°; CIBS art. L211-107, L211-108 (not cited) | calls | `vatBusinessTransfer` | the VAT return holds no cessation case; vatBusinessTransfer (Cgi_257_bis until 2026, Cibs_l211_108 from 2027) says whether the sale is a transfer of a universality, and globalVatRegularisation (exempted) gives the regularisations otherwise |
+| VAT-215 | `lib/vat-returns/annexes.ts:175` `vehicleTaxAnnex` | Total of lines 47 to 133 of the 3310-A (to line 29 of the CA3) with line 47, the tax on printed advertising at 1 % of its base, computed once | form 3310-A-SD; CIBS art. L454-29 (not cited) | partial | `annex3310A` | annex3310A totals since 0.40 the lines it computes from their bases (47, 90A, 51 in 2025) with taxesCents; Kledg calls it once for line 47 and again with line 47 in taxesCents and no base (not double-counted, but the total is not drawn from the base): pass printedAdvertisingBaseCents with the other taxes and drop line 47 from taxesCents |
+| VAT-216 | `lib/vat-returns/annexes.ts:158` `vehicleTaxAnnex` | Line 47 (code 4213) of the CA12 carries the tax on printed advertising, as on the 3310-A | form 3517-S-SD cadre IV; CIBS art. D454-9 (not cited) | api-unused | `printedAdvertisingTaxLine` | Kledg leaves the line of the CA12 to the user ('36 à 94') |
+| VAT-217 | `lib/vat-returns/annexes.ts:217` `printedAdvertisingYearOf` | The return carrying the tax on printed advertising: CA3 of March or of the first quarter of the next year (due 15 to 24 April) from the 2025 expenses, the CA12 of the exercice running on 31 December (second working day of May, or three months after another closing); up to the 2024 expenses, the return of the operations of March of the next year | CIBS art. L454-34; D454-9; D161-27; A161-28; L454-29 (note); CGI art. 302 bis MA, V (not cited) | api-unused | `printedAdvertisingReturn` | local reading in printedAdvertisingYearOf (LAW-MISSING); for the 2024 expenses at the simplified regime the law package reads the CA12 that declares March 2025, Kledg the one holding 31 December 2024 |
 
 ## Corporate tax
 
@@ -783,6 +786,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | LOC-066 | `lib/local-taxes/cfe.ts:1` | IFER of photovoltaic and hydraulic plants of 100 kW or more: tariff per kW, reduced for photovoltaic plants commissioned after 1 January 2021 for twenty years, increase for photovoltaic plants from 2027 and for hydraulic plants after the end of a concession | CGI art. 1519 F (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
 | LOC-067 | `lib/local-taxes/cfe.ts:1` | IFER of electrical transformers of the public networks by upstream voltage (above 350, 130 or 50 kV) | CGI art. 1519 G (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
 | LOC-068 | `lib/local-taxes/cfe.ts:1` | IFER of radio stations: amount per station (audiovisual stations, emitters without agreement 10 %), 75 % reduction the first three years of a new station, half in white zones, divided among the operators sharing it | CGI art. 1519 H (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
+| LOC-069 | `lib/premises/rules.ts:250` `developmentTaxParts` | Taxe d'aménagement of each part: the base by the rate voted (communal or intercommunal, 1 % by default where instituted by right; departmental; Île-de-France), bounds 1 % to 5 % (20 % in a raised sector), 2,5 %, 1 % | CGI art. 1635 quater L; M; N (not cited) | api-unused | `developmentTaxAmount` | computed locally (LAW-MISSING), rounded to the cent like the law package; the 1 % default without deliberation is not applied in Kledg |
 
 ## Forms
 
@@ -1204,3 +1208,6 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | OTH-055 | `lib/other-taxes/rules.ts:1` | TGAP rates by operation and year: waste storage and thermal treatment by category, hazardous waste, emissions, washing products by phosphate content, extraction materials; indexed rates flagged; 450 € minimum per waste installation | C. douanes art. 266 nonies; CGI art. 299 quater (not cited) | api-unused | `tgap` | Kledg does not track the TGAP (OTH-TGAP) |
 | OTH-056 | `lib/other-taxes/rules.ts:1` | TGAP declaration and payment: annual return by 31 May with instalments on 31 May, 31 July and 31 October (until 2019, waste until 2020), then with the CA3 of the first quarter or April, the CA12 of the exercice, or by 25 April; at most three instalments | C. douanes art. 266 undecies; CGI art. 299 septies (not cited) | api-unused | `tgapCalendar` | Kledg does not track the TGAP (OTH-TGAP); the instalment regulation is not held |
 | OTH-057 | `lib/other-taxes/rules.ts:1` | Taxes on the storage and the thermal treatment of waste from 1 March 2026: taxed operations, tariffs per tonne 2026 to 2030 by hazard and performance, sorting residues, 200 € surcharge for irregular operations in 2026 | CIBS art. L433-45; L433-57; L433-58; L433-74; L433-86; L433-88; L433-90 (not cited) | api-unused | `wasteTax` | Kledg does not track the taxes on waste (OTH-TGAP) |
+| OTH-058 | `lib/other-taxes/rules.ts:252` `otherTaxesYear` | Due label and date of the tax on printed advertising: the return that carries it and its due date | CIBS art. D454-9; D161-27; A161-28; CGI art. 302 bis MA, V (not cited) | api-unused | `printedAdvertisingReturn` | the item has no due date (dueDate null); printedAdvertisingReturn gives it with the regime, the filing day or the exercice |
+| OTH-059 | `lib/other-taxes/rules.ts:149` `c3sLegalFormOf` | Legal forms liable to the C3S: SA, SAS, SASU, SELAS (1°), SARL, EURL, SELARL (2°), SCS and SCA (3°), SNC (6°), GIE (7°); not a société civile or an entrepreneur individuel | CSS art. L137-30; L651-1 (not cited) | api-unused | `c3sLiableForm` | local list (LAW-MISSING); it reads an SCS as 'other', not liable, where the article's 3° covers every société en commandite |
+| OTH-060 | `lib/other-taxes/rules.ts:183` `lowEmission` | Low-emission light vehicle of the fleet tax: M1 or N1 (L6e, L7e from 1 March 2026), WLTP at most 50 g/km of CO2 and pollutants at most 80 % of the strictest limit, or, not WLTP or outside the Euro 5/6 regulation, electricity or hydrogen only; very low emission: low-emission and electricity or hydrogen only | CIBS art. L421-3-1; C. env. art. L224-6-2; L224-6-4 (not cited) | api-unused | `lowEmissionVehicle` | local test WLTP at most 50 g/km (LAW-MISSING), without the pollutant condition, the category or the energy of a non-WLTP vehicle |

@@ -336,7 +336,8 @@
         "note": "c3sContribution, shown only above 19 M€ of the previous year's accounts 70: amount and 15 May deadline (c3s). The mapping of Kledg legal forms to the C3S forms is local (LAW-MISSING)."
       },
       "law": [
-        "c3sContribution"
+        "c3sContribution",
+        "c3sLiableForm"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
@@ -593,7 +594,9 @@
       },
       "law": [
         "printedAdvertisingTax",
-        "annex3310A"
+        "annex3310A",
+        "printedAdvertisingReturn",
+        "printedAdvertisingTaxLine"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
@@ -626,7 +629,8 @@
       "law": [
         "fleetIncentiveTax",
         "fleetIncentiveTaxLiability",
-        "annex3310A"
+        "annex3310A",
+        "lowEmissionVehicle"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
