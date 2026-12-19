@@ -1,0 +1,294 @@
+> Module Securite_sociale_r243_18
+
+## Code de la sécurité sociale, article R243-18
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
+
+**Majorations de retard des cotisations (jusqu'en 2019).** Le champ
+MajorationDeRetard donne, jusqu'au 31 décembre 2019, la majoration de retard
+de 5 % des cotisations et contributions non versées aux dates limites
+d'exigibilité (premier alinéa) et la majoration complémentaire par mois ou
+fraction de mois écoulé à compter de la date d'exigibilité (deuxième
+alinéa) : 0,4 % jusqu'au 11 mars 2018, 0,2 % ensuite. Lectures retenues :
+comme à l'article R. 243-16 (mois compté dès qu'une fraction en est écoulée,
+de quantième à quantième ; majorations arrondies au centime chacune). Le
+décompte propre aux contrôles (troisième alinéa : majoration complémentaire
+à partir du 1er février de l'année suivante, 0,1 % en cas de paiement dans
+les trente jours de la mise en demeure) n'est pas écrit. À compter du 1er
+janvier 2020, l'article fixe la majoration du manquement réitéré (L. 243-7-6),
+que ce champ ne calcule pas ; la majoration de retard passe à l'article
+R. 243-16. Rédactions en vigueur depuis le 1er janvier 2014 ; avant, aucune
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer24318_2014_01_01
+  -- Securitesocialer24318_2018_03_12
+  -- Securitesocialer24318_2019_07_08
+  -- Securitesocialer24318_2020_01_01
+  -- Securitesocialer24318_2023_04_14
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application MajorationDeRetard:
+  entrée date_appréciation contenu date
+  entrée date_exigibilité contenu date
+  entrée date_paiement contenu date
+  entrée cotisations contenu argent
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat taux_initial contenu décimal
+  résultat taux_mensuel contenu décimal
+  résultat nombre_de_mois contenu entier
+  résultat majoration_initiale contenu argent
+  résultat majoration_complémentaire contenu argent
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Securitesocialer24318_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-03-12|
+  conséquence égal à Securitesocialer24318_2018_03_12
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-07-08|
+  conséquence égal à Securitesocialer24318_2019_07_08
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialer24318_2020_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-04-14|
+  conséquence égal à Securitesocialer24318_2023_04_14
+```
+
+### Version du 2014-01-01 au 2018-03-12 | LEGIARTI000028273766
+
+Il est appliqué une majoration de retard de 5 % du montant des cotisations et
+contributions qui n'ont pas été versées aux dates limites d'exigibilité fixées
+aux articles R. 243-6, R. 243-6-1,
+
+R. 243-7 et R. 243-9 à R. 243-11.
+
+A cette majoration s'ajoute une majoration complémentaire de 0,4 % du montant
+des cotisations et contributions dues, par mois ou fraction de mois écoulé, à
+compter de la date d'exigibilité des cotisations et contributions.
+
+Dans le cadre des contrôles mentionnés aux articles R. 133-8, R. 243-59 et R.
+243-59-3, la majoration complémentaire n'est décomptée qu'à partir du 1er
+février de l'année qui suit celle au titre de laquelle les régularisations
+sont effectuées.
+
+### Version du 2018-03-12 au 2019-07-08 | LEGIARTI000036703549
+
+Il est appliqué une majoration de retard de 5 % du montant des cotisations et
+contributions qui n'ont pas été versées aux dates limites d'exigibilité fixées
+aux articles R. 243-6, R. 243-6-1,
+
+R. 243-7 et R. 243-9 à R. 243-11.
+
+A cette majoration s'ajoute une majoration complémentaire de 0,2 % du montant
+des cotisations et contributions dues, par mois ou fraction de mois écoulé, à
+compter de la date d'exigibilité des cotisations et contributions.
+
+Dans le cadre des contrôles mentionnés aux articles R. 243-59 et R. 243-59-3,
+la majoration complémentaire n'est décomptée qu'à partir du 1er février de
+l'année qui suit celle au titre de laquelle les régularisations sont
+effectuées. Le taux de cette majoration complémentaire est abaissé à 0,1 % en
+cas de paiement des cotisations et contributions faisant l'objet du
+redressement dans les trente jours suivant l'émission de la mise en demeure.
+
+### Version du 2019-07-08 au 2020-01-01 | LEGIARTI000038787091
+
+Il est appliqué une majoration de retard de 5 % du montant des cotisations et
+contributions qui n'ont pas été versées aux dates limites d'exigibilité.
+
+A cette majoration s'ajoute une majoration complémentaire de 0,2 % du montant
+des cotisations et contributions dues, par mois ou fraction de mois écoulé, à
+compter de la date d'exigibilité des cotisations et contributions.
+
+Dans le cadre des contrôles mentionnés aux articles R. 243-59 et R. 243-59-3,
+la majoration complémentaire n'est décomptée qu'à partir du 1er février de
+l'année qui suit celle au titre de laquelle les régularisations sont
+effectuées. Le taux de cette majoration complémentaire est abaissé à 0,1 % en
+cas de paiement des cotisations et contributions faisant l'objet du
+redressement dans les trente jours suivant l'émission de la mise en demeure.
+
+### Version du 2020-01-01 au 2023-04-14 | LEGIARTI000039222589
+
+La majoration prévue à l'article L. 243-7-6 est appliquée si les observations
+effectuées à l'occasion d'un précédent contrôle ont été notifiées moins de six
+ans avant la date de notification des nouvelles observations constatant le
+manquement aux mêmes obligations.
+
+Cette majoration est appliquée à la part du montant du redressement résultant
+du manquement réitéré aux obligations en cause.
+
+### Version à compter du 2023-04-14 | LEGIARTI000047437198
+
+La majoration prévue à l'article L. 243-7-6 est appliquée si les observations
+effectuées à l'occasion d'un précédent contrôle ont été notifiées moins de six
+ans avant la date de notification des nouvelles observations constatant le
+manquement aux mêmes obligations.
+
+Le délai mentionné au premier alinéa court à compter, selon le cas, soit de la
+date de la mise en demeure mentionnée au premier alinéa de l'article L. 244-2
+soit de la date de réception des observations mentionnée au deuxième alinéa du
+IV de l'article R. 243-59.
+
+Cette majoration est appliquée à la part du montant du redressement résultant
+du manquement réitéré aux obligations en cause.
+
+### Règles
+
+```catala
+champ d'application MajorationDeRetard:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à
+    (texte sous forme Securitesocialer24318_2014_01_01
+     ou texte sous forme Securitesocialer24318_2018_03_12
+     ou texte sous forme Securitesocialer24318_2019_07_08)
+    et date_paiement > date_exigibilité
+
+  # « Il est appliqué une majoration de retard de 5 % du montant des
+  # cotisations et contributions qui n'ont pas été versées aux dates limites
+  # d'exigibilité »
+  définition taux_initial égal à si concerné alors 5 % sinon 0 %
+
+  # « A cette majoration s'ajoute une majoration complémentaire de 0,4 % »
+  # (0,2 % à compter du 12 mars 2018) « du montant des cotisations et
+  # contributions dues, par mois ou fraction de mois écoulé, à compter de la
+  # date d'exigibilité des cotisations et contributions »
+  définition taux_mensuel égal à
+    si non concerné alors 0 %
+    sinon si texte sous forme Securitesocialer24318_2014_01_01 alors 0,4 %
+    sinon 0,2 %
+
+  définition nombre_de_mois égal à
+    soit n égal à
+      (Date.accès_année de date_paiement - Date.accès_année de date_exigibilité) * 12
+      + Date.accès_mois de date_paiement - Date.accès_mois de date_exigibilité
+    dans
+    si non concerné alors 0
+    sinon si Date.ajout_arrondi_inférieur de date_exigibilité, (n * 1 mois)
+             >= date_paiement
+    alors n
+    sinon n + 1
+
+  définition majoration_initiale égal à cotisations * taux_initial
+  définition majoration_complémentaire égal à
+    cotisations * (taux_mensuel * (décimal de nombre_de_mois))
+  définition majoration égal à majoration_initiale + majoration_complémentaire
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat v2018 contenu MajorationDeRetard
+  résultat v2018_mars contenu MajorationDeRetard
+  résultat v2019 contenu MajorationDeRetard
+  résultat v2020 contenu MajorationDeRetard
+  résultat grand contenu MajorationDeRetard
+
+champ d'application TestMajoration:
+  définition v2018 égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2018-03-11| -- date_exigibilité: |2018-01-15|
+    -- date_paiement: |2018-03-11| -- cotisations: 10 000 € }
+  assertion v2018.nombre_de_mois = 2
+  assertion v2018.majoration = 580 €
+  définition v2018_mars égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2018-03-12| -- date_exigibilité: |2018-01-15|
+    -- date_paiement: |2018-03-12| -- cotisations: 10 000 € }
+  assertion v2018_mars.majoration = 540 €
+  définition v2019 égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2019-12-31| -- date_exigibilité: |2019-11-15|
+    -- date_paiement: |2019-12-31| -- cotisations: 10 000 € }
+  assertion v2019.nombre_de_mois = 2
+  assertion v2019.majoration = 540 €
+  définition v2020 égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2020-01-01| -- date_exigibilité: |2019-11-15|
+    -- date_paiement: |2020-01-01| -- cotisations: 10 000 € }
+  assertion non v2020.concerné
+  assertion v2020.majoration = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de MajorationDeRetard avec {
+    -- date_appréciation: |2019-06-01| -- date_exigibilité: |2019-05-15|
+    -- date_paiement: |2019-06-01| -- cotisations: 30 000 000 € }
+  assertion grand.majoration = 1 560 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+  résultat veille_1 contenu Texte
+  résultat jour_1 contenu Texte
+  résultat veille_2 contenu Texte
+  résultat jour_2 contenu Texte
+  résultat veille_3 contenu Texte
+  résultat jour_3 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-03-11| }).texte
+  assertion veille_0 sous forme Securitesocialer24318_2014_01_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-03-12| }).texte
+  assertion jour_0 sous forme Securitesocialer24318_2018_03_12
+  définition veille_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-07-07| }).texte
+  assertion veille_1 sous forme Securitesocialer24318_2018_03_12
+  définition jour_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-07-08| }).texte
+  assertion jour_1 sous forme Securitesocialer24318_2019_07_08
+  définition veille_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-12-31| }).texte
+  assertion veille_2 sous forme Securitesocialer24318_2019_07_08
+  définition jour_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2020-01-01| }).texte
+  assertion jour_2 sous forme Securitesocialer24318_2020_01_01
+  définition veille_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-04-13| }).texte
+  assertion veille_3 sous forme Securitesocialer24318_2020_01_01
+  définition jour_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-04-14| }).texte
+  assertion jour_3 sous forme Securitesocialer24318_2023_04_14
+```
