@@ -1,0 +1,176 @@
+> Module Travail_r4163_8
+
+## Code du travail, article R4163-8
+
+_Partie réglementaire ; Quatrième partie : Santé et sécurité au travail ; Livre Ier : Dispositions générales ; Titre VI : Dispositions particulières à certains facteurs de risques professionnels et à la pénibilité ; Chapitre III : Accords en faveur de la prévention de la pénibilité ; Section 2 : Procédure_
+
+**Déclaration des facteurs de risques professionnels dans la déclaration
+sociale nominative.** Le champ Déclaration donne, pour un salarié exposé
+au-delà des seuils, la paie au titre de laquelle l'employeur déclare au plus
+tard les facteurs auxquels il a été exposé : celle du mois de décembre pour
+un contrat qui demeure en cours à la fin de l'année civile (I), celle de la
+fin du contrat pour un contrat d'au moins un mois qui s'achève dans l'année
+(II) ; rien n'est dû pour un contrat de moins d'un mois achevé dans l'année.
+Il donne aussi la date jusqu'à laquelle la déclaration peut être rectifiée
+(IV, 1°) : le 5 ou le 15 avril de l'année suivante, selon l'échéance de la
+déclaration de l'article R. 133-14 du code de la sécurité sociale. Une
+rédaction est tenue, depuis le 1er janvier 2019 ; avant, aucune.
+
+Lectures retenues : la paie est désignée par le premier jour de son mois ;
+l'exposition au-delà des seuils de l'article D. 4163-2, l'échéance du 5 ou
+du 15 et la durée du contrat sont des entrées. La rectification en faveur du
+salarié pendant trois ans (IV, 2°) n'est pas calculée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr41638_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Déclaration:
+  entrée date_appréciation contenu date
+  # Année civile d'exposition.
+  entrée année contenu entier
+  # Le contrat demeure en cours à la fin de l'année civile (I).
+  entrée contrat_en_cours_fin_année contenu booléen
+  # Sinon : jour de fin du contrat dans l'année, et durée d'au moins un mois
+  # (II).
+  entrée fin_du_contrat contenu date
+  entrée durée_au_moins_un_mois contenu booléen
+  # Échéance de la déclaration de l'article R. 133-14 le 5 du mois (sinon le
+  # 15).
+  entrée échéance_le_5 contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_due contenu booléen
+  # Premier jour du mois de la paie au titre de laquelle la déclaration est
+  # faite au plus tard.
+  résultat paie_au_plus_tard contenu date
+  résultat rectification_jusqu_au contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travailr41638_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000036409881
+
+I.-Au terme de chaque année civile et au plus tard au titre de la paie du mois
+de décembre, l'employeur déclare, dans le cadre de la déclaration prévue à
+l'article L. 133-5-3 du code de la sécurité sociale auprès de l'organisme
+gestionnaire au niveau local ou de la caisse mentionnée à l'article L. 723-2
+du code rural et de la pêche maritime, pour les travailleurs titulaires d'un
+contrat de travail qui demeure en cours à la fin de l'année civile, le ou les
+facteurs de risques professionnels définis à l'article L. 4163-1 du présent
+code auxquels ils ont été exposés au-delà des seuils fixés à l'article D.
+4163-2 au cours de l'année civile considérée.
+
+II.-Pour les travailleurs titulaires d'un contrat de travail d'une durée
+supérieure ou égale à un mois qui s'achève au cours de l'année civile,
+l'employeur déclare dans la déclaration mentionnée au I de cet article et au
+plus tard lors de la paie effectuée au titre de la fin de ce contrat de
+travail le ou les facteurs de risques professionnels définis à l'article D.
+4163-2 auxquels ils ont été exposés.
+
+III.-La déclaration prévue au I et au II du présent article est effectuée dans
+les mêmes conditions auprès de l'organisme mentionné à l'article L. 133-5-10
+du code de la sécurité sociale par les employeurs utilisant les dispositifs
+mentionnés à l'article L. 133-5-6 du même code.
+
+IV.-L'employeur peut rectifier sa déclaration des facteurs de risques
+professionnels :
+
+1° Jusqu'au 5 ou au 15 avril de l'année qui suit celle au titre de laquelle
+elle a été effectuée, selon l'échéance de transmission de la déclaration
+mentionnée à l'article R. 133-14 du code de la sécurité sociale qui lui est
+applicable ;
+
+2° Par dérogation au 1°, dans les cas où la rectification est faite en faveur
+du salarié, pendant la période de trois ans mentionnée au premier alinéa de
+l'article L. 244-3 du code de la sécurité sociale.
+
+### Règles
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # II : « Pour les travailleurs titulaires d'un contrat de travail d'une
+  # durée supérieure ou égale à un mois qui s'achève au cours de l'année
+  # civile ».
+  définition déclaration_due égal à
+    applicable et (contrat_en_cours_fin_année ou durée_au_moins_un_mois)
+  # I : « au plus tard au titre de la paie du mois de décembre » ; II : « au
+  # plus tard lors de la paie effectuée au titre de la fin de ce contrat ».
+  définition paie_au_plus_tard égal à
+    si contrat_en_cours_fin_année
+    alors Date.depuis_année_mois_jour de année, 12, 1
+    sinon Date.premier_jour_du_mois de fin_du_contrat
+  # IV, 1° : « Jusqu'au 5 ou au 15 avril de l'année qui suit celle au titre
+  # de laquelle elle a été effectuée ».
+  définition rectification_jusqu_au égal à
+    Date.depuis_année_mois_jour de (année + 1), 4, (si échéance_le_5 alors 5 sinon 15)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat en_cours contenu Déclaration
+  résultat fin contenu Déclaration
+  résultat court contenu Déclaration
+  résultat avant contenu Déclaration
+
+champ d'application TestDéclaration:
+  définition en_cours égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026
+    -- contrat_en_cours_fin_année: vrai -- fin_du_contrat: |2026-12-31|
+    -- durée_au_moins_un_mois: vrai -- échéance_le_5: vrai }
+  définition fin égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-06-15| -- année: 2026
+    -- contrat_en_cours_fin_année: faux -- fin_du_contrat: |2026-06-15|
+    -- durée_au_moins_un_mois: vrai -- échéance_le_5: faux }
+  définition court égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-06-15| -- année: 2026
+    -- contrat_en_cours_fin_année: faux -- fin_du_contrat: |2026-06-15|
+    -- durée_au_moins_un_mois: faux -- échéance_le_5: faux }
+  définition avant égal à résultat de Déclaration avec {
+    -- date_appréciation: |2018-12-31| -- année: 2018
+    -- contrat_en_cours_fin_année: vrai -- fin_du_contrat: |2018-12-31|
+    -- durée_au_moins_un_mois: vrai -- échéance_le_5: vrai }
+  assertion en_cours.déclaration_due
+  assertion en_cours.paie_au_plus_tard = |2026-12-01|
+  assertion en_cours.rectification_jusqu_au = |2027-04-05|
+  assertion fin.paie_au_plus_tard = |2026-06-01|
+  assertion fin.rectification_jusqu_au = |2027-04-15|
+  assertion non court.déclaration_due
+  assertion non avant.applicable
+  assertion non avant.déclaration_due
+```
