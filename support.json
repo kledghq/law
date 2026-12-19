@@ -30,24 +30,20 @@
    ],
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -321,24 +317,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -406,8 +398,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -415,7 +407,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -456,9 +447,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -468,7 +459,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -610,6 +600,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -685,7 +676,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -788,24 +778,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -873,8 +859,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -882,7 +868,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -923,9 +908,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -935,7 +920,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -1078,6 +1062,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -1153,7 +1138,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -1256,24 +1240,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1345,8 +1325,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -1354,7 +1334,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -1395,9 +1374,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1407,7 +1386,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -1547,6 +1525,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -1622,7 +1601,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
@@ -1731,24 +1709,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1816,8 +1790,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -1825,7 +1799,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -1866,9 +1839,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1878,7 +1851,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -2018,6 +1990,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -2093,7 +2066,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
@@ -2202,24 +2174,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2282,8 +2250,8 @@
      "tagged": true,
      "rules": 93,
      "counts": {
-      "calls": 77,
-      "partial": 3,
+      "calls": 78,
+      "partial": 2,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 9,
@@ -2291,7 +2259,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -2322,22 +2289,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2443,6 +2408,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -2515,7 +2481,6 @@
      "IR-MICRO-CEILING",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -2627,24 +2592,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2714,8 +2675,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -2723,7 +2684,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -2764,9 +2724,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2776,7 +2736,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -2917,6 +2876,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -2993,7 +2953,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -3097,24 +3056,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3186,8 +3141,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -3195,7 +3150,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -3236,9 +3190,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3248,7 +3202,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -3388,6 +3341,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -3463,7 +3417,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
@@ -3572,24 +3525,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3657,8 +3606,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -3666,7 +3615,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -3707,9 +3655,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3719,7 +3667,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -3862,6 +3809,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -3937,7 +3885,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -4041,24 +3988,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4123,8 +4066,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 75,
-      "partial": 3,
+      "calls": 76,
+      "partial": 2,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -4132,7 +4075,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -4163,22 +4105,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4275,6 +4215,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -4343,7 +4284,6 @@
      "IR-CFE-SCI",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -4449,24 +4389,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4536,8 +4472,8 @@
      "tagged": true,
      "rules": 111,
      "counts": {
-      "calls": 93,
-      "partial": 3,
+      "calls": 94,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 8,
@@ -4545,7 +4481,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -4586,9 +4521,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4598,7 +4533,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -4729,6 +4663,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -4803,7 +4738,6 @@
      "ACC-ANTI-FRAUD",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -4908,24 +4842,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4988,8 +4918,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 75,
-      "partial": 3,
+      "calls": 76,
+      "partial": 2,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -4997,7 +4927,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -5028,22 +4957,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5140,6 +5067,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -5210,7 +5138,6 @@
      "IR-FEC-BNC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -5321,24 +5248,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5401,8 +5324,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 75,
-      "partial": 3,
+      "calls": 76,
+      "partial": 2,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -5410,7 +5333,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -5441,22 +5363,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5553,6 +5473,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -5623,7 +5544,6 @@
      "IR-FEC-BNC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -5734,24 +5654,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5821,8 +5737,8 @@
      "tagged": true,
      "rules": 115,
      "counts": {
-      "calls": 95,
-      "partial": 3,
+      "calls": 96,
+      "partial": 2,
       "api-unused": 2,
       "missing": 1,
       "not-suited": 10,
@@ -5830,7 +5746,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -5871,9 +5786,9 @@
      "tagged": true,
      "rules": 72,
      "counts": {
-      "calls": 51,
+      "calls": 52,
       "partial": 1,
-      "api-unused": 6,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5883,7 +5798,6 @@
        "OTH-072"
       ],
       "api-unused": [
-       "OTH-065",
        "OTH-067",
        "OTH-068",
        "OTH-069",
@@ -6023,6 +5937,7 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -6098,7 +6013,6 @@
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -6207,24 +6121,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -6287,8 +6197,8 @@
      "tagged": true,
      "rules": 89,
      "counts": {
-      "calls": 75,
-      "partial": 3,
+      "calls": 76,
+      "partial": 2,
       "api-unused": 0,
       "missing": 1,
       "not-suited": 7,
@@ -6296,7 +6206,6 @@
      },
      "open": {
       "partial": [
-       "FRM-009",
        "FRM-048",
        "FRM-114"
       ],
@@ -6327,22 +6236,20 @@
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -6435,6 +6342,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -6507,7 +6415,6 @@
      "IR-EI-DENOMINATION",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"

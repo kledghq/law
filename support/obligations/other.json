@@ -394,11 +394,12 @@
       "issue": "regulated-activities",
       "frequency": "each year, for the last exercice closed",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "components/features/training-report/training-report-page.tsx",
           "lib/training-report/compute.ts"
         ],
-        "note": "lib/training-report/compute.ts calls trainingReportFrameC, trainingReportFrameD and trainingReportFrameDAccounts with the millésime of the filing year; frames E, F-1 and G are proposed from Kledg's data. Missing: the box layout of the form (no PDF) and frames E/F/G from the law, LAW-MISSING."
+        "note": "lib/training-report/compute.ts calls trainingReportFrameE, F and G (pedagogicalFrames) and frame C on the server; components/features/training-report/training-report-page.tsx recomputes F-1, F-3 and F-4 with the law as the user types and shows the form lines; the CSV export and MCP get_training_report (formFrames) use the same. The BPF is filed online on Mon Activité Formation from these figures; F-2 within F-1 and frame G trainees with line 10 products stay local checks (LAW-MISSING)."
       },
       "law": [
         "trainingReportFrameC",
