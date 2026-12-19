@@ -252,11 +252,11 @@
       "frequency": "continuous",
       "penalty": "7 500 € per software or cash system without the certificate or attestation, with sixty days to comply (CGI art. 1770 duodecies)",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [
           "lib/accounting/integrity/cash-register.ts"
         ],
-        "note": "lib/accounting/integrity/cash-register.ts calls cashRegisterSoftware, cashRegisterSoftwareFine and CASH_REGISTER_ATTESTATION_MODEL; shown in the Archives du grand livre card of the Contrôle fiscal page and in MCP get_ledger_archives. Partial: Kledg holds no signed attestation and no certificate, and from 2027-01-01 only a certificate from an accredited body proves compliance (publisher decision); no setting for sales recorded without an invoice."
+        "note": "lib/accounting/integrity/cash-register.ts calls cashRegisterSoftware, cashRegisterSoftwareFine and CASH_REGISTER_ATTESTATION_MODEL; shown in the Archives du grand livre card of the Contrôle fiscal page and in MCP get_ledger_archives. Out of scope for Kledg itself by the user's decision of 2026-12-19: Kledg will not seek a certificate from an accredited body (needed from 2027-01-01 to prove compliance); it warns the user of the duty and of the fine, and does not claim a certificate."
       },
       "law": [
         "entryCanChange",

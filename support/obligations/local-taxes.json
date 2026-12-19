@@ -193,12 +193,12 @@
       "issue": "large-companies",
       "frequency": "each year, by the second working day after 1 May of the following year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/local-taxes/cvae-form-lines.ts",
           "lib/local-taxes/cvae.ts"
         ],
-        "note": "lib/local-taxes/cvae.ts takes the settlement from cvaeSettlement (cap on the period turnover, rate on the twelve-month turnover, boxes rounded as the form) and the first-instalment adjustment from cvaeSecondInstalmentAdjustment; lib/local-taxes/cvae-form-lines.ts takes the 1329-DEF and 1329-AC boxes from the law; shown on the local-taxes page, its CSV/PDF worksheets and MCP. Supported for the 2024 and 2025 filings. Partial: the 1329-DEF 2026 millésime is not published yet (filing due May 2027)."
+        "note": "lib/local-taxes/cvae.ts takes the settlement from cvaeSettlement (cap on the period turnover, rate on the twelve-month turnover, boxes rounded as the form) and the first-instalment adjustment from cvaeSecondInstalmentAdjustment; lib/local-taxes/cvae-form-lines.ts takes the 1329-DEF and 1329-AC boxes from the law; shown on the local-taxes page, its CSV/PDF worksheets and MCP. Supported for the published millésimes (2024 and 2025 filings), by the user's decision of 2026-12-19; the 1329-DEF 2026 millésime is added when impots.gouv.fr publishes it (filing due May 2027)."
       },
       "law": [
         "cvae",

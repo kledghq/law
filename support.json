@@ -527,6 +527,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -624,13 +625,12 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -949,6 +949,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1046,13 +1047,12 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -1374,6 +1374,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1471,9 +1472,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-COLLECTIVE-AGREEMENT"
@@ -1485,6 +1484,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -1801,6 +1801,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1898,9 +1899,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-COLLECTIVE-AGREEMENT"
@@ -1912,6 +1911,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -2204,6 +2204,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -2290,13 +2291,11 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
      "IR-MICRO-CEILING",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -2315,6 +2314,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -2628,6 +2628,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -2725,16 +2726,15 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-SA-GOVERNANCE",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "CO-SA-FIVE-YEARS"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -3055,6 +3055,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3152,9 +3153,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-COLLECTIVE-AGREEMENT"
@@ -3166,6 +3165,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -3483,6 +3483,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3580,13 +3581,12 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -3874,6 +3874,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3960,9 +3961,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "IR-CFE-SCI",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -3977,6 +3976,7 @@
      "TNS-CFP"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-CORPORATE-ASSETS-USE",
@@ -4280,6 +4280,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4377,8 +4378,6 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -4388,6 +4387,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-CORPORATE-ASSETS-USE",
@@ -4669,6 +4669,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4755,11 +4756,9 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -4777,6 +4776,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -5056,6 +5056,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -5142,11 +5143,9 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -5164,6 +5163,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -5478,6 +5478,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -5575,9 +5576,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -5589,6 +5588,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CHANGES",
      "CO-DISSOLUTION",
@@ -5868,6 +5868,7 @@
      "LOC-1447-M",
      "LOC-1330",
      "LOC-1329-AC",
+     "LOC-1329-DEF",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -5954,13 +5955,11 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "ACC-ANTI-FRAUD",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
      "IR-MICRO-CEILING",
      "IR-EI-DENOMINATION",
-     "LOC-1329-DEF",
      "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
@@ -5981,6 +5980,7 @@
      "TNS-CNAVPL"
     ],
     "out-of-scope": [
+     "ACC-ANTI-FRAUD",
      "ACC-CONSOLIDATION",
      "CO-CORPORATE-ASSETS-USE",
      "CO-INSOLVENCY-FILING",
