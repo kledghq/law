@@ -1,0 +1,246 @@
+> Module Lpf_r_196_2
+
+## Livre des procédures fiscales, article R*196-2
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Deuxième partie : Partie réglementaire, décrets ; Titre III : Le contentieux de l'impôt ; Chapitre premier : Le contentieux de l'établissement de l'impôt et les dégrèvements d'office ; Section I : Procédure préalable auprès de l'administration ; I : Délais de réclamation_
+
+**Délai de réclamation des impôts directs locaux.** Le champ Délai donne le
+dernier jour pour présenter une réclamation relative aux impôts directs
+locaux et aux taxes annexes (la cotisation foncière des entreprises
+comprise) : le 31 décembre de l'année suivant celle de la mise en recouvrement
+du rôle, de la notification d'un avis de mise en recouvrement ou, depuis le
+10 mars 2023, de l'émission d'un titre de perception (a) ; de la réalisation
+de l'événement qui motive la réclamation (b) ; jusqu'au 29 juillet 2026, de la
+réception d'un nouvel avis réparant les erreurs d'expédition (c) et de
+l'année au cours de laquelle le contribuable a eu connaissance certaine de
+cotisations établies à tort ou faisant double emploi (d) ; du versement de
+l'impôt contesté sans rôle, avis ni titre (e). Trois rédactions depuis le
+21 juillet 2013 ; avant, une autre rédaction non tenue ici.
+
+Lectures retenues : la date d'appréciation est le jour où la réclamation est
+appréciée, la date du point de départ une entrée ; pour le d, la date donnée
+est celle de la connaissance certaine. Un point de départ abrogé (c, d depuis
+le 30 juillet 2026) ne donne pas de délai (concerné est faux). Les exceptions
+d'une décision juridictionnelle ou d'un avis de l'article L. 190 (b) sont
+laissées à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfr1962_2013_07_21
+  -- Lpfr1962_2023_03_10
+  -- Lpfr1962_2026_07_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Point:
+  # a : mise en recouvrement du rôle, notification d'un avis de mise en
+  # recouvrement ou (depuis 2023) émission d'un titre de perception.
+  -- MiseEnRecouvrement
+  # b : réalisation de l'événement qui motive la réclamation.
+  -- Événement
+  # c, jusqu'au 29 juillet 2026 : nouvel avis réparant les erreurs
+  # d'expédition.
+  -- NouvelAvis
+  # d, jusqu'au 29 juillet 2026 : connaissance certaine de cotisations
+  # établies à tort ou faisant double emploi.
+  -- CotisationÀTort
+  # e : versement de l'impôt contesté sans rôle, avis ni titre.
+  -- Versement
+
+déclaration champ d'application Délai:
+  entrée date_appréciation contenu date
+  entrée point_de_départ contenu Point
+  entrée date_point_de_départ contenu date
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2013-07-21|
+  conséquence égal à Lpfr1962_2013_07_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-03-10|
+  conséquence égal à Lpfr1962_2023_03_10
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-07-30|
+  conséquence égal à Lpfr1962_2026_07_30
+```
+
+### Version du 2013-07-21 au 2023-03-10 | LEGIARTI000027734501
+
+Pour être recevables, les réclamations relatives aux impôts directs locaux et
+aux taxes annexes doivent être présentées à l'administration des impôts au
+plus tard le 31 décembre de l'année suivant celle, selon le cas :
+
+a) De la mise en recouvrement du rôle ou de la notification d'un avis de mise
+en recouvrement ;
+
+b) De la réalisation de l'événement qui motive la réclamation ; ne constitue
+pas un tel événement une décision juridictionnelle ou un avis mentionné aux
+troisième et cinquième alinéas de l'article L. 190 ;
+
+c) De la réception par le contribuable d'un nouvel avis d'imposition réparant
+les erreurs d'expédition que contenait celui adressé précédemment ;
+
+d) Au cours de laquelle le contribuable a eu connaissance certaine de
+cotisations d'impôts directs établies à tort ou faisant double emploi ;
+
+e) Du versement de l'impôt contesté lorsque cet impôt n'a pas donné lieu à
+l'établissement d'un rôle ou à la notification d'un avis de mise en
+recouvrement.
+
+```catala
+champ d'application Délai:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # a à e dans les deux premières rédactions.
+  définition concerné égal à non (texte sous forme AucunTexte)
+  # « au plus tard le 31 décembre de l'année suivant celle [...] », dans les
+  # trois rédactions.
+  définition dernier_jour égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_point_de_départ + 1), 12, 31
+```
+
+### Version du 2023-03-10 au 2026-07-30 | LEGIARTI000047280419
+
+Pour être recevables, les réclamations relatives aux impôts directs locaux et
+aux taxes annexes doivent être présentées à l'administration des impôts au
+plus tard le 31 décembre de l'année suivant celle, selon le cas :
+
+a) De la mise en recouvrement du rôle, de la notification d'un avis de mise en
+recouvrement ou de l'émission d'un titre de perception ;
+
+b) De la réalisation de l'événement qui motive la réclamation ; ne constitue
+pas un tel événement une décision juridictionnelle ou un avis mentionné aux
+troisième et cinquième alinéas de l'article L. 190 ;
+
+c) De la réception par le contribuable d'un nouvel avis d'imposition ou d'un
+nouveau titre de perception réparant les erreurs d'expédition que contenait
+celui adressé précédemment ;
+
+d) Au cours de laquelle le contribuable a eu connaissance certaine de
+cotisations d'impôts directs établies à tort ou faisant double emploi ;
+
+e) Du versement de l'impôt contesté lorsque cet impôt n'a pas donné lieu à
+l'établissement d'un rôle, à la notification d'un avis de mise en recouvrement
+ou à l'émission d'un titre de perception.
+
+### Version à compter du 2026-07-30 | LEGIARTI000054553347
+
+Pour être recevables, les réclamations relatives aux impôts directs locaux et
+aux taxes annexes doivent être présentées à l'administration des impôts au
+plus tard le 31 décembre de l'année suivant celle, selon le cas :
+
+a) De la mise en recouvrement du rôle, de la notification d'un avis de mise en
+recouvrement ou de l'émission d'un titre de perception ;
+
+b) De la réalisation de l'événement qui motive la réclamation ; ne constitue
+pas un tel événement une décision juridictionnelle ou un avis mentionné aux
+troisième et cinquième alinéas de l'article L. 190 ;
+
+c) (Abrogé) ;
+
+d) (Abrogé) ;
+
+e) Du versement de l'impôt contesté lorsque cet impôt n'a pas donné lieu à
+l'établissement d'un rôle, à la notification d'un avis de mise en recouvrement
+ou à l'émission d'un titre de perception.
+
+```catala
+champ d'application Délai:
+  # « c) (Abrogé) ; d) (Abrogé) »
+  exception définition concerné
+  sous condition texte sous forme Lpfr1962_2026_07_30
+  conséquence égal à
+    selon point_de_départ sous forme
+    -- NouvelAvis: faux
+    -- CotisationÀTort: faux
+    -- n'importe quel: vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-07-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélai:
+  résultat rôle contenu Délai
+  résultat rôle_décembre contenu Délai
+  résultat événement contenu Délai
+  résultat nouvel_avis contenu Délai
+  résultat nouvel_avis_2026 contenu Délai
+  résultat à_tort_veille contenu Délai
+  résultat à_tort_2026 contenu Délai
+  résultat versement contenu Délai
+  résultat avant contenu Délai
+
+champ d'application TestDélai:
+  # CFE : rôle mis en recouvrement le 31 octobre 2025.
+  définition rôle égal à résultat de Délai avec {
+    -- date_appréciation: |2026-12-19| -- point_de_départ: MiseEnRecouvrement
+    -- date_point_de_départ: |2025-10-31| }
+  définition rôle_décembre égal à résultat de Délai avec {
+    -- date_appréciation: |2018-06-01| -- point_de_départ: MiseEnRecouvrement
+    -- date_point_de_départ: |2017-12-31| }
+  définition événement égal à résultat de Délai avec {
+    -- date_appréciation: |2023-03-10| -- point_de_départ: Événement
+    -- date_point_de_départ: |2023-02-01| }
+  définition nouvel_avis égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-29| -- point_de_départ: NouvelAvis
+    -- date_point_de_départ: |2026-01-15| }
+  définition nouvel_avis_2026 égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-30| -- point_de_départ: NouvelAvis
+    -- date_point_de_départ: |2026-01-15| }
+  définition à_tort_veille égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-29| -- point_de_départ: CotisationÀTort
+    -- date_point_de_départ: |2025-03-01| }
+  définition à_tort_2026 égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-30| -- point_de_départ: CotisationÀTort
+    -- date_point_de_départ: |2025-03-01| }
+  définition versement égal à résultat de Délai avec {
+    -- date_appréciation: |2026-07-30| -- point_de_départ: Versement
+    -- date_point_de_départ: |2026-02-01| }
+  définition avant égal à résultat de Délai avec {
+    -- date_appréciation: |2013-07-20| -- point_de_départ: MiseEnRecouvrement
+    -- date_point_de_départ: |2012-10-31| }
+  assertion rôle.concerné
+  assertion rôle.dernier_jour = |2026-12-31|
+  assertion rôle_décembre.dernier_jour = |2018-12-31|
+  assertion événement.dernier_jour = |2024-12-31|
+  assertion nouvel_avis.concerné
+  assertion nouvel_avis.dernier_jour = |2027-12-31|
+  assertion non nouvel_avis_2026.concerné
+  assertion à_tort_veille.dernier_jour = |2026-12-31|
+  assertion non à_tort_2026.concerné
+  assertion versement.dernier_jour = |2027-12-31|
+  assertion non avant.concerné
+```
