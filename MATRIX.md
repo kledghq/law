@@ -16,10 +16,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 90 | 216 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 90 | 217 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7273 | 45 | 112 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 78 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 129 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 132 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 19 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7482 | 7 | 67 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 70 | 0 | 0 |
@@ -36,7 +36,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 0 | 4 | 0 | 0 |
 | [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 1 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 3136 | 0 | 81 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 3136 | 0 | 87 | 0 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](normes/anc/reglement_2014_03_2019/README.md) | 3 | 0 | 3 | 0 | 0 |

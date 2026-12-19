@@ -18,36 +18,81 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 34, 12, 34, 17, ["Code général des impôts, article 286"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 40, 12, 40, 22, ["Code général des impôts, article 286"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 41, 12, 41, 23, ["Code général des impôts, article 286"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 42, 12, 42, 36, ["Code général des impôts, article 286"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 50, 27, 50, 37, ["Texte applicable", "Code général des impôts, article 286"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 55, 22, 55, 39, ["Texte applicable", "Code général des impôts, article 286"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 60, 22, 60, 39, ["Texte applicable", "Code général des impôts, article 286"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 65, 22, 65, 39, ["Texte applicable", "Code général des impôts, article 286"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 70, 22, 70, 39, ["Texte applicable", "Code général des impôts, article 286"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 75, 22, 75, 39, ["Texte applicable", "Code général des impôts, article 286"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 80, 22, 80, 39, ["Texte applicable", "Code général des impôts, article 286"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 84, 22, 84, 32, ["Texte applicable", "Code général des impôts, article 286"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 581, 5, 582, 57, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 583, 32, 583, 65, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 583, 37, 583, 42, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 587, 33, 587, 70, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 590, 46, 590, 56, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 598, 12, 598, 17, ["Tests", "Code général des impôts, article 286"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 602, 5, 603, 52, ["Tests", "Code général des impôts, article 286"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 604, 3, 604, 40, ["Tests", "Code général des impôts, article 286"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 610, 12, 610, 13, ["Tests", "Code général des impôts, article 286"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 611, 12, 611, 17, ["Tests", "Code général des impôts, article 286"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 612, 12, 612, 18, ["Tests", "Code général des impôts, article 286"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 615, 23, 616, 86, ["Tests", "Code général des impôts, article 286"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 617, 27, 618, 86, ["Tests", "Code général des impôts, article 286"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 619, 28, 620, 86, ["Tests", "Code général des impôts, article 286"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 621, 3, 621, 57, ["Tests", "Code général des impôts, article 286"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 622, 3, 622, 39, ["Tests", "Code général des impôts, article 286"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 623, 3, 623, 45, ["Tests", "Code général des impôts, article 286"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 624, 3, 624, 34, ["Tests", "Code général des impôts, article 286"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 50, 12, 50, 17, ["Code général des impôts, article 286"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 56, 12, 56, 22, ["Code général des impôts, article 286"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 57, 12, 57, 23, ["Code général des impôts, article 286"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 58, 12, 58, 36, ["Code général des impôts, article 286"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 76, 12, 76, 17, ["Code général des impôts, article 286"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 78, 12, 78, 20, ["Code général des impôts, article 286"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 79, 12, 79, 22, ["Code général des impôts, article 286"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 82, 12, 82, 22, ["Code général des impôts, article 286"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 83, 12, 83, 28, ["Code général des impôts, article 286"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 84, 12, 84, 43, ["Code général des impôts, article 286"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 86, 12, 86, 53, ["Code général des impôts, article 286"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 94, 27, 94, 37, ["Texte applicable", "Code général des impôts, article 286"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 99, 22, 99, 39, ["Texte applicable", "Code général des impôts, article 286"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 104, 22, 104, 39, ["Texte applicable", "Code général des impôts, article 286"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 109, 22, 109, 39, ["Texte applicable", "Code général des impôts, article 286"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 114, 22, 114, 39, ["Texte applicable", "Code général des impôts, article 286"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 119, 22, 119, 39, ["Texte applicable", "Code général des impôts, article 286"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 124, 22, 124, 39, ["Texte applicable", "Code général des impôts, article 286"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 128, 22, 128, 32, ["Texte applicable", "Code général des impôts, article 286"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 625, 5, 626, 57, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 627, 32, 627, 65, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 627, 37, 627, 42, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 631, 33, 631, 70, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 634, 46, 634, 56, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 640, 5, 641, 57, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 644, 5, 646, 76, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 648, 5, 650, 20, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 652, 5, 654, 13, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 655, 38, 655, 48, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 659, 5, 661, 45, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 663, 5, 663, 53, ["Version du 2026-06-27 au 2222-02-22", "Code général des impôts, article 286"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 671, 12, 671, 17, ["Tests", "Code général des impôts, article 286"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 675, 5, 676, 52, ["Tests", "Code général des impôts, article 286"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 677, 3, 677, 40, ["Tests", "Code général des impôts, article 286"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 683, 12, 683, 13, ["Tests", "Code général des impôts, article 286"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 684, 12, 684, 17, ["Tests", "Code général des impôts, article 286"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 685, 12, 685, 18, ["Tests", "Code général des impôts, article 286"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 688, 23, 689, 86, ["Tests", "Code général des impôts, article 286"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 690, 27, 691, 86, ["Tests", "Code général des impôts, article 286"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 692, 28, 693, 86, ["Tests", "Code général des impôts, article 286"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 694, 3, 694, 57, ["Tests", "Code général des impôts, article 286"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 695, 3, 695, 39, ["Tests", "Code général des impôts, article 286"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 696, 3, 696, 45, ["Tests", "Code général des impôts, article 286"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 697, 3, 697, 34, ["Tests", "Code général des impôts, article 286"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 703, 12, 703, 20, ["Tests", "Code général des impôts, article 286"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 704, 12, 704, 27, ["Tests", "Code général des impôts, article 286"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 705, 12, 705, 18, ["Tests", "Code général des impôts, article 286"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 706, 12, 706, 18, ["Tests", "Code général des impôts, article 286"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 707, 12, 707, 21, ["Tests", "Code général des impôts, article 286"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 708, 12, 708, 30, ["Tests", "Code général des impôts, article 286"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 709, 12, 709, 30, ["Tests", "Code général des impôts, article 286"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 710, 12, 710, 20, ["Tests", "Code général des impôts, article 286"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 711, 12, 711, 17, ["Tests", "Code général des impôts, article 286"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 714, 30, 718, 39, ["Tests", "Code général des impôts, article 286"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 719, 37, 723, 39, ["Tests", "Code général des impôts, article 286"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 724, 28, 728, 39, ["Tests", "Code général des impôts, article 286"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 729, 28, 733, 39, ["Tests", "Code général des impôts, article 286"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 734, 31, 738, 39, ["Tests", "Code général des impôts, article 286"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 739, 40, 743, 39, ["Tests", "Code général des impôts, article 286"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 744, 40, 748, 39, ["Tests", "Code général des impôts, article 286"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 749, 30, 753, 39, ["Tests", "Code général des impôts, article 286"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 754, 27, 758, 39, ["Tests", "Code général des impôts, article 286"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 759, 3, 759, 69, ["Tests", "Code général des impôts, article 286"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 760, 3, 760, 82, ["Tests", "Code général des impôts, article 286"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 761, 3, 761, 67, ["Tests", "Code général des impôts, article 286"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 762, 3, 762, 39, ["Tests", "Code général des impôts, article 286"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 763, 3, 763, 64, ["Tests", "Code général des impôts, article 286"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 764, 3, 764, 51, ["Tests", "Code général des impôts, article 286"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 765, 3, 765, 61, ["Tests", "Code général des impôts, article 286"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 766, 3, 766, 59, ["Tests", "Code général des impôts, article 286"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 767, 3, 767, 47, ["Tests", "Code général des impôts, article 286"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 768, 3, 768, 42, ["Tests", "Code général des impôts, article 286"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 769, 3, 769, 40, ["Tests", "Code général des impôts, article 286"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 770, 3, 770, 36, ["Tests", "Code général des impôts, article 286"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/a/article_286.catala_fr", 771, 3, 771, 33, ["Tests", "Code général des impôts, article 286"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -67,6 +112,18 @@ export const Texte = {
   Cgi286_2026_06_27: (v: R.Unit): Texte => R.inj("Cgi286_2026_06_27", v, 6),
 } as const
 
+export type Condition =
+  | R.Enum<"Inalterabilite", R.Unit>
+  | R.Enum<"Securisation", R.Unit>
+  | R.Enum<"Conservation", R.Unit>
+  | R.Enum<"Archivage", R.Unit>;
+export const Condition = {
+  Inalterabilite: (v: R.Unit): Condition => R.inj("Inalterabilite", v, 0),
+  Securisation: (v: R.Unit): Condition => R.inj("Securisation", v, 1),
+  Conservation: (v: R.Unit): Condition => R.inj("Conservation", v, 2),
+  Archivage: (v: R.Unit): Condition => R.inj("Archivage", v, 3),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
@@ -75,6 +132,16 @@ export interface DeclarationDExistence {
   readonly applicable: boolean;
   readonly dateLimite: R.CDate;
   readonly declarationDeCessation: boolean;
+}
+
+export interface LogicielDeCaisse {
+  readonly texte: Texte;
+  readonly dispense: boolean;
+  readonly obligation: boolean;
+  readonly conditions: readonly (Condition)[];
+  readonly certificatAdmis: boolean;
+  readonly attestationDeLEditeurAdmise: boolean;
+  readonly restitutionAuFormatDeLAdministration: boolean;
 }
 
 export interface TestAvant {
@@ -87,6 +154,18 @@ export interface TestExistence {
   readonly veille: DeclarationDExistence;
 }
 
+export interface TestLogicielDeCaisse {
+  readonly commerce: LogicielDeCaisse;
+  readonly certificatSeul: LogicielDeCaisse;
+  readonly retour: LogicielDeCaisse;
+  readonly format: LogicielDeCaisse;
+  readonly franchise: LogicielDeCaisse;
+  readonly franchiseBis2022: LogicielDeCaisse;
+  readonly franchiseBis2025: LogicielDeCaisse;
+  readonly factures: LogicielDeCaisse;
+  readonly avant: LogicielDeCaisse;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -96,13 +175,26 @@ export interface DeclarationDExistenceIn {
   readonly commencementDesOperationsIn: R.CDate;
 }
 
+export interface LogicielDeCaisseIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly operationsSansFactureIn: boolean;
+  readonly enregistreesParLogicielOuCaisseIn: boolean;
+  readonly franchise293BIn: boolean;
+  readonly franchise293BBisIn: boolean;
+  readonly remboursementForfaitaireIn: boolean;
+  readonly exclusivementExonereesIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestExistenceIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29];
+export interface TestLogicielDeCaisseIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -119,13 +211,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2222, 2, 22)) >= 0)) {
-    texte1111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
+    texte1111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[18]] as const);
   } else {
      texte1111 = R.absent;
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 6, 27)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgi286_2026_06_27", R.UNIT, 6), loc[10]] as const);
+      texte111__1 = R.present([R.inj("Cgi286_2026_06_27", R.UNIT, 6), loc[17]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -136,7 +228,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 2, 21)) >= 0)) {
-      texte111 = R.present([R.inj("Cgi286_2026_02_21", R.UNIT, 5), loc[9]] as const);
+      texte111 = R.present([R.inj("Cgi286_2026_02_21", R.UNIT, 5), loc[16]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -147,7 +239,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 6, 19)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi286_2025_06_19", R.UNIT, 4), loc[8]] as const);
+      texte11__1 = R.present([R.inj("Cgi286_2025_06_19", R.UNIT, 4), loc[15]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -158,7 +250,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 2, 16)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi286_2025_02_16", R.UNIT, 3), loc[7]] as const);
+      texte11 = R.present([R.inj("Cgi286_2025_02_16", R.UNIT, 3), loc[14]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -169,7 +261,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi286_2025_01_01", R.UNIT, 2), loc[6]] as const);
+      texte1__1 = R.present([R.inj("Cgi286_2025_01_01", R.UNIT, 2), loc[13]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -180,7 +272,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi286_2022_01_01", R.UNIT, 1), loc[5]] as const);
+      texte1 = R.present([R.inj("Cgi286_2022_01_01", R.UNIT, 1), loc[12]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -190,7 +282,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -225,9 +317,9 @@ export function declarationDExistence(declarationDExistenceIn: DeclarationDExist
   commencementDesOperations = declarationDExistenceIn.commencementDesOperationsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[12]] as const);
+  texte = R.present([result1.texte, loc[19]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -254,7 +346,7 @@ export function declarationDExistence(declarationDExistenceIn: DeclarationDExist
   else if (applicable1.tag === "Cgi286_2026_06_27") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[13]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[20]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -262,7 +354,7 @@ export function declarationDExistence(declarationDExistenceIn: DeclarationDExist
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  dateLimite__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[15], commencementDesOperations, R.duration(0, 0, 15)), loc[15]] as const);
+  dateLimite__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[22], commencementDesOperations, R.duration(0, 0, 15)), loc[22]] as const);
   if (dateLimite__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -270,7 +362,7 @@ export function declarationDExistence(declarationDExistenceIn: DeclarationDExist
     arg = dateLimite__1.value;
     dateLimite = arg[0];
   }
-  declarationDeCessation__1 = R.present([applicable, loc[16]] as const);
+  declarationDeCessation__1 = R.present([applicable, loc[23]] as const);
   if (declarationDeCessation__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -279,6 +371,237 @@ export function declarationDExistence(declarationDExistenceIn: DeclarationDExist
     declarationDeCessation = arg[0];
   }
   return { applicable: applicable, dateLimite: dateLimite, declarationDeCessation: declarationDeCessation };
+}
+
+export function logicielDeCaisse(logicielDeCaisseIn: LogicielDeCaisseIn): LogicielDeCaisse {
+  let dateAppreciation!: R.CDate;
+  let operationsSansFacture!: boolean;
+  let enregistreesParLogicielOuCaisse!: boolean;
+  let franchise293B!: boolean;
+  let franchise293BBis!: boolean;
+  let remboursementForfaitaire!: boolean;
+  let exclusivementExonerees!: boolean;
+  let texte!: Texte;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let arg!: any;
+  let dispense!: boolean;
+  let dispense__1!: boolean;
+  let dispense__2!: boolean;
+  let dispense__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let obligation!: boolean;
+  let obligation__1!: boolean;
+  let obligation__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let conditions!: readonly (Condition)[];
+  let conditions__1!: readonly (Condition)[];
+  let conditions__2!: R.Option<readonly [readonly (Condition)[], R.SourcePosition]>;
+  let certificatAdmis!: boolean;
+  let certificatAdmis__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let attestationDeLEditeurAdmise!: boolean;
+  let attestationDeLEditeurAdmise__1!: boolean;
+  let attestationDeLEditeurAdmise__2!: boolean;
+  let attestationDeLEditeurAdmise__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let restitutionAuFormatDeLAdministration!: boolean;
+  let restitutionAuFormatDeLAdministration__1!: boolean;
+  let restitutionAuFormatDeLAdministration__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = logicielDeCaisseIn.dateAppreciationIn;
+  operationsSansFacture = logicielDeCaisseIn.operationsSansFactureIn;
+  enregistreesParLogicielOuCaisse = logicielDeCaisseIn.enregistreesParLogicielOuCaisseIn;
+  franchise293B = logicielDeCaisseIn.franchise293BIn;
+  franchise293BBis = logicielDeCaisseIn.franchise293BBisIn;
+  remboursementForfaitaire = logicielDeCaisseIn.remboursementForfaitaireIn;
+  exclusivementExonerees = logicielDeCaisseIn.exclusivementExonereesIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte__1 = R.present([result1.texte, loc[24]] as const);
+  if (texte__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (texte__1.tag === "Present") {
+    arg = texte__1.value;
+    texte = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    dispense__1 = true;
+  }
+  else if (texte.tag === "Cgi286_2022_01_01") {
+    dispense__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_01_01") {
+    dispense__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_02_16") {
+    dispense__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_06_19") {
+    dispense__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_02_21") {
+    dispense__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_06_27") {
+    dispense__1 = false;
+  }
+  if (texte.tag === "AucunTexte") {
+    dispense__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2022_01_01") {
+    dispense__2 = true;
+  }
+  else if (texte.tag === "Cgi286_2025_01_01") {
+    dispense__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_02_16") {
+    dispense__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_06_19") {
+    dispense__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_02_21") {
+    dispense__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_06_27") {
+    dispense__2 = false;
+  }
+  dispense__3 = R.present([((!dispense__1) && (franchise293B || (remboursementForfaitaire || (exclusivementExonerees || (franchise293BBis && (!dispense__2)))))), loc[25]] as const);
+  if (dispense__3.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (dispense__3.tag === "Present") {
+    arg = dispense__3.value;
+    dispense = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    obligation__1 = true;
+  }
+  else if (texte.tag === "Cgi286_2022_01_01") {
+    obligation__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_01_01") {
+    obligation__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_02_16") {
+    obligation__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_06_19") {
+    obligation__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_02_21") {
+    obligation__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_06_27") {
+    obligation__1 = false;
+  }
+  obligation__2 = R.present([((!obligation__1) && (operationsSansFacture && (enregistreesParLogicielOuCaisse && (!dispense)))), loc[26]] as const);
+  if (obligation__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (obligation__2.tag === "Present") {
+    arg = obligation__2.value;
+    obligation = arg[0];
+  }
+  if (obligation) {
+    conditions__1 = [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)];
+  } else {
+     conditions__1 = [];
+  }
+  conditions__2 = R.present([conditions__1, loc[27]] as const);
+  if (conditions__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (conditions__2.tag === "Present") {
+    arg = conditions__2.value;
+    conditions = arg[0];
+  }
+  certificatAdmis__1 = R.present([obligation, loc[28]] as const);
+  if (certificatAdmis__1.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (certificatAdmis__1.tag === "Present") {
+    arg = certificatAdmis__1.value;
+    certificatAdmis = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    attestationDeLEditeurAdmise__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2022_01_01") {
+    attestationDeLEditeurAdmise__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_01_01") {
+    attestationDeLEditeurAdmise__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_02_16") {
+    attestationDeLEditeurAdmise__1 = true;
+  }
+  else if (texte.tag === "Cgi286_2025_06_19") {
+    attestationDeLEditeurAdmise__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_02_21") {
+    attestationDeLEditeurAdmise__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_06_27") {
+    attestationDeLEditeurAdmise__1 = false;
+  }
+  if (texte.tag === "AucunTexte") {
+    attestationDeLEditeurAdmise__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2022_01_01") {
+    attestationDeLEditeurAdmise__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_01_01") {
+    attestationDeLEditeurAdmise__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_02_16") {
+    attestationDeLEditeurAdmise__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_06_19") {
+    attestationDeLEditeurAdmise__2 = true;
+  }
+  else if (texte.tag === "Cgi286_2026_02_21") {
+    attestationDeLEditeurAdmise__2 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_06_27") {
+    attestationDeLEditeurAdmise__2 = false;
+  }
+  attestationDeLEditeurAdmise__3 = R.present([(obligation && (!(attestationDeLEditeurAdmise__1 || attestationDeLEditeurAdmise__2))), loc[29]] as const);
+  if (attestationDeLEditeurAdmise__3.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (attestationDeLEditeurAdmise__3.tag === "Present") {
+    arg = attestationDeLEditeurAdmise__3.value;
+    attestationDeLEditeurAdmise = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    restitutionAuFormatDeLAdministration__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2022_01_01") {
+    restitutionAuFormatDeLAdministration__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_01_01") {
+    restitutionAuFormatDeLAdministration__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_02_16") {
+    restitutionAuFormatDeLAdministration__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2025_06_19") {
+    restitutionAuFormatDeLAdministration__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_02_21") {
+    restitutionAuFormatDeLAdministration__1 = false;
+  }
+  else if (texte.tag === "Cgi286_2026_06_27") {
+    restitutionAuFormatDeLAdministration__1 = true;
+  }
+  restitutionAuFormatDeLAdministration__2 = R.present([(obligation && restitutionAuFormatDeLAdministration__1), loc[30]] as const);
+  if (restitutionAuFormatDeLAdministration__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (restitutionAuFormatDeLAdministration__2.tag === "Present") {
+    arg = restitutionAuFormatDeLAdministration__2.value;
+    restitutionAuFormatDeLAdministration = arg[0];
+  }
+  return { texte: texte, dispense: dispense, obligation: obligation, conditions: conditions, certificatAdmis: certificatAdmis, attestationDeLEditeurAdmise: attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: restitutionAuFormatDeLAdministration };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -290,9 +613,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[18]] as const);
+  texte__1 = R.present([result1.texte, loc[32]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[31]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -321,7 +644,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { texte: texte };
 }
@@ -342,9 +665,9 @@ export function testExistence(testExistenceIn: TestExistenceIn): TestExistence {
   let veille__1!: R.Option<readonly [DeclarationDExistence, R.SourcePosition]>;
   result = declarationDExistence({ dateAppreciationIn: R.date(2026, 12, 20), commencementDesOperationsIn: R.date(2026, 12, 20) });
   result1 = { applicable: result.applicable, dateLimite: result.dateLimite, declarationDeCessation: result.declarationDeCessation };
-  r__1 = R.present([result1, loc[23]] as const);
+  r__1 = R.present([result1, loc[37]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -352,9 +675,9 @@ export function testExistence(testExistenceIn: TestExistenceIn): TestExistence {
   }
   result__1 = declarationDExistence({ dateAppreciationIn: R.date(2022, 1, 1), commencementDesOperationsIn: R.date(2022, 1, 1) });
   result1__1 = { applicable: result__1.applicable, dateLimite: result__1.dateLimite, declarationDeCessation: result__1.declarationDeCessation };
-  r2022__1 = R.present([result1__1, loc[24]] as const);
+  r2022__1 = R.present([result1__1, loc[38]] as const);
   if (r2022__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[35]);
   }
   else if (r2022__1.tag === "Present") {
     arg = r2022__1.value;
@@ -362,9 +685,9 @@ export function testExistence(testExistenceIn: TestExistenceIn): TestExistence {
   }
   result__2 = declarationDExistence({ dateAppreciationIn: R.date(2021, 12, 31), commencementDesOperationsIn: R.date(2021, 12, 31) });
   result1__2 = { applicable: result__2.applicable, dateLimite: result__2.dateLimite, declarationDeCessation: result__2.declarationDeCessation };
-  veille__1 = R.present([result1__2, loc[25]] as const);
+  veille__1 = R.present([result1__2, loc[39]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[36]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -372,21 +695,204 @@ export function testExistence(testExistenceIn: TestExistenceIn): TestExistence {
   }
   if ((!(r.applicable && (R.compareDate(r.dateLimite, R.date(2027, 1, 4)) === 0)))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!r.declarationDeCessation)) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(R.compareDate(r2022.dateLimite, R.date(2022, 1, 16)) === 0))) {
     r2022;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(!veille.applicable))) {
     veille;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { r: r, r2022: r2022, veille: veille };
+}
+
+export function testLogicielDeCaisse(testLogicielDeCaisseIn: TestLogicielDeCaisseIn): TestLogicielDeCaisse {
+  let commerce!: LogicielDeCaisse;
+  let result!: LogicielDeCaisse;
+  let result1!: LogicielDeCaisse;
+  let commerce__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let arg!: readonly [LogicielDeCaisse, R.SourcePosition];
+  let certificatSeul!: LogicielDeCaisse;
+  let result__1!: LogicielDeCaisse;
+  let result1__1!: LogicielDeCaisse;
+  let certificatSeul__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let retour!: LogicielDeCaisse;
+  let result__2!: LogicielDeCaisse;
+  let result1__2!: LogicielDeCaisse;
+  let retour__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let format!: LogicielDeCaisse;
+  let result__3!: LogicielDeCaisse;
+  let result1__3!: LogicielDeCaisse;
+  let format__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let franchise!: LogicielDeCaisse;
+  let result__4!: LogicielDeCaisse;
+  let result1__4!: LogicielDeCaisse;
+  let franchise__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let franchiseBis2022!: LogicielDeCaisse;
+  let result__5!: LogicielDeCaisse;
+  let result1__5!: LogicielDeCaisse;
+  let franchiseBis2022__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let franchiseBis2025!: LogicielDeCaisse;
+  let result__6!: LogicielDeCaisse;
+  let result1__6!: LogicielDeCaisse;
+  let franchiseBis2025__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let factures!: LogicielDeCaisse;
+  let result__7!: LogicielDeCaisse;
+  let result1__7!: LogicielDeCaisse;
+  let factures__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  let avant!: LogicielDeCaisse;
+  let result__8!: LogicielDeCaisse;
+  let result1__8!: LogicielDeCaisse;
+  let avant__1!: R.Option<readonly [LogicielDeCaisse, R.SourcePosition]>;
+  result = logicielDeCaisse({ dateAppreciationIn: R.date(2022, 1, 1), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1 = { texte: result.texte, dispense: result.dispense, obligation: result.obligation, conditions: result.conditions, certificatAdmis: result.certificatAdmis, attestationDeLEditeurAdmise: result.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result.restitutionAuFormatDeLAdministration };
+  commerce__1 = R.present([result1, loc[53]] as const);
+  if (commerce__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (commerce__1.tag === "Present") {
+    arg = commerce__1.value;
+    commerce = arg[0];
+  }
+  result__1 = logicielDeCaisse({ dateAppreciationIn: R.date(2025, 2, 16), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__1 = { texte: result__1.texte, dispense: result__1.dispense, obligation: result__1.obligation, conditions: result__1.conditions, certificatAdmis: result__1.certificatAdmis, attestationDeLEditeurAdmise: result__1.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__1.restitutionAuFormatDeLAdministration };
+  certificatSeul__1 = R.present([result1__1, loc[54]] as const);
+  if (certificatSeul__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (certificatSeul__1.tag === "Present") {
+    arg = certificatSeul__1.value;
+    certificatSeul = arg[0];
+  }
+  result__2 = logicielDeCaisse({ dateAppreciationIn: R.date(2026, 2, 21), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__2 = { texte: result__2.texte, dispense: result__2.dispense, obligation: result__2.obligation, conditions: result__2.conditions, certificatAdmis: result__2.certificatAdmis, attestationDeLEditeurAdmise: result__2.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__2.restitutionAuFormatDeLAdministration };
+  retour__1 = R.present([result1__2, loc[55]] as const);
+  if (retour__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (retour__1.tag === "Present") {
+    arg = retour__1.value;
+    retour = arg[0];
+  }
+  result__3 = logicielDeCaisse({ dateAppreciationIn: R.date(2026, 6, 27), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__3 = { texte: result__3.texte, dispense: result__3.dispense, obligation: result__3.obligation, conditions: result__3.conditions, certificatAdmis: result__3.certificatAdmis, attestationDeLEditeurAdmise: result__3.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__3.restitutionAuFormatDeLAdministration };
+  format__1 = R.present([result1__3, loc[56]] as const);
+  if (format__1.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (format__1.tag === "Present") {
+    arg = format__1.value;
+    format = arg[0];
+  }
+  result__4 = logicielDeCaisse({ dateAppreciationIn: R.date(2026, 12, 19), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: true, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__4 = { texte: result__4.texte, dispense: result__4.dispense, obligation: result__4.obligation, conditions: result__4.conditions, certificatAdmis: result__4.certificatAdmis, attestationDeLEditeurAdmise: result__4.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__4.restitutionAuFormatDeLAdministration };
+  franchise__1 = R.present([result1__4, loc[57]] as const);
+  if (franchise__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (franchise__1.tag === "Present") {
+    arg = franchise__1.value;
+    franchise = arg[0];
+  }
+  result__5 = logicielDeCaisse({ dateAppreciationIn: R.date(2024, 12, 31), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: true, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__5 = { texte: result__5.texte, dispense: result__5.dispense, obligation: result__5.obligation, conditions: result__5.conditions, certificatAdmis: result__5.certificatAdmis, attestationDeLEditeurAdmise: result__5.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__5.restitutionAuFormatDeLAdministration };
+  franchiseBis2022__1 = R.present([result1__5, loc[58]] as const);
+  if (franchiseBis2022__1.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (franchiseBis2022__1.tag === "Present") {
+    arg = franchiseBis2022__1.value;
+    franchiseBis2022 = arg[0];
+  }
+  result__6 = logicielDeCaisse({ dateAppreciationIn: R.date(2025, 1, 1), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: true, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__6 = { texte: result__6.texte, dispense: result__6.dispense, obligation: result__6.obligation, conditions: result__6.conditions, certificatAdmis: result__6.certificatAdmis, attestationDeLEditeurAdmise: result__6.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__6.restitutionAuFormatDeLAdministration };
+  franchiseBis2025__1 = R.present([result1__6, loc[59]] as const);
+  if (franchiseBis2025__1.tag === "Absent") {
+    R.error("NoValue", loc[50]);
+  }
+  else if (franchiseBis2025__1.tag === "Present") {
+    arg = franchiseBis2025__1.value;
+    franchiseBis2025 = arg[0];
+  }
+  result__7 = logicielDeCaisse({ dateAppreciationIn: R.date(2026, 12, 19), operationsSansFactureIn: false, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__7 = { texte: result__7.texte, dispense: result__7.dispense, obligation: result__7.obligation, conditions: result__7.conditions, certificatAdmis: result__7.certificatAdmis, attestationDeLEditeurAdmise: result__7.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__7.restitutionAuFormatDeLAdministration };
+  factures__1 = R.present([result1__7, loc[60]] as const);
+  if (factures__1.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (factures__1.tag === "Present") {
+    arg = factures__1.value;
+    factures = arg[0];
+  }
+  result__8 = logicielDeCaisse({ dateAppreciationIn: R.date(2021, 12, 31), operationsSansFactureIn: true, enregistreesParLogicielOuCaisseIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false });
+  result1__8 = { texte: result__8.texte, dispense: result__8.dispense, obligation: result__8.obligation, conditions: result__8.conditions, certificatAdmis: result__8.certificatAdmis, attestationDeLEditeurAdmise: result__8.attestationDeLEditeurAdmise, restitutionAuFormatDeLAdministration: result__8.restitutionAuFormatDeLAdministration };
+  avant__1 = R.present([result1__8, loc[61]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(commerce.obligation && (R.length(commerce.conditions) === BigInt(4))))) {
+    commerce;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(commerce.certificatAdmis && commerce.attestationDeLEditeurAdmise))) {
+    commerce;
+    R.error("AssertionFailed", loc[63]);
+  }
+  if ((!(!commerce.restitutionAuFormatDeLAdministration))) {
+    commerce;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if ((!certificatSeul.obligation)) {
+    certificatSeul;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!(!certificatSeul.attestationDeLEditeurAdmise))) {
+    certificatSeul;
+    R.error("AssertionFailed", loc[66]);
+  }
+  if ((!retour.attestationDeLEditeurAdmise)) {
+    retour;
+    R.error("AssertionFailed", loc[67]);
+  }
+  if ((!format.restitutionAuFormatDeLAdministration)) {
+    format;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!(franchise.dispense && (!franchise.obligation)))) {
+    franchise;
+    R.error("AssertionFailed", loc[69]);
+  }
+  if ((!(R.length(franchise.conditions) === BigInt(0)))) {
+    franchise;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!franchiseBis2022.obligation)) {
+    franchiseBis2022;
+    R.error("AssertionFailed", loc[71]);
+  }
+  if ((!franchiseBis2025.dispense)) {
+    franchiseBis2025;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(!factures.obligation))) {
+    factures;
+    R.error("AssertionFailed", loc[73]);
+  }
+  if ((!(!avant.obligation))) {
+    avant;
+    R.error("AssertionFailed", loc[74]);
+  }
+  return { commerce: commerce, certificatSeul: certificatSeul, retour: retour, format: format, franchise: franchise, franchiseBis2022: franchiseBis2022, franchiseBis2025: franchiseBis2025, factures: factures, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -395,9 +901,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[17], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[31], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[17], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -444,6 +950,265 @@ export const __tests: Record<string, () => unknown> = {
     }
     testExistenceTest = testExistence1;
     return testExistenceTest;
+  },
+  "TestLogicielDeCaisse": () => {
+    let testLogicielDeCaisse1!: TestLogicielDeCaisse;
+    let testLogicielDeCaisseTest!: TestLogicielDeCaisse;
+    testLogicielDeCaisse1 = testLogicielDeCaisse({  });
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.commerce.texte, R.inj("Cgi286_2022_01_01", R.UNIT, 1)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.commerce.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.commerce.obligation === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.commerce.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.commerce.certificatAdmis === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.commerce.attestationDeLEditeurAdmise === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.commerce.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.certificatSeul.texte, R.inj("Cgi286_2025_02_16", R.UNIT, 3)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.certificatSeul.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.certificatSeul.obligation === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.certificatSeul.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.certificatSeul.certificatAdmis === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.certificatSeul.attestationDeLEditeurAdmise === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.certificatSeul.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.retour.texte, R.inj("Cgi286_2026_02_21", R.UNIT, 5)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.retour.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.retour.obligation === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.retour.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.retour.certificatAdmis === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.retour.attestationDeLEditeurAdmise === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.retour.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.format.texte, R.inj("Cgi286_2026_06_27", R.UNIT, 6)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.format.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.format.obligation === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.format.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.format.certificatAdmis === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.format.attestationDeLEditeurAdmise === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.format.restitutionAuFormatDeLAdministration === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.franchise.texte, R.inj("Cgi286_2026_06_27", R.UNIT, 6)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchise.dispense === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchise.obligation === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.franchise.conditions, []))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchise.certificatAdmis === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchise.attestationDeLEditeurAdmise === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchise.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.franchiseBis2022.texte, R.inj("Cgi286_2022_01_01", R.UNIT, 1)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2022.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2022.obligation === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.franchiseBis2022.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2022.certificatAdmis === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2022.attestationDeLEditeurAdmise === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2022.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.franchiseBis2025.texte, R.inj("Cgi286_2025_01_01", R.UNIT, 2)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2025.dispense === true))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2025.obligation === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.franchiseBis2025.conditions, []))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2025.certificatAdmis === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2025.attestationDeLEditeurAdmise === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.franchiseBis2025.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.factures.texte, R.inj("Cgi286_2026_06_27", R.UNIT, 6)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.factures.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.factures.obligation === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.factures.conditions, []))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.factures.certificatAdmis === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.factures.attestationDeLEditeurAdmise === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.factures.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testLogicielDeCaisse1.avant.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.avant.dispense === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[5], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.avant.obligation === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[6], "Automatic test for obligation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testLogicielDeCaisse1.avant.conditions, []))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[7], "Automatic test for conditions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.avant.certificatAdmis === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[8], "Automatic test for certificat_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.avant.attestationDeLEditeurAdmise === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[9], "Automatic test for attestation_de_l_éditeur_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLogicielDeCaisse1.avant.restitutionAuFormatDeLAdministration === false))) {
+      testLogicielDeCaisse1;
+      R.error("AssertionFailed", loc[10], "Automatic test for restitution_au_format_de_l_administration: inconsistency between interpreter and runtime detected");
+    }
+    testLogicielDeCaisseTest = testLogicielDeCaisse1;
+    return testLogicielDeCaisseTest;
   },
 }
 

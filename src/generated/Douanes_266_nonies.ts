@@ -17,1140 +17,1168 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as douanes266Sexies from "./Douanes_266_sexies.js"
 
-const $P0 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 58, 12, 58, 17, ["Code des douanes, article 266 nonies"])
-const $P1 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 134, 12, 134, 17, ["Code des douanes, article 266 nonies"])
-const $P2 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 137, 12, 137, 23, ["Code des douanes, article 266 nonies"])
-const $P3 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 139, 12, 139, 19, ["Code des douanes, article 266 nonies"])
-const $P4 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 140, 12, 140, 17, ["Code des douanes, article 266 nonies"])
-const $P5 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 143, 12, 143, 27, ["Code des douanes, article 266 nonies"])
-const $P6 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 151, 27, 151, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P7 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 156, 22, 156, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P8 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 161, 22, 161, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P9 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 166, 22, 166, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P10 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 171, 22, 171, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P11 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 176, 22, 176, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P12 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 181, 22, 181, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P13 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 186, 22, 186, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P14 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 191, 22, 191, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P15 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 196, 22, 196, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P16 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 201, 22, 201, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P17 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 206, 22, 206, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P18 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 210, 22, 210, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P19 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 216, 5, 217, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P20 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 218, 27, 218, 64, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P21 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 221, 28, 221, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P22 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 225, 5, 225, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P23 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 225, 53, 225, 81, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P24 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 226, 22, 226, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P25 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 228, 5, 228, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P26 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 228, 53, 228, 79, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P27 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 229, 22, 229, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P28 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 231, 5, 231, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P29 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 231, 53, 231, 84, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P30 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 232, 22, 232, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P31 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 234, 5, 234, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P32 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 234, 53, 234, 90, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P33 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 235, 22, 235, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P34 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 237, 5, 237, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P35 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 237, 53, 237, 78, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P36 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 238, 22, 238, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P37 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 240, 5, 240, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P38 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 240, 53, 240, 85, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P39 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 241, 22, 241, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P40 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 243, 5, 243, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P41 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 243, 53, 243, 80, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P42 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 244, 22, 244, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P43 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 246, 5, 246, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P44 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 246, 53, 246, 86, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P45 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 247, 22, 247, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P46 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 249, 5, 249, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P47 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 249, 53, 249, 88, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P48 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 250, 22, 250, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P49 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 252, 5, 252, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P50 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 252, 53, 252, 94, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P51 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 253, 22, 253, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P52 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 255, 5, 255, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P53 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 255, 53, 255, 89, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P54 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 256, 22, 256, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P55 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 258, 5, 258, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P56 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 258, 53, 258, 97, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P57 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 259, 22, 259, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P58 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 261, 5, 261, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P59 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 261, 53, 261, 82, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P60 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 262, 22, 262, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P61 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 265, 6, 265, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P62 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 266, 10, 266, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P63 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 267, 10, 267, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P64 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 268, 10, 268, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P65 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 269, 10, 269, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P66 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 270, 8, 270, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P67 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 270, 38, 270, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P68 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 271, 22, 271, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P69 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 273, 6, 273, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P70 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 274, 10, 274, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P71 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 275, 10, 275, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P72 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 276, 10, 276, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P73 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 277, 10, 277, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P74 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 278, 8, 278, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P75 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 278, 38, 278, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P76 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 279, 22, 279, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P77 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 281, 6, 281, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P78 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 282, 10, 282, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P79 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 283, 10, 283, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P80 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 284, 10, 284, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P81 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 285, 10, 285, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P82 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 286, 8, 286, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P83 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 286, 38, 286, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P84 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 287, 22, 287, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P85 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 289, 6, 289, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P86 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 290, 10, 290, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P87 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 291, 10, 291, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P88 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 292, 10, 292, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P89 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 293, 10, 293, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P90 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 294, 8, 294, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P91 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 294, 38, 294, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P92 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 295, 22, 295, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P93 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 297, 6, 297, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P94 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 298, 10, 298, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P95 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 299, 10, 299, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P96 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 300, 10, 300, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P97 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 301, 10, 301, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P98 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 302, 8, 302, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P99 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 302, 38, 302, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P100 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 303, 22, 303, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P101 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 305, 6, 305, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P102 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 306, 10, 306, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P103 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 307, 10, 307, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P104 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 308, 10, 308, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P105 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 309, 10, 309, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P106 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 310, 8, 310, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P107 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 310, 38, 310, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P108 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 311, 22, 311, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P109 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 313, 6, 313, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P110 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 314, 10, 314, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P111 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 315, 10, 315, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P112 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 316, 10, 316, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P113 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 317, 10, 317, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P114 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 318, 8, 318, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P115 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 318, 43, 318, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P116 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 319, 22, 319, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P117 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 321, 6, 321, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P118 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 322, 10, 322, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P119 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 323, 10, 323, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P120 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 324, 10, 324, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P121 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 325, 10, 325, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P122 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 326, 8, 326, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P123 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 326, 43, 326, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P124 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 327, 22, 327, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P125 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 329, 6, 329, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P126 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 330, 10, 330, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P127 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 331, 10, 331, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P128 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 332, 10, 332, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P129 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 333, 10, 333, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P130 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 334, 8, 334, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P131 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 334, 43, 334, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P132 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 335, 22, 335, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P133 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 337, 6, 337, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P134 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 338, 10, 338, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P135 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 339, 10, 339, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P136 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 340, 10, 340, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P137 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 341, 10, 341, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P138 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 342, 8, 342, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P139 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 342, 43, 342, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P140 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 343, 22, 343, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P141 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 345, 6, 345, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P142 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 346, 10, 346, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P143 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 347, 10, 347, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P144 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 348, 10, 348, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P145 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 349, 10, 349, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P146 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 350, 8, 350, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P147 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 350, 43, 350, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P148 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 351, 22, 351, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P149 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 353, 6, 353, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P150 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 354, 10, 354, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P151 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 355, 10, 355, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P152 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 356, 10, 356, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P153 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 357, 10, 357, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P154 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 358, 8, 358, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P155 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 358, 43, 358, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P156 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 359, 22, 359, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P157 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 361, 6, 361, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P158 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 362, 10, 362, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P159 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 363, 10, 363, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P160 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 364, 10, 364, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P161 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 365, 10, 365, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P162 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 366, 8, 366, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P163 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 366, 49, 366, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P164 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 367, 22, 367, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P165 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 369, 6, 369, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P166 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 370, 10, 370, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P167 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 371, 10, 371, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P168 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 372, 10, 372, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P169 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 373, 10, 373, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P170 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 374, 8, 374, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P171 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 374, 49, 374, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P172 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 375, 22, 375, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P173 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 377, 6, 377, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P174 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 378, 10, 378, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P175 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 379, 10, 379, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P176 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 380, 10, 380, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P177 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 381, 10, 381, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P178 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 382, 8, 382, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P179 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 382, 49, 382, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P180 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 383, 22, 383, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P181 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 385, 6, 385, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P182 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 386, 10, 386, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P183 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 387, 10, 387, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P184 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 388, 10, 388, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P185 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 389, 10, 389, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P186 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 390, 8, 390, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P187 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 390, 49, 390, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P188 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 391, 22, 391, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P189 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 393, 6, 393, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P190 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 394, 10, 394, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P191 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 395, 10, 395, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P192 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 396, 10, 396, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P193 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 397, 10, 397, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P194 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 398, 8, 398, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P195 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 398, 49, 398, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P196 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 399, 22, 399, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P197 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 401, 6, 401, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P198 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 402, 10, 402, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P199 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 403, 10, 403, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P200 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 404, 10, 404, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P201 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 405, 10, 405, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P202 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 406, 8, 406, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P203 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 406, 49, 406, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P204 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 407, 22, 407, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P205 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 409, 6, 409, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P206 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 410, 10, 410, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P207 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 411, 10, 411, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P208 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 412, 10, 412, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P209 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 413, 10, 413, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P210 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 414, 8, 414, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P211 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 414, 37, 414, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P212 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 415, 22, 415, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P213 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 417, 6, 417, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P214 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 418, 10, 418, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P215 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 419, 10, 419, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P216 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 420, 10, 420, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P217 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 421, 10, 421, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P218 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 422, 8, 422, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P219 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 422, 37, 422, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P220 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 423, 22, 423, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P221 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 425, 6, 425, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P222 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 426, 10, 426, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P223 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 427, 10, 427, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P224 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 428, 10, 428, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P225 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 429, 10, 429, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P226 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 430, 8, 430, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P227 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 430, 37, 430, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P228 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 431, 22, 431, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P229 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 433, 6, 433, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P230 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 434, 10, 434, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P231 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 435, 10, 435, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P232 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 436, 10, 436, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P233 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 437, 10, 437, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P234 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 438, 8, 438, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P235 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 438, 37, 438, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P236 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 439, 22, 439, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P237 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 441, 6, 441, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P238 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 442, 10, 442, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P239 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 443, 10, 443, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P240 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 444, 10, 444, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P241 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 445, 10, 445, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P242 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 446, 8, 446, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P243 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 446, 37, 446, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P244 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 447, 22, 447, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P245 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 449, 6, 449, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P246 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 450, 10, 450, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P247 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 451, 10, 451, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P248 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 452, 10, 452, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P249 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 453, 10, 453, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P250 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 454, 8, 454, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P251 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 454, 37, 454, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P252 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 455, 22, 455, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P253 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 457, 6, 457, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P254 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 458, 10, 458, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P255 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 459, 10, 459, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P256 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 460, 10, 460, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P257 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 461, 10, 461, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P258 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 462, 8, 462, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P259 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 462, 44, 462, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P260 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 463, 22, 463, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P261 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 465, 6, 465, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P262 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 466, 10, 466, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P263 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 467, 10, 467, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P264 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 468, 10, 468, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P265 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 469, 10, 469, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P266 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 470, 8, 470, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P267 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 470, 44, 470, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P268 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 471, 22, 471, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P269 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 473, 6, 473, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P270 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 474, 10, 474, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P271 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 475, 10, 475, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P272 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 476, 10, 476, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P273 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 477, 10, 477, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P274 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 478, 8, 478, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P275 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 478, 44, 478, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P276 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 479, 22, 479, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P277 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 481, 6, 481, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P278 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 482, 10, 482, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P279 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 483, 10, 483, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P280 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 484, 10, 484, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P281 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 485, 10, 485, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P282 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 486, 8, 486, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P283 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 486, 44, 486, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P284 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 487, 22, 487, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P285 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 489, 6, 489, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P286 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 490, 10, 490, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P287 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 491, 10, 491, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P288 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 492, 10, 492, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P289 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 493, 10, 493, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P290 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 494, 8, 494, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P291 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 494, 44, 494, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P292 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 495, 22, 495, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P293 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 497, 6, 497, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P294 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 498, 10, 498, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P295 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 499, 10, 499, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P296 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 500, 10, 500, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P297 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 501, 10, 501, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P298 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 502, 8, 502, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P299 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 502, 44, 502, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P300 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 503, 22, 503, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P301 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 505, 6, 505, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P302 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 506, 10, 506, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P303 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 507, 10, 507, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P304 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 508, 10, 508, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P305 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 509, 10, 509, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P306 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 510, 8, 510, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P307 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 510, 39, 510, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P308 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 511, 22, 511, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P309 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 513, 6, 513, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P310 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 514, 10, 514, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P311 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 515, 10, 515, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P312 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 516, 10, 516, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P313 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 517, 10, 517, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P314 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 518, 8, 518, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P315 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 518, 39, 518, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P316 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 519, 22, 519, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P317 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 521, 6, 521, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P318 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 522, 10, 522, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P319 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 523, 10, 523, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P320 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 524, 10, 524, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P321 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 525, 10, 525, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P322 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 526, 8, 526, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P323 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 526, 39, 526, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P324 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 527, 22, 527, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P325 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 529, 6, 529, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P326 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 530, 10, 530, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P327 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 531, 10, 531, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P328 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 532, 10, 532, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P329 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 533, 10, 533, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P330 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 534, 8, 534, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P331 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 534, 39, 534, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P332 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 535, 22, 535, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P333 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 537, 6, 537, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P334 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 538, 10, 538, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P335 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 539, 10, 539, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P336 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 540, 10, 540, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P337 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 541, 10, 541, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P338 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 542, 8, 542, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P339 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 542, 39, 542, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P340 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 543, 22, 543, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P341 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 545, 6, 545, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P342 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 546, 10, 546, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P343 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 547, 10, 547, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P344 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 548, 10, 548, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P345 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 549, 10, 549, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P346 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 550, 8, 550, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P347 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 550, 39, 550, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P348 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 551, 22, 551, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P349 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 553, 6, 553, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P350 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 554, 10, 554, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P351 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 555, 10, 555, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P352 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 556, 10, 556, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P353 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 557, 10, 557, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P354 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 558, 8, 558, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P355 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 558, 45, 558, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P356 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 559, 22, 559, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P357 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 561, 6, 561, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P358 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 562, 10, 562, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P359 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 563, 10, 563, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P360 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 564, 10, 564, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P361 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 565, 10, 565, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P362 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 566, 8, 566, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P363 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 566, 45, 566, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P364 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 567, 22, 567, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P365 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 569, 6, 569, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P366 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 570, 10, 570, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P367 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 571, 10, 571, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P368 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 572, 10, 572, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P369 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 573, 10, 573, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P370 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 574, 8, 574, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P371 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 574, 45, 574, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P372 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 575, 22, 575, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P373 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 577, 6, 577, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P374 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 578, 10, 578, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P375 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 579, 10, 579, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P376 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 580, 10, 580, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P377 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 581, 10, 581, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P378 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 582, 8, 582, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P379 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 582, 45, 582, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P380 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 583, 22, 583, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P381 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 585, 6, 585, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P382 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 586, 10, 586, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P383 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 587, 10, 587, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P384 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 588, 10, 588, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P385 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 589, 10, 589, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P386 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 590, 8, 590, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P387 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 590, 45, 590, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P388 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 591, 22, 591, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P389 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 593, 6, 593, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P390 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 594, 10, 594, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P391 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 595, 10, 595, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P392 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 596, 10, 596, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P393 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 597, 10, 597, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P394 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 598, 8, 598, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P395 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 598, 45, 598, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P396 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 599, 22, 599, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P397 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 601, 6, 601, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P398 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 602, 10, 602, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P399 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 603, 10, 603, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P400 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 604, 10, 604, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P401 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 605, 10, 605, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P402 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 606, 8, 606, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P403 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 606, 47, 606, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P404 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 607, 22, 607, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P405 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 609, 6, 609, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P406 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 610, 10, 610, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P407 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 611, 10, 611, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P408 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 612, 10, 612, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P409 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 613, 10, 613, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P410 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 614, 8, 614, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P411 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 614, 47, 614, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P412 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 615, 22, 615, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P413 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 617, 6, 617, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P414 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 618, 10, 618, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P415 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 619, 10, 619, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P416 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 620, 10, 620, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P417 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 621, 10, 621, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P418 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 622, 8, 622, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P419 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 622, 47, 622, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P420 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 623, 22, 623, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P421 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 625, 6, 625, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P422 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 626, 10, 626, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P423 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 627, 10, 627, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P424 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 628, 10, 628, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P425 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 629, 10, 629, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P426 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 630, 8, 630, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P427 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 630, 47, 630, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P428 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 631, 22, 631, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P429 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 633, 6, 633, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P430 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 634, 10, 634, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P431 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 635, 10, 635, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P432 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 636, 10, 636, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P433 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 637, 10, 637, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P434 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 638, 8, 638, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P435 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 638, 47, 638, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P436 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 639, 22, 639, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P437 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 641, 6, 641, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P438 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 642, 10, 642, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P439 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 643, 10, 643, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P440 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 644, 10, 644, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P441 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 645, 10, 645, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P442 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 646, 8, 646, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P443 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 646, 47, 646, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P444 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 647, 22, 647, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P445 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 649, 6, 649, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P446 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 650, 10, 650, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P447 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 651, 10, 651, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P448 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 652, 10, 652, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P449 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 653, 10, 653, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P450 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 654, 8, 654, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P451 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 654, 53, 654, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P452 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 655, 22, 655, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P453 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 657, 6, 657, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P454 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 658, 10, 658, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P455 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 659, 10, 659, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P456 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 660, 10, 660, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P457 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 661, 10, 661, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P458 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 662, 8, 662, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P459 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 662, 53, 662, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P460 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 663, 22, 663, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P461 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 665, 6, 665, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P462 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 666, 10, 666, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P463 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 667, 10, 667, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P464 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 668, 10, 668, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P465 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 669, 10, 669, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P466 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 670, 8, 670, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P467 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 670, 53, 670, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P468 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 671, 22, 671, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P469 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 673, 6, 673, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P470 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 674, 10, 674, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P471 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 675, 10, 675, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P472 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 676, 10, 676, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P473 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 677, 10, 677, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P474 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 678, 8, 678, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P475 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 678, 53, 678, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P476 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 679, 22, 679, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P477 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 681, 6, 681, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P478 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 682, 10, 682, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P479 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 683, 10, 683, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P480 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 684, 10, 684, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P481 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 685, 10, 685, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P482 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 686, 8, 686, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P483 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 686, 53, 686, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P484 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 687, 22, 687, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P485 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 689, 6, 689, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P486 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 690, 10, 690, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P487 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 691, 10, 691, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P488 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 692, 10, 692, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P489 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 693, 10, 693, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P490 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 694, 8, 694, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P491 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 694, 53, 694, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P492 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 695, 22, 695, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P493 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 697, 6, 697, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P494 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 698, 10, 698, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P495 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 699, 10, 699, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P496 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 700, 10, 700, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P497 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 701, 10, 701, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P498 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 702, 8, 702, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P499 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 702, 48, 702, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P500 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 703, 22, 703, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P501 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 705, 6, 705, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P502 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 706, 10, 706, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P503 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 707, 10, 707, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P504 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 708, 10, 708, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P505 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 709, 10, 709, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P506 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 710, 8, 710, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P507 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 710, 48, 710, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P508 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 711, 22, 711, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P509 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 713, 6, 713, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P510 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 714, 10, 714, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P511 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 715, 10, 715, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P512 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 716, 10, 716, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P513 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 717, 10, 717, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P514 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 718, 8, 718, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P515 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 718, 48, 718, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P516 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 719, 22, 719, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P517 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 721, 6, 721, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P518 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 722, 10, 722, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P519 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 723, 10, 723, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P520 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 724, 10, 724, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P521 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 725, 10, 725, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P522 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 726, 8, 726, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P523 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 726, 48, 726, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P524 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 727, 22, 727, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P525 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 729, 6, 729, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P526 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 730, 10, 730, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P527 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 731, 10, 731, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P528 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 732, 10, 732, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P529 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 733, 10, 733, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P530 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 734, 8, 734, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P531 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 734, 48, 734, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P532 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 735, 22, 735, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P533 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 737, 6, 737, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P534 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 738, 10, 738, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P535 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 739, 10, 739, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P536 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 740, 10, 740, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P537 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 741, 10, 741, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P538 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 742, 8, 742, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P539 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 742, 48, 742, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P540 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 743, 22, 743, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P541 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 745, 6, 745, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P542 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 746, 10, 746, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P543 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 747, 10, 747, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P544 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 748, 10, 748, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P545 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 749, 10, 749, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P546 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 750, 8, 750, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P547 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 750, 56, 750, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P548 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 751, 22, 751, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P549 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 753, 6, 753, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P550 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 754, 10, 754, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P551 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 755, 10, 755, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P552 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 756, 10, 756, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P553 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 757, 10, 757, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P554 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 758, 8, 758, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P555 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 758, 56, 758, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P556 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 759, 22, 759, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P557 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 761, 6, 761, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P558 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 762, 10, 762, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P559 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 763, 10, 763, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P560 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 764, 10, 764, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P561 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 765, 10, 765, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P562 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 766, 8, 766, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P563 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 766, 56, 766, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P564 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 767, 22, 767, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P565 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 769, 6, 769, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P566 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 770, 10, 770, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P567 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 771, 10, 771, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P568 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 772, 10, 772, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P569 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 773, 10, 773, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P570 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 774, 8, 774, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P571 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 774, 56, 774, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P572 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 775, 22, 775, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P573 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 777, 6, 777, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P574 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 778, 10, 778, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P575 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 779, 10, 779, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P576 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 780, 10, 780, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P577 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 781, 10, 781, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P578 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 782, 8, 782, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P579 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 782, 56, 782, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P580 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 783, 22, 783, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P581 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 785, 6, 785, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P582 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 786, 10, 786, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P583 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 787, 10, 787, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P584 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 788, 10, 788, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P585 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 789, 10, 789, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P586 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 790, 8, 790, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P587 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 790, 56, 790, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P588 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 791, 22, 791, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P589 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 793, 6, 793, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P590 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 794, 10, 794, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P591 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 795, 10, 795, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P592 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 796, 10, 796, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P593 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 797, 10, 797, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P594 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 798, 8, 798, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P595 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 798, 49, 798, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P596 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 799, 22, 799, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P597 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 801, 6, 801, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P598 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 802, 10, 802, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P599 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 803, 10, 803, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P600 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 804, 10, 804, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P601 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 805, 10, 805, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P602 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 806, 8, 806, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P603 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 806, 49, 806, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P604 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 807, 22, 807, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P605 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 809, 6, 809, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P606 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 810, 10, 810, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P607 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 811, 10, 811, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P608 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 812, 10, 812, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P609 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 813, 10, 813, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P610 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 814, 8, 814, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P611 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 814, 49, 814, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P612 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 815, 22, 815, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P613 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 817, 6, 817, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P614 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 818, 10, 818, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P615 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 819, 10, 819, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P616 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 820, 10, 820, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P617 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 821, 10, 821, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P618 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 822, 8, 822, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P619 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 822, 49, 822, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P620 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 823, 22, 823, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P621 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 825, 6, 825, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P622 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 826, 10, 826, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P623 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 827, 10, 827, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P624 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 828, 10, 828, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P625 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 829, 10, 829, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P626 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 830, 8, 830, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P627 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 830, 41, 830, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P628 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 831, 22, 831, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P629 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 833, 6, 833, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P630 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 834, 10, 834, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P631 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 835, 10, 835, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P632 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 836, 10, 836, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P633 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 837, 10, 837, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P634 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 838, 8, 838, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P635 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 838, 41, 838, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P636 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 839, 22, 839, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P637 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 841, 6, 841, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P638 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 842, 10, 842, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P639 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 843, 10, 843, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P640 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 844, 10, 844, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P641 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 845, 10, 845, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P642 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 846, 8, 846, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P643 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 846, 41, 846, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P644 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 847, 22, 847, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P645 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 849, 6, 849, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P646 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 850, 10, 850, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P647 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 851, 10, 851, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P648 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 852, 10, 852, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P649 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 853, 10, 853, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P650 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 854, 8, 854, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P651 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 854, 41, 854, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P652 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 855, 22, 855, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P653 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 857, 6, 857, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P654 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 858, 10, 858, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P655 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 859, 10, 859, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P656 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 860, 10, 860, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P657 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 861, 10, 861, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P658 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 862, 8, 862, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P659 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 862, 41, 862, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P660 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 863, 22, 863, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P661 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 865, 6, 865, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P662 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 866, 10, 866, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P663 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 867, 10, 867, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P664 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 868, 10, 868, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P665 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 869, 10, 869, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P666 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 870, 8, 870, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P667 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 870, 41, 870, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P668 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 871, 22, 871, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P669 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 875, 6, 875, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P670 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 876, 10, 876, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P671 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 877, 10, 877, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P672 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 878, 10, 878, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P673 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 879, 8, 879, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P674 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 880, 22, 880, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P675 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 882, 6, 882, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P676 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 883, 10, 883, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P677 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 884, 10, 884, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P678 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 885, 10, 885, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P679 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 886, 8, 886, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P680 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 887, 22, 887, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P681 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 889, 6, 889, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P682 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 890, 10, 890, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P683 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 891, 10, 891, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P684 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 892, 10, 892, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P685 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 893, 8, 893, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P686 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 894, 22, 894, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P687 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 896, 6, 896, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P688 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 897, 10, 897, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P689 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 898, 10, 898, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P690 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 899, 10, 899, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P691 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 900, 8, 900, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P692 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 901, 22, 901, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P693 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 903, 6, 903, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P694 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 904, 10, 904, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P695 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 905, 10, 905, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P696 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 906, 10, 906, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P697 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 907, 8, 907, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P698 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 908, 22, 908, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P699 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 910, 6, 910, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P700 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 911, 10, 911, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P701 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 912, 10, 912, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P702 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 913, 10, 913, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P703 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 914, 8, 914, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P704 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 915, 22, 915, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P705 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 917, 6, 917, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P706 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 918, 10, 918, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P707 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 919, 10, 919, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P708 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 920, 10, 920, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P709 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 921, 8, 921, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P710 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 922, 22, 922, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P711 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 925, 6, 925, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P712 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 926, 10, 926, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P713 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 927, 10, 927, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P714 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 928, 10, 928, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P715 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 929, 10, 929, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P716 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 930, 10, 930, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P717 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 931, 10, 931, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P718 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 932, 10, 932, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P719 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 933, 10, 933, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P720 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 934, 8, 934, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P721 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 935, 22, 935, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P722 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 937, 6, 937, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P723 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 938, 10, 938, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P724 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 939, 10, 939, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P725 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 940, 10, 940, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P726 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 941, 10, 941, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P727 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 942, 10, 942, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P728 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 943, 10, 943, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P729 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 944, 10, 944, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P730 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 945, 10, 945, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P731 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 946, 8, 946, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P732 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 947, 22, 947, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P733 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 949, 6, 949, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P734 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 950, 10, 950, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P735 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 951, 10, 951, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P736 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 952, 10, 952, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P737 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 953, 10, 953, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P738 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 954, 10, 954, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P739 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 955, 10, 955, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P740 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 956, 10, 956, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P741 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 957, 10, 957, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P742 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 958, 10, 958, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P743 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 959, 8, 959, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P744 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 960, 22, 960, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P745 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 962, 6, 962, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P746 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 963, 10, 963, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P747 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 964, 10, 964, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P748 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 965, 10, 965, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P749 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 966, 10, 966, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P750 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 967, 10, 967, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P751 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 968, 10, 968, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P752 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 969, 10, 969, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P753 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 970, 10, 970, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P754 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 971, 10, 971, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P755 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 972, 8, 972, 38, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P756 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 973, 22, 973, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P757 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 975, 6, 975, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P758 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 976, 10, 976, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P759 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 977, 10, 977, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P760 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 978, 10, 978, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P761 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 979, 10, 979, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P762 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 980, 10, 980, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P763 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 981, 10, 981, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P764 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 982, 10, 982, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P765 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 983, 10, 983, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P766 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 984, 10, 984, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P767 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 985, 10, 985, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P768 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 986, 8, 986, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P769 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 987, 22, 987, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P770 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 989, 6, 989, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P771 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 990, 10, 990, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P772 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 991, 10, 991, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P773 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 992, 10, 992, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P774 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 993, 10, 993, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P775 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 994, 10, 994, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P776 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 995, 10, 995, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P777 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 996, 10, 996, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P778 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 997, 10, 997, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P779 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 998, 10, 998, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P780 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 999, 10, 999, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P781 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1000, 8, 1000, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P782 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1001, 22, 1001, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P783 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1003, 6, 1003, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P784 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1004, 10, 1004, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P785 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1005, 10, 1005, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P786 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1006, 10, 1006, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P787 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1007, 10, 1007, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P788 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1008, 10, 1008, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P789 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1009, 10, 1009, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P790 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1010, 10, 1010, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P791 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1011, 10, 1011, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P792 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1012, 10, 1012, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P793 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1013, 10, 1013, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P794 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1014, 8, 1014, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P795 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1015, 22, 1015, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P796 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1017, 6, 1017, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P797 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1018, 10, 1018, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P798 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1019, 10, 1019, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P799 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1020, 10, 1020, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P800 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1021, 10, 1021, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P801 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1022, 10, 1022, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P802 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1023, 10, 1023, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P803 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1024, 10, 1024, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P804 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1025, 10, 1025, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P805 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1026, 10, 1026, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P806 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1027, 10, 1027, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P807 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1028, 8, 1028, 30, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P808 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1029, 22, 1029, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P809 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1031, 6, 1031, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P810 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1032, 10, 1032, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P811 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1033, 10, 1033, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P812 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1034, 10, 1034, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P813 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1035, 10, 1035, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P814 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1036, 10, 1036, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P815 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1037, 10, 1037, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P816 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1038, 10, 1038, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P817 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1039, 10, 1039, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P818 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1040, 10, 1040, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P819 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1041, 10, 1041, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P820 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1042, 8, 1042, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P821 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1043, 22, 1043, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P822 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1045, 6, 1045, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P823 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1046, 10, 1046, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P824 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1047, 10, 1047, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P825 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1048, 10, 1048, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P826 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1049, 10, 1049, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P827 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1050, 10, 1050, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P828 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1051, 10, 1051, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P829 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1052, 10, 1052, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P830 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1053, 10, 1053, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P831 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1054, 10, 1054, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P832 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1055, 10, 1055, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P833 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1056, 8, 1056, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P834 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1057, 22, 1057, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P835 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1059, 6, 1059, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P836 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1060, 10, 1060, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P837 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1061, 10, 1061, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P838 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1062, 10, 1062, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P839 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1063, 10, 1063, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P840 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1064, 10, 1064, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P841 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1065, 10, 1065, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P842 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1066, 10, 1066, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P843 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1067, 10, 1067, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P844 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1068, 10, 1068, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P845 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1069, 10, 1069, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P846 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1070, 8, 1070, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P847 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1071, 22, 1071, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P848 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1073, 6, 1073, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P849 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1074, 10, 1074, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P850 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1075, 10, 1075, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P851 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1076, 10, 1076, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P852 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1077, 10, 1077, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P853 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1078, 10, 1078, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P854 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1079, 10, 1079, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P855 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1080, 10, 1080, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P856 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1081, 10, 1081, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P857 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1082, 10, 1082, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P858 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1083, 10, 1083, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P859 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1084, 8, 1084, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P860 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1085, 22, 1085, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P861 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1087, 6, 1087, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P862 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1088, 10, 1088, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P863 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1089, 10, 1089, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P864 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1090, 10, 1090, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P865 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1091, 10, 1091, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P866 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1092, 10, 1092, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P867 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1093, 10, 1093, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P868 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1094, 10, 1094, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P869 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1095, 10, 1095, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P870 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1096, 10, 1096, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P871 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1097, 10, 1097, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P872 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1098, 8, 1098, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P873 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1099, 22, 1099, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P874 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1101, 6, 1101, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P875 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1102, 10, 1102, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P876 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1103, 10, 1103, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P877 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1104, 10, 1104, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P878 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1105, 10, 1105, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P879 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1106, 10, 1106, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P880 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1107, 10, 1107, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P881 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1108, 10, 1108, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P882 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1109, 10, 1109, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P883 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1110, 10, 1110, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P884 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1111, 10, 1111, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P885 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1112, 8, 1112, 25, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P886 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1113, 22, 1113, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P887 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1115, 6, 1115, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P888 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1116, 10, 1116, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P889 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1117, 10, 1117, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P890 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1118, 10, 1118, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P891 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1119, 10, 1119, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P892 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1120, 10, 1120, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P893 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1121, 10, 1121, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P894 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1122, 10, 1122, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P895 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1123, 10, 1123, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P896 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1124, 10, 1124, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P897 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1125, 10, 1125, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P898 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1126, 8, 1126, 24, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P899 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1127, 22, 1127, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P900 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1129, 6, 1129, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P901 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1130, 10, 1130, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P902 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1131, 10, 1131, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P903 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1132, 10, 1132, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P904 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1133, 10, 1133, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P905 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1134, 10, 1134, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P906 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1135, 10, 1135, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P907 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1136, 10, 1136, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P908 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1137, 10, 1137, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P909 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1138, 10, 1138, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P910 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1139, 10, 1139, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P911 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1140, 8, 1140, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P912 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1141, 22, 1141, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P913 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1143, 6, 1143, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P914 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1144, 10, 1144, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P915 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1145, 10, 1145, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P916 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1146, 10, 1146, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P917 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1147, 10, 1147, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P918 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1148, 10, 1148, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P919 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1149, 10, 1149, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P920 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1150, 10, 1150, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P921 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1151, 10, 1151, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P922 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1152, 10, 1152, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P923 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1153, 10, 1153, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P924 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1154, 8, 1154, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P925 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1155, 22, 1155, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P926 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1157, 6, 1157, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P927 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1158, 10, 1158, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P928 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1159, 10, 1159, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P929 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1160, 10, 1160, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P930 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1161, 10, 1161, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P931 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1162, 10, 1162, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P932 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1163, 10, 1163, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P933 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1164, 10, 1164, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P934 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1165, 10, 1165, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P935 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1166, 10, 1166, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P936 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1167, 10, 1167, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P937 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1168, 8, 1168, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P938 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1169, 22, 1169, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P939 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1171, 6, 1171, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P940 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1172, 10, 1172, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P941 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1173, 10, 1173, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P942 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1174, 10, 1174, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P943 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1175, 10, 1175, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P944 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1176, 10, 1176, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P945 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1177, 10, 1177, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P946 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1178, 10, 1178, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P947 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1179, 10, 1179, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P948 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1180, 10, 1180, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P949 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1181, 10, 1181, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P950 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1182, 8, 1182, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P951 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1183, 22, 1183, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P952 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1185, 6, 1185, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P953 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1186, 10, 1186, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P954 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1187, 10, 1187, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P955 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1188, 10, 1188, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P956 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1189, 10, 1189, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P957 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1190, 10, 1190, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P958 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1191, 10, 1191, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P959 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1192, 10, 1192, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P960 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1193, 10, 1193, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P961 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1194, 10, 1194, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P962 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1195, 10, 1195, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P963 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1196, 8, 1196, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P964 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1197, 22, 1197, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P965 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1199, 6, 1199, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P966 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1200, 10, 1200, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P967 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1201, 10, 1201, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P968 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1202, 8, 1202, 31, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P969 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1203, 22, 1203, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P970 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1205, 6, 1205, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P971 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1206, 10, 1206, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P972 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1207, 10, 1207, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P973 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1208, 10, 1208, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P974 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1209, 10, 1209, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P975 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1210, 10, 1210, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P976 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1211, 10, 1211, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P977 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1212, 10, 1212, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P978 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1213, 10, 1213, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P979 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1214, 10, 1214, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P980 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1215, 10, 1215, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P981 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1216, 8, 1216, 36, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P982 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1217, 22, 1217, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P983 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1219, 6, 1219, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P984 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1220, 10, 1220, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P985 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1221, 10, 1221, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P986 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1222, 10, 1222, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P987 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1223, 10, 1223, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P988 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1224, 10, 1224, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P989 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1225, 10, 1225, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P990 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1226, 10, 1226, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P991 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1227, 10, 1227, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P992 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1228, 10, 1228, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P993 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1229, 10, 1229, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P994 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1230, 8, 1230, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P995 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1231, 22, 1231, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P996 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1233, 6, 1233, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P997 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1234, 10, 1234, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P998 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1235, 10, 1235, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P999 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1236, 10, 1236, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1000 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1237, 10, 1237, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1001 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1238, 10, 1238, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1002 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1239, 10, 1239, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1003 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1240, 10, 1240, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1004 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1241, 10, 1241, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1005 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1242, 10, 1242, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1006 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1243, 10, 1243, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1007 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1244, 8, 1244, 36, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1008 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1245, 22, 1245, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1009 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1247, 6, 1247, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1010 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1248, 10, 1248, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1011 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1249, 10, 1249, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1012 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1250, 10, 1250, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1013 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1251, 10, 1251, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1014 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1252, 10, 1252, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1015 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1253, 10, 1253, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1016 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1254, 10, 1254, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1017 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1255, 10, 1255, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1018 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1256, 10, 1256, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1019 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1257, 10, 1257, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1020 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1258, 8, 1258, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1021 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1259, 22, 1259, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1022 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1262, 5, 1264, 20, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1023 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1262, 11, 1262, 17, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1024 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1267, 5, 1269, 19, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1025 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1267, 11, 1267, 17, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1026 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1277, 5, 1297, 91, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1027 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1278, 8, 1278, 13, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1028 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1279, 12, 1279, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1029 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1279, 44, 1279, 70, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1030 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1280, 15, 1280, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1031 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1281, 15, 1281, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1032 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1281, 56, 1281, 81, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1033 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1282, 12, 1282, 17, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1034 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1283, 10, 1283, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1035 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1284, 10, 1284, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1036 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1285, 10, 1285, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1037 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1286, 10, 1286, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1038 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1287, 10, 1287, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1039 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1288, 10, 1288, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1040 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1289, 10, 1289, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1041 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1290, 15, 1290, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1042 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1290, 45, 1290, 76, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1043 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1291, 18, 1291, 55, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1044 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1291, 59, 1291, 84, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1045 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1292, 18, 1292, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1046 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1292, 54, 1292, 81, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1047 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1293, 18, 1293, 51, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1048 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1293, 55, 1293, 90, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1049 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1294, 18, 1294, 59, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1050 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1295, 18, 1295, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1051 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1296, 18, 1296, 62, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1052 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1297, 18, 1297, 55, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1053 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1297, 59, 1297, 88, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1054 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1299, 27, 1299, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1055 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1301, 5, 1301, 24, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1056 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1302, 8, 1302, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1057 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1303, 8, 1303, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1058 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1304, 8, 1304, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1059 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1305, 8, 1305, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1060 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1306, 8, 1306, 25, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1061 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1307, 8, 1307, 24, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1062 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1308, 8, 1308, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1063 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1309, 8, 1309, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1064 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1310, 8, 1310, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1065 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1311, 8, 1311, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1066 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1312, 8, 1312, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1067 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1313, 22, 1313, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1068 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1318, 5, 1327, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1069 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1318, 8, 1318, 13, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1070 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1319, 10, 1319, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1071 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1320, 10, 1320, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1072 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1321, 10, 1321, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1073 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1322, 10, 1322, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1074 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1323, 10, 1323, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1075 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1324, 10, 1324, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1076 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1325, 10, 1325, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1077 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1326, 10, 1326, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
-const $P1078 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8976, 12, 8976, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1079 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8980, 5, 8981, 52, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1080 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8982, 3, 8982, 40, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1081 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8988, 12, 8988, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1082 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8989, 12, 8989, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1083 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8990, 12, 8990, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1084 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8991, 12, 8991, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1085 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8992, 12, 8992, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1086 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8993, 12, 8993, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1087 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8994, 12, 8994, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1088 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8995, 12, 8995, 19, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1089 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8996, 12, 8996, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1090 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8997, 12, 8997, 23, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1091 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8998, 12, 8998, 19, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1092 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 8999, 12, 8999, 19, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1093 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9000, 12, 9000, 19, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1094 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9001, 12, 9001, 25, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1095 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9002, 12, 9002, 22, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1096 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9003, 12, 9003, 17, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1097 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9006, 27, 9007, 71, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1098 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9008, 3, 9008, 54, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1099 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9009, 3, 9009, 42, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1100 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9011, 27, 9012, 75, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1101 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9013, 3, 9013, 73, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1102 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9014, 27, 9015, 72, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1103 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9016, 3, 9016, 54, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1104 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9017, 27, 9018, 71, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1105 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9019, 3, 9019, 33, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1106 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9021, 27, 9022, 83, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1107 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9023, 3, 9023, 28, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1108 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9024, 27, 9025, 83, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1109 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9026, 3, 9026, 53, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1110 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9027, 27, 9028, 72, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1111 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9029, 3, 9029, 54, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1112 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9030, 29, 9031, 78, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1113 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9032, 3, 9032, 30, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1114 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9034, 27, 9035, 71, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1115 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9036, 3, 9036, 73, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1116 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9037, 3, 9037, 40, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1117 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9038, 33, 9039, 71, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1118 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9040, 3, 9040, 34, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1119 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9041, 29, 9042, 69, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1120 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9043, 3, 9043, 80, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1121 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9044, 29, 9045, 69, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1122 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9046, 3, 9046, 30, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1123 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9047, 29, 9048, 65, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1124 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9049, 3, 9049, 67, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1125 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9049, 41, 9049, 67, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1126 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9050, 35, 9051, 72, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1127 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9052, 3, 9052, 36, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1128 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9053, 32, 9054, 77, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1129 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9055, 3, 9055, 66, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1130 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9055, 42, 9055, 66, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1131 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9057, 5, 9058, 52, ["Tests", "Code des douanes, article 266 nonies"])
-const $P1132 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9059, 3, 9059, 40, ["Tests", "Code des douanes, article 266 nonies"])
+const $P0 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 70, 12, 70, 17, ["Code des douanes, article 266 nonies"])
+const $P1 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 146, 12, 146, 17, ["Code des douanes, article 266 nonies"])
+const $P2 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 149, 12, 149, 23, ["Code des douanes, article 266 nonies"])
+const $P3 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 151, 12, 151, 19, ["Code des douanes, article 266 nonies"])
+const $P4 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 152, 12, 152, 17, ["Code des douanes, article 266 nonies"])
+const $P5 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 155, 12, 155, 27, ["Code des douanes, article 266 nonies"])
+const $P6 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 161, 12, 161, 23, ["Code des douanes, article 266 nonies"])
+const $P7 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 169, 27, 169, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P8 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 174, 22, 174, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P9 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 179, 22, 179, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P10 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 184, 22, 184, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P11 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 189, 22, 189, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P12 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 194, 22, 194, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P13 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 199, 22, 199, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P14 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 204, 22, 204, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P15 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 209, 22, 209, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P16 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 214, 22, 214, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P17 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 219, 22, 219, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P18 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 224, 22, 224, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P19 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 228, 22, 228, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P20 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 234, 5, 235, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P21 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 236, 27, 236, 64, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P22 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 239, 28, 239, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P23 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 243, 5, 243, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P24 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 243, 53, 243, 81, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P25 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 244, 22, 244, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P26 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 246, 5, 246, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P27 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 246, 53, 246, 79, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P28 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 247, 22, 247, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P29 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 249, 5, 249, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P30 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 249, 53, 249, 84, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P31 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 250, 22, 250, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P32 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 252, 5, 252, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P33 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 252, 53, 252, 90, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P34 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 253, 22, 253, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P35 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 255, 5, 255, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P36 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 255, 53, 255, 78, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P37 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 256, 22, 256, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P38 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 258, 5, 258, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P39 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 258, 53, 258, 85, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P40 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 259, 22, 259, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P41 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 261, 5, 261, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P42 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 261, 53, 261, 80, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P43 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 262, 22, 262, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P44 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 264, 5, 264, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P45 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 264, 53, 264, 86, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P46 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 265, 22, 265, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P47 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 267, 5, 267, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P48 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 267, 53, 267, 88, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P49 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 268, 22, 268, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P50 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 270, 5, 270, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P51 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 270, 53, 270, 94, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P52 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 271, 22, 271, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P53 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 273, 5, 273, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P54 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 273, 53, 273, 89, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P55 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 274, 22, 274, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P56 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 276, 5, 276, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P57 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 276, 53, 276, 97, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P58 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 277, 22, 277, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P59 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 279, 5, 279, 10, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P60 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 279, 53, 279, 82, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P61 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 280, 22, 280, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P62 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 283, 6, 283, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P63 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 284, 10, 284, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P64 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 285, 10, 285, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P65 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 286, 10, 286, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P66 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 287, 10, 287, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P67 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 288, 8, 288, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P68 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 288, 38, 288, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P69 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 289, 22, 289, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P70 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 291, 6, 291, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P71 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 292, 10, 292, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P72 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 293, 10, 293, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P73 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 294, 10, 294, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P74 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 295, 10, 295, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P75 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 296, 8, 296, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P76 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 296, 38, 296, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P77 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 297, 22, 297, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P78 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 299, 6, 299, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P79 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 300, 10, 300, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P80 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 301, 10, 301, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P81 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 302, 10, 302, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P82 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 303, 10, 303, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P83 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 304, 8, 304, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P84 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 304, 38, 304, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P85 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 305, 22, 305, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P86 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 307, 6, 307, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P87 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 308, 10, 308, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P88 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 309, 10, 309, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P89 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 310, 10, 310, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P90 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 311, 10, 311, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P91 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 312, 8, 312, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P92 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 312, 38, 312, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P93 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 313, 22, 313, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P94 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 315, 6, 315, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P95 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 316, 10, 316, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P96 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 317, 10, 317, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P97 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 318, 10, 318, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P98 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 319, 10, 319, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P99 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 320, 8, 320, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P100 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 320, 38, 320, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P101 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 321, 22, 321, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P102 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 323, 6, 323, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P103 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 324, 10, 324, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P104 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 325, 10, 325, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P105 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 326, 10, 326, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P106 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 327, 10, 327, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P107 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 328, 8, 328, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P108 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 328, 38, 328, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P109 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 329, 22, 329, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P110 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 331, 6, 331, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P111 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 332, 10, 332, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P112 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 333, 10, 333, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P113 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 334, 10, 334, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P114 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 335, 10, 335, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P115 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 336, 8, 336, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P116 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 336, 43, 336, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P117 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 337, 22, 337, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P118 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 339, 6, 339, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P119 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 340, 10, 340, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P120 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 341, 10, 341, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P121 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 342, 10, 342, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P122 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 343, 10, 343, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P123 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 344, 8, 344, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P124 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 344, 43, 344, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P125 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 345, 22, 345, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P126 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 347, 6, 347, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P127 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 348, 10, 348, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P128 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 349, 10, 349, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P129 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 350, 10, 350, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P130 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 351, 10, 351, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P131 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 352, 8, 352, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P132 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 352, 43, 352, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P133 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 353, 22, 353, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P134 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 355, 6, 355, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P135 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 356, 10, 356, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P136 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 357, 10, 357, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P137 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 358, 10, 358, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P138 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 359, 10, 359, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P139 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 360, 8, 360, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P140 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 360, 43, 360, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P141 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 361, 22, 361, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P142 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 363, 6, 363, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P143 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 364, 10, 364, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P144 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 365, 10, 365, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P145 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 366, 10, 366, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P146 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 367, 10, 367, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P147 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 368, 8, 368, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P148 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 368, 43, 368, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P149 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 369, 22, 369, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P150 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 371, 6, 371, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P151 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 372, 10, 372, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P152 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 373, 10, 373, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P153 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 374, 10, 374, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P154 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 375, 10, 375, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P155 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 376, 8, 376, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P156 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 376, 43, 376, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P157 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 377, 22, 377, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P158 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 379, 6, 379, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P159 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 380, 10, 380, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P160 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 381, 10, 381, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P161 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 382, 10, 382, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P162 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 383, 10, 383, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P163 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 384, 8, 384, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P164 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 384, 49, 384, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P165 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 385, 22, 385, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P166 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 387, 6, 387, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P167 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 388, 10, 388, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P168 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 389, 10, 389, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P169 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 390, 10, 390, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P170 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 391, 10, 391, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P171 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 392, 8, 392, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P172 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 392, 49, 392, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P173 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 393, 22, 393, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P174 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 395, 6, 395, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P175 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 396, 10, 396, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P176 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 397, 10, 397, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P177 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 398, 10, 398, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P178 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 399, 10, 399, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P179 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 400, 8, 400, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P180 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 400, 49, 400, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P181 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 401, 22, 401, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P182 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 403, 6, 403, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P183 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 404, 10, 404, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P184 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 405, 10, 405, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P185 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 406, 10, 406, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P186 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 407, 10, 407, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P187 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 408, 8, 408, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P188 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 408, 49, 408, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P189 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 409, 22, 409, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P190 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 411, 6, 411, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P191 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 412, 10, 412, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P192 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 413, 10, 413, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P193 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 414, 10, 414, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P194 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 415, 10, 415, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P195 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 416, 8, 416, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P196 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 416, 49, 416, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P197 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 417, 22, 417, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P198 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 419, 6, 419, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P199 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 420, 10, 420, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P200 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 421, 10, 421, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P201 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 422, 10, 422, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P202 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 423, 10, 423, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P203 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 424, 8, 424, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P204 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 424, 49, 424, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P205 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 425, 22, 425, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P206 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 427, 6, 427, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P207 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 428, 10, 428, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P208 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 429, 10, 429, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P209 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 430, 10, 430, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P210 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 431, 10, 431, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P211 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 432, 8, 432, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P212 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 432, 37, 432, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P213 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 433, 22, 433, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P214 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 435, 6, 435, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P215 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 436, 10, 436, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P216 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 437, 10, 437, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P217 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 438, 10, 438, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P218 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 439, 10, 439, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P219 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 440, 8, 440, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P220 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 440, 37, 440, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P221 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 441, 22, 441, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P222 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 443, 6, 443, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P223 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 444, 10, 444, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P224 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 445, 10, 445, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P225 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 446, 10, 446, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P226 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 447, 10, 447, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P227 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 448, 8, 448, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P228 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 448, 37, 448, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P229 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 449, 22, 449, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P230 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 451, 6, 451, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P231 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 452, 10, 452, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P232 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 453, 10, 453, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P233 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 454, 10, 454, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P234 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 455, 10, 455, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P235 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 456, 8, 456, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P236 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 456, 37, 456, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P237 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 457, 22, 457, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P238 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 459, 6, 459, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P239 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 460, 10, 460, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P240 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 461, 10, 461, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P241 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 462, 10, 462, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P242 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 463, 10, 463, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P243 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 464, 8, 464, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P244 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 464, 37, 464, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P245 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 465, 22, 465, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P246 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 467, 6, 467, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P247 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 468, 10, 468, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P248 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 469, 10, 469, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P249 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 470, 10, 470, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P250 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 471, 10, 471, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P251 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 472, 8, 472, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P252 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 472, 37, 472, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P253 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 473, 22, 473, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P254 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 475, 6, 475, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P255 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 476, 10, 476, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P256 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 477, 10, 477, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P257 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 478, 10, 478, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P258 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 479, 10, 479, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P259 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 480, 8, 480, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P260 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 480, 44, 480, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P261 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 481, 22, 481, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P262 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 483, 6, 483, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P263 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 484, 10, 484, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P264 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 485, 10, 485, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P265 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 486, 10, 486, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P266 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 487, 10, 487, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P267 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 488, 8, 488, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P268 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 488, 44, 488, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P269 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 489, 22, 489, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P270 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 491, 6, 491, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P271 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 492, 10, 492, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P272 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 493, 10, 493, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P273 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 494, 10, 494, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P274 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 495, 10, 495, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P275 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 496, 8, 496, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P276 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 496, 44, 496, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P277 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 497, 22, 497, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P278 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 499, 6, 499, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P279 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 500, 10, 500, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P280 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 501, 10, 501, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P281 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 502, 10, 502, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P282 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 503, 10, 503, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P283 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 504, 8, 504, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P284 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 504, 44, 504, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P285 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 505, 22, 505, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P286 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 507, 6, 507, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P287 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 508, 10, 508, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P288 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 509, 10, 509, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P289 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 510, 10, 510, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P290 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 511, 10, 511, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P291 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 512, 8, 512, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P292 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 512, 44, 512, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P293 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 513, 22, 513, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P294 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 515, 6, 515, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P295 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 516, 10, 516, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P296 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 517, 10, 517, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P297 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 518, 10, 518, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P298 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 519, 10, 519, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P299 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 520, 8, 520, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P300 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 520, 44, 520, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P301 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 521, 22, 521, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P302 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 523, 6, 523, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P303 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 524, 10, 524, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P304 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 525, 10, 525, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P305 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 526, 10, 526, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P306 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 527, 10, 527, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P307 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 528, 8, 528, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P308 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 528, 39, 528, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P309 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 529, 22, 529, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P310 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 531, 6, 531, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P311 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 532, 10, 532, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P312 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 533, 10, 533, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P313 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 534, 10, 534, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P314 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 535, 10, 535, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P315 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 536, 8, 536, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P316 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 536, 39, 536, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P317 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 537, 22, 537, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P318 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 539, 6, 539, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P319 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 540, 10, 540, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P320 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 541, 10, 541, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P321 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 542, 10, 542, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P322 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 543, 10, 543, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P323 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 544, 8, 544, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P324 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 544, 39, 544, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P325 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 545, 22, 545, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P326 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 547, 6, 547, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P327 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 548, 10, 548, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P328 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 549, 10, 549, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P329 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 550, 10, 550, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P330 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 551, 10, 551, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P331 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 552, 8, 552, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P332 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 552, 39, 552, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P333 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 553, 22, 553, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P334 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 555, 6, 555, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P335 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 556, 10, 556, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P336 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 557, 10, 557, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P337 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 558, 10, 558, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P338 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 559, 10, 559, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P339 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 560, 8, 560, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P340 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 560, 39, 560, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P341 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 561, 22, 561, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P342 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 563, 6, 563, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P343 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 564, 10, 564, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P344 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 565, 10, 565, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P345 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 566, 10, 566, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P346 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 567, 10, 567, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P347 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 568, 8, 568, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P348 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 568, 39, 568, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P349 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 569, 22, 569, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P350 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 571, 6, 571, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P351 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 572, 10, 572, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P352 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 573, 10, 573, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P353 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 574, 10, 574, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P354 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 575, 10, 575, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P355 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 576, 8, 576, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P356 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 576, 45, 576, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P357 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 577, 22, 577, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P358 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 579, 6, 579, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P359 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 580, 10, 580, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P360 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 581, 10, 581, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P361 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 582, 10, 582, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P362 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 583, 10, 583, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P363 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 584, 8, 584, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P364 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 584, 45, 584, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P365 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 585, 22, 585, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P366 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 587, 6, 587, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P367 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 588, 10, 588, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P368 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 589, 10, 589, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P369 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 590, 10, 590, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P370 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 591, 10, 591, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P371 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 592, 8, 592, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P372 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 592, 45, 592, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P373 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 593, 22, 593, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P374 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 595, 6, 595, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P375 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 596, 10, 596, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P376 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 597, 10, 597, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P377 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 598, 10, 598, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P378 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 599, 10, 599, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P379 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 600, 8, 600, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P380 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 600, 45, 600, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P381 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 601, 22, 601, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P382 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 603, 6, 603, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P383 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 604, 10, 604, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P384 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 605, 10, 605, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P385 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 606, 10, 606, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P386 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 607, 10, 607, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P387 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 608, 8, 608, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P388 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 608, 45, 608, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P389 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 609, 22, 609, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P390 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 611, 6, 611, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P391 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 612, 10, 612, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P392 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 613, 10, 613, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P393 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 614, 10, 614, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P394 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 615, 10, 615, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P395 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 616, 8, 616, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P396 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 616, 45, 616, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P397 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 617, 22, 617, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P398 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 619, 6, 619, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P399 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 620, 10, 620, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P400 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 621, 10, 621, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P401 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 622, 10, 622, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P402 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 623, 10, 623, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P403 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 624, 8, 624, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P404 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 624, 47, 624, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P405 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 625, 22, 625, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P406 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 627, 6, 627, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P407 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 628, 10, 628, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P408 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 629, 10, 629, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P409 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 630, 10, 630, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P410 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 631, 10, 631, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P411 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 632, 8, 632, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P412 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 632, 47, 632, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P413 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 633, 22, 633, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P414 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 635, 6, 635, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P415 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 636, 10, 636, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P416 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 637, 10, 637, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P417 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 638, 10, 638, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P418 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 639, 10, 639, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P419 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 640, 8, 640, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P420 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 640, 47, 640, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P421 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 641, 22, 641, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P422 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 643, 6, 643, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P423 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 644, 10, 644, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P424 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 645, 10, 645, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P425 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 646, 10, 646, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P426 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 647, 10, 647, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P427 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 648, 8, 648, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P428 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 648, 47, 648, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P429 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 649, 22, 649, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P430 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 651, 6, 651, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P431 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 652, 10, 652, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P432 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 653, 10, 653, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P433 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 654, 10, 654, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P434 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 655, 10, 655, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P435 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 656, 8, 656, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P436 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 656, 47, 656, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P437 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 657, 22, 657, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P438 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 659, 6, 659, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P439 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 660, 10, 660, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P440 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 661, 10, 661, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P441 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 662, 10, 662, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P442 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 663, 10, 663, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P443 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 664, 8, 664, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P444 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 664, 47, 664, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P445 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 665, 22, 665, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P446 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 667, 6, 667, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P447 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 668, 10, 668, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P448 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 669, 10, 669, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P449 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 670, 10, 670, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P450 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 671, 10, 671, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P451 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 672, 8, 672, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P452 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 672, 53, 672, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P453 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 673, 22, 673, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P454 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 675, 6, 675, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P455 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 676, 10, 676, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P456 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 677, 10, 677, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P457 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 678, 10, 678, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P458 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 679, 10, 679, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P459 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 680, 8, 680, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P460 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 680, 53, 680, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P461 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 681, 22, 681, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P462 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 683, 6, 683, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P463 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 684, 10, 684, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P464 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 685, 10, 685, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P465 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 686, 10, 686, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P466 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 687, 10, 687, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P467 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 688, 8, 688, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P468 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 688, 53, 688, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P469 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 689, 22, 689, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P470 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 691, 6, 691, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P471 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 692, 10, 692, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P472 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 693, 10, 693, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P473 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 694, 10, 694, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P474 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 695, 10, 695, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P475 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 696, 8, 696, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P476 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 696, 53, 696, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P477 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 697, 22, 697, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P478 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 699, 6, 699, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P479 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 700, 10, 700, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P480 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 701, 10, 701, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P481 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 702, 10, 702, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P482 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 703, 10, 703, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P483 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 704, 8, 704, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P484 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 704, 53, 704, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P485 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 705, 22, 705, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P486 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 707, 6, 707, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P487 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 708, 10, 708, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P488 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 709, 10, 709, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P489 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 710, 10, 710, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P490 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 711, 10, 711, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P491 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 712, 8, 712, 49, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P492 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 712, 53, 712, 58, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P493 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 713, 22, 713, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P494 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 715, 6, 715, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P495 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 716, 10, 716, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P496 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 717, 10, 717, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P497 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 718, 10, 718, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P498 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 719, 10, 719, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P499 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 720, 8, 720, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P500 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 720, 48, 720, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P501 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 721, 22, 721, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P502 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 723, 6, 723, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P503 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 724, 10, 724, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P504 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 725, 10, 725, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P505 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 726, 10, 726, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P506 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 727, 10, 727, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P507 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 728, 8, 728, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P508 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 728, 48, 728, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P509 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 729, 22, 729, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P510 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 731, 6, 731, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P511 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 732, 10, 732, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P512 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 733, 10, 733, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P513 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 734, 10, 734, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P514 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 735, 10, 735, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P515 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 736, 8, 736, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P516 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 736, 48, 736, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P517 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 737, 22, 737, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P518 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 739, 6, 739, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P519 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 740, 10, 740, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P520 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 741, 10, 741, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P521 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 742, 10, 742, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P522 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 743, 10, 743, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P523 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 744, 8, 744, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P524 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 744, 48, 744, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P525 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 745, 22, 745, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P526 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 747, 6, 747, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P527 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 748, 10, 748, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P528 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 749, 10, 749, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P529 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 750, 10, 750, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P530 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 751, 10, 751, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P531 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 752, 8, 752, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P532 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 752, 48, 752, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P533 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 753, 22, 753, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P534 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 755, 6, 755, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P535 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 756, 10, 756, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P536 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 757, 10, 757, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P537 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 758, 10, 758, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P538 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 759, 10, 759, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P539 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 760, 8, 760, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P540 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 760, 48, 760, 53, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P541 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 761, 22, 761, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P542 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 763, 6, 763, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P543 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 764, 10, 764, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P544 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 765, 10, 765, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P545 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 766, 10, 766, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P546 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 767, 10, 767, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P547 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 768, 8, 768, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P548 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 768, 56, 768, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P549 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 769, 22, 769, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P550 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 771, 6, 771, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P551 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 772, 10, 772, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P552 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 773, 10, 773, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P553 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 774, 10, 774, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P554 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 775, 10, 775, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P555 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 776, 8, 776, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P556 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 776, 56, 776, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P557 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 777, 22, 777, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P558 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 779, 6, 779, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P559 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 780, 10, 780, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P560 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 781, 10, 781, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P561 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 782, 10, 782, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P562 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 783, 10, 783, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P563 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 784, 8, 784, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P564 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 784, 56, 784, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P565 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 785, 22, 785, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P566 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 787, 6, 787, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P567 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 788, 10, 788, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P568 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 789, 10, 789, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P569 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 790, 10, 790, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P570 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 791, 10, 791, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P571 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 792, 8, 792, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P572 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 792, 56, 792, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P573 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 793, 22, 793, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P574 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 795, 6, 795, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P575 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 796, 10, 796, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P576 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 797, 10, 797, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P577 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 798, 10, 798, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P578 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 799, 10, 799, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P579 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 800, 8, 800, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P580 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 800, 56, 800, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P581 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 801, 22, 801, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P582 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 803, 6, 803, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P583 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 804, 10, 804, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P584 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 805, 10, 805, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P585 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 806, 10, 806, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P586 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 807, 10, 807, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P587 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 808, 8, 808, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P588 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 808, 56, 808, 61, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P589 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 809, 22, 809, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P590 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 811, 6, 811, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P591 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 812, 10, 812, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P592 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 813, 10, 813, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P593 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 814, 10, 814, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P594 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 815, 10, 815, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P595 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 816, 8, 816, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P596 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 816, 49, 816, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P597 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 817, 22, 817, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P598 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 819, 6, 819, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P599 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 820, 10, 820, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P600 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 821, 10, 821, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P601 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 822, 10, 822, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P602 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 823, 10, 823, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P603 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 824, 8, 824, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P604 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 824, 49, 824, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P605 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 825, 22, 825, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P606 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 827, 6, 827, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P607 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 828, 10, 828, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P608 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 829, 10, 829, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P609 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 830, 10, 830, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P610 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 831, 10, 831, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P611 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 832, 8, 832, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P612 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 832, 49, 832, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P613 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 833, 22, 833, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P614 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 835, 6, 835, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P615 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 836, 10, 836, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P616 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 837, 10, 837, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P617 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 838, 10, 838, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P618 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 839, 10, 839, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P619 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 840, 8, 840, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P620 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 840, 49, 840, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P621 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 841, 22, 841, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P622 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 843, 6, 843, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P623 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 844, 10, 844, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P624 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 845, 10, 845, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P625 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 846, 10, 846, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P626 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 847, 10, 847, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P627 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 848, 8, 848, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P628 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 848, 41, 848, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P629 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 849, 22, 849, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P630 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 851, 6, 851, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P631 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 852, 10, 852, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P632 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 853, 10, 853, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P633 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 854, 10, 854, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P634 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 855, 10, 855, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P635 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 856, 8, 856, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P636 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 856, 41, 856, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P637 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 857, 22, 857, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P638 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 859, 6, 859, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P639 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 860, 10, 860, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P640 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 861, 10, 861, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P641 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 862, 10, 862, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P642 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 863, 10, 863, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P643 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 864, 8, 864, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P644 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 864, 41, 864, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P645 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 865, 22, 865, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P646 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 867, 6, 867, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P647 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 868, 10, 868, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P648 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 869, 10, 869, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P649 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 870, 10, 870, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P650 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 871, 10, 871, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P651 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 872, 8, 872, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P652 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 872, 41, 872, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P653 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 873, 22, 873, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P654 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 875, 6, 875, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P655 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 876, 10, 876, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P656 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 877, 10, 877, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P657 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 878, 10, 878, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P658 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 879, 10, 879, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P659 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 880, 8, 880, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P660 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 880, 41, 880, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P661 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 881, 22, 881, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P662 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 883, 6, 883, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P663 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 884, 10, 884, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P664 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 885, 10, 885, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P665 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 886, 10, 886, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P666 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 887, 10, 887, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P667 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 888, 8, 888, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P668 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 888, 41, 888, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P669 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 889, 22, 889, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P670 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 893, 6, 893, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P671 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 894, 10, 894, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P672 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 895, 10, 895, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P673 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 896, 10, 896, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P674 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 897, 8, 897, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P675 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 898, 22, 898, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P676 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 900, 6, 900, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P677 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 901, 10, 901, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P678 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 902, 10, 902, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P679 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 903, 10, 903, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P680 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 904, 8, 904, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P681 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 905, 22, 905, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P682 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 907, 6, 907, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P683 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 908, 10, 908, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P684 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 909, 10, 909, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P685 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 910, 10, 910, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P686 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 911, 8, 911, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P687 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 912, 22, 912, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P688 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 914, 6, 914, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P689 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 915, 10, 915, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P690 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 916, 10, 916, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P691 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 917, 10, 917, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P692 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 918, 8, 918, 33, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P693 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 919, 22, 919, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P694 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 921, 6, 921, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P695 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 922, 10, 922, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P696 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 923, 10, 923, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P697 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 924, 10, 924, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P698 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 925, 8, 925, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P699 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 926, 22, 926, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P700 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 928, 6, 928, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P701 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 929, 10, 929, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P702 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 930, 10, 930, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P703 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 931, 10, 931, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P704 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 932, 8, 932, 45, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P705 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 933, 22, 933, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P706 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 935, 6, 935, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P707 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 936, 10, 936, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P708 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 937, 10, 937, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P709 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 938, 10, 938, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P710 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 939, 8, 939, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P711 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 940, 22, 940, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P712 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 943, 6, 943, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P713 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 944, 10, 944, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P714 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 945, 10, 945, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P715 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 946, 10, 946, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P716 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 947, 10, 947, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P717 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 948, 10, 948, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P718 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 949, 10, 949, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P719 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 950, 10, 950, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P720 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 951, 10, 951, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P721 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 952, 8, 952, 48, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P722 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 953, 22, 953, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P723 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 955, 6, 955, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P724 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 956, 10, 956, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P725 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 957, 10, 957, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P726 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 958, 10, 958, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P727 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 959, 10, 959, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P728 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 960, 10, 960, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P729 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 961, 10, 961, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P730 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 962, 10, 962, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P731 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 963, 10, 963, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P732 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 964, 8, 964, 37, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P733 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 965, 22, 965, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P734 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 967, 6, 967, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P735 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 968, 10, 968, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P736 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 969, 10, 969, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P737 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 970, 10, 970, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P738 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 971, 10, 971, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P739 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 972, 10, 972, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P740 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 973, 10, 973, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P741 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 974, 10, 974, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P742 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 975, 10, 975, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P743 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 976, 10, 976, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P744 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 977, 8, 977, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P745 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 978, 22, 978, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P746 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 980, 6, 980, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P747 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 981, 10, 981, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P748 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 982, 10, 982, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P749 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 983, 10, 983, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P750 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 984, 10, 984, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P751 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 985, 10, 985, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P752 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 986, 10, 986, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P753 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 987, 10, 987, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P754 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 988, 10, 988, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P755 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 989, 10, 989, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P756 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 990, 8, 990, 38, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P757 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 991, 22, 991, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P758 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 993, 6, 993, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P759 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 994, 10, 994, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P760 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 995, 10, 995, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P761 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 996, 10, 996, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P762 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 997, 10, 997, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P763 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 998, 10, 998, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P764 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 999, 10, 999, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P765 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1000, 10, 1000, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P766 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1001, 10, 1001, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P767 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1002, 10, 1002, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P768 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1003, 10, 1003, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P769 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1004, 8, 1004, 35, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P770 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1005, 22, 1005, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P771 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1007, 6, 1007, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P772 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1008, 10, 1008, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P773 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1009, 10, 1009, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P774 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1010, 10, 1010, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P775 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1011, 10, 1011, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P776 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1012, 10, 1012, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P777 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1013, 10, 1013, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P778 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1014, 10, 1014, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P779 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1015, 10, 1015, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P780 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1016, 10, 1016, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P781 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1017, 10, 1017, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P782 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1018, 8, 1018, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P783 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1019, 22, 1019, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P784 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1021, 6, 1021, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P785 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1022, 10, 1022, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P786 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1023, 10, 1023, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P787 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1024, 10, 1024, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P788 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1025, 10, 1025, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P789 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1026, 10, 1026, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P790 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1027, 10, 1027, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P791 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1028, 10, 1028, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P792 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1029, 10, 1029, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P793 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1030, 10, 1030, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P794 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1031, 10, 1031, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P795 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1032, 8, 1032, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P796 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1033, 22, 1033, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P797 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1035, 6, 1035, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P798 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1036, 10, 1036, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P799 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1037, 10, 1037, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P800 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1038, 10, 1038, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P801 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1039, 10, 1039, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P802 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1040, 10, 1040, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P803 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1041, 10, 1041, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P804 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1042, 10, 1042, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P805 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1043, 10, 1043, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P806 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1044, 10, 1044, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P807 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1045, 10, 1045, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P808 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1046, 8, 1046, 30, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P809 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1047, 22, 1047, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P810 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1049, 6, 1049, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P811 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1050, 10, 1050, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P812 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1051, 10, 1051, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P813 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1052, 10, 1052, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P814 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1053, 10, 1053, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P815 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1054, 10, 1054, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P816 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1055, 10, 1055, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P817 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1056, 10, 1056, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P818 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1057, 10, 1057, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P819 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1058, 10, 1058, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P820 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1059, 10, 1059, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P821 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1060, 8, 1060, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P822 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1061, 22, 1061, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P823 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1063, 6, 1063, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P824 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1064, 10, 1064, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P825 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1065, 10, 1065, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P826 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1066, 10, 1066, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P827 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1067, 10, 1067, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P828 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1068, 10, 1068, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P829 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1069, 10, 1069, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P830 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1070, 10, 1070, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P831 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1071, 10, 1071, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P832 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1072, 10, 1072, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P833 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1073, 10, 1073, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P834 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1074, 8, 1074, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P835 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1075, 22, 1075, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P836 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1077, 6, 1077, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P837 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1078, 10, 1078, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P838 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1079, 10, 1079, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P839 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1080, 10, 1080, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P840 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1081, 10, 1081, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P841 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1082, 10, 1082, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P842 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1083, 10, 1083, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P843 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1084, 10, 1084, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P844 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1085, 10, 1085, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P845 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1086, 10, 1086, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P846 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1087, 10, 1087, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P847 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1088, 8, 1088, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P848 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1089, 22, 1089, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P849 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1091, 6, 1091, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P850 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1092, 10, 1092, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P851 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1093, 10, 1093, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P852 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1094, 10, 1094, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P853 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1095, 10, 1095, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P854 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1096, 10, 1096, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P855 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1097, 10, 1097, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P856 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1098, 10, 1098, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P857 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1099, 10, 1099, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P858 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1100, 10, 1100, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P859 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1101, 10, 1101, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P860 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1102, 8, 1102, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P861 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1103, 22, 1103, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P862 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1105, 6, 1105, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P863 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1106, 10, 1106, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P864 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1107, 10, 1107, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P865 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1108, 10, 1108, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P866 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1109, 10, 1109, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P867 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1110, 10, 1110, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P868 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1111, 10, 1111, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P869 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1112, 10, 1112, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P870 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1113, 10, 1113, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P871 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1114, 10, 1114, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P872 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1115, 10, 1115, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P873 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1116, 8, 1116, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P874 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1117, 22, 1117, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P875 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1119, 6, 1119, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P876 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1120, 10, 1120, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P877 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1121, 10, 1121, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P878 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1122, 10, 1122, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P879 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1123, 10, 1123, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P880 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1124, 10, 1124, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P881 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1125, 10, 1125, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P882 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1126, 10, 1126, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P883 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1127, 10, 1127, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P884 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1128, 10, 1128, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P885 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1129, 10, 1129, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P886 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1130, 8, 1130, 25, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P887 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1131, 22, 1131, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P888 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1133, 6, 1133, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P889 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1134, 10, 1134, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P890 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1135, 10, 1135, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P891 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1136, 10, 1136, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P892 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1137, 10, 1137, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P893 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1138, 10, 1138, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P894 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1139, 10, 1139, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P895 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1140, 10, 1140, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P896 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1141, 10, 1141, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P897 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1142, 10, 1142, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P898 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1143, 10, 1143, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P899 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1144, 8, 1144, 24, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P900 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1145, 22, 1145, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P901 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1147, 6, 1147, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P902 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1148, 10, 1148, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P903 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1149, 10, 1149, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P904 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1150, 10, 1150, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P905 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1151, 10, 1151, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P906 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1152, 10, 1152, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P907 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1153, 10, 1153, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P908 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1154, 10, 1154, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P909 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1155, 10, 1155, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P910 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1156, 10, 1156, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P911 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1157, 10, 1157, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P912 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1158, 8, 1158, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P913 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1159, 22, 1159, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P914 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1161, 6, 1161, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P915 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1162, 10, 1162, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P916 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1163, 10, 1163, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P917 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1164, 10, 1164, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P918 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1165, 10, 1165, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P919 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1166, 10, 1166, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P920 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1167, 10, 1167, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P921 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1168, 10, 1168, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P922 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1169, 10, 1169, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P923 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1170, 10, 1170, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P924 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1171, 10, 1171, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P925 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1172, 8, 1172, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P926 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1173, 22, 1173, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P927 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1175, 6, 1175, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P928 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1176, 10, 1176, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P929 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1177, 10, 1177, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P930 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1178, 10, 1178, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P931 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1179, 10, 1179, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P932 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1180, 10, 1180, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P933 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1181, 10, 1181, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P934 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1182, 10, 1182, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P935 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1183, 10, 1183, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P936 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1184, 10, 1184, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P937 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1185, 10, 1185, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P938 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1186, 8, 1186, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P939 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1187, 22, 1187, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P940 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1189, 6, 1189, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P941 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1190, 10, 1190, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P942 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1191, 10, 1191, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P943 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1192, 10, 1192, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P944 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1193, 10, 1193, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P945 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1194, 10, 1194, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P946 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1195, 10, 1195, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P947 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1196, 10, 1196, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P948 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1197, 10, 1197, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P949 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1198, 10, 1198, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P950 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1199, 10, 1199, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P951 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1200, 8, 1200, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P952 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1201, 22, 1201, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P953 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1203, 6, 1203, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P954 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1204, 10, 1204, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P955 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1205, 10, 1205, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P956 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1206, 10, 1206, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P957 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1207, 10, 1207, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P958 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1208, 10, 1208, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P959 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1209, 10, 1209, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P960 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1210, 10, 1210, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P961 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1211, 10, 1211, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P962 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1212, 10, 1212, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P963 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1213, 10, 1213, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P964 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1214, 8, 1214, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P965 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1215, 22, 1215, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P966 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1217, 6, 1217, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P967 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1218, 10, 1218, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P968 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1219, 10, 1219, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P969 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1220, 8, 1220, 31, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P970 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1221, 22, 1221, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P971 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1223, 6, 1223, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P972 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1224, 10, 1224, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P973 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1225, 10, 1225, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P974 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1226, 10, 1226, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P975 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1227, 10, 1227, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P976 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1228, 10, 1228, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P977 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1229, 10, 1229, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P978 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1230, 10, 1230, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P979 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1231, 10, 1231, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P980 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1232, 10, 1232, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P981 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1233, 10, 1233, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P982 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1234, 8, 1234, 36, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P983 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1235, 22, 1235, 43, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P984 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1237, 6, 1237, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P985 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1238, 10, 1238, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P986 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1239, 10, 1239, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P987 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1240, 10, 1240, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P988 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1241, 10, 1241, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P989 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1242, 10, 1242, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P990 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1243, 10, 1243, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P991 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1244, 10, 1244, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P992 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1245, 10, 1245, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P993 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1246, 10, 1246, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P994 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1247, 10, 1247, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P995 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1248, 8, 1248, 34, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P996 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1249, 22, 1249, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P997 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1251, 6, 1251, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P998 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1252, 10, 1252, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P999 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1253, 10, 1253, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1000 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1254, 10, 1254, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1001 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1255, 10, 1255, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1002 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1256, 10, 1256, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1003 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1257, 10, 1257, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1004 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1258, 10, 1258, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1005 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1259, 10, 1259, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1006 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1260, 10, 1260, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1007 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1261, 10, 1261, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1008 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1262, 8, 1262, 36, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1009 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1263, 22, 1263, 44, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1010 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1265, 6, 1265, 11, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1011 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1266, 10, 1266, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1012 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1267, 10, 1267, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1013 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1268, 10, 1268, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1014 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1269, 10, 1269, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1015 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1270, 10, 1270, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1016 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1271, 10, 1271, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1017 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1272, 10, 1272, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1018 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1273, 10, 1273, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1019 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1274, 10, 1274, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1020 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1275, 10, 1275, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1021 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1276, 8, 1276, 39, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1022 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1277, 22, 1277, 42, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1023 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1280, 5, 1282, 20, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1024 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1280, 11, 1280, 17, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1025 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1285, 5, 1287, 19, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1026 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1285, 11, 1285, 17, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1027 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1295, 5, 1315, 91, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1028 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1296, 8, 1296, 13, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1029 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1297, 12, 1297, 40, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1030 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1297, 44, 1297, 70, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1031 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1298, 15, 1298, 46, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1032 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1299, 15, 1299, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1033 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1299, 56, 1299, 81, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1034 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1300, 12, 1300, 17, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1035 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1301, 10, 1301, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1036 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1302, 10, 1302, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1037 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1303, 10, 1303, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1038 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1304, 10, 1304, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1039 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1305, 10, 1305, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1040 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1306, 10, 1306, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1041 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1307, 10, 1307, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1042 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1308, 15, 1308, 41, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1043 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1308, 45, 1308, 76, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1044 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1309, 18, 1309, 55, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1045 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1309, 59, 1309, 84, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1046 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1310, 18, 1310, 50, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1047 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1310, 54, 1310, 81, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1048 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1311, 18, 1311, 51, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1049 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1311, 55, 1311, 90, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1050 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1312, 18, 1312, 59, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1051 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1313, 18, 1313, 54, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1052 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1314, 18, 1314, 62, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1053 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1315, 18, 1315, 55, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1054 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1315, 59, 1315, 88, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1055 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1317, 27, 1317, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1056 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1319, 5, 1319, 24, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1057 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1320, 8, 1320, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1058 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1321, 8, 1321, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1059 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1322, 8, 1322, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1060 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1323, 8, 1323, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1061 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1324, 8, 1324, 25, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1062 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1325, 8, 1325, 24, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1063 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1326, 8, 1326, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1064 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1327, 8, 1327, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1065 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1328, 8, 1328, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1066 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1329, 8, 1329, 27, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1067 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1330, 8, 1330, 28, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1068 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1331, 22, 1331, 32, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1069 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1336, 5, 1345, 26, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1070 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1336, 8, 1336, 13, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1071 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1337, 10, 1337, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1072 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1338, 10, 1338, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1073 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1339, 10, 1339, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1074 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1340, 10, 1340, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1075 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1341, 10, 1341, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1076 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1342, 10, 1342, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1077 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1343, 10, 1343, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1078 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1344, 10, 1344, 15, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1079 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1351, 5, 1352, 57, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1080 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1354, 5, 1381, 52, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1081 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 1354, 8, 1354, 13, ["Texte applicable", "Code des douanes, article 266 nonies"])
+const $P1082 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9030, 12, 9030, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1083 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9034, 5, 9035, 52, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1084 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9036, 3, 9036, 40, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1085 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9042, 12, 9042, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1086 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9043, 12, 9043, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1087 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9044, 12, 9044, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1088 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9045, 12, 9045, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1089 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9046, 12, 9046, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1090 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9047, 12, 9047, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1091 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9048, 12, 9048, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1092 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9049, 12, 9049, 19, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1093 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9050, 12, 9050, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1094 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9051, 12, 9051, 23, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1095 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9052, 12, 9052, 19, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1096 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9053, 12, 9053, 19, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1097 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9054, 12, 9054, 19, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1098 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9055, 12, 9055, 25, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1099 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9056, 12, 9056, 22, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1100 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9057, 12, 9057, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1101 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9060, 27, 9061, 71, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1102 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9062, 3, 9062, 54, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1103 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9063, 3, 9063, 42, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1104 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9065, 27, 9066, 75, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1105 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9067, 3, 9067, 73, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1106 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9068, 27, 9069, 72, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1107 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9070, 3, 9070, 54, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1108 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9071, 27, 9072, 71, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1109 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9073, 3, 9073, 33, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1110 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9075, 27, 9076, 83, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1111 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9077, 3, 9077, 28, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1112 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9078, 27, 9079, 83, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1113 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9080, 3, 9080, 53, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1114 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9081, 27, 9082, 72, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1115 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9083, 3, 9083, 54, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1116 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9084, 29, 9085, 78, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1117 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9086, 3, 9086, 30, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1118 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9088, 27, 9089, 71, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1119 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9090, 3, 9090, 73, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1120 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9091, 3, 9091, 40, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1121 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9092, 33, 9093, 71, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1122 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9094, 3, 9094, 34, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1123 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9095, 29, 9096, 69, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1124 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9097, 3, 9097, 80, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1125 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9098, 29, 9099, 69, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1126 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9100, 3, 9100, 30, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1127 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9101, 29, 9102, 65, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1128 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9103, 3, 9103, 67, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1129 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9103, 41, 9103, 67, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1130 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9104, 35, 9105, 72, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1131 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9106, 3, 9106, 36, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1132 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9107, 32, 9108, 77, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1133 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9109, 3, 9109, 66, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1134 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9109, 42, 9109, 66, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1135 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9111, 5, 9112, 52, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1136 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9113, 3, 9113, 40, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1137 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9119, 12, 9119, 20, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1138 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9120, 12, 9120, 19, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1139 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9121, 12, 9121, 19, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1140 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9122, 12, 9122, 22, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1141 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9123, 12, 9123, 23, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1142 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9124, 12, 9124, 17, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1143 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9127, 30, 9128, 71, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1144 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9129, 29, 9130, 65, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1145 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9131, 29, 9132, 72, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1146 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9133, 32, 9134, 77, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1147 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9135, 33, 9136, 69, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1148 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9137, 27, 9138, 65, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1149 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9139, 3, 9140, 52, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1150 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9139, 13, 9140, 52, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1151 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9141, 3, 9141, 76, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1152 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9141, 13, 9141, 76, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1153 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9142, 3, 9142, 75, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1154 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9142, 13, 9142, 75, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1155 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9143, 3, 9144, 56, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1156 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9143, 13, 9144, 56, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1157 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9145, 3, 9145, 82, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1158 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9145, 13, 9145, 82, ["Tests", "Code des douanes, article 266 nonies"])
+const $P1159 = R.pos("codes/code_des_douanes/titre_10/chapitre_1/article_266_nonies.catala_fr", 9146, 3, 9146, 44, ["Tests", "Code des douanes, article 266 nonies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -1282,6 +1310,10 @@ export interface TarifTgap {
   readonly montantMinimal: R.Money;
 }
 
+export interface ComposantesDeLOperation {
+  readonly composantes: readonly (douanes266Sexies.Composante)[];
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -1305,11 +1337,25 @@ export interface TestTarifs {
   readonly apres: Texte;
 }
 
+export interface TestComposantes {
+  readonly stockage: ComposantesDeLOperation;
+  readonly mercure: ComposantesDeLOperation;
+  readonly lessive: ComposantesDeLOperation;
+  readonly extraction: ComposantesDeLOperation;
+  readonly lubrifiants: ComposantesDeLOperation;
+  readonly avant: ComposantesDeLOperation;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
 export interface TarifTgapIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly operationIn: Operation;
+}
+
+export interface ComposantesDeLOperationIn {
   readonly dateAppreciationIn: R.CDate;
   readonly operationIn: Operation;
 }
@@ -1320,7 +1366,10 @@ export interface TestAvantIn {
 export interface TestTarifsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491, $P492, $P493, $P494, $P495, $P496, $P497, $P498, $P499, $P500, $P501, $P502, $P503, $P504, $P505, $P506, $P507, $P508, $P509, $P510, $P511, $P512, $P513, $P514, $P515, $P516, $P517, $P518, $P519, $P520, $P521, $P522, $P523, $P524, $P525, $P526, $P527, $P528, $P529, $P530, $P531, $P532, $P533, $P534, $P535, $P536, $P537, $P538, $P539, $P540, $P541, $P542, $P543, $P544, $P545, $P546, $P547, $P548, $P549, $P550, $P551, $P552, $P553, $P554, $P555, $P556, $P557, $P558, $P559, $P560, $P561, $P562, $P563, $P564, $P565, $P566, $P567, $P568, $P569, $P570, $P571, $P572, $P573, $P574, $P575, $P576, $P577, $P578, $P579, $P580, $P581, $P582, $P583, $P584, $P585, $P586, $P587, $P588, $P589, $P590, $P591, $P592, $P593, $P594, $P595, $P596, $P597, $P598, $P599, $P600, $P601, $P602, $P603, $P604, $P605, $P606, $P607, $P608, $P609, $P610, $P611, $P612, $P613, $P614, $P615, $P616, $P617, $P618, $P619, $P620, $P621, $P622, $P623, $P624, $P625, $P626, $P627, $P628, $P629, $P630, $P631, $P632, $P633, $P634, $P635, $P636, $P637, $P638, $P639, $P640, $P641, $P642, $P643, $P644, $P645, $P646, $P647, $P648, $P649, $P650, $P651, $P652, $P653, $P654, $P655, $P656, $P657, $P658, $P659, $P660, $P661, $P662, $P663, $P664, $P665, $P666, $P667, $P668, $P669, $P670, $P671, $P672, $P673, $P674, $P675, $P676, $P677, $P678, $P679, $P680, $P681, $P682, $P683, $P684, $P685, $P686, $P687, $P688, $P689, $P690, $P691, $P692, $P693, $P694, $P695, $P696, $P697, $P698, $P699, $P700, $P701, $P702, $P703, $P704, $P705, $P706, $P707, $P708, $P709, $P710, $P711, $P712, $P713, $P714, $P715, $P716, $P717, $P718, $P719, $P720, $P721, $P722, $P723, $P724, $P725, $P726, $P727, $P728, $P729, $P730, $P731, $P732, $P733, $P734, $P735, $P736, $P737, $P738, $P739, $P740, $P741, $P742, $P743, $P744, $P745, $P746, $P747, $P748, $P749, $P750, $P751, $P752, $P753, $P754, $P755, $P756, $P757, $P758, $P759, $P760, $P761, $P762, $P763, $P764, $P765, $P766, $P767, $P768, $P769, $P770, $P771, $P772, $P773, $P774, $P775, $P776, $P777, $P778, $P779, $P780, $P781, $P782, $P783, $P784, $P785, $P786, $P787, $P788, $P789, $P790, $P791, $P792, $P793, $P794, $P795, $P796, $P797, $P798, $P799, $P800, $P801, $P802, $P803, $P804, $P805, $P806, $P807, $P808, $P809, $P810, $P811, $P812, $P813, $P814, $P815, $P816, $P817, $P818, $P819, $P820, $P821, $P822, $P823, $P824, $P825, $P826, $P827, $P828, $P829, $P830, $P831, $P832, $P833, $P834, $P835, $P836, $P837, $P838, $P839, $P840, $P841, $P842, $P843, $P844, $P845, $P846, $P847, $P848, $P849, $P850, $P851, $P852, $P853, $P854, $P855, $P856, $P857, $P858, $P859, $P860, $P861, $P862, $P863, $P864, $P865, $P866, $P867, $P868, $P869, $P870, $P871, $P872, $P873, $P874, $P875, $P876, $P877, $P878, $P879, $P880, $P881, $P882, $P883, $P884, $P885, $P886, $P887, $P888, $P889, $P890, $P891, $P892, $P893, $P894, $P895, $P896, $P897, $P898, $P899, $P900, $P901, $P902, $P903, $P904, $P905, $P906, $P907, $P908, $P909, $P910, $P911, $P912, $P913, $P914, $P915, $P916, $P917, $P918, $P919, $P920, $P921, $P922, $P923, $P924, $P925, $P926, $P927, $P928, $P929, $P930, $P931, $P932, $P933, $P934, $P935, $P936, $P937, $P938, $P939, $P940, $P941, $P942, $P943, $P944, $P945, $P946, $P947, $P948, $P949, $P950, $P951, $P952, $P953, $P954, $P955, $P956, $P957, $P958, $P959, $P960, $P961, $P962, $P963, $P964, $P965, $P966, $P967, $P968, $P969, $P970, $P971, $P972, $P973, $P974, $P975, $P976, $P977, $P978, $P979, $P980, $P981, $P982, $P983, $P984, $P985, $P986, $P987, $P988, $P989, $P990, $P991, $P992, $P993, $P994, $P995, $P996, $P997, $P998, $P999, $P1000, $P1001, $P1002, $P1003, $P1004, $P1005, $P1006, $P1007, $P1008, $P1009, $P1010, $P1011, $P1012, $P1013, $P1014, $P1015, $P1016, $P1017, $P1018, $P1019, $P1020, $P1021, $P1022, $P1023, $P1024, $P1025, $P1026, $P1027, $P1028, $P1029, $P1030, $P1031, $P1032, $P1033, $P1034, $P1035, $P1036, $P1037, $P1038, $P1039, $P1040, $P1041, $P1042, $P1043, $P1044, $P1045, $P1046, $P1047, $P1048, $P1049, $P1050, $P1051, $P1052, $P1053, $P1054, $P1055, $P1056, $P1057, $P1058, $P1059, $P1060, $P1061, $P1062, $P1063, $P1064, $P1065, $P1066, $P1067, $P1068, $P1069, $P1070, $P1071, $P1072, $P1073, $P1074, $P1075, $P1076, $P1077, $P1078, $P1079, $P1080, $P1081, $P1082, $P1083, $P1084, $P1085, $P1086, $P1087, $P1088, $P1089, $P1090, $P1091, $P1092, $P1093, $P1094, $P1095, $P1096, $P1097, $P1098, $P1099, $P1100, $P1101, $P1102, $P1103, $P1104, $P1105, $P1106, $P1107, $P1108, $P1109, $P1110, $P1111, $P1112, $P1113, $P1114, $P1115, $P1116, $P1117, $P1118, $P1119, $P1120, $P1121, $P1122, $P1123, $P1124, $P1125, $P1126, $P1127, $P1128, $P1129, $P1130, $P1131, $P1132];
+export interface TestComposantesIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491, $P492, $P493, $P494, $P495, $P496, $P497, $P498, $P499, $P500, $P501, $P502, $P503, $P504, $P505, $P506, $P507, $P508, $P509, $P510, $P511, $P512, $P513, $P514, $P515, $P516, $P517, $P518, $P519, $P520, $P521, $P522, $P523, $P524, $P525, $P526, $P527, $P528, $P529, $P530, $P531, $P532, $P533, $P534, $P535, $P536, $P537, $P538, $P539, $P540, $P541, $P542, $P543, $P544, $P545, $P546, $P547, $P548, $P549, $P550, $P551, $P552, $P553, $P554, $P555, $P556, $P557, $P558, $P559, $P560, $P561, $P562, $P563, $P564, $P565, $P566, $P567, $P568, $P569, $P570, $P571, $P572, $P573, $P574, $P575, $P576, $P577, $P578, $P579, $P580, $P581, $P582, $P583, $P584, $P585, $P586, $P587, $P588, $P589, $P590, $P591, $P592, $P593, $P594, $P595, $P596, $P597, $P598, $P599, $P600, $P601, $P602, $P603, $P604, $P605, $P606, $P607, $P608, $P609, $P610, $P611, $P612, $P613, $P614, $P615, $P616, $P617, $P618, $P619, $P620, $P621, $P622, $P623, $P624, $P625, $P626, $P627, $P628, $P629, $P630, $P631, $P632, $P633, $P634, $P635, $P636, $P637, $P638, $P639, $P640, $P641, $P642, $P643, $P644, $P645, $P646, $P647, $P648, $P649, $P650, $P651, $P652, $P653, $P654, $P655, $P656, $P657, $P658, $P659, $P660, $P661, $P662, $P663, $P664, $P665, $P666, $P667, $P668, $P669, $P670, $P671, $P672, $P673, $P674, $P675, $P676, $P677, $P678, $P679, $P680, $P681, $P682, $P683, $P684, $P685, $P686, $P687, $P688, $P689, $P690, $P691, $P692, $P693, $P694, $P695, $P696, $P697, $P698, $P699, $P700, $P701, $P702, $P703, $P704, $P705, $P706, $P707, $P708, $P709, $P710, $P711, $P712, $P713, $P714, $P715, $P716, $P717, $P718, $P719, $P720, $P721, $P722, $P723, $P724, $P725, $P726, $P727, $P728, $P729, $P730, $P731, $P732, $P733, $P734, $P735, $P736, $P737, $P738, $P739, $P740, $P741, $P742, $P743, $P744, $P745, $P746, $P747, $P748, $P749, $P750, $P751, $P752, $P753, $P754, $P755, $P756, $P757, $P758, $P759, $P760, $P761, $P762, $P763, $P764, $P765, $P766, $P767, $P768, $P769, $P770, $P771, $P772, $P773, $P774, $P775, $P776, $P777, $P778, $P779, $P780, $P781, $P782, $P783, $P784, $P785, $P786, $P787, $P788, $P789, $P790, $P791, $P792, $P793, $P794, $P795, $P796, $P797, $P798, $P799, $P800, $P801, $P802, $P803, $P804, $P805, $P806, $P807, $P808, $P809, $P810, $P811, $P812, $P813, $P814, $P815, $P816, $P817, $P818, $P819, $P820, $P821, $P822, $P823, $P824, $P825, $P826, $P827, $P828, $P829, $P830, $P831, $P832, $P833, $P834, $P835, $P836, $P837, $P838, $P839, $P840, $P841, $P842, $P843, $P844, $P845, $P846, $P847, $P848, $P849, $P850, $P851, $P852, $P853, $P854, $P855, $P856, $P857, $P858, $P859, $P860, $P861, $P862, $P863, $P864, $P865, $P866, $P867, $P868, $P869, $P870, $P871, $P872, $P873, $P874, $P875, $P876, $P877, $P878, $P879, $P880, $P881, $P882, $P883, $P884, $P885, $P886, $P887, $P888, $P889, $P890, $P891, $P892, $P893, $P894, $P895, $P896, $P897, $P898, $P899, $P900, $P901, $P902, $P903, $P904, $P905, $P906, $P907, $P908, $P909, $P910, $P911, $P912, $P913, $P914, $P915, $P916, $P917, $P918, $P919, $P920, $P921, $P922, $P923, $P924, $P925, $P926, $P927, $P928, $P929, $P930, $P931, $P932, $P933, $P934, $P935, $P936, $P937, $P938, $P939, $P940, $P941, $P942, $P943, $P944, $P945, $P946, $P947, $P948, $P949, $P950, $P951, $P952, $P953, $P954, $P955, $P956, $P957, $P958, $P959, $P960, $P961, $P962, $P963, $P964, $P965, $P966, $P967, $P968, $P969, $P970, $P971, $P972, $P973, $P974, $P975, $P976, $P977, $P978, $P979, $P980, $P981, $P982, $P983, $P984, $P985, $P986, $P987, $P988, $P989, $P990, $P991, $P992, $P993, $P994, $P995, $P996, $P997, $P998, $P999, $P1000, $P1001, $P1002, $P1003, $P1004, $P1005, $P1006, $P1007, $P1008, $P1009, $P1010, $P1011, $P1012, $P1013, $P1014, $P1015, $P1016, $P1017, $P1018, $P1019, $P1020, $P1021, $P1022, $P1023, $P1024, $P1025, $P1026, $P1027, $P1028, $P1029, $P1030, $P1031, $P1032, $P1033, $P1034, $P1035, $P1036, $P1037, $P1038, $P1039, $P1040, $P1041, $P1042, $P1043, $P1044, $P1045, $P1046, $P1047, $P1048, $P1049, $P1050, $P1051, $P1052, $P1053, $P1054, $P1055, $P1056, $P1057, $P1058, $P1059, $P1060, $P1061, $P1062, $P1063, $P1064, $P1065, $P1066, $P1067, $P1068, $P1069, $P1070, $P1071, $P1072, $P1073, $P1074, $P1075, $P1076, $P1077, $P1078, $P1079, $P1080, $P1081, $P1082, $P1083, $P1084, $P1085, $P1086, $P1087, $P1088, $P1089, $P1090, $P1091, $P1092, $P1093, $P1094, $P1095, $P1096, $P1097, $P1098, $P1099, $P1100, $P1101, $P1102, $P1103, $P1104, $P1105, $P1106, $P1107, $P1108, $P1109, $P1110, $P1111, $P1112, $P1113, $P1114, $P1115, $P1116, $P1117, $P1118, $P1119, $P1120, $P1121, $P1122, $P1123, $P1124, $P1125, $P1126, $P1127, $P1128, $P1129, $P1130, $P1131, $P1132, $P1133, $P1134, $P1135, $P1136, $P1137, $P1138, $P1139, $P1140, $P1141, $P1142, $P1143, $P1144, $P1145, $P1146, $P1147, $P1148, $P1149, $P1150, $P1151, $P1152, $P1153, $P1154, $P1155, $P1156, $P1157, $P1158, $P1159];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -1342,13 +1391,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 3, 31)) >= 0)) {
-    texte111111__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[18]] as const);
+    texte111111__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[19]] as const);
   } else {
      texte111111__1 = R.absent;
   }
   if (texte111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 3, 1)) >= 0)) {
-      texte111111 = R.present([R.inj("Douanes266nonies2026_03_01", R.UNIT, 11), loc[17]] as const);
+      texte111111 = R.present([R.inj("Douanes266nonies2026_03_01", R.UNIT, 11), loc[18]] as const);
     } else {
        texte111111 = R.absent;
     }
@@ -1359,7 +1408,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 1, 1)) >= 0)) {
-      texte11111__1 = R.present([R.inj("Douanes266nonies2026_01_01", R.UNIT, 10), loc[16]] as const);
+      texte11111__1 = R.present([R.inj("Douanes266nonies2026_01_01", R.UNIT, 10), loc[17]] as const);
     } else {
        texte11111__1 = R.absent;
     }
@@ -1370,7 +1419,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 3, 1)) >= 0)) {
-      texte11111 = R.present([R.inj("Douanes266nonies2025_03_01", R.UNIT, 9), loc[15]] as const);
+      texte11111 = R.present([R.inj("Douanes266nonies2025_03_01", R.UNIT, 9), loc[16]] as const);
     } else {
        texte11111 = R.absent;
     }
@@ -1381,7 +1430,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 2, 16)) >= 0)) {
-      texte1111__1 = R.present([R.inj("Douanes266nonies2025_02_16", R.UNIT, 8), loc[14]] as const);
+      texte1111__1 = R.present([R.inj("Douanes266nonies2025_02_16", R.UNIT, 8), loc[15]] as const);
     } else {
        texte1111__1 = R.absent;
     }
@@ -1392,7 +1441,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-      texte1111 = R.present([R.inj("Douanes266nonies2025_01_01", R.UNIT, 7), loc[13]] as const);
+      texte1111 = R.present([R.inj("Douanes266nonies2025_01_01", R.UNIT, 7), loc[14]] as const);
     } else {
        texte1111 = R.absent;
     }
@@ -1403,7 +1452,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 12, 31)) >= 0)) {
-      texte111__1 = R.present([R.inj("Douanes266nonies2023_12_31", R.UNIT, 6), loc[12]] as const);
+      texte111__1 = R.present([R.inj("Douanes266nonies2023_12_31", R.UNIT, 6), loc[13]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -1414,7 +1463,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 12, 3)) >= 0)) {
-      texte111 = R.present([R.inj("Douanes266nonies2021_12_03", R.UNIT, 5), loc[11]] as const);
+      texte111 = R.present([R.inj("Douanes266nonies2021_12_03", R.UNIT, 5), loc[12]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -1425,7 +1474,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-      texte11__1 = R.present([R.inj("Douanes266nonies2020_12_31", R.UNIT, 4), loc[10]] as const);
+      texte11__1 = R.present([R.inj("Douanes266nonies2020_12_31", R.UNIT, 4), loc[11]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -1436,7 +1485,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 12, 30)) >= 0)) {
-      texte11 = R.present([R.inj("Douanes266nonies2019_12_30", R.UNIT, 3), loc[9]] as const);
+      texte11 = R.present([R.inj("Douanes266nonies2019_12_30", R.UNIT, 3), loc[10]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -1447,7 +1496,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Douanes266nonies2019_01_01", R.UNIT, 2), loc[8]] as const);
+      texte1__1 = R.present([R.inj("Douanes266nonies2019_01_01", R.UNIT, 2), loc[9]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -1458,7 +1507,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Douanes266nonies2018_01_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Douanes266nonies2018_01_01", R.UNIT, 1), loc[8]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -1468,7 +1517,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -2907,10 +2956,10 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   operation = tarifTgapIn.operationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[19]] as const);
-  annee = R.present([dateFr.accesAnnee(dateAppreciation), loc[20]] as const);
+  texte = R.present([result1.texte, loc[20]] as const);
+  annee = R.present([dateFr.accesAnnee(dateAppreciation), loc[21]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2920,7 +2969,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure1__1 = false;
   }
   else if (figure11.tag === "Douanes266nonies2018_01_01") {
-    figure1__1 = R.eq(loc[29], operation, R.inj("StockageBioreacteur", R.UNIT, 2));
+    figure1__1 = R.eq(loc[30], operation, R.inj("StockageBioreacteur", R.UNIT, 2));
   }
   else if (figure11.tag === "Douanes266nonies2019_01_01") {
     figure1__1 = false;
@@ -2953,13 +3002,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure1__1 = false;
   }
   if (figure1__1) {
-    figure1 = R.present([R.present(R.Decimal.of("33")), loc[30]] as const);
+    figure1 = R.present([R.present(R.Decimal.of("33")), loc[31]] as const);
   } else {
      figure1 = R.absent;
   }
   if (figure1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[22]);
+      R.error("NoValue", loc[23]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -2969,7 +3018,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure1__2 = false;
     }
     else if (figure12.tag === "Douanes266nonies2018_01_01") {
-      figure1__2 = R.eq(loc[23], operation, R.inj("StockageIso14001", R.UNIT, 0));
+      figure1__2 = R.eq(loc[24], operation, R.inj("StockageIso14001", R.UNIT, 0));
     }
     else if (figure12.tag === "Douanes266nonies2019_01_01") {
       figure1__2 = false;
@@ -3002,7 +3051,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure1__2 = false;
     }
     if (figure1__2) {
-      figure__1 = R.present([R.present(R.Decimal.of("33")), loc[24]] as const);
+      figure__1 = R.present([R.present(R.Decimal.of("33")), loc[25]] as const);
     } else {
        figure__1 = R.absent;
     }
@@ -3012,7 +3061,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[32]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3022,7 +3071,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2 = false;
   }
   else if (figure2__1.tag === "Douanes266nonies2018_01_01") {
-    figure2 = R.eq(loc[32], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3));
+    figure2 = R.eq(loc[33], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3));
   }
   else if (figure2__1.tag === "Douanes266nonies2019_01_01") {
     figure2 = false;
@@ -3055,12 +3104,12 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2 = false;
   }
   if (figure2) {
-    figure__2 = R.present([R.present(R.Decimal.of("16")), loc[33]] as const);
+    figure__2 = R.present([R.present(R.Decimal.of("16")), loc[34]] as const);
   } else {
      figure__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[78]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3103,7 +3152,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[79]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3146,7 +3195,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure3__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[80]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3189,7 +3238,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure3__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[81]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3232,7 +3281,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure3__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[82]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3275,19 +3324,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure3__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[83]);
+    R.error("NoValue", loc[84]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure3__6 = arg[0];
   }
-  if (((figure3 || (figure3__2 || (figure3__3 || (figure3__4 || figure3__5)))) && (R.eq(loc[82], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure3__6 === BigInt(2021))))) {
-    figure__3 = R.present([R.present(R.Decimal.of("37")), loc[84]] as const);
+  if (((figure3 || (figure3__2 || (figure3__3 || (figure3__4 || figure3__5)))) && (R.eq(loc[83], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure3__6 === BigInt(2021))))) {
+    figure__3 = R.present([R.present(R.Decimal.of("37")), loc[85]] as const);
   } else {
      figure__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[85]);
+    R.error("NoValue", loc[86]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3330,7 +3379,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[86]);
+    R.error("NoValue", loc[87]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3373,7 +3422,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure4__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[87]);
+    R.error("NoValue", loc[88]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3416,7 +3465,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure4__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[88]);
+    R.error("NoValue", loc[89]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3459,7 +3508,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure4__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[90]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3502,19 +3551,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure4__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[92]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure4__6 = arg[0];
   }
-  if (((figure4 || (figure4__2 || (figure4__3 || (figure4__4 || figure4__5)))) && (R.eq(loc[90], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure4__6 === BigInt(2022))))) {
-    figure__4 = R.present([R.present(R.Decimal.of("45")), loc[92]] as const);
+  if (((figure4 || (figure4__2 || (figure4__3 || (figure4__4 || figure4__5)))) && (R.eq(loc[91], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure4__6 === BigInt(2022))))) {
+    figure__4 = R.present([R.present(R.Decimal.of("45")), loc[93]] as const);
   } else {
      figure__4 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[94]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3557,7 +3606,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[95]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3600,7 +3649,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[96]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3643,7 +3692,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[97]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3686,7 +3735,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[98]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3729,19 +3778,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[99]);
+    R.error("NoValue", loc[100]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure5__6 = arg[0];
   }
-  if (((figure5 || (figure5__2 || (figure5__3 || (figure5__4 || figure5__5)))) && (R.eq(loc[98], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure5__6 === BigInt(2023))))) {
-    figure__5 = R.present([R.present(R.Decimal.of("52")), loc[100]] as const);
+  if (((figure5 || (figure5__2 || (figure5__3 || (figure5__4 || figure5__5)))) && (R.eq(loc[99], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure5__6 === BigInt(2023))))) {
+    figure__5 = R.present([R.present(R.Decimal.of("52")), loc[101]] as const);
   } else {
      figure__5 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[101]);
+    R.error("NoValue", loc[102]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3784,7 +3833,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[102]);
+    R.error("NoValue", loc[103]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3827,7 +3876,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure6__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[104]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3870,7 +3919,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure6__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[104]);
+    R.error("NoValue", loc[105]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3913,7 +3962,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure6__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[105]);
+    R.error("NoValue", loc[106]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3956,19 +4005,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure6__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[107]);
+    R.error("NoValue", loc[108]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure6__6 = arg[0];
   }
-  if (((figure6 || (figure6__2 || (figure6__3 || (figure6__4 || figure6__5)))) && (R.eq(loc[106], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure6__6 === BigInt(2024))))) {
-    figure__6 = R.present([R.present(R.Decimal.of("59")), loc[108]] as const);
+  if (((figure6 || (figure6__2 || (figure6__3 || (figure6__4 || figure6__5)))) && (R.eq(loc[107], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure6__6 === BigInt(2024))))) {
+    figure__6 = R.present([R.present(R.Decimal.of("59")), loc[109]] as const);
   } else {
      figure__6 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[110]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4011,7 +4060,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[111]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4054,7 +4103,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure7__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[112]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4097,7 +4146,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure7__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[113]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4140,7 +4189,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure7__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[114]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4183,19 +4232,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure7__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[115]);
+    R.error("NoValue", loc[116]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure7__6 = arg[0];
   }
-  if (((figure7 || (figure7__2 || (figure7__3 || (figure7__4 || figure7__5)))) && (R.eq(loc[114], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure7__6 === BigInt(2019))))) {
-    figure__7 = R.present([R.present(R.Decimal.of("34")), loc[116]] as const);
+  if (((figure7 || (figure7__2 || (figure7__3 || (figure7__4 || figure7__5)))) && (R.eq(loc[115], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure7__6 === BigInt(2019))))) {
+    figure__7 = R.present([R.present(R.Decimal.of("34")), loc[117]] as const);
   } else {
      figure__7 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[117]);
+    R.error("NoValue", loc[118]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4238,7 +4287,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[118]);
+    R.error("NoValue", loc[119]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4281,7 +4330,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure8__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[119]);
+    R.error("NoValue", loc[120]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4324,7 +4373,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure8__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[120]);
+    R.error("NoValue", loc[121]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4367,7 +4416,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure8__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[121]);
+    R.error("NoValue", loc[122]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4410,19 +4459,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure8__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[123]);
+    R.error("NoValue", loc[124]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure8__6 = arg[0];
   }
-  if (((figure8 || (figure8__2 || (figure8__3 || (figure8__4 || figure8__5)))) && (R.eq(loc[122], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure8__6 === BigInt(2020))))) {
-    figure__8 = R.present([R.present(R.Decimal.of("35")), loc[124]] as const);
+  if (((figure8 || (figure8__2 || (figure8__3 || (figure8__4 || figure8__5)))) && (R.eq(loc[123], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure8__6 === BigInt(2020))))) {
+    figure__8 = R.present([R.present(R.Decimal.of("35")), loc[125]] as const);
   } else {
      figure__8 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+    R.error("NoValue", loc[126]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4465,7 +4514,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[126]);
+    R.error("NoValue", loc[127]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4508,7 +4557,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure9__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[127]);
+    R.error("NoValue", loc[128]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4551,7 +4600,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure9__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[128]);
+    R.error("NoValue", loc[129]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4594,7 +4643,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure9__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[129]);
+    R.error("NoValue", loc[130]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4637,19 +4686,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure9__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[131]);
+    R.error("NoValue", loc[132]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure9__6 = arg[0];
   }
-  if (((figure9 || (figure9__2 || (figure9__3 || (figure9__4 || figure9__5)))) && (R.eq(loc[130], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure9__6 === BigInt(2021))))) {
-    figure__9 = R.present([R.present(R.Decimal.of("47")), loc[132]] as const);
+  if (((figure9 || (figure9__2 || (figure9__3 || (figure9__4 || figure9__5)))) && (R.eq(loc[131], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure9__6 === BigInt(2021))))) {
+    figure__9 = R.present([R.present(R.Decimal.of("47")), loc[133]] as const);
   } else {
      figure__9 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[133]);
+    R.error("NoValue", loc[134]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4692,7 +4741,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[134]);
+    R.error("NoValue", loc[135]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4735,7 +4784,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure10__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[135]);
+    R.error("NoValue", loc[136]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4778,7 +4827,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure10__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[136]);
+    R.error("NoValue", loc[137]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4821,7 +4870,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure10__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[137]);
+    R.error("NoValue", loc[138]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4864,19 +4913,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure10__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[139]);
+    R.error("NoValue", loc[140]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure10__6 = arg[0];
   }
-  if (((figure10 || (figure10__2 || (figure10__3 || (figure10__4 || figure10__5)))) && (R.eq(loc[138], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure10__6 === BigInt(2022))))) {
-    figure__10 = R.present([R.present(R.Decimal.of("53")), loc[140]] as const);
+  if (((figure10 || (figure10__2 || (figure10__3 || (figure10__4 || figure10__5)))) && (R.eq(loc[139], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure10__6 === BigInt(2022))))) {
+    figure__10 = R.present([R.present(R.Decimal.of("53")), loc[141]] as const);
   } else {
      figure__10 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[173]);
+    R.error("NoValue", loc[174]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4919,7 +4968,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure11__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[174]);
+    R.error("NoValue", loc[175]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -4962,7 +5011,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure11__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[175]);
+    R.error("NoValue", loc[176]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5005,7 +5054,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure11__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[176]);
+    R.error("NoValue", loc[177]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5048,7 +5097,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure11__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[177]);
+    R.error("NoValue", loc[178]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5091,19 +5140,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure11__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[179]);
+    R.error("NoValue", loc[180]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure11__6 = arg[0];
   }
-  if (((figure11__1 || (figure11__2 || (figure11__3 || (figure11__4 || figure11__5)))) && (R.eq(loc[178], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure11__6 === BigInt(2021))))) {
-    figure__11 = R.present([R.present(R.Decimal.of("30")), loc[180]] as const);
+  if (((figure11__1 || (figure11__2 || (figure11__3 || (figure11__4 || figure11__5)))) && (R.eq(loc[179], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure11__6 === BigInt(2021))))) {
+    figure__11 = R.present([R.present(R.Decimal.of("30")), loc[181]] as const);
   } else {
      figure__11 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[181]);
+    R.error("NoValue", loc[182]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5146,7 +5195,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure12 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[182]);
+    R.error("NoValue", loc[183]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5189,7 +5238,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure12__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[183]);
+    R.error("NoValue", loc[184]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5232,7 +5281,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure12__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[184]);
+    R.error("NoValue", loc[185]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5275,7 +5324,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure12__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[185]);
+    R.error("NoValue", loc[186]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5318,19 +5367,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure12__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[187]);
+    R.error("NoValue", loc[188]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure12__6 = arg[0];
   }
-  if (((figure12 || (figure12__2 || (figure12__3 || (figure12__4 || figure12__5)))) && (R.eq(loc[186], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure12__6 === BigInt(2022))))) {
-    figure__12 = R.present([R.present(R.Decimal.of("40")), loc[188]] as const);
+  if (((figure12 || (figure12__2 || (figure12__3 || (figure12__4 || figure12__5)))) && (R.eq(loc[187], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure12__6 === BigInt(2022))))) {
+    figure__12 = R.present([R.present(R.Decimal.of("40")), loc[189]] as const);
   } else {
      figure__12 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[189]);
+    R.error("NoValue", loc[190]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5373,7 +5422,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure13 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[190]);
+    R.error("NoValue", loc[191]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5416,7 +5465,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure13__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[191]);
+    R.error("NoValue", loc[192]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5459,7 +5508,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure13__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[192]);
+    R.error("NoValue", loc[193]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5502,7 +5551,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure13__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[193]);
+    R.error("NoValue", loc[194]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5545,19 +5594,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure13__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[195]);
+    R.error("NoValue", loc[196]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure13__6 = arg[0];
   }
-  if (((figure13 || (figure13__2 || (figure13__3 || (figure13__4 || figure13__5)))) && (R.eq(loc[194], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure13__6 === BigInt(2023))))) {
-    figure__13 = R.present([R.present(R.Decimal.of("51")), loc[196]] as const);
+  if (((figure13 || (figure13__2 || (figure13__3 || (figure13__4 || figure13__5)))) && (R.eq(loc[195], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure13__6 === BigInt(2023))))) {
+    figure__13 = R.present([R.present(R.Decimal.of("51")), loc[197]] as const);
   } else {
      figure__13 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[205]);
+    R.error("NoValue", loc[206]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5600,7 +5649,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure14__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[206]);
+    R.error("NoValue", loc[207]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5643,7 +5692,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure14__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[207]);
+    R.error("NoValue", loc[208]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5686,7 +5735,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure14__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[208]);
+    R.error("NoValue", loc[209]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5729,7 +5778,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure14__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[209]);
+    R.error("NoValue", loc[210]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5772,20 +5821,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure14__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[211]);
+    R.error("NoValue", loc[212]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure14__6 = arg[0];
   }
-  if (((figure14__1 || (figure14__2 || (figure14__3 || (figure14__4 || figure14__5)))) && (R.eq(loc[210], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure14__6 === BigInt(2019))))) {
-    figure14 = R.present([R.present(R.Decimal.of("41")), loc[212]] as const);
+  if (((figure14__1 || (figure14__2 || (figure14__3 || (figure14__4 || figure14__5)))) && (R.eq(loc[211], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure14__6 === BigInt(2019))))) {
+    figure14 = R.present([R.present(R.Decimal.of("41")), loc[213]] as const);
   } else {
      figure14 = R.absent;
   }
   if (figure14.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[34]);
+      R.error("NoValue", loc[35]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -5795,7 +5844,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure14__7 = false;
     }
     else if (figure147.tag === "Douanes266nonies2018_01_01") {
-      figure14__7 = R.eq(loc[35], operation, R.inj("StockageAutre", R.UNIT, 4));
+      figure14__7 = R.eq(loc[36], operation, R.inj("StockageAutre", R.UNIT, 4));
     }
     else if (figure147.tag === "Douanes266nonies2019_01_01") {
       figure14__7 = false;
@@ -5828,7 +5877,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure14__7 = false;
     }
     if (figure14__7) {
-      figure__14 = R.present([R.present(R.Decimal.of("41")), loc[36]] as const);
+      figure__14 = R.present([R.present(R.Decimal.of("41")), loc[37]] as const);
     } else {
        figure__14 = R.absent;
     }
@@ -5838,7 +5887,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__14 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[213]);
+    R.error("NoValue", loc[214]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5881,7 +5930,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure15 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[214]);
+    R.error("NoValue", loc[215]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5924,7 +5973,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure15__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[215]);
+    R.error("NoValue", loc[216]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -5967,7 +6016,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure15__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[216]);
+    R.error("NoValue", loc[217]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6010,7 +6059,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure15__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[217]);
+    R.error("NoValue", loc[218]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6053,19 +6102,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure15__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[219]);
+    R.error("NoValue", loc[220]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure15__6 = arg[0];
   }
-  if (((figure15 || (figure15__2 || (figure15__3 || (figure15__4 || figure15__5)))) && (R.eq(loc[218], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure15__6 === BigInt(2020))))) {
-    figure__15 = R.present([R.present(R.Decimal.of("42")), loc[220]] as const);
+  if (((figure15 || (figure15__2 || (figure15__3 || (figure15__4 || figure15__5)))) && (R.eq(loc[219], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure15__6 === BigInt(2020))))) {
+    figure__15 = R.present([R.present(R.Decimal.of("42")), loc[221]] as const);
   } else {
      figure__15 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[221]);
+    R.error("NoValue", loc[222]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6108,7 +6157,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure16 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[222]);
+    R.error("NoValue", loc[223]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6151,7 +6200,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure16__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[223]);
+    R.error("NoValue", loc[224]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6194,7 +6243,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure16__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[224]);
+    R.error("NoValue", loc[225]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6237,7 +6286,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure16__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[225]);
+    R.error("NoValue", loc[226]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6280,19 +6329,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure16__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[227]);
+    R.error("NoValue", loc[228]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure16__6 = arg[0];
   }
-  if (((figure16 || (figure16__2 || (figure16__3 || (figure16__4 || figure16__5)))) && (R.eq(loc[226], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure16__6 === BigInt(2021))))) {
-    figure__16 = R.present([R.present(R.Decimal.of("54")), loc[228]] as const);
+  if (((figure16 || (figure16__2 || (figure16__3 || (figure16__4 || figure16__5)))) && (R.eq(loc[227], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure16__6 === BigInt(2021))))) {
+    figure__16 = R.present([R.present(R.Decimal.of("54")), loc[229]] as const);
   } else {
      figure__16 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[229]);
+    R.error("NoValue", loc[230]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6335,7 +6384,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure171 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[230]);
+    R.error("NoValue", loc[231]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6378,7 +6427,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure171__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[231]);
+    R.error("NoValue", loc[232]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6421,7 +6470,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure171__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[232]);
+    R.error("NoValue", loc[233]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6464,7 +6513,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure171__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[233]);
+    R.error("NoValue", loc[234]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -6507,20 +6556,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure171__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[235]);
+    R.error("NoValue", loc[236]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure171__6 = arg[0];
   }
-  if (((figure171 || (figure171__2 || (figure171__3 || (figure171__4 || figure171__5)))) && (R.eq(loc[234], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure171__6 === BigInt(2022))))) {
-    figure17__1 = R.present([R.present(R.Decimal.of("58")), loc[236]] as const);
+  if (((figure171 || (figure171__2 || (figure171__3 || (figure171__4 || figure171__5)))) && (R.eq(loc[235], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure171__6 === BigInt(2022))))) {
+    figure17__1 = R.present([R.present(R.Decimal.of("58")), loc[237]] as const);
   } else {
      figure17__1 = R.absent;
   }
   if (figure17__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[197]);
+      R.error("NoValue", loc[198]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6563,7 +6612,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[198]);
+      R.error("NoValue", loc[199]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6606,7 +6655,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[199]);
+      R.error("NoValue", loc[200]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6649,7 +6698,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[200]);
+      R.error("NoValue", loc[201]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6692,7 +6741,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[201]);
+      R.error("NoValue", loc[202]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6735,14 +6784,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[203]);
+      R.error("NoValue", loc[204]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure17__7 = arg[0];
     }
-    if (((figure17__2 || (figure17__3 || (figure17__4 || (figure17__5 || figure17__6)))) && (R.eq(loc[202], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure17__7 === BigInt(2024))))) {
-      figure17 = R.present([R.present(R.Decimal.of("58")), loc[204]] as const);
+    if (((figure17__2 || (figure17__3 || (figure17__4 || (figure17__5 || figure17__6)))) && (R.eq(loc[203], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure17__7 === BigInt(2024))))) {
+      figure17 = R.present([R.present(R.Decimal.of("58")), loc[205]] as const);
     } else {
        figure17 = R.absent;
     }
@@ -6753,7 +6802,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure17.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[141]);
+      R.error("NoValue", loc[142]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6796,7 +6845,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[142]);
+      R.error("NoValue", loc[143]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6839,7 +6888,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[143]);
+      R.error("NoValue", loc[144]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6882,7 +6931,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[144]);
+      R.error("NoValue", loc[145]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6925,7 +6974,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[145]);
+      R.error("NoValue", loc[146]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -6968,14 +7017,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure17__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[147]);
+      R.error("NoValue", loc[148]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure17__7 = arg[0];
     }
-    if (((figure17__2 || (figure17__3 || (figure17__4 || (figure17__5 || figure17__6)))) && (R.eq(loc[146], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure17__7 === BigInt(2023))))) {
-      figure__17 = R.present([R.present(R.Decimal.of("58")), loc[148]] as const);
+    if (((figure17__2 || (figure17__3 || (figure17__4 || (figure17__5 || figure17__6)))) && (R.eq(loc[147], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure17__7 === BigInt(2023))))) {
+      figure__17 = R.present([R.present(R.Decimal.of("58")), loc[149]] as const);
     } else {
        figure__17 = R.absent;
     }
@@ -6985,7 +7034,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__17 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[237]);
+    R.error("NoValue", loc[238]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7028,7 +7077,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure18__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[238]);
+    R.error("NoValue", loc[239]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7071,7 +7120,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure18__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[239]);
+    R.error("NoValue", loc[240]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7114,7 +7163,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure18__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[240]);
+    R.error("NoValue", loc[241]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7157,7 +7206,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure18__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[241]);
+    R.error("NoValue", loc[242]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7200,20 +7249,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure18__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[243]);
+    R.error("NoValue", loc[244]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure18__6 = arg[0];
   }
-  if (((figure18__1 || (figure18__2 || (figure18__3 || (figure18__4 || figure18__5)))) && (R.eq(loc[242], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure18__6 === BigInt(2023))))) {
-    figure18 = R.present([R.present(R.Decimal.of("61")), loc[244]] as const);
+  if (((figure18__1 || (figure18__2 || (figure18__3 || (figure18__4 || figure18__5)))) && (R.eq(loc[243], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure18__6 === BigInt(2023))))) {
+    figure18 = R.present([R.present(R.Decimal.of("61")), loc[245]] as const);
   } else {
      figure18 = R.absent;
   }
   if (figure18.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[149]);
+      R.error("NoValue", loc[150]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7256,7 +7305,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure18__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[150]);
+      R.error("NoValue", loc[151]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7299,7 +7348,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure18__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[151]);
+      R.error("NoValue", loc[152]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7342,7 +7391,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure18__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[152]);
+      R.error("NoValue", loc[153]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7385,7 +7434,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure18__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[153]);
+      R.error("NoValue", loc[154]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7428,14 +7477,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure18__11 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[155]);
+      R.error("NoValue", loc[156]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure18__12 = arg[0];
     }
-    if (((figure18__7 || (figure18__8 || (figure18__9 || (figure18__10 || figure18__11)))) && (R.eq(loc[154], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure18__12 === BigInt(2024))))) {
-      figure__18 = R.present([R.present(R.Decimal.of("61")), loc[156]] as const);
+    if (((figure18__7 || (figure18__8 || (figure18__9 || (figure18__10 || figure18__11)))) && (R.eq(loc[155], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) && (figure18__12 === BigInt(2024))))) {
+      figure__18 = R.present([R.present(R.Decimal.of("61")), loc[157]] as const);
     } else {
        figure__18 = R.absent;
     }
@@ -7445,7 +7494,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__18 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[245]);
+    R.error("NoValue", loc[246]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7488,7 +7537,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure19 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[246]);
+    R.error("NoValue", loc[247]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7531,7 +7580,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure19__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[247]);
+    R.error("NoValue", loc[248]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7574,7 +7623,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure19__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[248]);
+    R.error("NoValue", loc[249]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7617,7 +7666,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure19__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[249]);
+    R.error("NoValue", loc[250]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7660,19 +7709,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure19__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[251]);
+    R.error("NoValue", loc[252]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure19__6 = arg[0];
   }
-  if (((figure19 || (figure19__2 || (figure19__3 || (figure19__4 || figure19__5)))) && (R.eq(loc[250], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure19__6 === BigInt(2024))))) {
-    figure__19 = R.present([R.present(R.Decimal.of("63")), loc[252]] as const);
+  if (((figure19 || (figure19__2 || (figure19__3 || (figure19__4 || figure19__5)))) && (R.eq(loc[251], operation, R.inj("StockageAutre", R.UNIT, 4)) && (figure19__6 === BigInt(2024))))) {
+    figure__19 = R.present([R.present(R.Decimal.of("63")), loc[253]] as const);
   } else {
      figure__19 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[325]);
+    R.error("NoValue", loc[326]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7715,7 +7764,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure201 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[326]);
+    R.error("NoValue", loc[327]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7758,7 +7807,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure201__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[327]);
+    R.error("NoValue", loc[328]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7801,7 +7850,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure201__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[328]);
+    R.error("NoValue", loc[329]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7844,7 +7893,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure201__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[329]);
+    R.error("NoValue", loc[330]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -7887,20 +7936,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure201__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[331]);
+    R.error("NoValue", loc[332]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure201__6 = arg[0];
   }
-  if (((figure201 || (figure201__2 || (figure201__3 || (figure201__4 || figure201__5)))) && (R.eq(loc[330], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure201__6 === BigInt(2022))))) {
-    figure20__1 = R.present([R.present(R.Decimal.of("18")), loc[332]] as const);
+  if (((figure201 || (figure201__2 || (figure201__3 || (figure201__4 || figure201__5)))) && (R.eq(loc[331], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure201__6 === BigInt(2022))))) {
+    figure20__1 = R.present([R.present(R.Decimal.of("18")), loc[333]] as const);
   } else {
      figure20__1 = R.absent;
   }
   if (figure20__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[277]);
+      R.error("NoValue", loc[278]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7943,7 +7992,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[278]);
+      R.error("NoValue", loc[279]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -7986,7 +8035,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[279]);
+      R.error("NoValue", loc[280]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8029,7 +8078,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[280]);
+      R.error("NoValue", loc[281]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8072,7 +8121,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[281]);
+      R.error("NoValue", loc[282]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8115,14 +8164,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[283]);
+      R.error("NoValue", loc[284]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure20__7 = arg[0];
     }
-    if (((figure20__2 || (figure20__3 || (figure20__4 || (figure20__5 || figure20__6)))) && (R.eq(loc[282], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure20__7 === BigInt(2022))))) {
-      figure20 = R.present([R.present(R.Decimal.of("18")), loc[284]] as const);
+    if (((figure20__2 || (figure20__3 || (figure20__4 || (figure20__5 || figure20__6)))) && (R.eq(loc[283], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure20__7 === BigInt(2022))))) {
+      figure20 = R.present([R.present(R.Decimal.of("18")), loc[285]] as const);
     } else {
        figure20 = R.absent;
     }
@@ -8133,7 +8182,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure20.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[165]);
+      R.error("NoValue", loc[166]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8176,7 +8225,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[166]);
+      R.error("NoValue", loc[167]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8219,7 +8268,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[167]);
+      R.error("NoValue", loc[168]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8262,7 +8311,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[168]);
+      R.error("NoValue", loc[169]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8305,7 +8354,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[169]);
+      R.error("NoValue", loc[170]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8348,14 +8397,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure20__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[171]);
+      R.error("NoValue", loc[172]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure20__7 = arg[0];
     }
-    if (((figure20__2 || (figure20__3 || (figure20__4 || (figure20__5 || figure20__6)))) && (R.eq(loc[170], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure20__7 === BigInt(2020))))) {
-      figure__20 = R.present([R.present(R.Decimal.of("18")), loc[172]] as const);
+    if (((figure20__2 || (figure20__3 || (figure20__4 || (figure20__5 || figure20__6)))) && (R.eq(loc[171], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure20__7 === BigInt(2020))))) {
+      figure__20 = R.present([R.present(R.Decimal.of("18")), loc[173]] as const);
     } else {
        figure__20 = R.absent;
     }
@@ -8365,7 +8414,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__20 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[405]);
+    R.error("NoValue", loc[406]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -8408,7 +8457,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2111__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[406]);
+    R.error("NoValue", loc[407]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -8451,7 +8500,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2111__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[407]);
+    R.error("NoValue", loc[408]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -8494,7 +8543,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2111__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[408]);
+    R.error("NoValue", loc[409]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -8537,7 +8586,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2111__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[409]);
+    R.error("NoValue", loc[410]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -8580,20 +8629,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure2111__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[411]);
+    R.error("NoValue", loc[412]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure2111__6 = arg[0];
   }
-  if (((figure2111__1 || (figure2111__2 || (figure2111__3 || (figure2111__4 || figure2111__5)))) && (R.eq(loc[410], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2111__6 === BigInt(2020))))) {
-    figure2111 = R.present([R.present(R.Decimal.of("9")), loc[412]] as const);
+  if (((figure2111__1 || (figure2111__2 || (figure2111__3 || (figure2111__4 || figure2111__5)))) && (R.eq(loc[411], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2111__6 === BigInt(2020))))) {
+    figure2111 = R.present([R.present(R.Decimal.of("9")), loc[413]] as const);
   } else {
      figure2111 = R.absent;
   }
   if (figure2111.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[397]);
+      R.error("NoValue", loc[398]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8636,7 +8685,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2111__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[398]);
+      R.error("NoValue", loc[399]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8679,7 +8728,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2111__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[399]);
+      R.error("NoValue", loc[400]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8722,7 +8771,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2111__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[400]);
+      R.error("NoValue", loc[401]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8765,7 +8814,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2111__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[401]);
+      R.error("NoValue", loc[402]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8808,14 +8857,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2111__11 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[403]);
+      R.error("NoValue", loc[404]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure2111__12 = arg[0];
     }
-    if (((figure2111__7 || (figure2111__8 || (figure2111__9 || (figure2111__10 || figure2111__11)))) && (R.eq(loc[402], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2111__12 === BigInt(2019))))) {
-      figure211__1 = R.present([R.present(R.Decimal.of("9")), loc[404]] as const);
+    if (((figure2111__7 || (figure2111__8 || (figure2111__9 || (figure2111__10 || figure2111__11)))) && (R.eq(loc[403], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2111__12 === BigInt(2019))))) {
+      figure211__1 = R.present([R.present(R.Decimal.of("9")), loc[405]] as const);
     } else {
        figure211__1 = R.absent;
     }
@@ -8826,7 +8875,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure211__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[357]);
+      R.error("NoValue", loc[358]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8869,7 +8918,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[358]);
+      R.error("NoValue", loc[359]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8912,7 +8961,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[359]);
+      R.error("NoValue", loc[360]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8955,7 +9004,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[360]);
+      R.error("NoValue", loc[361]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -8998,7 +9047,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[361]);
+      R.error("NoValue", loc[362]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9041,14 +9090,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[363]);
+      R.error("NoValue", loc[364]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure211__7 = arg[0];
     }
-    if (((figure211__2 || (figure211__3 || (figure211__4 || (figure211__5 || figure211__6)))) && (R.eq(loc[362], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure211__7 === BigInt(2020))))) {
-      figure211 = R.present([R.present(R.Decimal.of("9")), loc[364]] as const);
+    if (((figure211__2 || (figure211__3 || (figure211__4 || (figure211__5 || figure211__6)))) && (R.eq(loc[363], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure211__7 === BigInt(2020))))) {
+      figure211 = R.present([R.present(R.Decimal.of("9")), loc[365]] as const);
     } else {
        figure211 = R.absent;
     }
@@ -9059,7 +9108,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure211.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[349]);
+      R.error("NoValue", loc[350]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9102,7 +9151,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[350]);
+      R.error("NoValue", loc[351]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9145,7 +9194,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[351]);
+      R.error("NoValue", loc[352]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9188,7 +9237,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[352]);
+      R.error("NoValue", loc[353]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9231,7 +9280,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[353]);
+      R.error("NoValue", loc[354]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9274,14 +9323,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure211__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[355]);
+      R.error("NoValue", loc[356]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure211__7 = arg[0];
     }
-    if (((figure211__2 || (figure211__3 || (figure211__4 || (figure211__5 || figure211__6)))) && (R.eq(loc[354], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure211__7 === BigInt(2019))))) {
-      figure21__1 = R.present([R.present(R.Decimal.of("9")), loc[356]] as const);
+    if (((figure211__2 || (figure211__3 || (figure211__4 || (figure211__5 || figure211__6)))) && (R.eq(loc[355], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure211__7 === BigInt(2019))))) {
+      figure21__1 = R.present([R.present(R.Decimal.of("9")), loc[357]] as const);
     } else {
        figure21__1 = R.absent;
     }
@@ -9292,7 +9341,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure21__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[46]);
+      R.error("NoValue", loc[47]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9302,7 +9351,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure21__2 = false;
     }
     else if (figure212.tag === "Douanes266nonies2018_01_01") {
-      figure21__2 = R.eq(loc[47], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8));
+      figure21__2 = R.eq(loc[48], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8));
     }
     else if (figure212.tag === "Douanes266nonies2019_01_01") {
       figure21__2 = false;
@@ -9335,7 +9384,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure21__2 = false;
     }
     if (figure21__2) {
-      figure21 = R.present([R.present(R.Decimal.of("9")), loc[48]] as const);
+      figure21 = R.present([R.present(R.Decimal.of("9")), loc[49]] as const);
     } else {
        figure21 = R.absent;
     }
@@ -9346,7 +9395,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure21.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[43]);
+      R.error("NoValue", loc[44]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9356,7 +9405,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure21__2 = false;
     }
     else if (figure212.tag === "Douanes266nonies2018_01_01") {
-      figure21__2 = R.eq(loc[44], operation, R.inj("IncinerationRendement", R.UNIT, 7));
+      figure21__2 = R.eq(loc[45], operation, R.inj("IncinerationRendement", R.UNIT, 7));
     }
     else if (figure212.tag === "Douanes266nonies2019_01_01") {
       figure21__2 = false;
@@ -9389,7 +9438,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure21__2 = false;
     }
     if (figure21__2) {
-      figure__21 = R.present([R.present(R.Decimal.of("9")), loc[45]] as const);
+      figure__21 = R.present([R.present(R.Decimal.of("9")), loc[46]] as const);
     } else {
        figure__21 = R.absent;
     }
@@ -9399,7 +9448,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__21 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[429]);
+    R.error("NoValue", loc[430]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -9442,7 +9491,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure221__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[430]);
+    R.error("NoValue", loc[431]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -9485,7 +9534,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure221__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[431]);
+    R.error("NoValue", loc[432]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -9528,7 +9577,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure221__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[432]);
+    R.error("NoValue", loc[433]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -9571,7 +9620,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure221__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[433]);
+    R.error("NoValue", loc[434]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -9614,20 +9663,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure221__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[435]);
+    R.error("NoValue", loc[436]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure221__6 = arg[0];
   }
-  if (((figure221__1 || (figure221__2 || (figure221__3 || (figure221__4 || figure221__5)))) && (R.eq(loc[434], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure221__6 === BigInt(2023))))) {
-    figure221 = R.present([R.present(R.Decimal.of("17")), loc[436]] as const);
+  if (((figure221__1 || (figure221__2 || (figure221__3 || (figure221__4 || figure221__5)))) && (R.eq(loc[435], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure221__6 === BigInt(2023))))) {
+    figure221 = R.present([R.present(R.Decimal.of("17")), loc[437]] as const);
   } else {
      figure221 = R.absent;
   }
   if (figure221.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[317]);
+      R.error("NoValue", loc[318]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9670,7 +9719,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure221__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[318]);
+      R.error("NoValue", loc[319]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9713,7 +9762,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure221__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[319]);
+      R.error("NoValue", loc[320]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9756,7 +9805,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure221__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[320]);
+      R.error("NoValue", loc[321]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9799,7 +9848,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure221__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[321]);
+      R.error("NoValue", loc[322]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9842,14 +9891,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure221__11 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[323]);
+      R.error("NoValue", loc[324]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure221__12 = arg[0];
     }
-    if (((figure221__7 || (figure221__8 || (figure221__9 || (figure221__10 || figure221__11)))) && (R.eq(loc[322], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure221__12 === BigInt(2021))))) {
-      figure22__1 = R.present([R.present(R.Decimal.of("17")), loc[324]] as const);
+    if (((figure221__7 || (figure221__8 || (figure221__9 || (figure221__10 || figure221__11)))) && (R.eq(loc[323], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure221__12 === BigInt(2021))))) {
+      figure22__1 = R.present([R.present(R.Decimal.of("17")), loc[325]] as const);
     } else {
        figure22__1 = R.absent;
     }
@@ -9860,7 +9909,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure22__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[269]);
+      R.error("NoValue", loc[270]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9903,7 +9952,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[270]);
+      R.error("NoValue", loc[271]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9946,7 +9995,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[271]);
+      R.error("NoValue", loc[272]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -9989,7 +10038,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[272]);
+      R.error("NoValue", loc[273]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10032,7 +10081,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[273]);
+      R.error("NoValue", loc[274]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10075,14 +10124,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[275]);
+      R.error("NoValue", loc[276]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure22__7 = arg[0];
     }
-    if (((figure22__2 || (figure22__3 || (figure22__4 || (figure22__5 || figure22__6)))) && (R.eq(loc[274], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure22__7 === BigInt(2021))))) {
-      figure22 = R.present([R.present(R.Decimal.of("17")), loc[276]] as const);
+    if (((figure22__2 || (figure22__3 || (figure22__4 || (figure22__5 || figure22__6)))) && (R.eq(loc[275], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure22__7 === BigInt(2021))))) {
+      figure22 = R.present([R.present(R.Decimal.of("17")), loc[277]] as const);
     } else {
        figure22 = R.absent;
     }
@@ -10093,7 +10142,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure22.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[157]);
+      R.error("NoValue", loc[158]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10136,7 +10185,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[158]);
+      R.error("NoValue", loc[159]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10179,7 +10228,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[159]);
+      R.error("NoValue", loc[160]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10222,7 +10271,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[160]);
+      R.error("NoValue", loc[161]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10265,7 +10314,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[161]);
+      R.error("NoValue", loc[162]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10308,14 +10357,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure22__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[163]);
+      R.error("NoValue", loc[164]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure22__7 = arg[0];
     }
-    if (((figure22__2 || (figure22__3 || (figure22__4 || (figure22__5 || figure22__6)))) && (R.eq(loc[162], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure22__7 === BigInt(2019))))) {
-      figure__22 = R.present([R.present(R.Decimal.of("17")), loc[164]] as const);
+    if (((figure22__2 || (figure22__3 || (figure22__4 || (figure22__5 || figure22__6)))) && (R.eq(loc[163], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) && (figure22__7 === BigInt(2019))))) {
+      figure__22 = R.present([R.present(R.Decimal.of("17")), loc[165]] as const);
     } else {
        figure__22 = R.absent;
     }
@@ -10325,7 +10374,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__22 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[477]);
+    R.error("NoValue", loc[478]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10368,7 +10417,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure23 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[478]);
+    R.error("NoValue", loc[479]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10411,7 +10460,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure23__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[479]);
+    R.error("NoValue", loc[480]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10454,7 +10503,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure23__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[480]);
+    R.error("NoValue", loc[481]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10497,7 +10546,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure23__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[481]);
+    R.error("NoValue", loc[482]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10540,19 +10589,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure23__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[483]);
+    R.error("NoValue", loc[484]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure23__6 = arg[0];
   }
-  if (((figure23 || (figure23__2 || (figure23__3 || (figure23__4 || figure23__5)))) && (R.eq(loc[482], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure23__6 === BigInt(2023))))) {
-    figure__23 = R.present([R.present(R.Decimal.of("13")), loc[484]] as const);
+  if (((figure23 || (figure23__2 || (figure23__3 || (figure23__4 || figure23__5)))) && (R.eq(loc[483], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure23__6 === BigInt(2023))))) {
+    figure__23 = R.present([R.present(R.Decimal.of("13")), loc[485]] as const);
   } else {
      figure__23 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[549]);
+    R.error("NoValue", loc[550]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10595,7 +10644,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure241 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[550]);
+    R.error("NoValue", loc[551]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10638,7 +10687,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure241__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[551]);
+    R.error("NoValue", loc[552]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10681,7 +10730,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure241__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[552]);
+    R.error("NoValue", loc[553]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10724,7 +10773,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure241__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[553]);
+    R.error("NoValue", loc[554]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -10767,20 +10816,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure241__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[555]);
+    R.error("NoValue", loc[556]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure241__6 = arg[0];
   }
-  if (((figure241 || (figure241__2 || (figure241__3 || (figure241__4 || figure241__5)))) && (R.eq(loc[554], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure241__6 === BigInt(2020))))) {
-    figure24__1 = R.present([R.present(R.Decimal.of("3")), loc[556]] as const);
+  if (((figure241 || (figure241__2 || (figure241__3 || (figure241__4 || figure241__5)))) && (R.eq(loc[555], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure241__6 === BigInt(2020))))) {
+    figure24__1 = R.present([R.present(R.Decimal.of("3")), loc[557]] as const);
   } else {
      figure24__1 = R.absent;
   }
   if (figure24__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[541]);
+      R.error("NoValue", loc[542]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10823,7 +10872,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[542]);
+      R.error("NoValue", loc[543]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10866,7 +10915,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[543]);
+      R.error("NoValue", loc[544]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10909,7 +10958,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[544]);
+      R.error("NoValue", loc[545]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10952,7 +11001,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[545]);
+      R.error("NoValue", loc[546]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -10995,14 +11044,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[547]);
+      R.error("NoValue", loc[548]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure24__7 = arg[0];
     }
-    if (((figure24__2 || (figure24__3 || (figure24__4 || (figure24__5 || figure24__6)))) && (R.eq(loc[546], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure24__7 === BigInt(2019))))) {
-      figure24 = R.present([R.present(R.Decimal.of("3")), loc[548]] as const);
+    if (((figure24__2 || (figure24__3 || (figure24__4 || (figure24__5 || figure24__6)))) && (R.eq(loc[547], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure24__7 === BigInt(2019))))) {
+      figure24 = R.present([R.present(R.Decimal.of("3")), loc[549]] as const);
     } else {
        figure24 = R.absent;
     }
@@ -11013,7 +11062,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure24.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[55]);
+      R.error("NoValue", loc[56]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11023,7 +11072,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__2 = false;
     }
     else if (figure242.tag === "Douanes266nonies2018_01_01") {
-      figure24__2 = R.eq(loc[56], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11));
+      figure24__2 = R.eq(loc[57], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11));
     }
     else if (figure242.tag === "Douanes266nonies2019_01_01") {
       figure24__2 = false;
@@ -11056,7 +11105,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure24__2 = false;
     }
     if (figure24__2) {
-      figure__24 = R.present([R.present(R.Decimal.of("3")), loc[57]] as const);
+      figure__24 = R.present([R.present(R.Decimal.of("3")), loc[58]] as const);
     } else {
        figure__24 = R.absent;
     }
@@ -11066,7 +11115,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__24 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[557]);
+    R.error("NoValue", loc[558]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11109,7 +11158,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure25 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[558]);
+    R.error("NoValue", loc[559]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11152,7 +11201,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure25__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[559]);
+    R.error("NoValue", loc[560]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11195,7 +11244,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure25__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[560]);
+    R.error("NoValue", loc[561]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11238,7 +11287,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure25__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[561]);
+    R.error("NoValue", loc[562]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11281,19 +11330,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure25__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[563]);
+    R.error("NoValue", loc[564]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure25__6 = arg[0];
   }
-  if (((figure25 || (figure25__2 || (figure25__3 || (figure25__4 || figure25__5)))) && (R.eq(loc[562], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure25__6 === BigInt(2021))))) {
-    figure__25 = R.present([R.present(R.Decimal.of("8")), loc[564]] as const);
+  if (((figure25 || (figure25__2 || (figure25__3 || (figure25__4 || figure25__5)))) && (R.eq(loc[563], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure25__6 === BigInt(2021))))) {
+    figure__25 = R.present([R.present(R.Decimal.of("8")), loc[565]] as const);
   } else {
      figure__25 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[565]);
+    R.error("NoValue", loc[566]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11336,7 +11385,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure261 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[566]);
+    R.error("NoValue", loc[567]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11379,7 +11428,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure261__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[567]);
+    R.error("NoValue", loc[568]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11422,7 +11471,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure261__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[568]);
+    R.error("NoValue", loc[569]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11465,7 +11514,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure261__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[569]);
+    R.error("NoValue", loc[570]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -11508,20 +11557,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure261__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[571]);
+    R.error("NoValue", loc[572]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure261__6 = arg[0];
   }
-  if (((figure261 || (figure261__2 || (figure261__3 || (figure261__4 || figure261__5)))) && (R.eq(loc[570], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure261__6 === BigInt(2022))))) {
-    figure26__1 = R.present([R.present(R.Decimal.of("11")), loc[572]] as const);
+  if (((figure261 || (figure261__2 || (figure261__3 || (figure261__4 || figure261__5)))) && (R.eq(loc[571], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure261__6 === BigInt(2022))))) {
+    figure26__1 = R.present([R.present(R.Decimal.of("11")), loc[573]] as const);
   } else {
      figure26__1 = R.absent;
   }
   if (figure26__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[517]);
+      R.error("NoValue", loc[518]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11564,7 +11613,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[518]);
+      R.error("NoValue", loc[519]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11607,7 +11656,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[519]);
+      R.error("NoValue", loc[520]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11650,7 +11699,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[520]);
+      R.error("NoValue", loc[521]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11693,7 +11742,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[521]);
+      R.error("NoValue", loc[522]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11736,14 +11785,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[523]);
+      R.error("NoValue", loc[524]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure26__7 = arg[0];
     }
-    if (((figure26__2 || (figure26__3 || (figure26__4 || (figure26__5 || figure26__6)))) && (R.eq(loc[522], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure26__7 === BigInt(2022))))) {
-      figure26 = R.present([R.present(R.Decimal.of("11")), loc[524]] as const);
+    if (((figure26__2 || (figure26__3 || (figure26__4 || (figure26__5 || figure26__6)))) && (R.eq(loc[523], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure26__7 === BigInt(2022))))) {
+      figure26 = R.present([R.present(R.Decimal.of("11")), loc[525]] as const);
     } else {
        figure26 = R.absent;
     }
@@ -11754,7 +11803,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure26.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[461]);
+      R.error("NoValue", loc[462]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11797,7 +11846,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[462]);
+      R.error("NoValue", loc[463]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11840,7 +11889,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[463]);
+      R.error("NoValue", loc[464]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11883,7 +11932,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[464]);
+      R.error("NoValue", loc[465]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11926,7 +11975,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[465]);
+      R.error("NoValue", loc[466]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -11969,14 +12018,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure26__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[467]);
+      R.error("NoValue", loc[468]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure26__7 = arg[0];
     }
-    if (((figure26__2 || (figure26__3 || (figure26__4 || (figure26__5 || figure26__6)))) && (R.eq(loc[466], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure26__7 === BigInt(2021))))) {
-      figure__26 = R.present([R.present(R.Decimal.of("11")), loc[468]] as const);
+    if (((figure26__2 || (figure26__3 || (figure26__4 || (figure26__5 || figure26__6)))) && (R.eq(loc[467], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure26__7 === BigInt(2021))))) {
+      figure__26 = R.present([R.present(R.Decimal.of("11")), loc[469]] as const);
     } else {
        figure__26 = R.absent;
     }
@@ -11986,7 +12035,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__26 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[573]);
+    R.error("NoValue", loc[574]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -12029,7 +12078,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure271111 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[574]);
+    R.error("NoValue", loc[575]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -12072,7 +12121,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure271111__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[575]);
+    R.error("NoValue", loc[576]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -12115,7 +12164,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure271111__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[576]);
+    R.error("NoValue", loc[577]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -12158,7 +12207,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure271111__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[577]);
+    R.error("NoValue", loc[578]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -12201,20 +12250,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure271111__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[579]);
+    R.error("NoValue", loc[580]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure271111__6 = arg[0];
   }
-  if (((figure271111 || (figure271111__2 || (figure271111__3 || (figure271111__4 || figure271111__5)))) && (R.eq(loc[578], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure271111__6 === BigInt(2023))))) {
-    figure27111__1 = R.present([R.present(R.Decimal.of("12")), loc[580]] as const);
+  if (((figure271111 || (figure271111__2 || (figure271111__3 || (figure271111__4 || figure271111__5)))) && (R.eq(loc[579], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure271111__6 === BigInt(2023))))) {
+    figure27111__1 = R.present([R.present(R.Decimal.of("12")), loc[581]] as const);
   } else {
      figure27111__1 = R.absent;
   }
   if (figure27111__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[525]);
+      R.error("NoValue", loc[526]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12257,7 +12306,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[526]);
+      R.error("NoValue", loc[527]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12300,7 +12349,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[527]);
+      R.error("NoValue", loc[528]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12343,7 +12392,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[528]);
+      R.error("NoValue", loc[529]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12386,7 +12435,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[529]);
+      R.error("NoValue", loc[530]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12429,14 +12478,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[531]);
+      R.error("NoValue", loc[532]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure27111__7 = arg[0];
     }
-    if (((figure27111__2 || (figure27111__3 || (figure27111__4 || (figure27111__5 || figure27111__6)))) && (R.eq(loc[530], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure27111__7 === BigInt(2023))))) {
-      figure27111 = R.present([R.present(R.Decimal.of("12")), loc[532]] as const);
+    if (((figure27111__2 || (figure27111__3 || (figure27111__4 || (figure27111__5 || figure27111__6)))) && (R.eq(loc[531], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure27111__7 === BigInt(2023))))) {
+      figure27111 = R.present([R.present(R.Decimal.of("12")), loc[533]] as const);
     } else {
        figure27111 = R.absent;
     }
@@ -12447,7 +12496,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure27111.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[469]);
+      R.error("NoValue", loc[470]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12490,7 +12539,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[470]);
+      R.error("NoValue", loc[471]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12533,7 +12582,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[471]);
+      R.error("NoValue", loc[472]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12576,7 +12625,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[472]);
+      R.error("NoValue", loc[473]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12619,7 +12668,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[473]);
+      R.error("NoValue", loc[474]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12662,14 +12711,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27111__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[475]);
+      R.error("NoValue", loc[476]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure27111__7 = arg[0];
     }
-    if (((figure27111__2 || (figure27111__3 || (figure27111__4 || (figure27111__5 || figure27111__6)))) && (R.eq(loc[474], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure27111__7 === BigInt(2022))))) {
-      figure2711__1 = R.present([R.present(R.Decimal.of("12")), loc[476]] as const);
+    if (((figure27111__2 || (figure27111__3 || (figure27111__4 || (figure27111__5 || figure27111__6)))) && (R.eq(loc[475], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure27111__7 === BigInt(2022))))) {
+      figure2711__1 = R.present([R.present(R.Decimal.of("12")), loc[477]] as const);
     } else {
        figure2711__1 = R.absent;
     }
@@ -12680,7 +12729,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure2711__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[309]);
+      R.error("NoValue", loc[310]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12723,7 +12772,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[310]);
+      R.error("NoValue", loc[311]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12766,7 +12815,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[311]);
+      R.error("NoValue", loc[312]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12809,7 +12858,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[312]);
+      R.error("NoValue", loc[313]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12852,7 +12901,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[313]);
+      R.error("NoValue", loc[314]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12895,14 +12944,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[315]);
+      R.error("NoValue", loc[316]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure2711__7 = arg[0];
     }
-    if (((figure2711__2 || (figure2711__3 || (figure2711__4 || (figure2711__5 || figure2711__6)))) && (R.eq(loc[314], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure2711__7 === BigInt(2020))))) {
-      figure2711 = R.present([R.present(R.Decimal.of("12")), loc[316]] as const);
+    if (((figure2711__2 || (figure2711__3 || (figure2711__4 || (figure2711__5 || figure2711__6)))) && (R.eq(loc[315], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure2711__7 === BigInt(2020))))) {
+      figure2711 = R.present([R.present(R.Decimal.of("12")), loc[317]] as const);
     } else {
        figure2711 = R.absent;
     }
@@ -12913,7 +12962,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure2711.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[301]);
+      R.error("NoValue", loc[302]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12956,7 +13005,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[302]);
+      R.error("NoValue", loc[303]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -12999,7 +13048,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[303]);
+      R.error("NoValue", loc[304]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13042,7 +13091,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[304]);
+      R.error("NoValue", loc[305]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13085,7 +13134,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[305]);
+      R.error("NoValue", loc[306]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13128,14 +13177,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2711__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[307]);
+      R.error("NoValue", loc[308]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure2711__7 = arg[0];
     }
-    if (((figure2711__2 || (figure2711__3 || (figure2711__4 || (figure2711__5 || figure2711__6)))) && (R.eq(loc[306], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure2711__7 === BigInt(2019))))) {
-      figure271__1 = R.present([R.present(R.Decimal.of("12")), loc[308]] as const);
+    if (((figure2711__2 || (figure2711__3 || (figure2711__4 || (figure2711__5 || figure2711__6)))) && (R.eq(loc[307], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure2711__7 === BigInt(2019))))) {
+      figure271__1 = R.present([R.present(R.Decimal.of("12")), loc[309]] as const);
     } else {
        figure271__1 = R.absent;
     }
@@ -13146,7 +13195,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure271__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[261]);
+      R.error("NoValue", loc[262]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13189,7 +13238,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[262]);
+      R.error("NoValue", loc[263]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13232,7 +13281,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[263]);
+      R.error("NoValue", loc[264]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13275,7 +13324,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[264]);
+      R.error("NoValue", loc[265]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13318,7 +13367,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[265]);
+      R.error("NoValue", loc[266]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13361,14 +13410,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[267]);
+      R.error("NoValue", loc[268]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure271__7 = arg[0];
     }
-    if (((figure271__2 || (figure271__3 || (figure271__4 || (figure271__5 || figure271__6)))) && (R.eq(loc[266], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure271__7 === BigInt(2020))))) {
-      figure271 = R.present([R.present(R.Decimal.of("12")), loc[268]] as const);
+    if (((figure271__2 || (figure271__3 || (figure271__4 || (figure271__5 || figure271__6)))) && (R.eq(loc[267], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure271__7 === BigInt(2020))))) {
+      figure271 = R.present([R.present(R.Decimal.of("12")), loc[269]] as const);
     } else {
        figure271 = R.absent;
     }
@@ -13379,7 +13428,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure271.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[253]);
+      R.error("NoValue", loc[254]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13422,7 +13471,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[254]);
+      R.error("NoValue", loc[255]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13465,7 +13514,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[255]);
+      R.error("NoValue", loc[256]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13508,7 +13557,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[256]);
+      R.error("NoValue", loc[257]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13551,7 +13600,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[257]);
+      R.error("NoValue", loc[258]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13594,14 +13643,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure271__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[259]);
+      R.error("NoValue", loc[260]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure271__7 = arg[0];
     }
-    if (((figure271__2 || (figure271__3 || (figure271__4 || (figure271__5 || figure271__6)))) && (R.eq(loc[258], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure271__7 === BigInt(2019))))) {
-      figure27__1 = R.present([R.present(R.Decimal.of("12")), loc[260]] as const);
+    if (((figure271__2 || (figure271__3 || (figure271__4 || (figure271__5 || figure271__6)))) && (R.eq(loc[259], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure271__7 === BigInt(2019))))) {
+      figure27__1 = R.present([R.present(R.Decimal.of("12")), loc[261]] as const);
     } else {
        figure27__1 = R.absent;
     }
@@ -13612,7 +13661,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure27__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[40]);
+      R.error("NoValue", loc[41]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13622,7 +13671,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27__2 = false;
     }
     else if (figure272.tag === "Douanes266nonies2018_01_01") {
-      figure27__2 = R.eq(loc[41], operation, R.inj("IncinerationNox", R.UNIT, 6));
+      figure27__2 = R.eq(loc[42], operation, R.inj("IncinerationNox", R.UNIT, 6));
     }
     else if (figure272.tag === "Douanes266nonies2019_01_01") {
       figure27__2 = false;
@@ -13655,7 +13704,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27__2 = false;
     }
     if (figure27__2) {
-      figure27 = R.present([R.present(R.Decimal.of("12")), loc[42]] as const);
+      figure27 = R.present([R.present(R.Decimal.of("12")), loc[43]] as const);
     } else {
        figure27 = R.absent;
     }
@@ -13666,7 +13715,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure27.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[37]);
+      R.error("NoValue", loc[38]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13676,7 +13725,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27__2 = false;
     }
     else if (figure272.tag === "Douanes266nonies2018_01_01") {
-      figure27__2 = R.eq(loc[38], operation, R.inj("IncinerationIso50001", R.UNIT, 5));
+      figure27__2 = R.eq(loc[39], operation, R.inj("IncinerationIso50001", R.UNIT, 5));
     }
     else if (figure272.tag === "Douanes266nonies2019_01_01") {
       figure27__2 = false;
@@ -13709,7 +13758,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure27__2 = false;
     }
     if (figure27__2) {
-      figure__27 = R.present([R.present(R.Decimal.of("12")), loc[39]] as const);
+      figure__27 = R.present([R.present(R.Decimal.of("12")), loc[40]] as const);
     } else {
        figure__27 = R.absent;
     }
@@ -13719,7 +13768,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__27 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[581]);
+    R.error("NoValue", loc[582]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -13762,7 +13811,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure281111 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[582]);
+    R.error("NoValue", loc[583]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -13805,7 +13854,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure281111__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[583]);
+    R.error("NoValue", loc[584]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -13848,7 +13897,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure281111__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[584]);
+    R.error("NoValue", loc[585]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -13891,7 +13940,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure281111__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[585]);
+    R.error("NoValue", loc[586]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -13934,20 +13983,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure281111__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[587]);
+    R.error("NoValue", loc[588]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure281111__6 = arg[0];
   }
-  if (((figure281111 || (figure281111__2 || (figure281111__3 || (figure281111__4 || figure281111__5)))) && (R.eq(loc[586], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure281111__6 === BigInt(2024))))) {
-    figure28111__1 = R.present([R.present(R.Decimal.of("14")), loc[588]] as const);
+  if (((figure281111 || (figure281111__2 || (figure281111__3 || (figure281111__4 || figure281111__5)))) && (R.eq(loc[587], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) && (figure281111__6 === BigInt(2024))))) {
+    figure28111__1 = R.present([R.present(R.Decimal.of("14")), loc[589]] as const);
   } else {
      figure28111__1 = R.absent;
   }
   if (figure28111__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[533]);
+      R.error("NoValue", loc[534]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -13990,7 +14039,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[534]);
+      R.error("NoValue", loc[535]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14033,7 +14082,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[535]);
+      R.error("NoValue", loc[536]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14076,7 +14125,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[536]);
+      R.error("NoValue", loc[537]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14119,7 +14168,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[537]);
+      R.error("NoValue", loc[538]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14162,14 +14211,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[539]);
+      R.error("NoValue", loc[540]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure28111__7 = arg[0];
     }
-    if (((figure28111__2 || (figure28111__3 || (figure28111__4 || (figure28111__5 || figure28111__6)))) && (R.eq(loc[538], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure28111__7 === BigInt(2024))))) {
-      figure28111 = R.present([R.present(R.Decimal.of("14")), loc[540]] as const);
+    if (((figure28111__2 || (figure28111__3 || (figure28111__4 || (figure28111__5 || figure28111__6)))) && (R.eq(loc[539], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure28111__7 === BigInt(2024))))) {
+      figure28111 = R.present([R.present(R.Decimal.of("14")), loc[541]] as const);
     } else {
        figure28111 = R.absent;
     }
@@ -14180,7 +14229,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure28111.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[485]);
+      R.error("NoValue", loc[486]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14223,7 +14272,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[486]);
+      R.error("NoValue", loc[487]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14266,7 +14315,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[487]);
+      R.error("NoValue", loc[488]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14309,7 +14358,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[488]);
+      R.error("NoValue", loc[489]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14352,7 +14401,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[489]);
+      R.error("NoValue", loc[490]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14395,14 +14444,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28111__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[491]);
+      R.error("NoValue", loc[492]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure28111__7 = arg[0];
     }
-    if (((figure28111__2 || (figure28111__3 || (figure28111__4 || (figure28111__5 || figure28111__6)))) && (R.eq(loc[490], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure28111__7 === BigInt(2024))))) {
-      figure2811__1 = R.present([R.present(R.Decimal.of("14")), loc[492]] as const);
+    if (((figure28111__2 || (figure28111__3 || (figure28111__4 || (figure28111__5 || figure28111__6)))) && (R.eq(loc[491], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure28111__7 === BigInt(2024))))) {
+      figure2811__1 = R.present([R.present(R.Decimal.of("14")), loc[493]] as const);
     } else {
        figure2811__1 = R.absent;
     }
@@ -14413,7 +14462,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure2811__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[421]);
+      R.error("NoValue", loc[422]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14456,7 +14505,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[422]);
+      R.error("NoValue", loc[423]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14499,7 +14548,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[423]);
+      R.error("NoValue", loc[424]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14542,7 +14591,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[424]);
+      R.error("NoValue", loc[425]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14585,7 +14634,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[425]);
+      R.error("NoValue", loc[426]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14628,14 +14677,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[427]);
+      R.error("NoValue", loc[428]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure2811__7 = arg[0];
     }
-    if (((figure2811__2 || (figure2811__3 || (figure2811__4 || (figure2811__5 || figure2811__6)))) && (R.eq(loc[426], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2811__7 === BigInt(2022))))) {
-      figure2811 = R.present([R.present(R.Decimal.of("14")), loc[428]] as const);
+    if (((figure2811__2 || (figure2811__3 || (figure2811__4 || (figure2811__5 || figure2811__6)))) && (R.eq(loc[427], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2811__7 === BigInt(2022))))) {
+      figure2811 = R.present([R.present(R.Decimal.of("14")), loc[429]] as const);
     } else {
        figure2811 = R.absent;
     }
@@ -14646,7 +14695,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure2811.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[413]);
+      R.error("NoValue", loc[414]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14689,7 +14738,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[414]);
+      R.error("NoValue", loc[415]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14732,7 +14781,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[415]);
+      R.error("NoValue", loc[416]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14775,7 +14824,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[416]);
+      R.error("NoValue", loc[417]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14818,7 +14867,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[417]);
+      R.error("NoValue", loc[418]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14861,14 +14910,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure2811__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[419]);
+      R.error("NoValue", loc[420]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure2811__7 = arg[0];
     }
-    if (((figure2811__2 || (figure2811__3 || (figure2811__4 || (figure2811__5 || figure2811__6)))) && (R.eq(loc[418], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2811__7 === BigInt(2021))))) {
-      figure281__1 = R.present([R.present(R.Decimal.of("14")), loc[420]] as const);
+    if (((figure2811__2 || (figure2811__3 || (figure2811__4 || (figure2811__5 || figure2811__6)))) && (R.eq(loc[419], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure2811__7 === BigInt(2021))))) {
+      figure281__1 = R.present([R.present(R.Decimal.of("14")), loc[421]] as const);
     } else {
        figure281__1 = R.absent;
     }
@@ -14879,7 +14928,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure281__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[389]);
+      R.error("NoValue", loc[390]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14922,7 +14971,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[390]);
+      R.error("NoValue", loc[391]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -14965,7 +15014,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[391]);
+      R.error("NoValue", loc[392]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15008,7 +15057,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[392]);
+      R.error("NoValue", loc[393]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15051,7 +15100,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[393]);
+      R.error("NoValue", loc[394]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15094,14 +15143,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[395]);
+      R.error("NoValue", loc[396]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure281__7 = arg[0];
     }
-    if (((figure281__2 || (figure281__3 || (figure281__4 || (figure281__5 || figure281__6)))) && (R.eq(loc[394], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure281__7 === BigInt(2024))))) {
-      figure281 = R.present([R.present(R.Decimal.of("14")), loc[396]] as const);
+    if (((figure281__2 || (figure281__3 || (figure281__4 || (figure281__5 || figure281__6)))) && (R.eq(loc[395], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure281__7 === BigInt(2024))))) {
+      figure281 = R.present([R.present(R.Decimal.of("14")), loc[397]] as const);
     } else {
        figure281 = R.absent;
     }
@@ -15112,7 +15161,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure281.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[381]);
+      R.error("NoValue", loc[382]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15155,7 +15204,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[382]);
+      R.error("NoValue", loc[383]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15198,7 +15247,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[383]);
+      R.error("NoValue", loc[384]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15241,7 +15290,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[384]);
+      R.error("NoValue", loc[385]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15284,7 +15333,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[385]);
+      R.error("NoValue", loc[386]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15327,14 +15376,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure281__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[387]);
+      R.error("NoValue", loc[388]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure281__7 = arg[0];
     }
-    if (((figure281__2 || (figure281__3 || (figure281__4 || (figure281__5 || figure281__6)))) && (R.eq(loc[386], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure281__7 === BigInt(2023))))) {
-      figure28__1 = R.present([R.present(R.Decimal.of("14")), loc[388]] as const);
+    if (((figure281__2 || (figure281__3 || (figure281__4 || (figure281__5 || figure281__6)))) && (R.eq(loc[387], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure281__7 === BigInt(2023))))) {
+      figure28__1 = R.present([R.present(R.Decimal.of("14")), loc[389]] as const);
     } else {
        figure28__1 = R.absent;
     }
@@ -15345,7 +15394,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure28__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[373]);
+      R.error("NoValue", loc[374]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15388,7 +15437,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[374]);
+      R.error("NoValue", loc[375]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15431,7 +15480,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[375]);
+      R.error("NoValue", loc[376]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15474,7 +15523,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[376]);
+      R.error("NoValue", loc[377]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15517,7 +15566,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[377]);
+      R.error("NoValue", loc[378]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15560,14 +15609,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[379]);
+      R.error("NoValue", loc[380]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure28__7 = arg[0];
     }
-    if (((figure28__2 || (figure28__3 || (figure28__4 || (figure28__5 || figure28__6)))) && (R.eq(loc[378], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure28__7 === BigInt(2022))))) {
-      figure28 = R.present([R.present(R.Decimal.of("14")), loc[380]] as const);
+    if (((figure28__2 || (figure28__3 || (figure28__4 || (figure28__5 || figure28__6)))) && (R.eq(loc[379], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure28__7 === BigInt(2022))))) {
+      figure28 = R.present([R.present(R.Decimal.of("14")), loc[381]] as const);
     } else {
        figure28 = R.absent;
     }
@@ -15578,7 +15627,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure28.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[365]);
+      R.error("NoValue", loc[366]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15621,7 +15670,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[366]);
+      R.error("NoValue", loc[367]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15664,7 +15713,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[367]);
+      R.error("NoValue", loc[368]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15707,7 +15756,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[368]);
+      R.error("NoValue", loc[369]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15750,7 +15799,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[369]);
+      R.error("NoValue", loc[370]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -15793,14 +15842,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure28__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[371]);
+      R.error("NoValue", loc[372]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure28__7 = arg[0];
     }
-    if (((figure28__2 || (figure28__3 || (figure28__4 || (figure28__5 || figure28__6)))) && (R.eq(loc[370], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure28__7 === BigInt(2021))))) {
-      figure__28 = R.present([R.present(R.Decimal.of("14")), loc[372]] as const);
+    if (((figure28__2 || (figure28__3 || (figure28__4 || (figure28__5 || figure28__6)))) && (R.eq(loc[371], operation, R.inj("IncinerationRendement", R.UNIT, 7)) && (figure28__7 === BigInt(2021))))) {
+      figure__28 = R.present([R.present(R.Decimal.of("14")), loc[373]] as const);
     } else {
        figure__28 = R.absent;
     }
@@ -15810,7 +15859,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__28 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[589]);
+    R.error("NoValue", loc[590]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -15853,7 +15902,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure29 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[590]);
+    R.error("NoValue", loc[591]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -15896,7 +15945,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure29__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[591]);
+    R.error("NoValue", loc[592]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -15939,7 +15988,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure29__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[592]);
+    R.error("NoValue", loc[593]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -15982,7 +16031,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure29__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[593]);
+    R.error("NoValue", loc[594]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16025,19 +16074,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure29__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[595]);
+    R.error("NoValue", loc[596]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure29__6 = arg[0];
   }
-  if (((figure29 || (figure29__2 || (figure29__3 || (figure29__4 || figure29__5)))) && (R.eq(loc[594], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure29__6 === BigInt(2021))))) {
-    figure__29 = R.present([R.present(R.Decimal.of("4")), loc[596]] as const);
+  if (((figure29 || (figure29__2 || (figure29__3 || (figure29__4 || figure29__5)))) && (R.eq(loc[595], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure29__6 === BigInt(2021))))) {
+    figure__29 = R.present([R.present(R.Decimal.of("4")), loc[597]] as const);
   } else {
      figure__29 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[597]);
+    R.error("NoValue", loc[598]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16080,7 +16129,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure30 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[598]);
+    R.error("NoValue", loc[599]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16123,7 +16172,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure30__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[599]);
+    R.error("NoValue", loc[600]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16166,7 +16215,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure30__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[600]);
+    R.error("NoValue", loc[601]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16209,7 +16258,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure30__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[601]);
+    R.error("NoValue", loc[602]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16252,19 +16301,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure30__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[603]);
+    R.error("NoValue", loc[604]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure30__6 = arg[0];
   }
-  if (((figure30 || (figure30__2 || (figure30__3 || (figure30__4 || figure30__5)))) && (R.eq(loc[602], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure30__6 === BigInt(2022))))) {
-    figure__30 = R.present([R.present(R.Decimal.of("11/2")), loc[604]] as const);
+  if (((figure30 || (figure30__2 || (figure30__3 || (figure30__4 || figure30__5)))) && (R.eq(loc[603], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure30__6 === BigInt(2022))))) {
+    figure__30 = R.present([R.present(R.Decimal.of("11/2")), loc[605]] as const);
   } else {
      figure__30 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[605]);
+    R.error("NoValue", loc[606]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16307,7 +16356,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure311__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[606]);
+    R.error("NoValue", loc[607]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16350,7 +16399,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure311__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[607]);
+    R.error("NoValue", loc[608]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16393,7 +16442,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure311__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[608]);
+    R.error("NoValue", loc[609]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16436,7 +16485,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure311__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[609]);
+    R.error("NoValue", loc[610]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -16479,20 +16528,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure311__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[611]);
+    R.error("NoValue", loc[612]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure311__6 = arg[0];
   }
-  if (((figure311__1 || (figure311__2 || (figure311__3 || (figure311__4 || figure311__5)))) && (R.eq(loc[610], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure311__6 === BigInt(2023))))) {
-    figure311 = R.present([R.present(R.Decimal.of("6")), loc[612]] as const);
+  if (((figure311__1 || (figure311__2 || (figure311__3 || (figure311__4 || figure311__5)))) && (R.eq(loc[611], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure311__6 === BigInt(2023))))) {
+    figure311 = R.present([R.present(R.Decimal.of("6")), loc[613]] as const);
   } else {
      figure311 = R.absent;
   }
   if (figure311.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[453]);
+      R.error("NoValue", loc[454]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16535,7 +16584,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure311__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[454]);
+      R.error("NoValue", loc[455]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16578,7 +16627,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure311__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[455]);
+      R.error("NoValue", loc[456]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16621,7 +16670,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure311__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[456]);
+      R.error("NoValue", loc[457]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16664,7 +16713,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure311__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[457]);
+      R.error("NoValue", loc[458]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16707,14 +16756,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure311__11 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[459]);
+      R.error("NoValue", loc[460]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure311__12 = arg[0];
     }
-    if (((figure311__7 || (figure311__8 || (figure311__9 || (figure311__10 || figure311__11)))) && (R.eq(loc[458], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure311__12 === BigInt(2020))))) {
-      figure31__1 = R.present([R.present(R.Decimal.of("6")), loc[460]] as const);
+    if (((figure311__7 || (figure311__8 || (figure311__9 || (figure311__10 || figure311__11)))) && (R.eq(loc[459], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure311__12 === BigInt(2020))))) {
+      figure31__1 = R.present([R.present(R.Decimal.of("6")), loc[461]] as const);
     } else {
        figure31__1 = R.absent;
     }
@@ -16725,7 +16774,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure31__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[445]);
+      R.error("NoValue", loc[446]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16768,7 +16817,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[446]);
+      R.error("NoValue", loc[447]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16811,7 +16860,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[447]);
+      R.error("NoValue", loc[448]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16854,7 +16903,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[448]);
+      R.error("NoValue", loc[449]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16897,7 +16946,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[449]);
+      R.error("NoValue", loc[450]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16940,14 +16989,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[451]);
+      R.error("NoValue", loc[452]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure31__7 = arg[0];
     }
-    if (((figure31__2 || (figure31__3 || (figure31__4 || (figure31__5 || figure31__6)))) && (R.eq(loc[450], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure31__7 === BigInt(2019))))) {
-      figure31 = R.present([R.present(R.Decimal.of("6")), loc[452]] as const);
+    if (((figure31__2 || (figure31__3 || (figure31__4 || (figure31__5 || figure31__6)))) && (R.eq(loc[451], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) && (figure31__7 === BigInt(2019))))) {
+      figure31 = R.present([R.present(R.Decimal.of("6")), loc[453]] as const);
     } else {
        figure31 = R.absent;
     }
@@ -16958,7 +17007,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure31.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[49]);
+      R.error("NoValue", loc[50]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -16968,7 +17017,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__2 = false;
     }
     else if (figure312.tag === "Douanes266nonies2018_01_01") {
-      figure31__2 = R.eq(loc[50], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9));
+      figure31__2 = R.eq(loc[51], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9));
     }
     else if (figure312.tag === "Douanes266nonies2019_01_01") {
       figure31__2 = false;
@@ -17001,7 +17050,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure31__2 = false;
     }
     if (figure31__2) {
-      figure__31 = R.present([R.present(R.Decimal.of("6")), loc[51]] as const);
+      figure__31 = R.present([R.present(R.Decimal.of("6")), loc[52]] as const);
     } else {
        figure__31 = R.absent;
     }
@@ -17011,7 +17060,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__31 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[613]);
+    R.error("NoValue", loc[614]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17054,7 +17103,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure32__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[614]);
+    R.error("NoValue", loc[615]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17097,7 +17146,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure32__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[615]);
+    R.error("NoValue", loc[616]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17140,7 +17189,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure32__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[616]);
+    R.error("NoValue", loc[617]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17183,7 +17232,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure32__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[617]);
+    R.error("NoValue", loc[618]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17226,19 +17275,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure32__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[619]);
+    R.error("NoValue", loc[620]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure32__6 = arg[0];
   }
-  if (((figure32__1 || (figure32__2 || (figure32__3 || (figure32__4 || figure32__5)))) && (R.eq(loc[618], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure32__6 === BigInt(2024))))) {
-    figure__32 = R.present([R.present(R.Decimal.of("7")), loc[620]] as const);
+  if (((figure32__1 || (figure32__2 || (figure32__3 || (figure32__4 || figure32__5)))) && (R.eq(loc[619], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) && (figure32__6 === BigInt(2024))))) {
+    figure__32 = R.present([R.present(R.Decimal.of("7")), loc[621]] as const);
   } else {
      figure__32 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[645]);
+    R.error("NoValue", loc[646]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17281,7 +17330,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure331__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[646]);
+    R.error("NoValue", loc[647]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17324,7 +17373,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure331__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[647]);
+    R.error("NoValue", loc[648]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17367,7 +17416,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure331__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[648]);
+    R.error("NoValue", loc[649]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17410,7 +17459,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure331__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[649]);
+    R.error("NoValue", loc[650]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17453,20 +17502,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure331__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[651]);
+    R.error("NoValue", loc[652]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure331__6 = arg[0];
   }
-  if (((figure331__1 || (figure331__2 || (figure331__3 || (figure331__4 || figure331__5)))) && (R.eq(loc[650], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure331__6 === BigInt(2022))))) {
-    figure331 = R.present([R.present(R.Decimal.of("22")), loc[652]] as const);
+  if (((figure331__1 || (figure331__2 || (figure331__3 || (figure331__4 || figure331__5)))) && (R.eq(loc[651], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure331__6 === BigInt(2022))))) {
+    figure331 = R.present([R.present(R.Decimal.of("22")), loc[653]] as const);
   } else {
      figure331 = R.absent;
   }
   if (figure331.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[341]);
+      R.error("NoValue", loc[342]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17509,7 +17558,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure331__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[342]);
+      R.error("NoValue", loc[343]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17552,7 +17601,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure331__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[343]);
+      R.error("NoValue", loc[344]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17595,7 +17644,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure331__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[344]);
+      R.error("NoValue", loc[345]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17638,7 +17687,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure331__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[345]);
+      R.error("NoValue", loc[346]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17681,14 +17730,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure331__11 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[347]);
+      R.error("NoValue", loc[348]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure331__12 = arg[0];
     }
-    if (((figure331__7 || (figure331__8 || (figure331__9 || (figure331__10 || figure331__11)))) && (R.eq(loc[346], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure331__12 === BigInt(2024))))) {
-      figure33__1 = R.present([R.present(R.Decimal.of("22")), loc[348]] as const);
+    if (((figure331__7 || (figure331__8 || (figure331__9 || (figure331__10 || figure331__11)))) && (R.eq(loc[347], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure331__12 === BigInt(2024))))) {
+      figure33__1 = R.present([R.present(R.Decimal.of("22")), loc[349]] as const);
     } else {
        figure33__1 = R.absent;
     }
@@ -17699,7 +17748,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure33__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[293]);
+      R.error("NoValue", loc[294]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17742,7 +17791,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure33__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[294]);
+      R.error("NoValue", loc[295]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17785,7 +17834,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure33__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[295]);
+      R.error("NoValue", loc[296]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17828,7 +17877,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure33__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[296]);
+      R.error("NoValue", loc[297]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17871,7 +17920,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure33__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[297]);
+      R.error("NoValue", loc[298]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -17914,14 +17963,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure33__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[299]);
+      R.error("NoValue", loc[300]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure33__7 = arg[0];
     }
-    if (((figure33__2 || (figure33__3 || (figure33__4 || (figure33__5 || figure33__6)))) && (R.eq(loc[298], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure33__7 === BigInt(2024))))) {
-      figure__33 = R.present([R.present(R.Decimal.of("22")), loc[300]] as const);
+    if (((figure33__2 || (figure33__3 || (figure33__4 || (figure33__5 || figure33__6)))) && (R.eq(loc[299], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure33__7 === BigInt(2024))))) {
+      figure__33 = R.present([R.present(R.Decimal.of("22")), loc[301]] as const);
     } else {
        figure__33 = R.absent;
     }
@@ -17931,7 +17980,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__33 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[653]);
+    R.error("NoValue", loc[654]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -17974,7 +18023,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure34__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[654]);
+    R.error("NoValue", loc[655]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18017,7 +18066,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure34__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[655]);
+    R.error("NoValue", loc[656]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18060,7 +18109,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure34__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[656]);
+    R.error("NoValue", loc[657]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18103,7 +18152,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure34__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[657]);
+    R.error("NoValue", loc[658]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18146,19 +18195,19 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure34__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[659]);
+    R.error("NoValue", loc[660]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure34__6 = arg[0];
   }
-  if (((figure34__1 || (figure34__2 || (figure34__3 || (figure34__4 || figure34__5)))) && (R.eq(loc[658], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure34__6 === BigInt(2023))))) {
-    figure__34 = R.present([R.present(R.Decimal.of("23")), loc[660]] as const);
+  if (((figure34__1 || (figure34__2 || (figure34__3 || (figure34__4 || figure34__5)))) && (R.eq(loc[659], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure34__6 === BigInt(2023))))) {
+    figure__34 = R.present([R.present(R.Decimal.of("23")), loc[661]] as const);
   } else {
      figure__34 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[661]);
+    R.error("NoValue", loc[662]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18201,7 +18250,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure351__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[662]);
+    R.error("NoValue", loc[663]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18244,7 +18293,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure351__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[663]);
+    R.error("NoValue", loc[664]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18287,7 +18336,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure351__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[664]);
+    R.error("NoValue", loc[665]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18330,7 +18379,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure351__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[665]);
+    R.error("NoValue", loc[666]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18373,20 +18422,20 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure351__5 = false;
   }
   if (annee.tag === "Absent") {
-    R.error("NoValue", loc[667]);
+    R.error("NoValue", loc[668]);
   }
   else if (annee.tag === "Present") {
     arg = annee.value;
     figure351__6 = arg[0];
   }
-  if (((figure351__1 || (figure351__2 || (figure351__3 || (figure351__4 || figure351__5)))) && (R.eq(loc[666], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure351__6 === BigInt(2024))))) {
-    figure351 = R.present([R.present(R.Decimal.of("24")), loc[668]] as const);
+  if (((figure351__1 || (figure351__2 || (figure351__3 || (figure351__4 || figure351__5)))) && (R.eq(loc[667], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure351__6 === BigInt(2024))))) {
+    figure351 = R.present([R.present(R.Decimal.of("24")), loc[669]] as const);
   } else {
      figure351 = R.absent;
   }
   if (figure351.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[61]);
+      R.error("NoValue", loc[62]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18429,7 +18478,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure351__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[62]);
+      R.error("NoValue", loc[63]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18472,7 +18521,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure351__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[63]);
+      R.error("NoValue", loc[64]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18515,7 +18564,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure351__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[64]);
+      R.error("NoValue", loc[65]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18558,7 +18607,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure351__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[65]);
+      R.error("NoValue", loc[66]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18601,14 +18650,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure351__11 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[67]);
+      R.error("NoValue", loc[68]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure351__12 = arg[0];
     }
-    if (((figure351__7 || (figure351__8 || (figure351__9 || (figure351__10 || figure351__11)))) && (R.eq(loc[66], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure351__12 === BigInt(2019))))) {
-      figure35__1 = R.present([R.present(R.Decimal.of("24")), loc[68]] as const);
+    if (((figure351__7 || (figure351__8 || (figure351__9 || (figure351__10 || figure351__11)))) && (R.eq(loc[67], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure351__12 === BigInt(2019))))) {
+      figure35__1 = R.present([R.present(R.Decimal.of("24")), loc[69]] as const);
     } else {
        figure35__1 = R.absent;
     }
@@ -18619,7 +18668,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure35__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[25]);
+      R.error("NoValue", loc[26]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18629,7 +18678,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure35__2 = false;
     }
     else if (figure352.tag === "Douanes266nonies2018_01_01") {
-      figure35__2 = R.eq(loc[26], operation, R.inj("StockageBiogaz", R.UNIT, 1));
+      figure35__2 = R.eq(loc[27], operation, R.inj("StockageBiogaz", R.UNIT, 1));
     }
     else if (figure352.tag === "Douanes266nonies2019_01_01") {
       figure35__2 = false;
@@ -18662,7 +18711,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure35__2 = false;
     }
     if (figure35__2) {
-      figure__35 = R.present([R.present(R.Decimal.of("24")), loc[27]] as const);
+      figure__35 = R.present([R.present(R.Decimal.of("24")), loc[28]] as const);
     } else {
        figure__35 = R.absent;
     }
@@ -18672,7 +18721,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__35 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[687]);
+    R.error("NoValue", loc[688]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18715,7 +18764,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure361__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[688]);
+    R.error("NoValue", loc[689]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18758,7 +18807,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure361__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[689]);
+    R.error("NoValue", loc[690]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18801,7 +18850,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure361__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[690]);
+    R.error("NoValue", loc[691]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -18843,14 +18892,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure3614.tag === "Douanes266nonies2026_03_01") {
     figure361__4 = false;
   }
-  if (((figure361__1 || (figure361__2 || (figure361__3 || figure361__4))) && R.eq(loc[691], operation, R.inj("StockageAutre", R.UNIT, 4)))) {
-    figure361 = R.present([R.present(R.Decimal.of("65")), loc[692]] as const);
+  if (((figure361__1 || (figure361__2 || (figure361__3 || figure361__4))) && R.eq(loc[692], operation, R.inj("StockageAutre", R.UNIT, 4)))) {
+    figure361 = R.present([R.present(R.Decimal.of("65")), loc[693]] as const);
   } else {
      figure361 = R.absent;
   }
   if (figure361.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[681]);
+      R.error("NoValue", loc[682]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18893,7 +18942,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure361__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[682]);
+      R.error("NoValue", loc[683]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18936,7 +18985,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure361__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[683]);
+      R.error("NoValue", loc[684]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -18979,7 +19028,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure361__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[684]);
+      R.error("NoValue", loc[685]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19021,8 +19070,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure3618.tag === "Douanes266nonies2026_03_01") {
       figure361__8 = false;
     }
-    if (((figure361__5 || (figure361__6 || (figure361__7 || figure361__8))) && R.eq(loc[685], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)))) {
-      figure36__1 = R.present([R.present(R.Decimal.of("65")), loc[686]] as const);
+    if (((figure361__5 || (figure361__6 || (figure361__7 || figure361__8))) && R.eq(loc[686], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)))) {
+      figure36__1 = R.present([R.present(R.Decimal.of("65")), loc[687]] as const);
     } else {
        figure36__1 = R.absent;
     }
@@ -19033,7 +19082,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure36__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[675]);
+      R.error("NoValue", loc[676]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19076,7 +19125,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure36__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[676]);
+      R.error("NoValue", loc[677]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19119,7 +19168,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure36__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[677]);
+      R.error("NoValue", loc[678]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19162,7 +19211,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure36__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[678]);
+      R.error("NoValue", loc[679]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19204,8 +19253,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure365.tag === "Douanes266nonies2026_03_01") {
       figure36__5 = false;
     }
-    if (((figure36__2 || (figure36__3 || (figure36__4 || figure36__5))) && R.eq(loc[679], operation, R.inj("StockageBioreacteur", R.UNIT, 2)))) {
-      figure36 = R.present([R.present(R.Decimal.of("65")), loc[680]] as const);
+    if (((figure36__2 || (figure36__3 || (figure36__4 || figure36__5))) && R.eq(loc[680], operation, R.inj("StockageBioreacteur", R.UNIT, 2)))) {
+      figure36 = R.present([R.present(R.Decimal.of("65")), loc[681]] as const);
     } else {
        figure36 = R.absent;
     }
@@ -19216,7 +19265,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure36.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[669]);
+      R.error("NoValue", loc[670]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19259,7 +19308,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure36__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[670]);
+      R.error("NoValue", loc[671]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19302,7 +19351,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure36__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[671]);
+      R.error("NoValue", loc[672]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19345,7 +19394,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure36__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[672]);
+      R.error("NoValue", loc[673]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19387,8 +19436,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure365.tag === "Douanes266nonies2026_03_01") {
       figure36__5 = false;
     }
-    if (((figure36__2 || (figure36__3 || (figure36__4 || figure36__5))) && R.eq(loc[673], operation, R.inj("StockageBiogaz", R.UNIT, 1)))) {
-      figure__36 = R.present([R.present(R.Decimal.of("65")), loc[674]] as const);
+    if (((figure36__2 || (figure36__3 || (figure36__4 || figure36__5))) && R.eq(loc[674], operation, R.inj("StockageBiogaz", R.UNIT, 1)))) {
+      figure__36 = R.present([R.present(R.Decimal.of("65")), loc[675]] as const);
     } else {
        figure__36 = R.absent;
     }
@@ -19398,7 +19447,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__36 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[693]);
+    R.error("NoValue", loc[694]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -19441,7 +19490,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure371__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[694]);
+    R.error("NoValue", loc[695]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -19484,7 +19533,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure371__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[695]);
+    R.error("NoValue", loc[696]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -19527,7 +19576,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure371__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[696]);
+    R.error("NoValue", loc[697]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -19569,14 +19618,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure3714.tag === "Douanes266nonies2026_03_01") {
     figure371__4 = false;
   }
-  if (((figure371__1 || (figure371__2 || (figure371__3 || figure371__4))) && R.eq(loc[697], operation, R.inj("IncinerationRendement", R.UNIT, 7)))) {
-    figure371 = R.present([R.present(R.Decimal.of("15")), loc[698]] as const);
+  if (((figure371__1 || (figure371__2 || (figure371__3 || figure371__4))) && R.eq(loc[698], operation, R.inj("IncinerationRendement", R.UNIT, 7)))) {
+    figure371 = R.present([R.present(R.Decimal.of("15")), loc[699]] as const);
   } else {
      figure371 = R.absent;
   }
   if (figure371.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[629]);
+      R.error("NoValue", loc[630]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19619,7 +19668,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure371__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[630]);
+      R.error("NoValue", loc[631]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19662,7 +19711,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure371__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[631]);
+      R.error("NoValue", loc[632]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19705,7 +19754,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure371__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[632]);
+      R.error("NoValue", loc[633]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19748,7 +19797,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure371__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[633]);
+      R.error("NoValue", loc[634]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19791,14 +19840,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure371__9 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[635]);
+      R.error("NoValue", loc[636]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure371__10 = arg[0];
     }
-    if (((figure371__5 || (figure371__6 || (figure371__7 || (figure371__8 || figure371__9)))) && (R.eq(loc[634], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure371__10 === BigInt(2020))))) {
-      figure37__1 = R.present([R.present(R.Decimal.of("15")), loc[636]] as const);
+    if (((figure371__5 || (figure371__6 || (figure371__7 || (figure371__8 || figure371__9)))) && (R.eq(loc[635], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure371__10 === BigInt(2020))))) {
+      figure37__1 = R.present([R.present(R.Decimal.of("15")), loc[637]] as const);
     } else {
        figure37__1 = R.absent;
     }
@@ -19809,7 +19858,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure37__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[621]);
+      R.error("NoValue", loc[622]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19852,7 +19901,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[622]);
+      R.error("NoValue", loc[623]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19895,7 +19944,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[623]);
+      R.error("NoValue", loc[624]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19938,7 +19987,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[624]);
+      R.error("NoValue", loc[625]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -19981,7 +20030,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[625]);
+      R.error("NoValue", loc[626]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20024,14 +20073,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[627]);
+      R.error("NoValue", loc[628]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure37__7 = arg[0];
     }
-    if (((figure37__2 || (figure37__3 || (figure37__4 || (figure37__5 || figure37__6)))) && (R.eq(loc[626], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure37__7 === BigInt(2019))))) {
-      figure37 = R.present([R.present(R.Decimal.of("15")), loc[628]] as const);
+    if (((figure37__2 || (figure37__3 || (figure37__4 || (figure37__5 || figure37__6)))) && (R.eq(loc[627], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure37__7 === BigInt(2019))))) {
+      figure37 = R.present([R.present(R.Decimal.of("15")), loc[629]] as const);
     } else {
        figure37 = R.absent;
     }
@@ -20042,7 +20091,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure37.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[58]);
+      R.error("NoValue", loc[59]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20052,7 +20101,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__2 = false;
     }
     else if (figure372.tag === "Douanes266nonies2018_01_01") {
-      figure37__2 = R.eq(loc[59], operation, R.inj("IncinerationAutre", R.UNIT, 13));
+      figure37__2 = R.eq(loc[60], operation, R.inj("IncinerationAutre", R.UNIT, 13));
     }
     else if (figure372.tag === "Douanes266nonies2019_01_01") {
       figure37__2 = false;
@@ -20085,7 +20134,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure37__2 = false;
     }
     if (figure37__2) {
-      figure__37 = R.present([R.present(R.Decimal.of("15")), loc[60]] as const);
+      figure__37 = R.present([R.present(R.Decimal.of("15")), loc[61]] as const);
     } else {
        figure__37 = R.absent;
     }
@@ -20095,7 +20144,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__37 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[699]);
+    R.error("NoValue", loc[700]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20138,7 +20187,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure38 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[700]);
+    R.error("NoValue", loc[701]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20181,7 +20230,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure38__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[701]);
+    R.error("NoValue", loc[702]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20224,7 +20273,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure38__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[702]);
+    R.error("NoValue", loc[703]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20266,13 +20315,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure384.tag === "Douanes266nonies2026_03_01") {
     figure38__4 = false;
   }
-  if (((figure38 || (figure38__2 || (figure38__3 || figure38__4))) && R.eq(loc[703], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)))) {
-    figure__38 = R.present([R.present(R.Decimal.of("15/2")), loc[704]] as const);
+  if (((figure38 || (figure38__2 || (figure38__3 || figure38__4))) && R.eq(loc[704], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)))) {
+    figure__38 = R.present([R.present(R.Decimal.of("15/2")), loc[705]] as const);
   } else {
      figure__38 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[705]);
+    R.error("NoValue", loc[706]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20315,7 +20364,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure39__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[706]);
+    R.error("NoValue", loc[707]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20358,7 +20407,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure39__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[707]);
+    R.error("NoValue", loc[708]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20401,7 +20450,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure39__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[708]);
+    R.error("NoValue", loc[709]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20443,14 +20492,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure394.tag === "Douanes266nonies2026_03_01") {
     figure39__4 = false;
   }
-  if (((figure39__1 || (figure39__2 || (figure39__3 || figure39__4))) && R.eq(loc[709], operation, R.inj("IncinerationAutre", R.UNIT, 13)))) {
-    figure39 = R.present([R.present(R.Decimal.of("25")), loc[710]] as const);
+  if (((figure39__1 || (figure39__2 || (figure39__3 || figure39__4))) && R.eq(loc[710], operation, R.inj("IncinerationAutre", R.UNIT, 13)))) {
+    figure39 = R.present([R.present(R.Decimal.of("25")), loc[711]] as const);
   } else {
      figure39 = R.absent;
   }
   if (figure39.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[69]);
+      R.error("NoValue", loc[70]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20493,7 +20542,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure39__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[70]);
+      R.error("NoValue", loc[71]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20536,7 +20585,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure39__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[71]);
+      R.error("NoValue", loc[72]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20579,7 +20628,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure39__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[72]);
+      R.error("NoValue", loc[73]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20622,7 +20671,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure39__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[73]);
+      R.error("NoValue", loc[74]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -20665,14 +20714,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure39__9 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[75]);
+      R.error("NoValue", loc[76]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure39__10 = arg[0];
     }
-    if (((figure39__5 || (figure39__6 || (figure39__7 || (figure39__8 || figure39__9)))) && (R.eq(loc[74], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure39__10 === BigInt(2020))))) {
-      figure__39 = R.present([R.present(R.Decimal.of("25")), loc[76]] as const);
+    if (((figure39__5 || (figure39__6 || (figure39__7 || (figure39__8 || figure39__9)))) && (R.eq(loc[75], operation, R.inj("StockageBiogaz", R.UNIT, 1)) && (figure39__10 === BigInt(2020))))) {
+      figure__39 = R.present([R.present(R.Decimal.of("25")), loc[77]] as const);
     } else {
        figure__39 = R.absent;
     }
@@ -20682,7 +20731,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__39 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[711]);
+    R.error("NoValue", loc[712]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20725,7 +20774,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[712]);
+    R.error("NoValue", loc[713]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20768,7 +20817,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[713]);
+    R.error("NoValue", loc[714]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20811,7 +20860,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[714]);
+    R.error("NoValue", loc[715]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20854,7 +20903,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[715]);
+    R.error("NoValue", loc[716]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20897,7 +20946,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[716]);
+    R.error("NoValue", loc[717]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20940,7 +20989,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[717]);
+    R.error("NoValue", loc[718]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -20983,7 +21032,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[718]);
+    R.error("NoValue", loc[719]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21026,7 +21075,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure40__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[719]);
+    R.error("NoValue", loc[720]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21068,13 +21117,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure409.tag === "Douanes266nonies2026_03_01") {
     figure40__9 = false;
   }
-  if (((figure40 || (figure40__2 || (figure40__3 || (figure40__4 || (figure40__5 || (figure40__6 || (figure40__7 || (figure40__8 || figure40__9)))))))) && R.eq(loc[720], operation, R.inj("DangereuxTraitementThermique", R.UNIT, 14)))) {
-    figure__40 = R.present([R.present(R.Decimal.of("639/50")), loc[721]] as const);
+  if (((figure40 || (figure40__2 || (figure40__3 || (figure40__4 || (figure40__5 || (figure40__6 || (figure40__7 || (figure40__8 || figure40__9)))))))) && R.eq(loc[721], operation, R.inj("DangereuxTraitementThermique", R.UNIT, 14)))) {
+    figure__40 = R.present([R.present(R.Decimal.of("639/50")), loc[722]] as const);
   } else {
      figure__40 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[722]);
+    R.error("NoValue", loc[723]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21117,7 +21166,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[723]);
+    R.error("NoValue", loc[724]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21160,7 +21209,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[724]);
+    R.error("NoValue", loc[725]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21203,7 +21252,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[725]);
+    R.error("NoValue", loc[726]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21246,7 +21295,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[726]);
+    R.error("NoValue", loc[727]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21289,7 +21338,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[727]);
+    R.error("NoValue", loc[728]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21332,7 +21381,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[728]);
+    R.error("NoValue", loc[729]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21375,7 +21424,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[729]);
+    R.error("NoValue", loc[730]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21418,7 +21467,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure41__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[730]);
+    R.error("NoValue", loc[731]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21460,13 +21509,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure419.tag === "Douanes266nonies2026_03_01") {
     figure41__9 = false;
   }
-  if (((figure41 || (figure41__2 || (figure41__3 || (figure41__4 || (figure41__5 || (figure41__6 || (figure41__7 || (figure41__8 || figure41__9)))))))) && R.eq(loc[731], operation, R.inj("DangereuxStockage", R.UNIT, 15)))) {
-    figure__41 = R.present([R.present(R.Decimal.of("2557/100")), loc[732]] as const);
+  if (((figure41 || (figure41__2 || (figure41__3 || (figure41__4 || (figure41__5 || (figure41__6 || (figure41__7 || (figure41__8 || figure41__9)))))))) && R.eq(loc[732], operation, R.inj("DangereuxStockage", R.UNIT, 15)))) {
+    figure__41 = R.present([R.present(R.Decimal.of("2557/100")), loc[733]] as const);
   } else {
      figure__41 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[745]);
+    R.error("NoValue", loc[746]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21509,7 +21558,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[746]);
+    R.error("NoValue", loc[747]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21552,7 +21601,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[747]);
+    R.error("NoValue", loc[748]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21595,7 +21644,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[748]);
+    R.error("NoValue", loc[749]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21638,7 +21687,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[749]);
+    R.error("NoValue", loc[750]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21681,7 +21730,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[750]);
+    R.error("NoValue", loc[751]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21724,7 +21773,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[751]);
+    R.error("NoValue", loc[752]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21767,7 +21816,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[752]);
+    R.error("NoValue", loc[753]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21810,7 +21859,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[753]);
+    R.error("NoValue", loc[754]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21853,7 +21902,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure42__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[754]);
+    R.error("NoValue", loc[755]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21895,13 +21944,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4210.tag === "Douanes266nonies2026_03_01") {
     figure42__10 = false;
   }
-  if (((figure42__1 || (figure42__2 || (figure42__3 || (figure42__4 || (figure42__5 || (figure42__6 || (figure42__7 || (figure42__8 || (figure42__9 || figure42__10))))))))) && R.eq(loc[755], operation, R.inj("AcideChlorhydrique", R.UNIT, 17)))) {
-    figure__42 = R.present([R.present(R.Decimal.of("1081/25")), loc[756]] as const);
+  if (((figure42__1 || (figure42__2 || (figure42__3 || (figure42__4 || (figure42__5 || (figure42__6 || (figure42__7 || (figure42__8 || (figure42__9 || figure42__10))))))))) && R.eq(loc[756], operation, R.inj("AcideChlorhydrique", R.UNIT, 17)))) {
+    figure__42 = R.present([R.present(R.Decimal.of("1081/25")), loc[757]] as const);
   } else {
      figure__42 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[757]);
+    R.error("NoValue", loc[758]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21944,7 +21993,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[758]);
+    R.error("NoValue", loc[759]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -21987,7 +22036,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[759]);
+    R.error("NoValue", loc[760]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22030,7 +22079,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[760]);
+    R.error("NoValue", loc[761]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22073,7 +22122,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[761]);
+    R.error("NoValue", loc[762]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22116,7 +22165,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[762]);
+    R.error("NoValue", loc[763]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22159,7 +22208,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[763]);
+    R.error("NoValue", loc[764]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22202,7 +22251,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[764]);
+    R.error("NoValue", loc[765]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22245,7 +22294,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[765]);
+    R.error("NoValue", loc[766]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22288,7 +22337,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[766]);
+    R.error("NoValue", loc[767]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22331,7 +22380,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure43__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[767]);
+    R.error("NoValue", loc[768]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22373,13 +22422,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4311.tag === "Douanes266nonies2026_03_01") {
     figure43__11 = true;
   }
-  if (((figure43__1 || (figure43__2 || (figure43__3 || (figure43__4 || (figure43__5 || (figure43__6 || (figure43__7 || (figure43__8 || (figure43__9 || (figure43__10 || figure43__11)))))))))) && R.eq(loc[768], operation, R.inj("ProtoxydeDAzote", R.UNIT, 18)))) {
-    figure__43 = R.present([R.present(R.Decimal.of("3243/50")), loc[769]] as const);
+  if (((figure43__1 || (figure43__2 || (figure43__3 || (figure43__4 || (figure43__5 || (figure43__6 || (figure43__7 || (figure43__8 || (figure43__9 || (figure43__10 || figure43__11)))))))))) && R.eq(loc[769], operation, R.inj("ProtoxydeDAzote", R.UNIT, 18)))) {
+    figure__43 = R.present([R.present(R.Decimal.of("3243/50")), loc[770]] as const);
   } else {
      figure__43 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[770]);
+    R.error("NoValue", loc[771]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22422,7 +22471,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[771]);
+    R.error("NoValue", loc[772]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22465,7 +22514,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[772]);
+    R.error("NoValue", loc[773]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22508,7 +22557,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[773]);
+    R.error("NoValue", loc[774]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22551,7 +22600,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[774]);
+    R.error("NoValue", loc[775]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22594,7 +22643,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[775]);
+    R.error("NoValue", loc[776]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22637,7 +22686,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[776]);
+    R.error("NoValue", loc[777]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22680,7 +22729,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[777]);
+    R.error("NoValue", loc[778]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22723,7 +22772,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[778]);
+    R.error("NoValue", loc[779]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22766,7 +22815,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[779]);
+    R.error("NoValue", loc[780]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22809,7 +22858,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure44__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[780]);
+    R.error("NoValue", loc[781]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22851,13 +22900,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4411.tag === "Douanes266nonies2026_03_01") {
     figure44__11 = true;
   }
-  if (((figure44__1 || (figure44__2 || (figure44__3 || (figure44__4 || (figure44__5 || (figure44__6 || (figure44__7 || (figure44__8 || (figure44__9 || (figure44__10 || figure44__11)))))))))) && R.eq(loc[781], operation, R.inj("OxydesDAzote", R.UNIT, 19)))) {
-    figure__44 = R.present([R.present(R.Decimal.of("5189/100")), loc[782]] as const);
+  if (((figure44__1 || (figure44__2 || (figure44__3 || (figure44__4 || (figure44__5 || (figure44__6 || (figure44__7 || (figure44__8 || (figure44__9 || (figure44__10 || figure44__11)))))))))) && R.eq(loc[782], operation, R.inj("OxydesDAzote", R.UNIT, 19)))) {
+    figure__44 = R.present([R.present(R.Decimal.of("5189/100")), loc[783]] as const);
   } else {
      figure__44 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[783]);
+    R.error("NoValue", loc[784]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22900,7 +22949,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[784]);
+    R.error("NoValue", loc[785]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22943,7 +22992,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[785]);
+    R.error("NoValue", loc[786]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -22986,7 +23035,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[786]);
+    R.error("NoValue", loc[787]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23029,7 +23078,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[787]);
+    R.error("NoValue", loc[788]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23072,7 +23121,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[788]);
+    R.error("NoValue", loc[789]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23115,7 +23164,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[789]);
+    R.error("NoValue", loc[790]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23158,7 +23207,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[790]);
+    R.error("NoValue", loc[791]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23201,7 +23250,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[791]);
+    R.error("NoValue", loc[792]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23244,7 +23293,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[792]);
+    R.error("NoValue", loc[793]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23287,7 +23336,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure451__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[793]);
+    R.error("NoValue", loc[794]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23329,14 +23378,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure45111.tag === "Douanes266nonies2026_03_01") {
     figure451__11 = true;
   }
-  if (((figure451 || (figure451__2 || (figure451__3 || (figure451__4 || (figure451__5 || (figure451__6 || (figure451__7 || (figure451__8 || (figure451__9 || (figure451__10 || figure451__11)))))))))) && R.eq(loc[794], operation, R.inj("ComposesOrganiquesVolatils", R.UNIT, 20)))) {
-    figure45__1 = R.present([R.present(R.Decimal.of("6801/50")), loc[795]] as const);
+  if (((figure451 || (figure451__2 || (figure451__3 || (figure451__4 || (figure451__5 || (figure451__6 || (figure451__7 || (figure451__8 || (figure451__9 || (figure451__10 || figure451__11)))))))))) && R.eq(loc[795], operation, R.inj("ComposesOrganiquesVolatils", R.UNIT, 20)))) {
+    figure45__1 = R.present([R.present(R.Decimal.of("6801/50")), loc[796]] as const);
   } else {
      figure45__1 = R.absent;
   }
   if (figure45__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[733]);
+      R.error("NoValue", loc[734]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23379,7 +23428,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[734]);
+      R.error("NoValue", loc[735]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23422,7 +23471,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[735]);
+      R.error("NoValue", loc[736]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23465,7 +23514,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[736]);
+      R.error("NoValue", loc[737]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23508,7 +23557,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[737]);
+      R.error("NoValue", loc[738]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23551,7 +23600,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[738]);
+      R.error("NoValue", loc[739]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23594,7 +23643,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[739]);
+      R.error("NoValue", loc[740]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23637,7 +23686,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[740]);
+      R.error("NoValue", loc[741]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23680,7 +23729,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[741]);
+      R.error("NoValue", loc[742]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23723,7 +23772,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure45__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[742]);
+      R.error("NoValue", loc[743]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -23765,8 +23814,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure4511.tag === "Douanes266nonies2026_03_01") {
       figure45__11 = false;
     }
-    if (((figure45__2 || (figure45__3 || (figure45__4 || (figure45__5 || (figure45__6 || (figure45__7 || (figure45__8 || (figure45__9 || (figure45__10 || figure45__11))))))))) && R.eq(loc[743], operation, R.inj("OxydesDeSoufre", R.UNIT, 16)))) {
-      figure__45 = R.present([R.present(R.Decimal.of("6801/50")), loc[744]] as const);
+    if (((figure45__2 || (figure45__3 || (figure45__4 || (figure45__5 || (figure45__6 || (figure45__7 || (figure45__8 || (figure45__9 || (figure45__10 || figure45__11))))))))) && R.eq(loc[744], operation, R.inj("OxydesDeSoufre", R.UNIT, 16)))) {
+      figure__45 = R.present([R.present(R.Decimal.of("6801/50")), loc[745]] as const);
     } else {
        figure__45 = R.absent;
     }
@@ -23776,7 +23825,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__45 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[796]);
+    R.error("NoValue", loc[797]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23819,7 +23868,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[797]);
+    R.error("NoValue", loc[798]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23862,7 +23911,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[798]);
+    R.error("NoValue", loc[799]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23905,7 +23954,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[799]);
+    R.error("NoValue", loc[800]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23948,7 +23997,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[800]);
+    R.error("NoValue", loc[801]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -23991,7 +24040,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[801]);
+    R.error("NoValue", loc[802]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24034,7 +24083,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[802]);
+    R.error("NoValue", loc[803]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24077,7 +24126,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[803]);
+    R.error("NoValue", loc[804]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24120,7 +24169,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[804]);
+    R.error("NoValue", loc[805]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24163,7 +24212,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[805]);
+    R.error("NoValue", loc[806]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24206,7 +24255,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure46__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[806]);
+    R.error("NoValue", loc[807]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24248,13 +24297,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4611.tag === "Douanes266nonies2026_03_01") {
     figure46__11 = true;
   }
-  if (((figure46 || (figure46__2 || (figure46__3 || (figure46__4 || (figure46__5 || (figure46__6 || (figure46__7 || (figure46__8 || (figure46__9 || (figure46__10 || figure46__11)))))))))) && R.eq(loc[807], operation, R.inj("Poussieres", R.UNIT, 21)))) {
-    figure__46 = R.present([R.present(R.Decimal.of("12993/50")), loc[808]] as const);
+  if (((figure46 || (figure46__2 || (figure46__3 || (figure46__4 || (figure46__5 || (figure46__6 || (figure46__7 || (figure46__8 || (figure46__9 || (figure46__10 || figure46__11)))))))))) && R.eq(loc[808], operation, R.inj("Poussieres", R.UNIT, 21)))) {
+    figure__46 = R.present([R.present(R.Decimal.of("12993/50")), loc[809]] as const);
   } else {
      figure__46 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[835]);
+    R.error("NoValue", loc[836]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24297,7 +24346,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[836]);
+    R.error("NoValue", loc[837]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24340,7 +24389,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[837]);
+    R.error("NoValue", loc[838]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24383,7 +24432,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[838]);
+    R.error("NoValue", loc[839]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24426,7 +24475,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[839]);
+    R.error("NoValue", loc[840]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24469,7 +24518,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[840]);
+    R.error("NoValue", loc[841]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24512,7 +24561,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[841]);
+    R.error("NoValue", loc[842]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24555,7 +24604,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[842]);
+    R.error("NoValue", loc[843]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24598,7 +24647,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[843]);
+    R.error("NoValue", loc[844]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24641,7 +24690,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[844]);
+    R.error("NoValue", loc[845]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24684,7 +24733,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure47__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[845]);
+    R.error("NoValue", loc[846]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24726,13 +24775,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4711.tag === "Douanes266nonies2026_03_01") {
     figure47__11 = true;
   }
-  if (((figure47 || (figure47__2 || (figure47__3 || (figure47__4 || (figure47__5 || (figure47__6 || (figure47__7 || (figure47__8 || (figure47__9 || (figure47__10 || figure47__11)))))))))) && R.eq(loc[846], operation, R.inj("Mercure", R.UNIT, 24)))) {
-    figure__47 = R.present([R.present(R.Decimal.of("1000")), loc[847]] as const);
+  if (((figure47 || (figure47__2 || (figure47__3 || (figure47__4 || (figure47__5 || (figure47__6 || (figure47__7 || (figure47__8 || (figure47__9 || (figure47__10 || figure47__11)))))))))) && R.eq(loc[847], operation, R.inj("Mercure", R.UNIT, 24)))) {
+    figure__47 = R.present([R.present(R.Decimal.of("1000")), loc[848]] as const);
   } else {
      figure__47 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[861]);
+    R.error("NoValue", loc[862]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24775,7 +24824,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[862]);
+    R.error("NoValue", loc[863]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24818,7 +24867,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[863]);
+    R.error("NoValue", loc[864]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24861,7 +24910,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[864]);
+    R.error("NoValue", loc[865]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24904,7 +24953,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[865]);
+    R.error("NoValue", loc[866]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24947,7 +24996,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[866]);
+    R.error("NoValue", loc[867]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -24990,7 +25039,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[867]);
+    R.error("NoValue", loc[868]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25033,7 +25082,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[868]);
+    R.error("NoValue", loc[869]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25076,7 +25125,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[869]);
+    R.error("NoValue", loc[870]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25119,7 +25168,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[870]);
+    R.error("NoValue", loc[871]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25162,7 +25211,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure48__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[871]);
+    R.error("NoValue", loc[872]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25204,13 +25253,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4811.tag === "Douanes266nonies2026_03_01") {
     figure48__11 = true;
   }
-  if (((figure48 || (figure48__2 || (figure48__3 || (figure48__4 || (figure48__5 || (figure48__6 || (figure48__7 || (figure48__8 || (figure48__9 || (figure48__10 || figure48__11)))))))))) && R.eq(loc[872], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 26)))) {
-    figure__48 = R.present([R.present(R.Decimal.of("50")), loc[873]] as const);
+  if (((figure48 || (figure48__2 || (figure48__3 || (figure48__4 || (figure48__5 || (figure48__6 || (figure48__7 || (figure48__8 || (figure48__9 || (figure48__10 || figure48__11)))))))))) && R.eq(loc[873], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 26)))) {
+    figure__48 = R.present([R.present(R.Decimal.of("50")), loc[874]] as const);
   } else {
      figure__48 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[874]);
+    R.error("NoValue", loc[875]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25253,7 +25302,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[875]);
+    R.error("NoValue", loc[876]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25296,7 +25345,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[876]);
+    R.error("NoValue", loc[877]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25339,7 +25388,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[877]);
+    R.error("NoValue", loc[878]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25382,7 +25431,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[878]);
+    R.error("NoValue", loc[879]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25425,7 +25474,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[879]);
+    R.error("NoValue", loc[880]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25468,7 +25517,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[880]);
+    R.error("NoValue", loc[881]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25511,7 +25560,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[881]);
+    R.error("NoValue", loc[882]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25554,7 +25603,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[882]);
+    R.error("NoValue", loc[883]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25597,7 +25646,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[883]);
+    R.error("NoValue", loc[884]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25640,7 +25689,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure49__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[884]);
+    R.error("NoValue", loc[885]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25682,14 +25731,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure4911.tag === "Douanes266nonies2026_03_01") {
     figure49__11 = true;
   }
-  if (((figure49__1 || (figure49__2 || (figure49__3 || (figure49__4 || (figure49__5 || (figure49__6 || (figure49__7 || (figure49__8 || (figure49__9 || (figure49__10 || figure49__11)))))))))) && R.eq(loc[885], operation, R.inj("Plomb", R.UNIT, 27)))) {
-    figure49 = R.present([R.present(R.Decimal.of("10")), loc[886]] as const);
+  if (((figure49__1 || (figure49__2 || (figure49__3 || (figure49__4 || (figure49__5 || (figure49__6 || (figure49__7 || (figure49__8 || (figure49__9 || (figure49__10 || figure49__11)))))))))) && R.eq(loc[886], operation, R.inj("Plomb", R.UNIT, 27)))) {
+    figure49 = R.present([R.present(R.Decimal.of("10")), loc[887]] as const);
   } else {
      figure49 = R.absent;
   }
   if (figure49.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[509]);
+      R.error("NoValue", loc[510]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -25732,7 +25781,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure49__12 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[510]);
+      R.error("NoValue", loc[511]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -25775,7 +25824,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure49__13 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[511]);
+      R.error("NoValue", loc[512]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -25818,7 +25867,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure49__14 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[512]);
+      R.error("NoValue", loc[513]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -25861,7 +25910,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure49__15 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[513]);
+      R.error("NoValue", loc[514]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -25904,14 +25953,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure49__16 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[515]);
+      R.error("NoValue", loc[516]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure49__17 = arg[0];
     }
-    if (((figure49__12 || (figure49__13 || (figure49__14 || (figure49__15 || figure49__16)))) && (R.eq(loc[514], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure49__17 === BigInt(2021))))) {
-      figure__49 = R.present([R.present(R.Decimal.of("10")), loc[516]] as const);
+    if (((figure49__12 || (figure49__13 || (figure49__14 || (figure49__15 || figure49__16)))) && (R.eq(loc[515], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure49__17 === BigInt(2021))))) {
+      figure__49 = R.present([R.present(R.Decimal.of("10")), loc[517]] as const);
     } else {
        figure__49 = R.absent;
     }
@@ -25921,7 +25970,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__49 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[900]);
+    R.error("NoValue", loc[901]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -25964,7 +26013,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[901]);
+    R.error("NoValue", loc[902]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26007,7 +26056,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[902]);
+    R.error("NoValue", loc[903]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26050,7 +26099,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[903]);
+    R.error("NoValue", loc[904]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26093,7 +26142,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[904]);
+    R.error("NoValue", loc[905]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26136,7 +26185,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[905]);
+    R.error("NoValue", loc[906]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26179,7 +26228,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[906]);
+    R.error("NoValue", loc[907]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26222,7 +26271,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[907]);
+    R.error("NoValue", loc[908]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26265,7 +26314,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[908]);
+    R.error("NoValue", loc[909]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26308,7 +26357,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[909]);
+    R.error("NoValue", loc[910]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26351,7 +26400,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure5011__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[910]);
+    R.error("NoValue", loc[911]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -26393,14 +26442,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure501111.tag === "Douanes266nonies2026_03_01") {
     figure5011__11 = true;
   }
-  if (((figure5011 || (figure5011__2 || (figure5011__3 || (figure5011__4 || (figure5011__5 || (figure5011__6 || (figure5011__7 || (figure5011__8 || (figure5011__9 || (figure5011__10 || figure5011__11)))))))))) && R.eq(loc[911], operation, R.inj("Chrome", R.UNIT, 29)))) {
-    figure501__1 = R.present([R.present(R.Decimal.of("20")), loc[912]] as const);
+  if (((figure5011 || (figure5011__2 || (figure5011__3 || (figure5011__4 || (figure5011__5 || (figure5011__6 || (figure5011__7 || (figure5011__8 || (figure5011__9 || (figure5011__10 || figure5011__11)))))))))) && R.eq(loc[912], operation, R.inj("Chrome", R.UNIT, 29)))) {
+    figure501__1 = R.present([R.present(R.Decimal.of("20")), loc[913]] as const);
   } else {
      figure501__1 = R.absent;
   }
   if (figure501__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[637]);
+      R.error("NoValue", loc[638]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26443,7 +26492,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[638]);
+      R.error("NoValue", loc[639]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26486,7 +26535,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[639]);
+      R.error("NoValue", loc[640]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26529,7 +26578,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[640]);
+      R.error("NoValue", loc[641]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26572,7 +26621,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[641]);
+      R.error("NoValue", loc[642]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26615,14 +26664,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[643]);
+      R.error("NoValue", loc[644]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure501__7 = arg[0];
     }
-    if (((figure501__2 || (figure501__3 || (figure501__4 || (figure501__5 || figure501__6)))) && (R.eq(loc[642], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure501__7 === BigInt(2021))))) {
-      figure501 = R.present([R.present(R.Decimal.of("20")), loc[644]] as const);
+    if (((figure501__2 || (figure501__3 || (figure501__4 || (figure501__5 || figure501__6)))) && (R.eq(loc[643], operation, R.inj("IncinerationAutre", R.UNIT, 13)) && (figure501__7 === BigInt(2021))))) {
+      figure501 = R.present([R.present(R.Decimal.of("20")), loc[645]] as const);
     } else {
        figure501 = R.absent;
     }
@@ -26633,7 +26682,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure501.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[437]);
+      R.error("NoValue", loc[438]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26676,7 +26725,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[438]);
+      R.error("NoValue", loc[439]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26719,7 +26768,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[439]);
+      R.error("NoValue", loc[440]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26762,7 +26811,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[440]);
+      R.error("NoValue", loc[441]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26805,7 +26854,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[441]);
+      R.error("NoValue", loc[442]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26848,14 +26897,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure501__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[443]);
+      R.error("NoValue", loc[444]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure501__7 = arg[0];
     }
-    if (((figure501__2 || (figure501__3 || (figure501__4 || (figure501__5 || figure501__6)))) && (R.eq(loc[442], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure501__7 === BigInt(2024))))) {
-      figure50__1 = R.present([R.present(R.Decimal.of("20")), loc[444]] as const);
+    if (((figure501__2 || (figure501__3 || (figure501__4 || (figure501__5 || figure501__6)))) && (R.eq(loc[443], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) && (figure501__7 === BigInt(2024))))) {
+      figure50__1 = R.present([R.present(R.Decimal.of("20")), loc[445]] as const);
     } else {
        figure50__1 = R.absent;
     }
@@ -26866,7 +26915,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure50__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[333]);
+      R.error("NoValue", loc[334]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26909,7 +26958,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[334]);
+      R.error("NoValue", loc[335]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26952,7 +27001,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[335]);
+      R.error("NoValue", loc[336]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -26995,7 +27044,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[336]);
+      R.error("NoValue", loc[337]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27038,7 +27087,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[337]);
+      R.error("NoValue", loc[338]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27081,14 +27130,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[339]);
+      R.error("NoValue", loc[340]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure50__7 = arg[0];
     }
-    if (((figure50__2 || (figure50__3 || (figure50__4 || (figure50__5 || figure50__6)))) && (R.eq(loc[338], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure50__7 === BigInt(2023))))) {
-      figure50 = R.present([R.present(R.Decimal.of("20")), loc[340]] as const);
+    if (((figure50__2 || (figure50__3 || (figure50__4 || (figure50__5 || figure50__6)))) && (R.eq(loc[339], operation, R.inj("IncinerationNox", R.UNIT, 6)) && (figure50__7 === BigInt(2023))))) {
+      figure50 = R.present([R.present(R.Decimal.of("20")), loc[341]] as const);
     } else {
        figure50 = R.absent;
     }
@@ -27099,7 +27148,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure50.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[285]);
+      R.error("NoValue", loc[286]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27142,7 +27191,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[286]);
+      R.error("NoValue", loc[287]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27185,7 +27234,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[287]);
+      R.error("NoValue", loc[288]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27228,7 +27277,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[288]);
+      R.error("NoValue", loc[289]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27271,7 +27320,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[289]);
+      R.error("NoValue", loc[290]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -27314,14 +27363,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure50__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[291]);
+      R.error("NoValue", loc[292]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure50__7 = arg[0];
     }
-    if (((figure50__2 || (figure50__3 || (figure50__4 || (figure50__5 || figure50__6)))) && (R.eq(loc[290], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure50__7 === BigInt(2023))))) {
-      figure__50 = R.present([R.present(R.Decimal.of("20")), loc[292]] as const);
+    if (((figure50__2 || (figure50__3 || (figure50__4 || (figure50__5 || figure50__6)))) && (R.eq(loc[291], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) && (figure50__7 === BigInt(2023))))) {
+      figure__50 = R.present([R.present(R.Decimal.of("20")), loc[293]] as const);
     } else {
        figure__50 = R.absent;
     }
@@ -27331,7 +27380,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__50 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[926]);
+    R.error("NoValue", loc[927]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27374,7 +27423,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[927]);
+    R.error("NoValue", loc[928]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27417,7 +27466,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[928]);
+    R.error("NoValue", loc[929]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27460,7 +27509,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[929]);
+    R.error("NoValue", loc[930]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27503,7 +27552,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[930]);
+    R.error("NoValue", loc[931]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27546,7 +27595,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[931]);
+    R.error("NoValue", loc[932]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27589,7 +27638,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[932]);
+    R.error("NoValue", loc[933]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27632,7 +27681,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[933]);
+    R.error("NoValue", loc[934]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27675,7 +27724,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[934]);
+    R.error("NoValue", loc[935]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27718,7 +27767,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[935]);
+    R.error("NoValue", loc[936]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27761,7 +27810,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure51__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[936]);
+    R.error("NoValue", loc[937]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27803,13 +27852,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure5111.tag === "Douanes266nonies2026_03_01") {
     figure51__11 = true;
   }
-  if (((figure51 || (figure51__2 || (figure51__3 || (figure51__4 || (figure51__5 || (figure51__6 || (figure51__7 || (figure51__8 || (figure51__9 || (figure51__10 || figure51__11)))))))))) && R.eq(loc[937], operation, R.inj("Nickel", R.UNIT, 31)))) {
-    figure__51 = R.present([R.present(R.Decimal.of("100")), loc[938]] as const);
+  if (((figure51 || (figure51__2 || (figure51__3 || (figure51__4 || (figure51__5 || (figure51__6 || (figure51__7 || (figure51__8 || (figure51__9 || (figure51__10 || figure51__11)))))))))) && R.eq(loc[938], operation, R.inj("Nickel", R.UNIT, 31)))) {
+    figure__51 = R.present([R.present(R.Decimal.of("100")), loc[939]] as const);
   } else {
      figure__51 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[939]);
+    R.error("NoValue", loc[940]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27852,7 +27901,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[940]);
+    R.error("NoValue", loc[941]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27895,7 +27944,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[941]);
+    R.error("NoValue", loc[942]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27938,7 +27987,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[942]);
+    R.error("NoValue", loc[943]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -27981,7 +28030,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[943]);
+    R.error("NoValue", loc[944]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28024,7 +28073,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[944]);
+    R.error("NoValue", loc[945]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28067,7 +28116,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[945]);
+    R.error("NoValue", loc[946]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28110,7 +28159,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[946]);
+    R.error("NoValue", loc[947]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28153,7 +28202,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[947]);
+    R.error("NoValue", loc[948]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28196,7 +28245,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[948]);
+    R.error("NoValue", loc[949]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28239,7 +28288,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure521__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[949]);
+    R.error("NoValue", loc[950]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -28281,14 +28330,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure52111.tag === "Douanes266nonies2026_03_01") {
     figure521__11 = true;
   }
-  if (((figure521__1 || (figure521__2 || (figure521__3 || (figure521__4 || (figure521__5 || (figure521__6 || (figure521__7 || (figure521__8 || (figure521__9 || (figure521__10 || figure521__11)))))))))) && R.eq(loc[950], operation, R.inj("Cadmium", R.UNIT, 32)))) {
-    figure521 = R.present([R.present(R.Decimal.of("500")), loc[951]] as const);
+  if (((figure521__1 || (figure521__2 || (figure521__3 || (figure521__4 || (figure521__5 || (figure521__6 || (figure521__7 || (figure521__8 || (figure521__9 || (figure521__10 || figure521__11)))))))))) && R.eq(loc[951], operation, R.inj("Cadmium", R.UNIT, 32)))) {
+    figure521 = R.present([R.present(R.Decimal.of("500")), loc[952]] as const);
   } else {
      figure521 = R.absent;
   }
   if (figure521.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[822]);
+      R.error("NoValue", loc[823]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28331,7 +28380,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__12 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[823]);
+      R.error("NoValue", loc[824]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28374,7 +28423,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__13 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[824]);
+      R.error("NoValue", loc[825]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28417,7 +28466,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__14 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[825]);
+      R.error("NoValue", loc[826]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28460,7 +28509,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__15 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[826]);
+      R.error("NoValue", loc[827]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28503,7 +28552,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__16 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[827]);
+      R.error("NoValue", loc[828]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28546,7 +28595,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__17 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[828]);
+      R.error("NoValue", loc[829]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28589,7 +28638,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__18 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[829]);
+      R.error("NoValue", loc[830]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28632,7 +28681,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__19 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[830]);
+      R.error("NoValue", loc[831]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28675,7 +28724,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__20 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[831]);
+      R.error("NoValue", loc[832]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28718,7 +28767,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure521__21 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[832]);
+      R.error("NoValue", loc[833]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28760,8 +28809,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure52122.tag === "Douanes266nonies2026_03_01") {
       figure521__22 = true;
     }
-    if (((figure521__12 || (figure521__13 || (figure521__14 || (figure521__15 || (figure521__16 || (figure521__17 || (figure521__18 || (figure521__19 || (figure521__20 || (figure521__21 || figure521__22)))))))))) && R.eq(loc[833], operation, R.inj("Selenium", R.UNIT, 23)))) {
-      figure52__1 = R.present([R.present(R.Decimal.of("500")), loc[834]] as const);
+    if (((figure521__12 || (figure521__13 || (figure521__14 || (figure521__15 || (figure521__16 || (figure521__17 || (figure521__18 || (figure521__19 || (figure521__20 || (figure521__21 || figure521__22)))))))))) && R.eq(loc[834], operation, R.inj("Selenium", R.UNIT, 23)))) {
+      figure52__1 = R.present([R.present(R.Decimal.of("500")), loc[835]] as const);
     } else {
        figure52__1 = R.absent;
     }
@@ -28772,7 +28821,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure52__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[809]);
+      R.error("NoValue", loc[810]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28815,7 +28864,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[810]);
+      R.error("NoValue", loc[811]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28858,7 +28907,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[811]);
+      R.error("NoValue", loc[812]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28901,7 +28950,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[812]);
+      R.error("NoValue", loc[813]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28944,7 +28993,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[813]);
+      R.error("NoValue", loc[814]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -28987,7 +29036,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[814]);
+      R.error("NoValue", loc[815]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29030,7 +29079,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[815]);
+      R.error("NoValue", loc[816]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29073,7 +29122,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[816]);
+      R.error("NoValue", loc[817]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29116,7 +29165,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[817]);
+      R.error("NoValue", loc[818]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29159,7 +29208,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[818]);
+      R.error("NoValue", loc[819]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29202,7 +29251,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure52__11 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[819]);
+      R.error("NoValue", loc[820]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29244,8 +29293,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure5212__1.tag === "Douanes266nonies2026_03_01") {
       figure52__12 = true;
     }
-    if (((figure52__2 || (figure52__3 || (figure52__4 || (figure52__5 || (figure52__6 || (figure52__7 || (figure52__8 || (figure52__9 || (figure52__10 || (figure52__11 || figure52__12)))))))))) && R.eq(loc[820], operation, R.inj("Arsenic", R.UNIT, 22)))) {
-      figure__52 = R.present([R.present(R.Decimal.of("500")), loc[821]] as const);
+    if (((figure52__2 || (figure52__3 || (figure52__4 || (figure52__5 || (figure52__6 || (figure52__7 || (figure52__8 || (figure52__9 || (figure52__10 || (figure52__11 || figure52__12)))))))))) && R.eq(loc[821], operation, R.inj("Arsenic", R.UNIT, 22)))) {
+      figure__52 = R.present([R.present(R.Decimal.of("500")), loc[822]] as const);
     } else {
        figure__52 = R.absent;
     }
@@ -29255,7 +29304,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__52 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[952]);
+    R.error("NoValue", loc[953]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29298,7 +29347,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[953]);
+    R.error("NoValue", loc[954]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29341,7 +29390,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[954]);
+    R.error("NoValue", loc[955]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29384,7 +29433,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[955]);
+    R.error("NoValue", loc[956]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29427,7 +29476,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[956]);
+    R.error("NoValue", loc[957]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29470,7 +29519,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[957]);
+    R.error("NoValue", loc[958]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29513,7 +29562,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[958]);
+    R.error("NoValue", loc[959]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29556,7 +29605,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[959]);
+    R.error("NoValue", loc[960]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29599,7 +29648,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[960]);
+    R.error("NoValue", loc[961]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29642,7 +29691,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[961]);
+    R.error("NoValue", loc[962]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29685,7 +29734,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure53111__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[962]);
+    R.error("NoValue", loc[963]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -29727,14 +29776,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure5311111.tag === "Douanes266nonies2026_03_01") {
     figure53111__11 = true;
   }
-  if (((figure53111__1 || (figure53111__2 || (figure53111__3 || (figure53111__4 || (figure53111__5 || (figure53111__6 || (figure53111__7 || (figure53111__8 || (figure53111__9 || (figure53111__10 || figure53111__11)))))))))) && R.eq(loc[963], operation, R.inj("Vanadium", R.UNIT, 33)))) {
-    figure53111 = R.present([R.present(R.Decimal.of("5")), loc[964]] as const);
+  if (((figure53111__1 || (figure53111__2 || (figure53111__3 || (figure53111__4 || (figure53111__5 || (figure53111__6 || (figure53111__7 || (figure53111__8 || (figure53111__9 || (figure53111__10 || figure53111__11)))))))))) && R.eq(loc[964], operation, R.inj("Vanadium", R.UNIT, 33)))) {
+    figure53111 = R.present([R.present(R.Decimal.of("5")), loc[965]] as const);
   } else {
      figure53111 = R.absent;
   }
   if (figure53111.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[913]);
+      R.error("NoValue", loc[914]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29777,7 +29826,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__12 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[914]);
+      R.error("NoValue", loc[915]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29820,7 +29869,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__13 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[915]);
+      R.error("NoValue", loc[916]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29863,7 +29912,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__14 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[916]);
+      R.error("NoValue", loc[917]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29906,7 +29955,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__15 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[917]);
+      R.error("NoValue", loc[918]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29949,7 +29998,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__16 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[918]);
+      R.error("NoValue", loc[919]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -29992,7 +30041,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__17 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[919]);
+      R.error("NoValue", loc[920]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30035,7 +30084,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__18 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[920]);
+      R.error("NoValue", loc[921]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30078,7 +30127,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__19 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[921]);
+      R.error("NoValue", loc[922]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30121,7 +30170,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__20 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[922]);
+      R.error("NoValue", loc[923]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30164,7 +30213,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53111__21 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[923]);
+      R.error("NoValue", loc[924]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30206,8 +30255,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure5311122.tag === "Douanes266nonies2026_03_01") {
       figure53111__22 = true;
     }
-    if (((figure53111__12 || (figure53111__13 || (figure53111__14 || (figure53111__15 || (figure53111__16 || (figure53111__17 || (figure53111__18 || (figure53111__19 || (figure53111__20 || (figure53111__21 || figure53111__22)))))))))) && R.eq(loc[924], operation, R.inj("Cuivre", R.UNIT, 30)))) {
-      figure5311__1 = R.present([R.present(R.Decimal.of("5")), loc[925]] as const);
+    if (((figure53111__12 || (figure53111__13 || (figure53111__14 || (figure53111__15 || (figure53111__16 || (figure53111__17 || (figure53111__18 || (figure53111__19 || (figure53111__20 || (figure53111__21 || figure53111__22)))))))))) && R.eq(loc[925], operation, R.inj("Cuivre", R.UNIT, 30)))) {
+      figure5311__1 = R.present([R.present(R.Decimal.of("5")), loc[926]] as const);
     } else {
        figure5311__1 = R.absent;
     }
@@ -30218,7 +30267,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure5311__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[887]);
+      R.error("NoValue", loc[888]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30261,7 +30310,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[888]);
+      R.error("NoValue", loc[889]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30304,7 +30353,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[889]);
+      R.error("NoValue", loc[890]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30347,7 +30396,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[890]);
+      R.error("NoValue", loc[891]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30390,7 +30439,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[891]);
+      R.error("NoValue", loc[892]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30433,7 +30482,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[892]);
+      R.error("NoValue", loc[893]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30476,7 +30525,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[893]);
+      R.error("NoValue", loc[894]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30519,7 +30568,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[894]);
+      R.error("NoValue", loc[895]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30562,7 +30611,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[895]);
+      R.error("NoValue", loc[896]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30605,7 +30654,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[896]);
+      R.error("NoValue", loc[897]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30648,7 +30697,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__11 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[897]);
+      R.error("NoValue", loc[898]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30690,8 +30739,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure531112__1.tag === "Douanes266nonies2026_03_01") {
       figure5311__12 = true;
     }
-    if (((figure5311__2 || (figure5311__3 || (figure5311__4 || (figure5311__5 || (figure5311__6 || (figure5311__7 || (figure5311__8 || (figure5311__9 || (figure5311__10 || (figure5311__11 || figure5311__12)))))))))) && R.eq(loc[898], operation, R.inj("Zinc", R.UNIT, 28)))) {
-      figure5311 = R.present([R.present(R.Decimal.of("5")), loc[899]] as const);
+    if (((figure5311__2 || (figure5311__3 || (figure5311__4 || (figure5311__5 || (figure5311__6 || (figure5311__7 || (figure5311__8 || (figure5311__9 || (figure5311__10 || (figure5311__11 || figure5311__12)))))))))) && R.eq(loc[899], operation, R.inj("Zinc", R.UNIT, 28)))) {
+      figure5311 = R.present([R.present(R.Decimal.of("5")), loc[900]] as const);
     } else {
        figure5311 = R.absent;
     }
@@ -30702,7 +30751,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure5311.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[848]);
+      R.error("NoValue", loc[849]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30745,7 +30794,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[849]);
+      R.error("NoValue", loc[850]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30788,7 +30837,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[850]);
+      R.error("NoValue", loc[851]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30831,7 +30880,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[851]);
+      R.error("NoValue", loc[852]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30874,7 +30923,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[852]);
+      R.error("NoValue", loc[853]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30917,7 +30966,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__6 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[853]);
+      R.error("NoValue", loc[854]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -30960,7 +31009,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__7 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[854]);
+      R.error("NoValue", loc[855]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31003,7 +31052,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__8 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[855]);
+      R.error("NoValue", loc[856]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31046,7 +31095,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__9 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[856]);
+      R.error("NoValue", loc[857]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31089,7 +31138,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__10 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[857]);
+      R.error("NoValue", loc[858]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31132,7 +31181,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure5311__11 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[858]);
+      R.error("NoValue", loc[859]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31174,8 +31223,8 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     else if (figure531112__1.tag === "Douanes266nonies2026_03_01") {
       figure5311__12 = true;
     }
-    if (((figure5311__2 || (figure5311__3 || (figure5311__4 || (figure5311__5 || (figure5311__6 || (figure5311__7 || (figure5311__8 || (figure5311__9 || (figure5311__10 || (figure5311__11 || figure5311__12)))))))))) && R.eq(loc[859], operation, R.inj("Benzene", R.UNIT, 25)))) {
-      figure531__1 = R.present([R.present(R.Decimal.of("5")), loc[860]] as const);
+    if (((figure5311__2 || (figure5311__3 || (figure5311__4 || (figure5311__5 || (figure5311__6 || (figure5311__7 || (figure5311__8 || (figure5311__9 || (figure5311__10 || (figure5311__11 || figure5311__12)))))))))) && R.eq(loc[860], operation, R.inj("Benzene", R.UNIT, 25)))) {
+      figure531__1 = R.present([R.present(R.Decimal.of("5")), loc[861]] as const);
     } else {
        figure531__1 = R.absent;
     }
@@ -31186,7 +31235,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure531__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[501]);
+      R.error("NoValue", loc[502]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31229,7 +31278,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[502]);
+      R.error("NoValue", loc[503]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31272,7 +31321,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[503]);
+      R.error("NoValue", loc[504]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31315,7 +31364,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[504]);
+      R.error("NoValue", loc[505]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31358,7 +31407,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[505]);
+      R.error("NoValue", loc[506]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31401,14 +31450,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[507]);
+      R.error("NoValue", loc[508]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure531__7 = arg[0];
     }
-    if (((figure531__2 || (figure531__3 || (figure531__4 || (figure531__5 || figure531__6)))) && (R.eq(loc[506], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure531__7 === BigInt(2020))))) {
-      figure531 = R.present([R.present(R.Decimal.of("5")), loc[508]] as const);
+    if (((figure531__2 || (figure531__3 || (figure531__4 || (figure531__5 || figure531__6)))) && (R.eq(loc[507], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure531__7 === BigInt(2020))))) {
+      figure531 = R.present([R.present(R.Decimal.of("5")), loc[509]] as const);
     } else {
        figure531 = R.absent;
     }
@@ -31419,7 +31468,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure531.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[493]);
+      R.error("NoValue", loc[494]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31462,7 +31511,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__2 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[494]);
+      R.error("NoValue", loc[495]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31505,7 +31554,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__3 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[495]);
+      R.error("NoValue", loc[496]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31548,7 +31597,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__4 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[496]);
+      R.error("NoValue", loc[497]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31591,7 +31640,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__5 = false;
     }
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[497]);
+      R.error("NoValue", loc[498]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31634,14 +31683,14 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure531__6 = false;
     }
     if (annee.tag === "Absent") {
-      R.error("NoValue", loc[499]);
+      R.error("NoValue", loc[500]);
     }
     else if (annee.tag === "Present") {
       arg = annee.value;
       figure531__7 = arg[0];
     }
-    if (((figure531__2 || (figure531__3 || (figure531__4 || (figure531__5 || figure531__6)))) && (R.eq(loc[498], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure531__7 === BigInt(2019))))) {
-      figure53__1 = R.present([R.present(R.Decimal.of("5")), loc[500]] as const);
+    if (((figure531__2 || (figure531__3 || (figure531__4 || (figure531__5 || figure531__6)))) && (R.eq(loc[499], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) && (figure531__7 === BigInt(2019))))) {
+      figure53__1 = R.present([R.present(R.Decimal.of("5")), loc[501]] as const);
     } else {
        figure53__1 = R.absent;
     }
@@ -31652,7 +31701,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (figure53__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[52]);
+      R.error("NoValue", loc[53]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -31662,7 +31711,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53__2 = false;
     }
     else if (figure532.tag === "Douanes266nonies2018_01_01") {
-      figure53__2 = R.eq(loc[53], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10));
+      figure53__2 = R.eq(loc[54], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10));
     }
     else if (figure532.tag === "Douanes266nonies2019_01_01") {
       figure53__2 = false;
@@ -31695,7 +31744,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       figure53__2 = false;
     }
     if (figure53__2) {
-      figure__53 = R.present([R.present(R.Decimal.of("5")), loc[54]] as const);
+      figure__53 = R.present([R.present(R.Decimal.of("5")), loc[55]] as const);
     } else {
        figure__53 = R.absent;
     }
@@ -31705,7 +31754,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure__53 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[965]);
+    R.error("NoValue", loc[966]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -31748,7 +31797,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure54__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[966]);
+    R.error("NoValue", loc[967]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -31791,7 +31840,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure54__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[967]);
+    R.error("NoValue", loc[968]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -31833,13 +31882,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure543.tag === "Douanes266nonies2026_03_01") {
     figure54__3 = false;
   }
-  if (((figure54__1 || (figure54__2 || figure54__3)) && R.eq(loc[968], operation, R.inj("Lubrifiants", R.UNIT, 34)))) {
-    figure__54 = R.present([R.present(R.Decimal.of("2201/50")), loc[969]] as const);
+  if (((figure54__1 || (figure54__2 || figure54__3)) && R.eq(loc[969], operation, R.inj("Lubrifiants", R.UNIT, 34)))) {
+    figure__54 = R.present([R.present(R.Decimal.of("2201/50")), loc[970]] as const);
   } else {
      figure__54 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[970]);
+    R.error("NoValue", loc[971]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -31882,7 +31931,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[971]);
+    R.error("NoValue", loc[972]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -31925,7 +31974,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[972]);
+    R.error("NoValue", loc[973]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -31968,7 +32017,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[973]);
+    R.error("NoValue", loc[974]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32011,7 +32060,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[974]);
+    R.error("NoValue", loc[975]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32054,7 +32103,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[975]);
+    R.error("NoValue", loc[976]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32097,7 +32146,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[976]);
+    R.error("NoValue", loc[977]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32140,7 +32189,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[977]);
+    R.error("NoValue", loc[978]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32183,7 +32232,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[978]);
+    R.error("NoValue", loc[979]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32226,7 +32275,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[979]);
+    R.error("NoValue", loc[980]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32269,7 +32318,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure55__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[980]);
+    R.error("NoValue", loc[981]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32311,13 +32360,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure5511.tag === "Douanes266nonies2026_03_01") {
     figure55__11 = true;
   }
-  if (((figure55__1 || (figure55__2 || (figure55__3 || (figure55__4 || (figure55__5 || (figure55__6 || (figure55__7 || (figure55__8 || (figure55__9 || (figure55__10 || figure55__11)))))))))) && R.eq(loc[981], operation, R.inj("LessivesMoinsDe5", R.UNIT, 35)))) {
-    figure__55 = R.present([R.present(R.Decimal.of("3951/100")), loc[982]] as const);
+  if (((figure55__1 || (figure55__2 || (figure55__3 || (figure55__4 || (figure55__5 || (figure55__6 || (figure55__7 || (figure55__8 || (figure55__9 || (figure55__10 || figure55__11)))))))))) && R.eq(loc[982], operation, R.inj("LessivesMoinsDe5", R.UNIT, 35)))) {
+    figure__55 = R.present([R.present(R.Decimal.of("3951/100")), loc[983]] as const);
   } else {
      figure__55 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[983]);
+    R.error("NoValue", loc[984]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32360,7 +32409,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[984]);
+    R.error("NoValue", loc[985]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32403,7 +32452,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[985]);
+    R.error("NoValue", loc[986]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32446,7 +32495,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[986]);
+    R.error("NoValue", loc[987]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32489,7 +32538,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[987]);
+    R.error("NoValue", loc[988]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32532,7 +32581,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[988]);
+    R.error("NoValue", loc[989]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32575,7 +32624,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[989]);
+    R.error("NoValue", loc[990]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32618,7 +32667,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[990]);
+    R.error("NoValue", loc[991]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32661,7 +32710,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[991]);
+    R.error("NoValue", loc[992]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32704,7 +32753,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[992]);
+    R.error("NoValue", loc[993]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32747,7 +32796,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure56__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[993]);
+    R.error("NoValue", loc[994]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32789,13 +32838,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure5611.tag === "Douanes266nonies2026_03_01") {
     figure56__11 = true;
   }
-  if (((figure56 || (figure56__2 || (figure56__3 || (figure56__4 || (figure56__5 || (figure56__6 || (figure56__7 || (figure56__8 || (figure56__9 || (figure56__10 || figure56__11)))))))))) && R.eq(loc[994], operation, R.inj("LessivesDe5A30", R.UNIT, 36)))) {
-    figure__56 = R.present([R.present(R.Decimal.of("17019/100")), loc[995]] as const);
+  if (((figure56 || (figure56__2 || (figure56__3 || (figure56__4 || (figure56__5 || (figure56__6 || (figure56__7 || (figure56__8 || (figure56__9 || (figure56__10 || figure56__11)))))))))) && R.eq(loc[995], operation, R.inj("LessivesDe5A30", R.UNIT, 36)))) {
+    figure__56 = R.present([R.present(R.Decimal.of("17019/100")), loc[996]] as const);
   } else {
      figure__56 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[996]);
+    R.error("NoValue", loc[997]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32838,7 +32887,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[997]);
+    R.error("NoValue", loc[998]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32881,7 +32930,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[998]);
+    R.error("NoValue", loc[999]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32924,7 +32973,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[999]);
+    R.error("NoValue", loc[1000]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -32967,7 +33016,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1000]);
+    R.error("NoValue", loc[1001]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33010,7 +33059,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1001]);
+    R.error("NoValue", loc[1002]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33053,7 +33102,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1002]);
+    R.error("NoValue", loc[1003]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33096,7 +33145,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1003]);
+    R.error("NoValue", loc[1004]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33139,7 +33188,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1004]);
+    R.error("NoValue", loc[1005]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33182,7 +33231,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1005]);
+    R.error("NoValue", loc[1006]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33225,7 +33274,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure57__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1006]);
+    R.error("NoValue", loc[1007]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33267,13 +33316,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure5711.tag === "Douanes266nonies2026_03_01") {
     figure57__11 = true;
   }
-  if (((figure57 || (figure57__2 || (figure57__3 || (figure57__4 || (figure57__5 || (figure57__6 || (figure57__7 || (figure57__8 || (figure57__9 || (figure57__10 || figure57__11)))))))))) && R.eq(loc[1007], operation, R.inj("LessivesPlusDe30", R.UNIT, 37)))) {
-    figure__57 = R.present([R.present(R.Decimal.of("5673/20")), loc[1008]] as const);
+  if (((figure57 || (figure57__2 || (figure57__3 || (figure57__4 || (figure57__5 || (figure57__6 || (figure57__7 || (figure57__8 || (figure57__9 || (figure57__10 || figure57__11)))))))))) && R.eq(loc[1008], operation, R.inj("LessivesPlusDe30", R.UNIT, 37)))) {
+    figure__57 = R.present([R.present(R.Decimal.of("5673/20")), loc[1009]] as const);
   } else {
      figure__57 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1009]);
+    R.error("NoValue", loc[1010]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33316,7 +33365,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1010]);
+    R.error("NoValue", loc[1011]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33359,7 +33408,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1011]);
+    R.error("NoValue", loc[1012]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33402,7 +33451,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1012]);
+    R.error("NoValue", loc[1013]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33445,7 +33494,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1013]);
+    R.error("NoValue", loc[1014]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33488,7 +33537,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1014]);
+    R.error("NoValue", loc[1015]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33531,7 +33580,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1015]);
+    R.error("NoValue", loc[1016]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33574,7 +33623,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1016]);
+    R.error("NoValue", loc[1017]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33617,7 +33666,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1017]);
+    R.error("NoValue", loc[1018]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33660,7 +33709,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1018]);
+    R.error("NoValue", loc[1019]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33703,7 +33752,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     figure58__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1019]);
+    R.error("NoValue", loc[1020]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33745,21 +33794,21 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (figure5811.tag === "Douanes266nonies2026_03_01") {
     figure58__11 = true;
   }
-  if (((figure58 || (figure58__2 || (figure58__3 || (figure58__4 || (figure58__5 || (figure58__6 || (figure58__7 || (figure58__8 || (figure58__9 || (figure58__10 || figure58__11)))))))))) && R.eq(loc[1020], operation, R.inj("MateriauxExtraction", R.UNIT, 38)))) {
-    figure__58 = R.present([R.present(R.Decimal.of("1/5")), loc[1021]] as const);
+  if (((figure58 || (figure58__2 || (figure58__3 || (figure58__4 || (figure58__5 || (figure58__6 || (figure58__7 || (figure58__8 || (figure58__9 || (figure58__10 || figure58__11)))))))))) && R.eq(loc[1021], operation, R.inj("MateriauxExtraction", R.UNIT, 38)))) {
+    figure__58 = R.present([R.present(R.Decimal.of("1/5")), loc[1022]] as const);
   } else {
      figure__58 = R.absent;
   }
   figure__59 = R.handleExceptions([figure__1, figure__2, figure__3, figure__4, figure__5, figure__6, figure__7, figure__8, figure__9, figure__10, figure__11, figure__12, figure__13, figure__14, figure__15, figure__16, figure__17, figure__18, figure__19, figure__20, figure__21, figure__22, figure__23, figure__24, figure__25, figure__26, figure__27, figure__28, figure__29, figure__30, figure__31, figure__32, figure__33, figure__34, figure__35, figure__36, figure__37, figure__38, figure__39, figure__40, figure__41, figure__42, figure__43, figure__44, figure__45, figure__46, figure__47, figure__48, figure__49, figure__50, figure__51, figure__52, figure__53, figure__54, figure__55, figure__56, figure__57, figure__58]);
   if (figure__59.tag === "Absent") {
-    figure = R.present([R.absent, loc[21]] as const);
+    figure = R.present([R.absent, loc[22]] as const);
   }
   else if (figure__59.tag === "Present") {
     x = figure__59.value;
     figure = R.present(x);
   }
   if (figure.tag === "Absent") {
-    R.error("NoValue", loc[1023]);
+    R.error("NoValue", loc[1024]);
   }
   else if (figure.tag === "Present") {
     arg = figure.value;
@@ -33772,7 +33821,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     f = prevu1.value;
     prevu__1 = true;
   }
-  prevu__2 = R.present([prevu__1, loc[1022]] as const);
+  prevu__2 = R.present([prevu__1, loc[1023]] as const);
   if (prevu__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -33781,7 +33830,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     prevu = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1027]);
+    R.error("NoValue", loc[1028]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33791,7 +33840,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__1 = false;
   }
   else if (tarifDonne1.tag === "Douanes266nonies2018_01_01") {
-    tarifDonne__1 = (R.eq(loc[1028], operation, R.inj("StockageIso14001", R.UNIT, 0)) || (R.eq(loc[1029], operation, R.inj("StockageBiogaz", R.UNIT, 1)) || (R.eq(loc[1030], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) || (R.eq(loc[1031], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) || R.eq(loc[1032], operation, R.inj("StockageAutre", R.UNIT, 4))))));
+    tarifDonne__1 = (R.eq(loc[1029], operation, R.inj("StockageIso14001", R.UNIT, 0)) || (R.eq(loc[1030], operation, R.inj("StockageBiogaz", R.UNIT, 1)) || (R.eq(loc[1031], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) || (R.eq(loc[1032], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) || R.eq(loc[1033], operation, R.inj("StockageAutre", R.UNIT, 4))))));
   }
   else if (tarifDonne1.tag === "Douanes266nonies2019_01_01") {
     tarifDonne__1 = false;
@@ -33824,7 +33873,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1033]);
+    R.error("NoValue", loc[1034]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33867,7 +33916,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1034]);
+    R.error("NoValue", loc[1035]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33910,7 +33959,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1035]);
+    R.error("NoValue", loc[1036]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33953,7 +34002,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1036]);
+    R.error("NoValue", loc[1037]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -33996,7 +34045,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1037]);
+    R.error("NoValue", loc[1038]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34039,7 +34088,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1038]);
+    R.error("NoValue", loc[1039]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34082,7 +34131,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1039]);
+    R.error("NoValue", loc[1040]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34125,7 +34174,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1040]);
+    R.error("NoValue", loc[1041]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34167,7 +34216,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (tarifDonne9.tag === "Douanes266nonies2026_03_01") {
     tarifDonne__9 = false;
   }
-  tarifDonne__10 = R.present([(prevu && (tarifDonne__1 || ((tarifDonne__2 || (tarifDonne__3 || (tarifDonne__4 || (tarifDonne__5 || (tarifDonne__6 || (tarifDonne__7 || (tarifDonne__8 || tarifDonne__9))))))) && (R.eq(loc[1041], operation, R.inj("StockageBiogaz", R.UNIT, 1)) || (R.eq(loc[1042], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) || (R.eq(loc[1043], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) || (R.eq(loc[1044], operation, R.inj("StockageAutre", R.UNIT, 4)) || (R.eq(loc[1045], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) || (R.eq(loc[1046], operation, R.inj("IncinerationNox", R.UNIT, 6)) || (R.eq(loc[1047], operation, R.inj("IncinerationRendement", R.UNIT, 7)) || (R.eq(loc[1048], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) || (R.eq(loc[1049], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) || (R.eq(loc[1050], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) || (R.eq(loc[1051], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) || (R.eq(loc[1052], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) || R.eq(loc[1053], operation, R.inj("IncinerationAutre", R.UNIT, 13))))))))))))))))), loc[1026]] as const);
+  tarifDonne__10 = R.present([(prevu && (tarifDonne__1 || ((tarifDonne__2 || (tarifDonne__3 || (tarifDonne__4 || (tarifDonne__5 || (tarifDonne__6 || (tarifDonne__7 || (tarifDonne__8 || tarifDonne__9))))))) && (R.eq(loc[1042], operation, R.inj("StockageBiogaz", R.UNIT, 1)) || (R.eq(loc[1043], operation, R.inj("StockageBioreacteur", R.UNIT, 2)) || (R.eq(loc[1044], operation, R.inj("StockageBiogazBioreacteur", R.UNIT, 3)) || (R.eq(loc[1045], operation, R.inj("StockageAutre", R.UNIT, 4)) || (R.eq(loc[1046], operation, R.inj("IncinerationIso50001", R.UNIT, 5)) || (R.eq(loc[1047], operation, R.inj("IncinerationNox", R.UNIT, 6)) || (R.eq(loc[1048], operation, R.inj("IncinerationRendement", R.UNIT, 7)) || (R.eq(loc[1049], operation, R.inj("IncinerationIso50001Nox", R.UNIT, 8)) || (R.eq(loc[1050], operation, R.inj("IncinerationIso50001Rendement", R.UNIT, 9)) || (R.eq(loc[1051], operation, R.inj("IncinerationNoxRendement", R.UNIT, 10)) || (R.eq(loc[1052], operation, R.inj("IncinerationIso50001NoxRendement", R.UNIT, 11)) || (R.eq(loc[1053], operation, R.inj("IncinerationTriPerformant", R.UNIT, 12)) || R.eq(loc[1054], operation, R.inj("IncinerationAutre", R.UNIT, 13))))))))))))))))), loc[1027]] as const);
   if (tarifDonne__10.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -34176,7 +34225,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne = arg[0];
   }
   if (figure.tag === "Absent") {
-    R.error("NoValue", loc[1025]);
+    R.error("NoValue", loc[1026]);
   }
   else if (figure.tag === "Present") {
     arg = figure.value;
@@ -34189,7 +34238,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     f = quotite1.value;
     quotite__1 = f;
   }
-  quotite__2 = R.present([quotite__1, loc[1024]] as const);
+  quotite__2 = R.present([quotite__1, loc[1025]] as const);
   if (quotite__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -34197,13 +34246,13 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     arg = quotite__2.value;
     quotite = arg[0];
   }
-  if ((R.eq(loc[1055], operation, R.inj("Arsenic", R.UNIT, 22)) || (R.eq(loc[1056], operation, R.inj("Selenium", R.UNIT, 23)) || (R.eq(loc[1057], operation, R.inj("Mercure", R.UNIT, 24)) || (R.eq(loc[1058], operation, R.inj("Benzene", R.UNIT, 25)) || (R.eq(loc[1059], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 26)) || (R.eq(loc[1060], operation, R.inj("Plomb", R.UNIT, 27)) || (R.eq(loc[1061], operation, R.inj("Zinc", R.UNIT, 28)) || (R.eq(loc[1062], operation, R.inj("Chrome", R.UNIT, 29)) || (R.eq(loc[1063], operation, R.inj("Cuivre", R.UNIT, 30)) || (R.eq(loc[1064], operation, R.inj("Nickel", R.UNIT, 31)) || (R.eq(loc[1065], operation, R.inj("Cadmium", R.UNIT, 32)) || R.eq(loc[1066], operation, R.inj("Vanadium", R.UNIT, 33)))))))))))))) {
-    unite1 = R.present([R.inj("Kilogramme", R.UNIT, 1), loc[1067]] as const);
+  if ((R.eq(loc[1056], operation, R.inj("Arsenic", R.UNIT, 22)) || (R.eq(loc[1057], operation, R.inj("Selenium", R.UNIT, 23)) || (R.eq(loc[1058], operation, R.inj("Mercure", R.UNIT, 24)) || (R.eq(loc[1059], operation, R.inj("Benzene", R.UNIT, 25)) || (R.eq(loc[1060], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 26)) || (R.eq(loc[1061], operation, R.inj("Plomb", R.UNIT, 27)) || (R.eq(loc[1062], operation, R.inj("Zinc", R.UNIT, 28)) || (R.eq(loc[1063], operation, R.inj("Chrome", R.UNIT, 29)) || (R.eq(loc[1064], operation, R.inj("Cuivre", R.UNIT, 30)) || (R.eq(loc[1065], operation, R.inj("Nickel", R.UNIT, 31)) || (R.eq(loc[1066], operation, R.inj("Cadmium", R.UNIT, 32)) || R.eq(loc[1067], operation, R.inj("Vanadium", R.UNIT, 33)))))))))))))) {
+    unite1 = R.present([R.inj("Kilogramme", R.UNIT, 1), loc[1068]] as const);
   } else {
      unite1 = R.absent;
   }
   if (unite1.tag === "Absent") {
-    unite__1 = R.present([R.inj("Tonne", R.UNIT, 0), loc[1054]] as const);
+    unite__1 = R.present([R.inj("Tonne", R.UNIT, 0), loc[1055]] as const);
   }
   else if (unite1.tag === "Present") {
     x = unite1.value;
@@ -34217,7 +34266,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     unite = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1069]);
+    R.error("NoValue", loc[1070]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34260,7 +34309,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1070]);
+    R.error("NoValue", loc[1071]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34303,7 +34352,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1071]);
+    R.error("NoValue", loc[1072]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34346,7 +34395,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1072]);
+    R.error("NoValue", loc[1073]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34389,7 +34438,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1073]);
+    R.error("NoValue", loc[1074]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34432,7 +34481,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1074]);
+    R.error("NoValue", loc[1075]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34475,7 +34524,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1075]);
+    R.error("NoValue", loc[1076]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34518,7 +34567,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1076]);
+    R.error("NoValue", loc[1077]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34561,7 +34610,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal1__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[1077]);
+    R.error("NoValue", loc[1078]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -34608,7 +34657,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   } else {
      montantMinimal__1 = BigInt(0);
   }
-  montantMinimal__2 = R.present([montantMinimal__1, loc[1068]] as const);
+  montantMinimal__2 = R.present([montantMinimal__1, loc[1069]] as const);
   if (montantMinimal__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -34617,6 +34666,2576 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     montantMinimal = arg[0];
   }
   return { prevu: prevu, tarifDonne: tarifDonne, quotite: quotite, unite: unite, montantMinimal: montantMinimal };
+}
+
+export function composantesDeLOperation(composantesDeLOperationIn: ComposantesDeLOperationIn): ComposantesDeLOperation {
+  let dateAppreciation!: R.CDate;
+  let operation!: Operation;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let composantes!: readonly (douanes266Sexies.Composante)[];
+  let composantes__1!: readonly (douanes266Sexies.Composante)[];
+  let composantes1!: boolean;
+  let composantes1__1!: Texte;
+  let arg!: any;
+  let composantes1__2!: boolean;
+  let composantes1__3!: boolean;
+  let composantes1__4!: boolean;
+  let composantes1__5!: boolean;
+  let composantes1__6!: boolean;
+  let composantes1__7!: boolean;
+  let composantes1__8!: boolean;
+  let composantes1__9!: boolean;
+  let composantes1__10!: boolean;
+  let composantes1__11!: boolean;
+  let composantes1__12!: boolean;
+  let composantes1__13!: boolean;
+  let composantes1__14!: boolean;
+  let composantes1__15!: boolean;
+  let composantes1__16!: boolean;
+  let composantes1__17!: boolean;
+  let composantes1__18!: boolean;
+  let composantes1__19!: boolean;
+  let composantes1__20!: boolean;
+  let composantes1__21!: boolean;
+  let composantes1__22!: boolean;
+  let composantes__2!: R.Option<readonly [readonly (douanes266Sexies.Composante)[], R.SourcePosition]>;
+  dateAppreciation = composantesDeLOperationIn.dateAppreciationIn;
+  operation = composantesDeLOperationIn.operationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[1079]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[1081]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    composantes1__1 = arg[0];
+  }
+  if (composantes1__1.tag === "AucunTexte") {
+    composantes1 = true;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2018_01_01") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2019_01_01") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2019_12_30") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2020_12_31") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2021_12_03") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2023_12_31") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2025_01_01") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2025_02_16") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2025_03_01") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2026_01_01") {
+    composantes1 = false;
+  }
+  else if (composantes1__1.tag === "Douanes266nonies2026_03_01") {
+    composantes1 = false;
+  }
+  if (composantes1) {
+    composantes__1 = [];
+  } else {
+     if (operation.tag === "StockageIso14001") {
+       composantes1__2 = true;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__2 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__2 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__3 = true;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__3 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__3 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__4 = true;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__4 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__4 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__5 = true;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__5 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__5 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__6 = true;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__6 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__6 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__7 = true;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__7 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__7 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__8 = true;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__8 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__8 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__9 = true;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__9 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__9 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__10 = true;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__10 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__10 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__11 = true;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__11 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__11 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__12 = true;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__12 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__12 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__13 = true;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__13 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__13 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__14 = true;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__14 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__14 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__15 = true;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__15 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__15 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__16 = true;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__16 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__16 = false;
+     }
+     if (operation.tag === "StockageIso14001") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "StockageBiogaz") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "StockageBioreacteur") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "StockageBiogazBioreacteur") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "StockageAutre") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationNox") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationRendement") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Nox") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001Rendement") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationNoxRendement") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationIso50001NoxRendement") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationTriPerformant") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "IncinerationAutre") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "DangereuxTraitementThermique") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "DangereuxStockage") {
+       composantes1__17 = true;
+     }
+     else if (operation.tag === "OxydesDeSoufre") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "AcideChlorhydrique") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "ProtoxydeDAzote") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "OxydesDAzote") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "ComposesOrganiquesVolatils") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Poussieres") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Arsenic") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Selenium") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Mercure") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Benzene") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Plomb") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Zinc") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Chrome") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Cuivre") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Nickel") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Cadmium") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Vanadium") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "Lubrifiants") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "LessivesMoinsDe5") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "LessivesDe5A30") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "LessivesPlusDe30") {
+       composantes1__17 = false;
+     }
+     else if (operation.tag === "MateriauxExtraction") {
+       composantes1__17 = false;
+     }
+     if ((composantes1__2 || (composantes1__3 || (composantes1__4 || (composantes1__5 || (composantes1__6 || (composantes1__7 || (composantes1__8 || (composantes1__9 || (composantes1__10 || (composantes1__11 || (composantes1__12 || (composantes1__13 || (composantes1__14 || (composantes1__15 || (composantes1__16 || composantes1__17)))))))))))))))) {
+       composantes__1 = [R.inj("ReceptionDechets", R.UNIT, 0), R.inj("TransfertDechets", R.UNIT, 1)];
+     } else {
+        if (operation.tag === "StockageIso14001") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "StockageBiogaz") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "StockageBioreacteur") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "StockageBiogazBioreacteur") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "StockageAutre") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationIso50001") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationNox") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationRendement") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationIso50001Nox") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationIso50001Rendement") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationNoxRendement") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationIso50001NoxRendement") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationTriPerformant") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "IncinerationAutre") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "DangereuxTraitementThermique") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "DangereuxStockage") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "OxydesDeSoufre") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "AcideChlorhydrique") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "ProtoxydeDAzote") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "OxydesDAzote") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "ComposesOrganiquesVolatils") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Poussieres") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Arsenic") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Selenium") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Mercure") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Benzene") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Plomb") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Zinc") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Chrome") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Cuivre") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Nickel") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Cadmium") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Vanadium") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "Lubrifiants") {
+          composantes1__18 = true;
+        }
+        else if (operation.tag === "LessivesMoinsDe5") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "LessivesDe5A30") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "LessivesPlusDe30") {
+          composantes1__18 = false;
+        }
+        else if (operation.tag === "MateriauxExtraction") {
+          composantes1__18 = false;
+        }
+        if (composantes1__18) {
+          composantes__1 = [R.inj("Lubrifiants", R.UNIT, 4)];
+        } else {
+           if (operation.tag === "StockageIso14001") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "StockageBiogaz") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "StockageBioreacteur") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "StockageBiogazBioreacteur") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "StockageAutre") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationNox") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationRendement") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001Nox") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001Rendement") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationNoxRendement") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001NoxRendement") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationTriPerformant") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "IncinerationAutre") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "DangereuxTraitementThermique") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "DangereuxStockage") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "OxydesDeSoufre") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "AcideChlorhydrique") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "ProtoxydeDAzote") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "OxydesDAzote") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "ComposesOrganiquesVolatils") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Poussieres") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Arsenic") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Selenium") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Mercure") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Benzene") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Plomb") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Zinc") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Chrome") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Cuivre") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Nickel") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Cadmium") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Vanadium") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "Lubrifiants") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "LessivesMoinsDe5") {
+             composantes1__19 = true;
+           }
+           else if (operation.tag === "LessivesDe5A30") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "LessivesPlusDe30") {
+             composantes1__19 = false;
+           }
+           else if (operation.tag === "MateriauxExtraction") {
+             composantes1__19 = false;
+           }
+           if (operation.tag === "StockageIso14001") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "StockageBiogaz") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "StockageBioreacteur") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "StockageBiogazBioreacteur") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "StockageAutre") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationNox") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationRendement") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001Nox") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001Rendement") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationNoxRendement") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001NoxRendement") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationTriPerformant") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "IncinerationAutre") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "DangereuxTraitementThermique") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "DangereuxStockage") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "OxydesDeSoufre") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "AcideChlorhydrique") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "ProtoxydeDAzote") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "OxydesDAzote") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "ComposesOrganiquesVolatils") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Poussieres") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Arsenic") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Selenium") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Mercure") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Benzene") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Plomb") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Zinc") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Chrome") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Cuivre") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Nickel") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Cadmium") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Vanadium") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "Lubrifiants") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "LessivesMoinsDe5") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "LessivesDe5A30") {
+             composantes1__20 = true;
+           }
+           else if (operation.tag === "LessivesPlusDe30") {
+             composantes1__20 = false;
+           }
+           else if (operation.tag === "MateriauxExtraction") {
+             composantes1__20 = false;
+           }
+           if (operation.tag === "StockageIso14001") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "StockageBiogaz") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "StockageBioreacteur") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "StockageBiogazBioreacteur") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "StockageAutre") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationNox") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationRendement") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001Nox") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001Rendement") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationNoxRendement") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationIso50001NoxRendement") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationTriPerformant") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "IncinerationAutre") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "DangereuxTraitementThermique") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "DangereuxStockage") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "OxydesDeSoufre") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "AcideChlorhydrique") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "ProtoxydeDAzote") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "OxydesDAzote") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "ComposesOrganiquesVolatils") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Poussieres") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Arsenic") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Selenium") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Mercure") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Benzene") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Plomb") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Zinc") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Chrome") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Cuivre") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Nickel") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Cadmium") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Vanadium") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "Lubrifiants") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "LessivesMoinsDe5") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "LessivesDe5A30") {
+             composantes1__21 = false;
+           }
+           else if (operation.tag === "LessivesPlusDe30") {
+             composantes1__21 = true;
+           }
+           else if (operation.tag === "MateriauxExtraction") {
+             composantes1__21 = false;
+           }
+           if ((composantes1__19 || (composantes1__20 || composantes1__21))) {
+             composantes__1 = [R.inj("Lessives", R.UNIT, 5)];
+           } else {
+              if (operation.tag === "StockageIso14001") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "StockageBiogaz") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "StockageBioreacteur") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "StockageBiogazBioreacteur") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "StockageAutre") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationIso50001") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationNox") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationRendement") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationIso50001Nox") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationIso50001Rendement") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationNoxRendement") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationIso50001NoxRendement") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationTriPerformant") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "IncinerationAutre") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "DangereuxTraitementThermique") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "DangereuxStockage") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "OxydesDeSoufre") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "AcideChlorhydrique") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "ProtoxydeDAzote") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "OxydesDAzote") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "ComposesOrganiquesVolatils") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Poussieres") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Arsenic") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Selenium") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Mercure") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Benzene") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Plomb") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Zinc") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Chrome") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Cuivre") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Nickel") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Cadmium") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Vanadium") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "Lubrifiants") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "LessivesMoinsDe5") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "LessivesDe5A30") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "LessivesPlusDe30") {
+                composantes1__22 = false;
+              }
+              else if (operation.tag === "MateriauxExtraction") {
+                composantes1__22 = true;
+              }
+              if (composantes1__22) {
+                composantes__1 = [R.inj("MateriauxExtraction", R.UNIT, 6)];
+              } else {
+                 composantes__1 = [R.inj("Emissions", R.UNIT, 3)];
+              }
+           }
+        }
+     }
+  }
+  composantes__2 = R.present([composantes__1, loc[1080]] as const);
+  if (composantes__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (composantes__2.tag === "Present") {
+    arg = composantes__2.value;
+    composantes = arg[0];
+  }
+  return { composantes: composantes };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -34628,9 +37247,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2017, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[1079]] as const);
+  texte__1 = R.present([result1.texte, loc[1083]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[1078]);
+    R.error("NoValue", loc[1082]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -34674,7 +37293,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[1080]);
+    R.error("AssertionFailed", loc[1084]);
   }
   return { texte: texte };
 }
@@ -34748,9 +37367,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   let testTarifs__1!: boolean;
   result = tarifTgap({ dateAppreciationIn: R.date(2018, 6, 15), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
   result1 = { prevu: result.prevu, tarifDonne: result.tarifDonne, quotite: result.quotite, unite: result.unite, montantMinimal: result.montantMinimal };
-  s2018__1 = R.present([result1, loc[1097]] as const);
+  s2018__1 = R.present([result1, loc[1101]] as const);
   if (s2018__1.tag === "Absent") {
-    R.error("NoValue", loc[1081]);
+    R.error("NoValue", loc[1085]);
   }
   else if (s2018__1.tag === "Present") {
     arg = s2018__1.value;
@@ -34758,9 +37377,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__1 = tarifTgap({ dateAppreciationIn: R.date(2018, 6, 15), operationIn: R.inj("IncinerationAutre", R.UNIT, 13) });
   result1__1 = { prevu: result__1.prevu, tarifDonne: result__1.tarifDonne, quotite: result__1.quotite, unite: result__1.unite, montantMinimal: result__1.montantMinimal };
-  i2018__1 = R.present([result1__1, loc[1100]] as const);
+  i2018__1 = R.present([result1__1, loc[1104]] as const);
   if (i2018__1.tag === "Absent") {
-    R.error("NoValue", loc[1082]);
+    R.error("NoValue", loc[1086]);
   }
   else if (i2018__1.tag === "Present") {
     arg = i2018__1.value;
@@ -34768,9 +37387,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__2 = tarifTgap({ dateAppreciationIn: R.date(2019, 1, 1), operationIn: R.inj("StockageBiogaz", R.UNIT, 1) });
   result1__2 = { prevu: result__2.prevu, tarifDonne: result__2.tarifDonne, quotite: result__2.quotite, unite: result__2.unite, montantMinimal: result__2.montantMinimal };
-  s2019__1 = R.present([result1__2, loc[1102]] as const);
+  s2019__1 = R.present([result1__2, loc[1106]] as const);
   if (s2019__1.tag === "Absent") {
-    R.error("NoValue", loc[1083]);
+    R.error("NoValue", loc[1087]);
   }
   else if (s2019__1.tag === "Present") {
     arg = s2019__1.value;
@@ -34778,9 +37397,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__3 = tarifTgap({ dateAppreciationIn: R.date(2024, 12, 31), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
   result1__3 = { prevu: result__3.prevu, tarifDonne: result__3.tarifDonne, quotite: result__3.quotite, unite: result__3.unite, montantMinimal: result__3.montantMinimal };
-  s2024__1 = R.present([result1__3, loc[1104]] as const);
+  s2024__1 = R.present([result1__3, loc[1108]] as const);
   if (s2024__1.tag === "Absent") {
-    R.error("NoValue", loc[1084]);
+    R.error("NoValue", loc[1088]);
   }
   else if (s2024__1.tag === "Present") {
     arg = s2024__1.value;
@@ -34788,9 +37407,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__4 = tarifTgap({ dateAppreciationIn: R.date(2020, 12, 30), operationIn: R.inj("IncinerationTriPerformant", R.UNIT, 12) });
   result1__4 = { prevu: result__4.prevu, tarifDonne: result__4.tarifDonne, quotite: result__4.quotite, unite: result__4.unite, montantMinimal: result__4.montantMinimal };
-  h2020__1 = R.present([result1__4, loc[1106]] as const);
+  h2020__1 = R.present([result1__4, loc[1110]] as const);
   if (h2020__1.tag === "Absent") {
-    R.error("NoValue", loc[1085]);
+    R.error("NoValue", loc[1089]);
   }
   else if (h2020__1.tag === "Present") {
     arg = h2020__1.value;
@@ -34798,9 +37417,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__5 = tarifTgap({ dateAppreciationIn: R.date(2021, 1, 1), operationIn: R.inj("IncinerationTriPerformant", R.UNIT, 12) });
   result1__5 = { prevu: result__5.prevu, tarifDonne: result__5.tarifDonne, quotite: result__5.quotite, unite: result__5.unite, montantMinimal: result__5.montantMinimal };
-  h2021__1 = R.present([result1__5, loc[1108]] as const);
+  h2021__1 = R.present([result1__5, loc[1112]] as const);
   if (h2021__1.tag === "Absent") {
-    R.error("NoValue", loc[1086]);
+    R.error("NoValue", loc[1090]);
   }
   else if (h2021__1.tag === "Present") {
     arg = h2021__1.value;
@@ -34808,9 +37427,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__6 = tarifTgap({ dateAppreciationIn: R.date(2025, 1, 1), operationIn: R.inj("StockageBiogaz", R.UNIT, 1) });
   result1__6 = { prevu: result__6.prevu, tarifDonne: result__6.tarifDonne, quotite: result__6.quotite, unite: result__6.unite, montantMinimal: result__6.montantMinimal };
-  s2025__1 = R.present([result1__6, loc[1110]] as const);
+  s2025__1 = R.present([result1__6, loc[1114]] as const);
   if (s2025__1.tag === "Absent") {
-    R.error("NoValue", loc[1087]);
+    R.error("NoValue", loc[1091]);
   }
   else if (s2025__1.tag === "Present") {
     arg = s2025__1.value;
@@ -34818,9 +37437,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__7 = tarifTgap({ dateAppreciationIn: R.date(2025, 6, 1), operationIn: R.inj("IncinerationIso50001", R.UNIT, 5) });
   result1__7 = { prevu: result__7.prevu, tarifDonne: result__7.tarifDonne, quotite: result__7.quotite, unite: result__7.unite, montantMinimal: result__7.montantMinimal };
-  iso2025__1 = R.present([result1__7, loc[1112]] as const);
+  iso2025__1 = R.present([result1__7, loc[1116]] as const);
   if (iso2025__1.tag === "Absent") {
-    R.error("NoValue", loc[1088]);
+    R.error("NoValue", loc[1092]);
   }
   else if (iso2025__1.tag === "Present") {
     arg = iso2025__1.value;
@@ -34828,9 +37447,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__8 = tarifTgap({ dateAppreciationIn: R.date(2026, 1, 1), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
   result1__8 = { prevu: result__8.prevu, tarifDonne: result__8.tarifDonne, quotite: result__8.quotite, unite: result__8.unite, montantMinimal: result__8.montantMinimal };
-  s2026__1 = R.present([result1__8, loc[1114]] as const);
+  s2026__1 = R.present([result1__8, loc[1118]] as const);
   if (s2026__1.tag === "Absent") {
-    R.error("NoValue", loc[1089]);
+    R.error("NoValue", loc[1093]);
   }
   else if (s2026__1.tag === "Present") {
     arg = s2026__1.value;
@@ -34838,9 +37457,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__9 = tarifTgap({ dateAppreciationIn: R.date(2026, 3, 1), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
   result1__9 = { prevu: result__9.prevu, tarifDonne: result__9.tarifDonne, quotite: result__9.quotite, unite: result__9.unite, montantMinimal: result__9.montantMinimal };
-  sMars2026__1 = R.present([result1__9, loc[1117]] as const);
+  sMars2026__1 = R.present([result1__9, loc[1121]] as const);
   if (sMars2026__1.tag === "Absent") {
-    R.error("NoValue", loc[1090]);
+    R.error("NoValue", loc[1094]);
   }
   else if (sMars2026__1.tag === "Present") {
     arg = sMars2026__1.value;
@@ -34848,9 +37467,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__10 = tarifTgap({ dateAppreciationIn: R.date(2020, 12, 30), operationIn: R.inj("Lubrifiants", R.UNIT, 34) });
   result1__10 = { prevu: result__10.prevu, tarifDonne: result__10.tarifDonne, quotite: result__10.quotite, unite: result__10.unite, montantMinimal: result__10.montantMinimal };
-  lub2020__1 = R.present([result1__10, loc[1119]] as const);
+  lub2020__1 = R.present([result1__10, loc[1123]] as const);
   if (lub2020__1.tag === "Absent") {
-    R.error("NoValue", loc[1091]);
+    R.error("NoValue", loc[1095]);
   }
   else if (lub2020__1.tag === "Present") {
     arg = lub2020__1.value;
@@ -34858,9 +37477,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__11 = tarifTgap({ dateAppreciationIn: R.date(2020, 12, 31), operationIn: R.inj("Lubrifiants", R.UNIT, 34) });
   result1__11 = { prevu: result__11.prevu, tarifDonne: result__11.tarifDonne, quotite: result__11.quotite, unite: result__11.unite, montantMinimal: result__11.montantMinimal };
-  lub2021__1 = R.present([result1__11, loc[1121]] as const);
+  lub2021__1 = R.present([result1__11, loc[1125]] as const);
   if (lub2021__1.tag === "Absent") {
-    R.error("NoValue", loc[1092]);
+    R.error("NoValue", loc[1096]);
   }
   else if (lub2021__1.tag === "Present") {
     arg = lub2021__1.value;
@@ -34868,9 +37487,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__12 = tarifTgap({ dateAppreciationIn: R.date(2023, 5, 1), operationIn: R.inj("Mercure", R.UNIT, 24) });
   result1__12 = { prevu: result__12.prevu, tarifDonne: result__12.tarifDonne, quotite: result__12.quotite, unite: result__12.unite, montantMinimal: result__12.montantMinimal };
-  mercure__1 = R.present([result1__12, loc[1123]] as const);
+  mercure__1 = R.present([result1__12, loc[1127]] as const);
   if (mercure__1.tag === "Absent") {
-    R.error("NoValue", loc[1093]);
+    R.error("NoValue", loc[1097]);
   }
   else if (mercure__1.tag === "Present") {
     arg = mercure__1.value;
@@ -34878,9 +37497,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__13 = tarifTgap({ dateAppreciationIn: R.date(2026, 3, 1), operationIn: R.inj("OxydesDeSoufre", R.UNIT, 16) });
   result1__13 = { prevu: result__13.prevu, tarifDonne: result__13.tarifDonne, quotite: result__13.quotite, unite: result__13.unite, montantMinimal: result__13.montantMinimal };
-  soxMars2026__1 = R.present([result1__13, loc[1126]] as const);
+  soxMars2026__1 = R.present([result1__13, loc[1130]] as const);
   if (soxMars2026__1.tag === "Absent") {
-    R.error("NoValue", loc[1094]);
+    R.error("NoValue", loc[1098]);
   }
   else if (soxMars2026__1.tag === "Present") {
     arg = soxMars2026__1.value;
@@ -34888,9 +37507,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__14 = tarifTgap({ dateAppreciationIn: R.date(2026, 3, 30), operationIn: R.inj("MateriauxExtraction", R.UNIT, 38) });
   result1__14 = { prevu: result__14.prevu, tarifDonne: result__14.tarifDonne, quotite: result__14.quotite, unite: result__14.unite, montantMinimal: result__14.montantMinimal };
-  extraction__1 = R.present([result1__14, loc[1128]] as const);
+  extraction__1 = R.present([result1__14, loc[1132]] as const);
   if (extraction__1.tag === "Absent") {
-    R.error("NoValue", loc[1095]);
+    R.error("NoValue", loc[1099]);
   }
   else if (extraction__1.tag === "Present") {
     arg = extraction__1.value;
@@ -34898,9 +37517,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__15 = texteApplicable({ dateAppreciationIn: R.date(2026, 3, 31) });
   result1__15 = { texte: result__15.texte };
-  apres__1 = R.present([result1__15.texte, loc[1131]] as const);
+  apres__1 = R.present([result1__15.texte, loc[1135]] as const);
   if (apres__1.tag === "Absent") {
-    R.error("NoValue", loc[1096]);
+    R.error("NoValue", loc[1100]);
   }
   else if (apres__1.tag === "Present") {
     arg = apres__1.value;
@@ -34908,71 +37527,71 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   if ((!(s2018.tarifDonne && (R.compareRat(s2018.quotite, R.Decimal.of("41")) === 0)))) {
     s2018;
-    R.error("AssertionFailed", loc[1098]);
+    R.error("AssertionFailed", loc[1102]);
   }
   if ((!(s2018.montantMinimal === BigInt(45000)))) {
     s2018;
-    R.error("AssertionFailed", loc[1099]);
+    R.error("AssertionFailed", loc[1103]);
   }
   if ((!(i2018.prevu && ((!i2018.tarifDonne) && (R.compareRat(i2018.quotite, R.Decimal.of("15")) === 0))))) {
     i2018;
-    R.error("AssertionFailed", loc[1101]);
+    R.error("AssertionFailed", loc[1105]);
   }
   if ((!(s2019.tarifDonne && (R.compareRat(s2019.quotite, R.Decimal.of("24")) === 0)))) {
     s2019;
-    R.error("AssertionFailed", loc[1103]);
+    R.error("AssertionFailed", loc[1107]);
   }
   if ((!(R.compareRat(s2024.quotite, R.Decimal.of("63")) === 0))) {
     s2024;
-    R.error("AssertionFailed", loc[1105]);
+    R.error("AssertionFailed", loc[1109]);
   }
   if ((!(!h2020.prevu))) {
     h2020;
-    R.error("AssertionFailed", loc[1107]);
+    R.error("AssertionFailed", loc[1111]);
   }
   if ((!(h2021.tarifDonne && (R.compareRat(h2021.quotite, R.Decimal.of("4")) === 0)))) {
     h2021;
-    R.error("AssertionFailed", loc[1109]);
+    R.error("AssertionFailed", loc[1113]);
   }
   if ((!(s2025.tarifDonne && (R.compareRat(s2025.quotite, R.Decimal.of("65")) === 0)))) {
     s2025;
-    R.error("AssertionFailed", loc[1111]);
+    R.error("AssertionFailed", loc[1115]);
   }
   if ((!(!iso2025.prevu))) {
     iso2025;
-    R.error("AssertionFailed", loc[1113]);
+    R.error("AssertionFailed", loc[1117]);
   }
   if ((!(s2026.prevu && ((!s2026.tarifDonne) && (R.compareRat(s2026.quotite, R.Decimal.of("65")) === 0))))) {
     s2026;
-    R.error("AssertionFailed", loc[1115]);
+    R.error("AssertionFailed", loc[1119]);
   }
   if ((!(s2026.montantMinimal === BigInt(0)))) {
     s2026;
-    R.error("AssertionFailed", loc[1116]);
+    R.error("AssertionFailed", loc[1120]);
   }
   if ((!(!sMars2026.prevu))) {
     sMars2026;
-    R.error("AssertionFailed", loc[1118]);
+    R.error("AssertionFailed", loc[1122]);
   }
   if ((!(lub2020.prevu && ((!lub2020.tarifDonne) && (R.compareRat(lub2020.quotite, R.Decimal.of("2201/50")) === 0))))) {
     lub2020;
-    R.error("AssertionFailed", loc[1120]);
+    R.error("AssertionFailed", loc[1124]);
   }
   if ((!(!lub2021.prevu))) {
     lub2021;
-    R.error("AssertionFailed", loc[1122]);
+    R.error("AssertionFailed", loc[1126]);
   }
-  if ((!((R.compareRat(mercure.quotite, R.Decimal.of("1000")) === 0) && R.eq(loc[1125], mercure.unite, R.inj("Kilogramme", R.UNIT, 1))))) {
+  if ((!((R.compareRat(mercure.quotite, R.Decimal.of("1000")) === 0) && R.eq(loc[1129], mercure.unite, R.inj("Kilogramme", R.UNIT, 1))))) {
     mercure;
-    R.error("AssertionFailed", loc[1124]);
+    R.error("AssertionFailed", loc[1128]);
   }
   if ((!(!soxMars2026.prevu))) {
     soxMars2026;
-    R.error("AssertionFailed", loc[1127]);
+    R.error("AssertionFailed", loc[1131]);
   }
-  if ((!((R.compareRat(extraction.quotite, R.Decimal.of("1/5")) === 0) && R.eq(loc[1130], extraction.unite, R.inj("Tonne", R.UNIT, 0))))) {
+  if ((!((R.compareRat(extraction.quotite, R.Decimal.of("1/5")) === 0) && R.eq(loc[1134], extraction.unite, R.inj("Tonne", R.UNIT, 0))))) {
     extraction;
-    R.error("AssertionFailed", loc[1129]);
+    R.error("AssertionFailed", loc[1133]);
   }
   if (apres.tag === "AucunTexte") {
     testTarifs__1 = true;
@@ -35012,9 +37631,122 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   if ((!testTarifs__1)) {
     apres;
-    R.error("AssertionFailed", loc[1132]);
+    R.error("AssertionFailed", loc[1136]);
   }
   return { s2018: s2018, i2018: i2018, s2019: s2019, s2024: s2024, h2020: h2020, h2021: h2021, s2025: s2025, iso2025: iso2025, s2026: s2026, sMars2026: sMars2026, lub2020: lub2020, lub2021: lub2021, mercure: mercure, soxMars2026: soxMars2026, extraction: extraction, apres: apres };
+}
+
+export function testComposantes(testComposantesIn: TestComposantesIn): TestComposantes {
+  let stockage!: ComposantesDeLOperation;
+  let result!: ComposantesDeLOperation;
+  let result1!: ComposantesDeLOperation;
+  let stockage__1!: R.Option<readonly [ComposantesDeLOperation, R.SourcePosition]>;
+  let arg!: readonly [ComposantesDeLOperation, R.SourcePosition];
+  let mercure!: ComposantesDeLOperation;
+  let result__1!: ComposantesDeLOperation;
+  let result1__1!: ComposantesDeLOperation;
+  let mercure__1!: R.Option<readonly [ComposantesDeLOperation, R.SourcePosition]>;
+  let lessive!: ComposantesDeLOperation;
+  let result__2!: ComposantesDeLOperation;
+  let result1__2!: ComposantesDeLOperation;
+  let lessive__1!: R.Option<readonly [ComposantesDeLOperation, R.SourcePosition]>;
+  let extraction!: ComposantesDeLOperation;
+  let result__3!: ComposantesDeLOperation;
+  let result1__3!: ComposantesDeLOperation;
+  let extraction__1!: R.Option<readonly [ComposantesDeLOperation, R.SourcePosition]>;
+  let lubrifiants!: ComposantesDeLOperation;
+  let result__4!: ComposantesDeLOperation;
+  let result1__4!: ComposantesDeLOperation;
+  let lubrifiants__1!: R.Option<readonly [ComposantesDeLOperation, R.SourcePosition]>;
+  let avant!: ComposantesDeLOperation;
+  let result__5!: ComposantesDeLOperation;
+  let result1__5!: ComposantesDeLOperation;
+  let avant__1!: R.Option<readonly [ComposantesDeLOperation, R.SourcePosition]>;
+  result = composantesDeLOperation({ dateAppreciationIn: R.date(2026, 1, 31), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
+  result1 = { composantes: result.composantes };
+  stockage__1 = R.present([result1, loc[1143]] as const);
+  if (stockage__1.tag === "Absent") {
+    R.error("NoValue", loc[1137]);
+  }
+  else if (stockage__1.tag === "Present") {
+    arg = stockage__1.value;
+    stockage = arg[0];
+  }
+  result__1 = composantesDeLOperation({ dateAppreciationIn: R.date(2018, 1, 1), operationIn: R.inj("Mercure", R.UNIT, 24) });
+  result1__1 = { composantes: result__1.composantes };
+  mercure__1 = R.present([result1__1, loc[1144]] as const);
+  if (mercure__1.tag === "Absent") {
+    R.error("NoValue", loc[1138]);
+  }
+  else if (mercure__1.tag === "Present") {
+    arg = mercure__1.value;
+    mercure = arg[0];
+  }
+  result__2 = composantesDeLOperation({ dateAppreciationIn: R.date(2026, 3, 30), operationIn: R.inj("LessivesDe5A30", R.UNIT, 36) });
+  result1__2 = { composantes: result__2.composantes };
+  lessive__1 = R.present([result1__2, loc[1145]] as const);
+  if (lessive__1.tag === "Absent") {
+    R.error("NoValue", loc[1139]);
+  }
+  else if (lessive__1.tag === "Present") {
+    arg = lessive__1.value;
+    lessive = arg[0];
+  }
+  result__3 = composantesDeLOperation({ dateAppreciationIn: R.date(2024, 6, 1), operationIn: R.inj("MateriauxExtraction", R.UNIT, 38) });
+  result1__3 = { composantes: result__3.composantes };
+  extraction__1 = R.present([result1__3, loc[1146]] as const);
+  if (extraction__1.tag === "Absent") {
+    R.error("NoValue", loc[1140]);
+  }
+  else if (extraction__1.tag === "Present") {
+    arg = extraction__1.value;
+    extraction = arg[0];
+  }
+  result__4 = composantesDeLOperation({ dateAppreciationIn: R.date(2020, 6, 1), operationIn: R.inj("Lubrifiants", R.UNIT, 34) });
+  result1__4 = { composantes: result__4.composantes };
+  lubrifiants__1 = R.present([result1__4, loc[1147]] as const);
+  if (lubrifiants__1.tag === "Absent") {
+    R.error("NoValue", loc[1141]);
+  }
+  else if (lubrifiants__1.tag === "Present") {
+    arg = lubrifiants__1.value;
+    lubrifiants = arg[0];
+  }
+  result__5 = composantesDeLOperation({ dateAppreciationIn: R.date(2017, 12, 31), operationIn: R.inj("Mercure", R.UNIT, 24) });
+  result1__5 = { composantes: result__5.composantes };
+  avant__1 = R.present([result1__5, loc[1148]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[1142]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!R.eq(loc[1150], stockage.composantes, [R.inj("ReceptionDechets", R.UNIT, 0), R.inj("TransfertDechets", R.UNIT, 1)]))) {
+    stockage;
+    R.error("AssertionFailed", loc[1149]);
+  }
+  if ((!R.eq(loc[1152], mercure.composantes, [R.inj("Emissions", R.UNIT, 3)]))) {
+    mercure;
+    R.error("AssertionFailed", loc[1151]);
+  }
+  if ((!R.eq(loc[1154], lessive.composantes, [R.inj("Lessives", R.UNIT, 5)]))) {
+    lessive;
+    R.error("AssertionFailed", loc[1153]);
+  }
+  if ((!R.eq(loc[1156], extraction.composantes, [R.inj("MateriauxExtraction", R.UNIT, 6)]))) {
+    extraction;
+    R.error("AssertionFailed", loc[1155]);
+  }
+  if ((!R.eq(loc[1158], lubrifiants.composantes, [R.inj("Lubrifiants", R.UNIT, 4)]))) {
+    lubrifiants;
+    R.error("AssertionFailed", loc[1157]);
+  }
+  if ((!(R.length(avant.composantes) === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[1159]);
+  }
+  return { stockage: stockage, mercure: mercure, lessive: lessive, extraction: extraction, lubrifiants: lubrifiants, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -35023,9 +37755,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[1078], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[1082], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[1078], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[1082], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -35334,12 +38066,43 @@ export const __tests: Record<string, () => unknown> = {
       testTarifs1;
       R.error("AssertionFailed", loc[5], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[1096], testTarifs1.apres, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[1100], testTarifs1.apres, R.inj("AucunTexte", R.UNIT, 0)))) {
       testTarifs1;
-      R.error("AssertionFailed", loc[1096], "Automatic test for après: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[1100], "Automatic test for après: inconsistency between interpreter and runtime detected");
     }
     testTarifsTest = testTarifs1;
     return testTarifsTest;
+  },
+  "TestComposantes": () => {
+    let testComposantes1!: TestComposantes;
+    let testComposantesTest!: TestComposantes;
+    testComposantes1 = testComposantes({  });
+    if ((!R.eq(loc[6], testComposantes1.stockage.composantes, [R.inj("ReceptionDechets", R.UNIT, 0), R.inj("TransfertDechets", R.UNIT, 1)]))) {
+      testComposantes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testComposantes1.mercure.composantes, [R.inj("Emissions", R.UNIT, 3)]))) {
+      testComposantes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testComposantes1.lessive.composantes, [R.inj("Lessives", R.UNIT, 5)]))) {
+      testComposantes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testComposantes1.extraction.composantes, [R.inj("MateriauxExtraction", R.UNIT, 6)]))) {
+      testComposantes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testComposantes1.lubrifiants.composantes, [R.inj("Lubrifiants", R.UNIT, 4)]))) {
+      testComposantes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testComposantes1.avant.composantes, []))) {
+      testComposantes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    testComposantesTest = testComposantes1;
+    return testComposantesTest;
   },
 }
 

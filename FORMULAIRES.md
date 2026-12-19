@@ -10,7 +10,7 @@ Total: 4028 of 4067 boxes (99 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
-| [10443 (BPF)](formulaires/dgefp/10443/2026/README.md) | 2026 | 2 of 2 | 19 | 19 | 100 |
+| [10443 (BPF)](formulaires/dgefp/10443/2026/README.md) | 2026 | 5 of 5 | 19 | 19 | 100 |
 | [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2026/README.md) | 2026 | 1 of 1 | 25 | 25 | 100 |
 | [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2025/README.md) | 2025 | 1 of 1 | 25 | 25 | 100 |
 | [1329-DEF](formulaires/dgfip/1329_def/2025/README.md) | 2025 | 1 of 1 | 45 | 45 | 100 |
@@ -168,6 +168,9 @@ Total: 4028 of 4067 boxes (99 %).
 - [cadre C](formulaires/dgefp/10443/2026/article_cadre_c.catala_fr) (in Catala): 19 of 19 boxes
   - in Catala: 1, a, b, c, d, e, f, g, h, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 - [cadre D](formulaires/dgefp/10443/2026/article_cadre_d.catala_fr) (in Catala): 0 of 0 boxes
+- [cadre E](formulaires/dgefp/10443/2026/article_cadre_e.catala_fr) (in Catala): 0 of 0 boxes
+- [cadre F](formulaires/dgefp/10443/2026/article_cadre_f.catala_fr) (in Catala): 0 of 0 boxes
+- [cadre G](formulaires/dgefp/10443/2026/article_cadre_g.catala_fr) (in Catala): 0 of 0 boxes
 ### 2571-SD 2026
 
 - [relevé](formulaires/dgfip/2571_sd/2026/article_releve.catala_fr) (in Catala): 23 of 23 boxes

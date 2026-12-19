@@ -1,0 +1,301 @@
+> Module Cgi_1770_duodecies
+
+## Code général des impôts, article 1770 duodecies
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section II : Dispositions particulières ; A : Impôts directs et taxes assimilées ; 2 : Amendes fiscales_
+
+**Amende pour défaut de justification des logiciels ou systèmes de caisse.**
+Le champ d'application `Amende` donne, pour l'assujetti à la TVA qui ne
+justifie pas, par l'attestation ou le certificat du 3° bis du I de l'article
+286 (à compter du 1er janvier 2027, par le certificat prévu en application de
+l'article L. 216-40 du code des impositions sur les biens et services), que
+ses logiciels ou systèmes de caisse satisfont aux conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des
+données : l'amende de 7 500 € par logiciel ou système concerné, le délai de
+soixante jours pour se mettre en conformité, courant de la remise ou de la
+réception du procès-verbal (LPF, art. L. 80 O), de la proposition (L. 57) ou
+de la notification (L. 76), son dernier jour, et la nouvelle amende encourue
+passé ce délai sans mise en conformité. Du 16 février 2025 au 20 février
+2026, seul le certificat justifie (`attestation_admise` faux). Avant 2018,
+AucunTexte.
+
+Lectures retenues. « Un délai de soixante jours » courant à compter de la
+remise ou de la réception : le dernier jour est le soixantième jour après
+celle-ci. La rédaction du 1er septembre 2026 que LEGI date jusqu'au 29
+juillet 2026 n'est jamais entrée en vigueur : elle n'est pas appliquée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1770duodecies_2018_01_01
+  -- Cgi1770duodecies_2018_06_23
+  -- Cgi1770duodecies_2025_02_16
+  -- Cgi1770duodecies_2026_02_21
+  -- Cgi1770duodecies_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Amende:
+  entrée date_appréciation contenu date
+  # Logiciels ou systèmes de caisse pour lesquels la justification manque.
+  entrée logiciels_non_justifiés contenu entier
+  # Remise ou réception du procès-verbal, de la proposition ou de la
+  # notification.
+  entrée point_de_départ contenu date
+  # L'assujetti s'est mis en conformité dans le délai.
+  entrée mis_en_conformité contenu booléen
+  résultat texte contenu Texte
+  résultat amende_par_logiciel contenu argent
+  résultat amende contenu argent
+  résultat délai_en_jours contenu entier
+  résultat fin_du_délai contenu date
+  résultat nouvelle_amende_encourue contenu booléen
+  # L'attestation individuelle de l'éditeur justifie (sinon le seul
+  # certificat).
+  résultat attestation_admise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi1770duodecies_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgi1770duodecies_2018_06_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1770duodecies_2025_02_16
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1770duodecies_2026_02_21
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi1770duodecies_2027_01_01
+```
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition amende_par_logiciel égal à
+    si texte sous forme AucunTexte alors 0 € sinon 7 500 €
+  définition amende égal à
+    amende_par_logiciel * décimal de logiciels_non_justifiés
+  définition délai_en_jours égal à
+    si texte sous forme AucunTexte alors 0 sinon 60
+  définition fin_du_délai égal à
+    si texte sous forme AucunTexte alors point_de_départ
+    sinon point_de_départ + 60 jour
+  définition nouvelle_amende_encourue égal à
+    non (texte sous forme AucunTexte) et logiciels_non_justifiés > 0
+    et non mis_en_conformité
+  définition attestation_admise égal à
+    texte sous forme Cgi1770duodecies_2018_01_01
+    ou texte sous forme Cgi1770duodecies_2018_06_23
+    ou texte sous forme Cgi1770duodecies_2026_02_21
+```
+
+### Version du 2018-01-01 au 2018-06-23 | LEGIARTI000036432350
+
+Le fait, pour une personne assujettie à la taxe sur la valeur ajoutée, de ne
+pas justifier, par la production de l'attestation ou du certificat prévus au
+3° bis du I de l'article 286, que le ou les logiciels ou systèmes de caisse
+qu'elle détient satisfont aux conditions d'inaltérabilité, de sécurisation, de
+conservation et d'archivage des données prévues par ces mêmes dispositions est
+sanctionné par une amende de 7 500 € par logiciel ou système de caisse
+concerné.
+
+Lorsqu'il lui est fait application de l'amende mentionnée au premier alinéa du
+présent article, l'assujetti dispose d'un délai de soixante jours pour se
+mettre en conformité avec l'obligation prévue au 3° bis du I de l'article 286.
+Ce délai court à compter de la remise ou de la réception du procès-verbal
+mentionné à l'article L. 80 O du livre des procédures fiscales, de la
+proposition prévue au premier alinéa de l'article L. 57 du même livre ou de la
+notification mentionnée au premier alinéa de l'article L. 76 dudit livre.
+
+Passé ce délai, l'assujetti qui ne s'est pas mis en conformité est passible à
+nouveau de l'amende mentionnée au premier alinéa du présent article.
+
+### Version du 2018-06-23 au 2025-02-16 | LEGIARTI000037100434
+
+Le fait, pour une personne assujettie à la taxe sur la valeur ajoutée, de ne
+pas justifier, par la production de l'attestation ou du certificat prévus au
+3° bis du I de l'article 286, que le ou les logiciels ou systèmes de caisse
+qu'elle détient satisfont aux conditions d'inaltérabilité, de sécurisation, de
+conservation et d'archivage des données prévues par ces mêmes dispositions est
+sanctionné par une amende de 7 500 € par logiciel ou système de caisse
+concerné.
+
+Lorsqu'il lui est fait application de l'amende mentionnée au premier alinéa du
+présent article, l'assujetti dispose d'un délai de soixante jours pour se
+mettre en conformité avec l'obligation prévue au 3° bis du I de l'article 286.
+Ce délai court à compter de la remise ou de la réception du procès-verbal
+mentionné à l'article L. 80 O du livre des procédures fiscales, de la
+proposition prévue au premier alinéa de l'article L. 57 du même livre ou de la
+notification mentionnée au premier alinéa de l'article L. 76 de ce livre.
+
+Passé ce délai, l'assujetti qui ne s'est pas mis en conformité est passible à
+nouveau de l'amende mentionnée au premier alinéa du présent article.
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051203251
+
+Le fait, pour une personne assujettie à la taxe sur la valeur ajoutée, de ne
+pas justifier, par la production du certificat prévus au 3° bis du I de
+l'article 286, que le ou les logiciels ou systèmes de caisse qu'elle détient
+satisfont aux conditions d'inaltérabilité, de sécurisation, de conservation et
+d'archivage des données prévues par ces mêmes dispositions est sanctionné par
+une amende de 7 500 € par logiciel ou système de caisse concerné.
+
+Lorsqu'il lui est fait application de l'amende mentionnée au premier alinéa du
+présent article, l'assujetti dispose d'un délai de soixante jours pour se
+mettre en conformité avec l'obligation prévue au 3° bis du I de l'article 286.
+Ce délai court à compter de la remise ou de la réception du procès-verbal
+mentionné à l'article L. 80 O du livre des procédures fiscales, de la
+proposition prévue au premier alinéa de l'article L. 57 du même livre ou de la
+notification mentionnée au premier alinéa de l'article L. 76 de ce livre.
+
+Passé ce délai, l'assujetti qui ne s'est pas mis en conformité est passible à
+nouveau de l'amende mentionnée au premier alinéa du présent article.
+
+### Version du 2026-02-21 au 2027-01-01 | LEGIARTI000053546759
+
+Le fait, pour une personne assujettie à la taxe sur la valeur ajoutée, de ne
+pas justifier, par la production de l'attestation ou du certificat prévus au
+3° bis du I de l'article 286, que le ou les logiciels ou systèmes de caisse
+qu'elle détient satisfont aux conditions d'inaltérabilité, de sécurisation, de
+conservation et d'archivage des données prévues par ces mêmes dispositions est
+sanctionné par une amende de 7 500 € par logiciel ou système de caisse
+concerné.
+
+Lorsqu'il lui est fait application de l'amende mentionnée au premier alinéa du
+présent article, l'assujetti dispose d'un délai de soixante jours pour se
+mettre en conformité avec l'obligation prévue au 3° bis du I de l'article 286.
+Ce délai court à compter de la remise ou de la réception du procès-verbal
+mentionné à l'article L. 80 O du livre des procédures fiscales, de la
+proposition prévue au premier alinéa de l'article L. 57 du même livre ou de la
+notification mentionnée au premier alinéa de l'article L. 76 de ce livre.
+
+Passé ce délai, l'assujetti qui ne s'est pas mis en conformité est passible à
+nouveau de l'amende mentionnée au premier alinéa du présent article.
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053189017
+
+Le fait, pour une personne assujettie à la taxe sur la valeur ajoutée qui
+effectue des livraisons de biens et des prestations de services non soumises à
+l'obligation de facturation résultant des articles L. 216-38 et L. 216-39 du
+code des impositions sur les biens et services et enregistre ces opérations au
+moyen d'un logiciel ou d'un système de caisse, de ne pas produire le
+certificat prévu en application de l'article L. 216-48 du même code attestant
+que le ou les logiciels ou systèmes de caisse qu'elle détient satisfont aux
+obligations prévues par ce même article est sanctionné par une amende de 7 500
+€ par logiciel ou système de caisse concerné.
+
+Lorsqu'il lui est fait application de l'amende mentionnée au premier alinéa du
+présent article, l'assujetti dispose d'un délai de soixante jours pour se
+mettre en conformité avec les obligations prévues en application du même
+article L. 216-48. Ce délai court à compter de la remise ou de la réception du
+procès-verbal mentionné à l'article L. 80 O du livre des procédures fiscales,
+de la proposition prévue au premier alinéa de l'article L. 57 du même livre ou
+de la notification mentionnée au premier alinéa de l'article L. 76 de ce
+livre.
+
+Passé ce délai, l'assujetti qui ne s'est pas mis en conformité est passible à
+nouveau de l'amende mentionnée au premier alinéa du présent article.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567638
+
+Le fait, pour une personne assujettie à la taxe sur la valeur ajoutée qui
+effectue des livraisons de biens et des prestations de services non soumises à
+l'obligation de facturation résultant des articles L. 216-30 et L. 216-31 du
+code des impositions sur les biens et services et enregistre ces opérations au
+moyen d'un logiciel ou d'un système de caisse, de ne pas produire le
+certificat prévu en application de l'article L. 216-40 du même code attestant
+que le ou les logiciels ou systèmes de caisse qu'elle détient satisfont aux
+obligations prévues par ce même article est sanctionné par une amende de 7 500
+€ par logiciel ou système de caisse concerné.
+
+Lorsqu'il lui est fait application de l'amende mentionnée au premier alinéa du
+présent article, l'assujetti dispose d'un délai de soixante jours pour se
+mettre en conformité avec les obligations prévues en application du même
+article L. 216-40. Ce délai court à compter de la remise ou de la réception du
+procès-verbal mentionné à l'article L. 80 O du livre des procédures fiscales,
+de la proposition prévue au premier alinéa de l'article L. 57 du même livre ou
+de la notification mentionnée au premier alinéa de l'article L. 76 de ce
+livre.
+
+Passé ce délai, l'assujetti qui ne s'est pas mis en conformité est passible à
+nouveau de l'amende mentionnée au premier alinéa du présent article.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAmende:
+  résultat deux contenu Amende
+  résultat certificat contenu Amende
+  résultat cibs contenu Amende
+  résultat conforme contenu Amende
+  résultat grand contenu Amende
+  résultat avant contenu Amende
+
+champ d'application TestAmende:
+  définition deux égal à résultat de Amende avec
+    { -- date_appréciation: |2018-01-01| -- logiciels_non_justifiés: 2
+      -- point_de_départ: |2018-03-01| -- mis_en_conformité: faux }
+  définition certificat égal à résultat de Amende avec
+    { -- date_appréciation: |2025-02-16| -- logiciels_non_justifiés: 1
+      -- point_de_départ: |2025-03-01| -- mis_en_conformité: faux }
+  définition cibs égal à résultat de Amende avec
+    { -- date_appréciation: |2027-01-01| -- logiciels_non_justifiés: 1
+      -- point_de_départ: |2027-01-01| -- mis_en_conformité: faux }
+  définition conforme égal à résultat de Amende avec
+    { -- date_appréciation: |2026-02-21| -- logiciels_non_justifiés: 1
+      -- point_de_départ: |2026-12-19| -- mis_en_conformité: vrai }
+  définition grand égal à résultat de Amende avec
+    { -- date_appréciation: |2026-12-19| -- logiciels_non_justifiés: 300000
+      -- point_de_départ: |2026-12-19| -- mis_en_conformité: faux }
+  définition avant égal à résultat de Amende avec
+    { -- date_appréciation: |2017-12-31| -- logiciels_non_justifiés: 1
+      -- point_de_départ: |2017-12-31| -- mis_en_conformité: faux }
+  assertion deux.amende = 15 000 € et deux.attestation_admise
+  assertion deux.fin_du_délai = |2018-04-30|
+  assertion deux.nouvelle_amende_encourue
+  assertion certificat.texte sous forme Cgi1770duodecies_2025_02_16
+  assertion non certificat.attestation_admise
+  assertion certificat.amende = 7 500 €
+  assertion cibs.texte sous forme Cgi1770duodecies_2027_01_01
+  assertion non cibs.attestation_admise et cibs.délai_en_jours = 60
+  assertion conforme.attestation_admise et non conforme.nouvelle_amende_encourue
+  assertion conforme.fin_du_délai = |2027-02-17|
+  assertion grand.amende = 2 250 000 000 €
+  assertion avant.amende = 0 € et non avant.nouvelle_amende_encourue
+```

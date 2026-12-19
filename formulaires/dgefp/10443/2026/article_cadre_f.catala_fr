@@ -1,0 +1,503 @@
+> Module Bpf_2026_cadre_f
+
+## Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation
+
+_Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 2; notice-50199_17.pdf, pages 2 à 3._
+
+**What this part computes.** Le champ CadreF rend les lignes des cadres F-1 à
+F-4, heures arrondies au nombre entier le plus proche : F-1, les stagiaires
+et apprentis par type (a à e) et leur total (1) ; F-2, la ligne (2) des
+actions confiées par l'organisme à un autre ; F-3, l'objectif général (a,
+ses lignes « dont » par niveau, b à f) et le total (3) ; F-4, les cinq
+principales spécialités (par code de l'annexe), la ligne « Autres
+spécialités » qui cumule le reste et le total (4). Il dit si les totaux (1),
+(3) et (4) sont égaux, comme la notice l'exige, et si les lignes « dont »
+n'excèdent pas la ligne a. Le classement de chaque stagiaire et le choix du
+code de spécialité (matière dominante, code le plus précis) restent au
+déclarant ; les actions confiées à l'organisme par un autre vont au cadre G.
+
+```catala-metadata
+déclaration structure Ligne:
+  donnée stagiaires contenu entier
+  # Nombre d'heures, arrondi par le champ au nombre entier le plus proche.
+  donnée heures contenu décimal
+
+déclaration structure Spécialité:
+  # Code de la spécialité de formation (annexe de la notice, page 4).
+  donnée code contenu entier
+  donnée stagiaires contenu entier
+  donnée heures contenu décimal
+
+déclaration champ d'application CadreF:
+  # F-1 : type de stagiaires.
+  entrée salariés_d_employeurs_privés contenu Ligne
+  entrée apprentis contenu Ligne
+  entrée personnes_en_recherche_d_emploi contenu Ligne
+  entrée particuliers_à_leurs_frais contenu Ligne
+  entrée autres_stagiaires contenu Ligne
+  # F-2 : actions confiées par l'organisme à un autre organisme.
+  entrée activité_sous_traitée contenu Ligne
+  # F-3 : objectif général.
+  entrée rncp contenu Ligne
+  entrée dont_niveau_6_à_8 contenu Ligne
+  entrée dont_niveau_5 contenu Ligne
+  entrée dont_niveau_4 contenu Ligne
+  entrée dont_niveau_3 contenu Ligne
+  entrée dont_niveau_2 contenu Ligne
+  entrée dont_cqp_sans_niveau contenu Ligne
+  entrée répertoire_spécifique contenu Ligne
+  entrée cqp_non_enregistré contenu Ligne
+  entrée autres_formations contenu Ligne
+  entrée bilans_de_compétences contenu Ligne
+  entrée validation_des_acquis contenu Ligne
+  # F-4 : une entrée par code de spécialité.
+  entrée spécialités contenu liste de Spécialité
+  interne arrondies contenu liste de Spécialité
+  résultat f1 contenu liste de Ligne
+  résultat total_1 contenu Ligne
+  résultat ligne_2 contenu Ligne
+  # a, ses six lignes « dont », puis b à f.
+  résultat f3 contenu liste de Ligne
+  résultat total_3 contenu Ligne
+  # Les cinq principales spécialités, dans l'ordre.
+  résultat principales_spécialités contenu liste de Spécialité
+  résultat autres_spécialités contenu Ligne
+  résultat total_4 contenu Ligne
+  # Les totaux (1), (3) et (4) sont égaux (stagiaires et heures).
+  résultat totaux_égaux contenu booléen
+  # Les lignes « dont » n'excèdent pas la ligne a.
+  résultat dont_inclus_dans_a contenu booléen
+```
+
+### Formulaire
+
+F. BILAN PÉDAGOGIQUE : STAGIAIRES BÉNÉFICIANT D’UNE FORMATION DISPENSÉE PAR L’ORGANISME ET APPRENTIS EN FORMATION
+
+Dans les cadres F- 1, F – 3 et F – 4, renseigner les données relatives aux actions de formation, aux bilans de compétences, aux actions concourant à la validation
+
+des acquis de l’expérience et aux actions de formation par apprentissage correspondantes aux produits indiqués lignes 1 à 9 et ligne 11 du cadre C, qu’elles aient été
+
+réalisées directement par votre organisme ou confiées à un autre organisme.
+
+Dans le cadre F-2, préciser les données relatives aux actions que vous avez confiées à un autre organisme.
+
+NB : Les données relatives aux actions confiées à votre organisme par un autre organisme de formation ne sont pas à comptabiliser dans les cadres F ; elles doivent
+
+figurer dans le cadre G qui recense les données relatives aux actions pour lesquelles vous êtes intervenus en sous-traitance et elles correspondent aux produits
+
+indiqués ligne 10 du cadre C.
+
+F - 1. TYPE DE STAGIAIRES DE L’ORGANISME | Nombre de stagiaires | Nombre total d’heures de formation
+
+ou d’apprentis | suivies par les stagiaires et les apprentis
+
+Salariés d’employeurs privés hors apprentis ................................................................................... a
+
+└───────────┘ | └────────────────┘
+
+Apprentis ....................................................................................................................................... b
+
+└───────────┘ | └────────────────┘
+
+Personnes en recherche d’emploi formées par votre organisme de formation ..................................c
+
+└───────────┘ | └────────────────┘
+
+Particuliers à leurs propres frais formés par votre organisme de formation ...................................... d
+
+└───────────┘ | └────────────────┘
+
+Autres stagiaires ............................................................................................................................ e
+
+└───────────┘ | └────────────────┘
+
+TOTAL (a + b + c + d + e) ............................................................................................................................. (1) | └───────────┘ | └────────────────┘
+
+F - 2. DONT ACTIVITÉ SOUS-TRAITÉE DE L’ORGANISME | Nombre de stagiaires | Nombre total d’heures de formation
+
+et d’apprentis | suivies par les stagiaires et les apprentis
+
+Stagiaires ou apprentis dont l’action a été confiée par votre organisme à un autre organisme ....... (2) | └───────────┘ | └────────────────┘
+
+F - 3. OBJECTIF GÉNÉRAL DES PRESTATIONS DISPENSÉES | Nombre de stagiaires | Nombre total d’heures de formation
+
+et d’apprentis | suivies par les stagiaires et les apprentis
+
+Formations visant un diplôme, un titre à finalité professionnelle ou un certificat de qualification
+
+professionnelle enregistré au Répertoire national des certifications professionnelles (RNCP) .......... a
+
+└───────────┘ | └────────────────┘
+
+- dont de niveau 6 à 8 (Licence, Master, diplôme d’ingénieur, Doctorat…) ..............................
+
+└───────────┘ | └────────────────┘
+
+- dont de niveau 5 (BTS, DUT, écoles de formation sanitaire et sociale …) ...........................
+
+└───────────┘ | └────────────────┘
+
+- dont de niveau 4 (BAC professionnel, BT, BP, BM…) ..........................................................
+
+└───────────┘ | └────────────────┘
+
+- dont de niveau 3 (BEP, CAP…) ...........................................................................................
+
+└───────────┘ | └────────────────┘
+
+- dont de niveau 2 ..................................................................................................................
+
+└───────────┘ | └────────────────┘
+
+- dont certificat de qualification professionnelle (CQP) sans niveau de qualification ................
+
+└───────────┘ | └────────────────┘
+
+Formations visant une certification (dont CQP) ou une habilitation enregistrée au répertoire
+
+spécifique (RS) ............................................................................................................................... b
+
+└───────────┘ | └────────────────┘
+
+Formations visant un CQP non enregistré au RNCP ou au RS ......................................................... c
+
+└───────────┘ | └────────────────┘
+
+Autres formations professionnelles.................................................................................................. d
+
+└───────────┘ | └────────────────┘
+
+Bilans de compétence ..................................................................................................................... e
+
+└───────────┘ | └────────────────┘
+
+Actions d’accompagnement à la validation des acquis de l’expérience ............................................. f
+
+└───────────┘ | └────────────────┘
+
+TOTAL (a + b + c + d + e +f) ....................................................................................................................... (3) | └───────────┘ | └────────────────┘
+
+F - 4. SPÉCIALITÉS DE FORMATION | Nombre de stagiaires
+
+Nombre total d’heures de formation
+
+et d’apprentis | suivies par les stagiaires et les apprentis
+
+Cinq principales spécialités de formation (indiquer la spécialité en clair) | Code
+
+|___|___|___| | └───────────┘ | └────────────────┘
+
+|___|___|___| | └───────────┘ | └────────────────┘
+
+|___|___|___| | └───────────┘ | └────────────────┘
+
+|___|___|___| | └───────────┘ | └────────────────┘
+
+|___|___|___| | └───────────┘ | └────────────────┘
+
+Autres spécialités : ........................................................................................................................ | └───────────┘ | └────────────────┘
+
+TOTAL : ....................................................................................................................................... (4) | └───────────┘ | └────────────────┘
+
+### Notice
+
+**Cadre F (page 2) Bilan pédagogique - Stagiaires et apprentis en formation**
+
+Les données pédagogiques doivent couvrir la même période que les données
+financières.
+
+**Dans les cadres F1, F3 et F4, renseigner les données relatives aux actions de formation, aux bilans de compétences, aux actions**
+
+**permettant de faire valider les acquis de l’expérience et aux actions de formation par apprentissage correspondantes aux produits**
+
+**indiqués lignes 1 à 9 et 11 du cadre C, qu’elles aient été réalisées directement par votre organisme ou confiées à un autre organisme.**
+
+**Dans le cadre F2, préciser les données relatives aux actions que vous avez confiées à un autre organisme.**
+
+**NB : Les données relatives aux actions confiées à votre organisme par un autre organisme de formation ne sont pas à comptabiliser**
+
+**dans les cadres F ; elles doivent figurer dans le cadre G qui recense les données relatives aux actions pour lesquelles vous êtes**
+
+**intervenus en sous-traitance et elles correspondent aux produits indiqués ligne 10 du cadre C.**
+
+**Cadre F – 1. (page 2) – Type de stagiaires de l’organisme**
+
+**Cadre F – 2. (page 2) – Activité sous-traitée de l’organisme**
+
+Ce cadre vise à connaître l’objectif général des prestations dispensées par
+l'organisme. Les données seront ventilées comme suit :
+
+Ligne a : comptabiliser le nombre de stagiaires et le nombre d’heures
+dispensées à l’ensemble des stagiaires et apprentis qui ont suivi des
+formations visant un diplôme ou un titre à finalité professionnelle enregistré
+au Répertoire National des Certifications Professionnelles (RNCP) et aux
+stagiaires visant un certificat de qualification professionnelle
+
+(CQP) enregistré à ce même répertoire.
+
+Pour plus d’information : https://certificationprofessionnelle.fr/. Les
+diplômes et les titres à finalité professionnelle enregistrés au RNCP ainsi
+que les CQP enregistrés depuis le 1er janvier 2019 sont classés au RNCP par
+niveau de qualification selon la nomenclature rappelée (article D. 6313-19 du
+code du travail) :
+
+- Le niveau 2 atteste la capacité à effectuer des activités simples et
+résoudre des problèmes courants à l'aide de règles et d'outils simples en
+mobilisant des savoir-faire professionnels dans un contexte structuré.
+L'activité professionnelle associée s'exerce avec un niveau restreint
+d'autonomie ;
+
+- Le niveau 3 atteste la capacité à effectuer des activités et résoudre des
+problèmes en sélectionnant et appliquant des méthodes, des outils, des
+matériels et des informations de base, dans un contexte connu, ainsi que la
+capacité à adapter les moyens d'exécution et son comportement aux
+circonstances ;
+
+- Le niveau 4 atteste la capacité à effectuer des activités nécessitant de
+mobiliser un éventail large d'aptitudes, d'adapter des solutions existantes
+pour résoudre des problèmes précis, à organiser son travail de manière
+autonome dans des contextes généralement prévisibles mais susceptibles de
+changer, ainsi qu'à participer à l'évaluation des activités. Le diplôme
+national du baccalauréat est classé à ce niveau du cadre national ;
+
+- Le niveau 5 atteste la capacité à maitriser des savoir-faire dans un champ
+d'activité, à élaborer des solutions à des problèmes nouveaux, à analyser et
+interpréter des informations, en mobilisant des concepts, à transmettre le
+savoir-faire et des méthodes ;
+
+- Le niveau 6 atteste la capacité à analyser et résoudre des problèmes
+complexes imprévus dans un domaine spécifique, à formaliser des savoir-faire
+et des méthodes et à les capitaliser. Les diplômes conférant le grade de
+licence sont classés à ce niveau du cadre national ;
+
+- Le niveau 7 atteste la capacité à élaborer et mettre en œuvre des stratégies
+alternatives pour le développement de l'activité professionnelle dans des
+contextes professionnels complexes, ainsi qu'à évaluer les risques et les
+conséquences de son activité. Les diplômes conférant le grade de master sont
+classés à ce niveau du cadre national ;
+
+- Le niveau 8 atteste la capacité à identifier et résoudre des problèmes
+complexes et nouveaux impliquant une pluralité de domaines, en mobilisant les
+connaissances et les savoir-faire les plus avancés, à concevoir et piloter des
+projets et des processus de recherche et d'innovation. Le diplôme national de
+doctorat est classé à ce niveau du cadre national.
+
+**Cadre F – 3. (page 2) – Objectif général des prestations**
+
+Ligne b : comptabiliser le nombre de stagiaires et le nombre d’heures
+dispensées à l’ensemble des stagiaires qui ont suivi des formations visant une
+certification y compris un certificat de qualification professionnelle (CQP)
+ou une habilitation enregistrée au répertoire spécifique (RS).
+
+Pour plus d’information : https://certificationprofessionnelle.fr/
+
+Ligne c : comptabiliser le nombre de stagiaires et le nombre d’heures
+dispensées à l’ensemble des stagiaires qui ont suivi des formations visant un
+certificat de qualification professionnelle (CQP) non enregistré au RNCP ou au
+répertoire spécifique (RS).
+
+Ligne d : comptabiliser le nombre de stagiaires et le nombre d’heures
+dispensées à l’ensemble des stagiaires qui ont suivi des formations ne se
+classant pas dans celles mentionnées aux lignes a, b et c.
+
+Ligne e : comptabiliser le nombre de stagiaires et le nombre d’heures
+dispensées à l’ensemble des stagiaires qui ont fait un bilan de compétence.
+
+Ligne f : comptabiliser le nombre de stagiaires et le nombre d’heures
+dispensées à l’ensemble des stagiaires qui ont bénéficié d’actions
+d’accompagnement à la validation des acquis de l’expérience.
+
+La ligne total (3) est calculée à partir des lignes a, b, c, d, e et f.
+
+Les montants indiqués sur la ligne « total » de ce cadre (ligne 3) doivent
+être égaux aux montants indiqués sur la ligne 1 du cadre F - 1.
+
+**Cadre F – 4. (page 2) – Spécialités de formation**
+
+Ce cadre permet de ventiler l'activité de l'organisme de formation selon les
+spécialités de formation dispensées.
+
+Il convient de regrouper sur une même ligne les actions relevant d’une même
+spécialité de formation, c’est-à-dire d’un même code (cf. liste jointe en
+annexe page 4).
+
+Si l'enseignement concerne plusieurs matières, les spécialités de formation
+seront appréciées selon la matière dominante des enseignements en utilisant la
+liste de l'annexe page 4 de la présente notice. Il conviendra de choisir le
+code le plus précis, à défaut un code plus général (en gras dans la liste)
+sera utilisé.
+
+Par exemple, pour un enseignement en comptabilité, indiquez le code 314 ; pour
+un enseignement en comptabilité et en gestion du personnel (codes 314 et 315),
+indiquez le code 310 "Spécialités plurivalentes des échanges et de la
+gestion".
+
+Le nombre de lignes est limité impérativement à 5.
+
+Si le nombre des spécialités de formation dispensées par votre organisme est
+supérieur, ne donner la répartition que des 5 principales spécialités, le
+reste étant cumulé sur la ligne "Autres spécialités".
+
+La ligne « total » (4) est calculée à partir des six lignes précédentes.
+
+Les montants indiqués sur la ligne « total » de ce cadre (ligne (4)) doivent
+être égaux aux montants indiqués sur les lignes « total » des cadres F - 1 et
+F – 3 (lignes 1 et 3).
+
+Pour information et vérification :
+
+**Les cases « Total » des cadres F - 1, F - 3 et F - 4 doivent indiquer le même nombre de stagiaires et le même nombre total d’heures de**
+
+**formation suivies par l’ensemble des stagiaires et des apprentis.**
+
+```catala
+champ d'application CadreF:
+  # Lecture retenue : les heures sont arrondies ligne par ligne au nombre
+  # entier le plus proche (notice du cadre E), les totaux sont la somme des
+  # lignes arrondies.
+  définition f1 égal à
+    transforme chaque l parmi
+      [salariés_d_employeurs_privés; apprentis; personnes_en_recherche_d_emploi;
+       particuliers_à_leurs_frais; autres_stagiaires]
+    en Ligne { -- stagiaires: l.stagiaires -- heures: arrondi de l.heures }
+  # « TOTAL (a + b + c + d + e) »
+  définition total_1 égal à Ligne {
+    -- stagiaires: somme entier de (transforme chaque l parmi f1 en l.stagiaires)
+    -- heures: somme décimal de (transforme chaque l parmi f1 en l.heures) }
+  définition ligne_2 égal à Ligne {
+    -- stagiaires: activité_sous_traitée.stagiaires
+    -- heures: arrondi de activité_sous_traitée.heures }
+  définition f3 égal à
+    transforme chaque l parmi
+      [rncp; dont_niveau_6_à_8; dont_niveau_5; dont_niveau_4; dont_niveau_3;
+       dont_niveau_2; dont_cqp_sans_niveau; répertoire_spécifique;
+       cqp_non_enregistré; autres_formations; bilans_de_compétences;
+       validation_des_acquis]
+    en Ligne { -- stagiaires: l.stagiaires -- heures: arrondi de l.heures }
+  # « La ligne total (3) est calculée à partir des lignes a, b, c, d, e et f. »
+  définition total_3 égal à
+    soit lignes égal à
+      transforme chaque l parmi
+        [rncp; répertoire_spécifique; cqp_non_enregistré; autres_formations;
+         bilans_de_compétences; validation_des_acquis]
+      en Ligne { -- stagiaires: l.stagiaires -- heures: arrondi de l.heures }
+    dans Ligne {
+      -- stagiaires: somme entier de (transforme chaque l parmi lignes en l.stagiaires)
+      -- heures: somme décimal de (transforme chaque l parmi lignes en l.heures) }
+  définition dont_inclus_dans_a égal à
+    soit dont égal à
+      [dont_niveau_6_à_8; dont_niveau_5; dont_niveau_4; dont_niveau_3;
+       dont_niveau_2; dont_cqp_sans_niveau]
+    dans
+    somme entier de (transforme chaque l parmi dont en l.stagiaires)
+      <= rncp.stagiaires
+    et somme décimal de (transforme chaque l parmi dont en arrondi de l.heures)
+      <= arrondi de rncp.heures
+  définition arrondies égal à
+    transforme chaque s parmi spécialités en Spécialité {
+      -- code: s.code -- stagiaires: s.stagiaires -- heures: arrondi de s.heures }
+  # « ne donner la répartition que des 5 principales spécialités, le reste
+  # étant cumulé sur la ligne "Autres spécialités" ». Lecture retenue : les
+  # principales sont celles qui ont le plus d'heures, à heures égales le plus
+  # de stagiaires, puis le code le plus petit.
+  définition principales_spécialités égal à
+    (liste de s parmi arrondies tel que
+      nombre de (liste de t parmi arrondies tel que
+        t.heures > s.heures
+        ou (t.heures = s.heures et t.stagiaires > s.stagiaires)
+        ou (t.heures = s.heures et t.stagiaires = s.stagiaires
+          et t.code < s.code)) = 0)
+    ++ (liste de s parmi arrondies tel que
+      nombre de (liste de t parmi arrondies tel que
+        t.heures > s.heures
+        ou (t.heures = s.heures et t.stagiaires > s.stagiaires)
+        ou (t.heures = s.heures et t.stagiaires = s.stagiaires
+          et t.code < s.code)) = 1)
+    ++ (liste de s parmi arrondies tel que
+      nombre de (liste de t parmi arrondies tel que
+        t.heures > s.heures
+        ou (t.heures = s.heures et t.stagiaires > s.stagiaires)
+        ou (t.heures = s.heures et t.stagiaires = s.stagiaires
+          et t.code < s.code)) = 2)
+    ++ (liste de s parmi arrondies tel que
+      nombre de (liste de t parmi arrondies tel que
+        t.heures > s.heures
+        ou (t.heures = s.heures et t.stagiaires > s.stagiaires)
+        ou (t.heures = s.heures et t.stagiaires = s.stagiaires
+          et t.code < s.code)) = 3)
+    ++ (liste de s parmi arrondies tel que
+      nombre de (liste de t parmi arrondies tel que
+        t.heures > s.heures
+        ou (t.heures = s.heures et t.stagiaires > s.stagiaires)
+        ou (t.heures = s.heures et t.stagiaires = s.stagiaires
+          et t.code < s.code)) = 4)
+  définition autres_spécialités égal à
+    soit autres égal à
+      liste de s parmi arrondies tel que
+        nombre de (liste de t parmi arrondies tel que
+          t.heures > s.heures
+          ou (t.heures = s.heures et t.stagiaires > s.stagiaires)
+          ou (t.heures = s.heures et t.stagiaires = s.stagiaires
+            et t.code < s.code)) >= 5
+    dans Ligne {
+      -- stagiaires: somme entier de (transforme chaque s parmi autres en s.stagiaires)
+      -- heures: somme décimal de (transforme chaque s parmi autres en s.heures) }
+  # « La ligne « total » (4) est calculée à partir des six lignes
+  # précédentes. »
+  définition total_4 égal à Ligne {
+    -- stagiaires: somme entier de (transforme chaque s parmi arrondies en s.stagiaires)
+    -- heures: somme décimal de (transforme chaque s parmi arrondies en s.heures) }
+  définition totaux_égaux égal à
+    total_1.stagiaires = total_3.stagiaires
+    et total_1.stagiaires = total_4.stagiaires
+    et total_1.heures = total_3.heures
+    et total_1.heures = total_4.heures
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCadreF:
+  résultat r contenu CadreF
+
+champ d'application TestCadreF:
+  définition r égal à résultat de CadreF avec {
+    -- salariés_d_employeurs_privés: Ligne { -- stagiaires: 10 -- heures: 70,4 }
+    -- apprentis: Ligne { -- stagiaires: 2 -- heures: 800,0 }
+    -- personnes_en_recherche_d_emploi: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- particuliers_à_leurs_frais: Ligne { -- stagiaires: 3 -- heures: 30,0 }
+    -- autres_stagiaires: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- activité_sous_traitée: Ligne { -- stagiaires: 1 -- heures: 7,5 }
+    -- rncp: Ligne { -- stagiaires: 2 -- heures: 800,0 }
+    -- dont_niveau_6_à_8: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_5: Ligne { -- stagiaires: 2 -- heures: 800,0 }
+    -- dont_niveau_4: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_3: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_2: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_cqp_sans_niveau: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- répertoire_spécifique: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- cqp_non_enregistré: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- autres_formations: Ligne { -- stagiaires: 13 -- heures: 100,4 }
+    -- bilans_de_compétences: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- validation_des_acquis: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- spécialités: [
+      Spécialité { -- code: 314 -- stagiaires: 2 -- heures: 800,0 };
+      Spécialité { -- code: 326 -- stagiaires: 4 -- heures: 40,0 };
+      Spécialité { -- code: 315 -- stagiaires: 3 -- heures: 20,0 };
+      Spécialité { -- code: 312 -- stagiaires: 2 -- heures: 20,0 };
+      Spécialité { -- code: 136 -- stagiaires: 2 -- heures: 10,4 };
+      Spécialité { -- code: 100 -- stagiaires: 1 -- heures: 5,0 };
+      Spécialité { -- code: 200 -- stagiaires: 1 -- heures: 5,0 }] }
+  assertion r.total_1.stagiaires = 15 et r.total_1.heures = 900,0
+  assertion r.ligne_2.heures = 8,0
+  assertion r.total_3.stagiaires = 15 et r.total_3.heures = 900,0
+  assertion nombre de r.f3 = 12
+  assertion r.dont_inclus_dans_a
+  assertion (transforme chaque s parmi r.principales_spécialités en s.code)
+    = [314; 326; 315; 312; 136]
+  assertion r.autres_spécialités.stagiaires = 2
+  assertion r.autres_spécialités.heures = 10,0
+  assertion r.total_4.stagiaires = 15 et r.total_4.heures = 900,0
+  assertion r.totaux_égaux
+```

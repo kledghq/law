@@ -1,0 +1,133 @@
+> Module Cibs_l216_40
+
+## Code des impositions sur les biens et services, article L216-40
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre VI : CONSTATATION DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Obligations formelles ; Sous-section 3 : Fiabilisation des données fiscales ; Paragraphe 1 : Comptabilité_
+
+**Systèmes informatisés, logiciels ou systèmes de caisse.** Le champ
+d'application `Procédés` dit si l'assujetti qui comptabilise des opérations
+effectuées à titre onéreux non soumises à l'obligation de facturation de
+l'article L. 216-30 doit utiliser des procédés satisfaisant aux conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des
+données (LPF, art. L. 102 B), dont un décret détermine les caractéristiques,
+et si ces obligations sont adaptées (discothèques, accès à des spectacles
+sur billet d'entrée). À compter du 1er janvier 2027 ; avant, AucunTexte
+(article 286 du code général des impôts).
+
+Lecture retenue : les caractéristiques des procédés et les adaptations sont
+renvoyées au décret, que ce dépôt ne tient pas : `adaptées` dit seulement
+que l'exploitation en relève.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21640_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Condition:
+  -- Inaltérabilité
+  -- Sécurisation
+  -- Conservation
+  -- Archivage
+
+déclaration champ d'application Procédés:
+  entrée date_appréciation contenu date
+  # Opérations à titre onéreux non soumises à l'obligation de facturation de
+  # l'article L. 216-30, que l'assujetti comptabilise.
+  entrée opérations_sans_facturation contenu booléen
+  # Discothèque, ou accès à des spectacles subordonné à un billet d'entrée.
+  entrée discothèque_ou_spectacle_sur_billet contenu booléen
+  résultat texte contenu Texte
+  résultat obligation contenu booléen
+  résultat conditions contenu liste de Condition
+  résultat caractéristiques_fixées_par_décret contenu booléen
+  résultat adaptées contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21640_2027_01_01
+```
+
+```catala
+champ d'application Procédés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition obligation égal à
+    non (texte sous forme AucunTexte) et opérations_sans_facturation
+  définition conditions égal à
+    si obligation
+    alors [Inaltérabilité; Sécurisation; Conservation; Archivage]
+    sinon []
+  définition caractéristiques_fixées_par_décret égal à obligation
+  définition adaptées égal à obligation et discothèque_ou_spectacle_sur_billet
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525377
+
+Un décret détermine les caractéristiques auxquelles répondent les systèmes
+informatisés, logiciels ou systèmes de caisse que l'assujetti doit utiliser
+pour comptabiliser les opérations qu'il effectue à titre onéreux et qui ne
+sont pas soumises à l'obligation de facturation prévue à l'article L. 216-30.
+
+Ces procédés satisfont à des conditions d'inaltérabilité et de sécurisation,
+ainsi qu'aux conditions de conservation et d'archivage des données prévues à
+l'article L. 102 B du livre des procédures fiscales, qui permettent le
+contrôle de celles-ci par l'administration.
+
+Ces obligations sont adaptées pour l'exploitation des discothèques et pour les
+services d'accès à des lieux où sont organisés des spectacles dont l'accès est
+subordonné à l'émission d'un billet d'entrée.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestProcédés:
+  résultat commerce contenu Procédés
+  résultat discothèque contenu Procédés
+  résultat factures contenu Procédés
+  résultat avant contenu Procédés
+
+champ d'application TestProcédés:
+  définition commerce égal à résultat de Procédés avec
+    { -- date_appréciation: |2027-01-01| -- opérations_sans_facturation: vrai
+      -- discothèque_ou_spectacle_sur_billet: faux }
+  définition discothèque égal à résultat de Procédés avec
+    { -- date_appréciation: |2027-06-01| -- opérations_sans_facturation: vrai
+      -- discothèque_ou_spectacle_sur_billet: vrai }
+  définition factures égal à résultat de Procédés avec
+    { -- date_appréciation: |2027-06-01| -- opérations_sans_facturation: faux
+      -- discothèque_ou_spectacle_sur_billet: faux }
+  définition avant égal à résultat de Procédés avec
+    { -- date_appréciation: |2026-12-31| -- opérations_sans_facturation: vrai
+      -- discothèque_ou_spectacle_sur_billet: faux }
+  assertion commerce.obligation et nombre de commerce.conditions = 4
+  assertion commerce.caractéristiques_fixées_par_décret et non commerce.adaptées
+  assertion discothèque.adaptées
+  assertion non factures.obligation
+  assertion non avant.obligation
+```

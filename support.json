@@ -30,20 +30,24 @@
    ],
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -310,20 +314,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -393,8 +401,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -404,21 +412,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -428,6 +437,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -436,11 +448,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -448,6 +460,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -767,20 +783,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -850,8 +870,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -861,21 +881,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -885,6 +906,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -893,11 +917,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -905,6 +929,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -1225,20 +1253,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -1312,8 +1344,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -1323,21 +1355,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1347,6 +1380,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -1355,11 +1391,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1367,6 +1403,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -1690,20 +1730,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -1773,8 +1817,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -1784,21 +1828,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1808,6 +1853,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -1816,11 +1864,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1828,6 +1876,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -2151,20 +2203,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 195,
+     "rules": 198,
      "counts": {
       "calls": 146,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -2225,12 +2281,12 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 94,
+     "rules": 93,
      "counts": {
       "calls": 77,
       "partial": 3,
       "api-unused": 0,
-      "missing": 2,
+      "missing": 1,
       "not-suited": 9,
       "no-rule": 3
      },
@@ -2242,8 +2298,7 @@
       ],
       "api-unused": [],
       "missing": [
-       "FRM-006",
-       "FRM-007"
+       "FRM-006"
       ]
      }
     },
@@ -2268,20 +2323,22 @@
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
       "calls": 21,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-065"
+      ],
       "missing": []
      }
     },
@@ -2568,20 +2625,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -2653,8 +2714,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -2664,21 +2725,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -2688,6 +2750,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -2696,11 +2761,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2708,6 +2773,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -3028,20 +3097,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -3115,8 +3188,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -3126,21 +3199,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3150,6 +3224,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -3158,11 +3235,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3170,6 +3247,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -3493,20 +3574,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -3576,8 +3661,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -3587,21 +3672,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3611,6 +3697,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -3619,11 +3708,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3631,6 +3720,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -3952,20 +4045,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 195,
+     "rules": 198,
      "counts": {
       "calls": 146,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -4028,12 +4125,12 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 90,
+     "rules": 89,
      "counts": {
       "calls": 75,
       "partial": 3,
       "api-unused": 0,
-      "missing": 2,
+      "missing": 1,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -4045,8 +4142,7 @@
       ],
       "api-unused": [],
       "missing": [
-       "FRM-006",
-       "FRM-007"
+       "FRM-006"
       ]
      }
     },
@@ -4071,20 +4167,22 @@
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
       "calls": 21,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-065"
+      ],
       "missing": []
      }
     },
@@ -4352,20 +4450,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -4437,8 +4539,8 @@
      "counts": {
       "calls": 93,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 8,
       "no-rule": 4
      },
@@ -4448,21 +4550,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -4472,6 +4575,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -4480,11 +4586,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4492,6 +4598,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -4801,20 +4911,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 195,
+     "rules": 198,
      "counts": {
       "calls": 146,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -4875,12 +4989,12 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 90,
+     "rules": 89,
      "counts": {
       "calls": 75,
       "partial": 3,
       "api-unused": 0,
-      "missing": 2,
+      "missing": 1,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -4892,8 +5006,7 @@
       ],
       "api-unused": [],
       "missing": [
-       "FRM-006",
-       "FRM-007"
+       "FRM-006"
       ]
      }
     },
@@ -4918,20 +5031,22 @@
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
       "calls": 21,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-065"
+      ],
       "missing": []
      }
     },
@@ -5206,20 +5321,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 195,
+     "rules": 198,
      "counts": {
       "calls": 146,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -5280,12 +5399,12 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 90,
+     "rules": 89,
      "counts": {
       "calls": 75,
       "partial": 3,
       "api-unused": 0,
-      "missing": 2,
+      "missing": 1,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -5297,8 +5416,7 @@
       ],
       "api-unused": [],
       "missing": [
-       "FRM-006",
-       "FRM-007"
+       "FRM-006"
       ]
      }
     },
@@ -5323,20 +5441,22 @@
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
       "calls": 21,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-065"
+      ],
       "missing": []
      }
     },
@@ -5611,20 +5731,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 197,
+     "rules": 200,
      "counts": {
       "calls": 148,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -5696,8 +5820,8 @@
      "counts": {
       "calls": 95,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 2,
+      "api-unused": 1,
+      "missing": 1,
       "not-suited": 10,
       "no-rule": 4
      },
@@ -5707,21 +5831,22 @@
        "FRM-048",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
-       "FRM-006",
+      "api-unused": [
        "FRM-007"
+      ],
+      "missing": [
+       "FRM-006"
       ]
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 64,
+     "rules": 67,
      "counts": {
       "calls": 56,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -5731,6 +5856,9 @@
        "LOC-053"
       ],
       "api-unused": [
+       "LOC-072",
+       "LOC-073",
+       "LOC-074",
        "LOC-071"
       ],
       "missing": []
@@ -5739,11 +5867,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 63,
+     "rules": 68,
      "counts": {
-      "calls": 46,
+      "calls": 47,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 7,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5751,6 +5879,10 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "OTH-065",
+       "OTH-067",
+       "OTH-068",
+       "OTH-069",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -6074,20 +6206,24 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 195,
+     "rules": 198,
      "counts": {
       "calls": 146,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "ACC-200",
+       "ACC-201",
+       "ACC-202"
+      ],
       "missing": []
      }
     },
@@ -6148,12 +6284,12 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 90,
+     "rules": 89,
      "counts": {
       "calls": 75,
       "partial": 3,
       "api-unused": 0,
-      "missing": 2,
+      "missing": 1,
       "not-suited": 7,
       "no-rule": 3
      },
@@ -6165,8 +6301,7 @@
       ],
       "api-unused": [],
       "missing": [
-       "FRM-006",
-       "FRM-007"
+       "FRM-006"
       ]
      }
     },
@@ -6191,20 +6326,22 @@
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 35,
+     "rules": 36,
      "counts": {
       "calls": 21,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-065"
+      ],
       "missing": []
      }
     },

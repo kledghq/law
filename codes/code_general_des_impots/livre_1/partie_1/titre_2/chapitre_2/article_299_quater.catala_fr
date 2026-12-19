@@ -1,5 +1,7 @@
 > Module Cgi_299_quater
 
+> Usage de Cgi_299
+
 ## Code général des impôts, article 299 quater
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre II : Taxe spéciale sur les activités bancaires et financières_
@@ -19,6 +21,11 @@ de l'année n'est pas dans le texte (tarif_donné est toujours faux). Les
 chiffres entre parenthèses (2009, 2011, 2012) sont des tarifs passés et ne
 sont pas tenus. Les oxydes de soufre et l'acide chlorhydrique ne figurent
 plus au tableau.
+
+Le champ ComposanteDeLOpération donne la composante de l'article 299 dont
+relève une opération du tableau : les substances émises dans l'atmosphère,
+des émissions ; les lessives et les matériaux d'extraction, de leur
+composante. Avant la rédaction, AucunTexte et `prévue` est faux.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -66,6 +73,13 @@ déclaration champ d'application TarifTgap:
   # Le chiffre du tableau, en euros par unité (0 avant la rédaction).
   résultat quotité contenu décimal
   résultat unité contenu Unité
+
+déclaration champ d'application ComposanteDeLOpération:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  interne texte contenu Texte
+  résultat prévue contenu booléen
+  résultat composante contenu Cgi_299.Composante
 ```
 
 ### Texte applicable
@@ -166,6 +180,22 @@ champ d'application TarifTgap:
       ou opération = Cadmium
       ou opération = Vanadium
     alors Kilogramme sinon Tonne
+```
+
+```catala
+champ d'application ComposanteDeLOpération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition prévue égal à non (texte sous forme AucunTexte)
+  définition composante égal à
+    si (opération sous forme LessivesMoinsDe5
+      ou opération sous forme LessivesDe5À30
+      ou opération sous forme LessivesPlusDe30)
+    alors Cgi_299.Composante.Lessives
+    sinon si opération sous forme MatériauxExtraction
+    alors Cgi_299.Composante.MatériauxExtraction
+    sinon Cgi_299.Composante.Émissions
 ```
 
 ### Version à compter du 2026-03-31 | LEGIARTI000053189794
@@ -374,4 +404,28 @@ champ d'application TestTarifs:
   définition extraction égal à résultat de TarifTgap avec
     { -- date_appréciation: |2026-12-31| -- opération: MatériauxExtraction }
   assertion extraction.quotité = 0,20 et extraction.unité = Tonne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComposante:
+  résultat poussières contenu ComposanteDeLOpération
+  résultat lessive contenu ComposanteDeLOpération
+  résultat extraction contenu ComposanteDeLOpération
+  résultat avant contenu ComposanteDeLOpération
+
+champ d'application TestComposante:
+  définition poussières égal à résultat de ComposanteDeLOpération avec
+    { -- date_appréciation: |2026-03-31| -- opération: Poussières }
+  définition lessive égal à résultat de ComposanteDeLOpération avec
+    { -- date_appréciation: |2026-12-19| -- opération: LessivesPlusDe30 }
+  définition extraction égal à résultat de ComposanteDeLOpération avec
+    { -- date_appréciation: |2026-12-19| -- opération: MatériauxExtraction }
+  définition avant égal à résultat de ComposanteDeLOpération avec
+    { -- date_appréciation: |2026-03-30| -- opération: Poussières }
+  assertion poussières.prévue
+  assertion poussières.composante sous forme Cgi_299.Composante.Émissions
+  assertion lessive.composante sous forme Cgi_299.Composante.Lessives
+  assertion extraction.composante sous forme Cgi_299.Composante.MatériauxExtraction
+  assertion non avant.prévue
 ```
