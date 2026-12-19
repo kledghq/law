@@ -234,3 +234,5 @@ repository.
 | 217 | The 209 B profit of a controlled foreign company is not added to the 2058-A: the law package has no line for it, so the user enters a manual reintegration. | `lib/corporate-tax/international.ts` | CGI 209 B (`controlledForeignCompany`) | low | open |
 | 218 | DSN event reports (dsn-signalement) still leave the calendar on export: an export is not a filing. | `lib/deadlines`, `lib/payroll/dsn/dsn-events.service.ts` | | medium | open |
 | 219 | The printed advertising tax is computed but not carried onto the CA3 line 47 automatically. | `lib/other-taxes/rules.ts`, `lib/vat-returns` | CGI 302 bis MA, CIBS L454-36 (`printedAdvertisingTax`) | low | open |
+| 220 | The 75 % withholding on dividends paid in a non-cooperative State is offered only for non-resident beneficiaries; CGI 187, 2 also covers a resident paid there. | `lib/dividends/rules.ts` | CGI 187, 2 | low | open |
+| 221 | nonResidentWithholdingPayment is never given feeWithholding, so the 8 € threshold rule before 2020-12-31 would not cover 182 B; no effect while the 182 B rule starts 2022-05-07. | `lib/deadlines/engine.ts` | CGI 182 B, 1959 | low | open |
