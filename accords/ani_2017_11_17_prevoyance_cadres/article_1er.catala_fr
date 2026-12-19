@@ -1,0 +1,145 @@
+> Module Prevoyance_cadres_1er
+
+## Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036732007
+
+**What this article computes.** Cotisation donne la cotisation de prévoyance
+des cadres à la charge exclusive de l'employeur : 1,50 % de la tranche de
+rémunération inférieure au plafond fixé pour les cotisations de sécurité
+sociale, pour tout bénéficiaire de l'article 2 (ingénieurs et cadres,
+assimilés), affectée par priorité à la couverture d'avantages en cas de décès.
+La rémunération et le plafond de la période sont des entrées ; le montant est
+arrondi au centime. Avant le 1er janvier 2019, date d'entrée en vigueur de
+l'accord (article 4), pas de règle.
+
+Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : même taux à
+compter de 2019.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Prevoyancecadres_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Cotisation:
+  entrée date_appréciation contenu date
+  entrée rémunération contenu argent
+  # Plafond fixé pour les cotisations de sécurité sociale (article L. 241-3)
+  # pour la période.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Prevoyancecadres_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | KALIARTI000036732016
+
+Les employeurs s'engagent à verser, pour tout bénéficiaire visé à l'article 2
+du présent accord, une cotisation à leur charge exclusive, égale à 1,50 % de
+la tranche de rémunération inférieure au plafond fixé pour les cotisations de
+sécurité sociale.
+
+Cette contribution doit être versée à une institution de prévoyance ou à un
+organisme d'assurance pour les bénéficiaires visés à l'article articles 2.1 et
+2.2 du présent accord.
+
+Elle est affectée par priorité à la couverture d'avantages en cas de décès.
+
+Tout bénéficiaire visé au premier alinéa peut, quel que soit son âge,
+prétendre, en application du présent article, à la constitution d'avantages en
+cas de décès dont le montant peut varier en fonction de l'âge atteint. Ces
+avantages sont maintenus en cas de maladie ou d'invalidité, jusqu'à
+liquidation de la retraite.
+
+Peuvent cependant être exclus du bénéfice des présentes dispositions les décès
+résultant d'un fait de guerre ou d'un suicide volontaire et conscient
+survenant dans la première année de l'admission au régime de prévoyance.
+
+Les employeurs qui, lors du décès d'un participant, ne justifient pas avoir
+souscrit un contrat comportant le versement de la cotisation visée au premier
+paragraphe, sont tenus de verser aux ayants droit du cadre ou du VRP décédé
+une somme égale à trois fois le plafond annuel de la sécurité sociale en
+vigueur lors du décès.
+
+Le versement de cette somme est effectué dans l'ordre suivant : au conjoint
+survivant non séparé de droit ou de fait, à défaut aux descendants et à défaut
+à la succession.
+
+### Règles
+
+```catala
+champ d'application Cotisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « une cotisation à leur charge exclusive, égale à 1,50 % de la tranche de
+  # rémunération inférieure au plafond fixé pour les cotisations de sécurité
+  # sociale »
+  définition taux égal à si applicable alors 1,50 % sinon 0,0
+  définition assiette égal à
+    si non applicable ou rémunération <= 0 € alors 0 €
+    sinon (si rémunération > plafond alors plafond sinon rémunération)
+  définition montant égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Cotisation
+
+champ d'application TestAvant:
+  définition r égal à résultat de Cotisation avec {
+    -- date_appréciation: |2018-12-31|
+    -- rémunération: 5 000 €
+    -- plafond: 3 311 € }
+  assertion non r.applicable
+  assertion r.montant = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisation:
+  résultat sous_plafond contenu Cotisation
+  résultat au_dessus contenu Cotisation
+  résultat au_delà_de_2_puissance_31 contenu Cotisation
+
+champ d'application TestCotisation:
+  définition sous_plafond égal à résultat de Cotisation avec {
+    -- date_appréciation: |2019-01-01|
+    -- rémunération: 3 000 €
+    -- plafond: 3 377 € }
+  définition au_dessus égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 6 000 €
+    -- plafond: 4 005 € }
+  définition au_delà_de_2_puissance_31 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 50 000 000 €
+    -- plafond: 30 000 000 € }
+  assertion sous_plafond.montant = 45 €
+  assertion au_dessus.assiette = 4 005 €
+  assertion au_dessus.montant = 60,08 €
+  assertion au_delà_de_2_puissance_31.montant = 450 000 €
+```
