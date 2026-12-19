@@ -1,0 +1,226 @@
+> Module Securite_sociale_r243_12
+
+## Code de la sécurité sociale, article R243-12
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
+
+**Pénalité pour retard de la déclaration sociale nominative (à compter de
+2020).** Le champ Pénalité donne la pénalité de 1,5 % du plafond mensuel de
+la sécurité sociale par salarié ou assimilé, appliquée pour chaque mois ou
+fraction de mois de retard, en cas de défaut de production des déclarations
+aux échéances (ou d'omission de salariés) ; calculée sur l'effectif connu ou
+transmis lors de la dernière déclaration ; plafonnée à 150 % du plafond
+mensuel par entreprise lorsque le défaut n'excède pas cinq jours, une seule
+fois par année civile. Lectures retenues : le mois de retard est compté dès
+qu'une fraction en est écoulée après l'échéance, de quantième à quantième ;
+les cinq jours se comptent de l'échéance au jour de la production ; la
+pénalité est arrondie au centime. L'appelant donne le plafond mensuel en
+vigueur. Jusqu'au 31 décembre 2019, l'article ne fixe pas de pénalité (elle
+était au III de l'article R. 133-14). Rédactions en vigueur depuis le 1er
+janvier 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer24312_2018_01_01
+  -- Securitesocialer24312_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Pénalité:
+  entrée date_appréciation contenu date
+  entrée date_échéance contenu date
+  entrée date_production contenu date
+  # Effectif connu ou transmis lors de la dernière déclaration (ou nombre de
+  # salariés omis).
+  entrée salariés contenu entier
+  entrée plafond_mensuel contenu argent
+  # Le plafonnement des cinq jours a déjà servi dans l'année civile.
+  entrée plafonnement_déjà_utilisé contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat nombre_de_mois contenu entier
+  résultat cinq_jours_au_plus contenu booléen
+  résultat plafonnée contenu booléen
+  résultat pénalité contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialer24312_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialer24312_2020_01_01
+```
+
+### Version du 2018-01-01 au 2020-01-01 | LEGIARTI000034668572
+
+Les dispositions des articles R. 243-10 et R. 242-2 ne sont pas applicables
+aux travailleurs à domicile mentionnés au 1° de l'article L. 311-3, ni aux
+assurés pour lesquels les cotisations ou les salaires servant de base à
+celles-ci sont fixés forfaitairement par arrêté du ministre chargé de la
+sécurité sociale.
+
+### Version à compter du 2020-01-01 | LEGIARTI000039222430
+
+Une pénalité de 1,5 % du plafond mensuel de sécurité sociale mentionné à
+l'article L. 133-5-4 par salarié ou assimilé est applicable aux employeurs en
+cas de défaut de production des déclarations aux échéances prescrites ou en
+cas d'omission de salariés ou assimilés.
+
+Cette pénalité est appliquée pour chaque mois ou fraction de mois de retard.
+La pénalité est calculée en fonction de l'effectif connu ou transmis lors de
+la dernière déclaration produite par l'employeur. Lorsque le défaut de
+production n'excède pas cinq jours, la pénalité est plafonnée à 150 % du
+plafond mensuel de sécurité sociale en vigueur par entreprise. Ce plafonnement
+n'est applicable qu'une seule fois par année civile.
+
+### Règles
+
+```catala
+champ d'application Pénalité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à
+    texte sous forme Securitesocialer24312_2020_01_01
+    et date_production > date_échéance
+
+  # « Cette pénalité est appliquée pour chaque mois ou fraction de mois de
+  # retard. »
+  définition nombre_de_mois égal à
+    soit n égal à
+      (Date.accès_année de date_production - Date.accès_année de date_échéance) * 12
+      + Date.accès_mois de date_production - Date.accès_mois de date_échéance
+    dans
+    si non concerné alors 0
+    sinon si Date.ajout_arrondi_inférieur de date_échéance, (n * 1 mois)
+             >= date_production
+    alors n
+    sinon n + 1
+
+  définition cinq_jours_au_plus égal à
+    concerné et date_production <= date_échéance + 5 jour
+
+  # « Lorsque le défaut de production n'excède pas cinq jours, la pénalité
+  # est plafonnée à 150 % du plafond mensuel de sécurité sociale en vigueur
+  # par entreprise. Ce plafonnement n'est applicable qu'une seule fois par
+  # année civile. »
+  définition plafonnée égal à
+    cinq_jours_au_plus et non plafonnement_déjà_utilisé
+
+  # « Une pénalité de 1,5 % du plafond mensuel de sécurité sociale [...] par
+  # salarié ou assimilé »
+  définition pénalité égal à
+    soit brute égal à
+      plafond_mensuel * (1,5 % * (décimal de salariés) * (décimal de nombre_de_mois))
+    dans
+    si non concerné alors 0 €
+    sinon si plafonnée alors Argent.min de brute, (plafond_mensuel * 150 %)
+    sinon brute
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPénalité:
+  résultat deux_jours contenu Pénalité
+  résultat deux_jours_gros contenu Pénalité
+  résultat déjà contenu Pénalité
+  résultat six_jours contenu Pénalité
+  résultat deux_mois contenu Pénalité
+  résultat à_temps contenu Pénalité
+  résultat v2019 contenu Pénalité
+  résultat grand contenu Pénalité
+
+champ d'application TestPénalité:
+  # Plafond mensuel de 4 005 € (2026) ; trois salariés, deux jours.
+  définition deux_jours égal à résultat de Pénalité avec {
+    -- date_appréciation: |2026-03-07| -- date_échéance: |2026-03-05|
+    -- date_production: |2026-03-07| -- salariés: 3
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: faux }
+  assertion deux_jours.nombre_de_mois = 1
+  assertion deux_jours.pénalité = 180,23 €
+  définition deux_jours_gros égal à résultat de Pénalité avec {
+    -- date_appréciation: |2026-03-07| -- date_échéance: |2026-03-05|
+    -- date_production: |2026-03-07| -- salariés: 120
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: faux }
+  assertion deux_jours_gros.plafonnée
+  assertion deux_jours_gros.pénalité = 6 007,50 €
+  définition déjà égal à résultat de Pénalité avec {
+    -- date_appréciation: |2026-03-07| -- date_échéance: |2026-03-05|
+    -- date_production: |2026-03-07| -- salariés: 120
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: vrai }
+  assertion déjà.pénalité = 7 209 €
+  définition six_jours égal à résultat de Pénalité avec {
+    -- date_appréciation: |2026-03-11| -- date_échéance: |2026-03-05|
+    -- date_production: |2026-03-11| -- salariés: 120
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: faux }
+  assertion non six_jours.plafonnée
+  assertion six_jours.pénalité = 7 209 €
+  définition deux_mois égal à résultat de Pénalité avec {
+    -- date_appréciation: |2026-04-06| -- date_échéance: |2026-03-05|
+    -- date_production: |2026-04-06| -- salariés: 1
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: faux }
+  assertion deux_mois.nombre_de_mois = 2
+  assertion deux_mois.pénalité = 120,15 €
+  définition à_temps égal à résultat de Pénalité avec {
+    -- date_appréciation: |2026-03-05| -- date_échéance: |2026-03-05|
+    -- date_production: |2026-03-05| -- salariés: 3
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: faux }
+  assertion à_temps.pénalité = 0 €
+  définition v2019 égal à résultat de Pénalité avec {
+    -- date_appréciation: |2019-12-31| -- date_échéance: |2019-12-05|
+    -- date_production: |2019-12-31| -- salariés: 3
+    -- plafond_mensuel: 3 377 € -- plafonnement_déjà_utilisé: faux }
+  assertion non v2019.concerné
+  # Au-delà de 2^31 centimes : 40 000 salariés, trente-six mois.
+  définition grand égal à résultat de Pénalité avec {
+    -- date_appréciation: |2029-03-05| -- date_échéance: |2026-03-05|
+    -- date_production: |2029-03-05| -- salariés: 40000
+    -- plafond_mensuel: 4 005 € -- plafonnement_déjà_utilisé: faux }
+  assertion grand.nombre_de_mois = 36
+  assertion grand.pénalité = 86 508 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2019-12-31| }).texte
+  assertion veille_0 sous forme Securitesocialer24312_2018_01_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2020-01-01| }).texte
+  assertion jour_0 sous forme Securitesocialer24312_2020_01_01
+```
