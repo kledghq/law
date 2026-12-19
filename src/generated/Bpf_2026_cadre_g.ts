@@ -18,13 +18,30 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 22, 12, 22, 19, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 46, 29, 48, 55, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 47, 8, 47, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 48, 8, 48, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 56, 12, 56, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 59, 23, 60, 74, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 61, 3, 61, 65, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 30, 12, 30, 19, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 32, 12, 32, 29, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 34, 12, 34, 34, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 58, 29, 60, 55, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 59, 8, 59, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 60, 8, 60, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 63, 39, 63, 62, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 65, 5, 65, 49, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 73, 12, 73, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 76, 23, 78, 44, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 79, 3, 79, 65, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 80, 3, 80, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P12 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 81, 3, 81, 37, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P13 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 85, 12, 85, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P14 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 86, 12, 86, 25, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P15 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 87, 12, 87, 16, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P16 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 91, 37, 93, 35, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P17 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 94, 3, 94, 46, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P18 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 95, 3, 95, 55, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P19 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 97, 35, 99, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P20 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 100, 3, 100, 48, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P21 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 101, 3, 101, 53, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P22 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 102, 26, 104, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P23 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 105, 3, 105, 40, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
 
 export interface Ligne {
   readonly stagiaires: R.Integer;
@@ -33,28 +50,46 @@ export interface Ligne {
 
 export interface CadreG {
   readonly ligne5: Ligne;
+  readonly stagiairesRequis: boolean;
+  readonly coherentAvecLigne10: boolean;
 }
 
 export interface TestCadreG {
   readonly r: CadreG;
 }
 
+export interface TestLigne10SansStagiaires {
+  readonly sansStagiaires: CadreG;
+  readonly sansProduits: CadreG;
+  readonly vide: CadreG;
+}
+
 export interface CadreGIn {
   readonly formationsConfieesIn: Ligne;
+  readonly produitsLigne10In: R.Money;
 }
 
 export interface TestCadreGIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6];
+export interface TestLigne10SansStagiairesIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23];
 
 export function cadreG(cadreGIn: CadreGIn): CadreG {
   let formationsConfiees!: Ligne;
+  let produitsLigne10!: R.Money;
   let ligne5!: Ligne;
   let ligne5__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let arg!: readonly [Ligne, R.SourcePosition];
+  let arg!: any;
+  let stagiairesRequis!: boolean;
+  let stagiairesRequis__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let coherentAvecLigne10!: boolean;
+  let coherentAvecLigne10__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   formationsConfiees = cadreGIn.formationsConfieesIn;
-  ligne5__1 = R.present([{ stagiaires: formationsConfiees.stagiaires, heures: R.roundDecimal(formationsConfiees.heures) }, loc[1]] as const);
+  produitsLigne10 = cadreGIn.produitsLigne10In;
+  ligne5__1 = R.present([{ stagiaires: formationsConfiees.stagiaires, heures: R.roundDecimal(formationsConfiees.heures) }, loc[3]] as const);
   if (ligne5__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -62,7 +97,23 @@ export function cadreG(cadreGIn: CadreGIn): CadreG {
     arg = ligne5__1.value;
     ligne5 = arg[0];
   }
-  return { ligne5: ligne5 };
+  stagiairesRequis__1 = R.present([(produitsLigne10 > BigInt(0)), loc[6]] as const);
+  if (stagiairesRequis__1.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (stagiairesRequis__1.tag === "Present") {
+    arg = stagiairesRequis__1.value;
+    stagiairesRequis = arg[0];
+  }
+  coherentAvecLigne10__1 = R.present([(stagiairesRequis === (ligne5.stagiaires > BigInt(0))), loc[7]] as const);
+  if (coherentAvecLigne10__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (coherentAvecLigne10__1.tag === "Present") {
+    arg = coherentAvecLigne10__1.value;
+    coherentAvecLigne10 = arg[0];
+  }
+  return { ligne5: ligne5, stagiairesRequis: stagiairesRequis, coherentAvecLigne10: coherentAvecLigne10 };
 }
 
 export function testCadreG(testCadreGIn: TestCadreGIn): TestCadreG {
@@ -71,11 +122,11 @@ export function testCadreG(testCadreGIn: TestCadreGIn): TestCadreG {
   let result1!: CadreG;
   let r__1!: R.Option<readonly [CadreG, R.SourcePosition]>;
   let arg!: readonly [CadreG, R.SourcePosition];
-  result = cadreG({ formationsConfieesIn: { stagiaires: BigInt(12), heures: R.Decimal.of("169/2") } });
-  result1 = { ligne5: result.ligne5 };
-  r__1 = R.present([result1, loc[5]] as const);
+  result = cadreG({ formationsConfieesIn: { stagiaires: BigInt(12), heures: R.Decimal.of("169/2") }, produitsLigne10In: BigInt(2147483648) });
+  result1 = { ligne5: result.ligne5, stagiairesRequis: result.stagiairesRequis, coherentAvecLigne10: result.coherentAvecLigne10 };
+  r__1 = R.present([result1, loc[9]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[8]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -83,9 +134,84 @@ export function testCadreG(testCadreGIn: TestCadreGIn): TestCadreG {
   }
   if ((!((r.ligne5.stagiaires === BigInt(12)) && (R.compareRat(r.ligne5.heures, R.Decimal.of("85")) === 0)))) {
     r;
-    R.error("AssertionFailed", loc[6]);
+    R.error("AssertionFailed", loc[10]);
+  }
+  if ((!r.stagiairesRequis)) {
+    r;
+    R.error("AssertionFailed", loc[11]);
+  }
+  if ((!r.coherentAvecLigne10)) {
+    r;
+    R.error("AssertionFailed", loc[12]);
   }
   return { r: r };
+}
+
+export function testLigne10SansStagiaires(testLigne10SansStagiairesIn: TestLigne10SansStagiairesIn): TestLigne10SansStagiaires {
+  let sansStagiaires!: CadreG;
+  let result!: CadreG;
+  let result1!: CadreG;
+  let sansStagiaires__1!: R.Option<readonly [CadreG, R.SourcePosition]>;
+  let arg!: readonly [CadreG, R.SourcePosition];
+  let sansProduits!: CadreG;
+  let result__1!: CadreG;
+  let result1__1!: CadreG;
+  let sansProduits__1!: R.Option<readonly [CadreG, R.SourcePosition]>;
+  let vide!: CadreG;
+  let result__2!: CadreG;
+  let result1__2!: CadreG;
+  let vide__1!: R.Option<readonly [CadreG, R.SourcePosition]>;
+  result = cadreG({ formationsConfieesIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, produitsLigne10In: BigInt(1) });
+  result1 = { ligne5: result.ligne5, stagiairesRequis: result.stagiairesRequis, coherentAvecLigne10: result.coherentAvecLigne10 };
+  sansStagiaires__1 = R.present([result1, loc[16]] as const);
+  if (sansStagiaires__1.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (sansStagiaires__1.tag === "Present") {
+    arg = sansStagiaires__1.value;
+    sansStagiaires = arg[0];
+  }
+  result__1 = cadreG({ formationsConfieesIn: { stagiaires: BigInt(4), heures: R.Decimal.of("21") }, produitsLigne10In: BigInt(0) });
+  result1__1 = { ligne5: result__1.ligne5, stagiairesRequis: result__1.stagiairesRequis, coherentAvecLigne10: result__1.coherentAvecLigne10 };
+  sansProduits__1 = R.present([result1__1, loc[19]] as const);
+  if (sansProduits__1.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (sansProduits__1.tag === "Present") {
+    arg = sansProduits__1.value;
+    sansProduits = arg[0];
+  }
+  result__2 = cadreG({ formationsConfieesIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, produitsLigne10In: BigInt(0) });
+  result1__2 = { ligne5: result__2.ligne5, stagiairesRequis: result__2.stagiairesRequis, coherentAvecLigne10: result__2.coherentAvecLigne10 };
+  vide__1 = R.present([result1__2, loc[22]] as const);
+  if (vide__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (vide__1.tag === "Present") {
+    arg = vide__1.value;
+    vide = arg[0];
+  }
+  if ((!sansStagiaires.stagiairesRequis)) {
+    sansStagiaires;
+    R.error("AssertionFailed", loc[17]);
+  }
+  if ((!(!sansStagiaires.coherentAvecLigne10))) {
+    sansStagiaires;
+    R.error("AssertionFailed", loc[18]);
+  }
+  if ((!(!sansProduits.stagiairesRequis))) {
+    sansProduits;
+    R.error("AssertionFailed", loc[20]);
+  }
+  if ((!(!sansProduits.coherentAvecLigne10))) {
+    sansProduits;
+    R.error("AssertionFailed", loc[21]);
+  }
+  if ((!vide.coherentAvecLigne10)) {
+    vide;
+    R.error("AssertionFailed", loc[23]);
+  }
+  return { sansStagiaires: sansStagiaires, sansProduits: sansProduits, vide: vide };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -96,14 +222,77 @@ export const __tests: Record<string, () => unknown> = {
     testCadreG1 = testCadreG({  });
     if ((!(testCadreG1.r.ligne5.stagiaires === BigInt(12)))) {
       testCadreG1;
-      R.error("AssertionFailed", loc[2], "Automatic test for stagiaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for stagiaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testCadreG1.r.ligne5.heures, R.Decimal.of("85")) === 0))) {
       testCadreG1;
-      R.error("AssertionFailed", loc[3], "Automatic test for heures: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for heures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCadreG1.r.stagiairesRequis === true))) {
+      testCadreG1;
+      R.error("AssertionFailed", loc[1], "Automatic test for stagiaires_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCadreG1.r.coherentAvecLigne10 === true))) {
+      testCadreG1;
+      R.error("AssertionFailed", loc[2], "Automatic test for cohérent_avec_ligne_10: inconsistency between interpreter and runtime detected");
     }
     testCadreGTest = testCadreG1;
     return testCadreGTest;
+  },
+  "TestLigne10SansStagiaires": () => {
+    let testLigne10SansStagiaires1!: TestLigne10SansStagiaires;
+    let testLigne10SansStagiairesTest!: TestLigne10SansStagiaires;
+    testLigne10SansStagiaires1 = testLigne10SansStagiaires({  });
+    if ((!(testLigne10SansStagiaires1.sansStagiaires.ligne5.stagiaires === BigInt(0)))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[4], "Automatic test for stagiaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigne10SansStagiaires1.sansStagiaires.ligne5.heures, R.Decimal.of("0")) === 0))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[5], "Automatic test for heures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.sansStagiaires.stagiairesRequis === true))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[1], "Automatic test for stagiaires_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.sansStagiaires.coherentAvecLigne10 === false))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[2], "Automatic test for cohérent_avec_ligne_10: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.sansProduits.ligne5.stagiaires === BigInt(4)))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[4], "Automatic test for stagiaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigne10SansStagiaires1.sansProduits.ligne5.heures, R.Decimal.of("21")) === 0))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[5], "Automatic test for heures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.sansProduits.stagiairesRequis === false))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[1], "Automatic test for stagiaires_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.sansProduits.coherentAvecLigne10 === false))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[2], "Automatic test for cohérent_avec_ligne_10: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.vide.ligne5.stagiaires === BigInt(0)))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[4], "Automatic test for stagiaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigne10SansStagiaires1.vide.ligne5.heures, R.Decimal.of("0")) === 0))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[5], "Automatic test for heures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.vide.stagiairesRequis === false))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[1], "Automatic test for stagiaires_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigne10SansStagiaires1.vide.coherentAvecLigne10 === true))) {
+      testLigne10SansStagiaires1;
+      R.error("AssertionFailed", loc[2], "Automatic test for cohérent_avec_ligne_10: inconsistency between interpreter and runtime detected");
+    }
+    testLigne10SansStagiairesTest = testLigne10SansStagiaires1;
+    return testLigne10SansStagiairesTest;
   },
 }
 
