@@ -53,7 +53,6 @@ déclaration champ d'application IndemnitéDeLicenciement:
   entrée faute_grave_ou_lourde contenu booléen
   interne texte contenu Texte
   interne années_de_présence contenu décimal
-  interne légale contenu Travail_r1234_2.IndemnitéMinimale
   résultat applicable contenu booléen
   résultat due contenu booléen
   résultat mois_de_rémunération contenu décimal
@@ -89,17 +88,19 @@ champ d'application IndemnitéDeLicenciement:
   définition due égal à faux
   étiquette aucun
   définition mois_de_rémunération égal à 0,0
-  définition légale égal à
-    résultat de Travail_r1234_2.IndemnitéMinimale avec {
-      -- date_appréciation: date_appréciation
-      -- salaire_de_référence: salaire_de_référence_légal
-      -- années_pleines: années_pleines
-      -- mois_complets: mois_complets }
   définition indemnité_conventionnelle égal à
     si due alors rémunération_douze_mois * (mois_de_rémunération / 12,0)
     sinon 0 €
+  # L'indemnité légale (code du travail, article R. 1234-2), calculée
+  # seulement quand l'indemnité est due.
   définition indemnité_légale égal à
-    si due alors légale.indemnité sinon 0 €
+    si due alors
+      (résultat de Travail_r1234_2.IndemnitéMinimale avec {
+        -- date_appréciation: date_appréciation
+        -- salaire_de_référence: salaire_de_référence_légal
+        -- années_pleines: années_pleines
+        -- mois_complets: mois_complets }).indemnité
+    sinon 0 €
 ```
 
 ### Version à compter du 2023-05-01 | KALIARTI000047513839
