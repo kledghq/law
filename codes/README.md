@@ -153,10 +153,10 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 179 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 186 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
-- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 18 in Catala
-- [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 11 in Catala
+- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 19 in Catala
+- [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 13 in Catala
 - [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 11 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
@@ -167,6 +167,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
 - [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles, 2 in Catala
+- [Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat](textes_non_codifies/decrets/decret_95_85/README.md): 6 articles
 - [Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique](textes_non_codifies/decrets/decret_2008_1354/README.md): 5 articles, 1 in Catala
 - [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala
 - [Décret n° 2014-1569 du 22 décembre 2014 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2014_1569/README.md): 4 articles, 1 in Catala
@@ -187,7 +188,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2025_1228/README.md): 4 articles, 1 in Catala
 - [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
 - [Décret n° 2026-677 du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/decrets/decret_2026_677/README.md): 19 articles
-- [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 7 in Catala
+- [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 9 in Catala
 - [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1).](textes_non_codifies/lois/loi_2004_575/README.md): 86 articles, 1 in Catala
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
@@ -203,5 +204,6 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
 - [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
 - [Loi n° 51-711 du 7 juin 1951 sur l'obligation, la coordination et le secret en matière de statistiques.](textes_non_codifies/lois/loi_51_711/README.md): 13 articles
+- [Loi n° 72-657 du 13 juillet 1972 instituant des mesures en faveur de certaines catégories de commerçants et artisans âgés](textes_non_codifies/lois/loi_72_657/README.md): 6 articles
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles, 1 in Catala
 - [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles, 1 in Catala

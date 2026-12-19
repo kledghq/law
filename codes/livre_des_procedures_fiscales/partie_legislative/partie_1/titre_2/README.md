@@ -2,11 +2,11 @@
 
 [Livre des procédures fiscales](../../../README.md) › [Partie législative](../../README.md) › [Première partie : Partie législative](../README.md)
 
-410 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+410 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre premier : Le droit de contrôle de l'administration](chapitre_1/README.md): 149 articles, 3 in Catala
+- [Chapitre premier : Le droit de contrôle de l'administration](chapitre_1/README.md): 149 articles, 5 in Catala
 - [Chapitre I bis : Le droit d'enquête](chapitre_1_bis/README.md): 6 articles
 - [Chapitre I ter : Le droit de contrôle des entrepôts](chapitre_1_ter/README.md): 2 articles
 - [Chapitre Ier sexies : Le droit de contrôle en matière de détention de logiciels de comptabilité ou de gestion ou de systèmes de caisse](chapitre_1_sexies/README.md): 1 article

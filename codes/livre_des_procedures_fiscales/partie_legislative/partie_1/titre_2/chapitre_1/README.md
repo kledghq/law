@@ -2,11 +2,11 @@
 
 [Livre des procédures fiscales](../../../../README.md) › [Partie législative](../../../README.md) › [Première partie : Partie législative](../../README.md) › [Titre II : Le contrôle de l'impôt](../README.md)
 
-149 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+149 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Section I : Dispositions générales](section_1/README.md): 28 articles, 1 in Catala
+- [Section I : Dispositions générales](section_1/README.md): 28 articles, 3 in Catala
 - [Section II : Dispositions particulières à certains impôts](section_2/README.md): 43 articles
 - [Section III : Modalités d'exercice du droit de contrôle](section_3/README.md): 24 articles, 2 in Catala
 - [Section IV : Procédures de rectification](section_4/README.md): 23 articles

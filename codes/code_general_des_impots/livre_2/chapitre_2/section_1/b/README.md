@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre II : Pénalités](../../README.md) › [Section I : Dispositions communes](../README.md)
 
-44 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+44 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -11,7 +11,7 @@
 - [2 bis : Infraction à l'obligation de présenter la comptabilité sous forme dématérialisée, une comptabilité analytique ou des comptes consolidés](2_bis/README.md): 6 articles, 1 in Catala
 - [3 : Retard de paiement des impôts](3/README.md): 5 articles, 2 in Catala
 - [3 bis : Autres sanctions relatives aux infractions constitutives de manquements graves](3_bis/README.md): 2 articles
-- [4 : Opposition à fonction et obstacle au contrôle de l'impôt](4/README.md): 5 articles, 1 in Catala
+- [4 : Opposition à fonction et obstacle au contrôle de l'impôt](4/README.md): 5 articles, 2 in Catala
 - [5 : Infractions commises par les tiers déclarants](5/README.md): 1 article, 1 in Catala
 - [6 : Infractions aux règles de facturation](6/README.md): 1 article
 - [7 : Non-respect des obligations de déclaration ou paiement par voie électronique](7/README.md): 1 article, 1 in Catala
