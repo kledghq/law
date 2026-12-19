@@ -19,27 +19,55 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as travailL3121_27 from "./Travail_l3121_27.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 31, 12, 31, 17, ["Code du travail, article L3242-1"])
-const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 37, 12, 37, 29, ["Code du travail, article L3242-1"])
-const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 38, 12, 38, 34, ["Code du travail, article L3242-1"])
-const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 46, 27, 46, 37, ["Texte applicable", "Code du travail, article L3242-1"])
-const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 51, 22, 51, 46, ["Texte applicable", "Code du travail, article L3242-1"])
-const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 75, 5, 76, 57, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
-const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 79, 47, 79, 52, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
-const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 81, 5, 83, 18, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
-const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 85, 5, 85, 45, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
-const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 93, 12, 93, 17, ["Tests", "Code du travail, article L3242-1"])
-const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 97, 5, 98, 52, ["Tests", "Code du travail, article L3242-1"])
-const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 99, 3, 99, 40, ["Tests", "Code du travail, article L3242-1"])
-const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 105, 12, 105, 13, ["Tests", "Code du travail, article L3242-1"])
-const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 109, 23, 112, 4, ["Tests", "Code du travail, article L3242-1"])
-const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 113, 3, 113, 50, ["Tests", "Code du travail, article L3242-1"])
-const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 117, 12, 117, 13, ["Tests", "Code du travail, article L3242-1"])
-const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 121, 23, 124, 4, ["Tests", "Code du travail, article L3242-1"])
-const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 125, 3, 125, 50, ["Tests", "Code du travail, article L3242-1"])
-const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 129, 12, 129, 13, ["Tests", "Code du travail, article L3242-1"])
-const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 133, 23, 136, 4, ["Tests", "Code du travail, article L3242-1"])
-const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 137, 3, 137, 52, ["Tests", "Code du travail, article L3242-1"])
+const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 40, 12, 40, 17, ["Code du travail, article L3242-1"])
+const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 46, 12, 46, 29, ["Code du travail, article L3242-1"])
+const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 47, 12, 47, 34, ["Code du travail, article L3242-1"])
+const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 58, 12, 58, 22, ["Code du travail, article L3242-1"])
+const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 59, 12, 59, 30, ["Code du travail, article L3242-1"])
+const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 60, 12, 60, 19, ["Code du travail, article L3242-1"])
+const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 61, 12, 61, 20, ["Code du travail, article L3242-1"])
+const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Code du travail, article L3242-1"])
+const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 74, 22, 74, 46, ["Texte applicable", "Code du travail, article L3242-1"])
+const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 98, 5, 99, 57, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 102, 47, 102, 52, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 104, 5, 106, 18, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 108, 5, 108, 45, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 112, 5, 113, 57, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 115, 40, 115, 45, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 116, 22, 116, 39, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 119, 5, 119, 68, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 121, 5, 121, 58, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 124, 5, 125, 14, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 124, 44, 124, 72, ["Version à compter du 2008-05-01", "Code du travail, article L3242-1"])
+const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 133, 12, 133, 17, ["Tests", "Code du travail, article L3242-1"])
+const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 137, 5, 138, 52, ["Tests", "Code du travail, article L3242-1"])
+const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 139, 3, 139, 40, ["Tests", "Code du travail, article L3242-1"])
+const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 145, 12, 145, 13, ["Tests", "Code du travail, article L3242-1"])
+const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 149, 23, 152, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 153, 3, 153, 50, ["Tests", "Code du travail, article L3242-1"])
+const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 157, 12, 157, 13, ["Tests", "Code du travail, article L3242-1"])
+const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 161, 23, 164, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 165, 3, 165, 50, ["Tests", "Code du travail, article L3242-1"])
+const $P29 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 169, 12, 169, 13, ["Tests", "Code du travail, article L3242-1"])
+const $P30 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 173, 23, 176, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P31 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 177, 3, 177, 52, ["Tests", "Code du travail, article L3242-1"])
+const $P32 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 183, 12, 183, 24, ["Tests", "Code du travail, article L3242-1"])
+const $P33 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 184, 12, 184, 21, ["Tests", "Code du travail, article L3242-1"])
+const $P34 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 185, 12, 185, 23, ["Tests", "Code du travail, article L3242-1"])
+const $P35 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 188, 34, 195, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P36 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 196, 31, 203, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P37 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 205, 33, 212, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P38 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 213, 3, 213, 34, ["Tests", "Code du travail, article L3242-1"])
+const $P39 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 214, 3, 214, 48, ["Tests", "Code du travail, article L3242-1"])
+const $P40 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 215, 3, 215, 35, ["Tests", "Code du travail, article L3242-1"])
+const $P41 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 216, 3, 216, 36, ["Tests", "Code du travail, article L3242-1"])
+const $P42 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 217, 3, 217, 58, ["Tests", "Code du travail, article L3242-1"])
+const $P43 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 218, 3, 218, 37, ["Tests", "Code du travail, article L3242-1"])
+const $P44 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 222, 12, 222, 13, ["Tests", "Code du travail, article L3242-1"])
+const $P45 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 225, 23, 232, 4, ["Tests", "Code du travail, article L3242-1"])
+const $P46 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 233, 3, 233, 29, ["Tests", "Code du travail, article L3242-1"])
+const $P47 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 234, 3, 234, 23, ["Tests", "Code du travail, article L3242-1"])
+const $P48 = R.pos("codes/code_du_travail/partie_legislative/partie_3/livre_2/titre_4/chapitre_2/article_l3242_1.catala_fr", 235, 3, 235, 28, ["Tests", "Code du travail, article L3242-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -58,6 +86,13 @@ export interface Mensualisation {
   readonly remunerationMensuelle: R.Money;
 }
 
+export interface PaiementMensuel {
+  readonly sApplique: boolean;
+  readonly dernierJourAdmis: R.CDate;
+  readonly acompte: R.Money;
+  readonly conforme: boolean;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -74,6 +109,16 @@ export interface TestAuDelaDe2Puissance31 {
   readonly r: Mensualisation;
 }
 
+export interface TestPaiementMensuel {
+  readonly dansLeMois: PaiementMensuel;
+  readonly enRetard: PaiementMensuel;
+  readonly finDeMois: PaiementMensuel;
+}
+
+export interface TestSalarieExclu {
+  readonly r: PaiementMensuel;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -81,6 +126,15 @@ export interface TexteApplicableIn {
 export interface MensualisationIn {
   readonly dateAppreciationIn: R.CDate;
   readonly remunerationHoraireIn: R.Money;
+}
+
+export interface PaiementMensuelIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly salarieExcluIn: boolean;
+  readonly remunerationMensuelleIn: R.Money;
+  readonly acompteDemandeIn: boolean;
+  readonly datePaiementPrecedentIn: R.CDate;
+  readonly datePaiementIn: R.CDate;
 }
 
 export interface TestAvantIn {
@@ -95,7 +149,13 @@ export interface TestSmic2024In {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20];
+export interface TestPaiementMensuelIn {
+}
+
+export interface TestSalarieExcluIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -106,12 +166,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2008, 5, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Travaill32421_2008_05_01", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Travaill32421_2008_05_01", R.UNIT, 1), loc[8]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -146,9 +206,9 @@ export function mensualisation(mensualisationIn: MensualisationIn): Mensualisati
   remunerationHoraire = mensualisationIn.remunerationHoraireIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[9]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -163,7 +223,7 @@ export function mensualisation(mensualisationIn: MensualisationIn): Mensualisati
   if (heuresMensuelles1) {
     result__1 = travailL3121_27.dureeLegale({ dateAppreciationIn: dateAppreciation });
     result1__1 = { heuresParSemaine: result__1.heuresParSemaine };
-    heuresMensuelles__1 = R.present([R.divRatRat(loc[7], R.mulRat(result1__1.heuresParSemaine, R.Decimal.of("52")), R.Decimal.of("12")), loc[7]] as const);
+    heuresMensuelles__1 = R.present([R.divRatRat(loc[11], R.mulRat(result1__1.heuresParSemaine, R.Decimal.of("52")), R.Decimal.of("12")), loc[11]] as const);
   } else {
      heuresMensuelles__1 = R.absent;
   }
@@ -174,7 +234,7 @@ export function mensualisation(mensualisationIn: MensualisationIn): Mensualisati
     arg = heuresMensuelles__1.value;
     heuresMensuelles = arg[0];
   }
-  remunerationMensuelle__1 = R.present([R.multMonRat(remunerationHoraire, heuresMensuelles), loc[8]] as const);
+  remunerationMensuelle__1 = R.present([R.multMonRat(remunerationHoraire, heuresMensuelles), loc[12]] as const);
   if (remunerationMensuelle__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -183,6 +243,94 @@ export function mensualisation(mensualisationIn: MensualisationIn): Mensualisati
     remunerationMensuelle = arg[0];
   }
   return { heuresMensuelles: heuresMensuelles, remunerationMensuelle: remunerationMensuelle };
+}
+
+export function paiementMensuel(paiementMensuelIn: PaiementMensuelIn): PaiementMensuel {
+  let dateAppreciation!: R.CDate;
+  let salarieExclu!: boolean;
+  let remunerationMensuelle!: R.Money;
+  let acompteDemande!: boolean;
+  let datePaiementPrecedent!: R.CDate;
+  let datePaiement!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let sApplique!: boolean;
+  let sApplique__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let sApplique1!: boolean;
+  let sApplique1__1!: Texte;
+  let arg!: any;
+  let dernierJourAdmis!: R.CDate;
+  let dernierJourAdmis__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let acompte!: R.Money;
+  let acompte__1!: R.Money;
+  let acompte__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let conforme!: boolean;
+  let conforme__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = paiementMensuelIn.dateAppreciationIn;
+  salarieExclu = paiementMensuelIn.salarieExcluIn;
+  remunerationMensuelle = paiementMensuelIn.remunerationMensuelleIn;
+  acompteDemande = paiementMensuelIn.acompteDemandeIn;
+  datePaiementPrecedent = paiementMensuelIn.datePaiementPrecedentIn;
+  datePaiement = paiementMensuelIn.datePaiementIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[13]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    sApplique1__1 = arg[0];
+  }
+  if (sApplique1__1.tag === "AucunTexte") {
+    sApplique1 = false;
+  }
+  else if (sApplique1__1.tag === "Travaill32421_2008_05_01") {
+    sApplique1 = true;
+  }
+  if (sApplique1) {
+    sApplique__1 = R.present([(!salarieExclu), loc[15]] as const);
+  } else {
+     sApplique__1 = R.absent;
+  }
+  if (sApplique__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (sApplique__1.tag === "Present") {
+    arg = sApplique__1.value;
+    sApplique = arg[0];
+  }
+  dernierJourAdmis__1 = R.present([dateFr.ajoutArrondiInferieur(datePaiementPrecedent, R.duration(0, 1, 0)), loc[16]] as const);
+  if (dernierJourAdmis__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (dernierJourAdmis__1.tag === "Present") {
+    arg = dernierJourAdmis__1.value;
+    dernierJourAdmis = arg[0];
+  }
+  if ((sApplique && acompteDemande)) {
+    acompte__1 = R.divMonRat(loc[19], remunerationMensuelle, R.Decimal.of("2"));
+  } else {
+     acompte__1 = BigInt(0);
+  }
+  acompte__2 = R.present([acompte__1, loc[18]] as const);
+  if (acompte__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (acompte__2.tag === "Present") {
+    arg = acompte__2.value;
+    acompte = arg[0];
+  }
+  conforme__1 = R.present([((!sApplique) || (R.compareDate(datePaiement, dernierJourAdmis) <= 0)), loc[17]] as const);
+  if (conforme__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (conforme__1.tag === "Present") {
+    arg = conforme__1.value;
+    conforme = arg[0];
+  }
+  return { sApplique: sApplique, dernierJourAdmis: dernierJourAdmis, acompte: acompte, conforme: conforme };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -194,9 +342,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2008, 4, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[10]] as const);
+  texte__1 = R.present([result1.texte, loc[21]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -210,7 +358,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[22]);
   }
   return { texte: texte };
 }
@@ -223,9 +371,9 @@ export function testSmic2025(testSmic2025In: TestSmic2025In): TestSmic2025 {
   let arg!: readonly [Mensualisation, R.SourcePosition];
   result = mensualisation({ dateAppreciationIn: R.date(2025, 6, 30), remunerationHoraireIn: BigInt(1188) });
   result1 = { heuresMensuelles: result.heuresMensuelles, remunerationMensuelle: result.remunerationMensuelle };
-  r__1 = R.present([result1, loc[13]] as const);
+  r__1 = R.present([result1, loc[24]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[23]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -233,7 +381,7 @@ export function testSmic2025(testSmic2025In: TestSmic2025In): TestSmic2025 {
   }
   if ((!(r.remunerationMensuelle === BigInt(180180)))) {
     r;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[25]);
   }
   return { r: r };
 }
@@ -246,9 +394,9 @@ export function testSmic2024(testSmic2024In: TestSmic2024In): TestSmic2024 {
   let arg!: readonly [Mensualisation, R.SourcePosition];
   result = mensualisation({ dateAppreciationIn: R.date(2024, 6, 30), remunerationHoraireIn: BigInt(1165) });
   result1 = { heuresMensuelles: result.heuresMensuelles, remunerationMensuelle: result.remunerationMensuelle };
-  r__1 = R.present([result1, loc[16]] as const);
+  r__1 = R.present([result1, loc[27]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[26]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -256,7 +404,7 @@ export function testSmic2024(testSmic2024In: TestSmic2024In): TestSmic2024 {
   }
   if ((!(r.remunerationMensuelle === BigInt(176692)))) {
     r;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { r: r };
 }
@@ -269,9 +417,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [Mensualisation, R.SourcePosition];
   result = mensualisation({ dateAppreciationIn: R.date(2026, 12, 12), remunerationHoraireIn: BigInt(30000000) });
   result1 = { heuresMensuelles: result.heuresMensuelles, remunerationMensuelle: result.remunerationMensuelle };
-  r__1 = R.present([result1, loc[19]] as const);
+  r__1 = R.present([result1, loc[30]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[29]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -279,7 +427,109 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.remunerationMensuelle === BigInt(4550000000)))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[31]);
+  }
+  return { r: r };
+}
+
+export function testPaiementMensuel(testPaiementMensuelIn: TestPaiementMensuelIn): TestPaiementMensuel {
+  let dansLeMois!: PaiementMensuel;
+  let result!: PaiementMensuel;
+  let result1!: PaiementMensuel;
+  let dansLeMois__1!: R.Option<readonly [PaiementMensuel, R.SourcePosition]>;
+  let arg!: readonly [PaiementMensuel, R.SourcePosition];
+  let enRetard!: PaiementMensuel;
+  let result__1!: PaiementMensuel;
+  let result1__1!: PaiementMensuel;
+  let enRetard__1!: R.Option<readonly [PaiementMensuel, R.SourcePosition]>;
+  let finDeMois!: PaiementMensuel;
+  let result__2!: PaiementMensuel;
+  let result1__2!: PaiementMensuel;
+  let finDeMois__1!: R.Option<readonly [PaiementMensuel, R.SourcePosition]>;
+  result = paiementMensuel({ dateAppreciationIn: R.date(2026, 12, 19), salarieExcluIn: false, remunerationMensuelleIn: BigInt(3000000000), acompteDemandeIn: true, datePaiementPrecedentIn: R.date(2026, 11, 28), datePaiementIn: R.date(2026, 12, 28) });
+  result1 = { sApplique: result.sApplique, dernierJourAdmis: result.dernierJourAdmis, acompte: result.acompte, conforme: result.conforme };
+  dansLeMois__1 = R.present([result1, loc[35]] as const);
+  if (dansLeMois__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (dansLeMois__1.tag === "Present") {
+    arg = dansLeMois__1.value;
+    dansLeMois = arg[0];
+  }
+  result__1 = paiementMensuel({ dateAppreciationIn: R.date(2026, 12, 19), salarieExcluIn: false, remunerationMensuelleIn: BigInt(200000), acompteDemandeIn: false, datePaiementPrecedentIn: R.date(2026, 11, 28), datePaiementIn: R.date(2026, 12, 29) });
+  result1__1 = { sApplique: result__1.sApplique, dernierJourAdmis: result__1.dernierJourAdmis, acompte: result__1.acompte, conforme: result__1.conforme };
+  enRetard__1 = R.present([result1__1, loc[36]] as const);
+  if (enRetard__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (enRetard__1.tag === "Present") {
+    arg = enRetard__1.value;
+    enRetard = arg[0];
+  }
+  result__2 = paiementMensuel({ dateAppreciationIn: R.date(2026, 3, 1), salarieExcluIn: false, remunerationMensuelleIn: BigInt(200000), acompteDemandeIn: false, datePaiementPrecedentIn: R.date(2026, 1, 31), datePaiementIn: R.date(2026, 3, 1) });
+  result1__2 = { sApplique: result__2.sApplique, dernierJourAdmis: result__2.dernierJourAdmis, acompte: result__2.acompte, conforme: result__2.conforme };
+  finDeMois__1 = R.present([result1__2, loc[37]] as const);
+  if (finDeMois__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (finDeMois__1.tag === "Present") {
+    arg = finDeMois__1.value;
+    finDeMois = arg[0];
+  }
+  if ((!dansLeMois.conforme)) {
+    dansLeMois;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!(dansLeMois.acompte === BigInt(1500000000)))) {
+    dansLeMois;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!(!enRetard.conforme))) {
+    enRetard;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!(enRetard.acompte === BigInt(0)))) {
+    enRetard;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!(R.compareDate(finDeMois.dernierJourAdmis, R.date(2026, 2, 28)) === 0))) {
+    finDeMois;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(!finDeMois.conforme))) {
+    finDeMois;
+    R.error("AssertionFailed", loc[43]);
+  }
+  return { dansLeMois: dansLeMois, enRetard: enRetard, finDeMois: finDeMois };
+}
+
+export function testSalarieExclu(testSalarieExcluIn: TestSalarieExcluIn): TestSalarieExclu {
+  let r!: PaiementMensuel;
+  let result!: PaiementMensuel;
+  let result1!: PaiementMensuel;
+  let r__1!: R.Option<readonly [PaiementMensuel, R.SourcePosition]>;
+  let arg!: readonly [PaiementMensuel, R.SourcePosition];
+  result = paiementMensuel({ dateAppreciationIn: R.date(2026, 12, 19), salarieExcluIn: true, remunerationMensuelleIn: BigInt(200000), acompteDemandeIn: true, datePaiementPrecedentIn: R.date(2026, 9, 30), datePaiementIn: R.date(2026, 12, 19) });
+  result1 = { sApplique: result.sApplique, dernierJourAdmis: result.dernierJourAdmis, acompte: result.acompte, conforme: result.conforme };
+  r__1 = R.present([result1, loc[45]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.sApplique))) {
+    r;
+    R.error("AssertionFailed", loc[46]);
+  }
+  if ((!r.conforme)) {
+    r;
+    R.error("AssertionFailed", loc[47]);
+  }
+  if ((!(r.acompte === BigInt(0)))) {
+    r;
+    R.error("AssertionFailed", loc[48]);
   }
   return { r: r };
 }
@@ -290,9 +540,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[9], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[9], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -341,6 +591,84 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestPaiementMensuel": () => {
+    let testPaiementMensuel1!: TestPaiementMensuel;
+    let testPaiementMensuelTest!: TestPaiementMensuel;
+    testPaiementMensuel1 = testPaiementMensuel({  });
+    if ((!(testPaiementMensuel1.dansLeMois.sApplique === true))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[3], "Automatic test for s_applique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPaiementMensuel1.dansLeMois.dernierJourAdmis, R.date(2026, 12, 28)) === 0))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dernier_jour_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.dansLeMois.acompte === BigInt(1500000000)))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.dansLeMois.conforme === true))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[6], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.enRetard.sApplique === true))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[3], "Automatic test for s_applique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPaiementMensuel1.enRetard.dernierJourAdmis, R.date(2026, 12, 28)) === 0))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dernier_jour_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.enRetard.acompte === BigInt(0)))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.enRetard.conforme === false))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[6], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.finDeMois.sApplique === true))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[3], "Automatic test for s_applique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPaiementMensuel1.finDeMois.dernierJourAdmis, R.date(2026, 2, 28)) === 0))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dernier_jour_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.finDeMois.acompte === BigInt(0)))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPaiementMensuel1.finDeMois.conforme === false))) {
+      testPaiementMensuel1;
+      R.error("AssertionFailed", loc[6], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    testPaiementMensuelTest = testPaiementMensuel1;
+    return testPaiementMensuelTest;
+  },
+  "TestSalariéExclu": () => {
+    let testSalarieExclu1!: TestSalarieExclu;
+    let testSalarieExcluTest!: TestSalarieExclu;
+    testSalarieExclu1 = testSalarieExclu({  });
+    if ((!(testSalarieExclu1.r.sApplique === false))) {
+      testSalarieExclu1;
+      R.error("AssertionFailed", loc[3], "Automatic test for s_applique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSalarieExclu1.r.dernierJourAdmis, R.date(2026, 10, 30)) === 0))) {
+      testSalarieExclu1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dernier_jour_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalarieExclu1.r.acompte === BigInt(0)))) {
+      testSalarieExclu1;
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalarieExclu1.r.conforme === true))) {
+      testSalarieExclu1;
+      R.error("AssertionFailed", loc[6], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    testSalarieExcluTest = testSalarieExclu1;
+    return testSalarieExcluTest;
   },
 }
 

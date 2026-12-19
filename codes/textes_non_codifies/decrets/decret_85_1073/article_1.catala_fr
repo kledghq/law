@@ -1,0 +1,94 @@
+> Module Decret_85_1073_1
+
+## Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements, article 1
+
+__
+
+**What this article computes.** Le champ Montant donne le montant au-delà
+duquel le traitement ou salaire se paie par chèque barré ou par virement :
+1 500 euros depuis le 1er janvier 2002 (10 000 francs avant, version non
+tenue ici).
+
+Lecture retenue : l'article 1er (3°) de la loi du 22 octobre 1940, devenue
+l'article L. 112-10 du code monétaire et financier, renvoie le paiement du
+salaire à l'article L. 3241-1 du code du travail ; aucun article du code du
+travail ne fixe le « montant mensuel déterminé par décret » de cet article,
+et ce décret, toujours en vigueur, est le seul texte qui en donne un. Le
+montant est donc lu comme le montant mensuel de L. 3241-1, alinéas 3 et 4
+(Travail_l3241_1).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret8510731_2002_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Montant:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2002-01-01|
+  conséquence égal à Decret8510731_2002_01_01
+```
+
+### Version à compter du 2002-01-01 | LEGIARTI000006735404
+
+Le montant prévu à l'article 1er (3°) de la loi du 22 octobre 1940 susvisée
+est fixé à 1 500 euros.
+
+```catala
+champ d'application Montant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition montant sous condition texte sous forme Decret8510731_2002_01_01
+  conséquence égal à 1 500 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontant:
+  résultat r contenu Montant
+
+champ d'application TestMontant:
+  définition r égal à résultat de Montant avec
+    { -- date_appréciation: |2002-01-01| }
+  assertion r.montant = 1 500 €
+
+#[test]
+déclaration champ d'application TestMontant2026:
+  résultat r contenu Montant
+
+champ d'application TestMontant2026:
+  définition r égal à résultat de Montant avec
+    { -- date_appréciation: |2026-12-19| }
+  assertion r.montant = 1 500 €
+```

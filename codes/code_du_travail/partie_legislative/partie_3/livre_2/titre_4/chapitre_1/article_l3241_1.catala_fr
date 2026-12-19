@@ -1,0 +1,238 @@
+> Module Travail_l3241_1
+
+> Usage de Decret_85_1073_1
+
+## Code du travail, article L3241-1
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre IV : Paiement du salaire ; Chapitre Ier : Dispositions générales._
+
+**What this article computes.** Le champ ModeDePaiement dit si le mode de
+paiement du salaire d'un mois est conforme : en espèces, par chèque barré ou
+par virement (alinéa 1 ; depuis le 27 décembre 2022, à un compte dont le
+salarié est titulaire ou cotitulaire) ; en espèces au salarié qui le demande
+en dessous du montant mensuel fixé par décret (alinéa 3) ; par chèque barré
+ou par virement au-delà (alinéa 4). Le montant est celui du décret n° 85-1073
+du 7 octobre 1985, article 1er : 1 500 euros (Decret_85_1073_1, qui dit
+pourquoi).
+
+Lectures retenues : le montant se compare au salaire du mois, tous
+versements du mois réunis (« montant mensuel »), pas à chaque versement ;
+le salaire égal au montant reste payable en espèces (le décret, article 2,
+dit « n'excède pas ») ; en dessous du montant, l'employeur qui paie par
+chèque ou virement le salarié qui a demandé des espèces ne se conforme pas à
+l'alinéa 3. Les « dispositions législatives imposant le paiement des
+salaires sous une forme déterminée » (alinéa 1) restent à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill32411_2008_05_01
+  -- Travaill32411_2022_12_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Mode:
+  -- Espèces
+  -- ChèqueBarré
+  -- Virement
+
+déclaration champ d'application ModeDePaiement:
+  entrée date_appréciation contenu date
+  # Salaire du mois, tous versements réunis.
+  entrée salaire_mensuel contenu argent
+  entrée mode contenu Mode
+  # Le salarié a demandé à être payé en espèces.
+  entrée demande_espèces contenu booléen
+  # Virement à un compte dont le salarié est titulaire ou cotitulaire.
+  entrée compte_du_salarié contenu booléen
+  interne texte contenu Texte
+  résultat montant_connu contenu booléen
+  résultat limite contenu argent
+  résultat espèces_sur_demande contenu booléen
+  résultat chèque_ou_virement_obligatoire contenu booléen
+  résultat conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaill32411_2008_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-12-27|
+  conséquence égal à Travaill32411_2022_12_27
+```
+
+### Version du 2008-05-01 au 2022-12-27 | LEGIARTI000006902857
+
+Sous réserve des dispositions législatives imposant le paiement des salaires
+sous une forme déterminée, le salaire est payé en espèces ou par chèque barré
+ou par virement à un compte bancaire ou postal.
+
+Toute stipulation contraire est nulle.
+
+En dessous d'un montant mensuel déterminé par décret, le salaire est payé en
+espèces au salarié qui le demande.
+
+Au-delà d'un montant mensuel déterminé par décret, le salaire est payé par
+chèque barré ou par virement à un compte bancaire ou postal.
+
+```catala
+champ d'application ModeDePaiement:
+  # Alinéa 1 : espèces, chèque barré ou virement à un compte bancaire ou
+  # postal.
+  définition conforme sous condition texte sous forme Travaill32411_2008_05_01
+  conséquence égal à
+    selon mode sous forme
+    -- Espèces: non chèque_ou_virement_obligatoire
+    -- ChèqueBarré: non (demande_espèces et espèces_sur_demande)
+    -- Virement: non (demande_espèces et espèces_sur_demande)
+```
+
+### Version à compter du 2022-12-27 | LEGIARTI000044605341
+
+Sous réserve des dispositions législatives imposant le paiement des salaires
+sous une forme déterminée, le salaire est payé en espèces ou par chèque barré
+ou par virement à un compte bancaire ou postal dont le salarié est le
+titulaire ou le cotitulaire. Le salarié ne peut désigner un tiers pour
+recevoir son salaire.
+
+Toute stipulation contraire est nulle.
+
+En dessous d'un montant mensuel déterminé par décret, le salaire est payé en
+espèces au salarié qui le demande.
+
+Au-delà d'un montant mensuel déterminé par décret, le salaire est payé par
+chèque barré ou par virement à un compte bancaire ou postal dont le salarié
+est le titulaire ou le cotitulaire.
+
+```catala
+champ d'application ModeDePaiement:
+  # Alinéas 1 et 4 : le virement se fait à un compte dont le salarié est le
+  # titulaire ou le cotitulaire.
+  définition conforme sous condition texte sous forme Travaill32411_2022_12_27
+  conséquence égal à
+    selon mode sous forme
+    -- Espèces: non chèque_ou_virement_obligatoire
+    -- ChèqueBarré: non (demande_espèces et espèces_sur_demande)
+    -- Virement:
+      compte_du_salarié et non (demande_espèces et espèces_sur_demande)
+```
+
+```catala
+champ d'application ModeDePaiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Le montant en euros du décret s'applique depuis 2002, avant la première
+  # version tenue ici (2008).
+  définition montant_connu égal à non (texte sous forme AucunTexte)
+  définition limite égal à
+    si montant_connu alors
+      (résultat de Decret_85_1073_1.Montant avec
+        { -- date_appréciation: date_appréciation }).montant
+    sinon 0 €
+  # Alinéa 3 : « En dessous d'un montant mensuel déterminé par décret, le
+  # salaire est payé en espèces au salarié qui le demande. »
+  définition espèces_sur_demande égal à
+    montant_connu et salaire_mensuel <= limite
+  # Alinéa 4 : au-delà, par chèque barré ou par virement.
+  définition chèque_ou_virement_obligatoire égal à
+    montant_connu et salaire_mensuel > limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEspècesAuPlafond:
+  résultat r contenu ModeDePaiement
+
+champ d'application TestEspècesAuPlafond:
+  définition r égal à résultat de ModeDePaiement avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_mensuel: 1 500 €
+    -- mode: Espèces
+    -- demande_espèces: vrai
+    -- compte_du_salarié: faux
+  }
+  assertion r.limite = 1 500 €
+  assertion r.espèces_sur_demande
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestEspècesAuDelà:
+  résultat r contenu ModeDePaiement
+
+champ d'application TestEspècesAuDelà:
+  # 1 500,01 € dans le mois, en deux versements de 750 € et 750,01 € : le
+  # montant mensuel est dépassé.
+  définition r égal à résultat de ModeDePaiement avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_mensuel: 1 500,01 €
+    -- mode: Espèces
+    -- demande_espèces: vrai
+    -- compte_du_salarié: faux
+  }
+  assertion r.chèque_ou_virement_obligatoire
+  assertion non r.conforme
+
+#[test]
+déclaration champ d'application TestVirementCompteDUnTiers:
+  résultat avant contenu ModeDePaiement
+  résultat après contenu ModeDePaiement
+
+champ d'application TestVirementCompteDUnTiers:
+  définition avant égal à résultat de ModeDePaiement avec {
+    -- date_appréciation: |2022-12-26|
+    -- salaire_mensuel: 30 000 000 €
+    -- mode: Virement
+    -- demande_espèces: faux
+    -- compte_du_salarié: faux
+  }
+  définition après égal à résultat de ModeDePaiement avec {
+    -- date_appréciation: |2022-12-27|
+    -- salaire_mensuel: 30 000 000 €
+    -- mode: Virement
+    -- demande_espèces: faux
+    -- compte_du_salarié: faux
+  }
+  assertion avant.conforme
+  assertion non après.conforme
+
+#[test]
+déclaration champ d'application TestChèqueMalgréLaDemande:
+  résultat r contenu ModeDePaiement
+
+champ d'application TestChèqueMalgréLaDemande:
+  définition r égal à résultat de ModeDePaiement avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_mensuel: 900 €
+    -- mode: ChèqueBarré
+    -- demande_espèces: vrai
+    -- compte_du_salarié: faux
+  }
+  assertion non r.conforme
+```
