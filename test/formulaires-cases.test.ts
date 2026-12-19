@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   ca12BoxCodes,
+  ca12ImportLine,
   ca12Totals,
   ca3Totals,
   ca12RateLine,
@@ -145,5 +146,15 @@ describe('admissibility of a CA12 refund request (cadre VII and CGI ann. II art.
     expect(ca12('2013-06-07', 100_000, 0, 50_000).refundAdmissible).toBe(true)
     expect(ca12('2013-06-06', 100_000, 0, 50_000)).toMatchObject({ refundAdmissible: null, refundMinimum: null, refundAboveMaximum: false })
     expect(ca12(undefined, 100_000, 0, 50_000)).toMatchObject({ refundAdmissible: null, refundAboveMaximum: null })
+  })
+})
+
+describe('ca12ImportLine (notice of the 3517-S-SD)', () => {
+  it.each([2025, 2026])('sends imports to the CA3, millésime %i', (millesime) => {
+    const r = ca12ImportLine(millesime)
+    expect(r).toMatchObject({ available: true, line: null, form: '3310-CA3-SD' })
+  })
+  it('holds no other millésime', () => {
+    expect(ca12ImportLine(2024)).toEqual({ available: false, millesime: 2024 })
   })
 })

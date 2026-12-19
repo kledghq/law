@@ -1,0 +1,125 @@
+> Module Cibs_l211_45
+
+## Code des impositions sur les biens et services, article L211-45
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 3 : Opérations imposables ; Sous-section 1 : Livraisons de biens ; Paragraphe 3 : Opérations assimilées_
+
+**Consommation finale de biens ayant ouvert droit à déduction, à compter de
+2027.** Le champ ConsommationFinale dit si un évènement est une consommation
+finale de biens au sens de l'article : l'affectation définitive ou la cession
+des biens à des fins étrangères aux activités de l'assujetti (1°), ou la
+cessation de ses activités économiques, pour les biens qu'il ou ses ayants
+droit détiennent (2°). L'article L211-42, 2° l'assimile à une livraison de
+biens à titre onéreux : la taxe due sur cette opération (sa base, son taux)
+n'est pas calculée ici. Avant le 1er janvier 2027, pas de règle
+(AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21145_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Évènement:
+  # 1° : affectation définitive ou cession à des fins étrangères aux
+  # activités économiques ou non économiques.
+  -- AffectationÉtrangère
+  # 2° : cessation des activités économiques, biens détenus par l'assujetti
+  # ou ses ayants droit.
+  -- CessationDesActivités
+  -- AutreÉvènement
+
+déclaration champ d'application ConsommationFinale:
+  entrée date_appréciation contenu date
+  entrée évènement contenu Évènement
+  # Les biens ont ouvert droit à déduction.
+  entrée ouvert_droit_à_déduction contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat consommation_finale contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21145_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526824
+
+La consommation finale de biens ayant ouvert droit à déduction par un
+assujetti s'entend de l'un des évènements suivants :
+
+1° L'affectation définitive ou la cession de ces biens par l'assujetti à des
+fins étrangères à l'exercice de ses activités économiques ou non économiques ;
+
+2° La cessation des activités économiques de l'assujetti, pour les biens qu'il
+détient ou que détiennent ses ayants droits.
+
+```catala
+champ d'application ConsommationFinale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl21145_2027_01_01
+
+  # « La consommation finale de biens ayant ouvert droit à déduction [...]
+  # s'entend de l'un des évènements suivants : 1° [...] ; 2° [...] »
+  définition consommation_finale égal à
+    applicable et ouvert_droit_à_déduction
+    et (selon évènement sous forme
+        -- AffectationÉtrangère: vrai
+        -- CessationDesActivités: vrai
+        -- AutreÉvènement: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConsommationFinale:
+  résultat cessation contenu ConsommationFinale
+  résultat non_déduits contenu ConsommationFinale
+  résultat affectation contenu ConsommationFinale
+  résultat avant contenu ConsommationFinale
+
+champ d'application TestConsommationFinale:
+  définition cessation égal à résultat de ConsommationFinale avec {
+    -- date_appréciation: |2027-01-01| -- évènement: CessationDesActivités
+    -- ouvert_droit_à_déduction: vrai }
+  définition non_déduits égal à résultat de ConsommationFinale avec {
+    -- date_appréciation: |2027-01-01| -- évènement: CessationDesActivités
+    -- ouvert_droit_à_déduction: faux }
+  définition affectation égal à résultat de ConsommationFinale avec {
+    -- date_appréciation: |2028-05-01| -- évènement: AffectationÉtrangère
+    -- ouvert_droit_à_déduction: vrai }
+  définition avant égal à résultat de ConsommationFinale avec {
+    -- date_appréciation: |2026-12-31| -- évènement: CessationDesActivités
+    -- ouvert_droit_à_déduction: vrai }
+  assertion cessation.consommation_finale
+  assertion non non_déduits.consommation_finale
+  assertion affectation.consommation_finale
+  assertion non avant.applicable et non avant.consommation_finale
+```

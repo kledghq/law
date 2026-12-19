@@ -1,0 +1,54 @@
+> Module Ca12_2025_importations
+
+## Formulaire n° 3517-S-SD 2025, importations : Entreprises réalisant des importations
+
+_Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4980.pdf, page 1._
+
+**Importations, déclaration n° 3517-S-SD CA12 / CA12E (millésime 2025).**
+Le champ DéclarationDesImportations dit où se déclarent les importations
+d'une entreprise placée sous le régime simplifié : la notice renvoie à « une
+déclaration de TVA selon le régime réel normal (CGI, art. 287) », la
+déclaration n° 3310-CA3-SD, et aucune ligne de la CA12 ne les reçoit (le
+cadre I n'a pas de ligne d'importation ; la ligne 01 ne reçoit que les
+importations en franchise de l'article 275). La périodicité de ces
+déclarations (article 287, 3 ter) n'est pas l'objet de cette partie.
+
+```catala-metadata
+déclaration énumération Formulaire:
+  # Déclaration n° 3310-CA3-SD, régime réel normal.
+  -- DéclarationDuRégimeRéelNormal
+
+déclaration champ d'application DéclarationDesImportations:
+  # Une ligne de la CA12 reçoit les importations taxables.
+  résultat ligne_de_la_ca12 contenu booléen
+  résultat formulaire contenu Formulaire
+```
+
+```catala
+champ d'application DéclarationDesImportations:
+  # « Les entreprises réalisant des importations doivent déposer une
+  # déclaration de TVA selon le régime réel normal (CGI, art. 287). »
+  définition ligne_de_la_ca12 égal à faux
+  définition formulaire égal à DéclarationDuRégimeRéelNormal
+```
+
+### Notice
+
+Les entreprises réalisant des importations doivent déposer une déclaration de
+TVA selon le régime réel normal (CGI, art. 287). Pour plus d’informations,
+veuillez vous reporter à la notice présente sur impots.gouv.fr (menu
+Professionnel/Comment faire pour gérer mon entreprise/association/Je déclare
+et je paie les impôts de mon entreprise).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestImportations:
+  résultat r contenu DéclarationDesImportations
+
+champ d'application TestImportations:
+  définition r égal à résultat de DéclarationDesImportations
+  assertion non r.ligne_de_la_ca12
+  assertion r.formulaire sous forme DéclarationDuRégimeRéelNormal
+```

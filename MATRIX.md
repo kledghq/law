@@ -19,7 +19,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 90 | 214 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7273 | 45 | 112 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 78 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 124 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 127 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 19 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7482 | 7 | 67 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 70 | 0 | 0 |

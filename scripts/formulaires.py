@@ -229,6 +229,10 @@ SOURCES = [
         "parts": [
             {"num": "arrondis", "label": "arrondis", "title": "Les arrondis fiscaux",
              "notice": ("LES ARRONDIS FISCAUX :", "II. CADRE RÉSERVÉ À LA CORRESPONDANCE")},
+            # The paragraph of the notice on imports (section I): no line of the CA12 for them.
+            {"num": "importations", "label": "importations", "title": "Entreprises réalisant des importations",
+             "notice": ("Les entreprises réalisant des importations doivent déposer une déclaration de TVA selon le régime réel normal (CGI, art. 287). Pour plus d’informations,",
+                        "Vous avez l’obligation de télédéclarer et télépayer la TVA par transfert de fichier (mode EDI) ou en ligne depuis le site impots.gouv.fr (mode EFI).")},
             {"num": "cadre_i", "label": "cadre I", "title": "TVA brute",
              "form": ("I – TVA BRUTE", "II – TVA DÉDUCTIBLE"),
              "notice": ("CADRE I : TVA BRUTE", "CADRE II : TVA DÉDUCTIBLE")},
@@ -326,6 +330,25 @@ SOURCES = [
         "parts": [
             {"num": "feuillet", "label": "feuillet n° 2561", "title": "Revenus de capitaux mobiliers par bénéficiaire",
              "form_pages": (1, 1), "notice_pages": (1, 5)},
+        ],
+    },
+    {
+        # Retenue à la source on sums paid to persons domiciled or established
+        # outside France (CGI 182 A, 182 A bis, 182 B, 1671 A). The form prints
+        # its own notes (no separate notice); page 4 is printed sideways.
+        "dir": "dgfip/2494_sd/2026",
+        "module": "Ras2494_2026",
+        "name": "2494-SD",
+        "title": "Déclaration de la retenue à la source sur certaines sommes payées à des personnes domiciliées ou établies hors de France",
+        "year": 2026,
+        "cerfa": "10325*31",
+        "retrieved": "2026-12-19",
+        "form": "2494-sd_5450",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2494-sd/2026/2494-sd_5450.pdf",
+        "rotated_pages": (4,),
+        "parts": [
+            {"num": "declaration", "label": "déclaration", "title": "Déclaration trimestrielle de la retenue à la source",
+             "form_pages": (1, 4)},
         ],
     },
     {
@@ -764,6 +787,35 @@ def read_lines(name):
     return out
 
 
+def unrotate(lines, rotated):
+    """The pages of `rotated` printed sideways (2494-SD, page 4: the PDF gives one
+    line per word, bottom to top): their words joined back into lines, read from
+    left to right as the page is turned, a cell where the gap between two words
+    is wide. Other pages are kept as they are."""
+    if not rotated:
+        return lines
+    out, groups = [], {}
+    for ln in lines:
+        if ln.page in rotated:
+            groups.setdefault((ln.page, round(ln.x0)), []).append(ln)
+        else:
+            out.append(ln)
+    for (page, x), words in groups.items():
+        words.sort(key=lambda w: -w.bottom)
+        runs = [[words[0]]]
+        for w in words[1:]:
+            if runs[-1][-1].top - w.bottom > 6:
+                runs.append([w])
+            else:
+                runs[-1].append(w)
+        for run in runs:
+            text = " ".join(w.text for w in run)
+            # Turned a quarter: the column becomes the row, the height the position along it.
+            out.append(normes.Line(page, run[0].cls, run[0].bold, run[0].size, 1000 - run[0].bottom, x,
+                                   1000 - run[-1].top, x + 8, text))
+    return out
+
+
 def between(lines, start, end, what):
     """The lines from the one that reads `start` to the one before `end` (the end of the file when None)."""
     texts = [ln.text for ln in lines]
@@ -865,7 +917,7 @@ def plan():
            "  the declarant gives counts: the part then says what goes in it.",
            "", "## Forms", ""]
     for src in SOURCES:
-        form = read_lines(src["form"])
+        form = unrotate(read_lines(src["form"]), src.get("rotated_pages", ()))
         # A form without a separate notice (it prints its own) has no "notice" entry.
         notice = read_lines(src["notice"]) if "notice" in src else []
         right = normes.right_margin(notice) if notice else 0

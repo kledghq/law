@@ -33,6 +33,8 @@ import * as Cgi182ATer from '../generated/Cgi_182_a_ter.js'
 import * as Cgi197A from '../generated/Cgi_197_a.js'
 import * as Ann38Septdecies from '../generated/Cgian3_38_septdecies.js'
 import * as Ann41VBis from '../generated/Cgian3_41_v_bis.js'
+import * as Ras2494 from '../generated/Ras2494_2026_declaration.js'
+import type { ForMillesime } from './formulaires.js'
 
 const unit: R.Unit = null
 
@@ -776,5 +778,181 @@ export function equityGainStatement(input: EquityGainStatementInput): Dated<Equi
     duplicateToTaxOffice: r.duplicataAuServiceDesImpots,
     copyToAccountKeeper: r.copieAuTeneurDeCompte,
     copyDueDate: r.copieAuTeneurDeCompte ? iso(r.dateLimiteCopie) : null,
+  }
+}
+
+// --- Return n° 2494-SD (CGI art. 182 A, 182 A bis, 182 B, 1671 A) -----------
+
+const FORM_2494_SOURCES: Record<number, LawSource[]> = {
+  2026: [{ label: 'Formulaire 2494-SD (cerfa n° 10325*31), 03-2026', url: 'https://www.impots.gouv.fr/sites/default/files/formulaires/2494-sd/2026/2494-sd_5450.pdf' }],
+}
+
+/** A line of page 3 of the 2494-SD: a salary, pension or annuity (182 A), its base split by the scale of note 4. */
+export interface Form2494SalaryLine {
+  /** Column 3: net amount to pay before withholding. */
+  amountCents: number
+  /** Column 4: base of the withholding. */
+  basisCents: number
+  /** Columns 6, 7 and 8: the parts of the base taxed at 0 %, 12 % and 20 %. */
+  at0Cents: number
+  at12Cents: number
+  at20Cents: number
+  /** Activity or payment in an overseas department: 8 % and 14,4 % (note 5). Default false. */
+  overseas?: boolean
+}
+
+/** Where a withholding goes on page 4: column 6 (artistic or sports performances) or 7 (other income of CGI 182 B). */
+export type Form2494Column = 'artisticOrSports' | 'other'
+
+/** A line of page 4 of the 2494-SD: a payment withheld under CGI 182 A bis or 182 B. */
+export interface Form2494Line {
+  /** Column 3: gross amount paid. */
+  grossCents: number
+  /** Column 4: base of the withholding. */
+  basisCents: number
+  /** Column 5: rate applied, percent (a treaty rate if one applies). */
+  ratePercent: number
+  /** The withholding made, in column 6 or 7. */
+  withholdingCents: number
+  column: Form2494Column
+}
+
+/**
+ * The page 4 line of a payment from the result of nonResidentFeeWithholding
+ * (`kind` 'sports' goes to column 6, the others to column 7) or of
+ * nonResidentArtistWithholding (`kind` 'artistic', column 6); null when no
+ * withholding applies.
+ */
+export function form2494LineOf(input: { kind: NonResidentFeeKind | 'artistic'; grossCents: number; result: Dated<NonResidentWithholding> }): Form2494Line | null {
+  const r = input.result
+  if (!r.applicable || !r.inScope || r.withholdingCents === 0) return null
+  return {
+    grossCents: input.grossCents,
+    basisCents: r.basisCents,
+    ratePercent: r.ratePercent,
+    withholdingCents: r.withholdingCents,
+    column: input.kind === 'artistic' || input.kind === 'sports' ? 'artisticOrSports' : 'other',
+  }
+}
+
+export interface Form2494Input {
+  millesime: number
+  /** Year and calendar quarter (1 to 4) of the payments. */
+  year: number
+  quarter: 1 | 2 | 3 | 4
+  salaryLines?: Form2494SalaryLine[]
+  lines?: Form2494Line[]
+  /** Paid by cheque instead of a transfer (note 2, CGI 1738). Default false. */
+  paidByCheque?: boolean
+}
+
+export interface Form2494Page3Line {
+  column3Cents: number
+  column4Cents: number
+  column6Cents: number
+  column7Cents: number
+  column8Cents: number
+  /** Column 7 × 12 % (8 % overseas), to the nearest euro. */
+  column9Cents: number
+  /** Column 8 × 20 % (14,4 % overseas), to the nearest euro. */
+  column10Cents: number
+  /** Column 9 + column 10. */
+  column11Cents: number
+}
+
+export interface Form2494Page4Line {
+  column3Cents: number
+  column4Cents: number
+  column5Percent: number
+  column6Cents: number
+  column7Cents: number
+}
+
+export interface Form2494 {
+  page3: Form2494Page3Line[]
+  page4: Form2494Page4Line[]
+  /** The TOTAUX lines of pages 3 and 4 (no total of column 5: 0). */
+  page3Totals: Form2494Page3Line
+  page4Totals: Form2494Page4Line
+  /** Page 1: total of column 11 of page 3, of columns 6 and 7 of page 4, and the total to pay. */
+  salariesCents: number
+  artisticOrSportsCents: number
+  otherIncomeCents: number
+  totalCents: number
+  /** The 15th of the month after the quarter. */
+  dueDate: string
+  /** 0,2 % of the amount paid by cheque, 60 € at least (note 2); 0 by transfer. */
+  chequeSurchargeCents: number
+}
+
+const rate = (p: number, name: string): R.Decimal => {
+  if (!Number.isFinite(p) || p < 0 || p > 100) throw new RangeError(`${name} must be a percent between 0 and 100, got ${p}`)
+  return new R.Decimal(BigInt(Math.round(p * 1_000_000)), 100_000_000n)
+}
+
+/**
+ * The 2494-SD (millésime 2026), the quarterly return of the withholdings of
+ * CGI 182 A, 182 A bis and 182 B: columns 9 to 11 and the totals of page 3,
+ * columns 6 and 7 and the totals of page 4, the recapitulation of page 1, the
+ * due date and the surcharge of a payment by cheque. Amounts in cents, each
+ * rounded to the euro as the form takes them. The withholdings on gains of
+ * CGI 182 A ter go on the 2494-BIS-SD, not here.
+ */
+export function form2494(input: Form2494Input): ForMillesime<Form2494> {
+  const sources = FORM_2494_SOURCES[input.millesime]
+  if (!sources) return { available: false, millesime: input.millesime }
+  if (![1, 2, 3, 4].includes(input.quarter)) throw new RangeError(`quarter must be 1 to 4, got ${input.quarter}`)
+  if (!Number.isSafeInteger(input.year) || input.year < 1) throw new RangeError(`year must be a year, got ${input.year}`)
+  const r = Ras2494.declaration({
+    anneeIn: BigInt(input.year),
+    trimestreIn: BigInt(input.quarter),
+    lignesPage3In: (input.salaryLines ?? []).map((l, i) => ({
+      montant: money(l.amountCents, `salaryLines[${i}].amountCents`),
+      base: money(l.basisCents, `salaryLines[${i}].basisCents`),
+      fractionA0: money(l.at0Cents, `salaryLines[${i}].at0Cents`),
+      fractionA12: money(l.at12Cents, `salaryLines[${i}].at12Cents`),
+      fractionA20: money(l.at20Cents, `salaryLines[${i}].at20Cents`),
+      outreMer: l.overseas ?? false,
+    })),
+    lignesPage4In: (input.lines ?? []).map((l, i) => ({
+      montantBrut: money(l.grossCents, `lines[${i}].grossCents`),
+      base: money(l.basisCents, `lines[${i}].basisCents`),
+      taux: rate(l.ratePercent, `lines[${i}].ratePercent`),
+      retenue: money(l.withholdingCents, `lines[${i}].withholdingCents`),
+      colonne: l.column === 'artisticOrSports' ? Ras2494.ColonneDeLaRetenue.PrestationsArtistiquesOuSportives(unit) : Ras2494.ColonneDeLaRetenue.AutresRevenus(unit),
+    })),
+    payeParChequeIn: input.paidByCheque ?? false,
+  })
+  const p3 = (c: Ras2494.ColonnesDeLaPage3): Form2494Page3Line => ({
+    column3Cents: cents(c.colonne3),
+    column4Cents: cents(c.colonne4),
+    column6Cents: cents(c.colonne6),
+    column7Cents: cents(c.colonne7),
+    column8Cents: cents(c.colonne8),
+    column9Cents: cents(c.colonne9),
+    column10Cents: cents(c.colonne10),
+    column11Cents: cents(c.colonne11),
+  })
+  const p4 = (c: Ras2494.ColonnesDeLaPage4): Form2494Page4Line => ({
+    column3Cents: cents(c.colonne3),
+    column4Cents: cents(c.colonne4),
+    column5Percent: percent(c.colonne5),
+    column6Cents: cents(c.colonne6),
+    column7Cents: cents(c.colonne7),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    page3: r.page3.map(p3),
+    page4: r.page4.map(p4),
+    page3Totals: p3(r.totauxPage3),
+    page4Totals: p4(r.totauxPage4),
+    salariesCents: cents(r.totalColonne11Page3),
+    artisticOrSportsCents: cents(r.totalColonne6Page4),
+    otherIncomeCents: cents(r.totalColonne7Page4),
+    totalCents: cents(r.totalAPayer),
+    dueDate: iso(r.dateLimite),
+    chequeSurchargeCents: cents(r.majorationCheque),
   }
 }

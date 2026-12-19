@@ -223,7 +223,8 @@
         "importVatCollection",
         "importVatOptionEligibility",
         "importVatOptionPeriod",
-        "ca3OperationLine"
+        "ca3OperationLine",
+        "ca12ImportLine"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"
     },
@@ -377,7 +378,8 @@
         "regularisationPeriod",
         "investmentGoodYearlyDeduction",
         "residualTaxOnExit",
-        "changeOfUseResidualTax"
+        "changeOfUseResidualTax",
+        "vatRegularisationNonFixedAssets"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
