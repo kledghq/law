@@ -4,16 +4,18 @@
 
 _Partie législative ; Cinquième partie : L'emploi ; Livre IV : Le demandeur d'emploi ; Titre II : Indemnisation des travailleurs involontairement privés d'emploi ; Chapitre II : Régime d'assurance ; Section 2 : Financement de l'allocation d'assurance._
 
-**What this article computes.** Assiette des contributions d'assurance
-chômage : les rémunérations brutes dans la limite d'un plafond (avant-dernier
-alinéa). Le champ Assiette plafonne la rémunération brute. L'article ne fixe
-ni le plafond ni les taux : ils sont dans le règlement d'assurance chômage
-(annexe A du décret n° 2019-797 du 26 juillet 2019, puis convention du 15
-novembre 2024 agréée par arrêté du 19 décembre 2024), que ce dépôt ne tient
-pas : quatre fois le plafond de la sécurité sociale, taux de 4,05 % puis de
-4 % au 1er mai 2025 selon OpenFisca
-(Openfisca_ps_cotisations_regime_assurance_chomage). Le plafond est donc une
-entrée. La cotisation à l'AGS a la même assiette (article L. 3253-18).
+**What this article computes.** Assiette des contributions d'assurance chômage
+: les rémunérations brutes dans la limite d'un plafond (avant-dernier alinéa).
+Le champ Assiette plafonne la rémunération brute. L'article ne fixe ni le
+plafond ni les taux : ils sont dans la convention d'assurance chômage du 14
+avril 2017 (article 4, accords/convention_2017_04_14_assurance_chomage), puis
+dans le règlement annexé au décret n° 2019-797 du 26 juillet 2019 (articles 49
+et 50-1) et dans le règlement général annexé à la convention du 15 novembre
+2024 agréée par arrêté du 19 décembre 2024 (articles 49 et 50-1, article 11 de
+la convention), tenus dans accords/ : quatre fois le plafond de la sécurité
+sociale, taux de 4,05 % puis de 4 % pour les périodes d'emploi courant à
+compter du 1er mai 2025. Le plafond est donc une entrée. La cotisation à l'AGS
+a la même assiette (article L. 3253-18).
 
 L'assiette forfaitaire du dernier alinéa et les contributions des salariés
 (2° à 4°) ne sont pas écrites.

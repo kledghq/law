@@ -1,0 +1,120 @@
+> Module Reglement_chomage_2019_50_1
+
+## Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage, article 50-1
+
+_Annexes ; Annexe A ; RÈGLEMENT D'ASSURANCE CHÔMAGE ; Titre VII : LES CONTRIBUTIONS ; Sous-titre II Ressources ; Chapitre Ier : Contributions générales ; Section 2 : bis Taux de contribution des employeurs ; Sous-section 1 : Taux de contribution de référence_
+
+Source : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038829574
+
+**What this article computes.** TauxContribution donne le taux de la
+contribution d'assurance chômage à la charge des employeurs fixé par l'article
+50-1 du règlement d'assurance chômage annexé au décret n° 2019-797 du 26
+juillet 2019 : 4,05 %, pour les périodes d'emploi courant à compter du 1er
+novembre 2019, date d'entrée en vigueur de l'annexe A (article 5 du décret ;
+LEGI date la version du 29 juillet 2019, jour de la publication). À compter du
+1er mai 2025, l'article 50-1 du règlement général annexé à la convention du 15
+novembre 2024 le remplace (article 11 § 3 de cette convention), ce que le
+module Unedic_2024_reglement_50_1 applique. Les dérogations (ouvriers dockers
+occasionnels, 4,55 %) et la modulation des articles 50-2 à 51 (bonus-malus) ne
+sont pas tenues.
+
+Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : même taux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Reglementchomage2019_2019_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxContribution:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # L'article s'applique à la période d'emploi.
+  résultat applicable contenu booléen
+  résultat taux_employeur contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-07-29|
+  conséquence égal à Reglementchomage2019_2019_07_29
+```
+
+### Version à compter du 2019-07-29 | LEGIARTI000038869392
+
+Sous réserve des dispositions de la sous-section 2 de la présente section, le
+taux de la contribution à la charge des employeurs est fixé à 4,05 %.
+
+Par dérogation au premier alinéa, la contribution à la charge de l'employeur
+mentionnée au 1° de l'article L. 5422-9 du code du travail est fixée à 4,55%
+pour les contrats de travail à durée déterminée visés au 3° de l'article L.
+1242-2 du code du travail d'une durée inférieure ou égale à 3 mois conclus
+avec les ouvriers dockers occasionnels mentionnés à l'article L. 5343-6 du
+code des transports, excepté pour les emplois à caractère saisonnier.
+
+La part de la contribution à la charge de l'employeur demeure fixée à 4,05 % :
+
+- dès lors que le salarié est embauché par l'employeur en contrat à durée
+indéterminée à l'issue du contrat à durée déterminée ;
+
+- pour tous les contrats de travail temporaires visés aux articles L. 1251-1
+et suivants du code du travail et les contrats de travail à durée déterminée
+visés aux 1°, 2°, 4° et 5° de l'article L. 1242-2 du code du travail.
+
+### Règles
+
+```catala
+champ d'application TauxContribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Article 5 du décret : l'annexe A entre en vigueur le 1er novembre 2019.
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et date_appréciation >= |2019-11-01|
+  # « le taux de la contribution à la charge des employeurs est fixé à
+  # 4,05 % »
+  définition taux_employeur égal à si applicable alors 4,05 % sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat publication contenu TauxContribution
+  résultat veille contenu TauxContribution
+
+champ d'application TestAvant:
+  définition publication égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2019-07-29| }
+  définition veille égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2019-10-31| }
+  assertion non publication.applicable
+  assertion non veille.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat premier_jour contenu TauxContribution
+  résultat avril_2025 contenu TauxContribution
+
+champ d'application TestTaux:
+  définition premier_jour égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2019-11-01| }
+  définition avril_2025 égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2025-04-30| }
+  assertion premier_jour.applicable
+  assertion premier_jour.taux_employeur = 4,05 %
+  assertion avril_2025.taux_employeur = 4,05 %
+```

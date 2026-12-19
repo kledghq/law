@@ -1,0 +1,198 @@
+> Module Agirc_arrco_35
+
+## Accord national interprofessionnel du 17 novembre 2017 relatif au régime AGIRC-ARRCO de retraite complémentaire, article 35
+
+_Chapitre III Cotisations et recouvrement ; Section 1 Cotisations ; Sous-section 2 Taux de cotisations_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682
+
+**What this article computes.** TauxCalcul donne les taux de calcul des points
+AGIRC-ARRCO du paragraphe 1 : 6,20 % sur la tranche 1 et 17 % sur la tranche 2
+(article 32). Les trois versions gardent ces taux ; les taux supérieurs
+maintenus par les accords antérieurs au 2 janvier 1993 (paragraphe 2) ne sont
+pas tenus. Avant le 1er janvier 2019, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrco_2019_01_01
+  -- Agircarrco_2024_12_18
+  -- Agircarrco_2025_06_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxCalcul:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux_tranche_1 contenu décimal
+  résultat taux_tranche_2 contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Agircarrco_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-12-18|
+  conséquence égal à Agircarrco_2024_12_18
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Agircarrco_2025_06_19
+```
+
+### Version du 2019-01-01 au 2024-12-18 | KALIARTI000036731898
+
+1. Principe.
+
+Les cotisations dues au titre du présent régime sont assises :
+
+– sur la tranche 1 (T1) définie à l'article 32, sur la base d'un taux de
+calcul des points égal à 6,20 %.
+
+– sur la tranche 2 (T2) définie à l'article 32, sur la base d'un taux de
+calcul des points égal à 17 %.
+
+2. Accords spécifiques.
+
+Toutefois, les entreprises ou les secteurs professionnels appliquant, au 31
+décembre 2018, des taux de cotisation supérieurs, en application d'une
+obligation (adhésion, accord collectif, convention collective, reprise
+d'entreprise…) née antérieurement au 2 janvier 1993, continuent à les
+appliquer sauf à opter pour l'une des trois solutions suivantes :
+
+– revenir aux taux visés au paragraphe 1. du présent article dans les
+conditions prévues à l'article 41, sous réserve du versement d'une
+contribution de maintien des droits, calculée de façon actuarielle ;
+
+– appliquer un taux de cotisations dit d'équivalence, déterminé de façon
+actuarielle ;
+
+– revenir aux taux visés au paragraphe 1. du présent article en application
+d'une décision de démission soit par accord collectif, soit par accord entre
+l'employeur et les 2/3 des votants au sein de l'entreprise. Cette solution
+implique la suppression des droits calculés sur la fraction de taux non
+maintenue et le versement d'une indemnité de démission calculée dans les
+conditions précisées à l'article 42.
+
+### Version du 2024-12-18 au 2025-06-19 | KALIARTI000051451419
+
+1. Principe.
+
+Les cotisations dues au titre du présent régime sont assises :
+
+– sur la tranche 1 (T1) définie à l'article 32, sur la base d'un taux de
+calcul des points égal à 6,20 %.
+
+– sur la tranche 2 (T2) définie à l'article 32, sur la base d'un taux de
+calcul des points égal à 17 %.
+
+2. Accords spécifiques.
+
+Toutefois, les entreprises ou les secteurs professionnels appliquant, au 31
+décembre 2018, des taux de cotisation supérieurs, en application d'une
+obligation (adhésion, accord collectif, convention collective, reprise
+d'entreprise…) née antérieurement au 2 janvier 1993, continuent à les
+appliquer sauf à opter, par accord collectif, pour l'une des trois solutions
+suivantes :
+
+– revenir aux taux visés au paragraphe 1. du présent article dans les
+conditions prévues à l'article 41, sous réserve du versement d'une
+contribution de maintien des droits, calculée de façon actuarielle ;
+
+– appliquer un taux de cotisations dit d'équivalence, déterminé dans les mêmes
+conditions que celles précisées au B de l'article 40 pour la définition du
+taux moyen ;
+
+– revenir aux taux visés au paragraphe 1. du présent article en application
+d'une décision de démission soit par accord collectif, soit par accord entre
+l'employeur et les 2/3 des votants au sein de l'entreprise. Cette solution
+implique la suppression des droits calculés sur la fraction de taux non
+maintenue et le versement d'une indemnité de démission calculée dans les
+conditions précisées à l'article 42.
+
+### Version à compter du 2025-06-19 | KALIARTI000052361578
+
+1. Principe.
+
+Les cotisations dues au titre du présent régime sont assises :
+
+– sur la tranche 1 (T1) définie à l'article 32, sur la base d'un taux de
+calcul des points égal à 6,20 %.
+
+– sur la tranche 2 (T2) définie à l'article 32, sur la base d'un taux de
+calcul des points égal à 17 %.
+
+2. Accords spécifiques.
+
+Toutefois, les entreprises ou les secteurs professionnels appliquant, au 31
+décembre 2018, des taux de cotisation supérieurs, en application d'une
+obligation (adhésion, accord collectif, convention collective, reprise
+d'entreprise…) née antérieurement au 2 janvier 1993, continuent à les
+appliquer sauf à opter, par accord collectif, pour l'une des deux solutions
+suivantes :
+
+– revenir aux taux visés au paragraphe 1. du présent article dans les
+conditions prévues à l'article 41, sous réserve du versement d'une
+contribution de maintien des droits, calculée de façon actuarielle ;
+
+– appliquer un taux de cotisations dit d'équivalence, déterminé dans les mêmes
+conditions que celles précisées au B de l'article 40 pour la définition du
+taux moyen.
+
+### Règles
+
+```catala
+# Le paragraphe 1 est le même dans les trois versions.
+champ d'application TauxCalcul:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « un taux de calcul des points égal à 6,20 % », « égal à 17 % »
+  définition taux_tranche_1 égal à si applicable alors 6,20 % sinon 0,0
+  définition taux_tranche_2 égal à si applicable alors 17 % sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu TauxCalcul
+
+champ d'application TestAvant:
+  définition r égal à résultat de TauxCalcul avec {
+    -- date_appréciation: |2018-12-31| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat premier_jour contenu TauxCalcul
+  résultat dernière_version contenu TauxCalcul
+
+champ d'application TestTaux:
+  définition premier_jour égal à résultat de TauxCalcul avec {
+    -- date_appréciation: |2019-01-01| }
+  définition dernière_version égal à résultat de TauxCalcul avec {
+    -- date_appréciation: |2025-06-19| }
+  assertion premier_jour.taux_tranche_1 = 6,20 %
+  assertion premier_jour.taux_tranche_2 = 17 %
+  assertion dernière_version.taux_tranche_1 = 6,20 %
+  assertion dernière_version.taux_tranche_2 = 17 %
+```

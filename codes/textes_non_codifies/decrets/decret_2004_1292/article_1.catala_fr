@@ -1,0 +1,184 @@
+> Module Decret_2004_1292_1
+
+## Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs du
+plafond de la sécurité sociale fixées par ce texte : trimestrielle (7 548 €),
+mensuelle (2 516 €), par quinzaine (1 258 €), hebdomadaire (581 €),
+journalière (116 €), horaire (15 €), pour les rémunérations ou gains versés du
+1er janvier au 31 décembre 2005, la date d'appréciation étant celle du
+versement. Les deux versions fixent les mêmes valeurs (la seconde ne change
+que les réserves du premier alinéa). LEGI date la fin du texte au 2005-12-31,
+avant la fin de la période ; le texte fixe lui-même la période à laquelle ses
+valeurs s'appliquent : en_vigueur suit cette période, pourvu que le texte soit
+en vigueur le premier jour de la période. Le texte est en vigueur à compter du
+2004-11-28 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret200412921_2004_11_28
+  -- Decret200412921_2005_04_22
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne texte_au_premier_jour contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_trimestrielle contenu argent
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_quinzaine contenu argent
+  résultat valeur_hebdomadaire contenu argent
+  résultat valeur_journalière contenu argent
+  résultat valeur_horaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2004-11-28|
+  conséquence égal à Decret200412921_2004_11_28
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2005-04-22|
+  conséquence égal à Decret200412921_2005_04_22
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2005-12-31|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2004-11-28 au 2005-04-22 | LEGIARTI000006236260
+
+Les cotisations dues dans la limite du plafond de la sécurité sociale sont,
+sous réserve de l'application des dispositions du 1° de l'article R. 243-6 du
+code de la sécurité sociale, du dernier alinéa de l'article 1er du décret du
+29 décembre 1976 susvisé et de la régularisation annuelle, calculées lors de
+chaque échéance de paie jusqu'à concurrence des sommes suivantes :
+
+7 548 Euros si les rémunérations ou gains sont versés par trimestre ;
+
+2 516 Euros si les rémunérations ou gains sont versés par mois ;
+
+1 258 Euros si les rémunérations ou gains sont versés par quinzaine ;
+
+581 Euros si les rémunérations ou gains sont versés par semaine ;
+
+116 Euros si les rémunérations ou gains sont versés par jour ;
+
+15 Euros si les rémunérations ou gains sont versés par heure pour une durée de
+travail inférieure à cinq heures,
+
+pour les rémunérations ou gains versés du 1er janvier au 31 décembre 2005.
+
+### Version du 2005-04-22 au 2005-12-31 | LEGIARTI000006236261
+
+Les cotisations dues dans la limite du plafond de la sécurité sociale sont,
+sous réserve de l'application des dispositions du 1° de l'article R. 243-6 du
+code de la sécurité sociale, de l'article R. 741-2 du code rural et de la
+régularisation annuelle, calculées lors de chaque échéance de paie jusqu'à
+concurrence des sommes suivantes :
+
+7 548 Euros si les rémunérations ou gains sont versés par trimestre ;
+
+2 516 Euros si les rémunérations ou gains sont versés par mois ;
+
+1 258 Euros si les rémunérations ou gains sont versés par quinzaine ;
+
+581 Euros si les rémunérations ou gains sont versés par semaine ;
+
+116 Euros si les rémunérations ou gains sont versés par jour ;
+
+15 Euros si les rémunérations ou gains sont versés par heure pour une durée de
+travail inférieure à cinq heures,
+
+pour les rémunérations ou gains versés du 1er janvier au 31 décembre 2005.
+
+### Règles
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition texte_au_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-01-01| }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « pour les rémunérations ou gains versés du 1er janvier au 31 décembre
+  # 2005 ».
+  définition date_effet égal à |2005-01-01|
+  définition en_vigueur égal à
+    non (texte_au_premier_jour sous forme AucunTexte)
+    et date_appréciation >= |2005-01-01|
+    et date_appréciation <= |2005-12-31|
+  définition valeur_trimestrielle égal à 7 548 €
+  définition valeur_mensuelle égal à 2 516 €
+  définition valeur_quinzaine égal à 1 258 €
+  définition valeur_hebdomadaire égal à 581 €
+  définition valeur_journalière égal à 116 €
+  # Versés par heure « pour une durée de travail inférieure à cinq heures ».
+  définition valeur_horaire égal à 15 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2004-11-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2004-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2005-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2005-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2006-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_trimestrielle = 7 548 €
+  assertion premier_jour.valeur_mensuelle = 2 516 €
+  assertion premier_jour.valeur_quinzaine = 1 258 €
+  assertion premier_jour.valeur_hebdomadaire = 581 €
+  assertion premier_jour.valeur_journalière = 116 €
+  assertion premier_jour.valeur_horaire = 15 €
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.valeur_trimestrielle = 7 548 €
+  assertion non fin_d_année.en_vigueur
+```

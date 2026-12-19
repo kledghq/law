@@ -1,0 +1,195 @@
+> Module Agirc_arrco_apec
+
+## Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec
+
+Source : https://www.agirc-arrco.fr/
+
+**What this article computes.** Cotisation donne la cotisation des cadres à
+l'Association pour l'emploi des cadres (Apec), recouvrée par les institutions
+Agirc-Arrco, telle que la circulaire Agirc-Arrco des paramètres de l'année la
+donne : 0,06 %, dont 0,036 % à la charge de l'employeur et 0,024 % à la
+charge du salarié, sur la rémunération des cadres dans la limite de quatre
+fois le plafond de la sécurité sociale. Les circulaires tenues sont celles des
+paramètres de 2021 (n° 2020-22-DRJ du 31 décembre 2020), de 2025 (n°
+2024-18-DRJ du 23 décembre 2024) et de 2026 (n° 2025-16-SG-DRJ du 30 octobre
+2025) ; chacune s'applique jusqu'à la suivante tenue. Elles renvoient au
+protocole Agirc-Arrco - Apec (du 24 avril 2024 pour les deux dernières), qui
+n'est pas tenu. Avant le 1er janvier 2021, aucun texte tenu : pas de règle.
+La qualité de cadre (bénéficiaires des articles 2.1 et 2.2 de l'accord du 17
+novembre 2017 relatif à la prévoyance des cadres) est une entrée de
+l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrcoapec_2021_01_01
+  -- Agircarrcoapec_2025_01_01
+  -- Agircarrcoapec_2026_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Cotisation:
+  entrée date_appréciation contenu date
+  # Rémunération du cadre et plafond de la sécurité sociale de la période.
+  entrée rémunération contenu argent
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  # Une circulaire tenue s'applique à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat taux_employeur contenu décimal
+  résultat taux_salarié contenu décimal
+  résultat multiple_plafond contenu entier
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Agircarrcoapec_2021_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Agircarrcoapec_2025_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Agircarrcoapec_2026_01_01
+```
+
+### Version du 2021-01-01 au 2025-01-01 | AGIRC-ARRCO-CIRC-2020-22-DRJ
+
+Source : https://www.agirc-arrco.fr/wp-content/uploads/2021/11/2020-22-DRJ_Circulaire_Parametres-2020-2021.pdf
+
+COTISATIONS APEC RECOUVREES PAR LES INSTITUTIONS AGIRC-ARRCO Référence :
+Protocole Agirc-Apec TAUX de la cotisation Apec 0,06 % Taux Taux employeur
+Taux salarié 0,036 % 0,024 % ASSIETTE de la cotisation Apec : rémunération des
+cadres dans la limite de 4 fois le plafond de la sécurité sociale.
+
+### Version du 2025-01-01 au 2026-01-01 | AGIRC-ARRCO-CIRC-2024-18-DRJ
+
+Source : https://www.agirc-arrco.fr/storage/2024/12/CirculaireAgircArrco2024_18drj.pdf
+
+Cotisation APEC recouvrée par les institutions Agirc-Arrco TAUX DE COTISATIONS
+TRANCHE DES SALAIRES COTISATIONS Taux global Part patronale Part salariale
+Salaires des cadres dans la limite de 4 PSS1 APEC 0,06 % 0,036 % 0,024 % 1 Ce
+qui correspond pour 2025 à une limite de 188 400 € par an, soit 15 700 € par
+mois.
+
+Source Protocole Agirc-Arrco - Apec du 24 avril 2024.
+
+### Version à compter du 2026-01-01 | AGIRC-ARRCO-CIRC-2025-16-SG-DRJ
+
+Source : https://www.agirc-arrco.fr/storage/CirculaireAgircArrco2025-16sg-drj.pdf
+
+Cotisation APEC recouvrée par les institutions Agirc-Arrco TRANCHE DES
+SALAIRES TAUX DE COTISATIONS COTISATIONS Taux Part Part global patronale
+salariale Salaires des cadres dans la limite de 4 PSS1 APEC 0,06 % 0,036 %
+0,024 % 1 Ce qui correspond pour 2026 à une limite de 192 240 € par an, soit
+16 020 € par mois.
+
+Source Protocole Agirc-Arrco - Apec du 24 avril 2024.
+
+### Règles
+
+```catala
+champ d'application Cotisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Les trois circulaires donnent les mêmes valeurs : « 0,06 % », part
+  # patronale « 0,036 % », part salariale « 0,024 % », « dans la limite de 4
+  # fois le plafond de la sécurité sociale » (« 4 PSS »).
+  définition taux égal à si applicable alors 0,06 % sinon 0,0
+  définition taux_employeur égal à si applicable alors 0,036 % sinon 0,0
+  définition taux_salarié égal à si applicable alors 0,024 % sinon 0,0
+  définition multiple_plafond égal à si applicable alors 4 sinon 0
+  définition assiette égal à
+    si rémunération <= 0 € alors 0 €
+    sinon si rémunération >= plafond * multiple_plafond
+    alors plafond * multiple_plafond
+    sinon rémunération
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Cotisation
+
+champ d'application TestAvant:
+  définition r égal à résultat de Cotisation avec {
+    -- date_appréciation: |2020-12-31|
+    -- rémunération: 5 000 €
+    -- plafond: 3 428 € }
+  assertion non r.applicable
+  assertion r.assiette = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisation:
+  résultat janvier_2021 contenu Cotisation
+  résultat fin_2024 contenu Cotisation
+  résultat janvier_2025 contenu Cotisation
+  résultat juin_2026 contenu Cotisation
+  résultat plafonnée contenu Cotisation
+  résultat grande contenu Cotisation
+
+champ d'application TestCotisation:
+  définition janvier_2021 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2021-01-01|
+    -- rémunération: 5 000 €
+    -- plafond: 3 428 € }
+  définition fin_2024 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2024-12-31|
+    -- rémunération: 5 000 €
+    -- plafond: 3 864 € }
+  définition janvier_2025 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2025-01-01|
+    -- rémunération: 5 000 €
+    -- plafond: 3 925 € }
+  définition juin_2026 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 5 000 €
+    -- plafond: 4 005 € }
+  définition plafonnée égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 20 000 €
+    -- plafond: 4 005 € }
+  # Montants au-delà de 2^31 centimes.
+  définition grande égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 100 000 000 €
+    -- plafond: 30 000 000 € }
+  assertion janvier_2021.applicable
+  assertion janvier_2021.taux = 0,06 %
+  assertion janvier_2021.taux_employeur = 0,036 %
+  assertion janvier_2021.taux_salarié = 0,024 %
+  assertion janvier_2021.assiette = 5 000 €
+  assertion fin_2024.taux_employeur = 0,036 %
+  assertion janvier_2025.taux_salarié = 0,024 %
+  assertion juin_2026.taux = 0,06 %
+  assertion (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-12-31| }).texte = Agircarrcoapec_2021_01_01
+  assertion (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-01-01| }).texte = Agircarrcoapec_2025_01_01
+  assertion (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-01-01| }).texte = Agircarrcoapec_2026_01_01
+  assertion juin_2026.multiple_plafond = 4
+  assertion plafonnée.assiette = 16 020 €
+  assertion grande.assiette = 100 000 000 €
+```

@@ -1,0 +1,151 @@
+> Module Arrete_2006_11_15_616003_1
+
+## Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs du
+plafond de la sécurité sociale fixées par ce texte : trimestrielle (8 046 €),
+mensuelle (2 682 €), par quinzaine (1 341 €), hebdomadaire (619 €),
+journalière (148 €), horaire (20 €), pour les rémunérations ou gains versés du
+1er janvier au 31 décembre 2007, la date d'appréciation étant celle du
+versement. en_vigueur suit la période que le texte fixe lui-même, pourvu que
+le texte soit en vigueur le premier jour de la période. Le texte est en
+vigueur à compter du 2006-11-28 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete200611156160031_2006_11_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne texte_au_premier_jour contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_trimestrielle contenu argent
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_quinzaine contenu argent
+  résultat valeur_hebdomadaire contenu argent
+  résultat valeur_journalière contenu argent
+  résultat valeur_horaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-11-28|
+  conséquence égal à Arrete200611156160031_2006_11_28
+```
+
+### Version à compter du 2006-11-28 | JORFARTI000001856457
+
+Sous réserve de l'application des dispositions du 1° de l'article R. 243-6 et
+de l'article R. 243-10 du code de la sécurité sociale, les cotisations dues
+dans la limite du plafond de la sécurité sociale sont, en application de
+l'article D. 242-17 dudit code et conformément aux estimations de l'évolution
+moyenne annuelle des salaires moyens par tête prévues par le rapport sur la
+situation et les perspectives économiques, sociales et financières annexé au
+projet de loi de finances pour 2007, calculées lors de chaque échéance de paie
+jusqu'à concurrence des sommes suivantes :
+
+8 046 euros si les rémunérations ou gains sont versés par trimestre ;
+
+2 682 euros si les rémunérations ou gains sont versés par mois ;
+
+1 341 euros si les rémunérations ou gains sont versés par quinzaine ;
+
+619 euros si les rémunérations ou gains sont versés par semaine ;
+
+148 euros si les rémunérations ou gains sont versés par jour ;
+
+20 euros si les rémunérations ou gains sont versés par heure pour une durée de
+travail inférieure à cinq heures,
+
+pour les rémunérations ou gains versés du 1er janvier au 31 décembre 2007.
+
+### Règles
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition texte_au_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-01-01| }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « pour les rémunérations ou gains versés du 1er janvier au 31 décembre
+  # 2007 ».
+  définition date_effet égal à |2007-01-01|
+  définition en_vigueur égal à
+    non (texte_au_premier_jour sous forme AucunTexte)
+    et date_appréciation >= |2007-01-01|
+    et date_appréciation <= |2007-12-31|
+  définition valeur_trimestrielle égal à 8 046 €
+  définition valeur_mensuelle égal à 2 682 €
+  définition valeur_quinzaine égal à 1 341 €
+  définition valeur_hebdomadaire égal à 619 €
+  définition valeur_journalière égal à 148 €
+  # Versés par heure « pour une durée de travail inférieure à cinq heures ».
+  définition valeur_horaire égal à 20 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2006-11-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2006-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2007-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2007-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2008-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_trimestrielle = 8 046 €
+  assertion premier_jour.valeur_mensuelle = 2 682 €
+  assertion premier_jour.valeur_quinzaine = 1 341 €
+  assertion premier_jour.valeur_hebdomadaire = 619 €
+  assertion premier_jour.valeur_journalière = 148 €
+  assertion premier_jour.valeur_horaire = 20 €
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.valeur_trimestrielle = 8 046 €
+  assertion non fin_d_année.en_vigueur
+```

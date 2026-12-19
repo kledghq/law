@@ -1,0 +1,159 @@
+> Module Ags_taux
+
+## Taux de la cotisation au régime de garantie des salaires, décisions du conseil d'administration de l'AGS, article taux
+
+Source : https://www.ags-garantie-salaires.org/a-la-une/communiques-de-presse
+
+**What this article computes.** TauxCotisation donne le taux de la cotisation
+des employeurs au régime de garantie des salaires (code du travail, article L.
+3253-18 : l'AGS fixe ce taux) à la date d'appréciation, celle du versement de
+la rémunération : 0,15 % à compter du 1er juillet 2017 (décision du conseil
+d'administration du 29 juin 2017, publiée par la circulaire Unédic n°
+2017-19), 0,20 % à compter du 1er janvier 2024 (décision du 27 novembre 2023),
+0,25 % à compter du 1er juillet 2024 (décision du 18 juin 2024), maintenu pour
+2026 (communiqué du 17 décembre 2025). Le taux s'applique aux rémunérations
+entrant dans l'assiette des contributions d'assurance chômage. Le taux réduit
+des entreprises de travail temporaire (circulaire de 2017) n'est pas tenu.
+Avant le 1er juillet 2017, pas de règle.
+
+Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : mêmes taux
+jusqu'au 30 juin 2024 ; à compter du 1er juillet 2024, OpenFisca garde 0,20 %.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ags_2017_07_01
+  -- Ags_2024_01_01
+  -- Ags_2024_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxCotisation:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une décision fixant le taux s'applique à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-07-01|
+  conséquence égal à Ags_2017_07_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Ags_2024_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-07-01|
+  conséquence égal à Ags_2024_07_01
+```
+
+### Version du 2017-07-01 au 2024-01-01 | UNEDIC-CIRC-2017-19
+
+Source : https://www.unedic.org/ged/documents/circulars/pdf/PRE-CIRC-Ci2017-19.pdf
+
+Le Conseil d’administration de l’Association pour la gestion du régime de
+garantie des créances des salariés a décidé, le 29 juin 2017, de ramener le
+taux des cotisations destinées au financement du régime de garantie des
+salaires de 0,20 % à 0,15 % à compter du 1er juillet 2017.
+
+En conséquence, les rémunérations du mois de juin versées postérieurement au
+30 juin 2017 sont soumises au nouveau taux de 0,15 %.
+
+### Version du 2024-01-01 au 2024-07-01 | AGS-CP-2023-11-27
+
+Source : https://www.ags-garantie-salaires.org/files/ags-theme/ags/2023/CP%20AGS%20Taux%20de%20cotisation%20AGS%200,20.pdf
+
+Compte tenu de la conjoncture économique française et de l’augmentation du
+nombre d’interventions du régime de garantie des salaires, le Conseil
+d’administration de l’AGS a unanimement décidé, lors de sa réunion du 27
+novembre 2023, de porter le taux de cotisation AGS de 0,15% à 0,20%, à compter
+du 1er janvier 2024. Une réévaluation du taux sera envisagée en juin 2024, en
+fonction de l’évolution de la santé de l’économie française et du nombre de
+défaillances d’entreprise.
+
+### Version à compter du 2024-07-01 | AGS-CP-2024-06-18
+
+Source : https://www.ags-garantie-salaires.org/files/ags-theme/ags/2024/CP%20taux%20de%20cotisation%20AGS%20025%20.pdf
+
+Au regard de la situation économique et du niveau des défaillances
+d’entreprise, le Conseil d’administration de l’AGS a unanimement décidé, lors
+de sa réunion du 18 juin 2024, de relever le taux de cotisation AGS de 0,20% à
+0,25% au 1er juillet 2024.
+
+### Règles
+
+```catala
+champ d'application TauxCotisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « de ramener le taux [...] de 0,20 % à 0,15 % », « de porter le taux de
+  # cotisation AGS de 0,15% à 0,20% », « de relever le taux de cotisation AGS
+  # de 0,20% à 0,25% ».
+  définition taux égal à
+    selon texte sous forme
+    -- AucunTexte: 0,0
+    -- Ags_2017_07_01: 0,15 %
+    -- Ags_2024_01_01: 0,20 %
+    -- Ags_2024_07_01: 0,25 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu TauxCotisation
+
+champ d'application TestAvant:
+  définition r égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2017-06-30| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat juillet_2017 contenu TauxCotisation
+  résultat fin_2023 contenu TauxCotisation
+  résultat janvier_2024 contenu TauxCotisation
+  résultat juin_2024 contenu TauxCotisation
+  résultat juillet_2024 contenu TauxCotisation
+  résultat décembre_2026 contenu TauxCotisation
+
+champ d'application TestTaux:
+  définition juillet_2017 égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2017-07-01| }
+  définition fin_2023 égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2023-12-31| }
+  définition janvier_2024 égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2024-01-01| }
+  définition juin_2024 égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2024-06-30| }
+  définition juillet_2024 égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2024-07-01| }
+  définition décembre_2026 égal à résultat de TauxCotisation avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion juillet_2017.applicable
+  assertion juillet_2017.taux = 0,15 %
+  assertion fin_2023.taux = 0,15 %
+  assertion janvier_2024.taux = 0,20 %
+  assertion juin_2024.taux = 0,20 %
+  assertion juillet_2024.taux = 0,25 %
+  assertion décembre_2026.taux = 0,25 %
+```

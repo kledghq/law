@@ -1,0 +1,153 @@
+> Module Decret_2001_1069_1
+
+## Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs du
+plafond de la sécurité sociale fixées par ce texte : trimestrielle (7 056 €),
+mensuelle (2 352 €), par quinzaine (1 176 €), hebdomadaire (543 €),
+journalière (109 €), horaire (14 €), pour les rémunérations ou gains versés du
+1er janvier au 31 décembre 2002, la date d'appréciation étant celle du
+versement. LEGI date la fin du texte au 2002-12-31, avant la fin de la période
+; le texte fixe lui-même la période à laquelle ses valeurs s'appliquent :
+en_vigueur suit cette période, pourvu que le texte soit en vigueur le premier
+jour de la période. Le texte est en vigueur à compter du 2001-11-17 ; avant,
+pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret200110691_2001_11_17
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne texte_au_premier_jour contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_trimestrielle contenu argent
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_quinzaine contenu argent
+  résultat valeur_hebdomadaire contenu argent
+  résultat valeur_journalière contenu argent
+  résultat valeur_horaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2001-11-17|
+  conséquence égal à Decret200110691_2001_11_17
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2002-12-31|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2001-11-17 au 2002-12-31 | LEGIARTI000006780234
+
+Les cotisations dues dans la limite du plafond de la sécurité sociale sont,
+sous réserve de l'application des dispositions du 1° de l'article R. 243-6 du
+code de la sécurité sociale, du dernier alinéa de l'article 1er du décret du
+29 décembre 1976 susvisé et de la régularisation annuelle, calculées lors de
+chaque échéance de paie jusqu'à concurrence des sommes suivantes :
+
+7 056 euros si les rémunérations ou gains sont versés par trimestre ;
+
+2 352 euros si les rémunérations ou gains sont versés par mois ;
+
+1 176 euros si les rémunérations ou gains sont versés par quinzaine ;
+
+543 euros si les rémunérations ou gains sont versés par semaine ;
+
+109 euros si les rémunérations ou gains sont versés par jour ;
+
+14 euros si les rémunérations ou gains sont versés par heure pour une durée de
+travail inférieure à cinq heures, pour les rémunérations ou gains versés du
+1er janvier au 31 décembre 2002.
+
+### Règles
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition texte_au_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-01-01| }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « pour les rémunérations ou gains versés du 1er janvier au 31 décembre
+  # 2002 ».
+  définition date_effet égal à |2002-01-01|
+  définition en_vigueur égal à
+    non (texte_au_premier_jour sous forme AucunTexte)
+    et date_appréciation >= |2002-01-01|
+    et date_appréciation <= |2002-12-31|
+  définition valeur_trimestrielle égal à 7 056 €
+  définition valeur_mensuelle égal à 2 352 €
+  définition valeur_quinzaine égal à 1 176 €
+  définition valeur_hebdomadaire égal à 543 €
+  définition valeur_journalière égal à 109 €
+  # Versés par heure « pour une durée de travail inférieure à cinq heures ».
+  définition valeur_horaire égal à 14 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-11-16| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2001-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2002-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2002-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2003-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_trimestrielle = 7 056 €
+  assertion premier_jour.valeur_mensuelle = 2 352 €
+  assertion premier_jour.valeur_quinzaine = 1 176 €
+  assertion premier_jour.valeur_hebdomadaire = 543 €
+  assertion premier_jour.valeur_journalière = 109 €
+  assertion premier_jour.valeur_horaire = 14 €
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.valeur_trimestrielle = 7 056 €
+  assertion non fin_d_année.en_vigueur
+```

@@ -1,0 +1,163 @@
+> Module Unedic_2017_4
+
+## Convention du 14 avril 2017 relative à l'assurance chômage, article 4
+
+Source : https://www.unedic.org/ged/documents/regulatory_texts/pdf/TXT-CNV-1496138928665.pdf
+
+**What this article computes.** Contributions donne, à la date d'appréciation
+(celle de la période d'emploi), les taux des contributions d'assurance chômage
+de l'article L. 5422-9 du code du travail fixés par la convention du 14 avril
+2017 (agréée par arrêté du 4 mai 2017) : 4 % à la charge des employeurs, plus
+la contribution exceptionnelle temporaire de 0,05 % à leur charge exclusive «
+pour la durée de la convention et au plus tard, jusqu'au 30 septembre 2020 »,
+et 2,40 % à la charge des salariés ; assiette dans la limite de 4 fois le
+plafond de l'article L. 241-3 du code de la sécurité sociale. La convention
+s'applique du 1er octobre 2017 jusqu'au 1er novembre 2019, où le règlement
+annexé au décret n° 2019-797 du 26 juillet 2019 la remplace (articles 4 et 5
+de ce décret). Depuis le 1er janvier 2019, l'article L. 5422-9 ne prévoit plus
+de contribution des salariés dans le cas général : le taux des salariés est
+donné ici tel que la convention le fixe, son application relève de L. 5422-9.
+La majoration des contrats à durée déterminée d'usage n'est pas tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Unedic2017_2017_10_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contributions:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # La convention s'applique à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux_employeur contenu décimal
+  # Contribution exceptionnelle temporaire, à la charge exclusive des
+  # employeurs.
+  résultat taux_contribution_exceptionnelle contenu décimal
+  résultat taux_salarié contenu décimal
+  # L'assiette est limitée à ce nombre de fois le plafond de l'article
+  # L. 241-3 du code de la sécurité sociale.
+  résultat multiple_plafond contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-10-01|
+  conséquence égal à Unedic2017_2017_10_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-11-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2017-10-01 au 2019-11-01 | UNEDIC-CNV-2017-04-14-4
+
+§ 1er - Les contributions des employeurs et des salariés mentionnées à
+l’article L. 5422-9 du code du travail et destinées à la couverture des
+dépenses relatives au régime d'assurance chômage sont assises sur les
+rémunérations dans la limite de 4 fois le plafond du régime général
+d'assurance vieillesse de la sécurité sociale prévu par l'article L. 241-3 du
+code de la sécurité sociale.
+
+Le taux des contributions, fixé à 6,40 % est réparti à raison de 4 % à la
+charge des employeurs et de 2,40 % à la charge des salariés.
+
+Une contribution exceptionnelle temporaire est mise en place pour la durée de
+la convention et au plus tard, jusqu’au 30 septembre 2020. Son taux est de
+0,05 % à la charge exclusive des employeurs. Toutefois, un avenant pourra
+prévoir qu’elle cesse de s’appliquer à l’issue du bilan du comité de pilotage
+prévu à l’article 10 de la présente convention.
+
+Par ailleurs, la part de la contribution à la charge de l'employeur demeure
+majorée pour les contrats à durée déterminée d’usage, en fonction de la durée
+du contrat, dans les conditions prévues par le règlement général annexé. Cette
+majoration spécifique cessera toutefois de s’appliquer 18 mois après la date
+de l’entrée en vigueur visée à l’article 14 § 1er de la présente convention,
+sauf proposition contraire du comité de pilotage prévu à l’article 10 de la
+présente convention.
+
+La majoration de la part de la contribution à la charge de l’employeur est en
+revanche supprimée pour les autres contrats de travail à durée déterminée
+d’une durée inférieure ou égale à 3 mois.
+
+L’exonération de la part de la contribution à la charge de l'employeur,
+accordée pour l'embauche d'un jeune de moins de 26 ans en contrat à durée
+indéterminée, telle que prévue aux articles 4 de la convention relative à
+l’indemnisation du chômage du 14 mai 2014 et 52 de son règlement général
+annexé, est supprimée à compter de la date d’entrée en vigueur prévue à
+l’article 14 § 1er de la présente convention.
+
+Les taux des contributions des employeurs et des salariés au financement du
+régime d'assurance chômage seront réduits à compter du 1er janvier ou du 1er
+juillet de chaque année si, au cours des deux semestres qui précèdent, le
+résultat d'exploitation de chacun de ces semestres est excédentaire d'au moins
+500 millions d'euros et à condition que le niveau d'endettement du régime soit
+égal ou inférieur à l'équivalent de 1,5 mois de contributions calculé sur la
+moyenne des 12 derniers mois.
+
+### Règles
+
+```catala
+champ d'application Contributions:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Le taux des contributions, fixé à 6,40 % est réparti à raison de 4 % à
+  # la charge des employeurs et de 2,40 % à la charge des salariés. »
+  définition taux_employeur égal à si applicable alors 4 % sinon 0,0
+  définition taux_salarié égal à si applicable alors 2,40 % sinon 0,0
+  # « pour la durée de la convention et au plus tard, jusqu'au 30 septembre
+  # 2020. Son taux est de 0,05 % à la charge exclusive des employeurs. »
+  définition taux_contribution_exceptionnelle égal à
+    si applicable et date_appréciation <= |2020-09-30| alors 0,05 % sinon 0,0
+  # « dans la limite de 4 fois le plafond »
+  définition multiple_plafond égal à 4
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Contributions
+
+champ d'application TestAvant:
+  définition r égal à résultat de Contributions avec {
+    -- date_appréciation: |2017-09-30| }
+  assertion non r.applicable
+  assertion r.taux_employeur = 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat premier_jour contenu Contributions
+  résultat dernier_jour contenu Contributions
+  résultat après contenu Contributions
+
+champ d'application TestTaux:
+  définition premier_jour égal à résultat de Contributions avec {
+    -- date_appréciation: |2017-10-01| }
+  définition dernier_jour égal à résultat de Contributions avec {
+    -- date_appréciation: |2019-10-31| }
+  définition après égal à résultat de Contributions avec {
+    -- date_appréciation: |2019-11-01| }
+  assertion premier_jour.applicable
+  assertion premier_jour.taux_employeur = 4 %
+  assertion premier_jour.taux_contribution_exceptionnelle = 0,05 %
+  assertion premier_jour.taux_salarié = 2,40 %
+  assertion premier_jour.multiple_plafond = 4
+  assertion dernier_jour.taux_employeur + dernier_jour.taux_contribution_exceptionnelle = 4,05 %
+  assertion non après.applicable
+```

@@ -1,0 +1,158 @@
+> Module Decret_2008_1394_1
+
+## Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs du
+plafond de la sécurité sociale fixées par ce texte : annuelle (34 308 €),
+trimestrielle (8 577 €), mensuelle (2 859 €), par quinzaine (1 430 €),
+hebdomadaire (660 €), journalière (157 €), horaire (21 €), pour les
+rémunérations ou gains versés du 1er janvier au 31 décembre 2009, la date
+d'appréciation étant celle du versement. LEGI date la fin du texte au
+2009-12-31, avant la fin de la période ; le texte fixe lui-même la période à
+laquelle ses valeurs s'appliquent : en_vigueur suit cette période, pourvu que
+le texte soit en vigueur le premier jour de la période. Le texte est en
+vigueur à compter du 2008-12-25 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret200813941_2008_12_25
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne texte_au_premier_jour contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_annuelle contenu argent
+  résultat valeur_trimestrielle contenu argent
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_quinzaine contenu argent
+  résultat valeur_hebdomadaire contenu argent
+  résultat valeur_journalière contenu argent
+  résultat valeur_horaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-12-25|
+  conséquence égal à Decret200813941_2008_12_25
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2009-12-31|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2008-12-25 au 2009-12-31 | LEGIARTI000019987948
+
+Sous réserve de l'application des dispositions du 1° de l'article R. 243-6 et
+de l'article R. 243-10 du code de la sécurité sociale, pour les rémunérations
+ou gains versés du 1er janvier au 31 décembre 2009, les cotisations dues dans
+la limite du plafond de la sécurité sociale, mentionné à l'article L. 241-3
+dudit code, sont fixées lors de chaque échéance de paie jusqu'à concurrence
+des sommes suivantes :
+
+34 308 € si les rémunérations ou gains sont versés par année ;
+
+8 577 € si les rémunérations ou gains sont versés par trimestre ;
+
+2 859 € si les rémunérations ou gains sont versés par mois ;
+
+1 430 € si les rémunérations ou gains sont versés par quinzaine ;
+
+660 € si les rémunérations ou gains sont versés par semaine ;
+
+157 € si les rémunérations ou gains sont versés par jour ;
+
+21 € si les rémunérations ou gains sont versés par heure pour une durée de
+travail inférieure à cinq heures.
+
+### Règles
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition texte_au_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-01-01| }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « pour les rémunérations ou gains versés du 1er janvier au 31 décembre
+  # 2009 ».
+  définition date_effet égal à |2009-01-01|
+  définition en_vigueur égal à
+    non (texte_au_premier_jour sous forme AucunTexte)
+    et date_appréciation >= |2009-01-01|
+    et date_appréciation <= |2009-12-31|
+  définition valeur_annuelle égal à 34 308 €
+  définition valeur_trimestrielle égal à 8 577 €
+  définition valeur_mensuelle égal à 2 859 €
+  définition valeur_quinzaine égal à 1 430 €
+  définition valeur_hebdomadaire égal à 660 €
+  définition valeur_journalière égal à 157 €
+  # Versés par heure « pour une durée de travail inférieure à cinq heures ».
+  définition valeur_horaire égal à 21 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-24| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2008-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2009-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2009-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2010-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_annuelle = 34 308 €
+  assertion premier_jour.valeur_trimestrielle = 8 577 €
+  assertion premier_jour.valeur_mensuelle = 2 859 €
+  assertion premier_jour.valeur_quinzaine = 1 430 €
+  assertion premier_jour.valeur_hebdomadaire = 660 €
+  assertion premier_jour.valeur_journalière = 157 €
+  assertion premier_jour.valeur_horaire = 21 €
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.valeur_annuelle = 34 308 €
+  assertion non fin_d_année.en_vigueur
+```

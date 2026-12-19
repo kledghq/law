@@ -1,0 +1,166 @@
+> Module Agirc_arrco_circulaire_fiche_4
+
+> Usage de Agirc_arrco_36
+> Usage de Agirc_arrco_37
+> Usage de Agirc_arrco_38
+
+## Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4
+
+Source : https://www.agirc-arrco.fr/wp-content/uploads/2021/10/2019-1-DRJ_Reglementation__applicable_aux_entreprises.pdf
+
+**What this article computes.** TauxRépartis donne les taux AGIRC-ARRCO à la
+charge de l'employeur et du salarié : la répartition 60 % / 40 % de l'article
+38 de l'accord du 17 novembre 2017 vaut pour la cotisation de calcul des
+points (taux appelés de l'article 36), la CEG et la CET (article 37), sur les
+tranches 1 et 2 ; les taux répartis sont arrondis au centième, un troisième
+chiffre égal à 5 étant arrondi au profit du salarié. Lecture retenue : la part
+de l'employeur est arrondie au centième le plus proche (un demi-centième vers
+le haut, au profit du salarié) et la part du salarié est le reste du taux, qui
+a deux décimales : c'est l'arrondi de 40 % du taux, un demi-centième vers le
+bas. Sur les taux de 2019 : 4,72 % et 3,15 % (tranche 1), 12,95 % et 8,64 %
+(tranche 2), 1,29 % et 0,86 % (CEG tranche 1), 1,62 % et 1,08 % (CEG tranche
+2), 0,21 % et 0,14 % (CET). Avant le 1er janvier 2019, pas de règle.
+
+Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : mêmes taux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrcocirculaire_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Parts:
+  donnée employeur contenu décimal
+  donnée salarié contenu décimal
+
+déclaration champ d'application TauxRépartis:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne appelés contenu Agirc_arrco_36.TauxAppelés
+  interne contributions contenu Agirc_arrco_37.Contributions
+  résultat applicable contenu booléen
+  résultat tranche_1 contenu Parts
+  résultat tranche_2 contenu Parts
+  résultat ceg_tranche_1 contenu Parts
+  résultat ceg_tranche_2 contenu Parts
+  résultat cet contenu Parts
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Agircarrcocirculaire_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | AGIRC-ARRCO-CIRC-2019-1-DRJ-F4
+
+Les cotisations dues au titre du régime Agirc-Arrco sont réparties entre
+l’employeur et le salarié à raison de :
+
+- 60% par l’employeur, - 40% par le salarié.
+
+Cette répartition vaut pour l’ensemble des cotisations (cotisation de calcul
+des points, CEG et CET).
+
+Elle vaut également pour les tranches 1 et 2 de cotisation.
+
+Les taux résultant de la répartition entre l’employeur et le salarié sont
+arrondis au centième.
+
+Dans l’hypothèse où le troisième chiffre après la virgule est égal à 5,
+l’arrondi est réalisé au profit du salarié.
+
+### Règles
+
+```catala
+déclaration au_centième contenu décimal dépend de taux contenu décimal égal à
+  (arrondi de (taux * 10000,0)) / 10000,0
+
+champ d'application TauxRépartis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition appelés égal à
+    résultat de Agirc_arrco_36.TauxAppelés avec {
+      -- date_appréciation: date_appréciation }
+  définition contributions égal à
+    résultat de Agirc_arrco_37.Contributions avec {
+      -- date_appréciation: date_appréciation }
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et appelés.applicable
+    et contributions.applicable
+
+  # « Cette répartition vaut pour l'ensemble des cotisations (cotisation de
+  # calcul des points, CEG et CET). Elle vaut également pour les tranches 1
+  # et 2 de cotisation. Les taux résultant de la répartition entre
+  # l'employeur et le salarié sont arrondis au centième. »
+  définition tranche_1 égal à parts de (résultat de Agirc_arrco_38.Répartition
+    avec { -- date_appréciation: date_appréciation
+           -- taux: appelés.taux_tranche_1 })
+  définition tranche_2 égal à parts de (résultat de Agirc_arrco_38.Répartition
+    avec { -- date_appréciation: date_appréciation
+           -- taux: appelés.taux_tranche_2 })
+  définition ceg_tranche_1 égal à parts de (résultat de Agirc_arrco_38.Répartition
+    avec { -- date_appréciation: date_appréciation
+           -- taux: contributions.taux_ceg_tranche_1 })
+  définition ceg_tranche_2 égal à parts de (résultat de Agirc_arrco_38.Répartition
+    avec { -- date_appréciation: date_appréciation
+           -- taux: contributions.taux_ceg_tranche_2 })
+  définition cet égal à parts de (résultat de Agirc_arrco_38.Répartition
+    avec { -- date_appréciation: date_appréciation
+           -- taux: contributions.taux_cet })
+
+# « Dans l'hypothèse où le troisième chiffre après la virgule est égal à 5,
+# l'arrondi est réalisé au profit du salarié » : la part de l'employeur est
+# arrondie vers le haut, celle du salarié est le reste.
+déclaration parts contenu Parts
+  dépend de r contenu Agirc_arrco_38.Répartition égal à
+  soit employeur égal à au_centième de r.part_employeur dans
+  Parts {
+    -- employeur: employeur
+    -- salarié: r.part_employeur + r.part_salarié - employeur }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu TauxRépartis
+
+champ d'application TestAvant:
+  définition r égal à résultat de TauxRépartis avec {
+    -- date_appréciation: |2018-12-31| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu TauxRépartis
+
+champ d'application TestTaux:
+  définition r égal à résultat de TauxRépartis avec {
+    -- date_appréciation: |2026-12-19| }
+  assertion r.applicable
+  assertion r.tranche_1.employeur = 4,72 %
+  assertion r.tranche_1.salarié = 3,15 %
+  assertion r.tranche_2.employeur = 12,95 %
+  assertion r.tranche_2.salarié = 8,64 %
+  assertion r.ceg_tranche_1.employeur = 1,29 %
+  assertion r.ceg_tranche_1.salarié = 0,86 %
+  assertion r.ceg_tranche_2.employeur = 1,62 %
+  assertion r.ceg_tranche_2.salarié = 1,08 %
+  assertion r.cet.employeur = 0,21 %
+  assertion r.cet.salarié = 0,14 %
+```

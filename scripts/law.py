@@ -183,17 +183,18 @@ _catala = None
 
 def catala_articles(normes=False):
     """Articles in Catala: every .catala_fr file of codes/ (checked against
-    LEGI here), and with normes=True those of normes/ and formulaires/ too
-    (the ANC regulations and the tax forms, checked against their texts by
-    scripts/normes.py and scripts/formulaires.py)."""
+    LEGI here), and with normes=True those of normes/, formulaires/ and
+    accords/ too (the ANC regulations, the tax forms and the texts of social
+    law outside the codes, checked against their texts by scripts/normes.py,
+    scripts/formulaires.py and scripts/accords.py)."""
     global _catala
     if _catala is None:
-        out = {"codes": [], "normes": [], "formulaires": []}
+        out = {"codes": [], "normes": [], "formulaires": [], "accords": []}
         for top in out:
             for d, _, fs in os.walk(os.path.join(ROOT, top)):
                 out[top] += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
         _catala = {k: sorted(v) for k, v in out.items()}
-    return _catala["codes"] + (_catala["normes"] + _catala["formulaires"] if normes else [])
+    return _catala["codes"] + (_catala["normes"] + _catala["formulaires"] + _catala["accords"] if normes else [])
 
 
 MODULES = os.path.join(ROOT, "modules")
@@ -548,7 +549,7 @@ def cmd_sync(args):
 # ---------------------------------------------------------------- check
 
 def modules():
-    """{article file: module name} for every article in Catala: codes, ANC regulations, tax forms."""
+    """{article file: module name} for every article in Catala: codes, ANC regulations, tax forms, accords."""
     found = {}
     for f in catala_articles(normes=True):
         m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
@@ -657,9 +658,26 @@ def held_articles(db, errors):
     return held
 
 
+def check_openfisca_use(errors):
+    """OpenFisca is only compared with: no article module outside openfisca/
+    uses an Openfisca_* module, no function of src/api imports one."""
+    for f in catala_articles(normes=True):
+        for i, line in enumerate(open(f), 1):
+            if re.match(r"^>\s*Usage de Openfisca_", line):
+                errors.append(f"{rel(f)}:{i}: uses an OpenFisca module (OpenFisca is for comparisons in openfisca/ only)")
+    api = os.path.join(ROOT, "src", "api")
+    for name in sorted(os.listdir(api)) if os.path.isdir(api) else []:
+        if not name.endswith(".ts"):
+            continue
+        for i, line in enumerate(open(os.path.join(api, name)), 1):
+            if re.search(r"""from\s+['"]\.\./generated/Openfisca_""", line) or re.search(r"""import\(['"]\.\./generated/Openfisca_""", line):
+                errors.append(f"src/api/{name}:{i}: imports an OpenFisca module (OpenFisca is for comparisons in openfisca/ only)")
+
+
 def cmd_check(args):
     errors = []
     mods, _ = check_structure(errors)
+    check_openfisca_use(errors)
     print(f"structure: {len(mods)} modules, {len(catala_articles(normes=True))} articles")
     if not args.structure_only:
         db = db_open(args.legi)

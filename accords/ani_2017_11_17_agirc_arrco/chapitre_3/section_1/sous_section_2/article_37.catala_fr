@@ -1,0 +1,135 @@
+> Module Agirc_arrco_37
+
+## Accord national interprofessionnel du 17 novembre 2017 relatif au régime AGIRC-ARRCO de retraite complémentaire, article 37
+
+_Chapitre III Cotisations et recouvrement ; Section 1 Cotisations ; Sous-section 2 Taux de cotisations_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682
+
+**What this article computes.** Contributions donne les taux des contributions
+d'équilibre : la contribution d'équilibre général (CEG), 2,15 % sur la tranche
+1 et 2,70 % sur la tranche 2 (article 32), et la contribution d'équilibre
+technique (CET), 0,35 % sur les tranches 1 et 2. ContributionTechniqueDue dit
+si la CET est due : pour les participants dont la rémunération excède le
+plafond de l'article L. 241-3 du code de la sécurité sociale (rémunération et
+plafond de la période en entrée). Avant le 1er janvier 2019, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrco_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contributions:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux_ceg_tranche_1 contenu décimal
+  résultat taux_ceg_tranche_2 contenu décimal
+  résultat taux_cet contenu décimal
+
+déclaration champ d'application ContributionTechniqueDue:
+  entrée date_appréciation contenu date
+  entrée rémunération contenu argent
+  # Plafond de l'article L. 241-3 du code de la sécurité sociale pour la
+  # période.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat due contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Agircarrco_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | KALIARTI000036731900
+
+Dans une perspective de financement des opérations du régime, il est institué
+les contributions suivantes :
+
+Afin de financer plus particulièrement les charges d'anticipation du régime
+par rapport à l'âge visé à l'article 84, une contribution d'équilibre général,
+aux taux de :
+
+– 2,15 % sur la tranche 1 des revenus définie à l'article 32 ;
+
+– 2,70 % sur la tranche 2 des revenus définie à l'article 32.
+
+Pour les participants dont la rémunération excède le plafond fixé en
+application de l'article L. 241-3 du code de la sécurité sociale, une
+contribution d'équilibre technique de 0,35 % applicable sur les tranches 1 et
+2 des revenus définies à l'article 32.
+
+### Règles
+
+```catala
+champ d'application Contributions:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « 2,15 % sur la tranche 1 », « 2,70 % sur la tranche 2 »
+  définition taux_ceg_tranche_1 égal à si applicable alors 2,15 % sinon 0,0
+  définition taux_ceg_tranche_2 égal à si applicable alors 2,70 % sinon 0,0
+  # « une contribution d'équilibre technique de 0,35 % applicable sur les
+  # tranches 1 et 2 »
+  définition taux_cet égal à si applicable alors 0,35 % sinon 0,0
+
+champ d'application ContributionTechniqueDue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Pour les participants dont la rémunération excède le plafond »
+  définition due égal à
+    non (texte sous forme AucunTexte) et rémunération > plafond
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Contributions
+
+champ d'application TestAvant:
+  définition r égal à résultat de Contributions avec {
+    -- date_appréciation: |2018-12-31| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu Contributions
+  résultat au_plafond contenu ContributionTechniqueDue
+  résultat au_dessus contenu ContributionTechniqueDue
+
+champ d'application TestTaux:
+  définition r égal à résultat de Contributions avec {
+    -- date_appréciation: |2019-01-01| }
+  définition au_plafond égal à résultat de ContributionTechniqueDue avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 4 005 €
+    -- plafond: 4 005 € }
+  définition au_dessus égal à résultat de ContributionTechniqueDue avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 4 005,01 €
+    -- plafond: 4 005 € }
+  assertion r.taux_ceg_tranche_1 = 2,15 %
+  assertion r.taux_ceg_tranche_2 = 2,70 %
+  assertion r.taux_cet = 0,35 %
+  assertion non au_plafond.due
+  assertion au_dessus.due
+```

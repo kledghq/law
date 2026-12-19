@@ -6,18 +6,31 @@
  * withholding.
  *
  * Rules written in an article of a code come from its Catala module. Rates
- * set outside the codes (Unédic agreement, AGS board, AGIRC-ARRCO agreement
- * of 17 November 2017) come from the OpenFisca parameters of openfisca/:
- * this repository does not hold those texts, and the sources say so.
+ * set outside the codes come from the texts of accords/, each in Catala: the
+ * conventions d'assurance chômage of 14 April 2017 and 15 November 2024 and
+ * the règlement annexed to décret n° 2019-797, the decisions of the board of
+ * the AGS, the AGIRC-ARRCO agreement of 17 November 2017 with the Agirc-Arrco
+ * circular 2019-1-DRJ, the agreement of 17 November 2017 on the prévoyance
+ * des cadres, the Agirc-Arrco circulars of the parameters of the year (APEC
+ * contribution).
  */
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
 import { monthlyCeilingOn } from './securite-sociale.js'
 import { employerThresholds, type HeadcountMeasure } from './seuils-effectif.js'
-import * as OfChomage from '../generated/Openfisca_ps_cotisations_regime_assurance_chomage.js'
-import * as OfRetraite from '../generated/Openfisca_ps_regimes_complementaires_retraite_secteur_prive.js'
 import * as Chomage from '../generated/Travail_l5422_9.js'
+import * as Unedic2017 from '../generated/Unedic_2017_4.js'
+import * as Reglement2019Assiette from '../generated/Reglement_chomage_2019_49.js'
+import * as Reglement2019Taux from '../generated/Reglement_chomage_2019_50_1.js'
+import * as Reglement2024Assiette from '../generated/Unedic_2024_reglement_49.js'
+import * as Reglement2024Taux from '../generated/Unedic_2024_reglement_50_1.js'
+import * as Ags from '../generated/Ags_taux.js'
+import * as AgircArrcoTranches from '../generated/Agirc_arrco_32.js'
+import * as AgircArrcoContributions from '../generated/Agirc_arrco_37.js'
+import * as AgircArrcoRepartition from '../generated/Agirc_arrco_circulaire_fiche_4.js'
+import * as PrevoyanceCadres from '../generated/Prevoyance_cadres_1er.js'
+import * as Apec from '../generated/Agirc_arrco_apec.js'
 import * as FormMoins11 from '../generated/Travail_l6331_1.js'
 import * as Form11 from '../generated/Travail_l6331_3.js'
 import * as CpfCdd from '../generated/Travail_l6331_6.js'
@@ -87,33 +100,46 @@ function versionSource(article: Article, label: string, tag: string): LawSource 
   return art(label, id)
 }
 
-const openfisca = (parameter: string): LawSource => ({ label: `OpenFisca, ${parameter}`, url: `https://legislation.fr.openfisca.org/${parameter}` })
+const kali = (label: string, id: string): LawSource => ({ label, url: `https://www.legifrance.gouv.fr/conv_coll/id/${id}` })
 
-/** Texts this repository does not hold: the rates come from OpenFisca. */
-const UNEDIC: LawSource = {
-  label: "Convention du 15 novembre 2024 relative à l'assurance chômage (arrêté d'agrément du 19 décembre 2024) ; auparavant règlement annexé au décret n° 2019-797 du 26 juillet 2019 : textes non tenus par @kledg/law",
-  url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050797861',
+/** Unemployment insurance outside the code (accords/): each text and the day its rate applies from. */
+const UNEDIC_2017: LawSource = {
+  label: "Convention du 14 avril 2017 relative à l'assurance chômage (agréée par arrêté du 4 mai 2017), art. 4",
+  url: 'https://www.unedic.org/ged/documents/regulatory_texts/pdf/TXT-CNV-1496138928665.pdf',
 }
-const ANI_2017: LawSource = {
-  label: 'Accord national interprofessionnel du 17 novembre 2017 instituant le régime AGIRC-ARRCO de retraite complémentaire : texte non tenu par @kledg/law',
-  url: 'https://www.agirc-arrco.fr/wp-content/uploads/2022/01/ANI_17_novembre_2017.pdf',
-}
-const ANI_PREVOYANCE: LawSource = {
-  label: 'Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, art. 1 : texte non tenu par @kledg/law',
-  url: 'https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000038507164',
+const REGLEMENT_2019_49 = art("Décret n° 2019-797 du 26 juillet 2019, annexe A, règlement d'assurance chômage, art. 49", 'LEGIARTI000038869344')
+const REGLEMENT_2019_50_1 = art("Décret n° 2019-797 du 26 juillet 2019, annexe A, règlement d'assurance chômage, art. 50-1", 'LEGIARTI000038869392')
+const DECRET_2019_797_5 = art('Décret n° 2019-797 du 26 juillet 2019, art. 5 (entrée en vigueur au 1er novembre 2019)', 'LEGIARTI000044129091')
+const REGLEMENT_2024_49 = kali("Convention du 15 novembre 2024 relative à l'assurance chômage (agréée par arrêté du 19 décembre 2024), règlement général, art. 49", 'KALIARTI000051473909')
+const REGLEMENT_2024_50_1 = kali("Convention du 15 novembre 2024 relative à l'assurance chômage, règlement général, art. 50-1", 'KALIARTI000051474222')
+const CONVENTION_2024_11 = kali("Convention du 15 novembre 2024 relative à l'assurance chômage, art. 11 § 3 (taux de 4 % pour les périodes d'emploi à compter du 1er mai 2025)", 'KALIARTI000051473052')
+const AGS_SOURCES: Record<Exclude<Ags.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Ags2017_07_01: { label: "Décision du conseil d'administration de l'AGS du 29 juin 2017 (circulaire Unédic n° 2017-19 du 21 juillet 2017) : 0,15 %", url: 'https://www.unedic.org/ged/documents/circulars/pdf/PRE-CIRC-Ci2017-19.pdf' },
+  Ags2024_01_01: { label: "Décision du conseil d'administration de l'AGS du 27 novembre 2023 (communiqué de l'AGS) : 0,20 %", url: 'https://www.ags-garantie-salaires.org/files/ags-theme/ags/2023/CP%20AGS%20Taux%20de%20cotisation%20AGS%200,20.pdf' },
+  Ags2024_07_01: { label: "Décision du conseil d'administration de l'AGS du 18 juin 2024 (communiqué de l'AGS), taux maintenu en 2026 (communiqué du 17 décembre 2025) : 0,25 %", url: 'https://www.ags-garantie-salaires.org/files/ags-theme/ags/2024/CP%20taux%20de%20cotisation%20AGS%20025%20.pdf' },
 }
 
-const noValue = (e: unknown) => e instanceof R.CatalaError && e.kind === 'NoValue'
-
-/** The amount of an OpenFisca scale, or null where OpenFisca holds no value on that day. */
-function scale(f: () => { montant: R.Money }): bigint | null {
-  try {
-    return f().montant
-  } catch (e) {
-    if (noValue(e)) return null
-    throw e
-  }
+/** AGIRC-ARRCO agreement of 17 November 2017 (KALI), by the version of its articles 32 and 35 in force. */
+const ANI_2017_VERSIONS: Record<Exclude<AgircArrcoTranches.Texte['tag'], 'AucunTexte'>, { art32: string; art35: string }> = {
+  Agircarrco2019_01_01: { art32: 'KALIARTI000036731893', art35: 'KALIARTI000036731898' },
+  Agircarrco2024_12_18: { art32: 'KALIARTI000051451421', art35: 'KALIARTI000051451419' },
+  Agircarrco2025_06_19: { art32: 'KALIARTI000052361580', art35: 'KALIARTI000052361578' },
 }
+const ANI_2017 = 'Accord national interprofessionnel du 17 novembre 2017 relatif au régime AGIRC-ARRCO de retraite complémentaire (étendu par arrêté du 24 avril 2018)'
+function agircArrcoSources(asOf: R.CDate): LawSource[] {
+  const { texte } = AgircArrcoTranches.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return []
+  const v = ANI_2017_VERSIONS[texte.tag]
+  return [
+    kali(`${ANI_2017}, art. 32`, v.art32),
+    kali(`${ANI_2017}, art. 35`, v.art35),
+    kali(`${ANI_2017}, art. 36`, 'KALIARTI000036731899'),
+    kali(`${ANI_2017}, art. 37`, 'KALIARTI000036731900'),
+    kali(`${ANI_2017}, art. 38`, 'KALIARTI000036731799'),
+    { label: 'Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, fiche 4, II.1 (arrondi des taux répartis)', url: 'https://www.agirc-arrco.fr/wp-content/uploads/2021/10/2019-1-DRJ_Reglementation__applicable_aux_entreprises.pdf' },
+  ]
+}
+const ANI_PREVOYANCE = kali('Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, art. 1er', 'KALIARTI000036732016')
 
 /** A rate as a percentage with at most four decimals: 0,0055 gives 0.55. */
 const percent = (d: R.Decimal) => Number((d.num * 1_000_000n) / d.den) / 10_000
@@ -152,7 +178,7 @@ function thresholdApplies(input: { asOf: string; headcount?: number; previousFiv
   return t ? t.applies : null
 }
 
-// Unemployment insurance and AGS (Code du travail art. L5422-9, L3253-18; Unédic agreement)
+// Unemployment insurance and AGS (Code du travail art. L5422-9, L3253-18; conventions d'assurance chômage, AGS)
 
 export interface UnemploymentInsurance {
   /** Plafond de la sécurité sociale of the pay period used for the ceiling. */
@@ -160,7 +186,7 @@ export interface UnemploymentInsurance {
   /** Gross pay up to four times the ceiling. */
   baseCents: number
   employerCents: number
-  /** 0 since 1 October 2018 for the general case. */
+  /** 0 since 1 January 2019 for the general case (L5422-9 keeps employee contributions for its 2° to 4° only). */
   employeeCents: number
   agsCents: number
   /** Rates of the base up to four ceilings, basis points (unemploymentInsuranceRates). */
@@ -169,29 +195,58 @@ export interface UnemploymentInsurance {
   agsRateBp: number
 }
 
-/** A base of 1 000 000 € and a ceiling of the same amount: the amount of a scale on it is the rate of its first bracket, exact to 0,0001 basis point. */
-const RATE_BASE = 100_000_000n
+/** A rate in basis points, exact to 0,0001 basis point: 0,0405 gives 405. */
+const bp = (d: R.Decimal) => Number((d.num * 100_000_000n) / d.den) / 10_000
 
-/** The rate of the bracket from 0 to 4 ceilings of an OpenFisca scale, basis points, or null where OpenFisca holds no value. */
-function bracketRateBp(asOf: R.CDate, f: (args: { dateAppreciationIn: R.CDate; assietteIn: bigint; plafondSecuriteSocialeIn: bigint }) => { montant: R.Money }): number | null {
-  const amount = scale(() => f({ dateAppreciationIn: asOf, assietteIn: RATE_BASE, plafondSecuriteSocialeIn: RATE_BASE }))
-  return amount === null ? null : Number(amount) / 10_000
+/** The texts of the unemployment insurance outside the code in force on `asOf`: employer rate, ceiling multiple, sources; null when none applies. */
+function unemploymentRules(asOf: R.CDate): { employerRate: R.Decimal; ceilingMultiple: bigint; sources: LawSource[] } | null {
+  const r2024 = Reglement2024Taux.tauxContribution({ dateAppreciationIn: asOf })
+  if (r2024.applicable) {
+    const a = Reglement2024Assiette.assiette({ dateAppreciationIn: asOf, remunerationsIn: 0n, plafondIn: 0n })
+    return { employerRate: r2024.tauxEmployeur, ceilingMultiple: a.multiplePlafond, sources: [REGLEMENT_2024_49, REGLEMENT_2024_50_1, CONVENTION_2024_11] }
+  }
+  const r2019 = Reglement2019Taux.tauxContribution({ dateAppreciationIn: asOf })
+  if (r2019.applicable) {
+    const a = Reglement2019Assiette.assiette({ dateAppreciationIn: asOf, remunerationsIn: 0n, plafondIn: 0n })
+    return { employerRate: r2019.tauxEmployeur, ceilingMultiple: a.multiplePlafond, sources: [REGLEMENT_2019_49, REGLEMENT_2019_50_1, DECRET_2019_797_5] }
+  }
+  const c = Unedic2017.contributions({ dateAppreciationIn: asOf })
+  if (c.applicable) {
+    // 4 % plus the contribution exceptionnelle temporaire of 0,05 %, both employer-only.
+    return { employerRate: R.addRat(c.tauxEmployeur, c.tauxContributionExceptionnelle), ceilingMultiple: c.multiplePlafond, sources: [UNEDIC_2017] }
+  }
+  return null
 }
+
+/** The AGS rate on `asOf` and its source, or null. */
+function agsRule(asOf: R.CDate): { rate: R.Decimal; source: LawSource } | null {
+  const r = Ags.tauxCotisation({ dateAppreciationIn: asOf })
+  if (!r.applicable) return null
+  const { texte } = Ags.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return null
+  return { rate: r.taux, source: AGS_SOURCES[texte.tag] }
+}
+
+/** An amount times a rate, rounded to the nearest cent. */
+const times = (amount: bigint, rate: R.Decimal) => R.multMonRat(amount, rate)
 
 /**
  * Rates of the unemployment insurance (employer and employee) and of the AGS
  * on the pay up to four plafonds de la sécurité sociale, in basis points
- * (Code du travail art. L5422-9, L3253-18; rates of the Unédic agreement and
- * of the AGS board, read from OpenFisca). The bonus-malus modulation of the
- * employer rate (L5422-12) is not applied.
+ * (Code du travail art. L5422-9, L3253-18; rates of the convention
+ * d'assurance chômage of 14 April 2017 until 31 October 2019, of the
+ * règlement annexed to décret n° 2019-797 from 1 November 2019, of the
+ * règlement général annexed to the convention of 15 November 2024 for
+ * periods from 1 May 2025, and of the board of the AGS). The bonus-malus
+ * modulation of the employer rate (L5422-12) is not applied.
  */
 export function unemploymentInsuranceRates(input: { asOf: string }): Dated<{ employerRateBp: number; employeeRateBp: number; agsRateBp: number; ceilingMultiple: number }> {
   const asOf = day(input.asOf)
   const { texte } = Chomage.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  const employer = bracketRateBp(asOf, OfChomage.chomageEmployeurChomage)
-  const ags = bracketRateBp(asOf, OfChomage.agsEmployeurAgs)
-  if (employer === null || ags === null) return { applicable: false, asOf: input.asOf }
+  const rules = unemploymentRules(asOf)
+  const ags = agsRule(asOf)
+  if (rules === null || ags === null) return { applicable: false, asOf: input.asOf }
   return {
     applicable: true,
     asOf: input.asOf,
@@ -199,38 +254,34 @@ export function unemploymentInsuranceRates(input: { asOf: string }): Dated<{ emp
     sources: [
       versionSource('travail_l5422_9', 'Code du travail, art. L5422-9', texte.tag),
       art('Code du travail, art. L3253-18', 'LEGIARTI000018767219'),
-      UNEDIC,
-      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.chomage.employeur.chomage'),
-      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.chomage.salarie.chomage'),
-      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.ags.employeur.ags'),
+      ...rules.sources,
+      ags.source,
     ],
-    employerRateBp: employer,
-    employeeRateBp: bracketRateBp(asOf, OfChomage.chomageSalarieChomage) ?? 0,
-    agsRateBp: ags,
-    ceilingMultiple: 4,
+    employerRateBp: bp(rules.employerRate),
+    employeeRateBp: 0,
+    agsRateBp: bp(ags.rate),
+    ceilingMultiple: Number(rules.ceilingMultiple),
   }
 }
 
 /**
  * Employer contributions to unemployment insurance and to the AGS on a gross
  * pay: base capped at four times the plafond de la sécurité sociale of the
- * period (Code du travail art. L5422-9; the ceiling and the rates are those
- * of the Unédic agreement and of the AGS board, read from OpenFisca), each
- * amount rounded to the nearest cent. The modulation of the employer rate
- * (bonus-malus, art. L5422-12) and the schemes of annexes VIII and X are not
- * computed.
+ * period (Code du travail art. L5422-9; the ceiling and the rates of the
+ * texts of unemploymentInsuranceRates), each amount rounded to the nearest
+ * cent. The modulation of the employer rate (bonus-malus, art. L5422-12) and
+ * the schemes of annexes VIII and X are not computed.
  */
 export function unemploymentInsurance(input: { asOf: string; grossCents: number; ceilingCents?: number }): Dated<UnemploymentInsurance> {
   const asOf = day(input.asOf)
   const { texte } = Chomage.texteApplicable({ dateAppreciationIn: asOf })
   const pass = ceilingOf(asOf, input.ceilingCents)
   if (texte.tag === 'AucunTexte' || pass === null) return { applicable: false, asOf: input.asOf }
+  const rules = unemploymentRules(asOf)
+  const ags = agsRule(asOf)
+  if (rules === null || ags === null) return { applicable: false, asOf: input.asOf }
   const gross = money(input.grossCents, 'grossCents')
-  const args = { dateAppreciationIn: asOf, assietteIn: gross < 0n ? 0n : gross, plafondSecuriteSocialeIn: pass }
-  const employer = scale(() => OfChomage.chomageEmployeurChomage(args))
-  const ags = scale(() => OfChomage.agsEmployeurAgs(args))
-  if (employer === null || ags === null) return { applicable: false, asOf: input.asOf }
-  const base = Chomage.assiette({ dateAppreciationIn: asOf, remunerationBruteIn: gross, plafondIn: pass * 4n }).assiette
+  const base = Chomage.assiette({ dateAppreciationIn: asOf, remunerationBruteIn: gross, plafondIn: pass * rules.ceilingMultiple }).assiette
   return {
     applicable: true,
     asOf: input.asOf,
@@ -238,18 +289,17 @@ export function unemploymentInsurance(input: { asOf: string; grossCents: number;
     sources: [
       versionSource('travail_l5422_9', 'Code du travail, art. L5422-9', texte.tag),
       art('Code du travail, art. L3253-18', 'LEGIARTI000018767219'),
-      UNEDIC,
-      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.chomage.employeur.chomage'),
-      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.ags.employeur.ags'),
+      ...rules.sources,
+      ags.source,
     ],
     ceilingCents: cents(pass),
     baseCents: cents(base),
-    employerCents: cents(employer),
-    employeeCents: cents(scale(() => OfChomage.chomageSalarieChomage(args)) ?? 0n),
-    agsCents: cents(ags),
-    employerRateBp: bracketRateBp(asOf, OfChomage.chomageEmployeurChomage) ?? 0,
-    employeeRateBp: bracketRateBp(asOf, OfChomage.chomageSalarieChomage) ?? 0,
-    agsRateBp: bracketRateBp(asOf, OfChomage.agsEmployeurAgs) ?? 0,
+    employerCents: cents(times(base, rules.employerRate)),
+    employeeCents: 0,
+    agsCents: cents(times(base, ags.rate)),
+    employerRateBp: bp(rules.employerRate),
+    employeeRateBp: 0,
+    agsRateBp: bp(ags.rate),
   }
 }
 
@@ -293,7 +343,7 @@ export interface ComplementaryPensionShare {
   cegTranche2Cents: number
   /** Contribution d'équilibre technique: on tranches 1 and 2 when the pay exceeds the ceiling. */
   cetCents: number
-  /** APEC, cadres only, up to four ceilings. */
+  /** APEC, cadres only: 0,036 % employer and 0,024 % employee up to four ceilings (Agirc-Arrco circulars, from 2021), or the rates of `apec` when given; 0 when neither applies. */
   apecCents: number
 }
 
@@ -306,51 +356,89 @@ export interface ComplementaryPension {
 }
 
 /**
+ * Rates of the APEC contribution of cadres, percent, and the number of
+ * ceilings its base is capped at: an override of the rates of the
+ * Agirc-Arrco circulars of the parameters of the year (0,036 % employer,
+ * 0,024 % employee, up to four ceilings, held from 2021), for instance for a
+ * year before 2021, which no held text covers.
+ */
+export interface ApecRates {
+  employerPercent: number
+  employeePercent: number
+  ceilingMultiple: number
+}
+
+const APEC_SOURCES: Record<Exclude<Apec.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Agircarrcoapec2021_01_01: { label: 'Circulaire Agirc-Arrco 2020-22-DRJ du 31 décembre 2020, paramètres 2020-2021 : cotisation Apec (protocole Agirc-Apec)', url: 'https://www.agirc-arrco.fr/wp-content/uploads/2021/11/2020-22-DRJ_Circulaire_Parametres-2020-2021.pdf' },
+  Agircarrcoapec2025_01_01: { label: 'Circulaire Agirc-Arrco 2024-18-DRJ du 23 décembre 2024, paramètres 2025 : cotisation Apec (protocole Agirc-Arrco - Apec du 24 avril 2024)', url: 'https://www.agirc-arrco.fr/storage/2024/12/CirculaireAgircArrco2024_18drj.pdf' },
+  Agircarrcoapec2026_01_01: { label: 'Circulaire Agirc-Arrco 2025-16-SG-DRJ du 30 octobre 2025, paramètres 2026 : cotisation Apec (protocole Agirc-Arrco - Apec du 24 avril 2024)', url: 'https://www.agirc-arrco.fr/storage/CirculaireAgircArrco2025-16sg-drj.pdf' },
+}
+
+/** The AGIRC-ARRCO rates split between employer and employee on `asOf` (articles 36 to 38, circular 2019-1-DRJ), or null before 2019. */
+function agircArrcoRates(asOf: R.CDate) {
+  const r = AgircArrcoRepartition.tauxRepartis({ dateAppreciationIn: asOf })
+  return r.applicable ? r : null
+}
+
+/** A percentage with at most four decimals as a rate: 0.036 gives 0,00036. */
+function percentRate(n: number, name: string): R.Decimal {
+  if (!Number.isFinite(n) || n < 0 || n > 100) throw new RangeError(`${name} must be a percentage from 0 to 100, got ${n}`)
+  return new R.Decimal(BigInt(Math.round(n * 10_000)), 1_000_000n)
+}
+
+/** The APEC rates on `asOf`: those of `override` when given, else those of the circular in force, with its source; null when neither. */
+function apecOf(asOf: R.CDate, override: ApecRates | undefined): { employer: R.Decimal; employee: R.Decimal; multiple: bigint; source?: LawSource } | null {
+  if (override !== undefined) {
+    if (!Number.isInteger(override.ceilingMultiple) || override.ceilingMultiple < 1) throw new RangeError(`apec.ceilingMultiple must be a positive integer, got ${override.ceilingMultiple}`)
+    return { employer: percentRate(override.employerPercent, 'apec.employerPercent'), employee: percentRate(override.employeePercent, 'apec.employeePercent'), multiple: BigInt(override.ceilingMultiple) }
+  }
+  const r = Apec.cotisation({ dateAppreciationIn: asOf, remunerationIn: 0n, plafondIn: 0n })
+  const { texte } = Apec.texteApplicable({ dateAppreciationIn: asOf })
+  if (!r.applicable || texte.tag === 'AucunTexte') return null
+  return { employer: r.tauxEmployeur, employee: r.tauxSalarie, multiple: r.multiplePlafond, source: APEC_SOURCES[texte.tag] }
+}
+
+/**
  * AGIRC-ARRCO contributions on a gross pay, employer and employee shares:
  * pension and CEG on tranche 1 and tranche 2, CET when the pay exceeds the
- * ceiling, APEC for a cadre. Rates of the agreement of 17 November 2017 in
- * force from 2019, read from OpenFisca (the standard split, 60 % employer and
- * 40 % employee; a company agreement may set another); each amount rounded to
- * the nearest cent. No rule before 2019.
+ * ceiling (agreement of 17 November 2017, art. 32 and 35 to 38; the standard
+ * split, 60 % employer and 40 % employee, the split rates rounded to the
+ * hundredth by the Agirc-Arrco circular 2019-1-DRJ; a company agreement may
+ * set another split), and APEC for a cadre (0,036 % employer and 0,024 %
+ * employee up to four ceilings, Agirc-Arrco circulars of the parameters of
+ * the year, held from 2021; `apec` overrides them). Each amount rounded to the
+ * nearest cent. No rule before 2019.
  */
-export function complementaryPension(input: { asOf: string; grossCents: number; executive: boolean; ceilingCents?: number }): Dated<ComplementaryPension> {
+export function complementaryPension(input: { asOf: string; grossCents: number; executive: boolean; ceilingCents?: number; apec?: ApecRates }): Dated<ComplementaryPension> {
   const asOf = day(input.asOf)
   const pass = ceilingOf(asOf, input.ceilingCents)
   if (pass === null) return { applicable: false, asOf: input.asOf }
+  const rates = agircArrcoRates(asOf)
+  if (rates === null) return { applicable: false, asOf: input.asOf }
+  const apec = apecOf(asOf, input.apec)
   const raw = money(input.grossCents, 'grossCents')
   const gross = raw < 0n ? 0n : raw
-  const t1 = min(gross, pass)
-  const whole = { dateAppreciationIn: asOf, assietteIn: gross, plafondSecuriteSocialeIn: pass }
-  const first = { ...whole, assietteIn: t1 }
-  const share = (pension: (i: typeof whole) => { montant: R.Money }, ceg: (i: typeof whole) => { montant: R.Money }, cet: (i: typeof whole) => { montant: R.Money }, apec: (i: typeof whole) => { montant: R.Money }): ComplementaryPensionShare | null => {
-    const p1 = scale(() => pension(first))
-    const p = scale(() => pension(whole))
-    const c1 = scale(() => ceg(first))
-    const c = scale(() => ceg(whole))
-    const t = scale(() => cet(whole))
-    const a = scale(() => apec(whole))
-    if (p1 === null || p === null || c1 === null || c === null || t === null || a === null) return null
-    return { tranche1Cents: cents(p1), tranche2Cents: cents(p - p1), cegTranche1Cents: cents(c1), cegTranche2Cents: cents(c - c1), cetCents: gross > pass ? cents(t) : 0, apecCents: input.executive ? cents(a) : 0 }
-  }
-  const employer = share(OfRetraite.agircArrcoEmployeurAgircArrco, OfRetraite.cegEmployeurCeg, OfRetraite.cet2019EmployeurCet2019, OfRetraite.apecEmployeurApec)
-  const employee = share(OfRetraite.agircArrcoSalarieAgircArrco, OfRetraite.cegSalarieCeg, OfRetraite.cet2019SalarieCet2019, OfRetraite.apecSalarieApec)
-  if (employer === null || employee === null) return { applicable: false, asOf: input.asOf }
+  const t = AgircArrcoTranches.tranches({ dateAppreciationIn: asOf, assietteIn: gross, plafondIn: pass })
+  const cetDue = AgircArrcoContributions.contributionTechniqueDue({ dateAppreciationIn: asOf, remunerationIn: gross, plafondIn: pass }).due
+  const apecBase = apec ? min(gross, pass * apec.multiple) : 0n
+  const share = (side: 'employeur' | 'salarie', apecRate: R.Decimal | undefined): ComplementaryPensionShare => ({
+    tranche1Cents: cents(times(t.tranche1, rates.tranche1[side])),
+    tranche2Cents: cents(times(t.tranche2, rates.tranche2[side])),
+    cegTranche1Cents: cents(times(t.tranche1, rates.cegTranche1[side])),
+    cegTranche2Cents: cents(times(t.tranche2, rates.cegTranche2[side])),
+    cetCents: cetDue ? cents(times(t.tranche1 + t.tranche2, rates.cet[side])) : 0,
+    apecCents: input.executive && apecRate ? cents(times(apecBase, apecRate)) : 0,
+  })
   return {
     applicable: true,
     asOf: input.asOf,
     version: 'AGIRC-ARRCO 2019',
-    sources: [
-      ANI_2017,
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco'),
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg'),
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019'),
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec'),
-    ],
+    sources: [...agircArrcoSources(asOf), ...(input.executive && apec?.source ? [apec.source] : [])],
     ceilingCents: cents(pass),
-    tranche1BaseCents: cents(t1),
-    tranche2BaseCents: cents(min(gross, pass * 8n) - t1),
-    employer,
-    employee,
+    tranche1BaseCents: cents(t.tranche1),
+    tranche2BaseCents: cents(t.tranche2),
+    employer: share('employeur', apec?.employer),
+    employee: share('salarie', apec?.employee),
   }
 }
 
@@ -363,7 +451,7 @@ export interface ComplementaryPensionRateShare {
   cegTranche2Percent: number
   /** Contribution d'équilibre technique, on tranches 1 and 2 when the pay exceeds the ceiling, percent. */
   cetPercent: number
-  /** APEC (cadres), up to four ceilings, percent. */
+  /** APEC (cadres), percent: 0,036 employer and 0,024 employee (Agirc-Arrco circulars, from 2021), or the rates of `apec`; 0 when neither applies. */
   apecPercent: number
 }
 
@@ -379,81 +467,62 @@ export interface ComplementaryPensionRates {
   generalReductionPercent: number
 }
 
-/** One OpenFisca scale read at the ceiling: the rate of each tranche, percent, exact to the millionth. */
-const RATE_CEILING = 100_000_000n
-function tranchePercent(f: (i: { dateAppreciationIn: R.CDate; assietteIn: bigint; plafondSecuriteSocialeIn: bigint }) => { montant: R.Money }, asOf: R.CDate, from: bigint, to: bigint): number | null {
-  const at = (n: bigint) => scale(() => f({ dateAppreciationIn: asOf, assietteIn: RATE_CEILING * n, plafondSecuriteSocialeIn: RATE_CEILING }))
-  const a = at(from)
-  const b = at(to)
-  if (a === null || b === null) return null
-  return Number(((b - a) * 100_000_000n) / (RATE_CEILING * (to - from))) / 1_000_000
-}
-
 /**
  * AGIRC-ARRCO rates in force on `asOf`, employer and employee shares (the
- * standard split of the agreement of 17 November 2017, 60 % and 40 %), read
- * from OpenFisca, as `complementaryPension` applies them; and the employer
+ * standard split of the agreement of 17 November 2017, 60 % and 40 %,
+ * rounded by the circular 2019-1-DRJ), as `complementaryPension` applies
+ * them, with the APEC rates (Agirc-Arrco circulars, or `apec`); and the employer
  * rate in the scope of the réduction générale, for its split between the
  * URSSAF and the supplementary pension (generalReductionSplit). No rule
  * before 2019.
  */
-export function complementaryPensionRates(input: { asOf: string }): Dated<ComplementaryPensionRates> {
+export function complementaryPensionRates(input: { asOf: string; apec?: ApecRates }): Dated<ComplementaryPensionRates> {
   const asOf = day(input.asOf)
-  const share = (pension: typeof OfRetraite.agircArrcoEmployeurAgircArrco, ceg: typeof OfRetraite.cegEmployeurCeg, cet: typeof OfRetraite.cet2019EmployeurCet2019, apec: typeof OfRetraite.apecEmployeurApec): ComplementaryPensionRateShare | null => {
-    const r = [tranchePercent(pension, asOf, 0n, 1n), tranchePercent(pension, asOf, 1n, 8n), tranchePercent(ceg, asOf, 0n, 1n), tranchePercent(ceg, asOf, 1n, 8n), tranchePercent(cet, asOf, 0n, 8n), tranchePercent(apec, asOf, 0n, 4n)]
-    if (r.some((x) => x === null)) return null
-    const [tranche1Percent, tranche2Percent, cegTranche1Percent, cegTranche2Percent, cetPercent, apecPercent] = r as number[]
-    return { tranche1Percent, tranche2Percent, cegTranche1Percent, cegTranche2Percent, cetPercent, apecPercent }
-  }
-  const employer = share(OfRetraite.agircArrcoEmployeurAgircArrco, OfRetraite.cegEmployeurCeg, OfRetraite.cet2019EmployeurCet2019, OfRetraite.apecEmployeurApec)
-  const employee = share(OfRetraite.agircArrcoSalarieAgircArrco, OfRetraite.cegSalarieCeg, OfRetraite.cet2019SalarieCet2019, OfRetraite.apecSalarieApec)
-  if (employer === null || employee === null) return { applicable: false, asOf: input.asOf }
+  const rates = agircArrcoRates(asOf)
+  if (rates === null) return { applicable: false, asOf: input.asOf }
+  const apec = apecOf(asOf, input.apec)
+  const share = (side: 'employeur' | 'salarie', apecRate: R.Decimal | undefined): ComplementaryPensionRateShare => ({
+    tranche1Percent: percent(rates.tranche1[side]),
+    tranche2Percent: percent(rates.tranche2[side]),
+    cegTranche1Percent: percent(rates.cegTranche1[side]),
+    cegTranche2Percent: percent(rates.cegTranche2[side]),
+    cetPercent: percent(rates.cet[side]),
+    apecPercent: apecRate ? percent(apecRate) : 0,
+  })
+  const employer = share('employeur', apec?.employer)
   return {
     applicable: true,
     asOf: input.asOf,
     version: 'AGIRC-ARRCO 2019',
-    sources: [
-      ANI_2017,
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco'),
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg'),
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019'),
-      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec'),
-    ],
+    sources: [...agircArrcoSources(asOf), ...(apec?.source ? [apec.source] : [])],
     employer,
-    employee,
-    generalReductionPercent: Math.round((employer.tranche1Percent + employer.cegTranche1Percent) * 1_000_000) / 1_000_000,
+    employee: share('salarie', apec?.employee),
+    generalReductionPercent: percent(R.addRat(rates.tranche1.employeur, rates.cegTranche1.employeur)),
   }
 }
 
 /**
  * Mandatory death cover of cadres: the employer pays 1,50 % of tranche 1 (pay
  * up to the plafond de la sécurité sociale) to a provident scheme (agreement
- * of 17 November 2017 on the prévoyance des cadres, art. 1; rate read from
- * OpenFisca), rounded to the nearest cent. The contract of the company may
- * provide more.
+ * of 17 November 2017 on the prévoyance des cadres, art. 1er, in force from
+ * 1 January 2019), rounded to the nearest cent. The contract of the company
+ * may provide more. No rule before 2019.
  */
 export function executiveDeathCover(input: { asOf: string; grossCents: number; ceilingCents?: number }): Dated<{ ceilingCents: number; baseCents: number; ratePercent: number; employerCents: number }> {
   const asOf = day(input.asOf)
   const pass = ceilingOf(asOf, input.ceilingCents)
   if (pass === null) return { applicable: false, asOf: input.asOf }
-  let rate: R.Decimal
-  try {
-    rate = OfRetraite.prevoyanceDecesCadresEmployeurSousPlafond({ dateAppreciationIn: asOf }).valeur
-  } catch (e) {
-    if (noValue(e)) return { applicable: false, asOf: input.asOf }
-    throw e
-  }
-  const gross = money(input.grossCents, 'grossCents')
-  const base = min(gross < 0n ? 0n : gross, pass)
+  const r = PrevoyanceCadres.cotisation({ dateAppreciationIn: asOf, remunerationIn: money(input.grossCents, 'grossCents'), plafondIn: pass })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return {
     applicable: true,
     asOf: input.asOf,
     version: 'ANI prévoyance des cadres 2017',
-    sources: [ANI_PREVOYANCE, openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.prevoyance_deces_cadres.employeur_sous_plafond')],
+    sources: [ANI_PREVOYANCE],
     ceilingCents: cents(pass),
-    baseCents: cents(base),
-    ratePercent: percent(rate),
-    employerCents: cents(R.roundRat(new R.Decimal(base * rate.num, rate.den))),
+    baseCents: cents(r.assiette),
+    ratePercent: percent(r.taux),
+    employerCents: cents(r.montant),
   }
 }
 

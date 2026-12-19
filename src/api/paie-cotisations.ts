@@ -130,7 +130,7 @@ export function cappedBase(input: { asOf: string; cumulativePayCents: number; cu
 export function ceilingValues(input: { asOf: string; monthlyCeilingCents: number; annualHours?: number }): Dated<{ hourlyCents: number; weeklyCents: number; fortnightlyCents: number; quarterlyCents: number; yearlyCents: number }> {
   const asOf = day(input.asOf)
   const { texte } = CeilingValues.texteApplicable({ dateAppreciationIn: asOf })
-  return dated(input.asOf, texte, 'CSS, art. D242-19', { Securitesocialed24219_2017_01_01: 'LEGIARTI000033516173' }, () => {
+  return dated(input.asOf, texte, 'CSS, art. D242-19', { Securitesocialed24219_2012_01_01: 'LEGIARTI000025103320', Securitesocialed24219_2017_01_01: 'LEGIARTI000033516173' }, () => {
     const r = CeilingValues.valeursPlafond({ dateAppreciationIn: asOf, valeurMensuelleIn: money(input.monthlyCeilingCents, 'monthlyCeilingCents'), heuresAnnuellesIn: whole(input.annualHours ?? 1607, 'annualHours') })
     return { hourlyCents: cents(r.valeurHoraire), weeklyCents: cents(r.valeurHebdomadaire), fortnightlyCents: cents(r.valeurQuinzaine), quarterlyCents: cents(r.valeurTrimestrielle), yearlyCents: cents(r.valeurAnnuelle) }
   })

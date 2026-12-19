@@ -67,13 +67,14 @@ describe('healthContributionSplit and familyContributionSplit (CSS L241-2-1, L24
 
 describe('unemploymentInsuranceRates', () => {
   it('gives the rates up to four ceilings in basis points', () => {
-    expect(applied(unemploymentInsuranceRates({ asOf: '2025-04-30' }))).toMatchObject({ employerRateBp: 405, employeeRateBp: 0, agsRateBp: 20, ceilingMultiple: 4 })
-    expect(applied(unemploymentInsuranceRates({ asOf: '2026-06-30' }))).toMatchObject({ employerRateBp: 400, employeeRateBp: 0, agsRateBp: 20 })
+    expect(applied(unemploymentInsuranceRates({ asOf: '2025-04-30' }))).toMatchObject({ employerRateBp: 405, employeeRateBp: 0, agsRateBp: 25, ceilingMultiple: 4 })
+    expect(applied(unemploymentInsuranceRates({ asOf: '2026-06-30' }))).toMatchObject({ employerRateBp: 400, employeeRateBp: 0, agsRateBp: 25 })
+    expect(applied(unemploymentInsuranceRates({ asOf: '2024-06-30' })).agsRateBp).toBe(20)
     expect(applied(unemploymentInsuranceRates({ asOf: '2023-12-31' })).agsRateBp).toBe(15)
     expect(unemploymentInsuranceRates({ asOf: '2018-12-31' }).applicable).toBe(false)
   })
   it('adds the rates to unemploymentInsurance', () => {
-    expect(applied(unemploymentInsurance({ asOf: '2026-06-30', grossCents: eur(3_000) }))).toMatchObject({ employerRateBp: 400, employeeRateBp: 0, agsRateBp: 20, employerCents: eur(120) })
+    expect(applied(unemploymentInsurance({ asOf: '2026-06-30', grossCents: eur(3_000) }))).toMatchObject({ employerRateBp: 400, employeeRateBp: 0, agsRateBp: 25, employerCents: eur(120) })
   })
 })
 

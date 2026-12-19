@@ -36,6 +36,7 @@ accounting law rests on:
 | `normes/anc/` | Accounting standards of the ANC: the consolidated collections and every regulation since 2018 as published | ANC | `normes.py sync` |
 | `bofip/` | The tax administration's doctrine in force (BOFiP-Impôts), 6 363 documents | data.economie.gouv.fr, bofip-vigueur | `bofip.py sync` |
 | `eu/` | EU VAT directive 2006/112/CE, consolidated, with its versions to come (2027, 2030) | Publications Office (Cellar) | `eu.py sync` |
+| `accords/` | Collective agreements and texts of the social partners that set payroll rates: the AGIRC-ARRCO agreement and the prévoyance des cadres agreement of 17 November 2017, the conventions d'assurance chômage of 2017 and 2024, the règlement annexed to décret n° 2019-797, the Agirc-Arrco circular 2019-1-DRJ and the circulars of the parameters of the year (APEC contribution), the decisions of the AGS on its rate | KALI and LEGI (DILA); PDF and pages of Unédic, Agirc-Arrco and AGS | `accords.py sync` |
 
 Each script has a `check` that compares the folder with its source.
 
@@ -100,6 +101,24 @@ rule is in [formulaires/README.md](formulaires/README.md#coverage), and
 Held: 3310-CA3-SD 2026 (cerfa n° 10963*31, notice n° 50449#29), cadre B and
 the rounding rule in Catala (`ca3Totals`).
 
+## Agreements and texts of the social partners (accords/)
+
+Rates of payroll contributions set outside the codes: unemployment
+insurance, AGS, AGIRC-ARRCO, APEC, prévoyance des cadres. `scripts/accords.py`
+lists each text and the articles held. Texts in KALI (the agreements, the
+convention d'assurance chômage of 2024) or LEGI (the règlement of 2019) are
+read from the DILA dumps (`~/legal-data/kali`, `~/legal-data/legi`); the
+others (the convention of 2017, the Agirc-Arrco circulars, the communiqués of
+the AGS) from the documents of their issuer under
+`~/legal-data/accords/{raw,text}`, PDF turned into text by
+`scripts/pdf_text.swift`. `python3 -I scripts/accords.py sync` writes
+`accords/` (one `.md` per article, its versions with their dates);
+`accords.py check` fails when it differs from the source or when an article
+in Catala does not quote its text; `accords.py implement accords/.../article_N.md`
+starts the article in Catala, as `law.py implement` does. `law.py check`
+also checks that no module outside `openfisca/` uses an `Openfisca_*`
+module, and that no file of `src/api` imports one.
+
 ## OpenFisca parameters (openfisca/)
 
 A bridge from [OpenFisca](https://github.com/openfisca/openfisca-france)
@@ -111,7 +130,7 @@ corporate taxes (`taxation_societes`) and social contributions
 lists the modules and the OpenFisca commit.
 
 They are OpenFisca's data, not the law: an article in Catala in `codes/` is
-still written from its LEGI text, and may start from these values.
+still written from its LEGI text; no law module and no API function reads them.
 `openfisca/openfisca_comparaisons.catala_fr`, written by hand, checks
 articles against them in `#[test]` scopes; a difference fails the tests, or
 is written there as a known difference with its source (OpenFisca still has
@@ -174,6 +193,7 @@ scripts/
   law.py                                 sync, implement, where, check
   normes.py                              sync, implement, check (ANC regulations)
   formulaires.py                         sync, implement, check (tax forms)
+  accords.py                             sync, implement, check (agreements of the social partners)
   run.sh                                 run an article's tests with the interpreter
   generate.sh                            articles in Catala -> src/generated, manifest.json
 modules/                                 derived, not in git: one link per article in Catala (law.py links)
