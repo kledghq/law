@@ -381,7 +381,9 @@
         "where": [],
         "note": "Kledg has no IFER; the CFE avis amount is entered by the user and IFER would come on the same avis without being identified."
       },
-      "law": [],
+      "law": [
+        "ifer"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
     {
