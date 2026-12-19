@@ -33,12 +33,17 @@ in_catala '
 '
 
 # Source positions: the link modules/cgi_287.catala_fr -> the article file.
+# One sed script holds every link, applied once to each file (one sed per
+# link and file took hours).
+subst=$(mktemp)
 for l in "$root"/modules/*.catala_fr; do
   target=$(readlink "$l" | sed 's#^\.\./##')
-  for f in "$out"/*.ts; do
-    sed "s#\"modules/$(basename "$l")\"#\"$target\"#g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-  done
+  printf 's#"modules/%s"#"%s"#g\n' "$(basename "$l")" "$target" >> "$subst"
 done
+for f in "$out"/*.ts; do
+  sed -f "$subst" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+done
+rm -f "$subst"
 
 # Hand-written parts of the stdlib, importing the published runtime
 # (@kledg/catala-runtime, a dependency of this package).
