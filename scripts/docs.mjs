@@ -192,6 +192,7 @@ function group(mod) {
   if (r.startsWith('codes/')) return mod.title.split(', article')[0]
   if (r.startsWith('normes/')) return 'Normes comptables (ANC)'
   if (r.startsWith('formulaires/')) return 'Formulaires DGFiP'
+  if (r.startsWith('accords/')) return 'Accords et textes paritaires'
   if (r.startsWith('openfisca/')) return 'Paramètres OpenFisca'
   return 'Autres'
 }
