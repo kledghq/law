@@ -843,8 +843,15 @@ export interface IfuBoxes {
 
 /** Optional parts of the feuillet n° 2561 beyond the payments to residents. */
 export interface IfuMore {
-  /** Amounts carried zone by zone, cents (added to those of `payments` for AY, AZ, AR, AD, DQ and BX). */
+  /** Amounts carried zone by zone, cents (added to those of `payments` for AY, AZ, AR, AD, DQ and BX, and of `nonResidentPayments` for BN and BP). */
   amounts?: { zone: IfuAmountZone; cents: number }[]
+  /**
+   * Payments to a beneficiary established or domiciled outside France: the
+   * gross amount goes to BN, the levy or withholding operated (social levies
+   * excluded, 0 for an exempted income) to BP, each summed then rounded to
+   * the nearest euro (notice of the 2561). Default none.
+   */
+  nonResidentPayments?: { grossCents: number; withholdingCents: number }[]
   /** For an undisclosed third party (AB = T). */
   forThirdParty?: boolean
   /** Default: a natural person, man. */
@@ -867,8 +874,8 @@ const optionalIso = (o: R.Option<R.CDate>): string | null => (o.tag === 'Absent'
 /**
  * The zones of the IFU feuillet n° 2561 (millésime 2026) for one beneficiary,
  * from the year's payments to a resident natural person (AY, AZ, AR, AD, DQ,
- * BX: the boxes 2DC, 2TS, 2TR, 2CK, 2BH, 2DG of the 2042) and the amounts
- * given zone by zone, rounded to the nearest euro; with the coded zones the
+ * BX: the boxes 2DC, 2TS, 2TR, 2CK, 2BH, 2DG of the 2042), from the payments
+ * to a non-resident (BN, BP) and the amounts given zone by zone, rounded to the nearest euro; with the coded zones the
  * notice fills (AB, AH, BR, AO, AF), the dates and CY.
  */
 export function ifuBoxes(input: { millesime: number; payments: IfuPayment[] } & IfuMore): ForMillesime<IfuBoxes> {
@@ -908,6 +915,10 @@ export function ifuBoxes(input: { millesime: number; payments: IfuPayment[] } & 
       montantBrut: money(p.grossCents, `payments[${i}].grossCents`),
       prelevement: money(p.withholdingCents, `payments[${i}].withholdingCents`),
       prelevementsSociaux: levies[p.socialLevies](unit),
+    })),
+    paiementsNonResidentsIn: (input.nonResidentPayments ?? []).map((p, i) => ({
+      montantBrut: money(p.grossCents, `nonResidentPayments[${i}].grossCents`),
+      retenue: money(p.withholdingCents, `nonResidentPayments[${i}].withholdingCents`),
     })),
     montantsIn: (input.amounts ?? []).map((a, i) => {
       if (!IFU_AMOUNT_ZONES.includes(a.zone)) throw new RangeError(`amounts[${i}].zone: no amount zone ${a.zone}`)
