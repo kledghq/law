@@ -304,11 +304,12 @@
       "frequency": "each exercice, with the balance of the tax",
       "penalty": "1 500 € for the donations statement or the research credit statement not filed (CGI art. 1729 B)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/corporate-tax/form-2069-rci.ts"
+          "lib/corporate-tax/adjustments.ts",
+          "lib/corporate-tax/form-2069a.ts"
         ],
-        "note": "form2069Rci in lib/corporate-tax/form-2069-rci.ts calls form2069RciLines (mécénat, research, family, overseas), overseasCredits in international.ts calls overseasInvestmentCredit; a « Réductions et crédits d'impôt » card, the PDF, the CSV and get_corporate_tax, carried to the 2572. Missing: the 2069-A-SD boxes and the family credit computation (typed), LAW-MISSING.",
+        "note": "lib/corporate-tax/adjustments.ts calls researchTaxCredit (with the EU size answered on the facts card) and familyTaxCredit by expense and grant category; lib/corporate-tax/form-2069a.ts fills the 2069-A-SD with form2069ALines; detail in the credits card, the CSV/PDF and MCP get_corporate_tax.",
         "evidence": "researchTaxCredit and the 199 ter B claim functions in lib/corporate-tax/adjustments.ts and compute.ts from five research/innovation line types; excess shown as a claim. Missing: 2069-RCI/2069-A for the other categories, earlier claims, overseasInvestmentCredit."
       },
       "law": [
@@ -378,11 +379,12 @@
       "issue": "groups-and-holdings",
       "frequency": "each exercice, paid by the balance date of the corporate tax",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/corporate-tax/non-professional-assets.ts"
+          "lib/corporate-tax/non-professional-assets.ts",
+          "lib/deadlines/rules.ts"
         ],
-        "note": "nonProfessionalAssetsTaxOf in lib/corporate-tax/non-professional-assets.ts calls nonProfessionalAssetsTest and nonProfessionalAssetsTax on the market values, holding share and base typed (migration 20270327190000): a card with the three conditions, the tax and a check. Missing: the form, the 2572 line and the due date (LAW-MISSING)."
+        "note": "lib/corporate-tax/non-professional-assets.ts calls nonProfessionalAssetsTaxFiling: the annex to the result return and the payment date on the TANP card and exports, deadline taxe-actifs-non-professionnels in lib/deadlines/rules.ts."
       },
       "law": [
         "nonProfessionalAssetsTax",
@@ -539,13 +541,13 @@
       "issue": "groups-and-holdings",
       "frequency": "each exercice of the group",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [
           "lib/group/tax-integration.ts",
           "lib/group/get-group-tax.service.ts",
           "components/features/group/tax-view.tsx"
         ],
-        "note": "tax-integration.ts simulates the perimeter (groupHolding, groupMemberExercice), the result of the group with groupDividendDeduction and its tax, as an indicative view (tests tax-integration.test.ts). Missing: the option, the group return (result of the group and its neutralisations, 2058-A-SD to 2058-ES), the group box of the 2065, the instalments and balance of the parent for the group; groupIndirectHolding is not called."
+        "note": "tax-integration.ts simulates the perimeter (groupHolding, groupMemberExercice), the result of the group with groupDividendDeduction and its tax, as an indicative view (tests tax-integration.test.ts). Missing: the option, the group return (result of the group and its neutralisations, 2058-A-SD to 2058-ES), the group box of the 2065, the instalments and balance of the parent for the group; groupIndirectHolding is not called. Out of scope by the user's decision of 2026-12-19, to be implemented later: a single SASU cannot reach the tax integration group, which needs a parent holding at least 95 % of the capital, the option and a group return."
       },
       "law": [
         "groupHolding",
@@ -642,11 +644,11 @@
       "issue": "groups-and-holdings",
       "frequency": "each exercice, with the return of results",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/international.ts"
         ],
-        "note": "controlledForeignReintegrations in lib/corporate-tax/international.ts calls controlledForeignCompany and proposes the 209 B profit as a manual reintegration added in one click. Missing: a 2058-A line for it in the law package."
+        "note": "lib/corporate-tax/international.ts adds the profit of a controlled foreign company back on line L7 of the 2058-A (330 on the 2033-B) through liasseAdjustmentLine 'controlledForeignCompanyProfit', with the 209 B rules already called."
       },
       "law": [
         "controlledForeignCompany"
@@ -673,9 +675,9 @@
       "issue": "rare-events",
       "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg records no restructuring operation and no deferred gain.",
+        "note": "Kledg records no restructuring operation and no deferred gain. Out of scope by the user's decision of 2026-12-19, to be implemented later: the statement of CGI art. 54 septies only follows a merger, a contribution or a split, which Kledg does not record; Kledg warns when the books show such an operation.",
         "evidence": "deferredGainsStatements and missingStatementFine in lib/corporate-tax/checks.ts warn when merger/contribution gains or transferred deficits are known. Missing: the statement and the register themselves."
       },
       "law": [

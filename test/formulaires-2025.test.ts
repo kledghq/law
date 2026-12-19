@@ -54,6 +54,8 @@ describe('3310-A-SD 2025', () => {
   it('prints the rate of line 51 (8 %) in 2025 only', () => {
     const r = held(annex3310A({ millesime: 2025, capitalReductionBaseCents: 3_000_000_050 * E, printedAdvertisingBaseCents: 3_000_000_050 * E }))
     expect(r).toMatchObject({ line51: 240_000_004, line47: 30_000_001 })
+    // Lines 47 and 51 enter the total from their bases.
+    expect(r.totalLines47To133).toBe(270_000_005)
     expect(r.sources[0].url).toContain('3310-a-sd_4932.pdf')
     const r2026 = held(annex3310A({ millesime: 2026, printedAdvertisingBaseCents: 3_000_000_050 * E }))
     expect(r2026.line51).toBeUndefined()

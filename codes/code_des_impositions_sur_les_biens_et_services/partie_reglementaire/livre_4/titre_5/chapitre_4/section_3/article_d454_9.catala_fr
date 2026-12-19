@@ -1,0 +1,204 @@
+> Module Cibs_d454_9
+
+> Usage de Cibs_d161_27
+
+> Usage de Cibs_a161_28
+
+## Code des impositions sur les biens et services, article D454-9
+
+_PARTIE RÉGLEMENTAIRE ; Livre IV : DISPOSITIFS SECTORIELS ; Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE ; Chapitre IV : PUBLICITÉ ; Section 3 : Taxe sur la publicité diffusée au moyen de documents imprimés_
+
+**Déclaration de la taxe sur la publicité diffusée au moyen de documents
+imprimés.** Le champ Déclaration donne la période déclarative et l'échéance
+de la taxe, celles de la déclaration commune des impositions sur les biens et
+services (article D. 161-25) : le fait générateur de la taxe étant
+l'achèvement de l'année civile des dépenses (article L. 454-34), sa période
+déclarative est cette année civile quel que soit le régime du redevable
+(dernier alinéa de l'article D. 161-27, module Cibs_d161_27), et son échéance
+celle de l'article A. 161-28 (module Cibs_a161_28) pour une année civile :
+entre le 15 et le 24 avril de l'année suivante au régime mensuel ou
+trimestriel, le deuxième jour ouvré de mai de l'année suivante au régime
+simplifié pour un exercice clos le 31 décembre.
+
+Lectures retenues : la date d'appréciation est le jour du fait générateur,
+le 31 décembre de l'année des dépenses ; la taxe est portée sur la
+déclaration commune que le redevable dépose à cette échéance (celle de mars
+ou du premier trimestre au régime mensuel ou trimestriel, la déclaration
+annuelle de l'exercice en cours au 31 décembre au régime simplifié). Au
+régime simplifié, pour un exercice clos à une autre date que le 31
+décembre, l'article A. 161-28 fixe l'échéance « trois mois après la
+clôture » : celle de l'exercice en cours au fait générateur, qui est
+l'échéance de la déclaration annuelle de cet exercice. Le fait générateur
+de la cessation d'activité (second alinéa de l'article L. 454-34) n'est pas
+écrit. Pour les faits générateurs de 2024, la déclaration reste régie par le
+V de l'article 302 bis MA du code général des impôts (note de l'article L.
+454-29) : la date d'appréciation précède cet article, qui ne donne rien.
+Une seule rédaction, depuis le 1er janvier 2025 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd4549_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Déclaration:
+  # Jour du fait générateur : le 31 décembre de l'année des dépenses.
+  entrée date_appréciation contenu date
+  entrée régime contenu Cibs_d161_27.Régime
+  # Clôture de l'exercice comptable en cours au fait générateur (régimes
+  # agricole et simplifié ; sans effet pour les autres).
+  entrée clôture_exercice contenu date
+  # Le jour, du 15 au 24, de l'article A. 161-29 (régime mensuel ou
+  # trimestriel ; sans effet pour les autres).
+  entrée jour_a161_29 contenu entier
+  interne texte contenu Texte
+  interne régime_de_l_échéance contenu Cibs_a161_28.Régime
+  interne exercice_clos_31_décembre contenu booléen
+  résultat applicable contenu booléen
+  résultat période contenu optionnel de Cibs_d161_27.Période
+  résultat échéance contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsd4549_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049804472
+
+Les règles de constatation et de paiement de la taxe sont celles applicables
+aux impositions qui relèvent de la déclaration commune des impositions sur les
+biens et services mentionnée à l'article D. 161-25.
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Le fait générateur est l'achèvement de l'année civile (article L. 454-34) :
+  # la période déclarative est cette période, indépendamment du régime
+  # (dernier alinéa de l'article D. 161-27).
+  définition période égal à
+    si non applicable alors Absent
+    sinon (résultat de Cibs_d161_27.PériodeDéclarative avec {
+      -- date_appréciation: date_appréciation
+      -- régime: régime
+      -- période_propre: vrai }).période
+
+  définition régime_de_l_échéance égal à
+    selon régime sous forme
+    -- Cibs_d161_27.Régime.Mensuel: Cibs_a161_28.Régime.MensuelOuTrimestriel
+    -- Cibs_d161_27.Régime.Trimestriel: Cibs_a161_28.Régime.MensuelOuTrimestriel
+    -- Cibs_d161_27.Régime.Agricole: Cibs_a161_28.Régime.Agricole
+    -- Cibs_d161_27.Régime.Simplifié: Cibs_a161_28.Régime.Simplifié
+    -- Cibs_d161_27.Régime.Annuel: Cibs_a161_28.Régime.Annuel
+
+  définition exercice_clos_31_décembre égal à
+    Date.accès_mois de clôture_exercice = 12
+    et Date.accès_jour de clôture_exercice = 31
+
+  # L'échéance de l'article A. 161-28 pour une année civile.
+  étiquette année_civile
+  définition échéance égal à
+    si non applicable alors Absent
+    sinon (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+      -- date_appréciation: date_appréciation
+      -- régime: régime_de_l_échéance
+      -- période: Cibs_a161_28.Période.AnnéeCivile
+      -- fin_période: date_appréciation
+      -- clôture_exercice: clôture_exercice
+      -- jour_a161_29: jour_a161_29 }).échéance
+
+  # Régime simplifié, exercice clos à une autre date que le 31 décembre :
+  # « Trois mois après la clôture » de l'exercice en cours au fait
+  # générateur, l'échéance de la déclaration annuelle de cet exercice.
+  exception année_civile
+  définition échéance sous condition
+    applicable et régime sous forme Cibs_d161_27.Régime.Simplifié
+    et non exercice_clos_31_décembre
+  conséquence égal à
+    (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+      -- date_appréciation: date_appréciation
+      -- régime: Cibs_a161_28.Régime.Simplifié
+      -- période: Cibs_a161_28.Période.AutrePériode
+      -- fin_période: clôture_exercice
+      -- clôture_exercice: clôture_exercice
+      -- jour_a161_29: jour_a161_29 }).échéance
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestFaitGénérateur2024:
+  résultat r contenu Déclaration
+
+champ d'application TestFaitGénérateur2024:
+  # Dépenses de 2024 : V de l'article 302 bis MA du CGI, rien ici.
+  définition r égal à résultat de Déclaration avec {
+    -- date_appréciation: |2024-12-31| -- régime: Cibs_d161_27.Régime.Mensuel
+    -- clôture_exercice: |2024-12-31| -- jour_a161_29: 19 }
+  assertion non r.applicable
+  assertion r.période = Absent
+  assertion r.échéance = Absent
+
+#[test]
+déclaration champ d'application TestÉchéances:
+  résultat mensuel contenu Déclaration
+  résultat trimestriel contenu Déclaration
+  résultat simplifié contenu Déclaration
+  résultat décalé contenu Déclaration
+  résultat premier contenu Déclaration
+
+champ d'application TestÉchéances:
+  # Dépenses de 2025, jour 19 : 19 avril 2026, déclaration de mars.
+  définition mensuel égal à résultat de Déclaration avec {
+    -- date_appréciation: |2025-12-31| -- régime: Cibs_d161_27.Régime.Mensuel
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
+  assertion mensuel.période = Présent contenu Cibs_d161_27.Période.PériodePropre
+  assertion mensuel.échéance = Présent contenu |2026-04-19|
+  définition trimestriel égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-12-31| -- régime: Cibs_d161_27.Régime.Trimestriel
+    -- clôture_exercice: |2027-06-30| -- jour_a161_29: 24 }
+  assertion trimestriel.échéance = Présent contenu |2027-04-24|
+  # Régime simplifié, exercice clos le 31 décembre 2026 : 1er mai 2027 un
+  # samedi, lundi 3 et mardi 4 mai.
+  définition simplifié égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-12-31| -- régime: Cibs_d161_27.Régime.Simplifié
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 15 }
+  assertion simplifié.période = Présent contenu Cibs_d161_27.Période.PériodePropre
+  assertion simplifié.échéance = Présent contenu |2027-05-04|
+  # Exercice clos le 30 juin 2027 : trois mois après, 30 septembre 2027.
+  définition décalé égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-12-31| -- régime: Cibs_d161_27.Régime.Simplifié
+    -- clôture_exercice: |2027-06-30| -- jour_a161_29: 15 }
+  assertion décalé.échéance = Présent contenu |2027-09-30|
+  # Premier jour de l'article.
+  définition premier égal à résultat de Déclaration avec {
+    -- date_appréciation: |2025-01-01| -- régime: Cibs_d161_27.Régime.Mensuel
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 15 }
+  assertion premier.applicable
+```

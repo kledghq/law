@@ -102,7 +102,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code de l'éducation](code_de_l_education/README.md): 5056 articles
 - [Code de l'énergie](code_de_l_energie/README.md): 3224 articles
 - [Code de l'entrée et du séjour des étrangers et du droit d'asile](code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md): 2508 articles, 3 in Catala
-- [Code de l'environnement](code_de_l_environnement/README.md): 7285 articles
+- [Code de l'environnement](code_de_l_environnement/README.md): 7285 articles, 2 in Catala
 - [Code de l'expropriation pour cause d'utilité publique](code_de_l_expropriation_pour_cause_d_utilite_publique/README.md): 372 articles
 - [Code de l'organisation judiciaire](code_de_l_organisation_judiciaire/README.md): 1022 articles
 - [Code de l'urbanisme](code_de_l_urbanisme/README.md): 2458 articles
@@ -127,7 +127,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1428 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 127 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 129 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -154,7 +154,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 222 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 224 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 21 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 14 in Catala

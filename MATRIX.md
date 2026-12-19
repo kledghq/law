@@ -16,9 +16,9 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 255 | 224 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 255 | 226 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7273 | 115 | 112 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 98 | 127 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 98 | 129 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 67 | 73 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 56 | 78 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7482 | 52 | 67 | 0 | 0 |
@@ -32,6 +32,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Textes non codifies](codes/textes_non_codifies) | 3136 | 2 | 83 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 1 | 4 | 0 | 0 |
 | [Code de l'entrée et du séjour des étrangers et du droit d'asile](codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md) | 2508 | 0 | 3 | 0 | 0 |
+| [Code de l'environnement](codes/code_de_l_environnement/README.md) | 7285 | 0 | 2 | 0 | 0 |
 | [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
 | [Code des douanes](codes/code_des_douanes/README.md) | 1431 | 0 | 3 | 0 | 0 |
 | [Code des relations entre le public et l'administration](codes/code_des_relations_entre_le_public_et_l_administration/README.md) | 476 | 0 | 1 | 0 | 0 |
@@ -108,16 +109,16 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](normes/anc/reglement_2026_04/README.md) | 2 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 | 0 | 0 |
 
-Every ANC regulation held here is listed; 58 other codes hold articles Kledg
+Every ANC regulation held here is listed; 57 other codes hold articles Kledg
 does not cite.
 
 ## By status
 
 | Status | Articles |
 |---|---:|
-| In Catala | 539 |
+| In Catala | 540 |
 | Not suited | 38 |
-| To review | 157 |
+| To review | 156 |
 
 ## Articles
 
@@ -306,7 +307,7 @@ does not cite.
 | CIBS | [D162-2](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_2/section_1/article_d162_2.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/deadlines/types.ts` and 4 more | VAT due dates |
 | CIBS | [D421-48](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_2/chapitre_1/section_3/article_d421_48.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts`, `lib/deadlines/engine.ts`, `lib/vat-returns/law-missing.ts` |  |
 | CIBS | [D421-49-1](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_2/chapitre_1/section_3/article_d421_49_1.md) | To review |  | `lib/corporate-tax/vehicle-register.service.ts` |  |
-| CIBS | [D454-9](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.md) | To review |  | `lib/vat-returns/annexes.ts`, `lib/vat-returns/law-missing.ts` |  |
+| CIBS | [D454-9](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr) | In Catala |  | `lib/vat-returns/annexes.ts`, `lib/vat-returns/law-missing.ts` |  |
 | CIBS | [L162-4](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_4.catala_fr) | In Catala |  | `components/features/onboarding/company-wizard.tsx`, `lib/companies/regime-turnover.ts`, `lib/deadlines/engine.ts` and 3 more |  |
 | CIBS | [L162-5](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` |  |
 | CIBS | [L162-6](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_6.catala_fr) | In Catala |  | `lib/liasse/get-liasse.service.ts` |  |
