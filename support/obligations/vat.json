@@ -218,7 +218,7 @@
           "lib/vat-returns/forms.ts",
           "lib/deadlines/engine.ts"
         ],
-        "note": "Self-assessed import VAT booked on 44575 (44527 before) goes to A4, I1, I2, I4 and I5 and its deduction to line 24 through ca3OperationLine and ca3RateLine; a period with imports is due on the 24th (tests compute.test.ts, 'imports (CA3 A4, I1 to I6, 24)'). Missing: importVatCollection, importVatOptionEligibility and importVatOptionPeriod are never called; I3 and I6 are to fill by hand; an import booked without its base in the same entry is not identified; on the CA12 the import VAT stays to split by hand."
+        "note": "importVatOptionPeriod and importVatCollection called in lib/vat-returns/imports.ts and load-vat-return.service.ts, warning 'import-vat' when import VAT is booked but was due at customs; setting for a pre-2022 authorisation. Missing: importVatOptionEligibility (Kledg holds none of its conditions), lines I3/I6 by hand, imports without a base not identified, CA12 split by hand."
       },
       "law": [
         "importVatCollection",
@@ -251,15 +251,16 @@
       "issue": "eu-and-imports",
       "frequency": "each quarter, by the end of the following month",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/vat-returns/oss-return.ts",
           "lib/vat-returns/oss-return.service.ts",
-          "app/api/companies/[id]/vat-returns/oss/route.ts",
-          "components/features/vat-returns/vat-return-page.tsx",
-          "lib/invoices/oss-threshold.service.ts"
+          "lib/invoices/oss-threshold.service.ts",
+          "lib/deadlines/rules.ts",
+          "app/api/companies/[id]/vat-returns/oss/export/route.ts",
+          "lib/mcp/vat-return-tools.ts"
         ],
-        "note": "oss-return.ts calls ossScheme, ossReturnDueDate and ossCorrectionDeadline, oss-threshold.service.ts distanceSalesThreshold; the VAT return page and its route list the base and VAT by member state, rate and goods or services, with the corrections of earlier quarters (tests oss-return.test.ts, oss-threshold.db.test.ts, stripe-import.db.test.ts, stripe-tax-payments.db.test.ts). Missing: no OSS deadline in lib/deadlines (the quarter is only on the card); no export (PDF, CSV or the portal's upload file) of the return; digitalServicePlace is not called and the member state and rate come from the seller's tool (Stripe, invoice vatCountry), not checked by Kledg.",
+        "note": "Quarterly OSS deadline (tva-oss, nil returns included) from ossReturnDueDate and ossScheme; quarter export as CSV to type on the guichet unique and MCP report oss_return; threshold by place of supply (distanceSalePlace, digitalServicePlace). Kledg never files. Limits: member state and rate come from the invoicing tool; from 2027 services use distanceSalesThreshold until CIBS L211-146 is written; nonUnionOssCorrectionDeadline never applies to a French company.",
         "evidence": "nonUnionOssScheme in lib/vat-returns/oss-return.ts. Missing: OSS deadline, export of the return."
       },
       "law": [
@@ -327,12 +328,12 @@
       "issue": "vat-franchise-and-exempt",
       "frequency": "continuous; event-driven when a ceiling is crossed",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/vat-returns/franchise.ts",
           "lib/vat-returns/franchise-check.service.ts"
         ],
-        "note": "franchise.ts calls franchiseEligibility, franchiseReferenceAmounts and proratedFranchiseCeiling on the class 70 turnover by day and warns on the returns page, the deadlines and the dashboard (tests franchise.test.ts, vat-returns.db.test.ts). Missing: crossing the ceiling only warns: from that day Kledg still refuses VAT on invoices and plans no return until the user edits the regime history; the turnover is approximated (sales of goods and services are not told apart for the two ceilings)."
+        "note": "Franchise ceilings and the day VAT becomes due on exceeding them from @kledg/law: an invoice bears VAT from that day and the franchise mention leaves Qonto invoices. Limits: the crossing sale counts once booked; the goods/services split of turnover is approximate."
       },
       "law": [
         "franchiseEligibility",
@@ -372,7 +373,7 @@
           "lib/fixed-assets/record-disposal.service.ts",
           "lib/vat-returns/classify.ts"
         ],
-        "note": "rules.ts calls deductionCoefficient and ca3RegularisationLine/ca12RegularisationLine; fixed-asset-regularisation.ts calls annualVatRegularisation, globalVatRegularisation, regularisationPeriod, investmentGoodYearlyDeduction, residualTaxOnExit and changeOfUseResidualTax; the draft entries are read onto CA3 lines 15 and 21 and CA12 lines 18 and 25 (tests rules.test.ts, fixed-asset-regularisation.test.ts, prepare-fixed-asset-regularisation.db.test.ts). Missing: no deadline for the regularisation with the April return (the user starts it from the coefficient page); from 2027 a transfer between sectors or a deemed supply is computed and shown but no entry is drafted; goods other than fixed assets are not covered."
+        "note": "All regularisation functions called; yearly coefficient regularisation deadline tva-coefficient (24 April) for companies deducting at a coefficient. Missing: 2027 sector transfers and deemed supplies, goods other than fixed assets."
       },
       "law": [
         "deductionCoefficient",
@@ -484,7 +485,7 @@
           "lib/invoices/posting-plan.ts",
           "lib/vat-returns/classify.ts"
         ],
-        "note": "Invoice.reverseCharge (INTRA_EU_ACQUISITION, FOREIGN_SERVICES, DOMESTIC) books the VAT due and deductible on posting, with the due day, and the CA3 carries it (lib/vat-returns/classify.ts, compute.ts). To check: the broadening of CIBS L215-5 from 2027 (operations supplied from outside the EU, goods located in France) and the 1788 A, 4 fine in the checks.",
+        "note": "vatLiablePerson (with CIBS L215-5) called in the VAT citations, invoice template and reverse-charge.ts. Missing: a reverse-charge kind on purchase invoices for goods located in France sold by a foreign supplier (art. 283-1, 2nd paragraph); account 44576 only through manual entries.",
         "evidence": "CA3 lines A3, B2, 17, B4 from ca3OperationLine (lib/vat-returns/compute.ts); EU customer rule via serviceCustomerTreatedAsTaxable (lib/invoices/reverse-charge.ts); warning on EU purchases without VAT nor reverse charge with the 1788 A, 4 fine. Missing: vatLiablePerson for CIBS L215-5 from 2027."
       },
       "law": [
