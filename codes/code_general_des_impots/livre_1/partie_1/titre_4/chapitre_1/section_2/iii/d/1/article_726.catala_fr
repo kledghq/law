@@ -1,0 +1,407 @@
+> Module Cgi_726
+
+> Usage de Cgi_674
+
+> Usage de Cgi_675
+
+## Code général des impôts, article 726
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; III : Mutations de propriété à titre onéreux de meubles ; D : Cessions de droits sociaux ; 1 : Régime normal_
+
+**Droit d'enregistrement sur les cessions de droits sociaux (I et II).** Le
+champ DroitDeCession donne, pour une cession de droits sociaux, son taux :
+0,1 % pour les actions, parts de fondateurs ou parts bénéficiaires des
+sociétés par actions (cotées ou non, société par actions simplifiée
+comprise) et les parts ou titres des établissements de crédit mutualistes ou
+coopératifs (1°) ; 3 % pour les parts sociales des sociétés dont le capital
+n'est pas divisé en actions, après un abattement égal, par part cédée, au
+rapport entre 23 000 € et le nombre total de parts (1° bis) ; 5 % pour les
+participations dans une personne morale à prépondérance immobilière (2°).
+Puis l'assiette (II, premier alinéa), les cas où le droit n'est pas perçu
+(II, deuxième et troisième alinéas, a à d), le droit arrondi à l'euro le plus
+proche (article 675, module Cgi_675) et le montant perçu, au moins 25 €
+(article 674, module Cgi_674). Une rédaction, en vigueur depuis le 1er
+janvier 2024. Avant, pas de règle.
+
+Lectures retenues. L'appelant dit de quels droits il s'agit, et si la
+personne morale est à prépondérance immobilière (définition du 2°, que ce
+champ n'apprécie pas). L'assiette est le prix exprimé augmenté du capital
+des charges, ou l'estimation des parties quand elle est supérieure. Pour les
+parts sociales, l'abattement sur la valeur de chaque part cédée revient à
+retrancher de l'assiette 23 000 € multipliés par le rapport des parts cédées
+au total des parts ; l'assiette n'est pas négative. Les exonérations a à d
+du II ne visent que les 1° et 1° bis ; l'opération de pension les vise
+toutes. Le taux s'applique à toute la valeur, sans tranche ni plafond. Non
+écrits : le crédit d'impôt des cessions par acte passé à l'étranger (1°,
+quatrième alinéa), l'assimilation des entreprises individuelles du I bis
+(l'appelant les traite comme des parts), les obligations du III.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi726_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure PartsSociales:
+  donnée parts_cédées contenu entier
+  # Nombre total de parts sociales de la société.
+  donnée parts_totales contenu entier
+
+déclaration énumération Droits:
+  # I, 1° : actions, parts de fondateurs ou parts bénéficiaires d'une société
+  # par actions, ou parts ou titres du capital d'un établissement de crédit
+  # mutualiste ou coopératif.
+  -- Actions
+  # I, 1° bis : parts sociales d'une société dont le capital n'est pas divisé
+  # en actions.
+  -- Parts contenu PartsSociales
+  # I, 2° : participations dans une personne morale à prépondérance
+  # immobilière.
+  -- PrépondéranceImmobilière
+
+déclaration énumération Cas:
+  -- CessionTaxable
+  # II, deuxième alinéa : opération de pension (code monétaire et financier,
+  # articles L. 211-27 à L. 211-34).
+  -- Pension
+  # II, a : rachat par une société de ses propres titres destinés aux
+  # adhérents d'un plan d'épargne d'entreprise ou à une augmentation de
+  # capital (hors article L. 225-209-2 du code de commerce).
+  -- RachatPlanÉpargneOuAugmentation
+  # II, b : société en sauvegarde ou en redressement judiciaire.
+  -- SauvegardeOuRedressement
+  # II, c : acquisition entre sociétés du même groupe (code de commerce, L.
+  # 233-3 ; articles 223 A, 223 A bis) ou dans les conditions des articles 210
+  # A et 210 B.
+  -- MêmeGroupe
+  # II, d : opération taxée au titre de l'article 235 ter ZD.
+  -- TaxeTransactionsFinancières
+
+déclaration champ d'application DroitDeCession:
+  entrée date_appréciation contenu date
+  entrée droits contenu Droits
+  entrée cas contenu Cas
+  # Prix exprimé.
+  entrée prix contenu argent
+  # Capital des charges qui peuvent ajouter au prix.
+  entrée charges contenu argent
+  # Estimation des parties de la valeur réelle ; 0 € sans estimation.
+  entrée estimation contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat abattement contenu argent
+  résultat assiette_taxable contenu argent
+  # Faux quand l'opération entre dans un cas du II où le droit n'est pas
+  # perçu.
+  résultat droit_perçu contenu booléen
+  résultat droit contenu argent
+  résultat montant_perçu contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi726_2024_01_01
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048845731
+
+I. – Les cessions de droits sociaux sont soumises à un droit d'enregistrement
+dont le taux est fixé :
+
+1° A 0,1 % :
+
+– pour les actes portant cessions d'actions, de parts de fondateurs ou de
+parts bénéficiaires des sociétés par actions négociées sur un marché
+réglementé d'instruments financiers au sens de l'article L. 421-1 du code
+monétaire et financier ou sur un système multilatéral de négociation au sens
+de l'article L. 424-1 du même code ;
+
+– pour les cessions, autres que celles soumises au taux visé au 2°, d'actions,
+de parts de fondateurs ou de parts bénéficiaires des sociétés par actions non
+négociées sur un marché réglementé d'instruments financiers au sens de
+l'article L. 421-1 du code monétaire et financier ou sur un système
+multilatéral de négociation au sens de l'article L. 424-1 du même code, et de
+parts ou titres du capital, souscrits par les clients, des établissements de
+crédit mutualistes ou coopératifs.
+
+Lorsque les cessions mentionnées aux deuxième et troisième alinéas du présent
+1° s'opèrent par acte passé à l'étranger et qu'elles portent sur des actions
+ou parts de sociétés ayant leur siège en France, ces cessions sont soumises au
+droit d'enregistrement dans les conditions prévues au présent 1°, sauf
+imputation, le cas échéant, d'un crédit d'impôt égal au montant des droits
+d'enregistrement effectivement acquittés dans l'Etat d'immatriculation ou
+l'Etat de résidence de chacune des personnes concernées, conformément à la
+législation de cet Etat et dans le cadre d'une formalité obligatoire
+d'enregistrement de chacune de ces cessions. Ce crédit d'impôt est imputable
+sur l'impôt français afférent à chacune de ces cessions, dans la limite de cet
+impôt.
+
+1° bis A 3 % :
+
+– pour les cessions, autres que celles soumises au taux mentionné au 2°, de
+parts sociales dans les sociétés dont le capital n'est pas divisé en actions.
+Dans ce cas, il est appliqué sur la valeur de chaque part sociale un
+abattement égal au rapport entre la somme de 23 000 € et le nombre total de
+parts sociales de la société ;
+
+2° A 5 % :
+
+– pour les cessions de participations dans des personnes morales à
+prépondérance immobilière.
+
+Est à prépondérance immobilière la personne morale, quelle que soit sa
+nationalité, dont les droits sociaux ne sont pas négociés sur un marché
+réglementé d'instruments financiers au sens de l'article L. 421-1 du code
+monétaire et financier ou sur un système multilatéral de négociation au sens
+de l'article L. 424-1 du même code et dont l'actif est, ou a été au cours de
+l'année précédant la cession des participations en cause, principalement
+constitué d'immeubles ou de droits immobiliers situés en France ou de
+participations dans des personnes morales, quelle que soit leur nationalité,
+dont les droits sociaux ne sont pas négociés sur un marché réglementé
+d'instruments financiers au sens de l'article L. 421-1 du code monétaire et
+financier ou sur un système multilatéral de négociation au sens de l'article
+L. 424-1 du même code et elles-mêmes à prépondérance immobilière. Toutefois,
+les organismes d'habitations à loyer modéré, les sociétés foncières qui
+remplissent les conditions prévues au 1°, au a du 2° et aux 3° et 4° du 1 du
+II de l'article 199 terdecies-0 AB du présent code et les sociétés d'économie
+mixte exerçant une activité de construction ou de gestion de logements sociaux
+ne sont pas considérés comme des personnes morales à prépondérance
+immobilière.
+
+I bis. – Sont assimilées à des cessions de droits sociaux mentionnées au I du
+présent article les cessions d'entreprises individuelles ou d'entreprises
+individuelles à responsabilité limitée ayant exercé l'une des options prévues
+aux 1 et 2 de l'article 1655 sexies.
+
+II. – Le droit d'enregistrement prévu au I est assis sur le prix exprimé et le
+capital des charges qui peuvent ajouter au prix ou sur une estimation des
+parties si la valeur réelle est supérieure au prix augmenté des charges.
+
+Les perceptions mentionnées au I ne sont pas applicables aux cessions de
+droits sociaux résultant d'opérations de pensions régies par les articles L.
+211-27 à L. 211-34 du code monétaire et financier.
+
+Les perceptions mentionnées aux 1° et 1° bis du I ne sont pas applicables :
+
+a) aux acquisitions de droits sociaux réalisées dans le cadre du rachat de ses
+propres titres par une société destinés à être cédés aux adhérents d'un plan
+d'épargne d'entreprise dans le cadre du titre III du livre III de la troisième
+partie du code du travail ou d'une augmentation de capital, à l'exception des
+rachats d'actions effectués dans les conditions prévues à l'article L.
+225-209-2 du code de commerce ;
+
+b) aux acquisitions de droits sociaux de sociétés placées sous procédure de
+sauvegarde ou en redressement judiciaire ;
+
+c) aux acquisitions de droits sociaux entre sociétés membres du même groupe,
+au sens de l'article L. 233-3 du code de commerce, au moment de l'acquisition
+de droits concernée, aux acquisitions de droits entre sociétés du même groupe,
+au sens de l'article 223 A ou de l'article 223 A bis du présent code, et aux
+acquisitions intervenant dans les conditions prévues aux articles 210 A et 210
+B ;
+
+d) aux opérations taxées au titre de l'article 235 ter ZD.
+
+III.-A.- Lorsque les cessions de participations mentionnées au 2° du I sont
+réalisées à l'étranger, elles doivent être constatées dans un délai d'un mois
+par un acte reçu en la forme authentique par un notaire exerçant en France.
+
+B.- Les actes et déclarations ayant pour objet une cession de participations
+dans une personne morale à prépondérance immobilière mentionnée au 2° du I
+indiquent expressément si :
+
+1° Cette personne morale est une société mentionnée à l'article 1655 ter ;
+
+2° Les participations cédées confèrent au cessionnaire, direct ou indirect, le
+droit à la jouissance d'immeubles ou de fractions d'immeubles au sens de
+l'article 728 ;
+
+3° Le cessionnaire a acquitté ou s'engage à acquitter, directement ou
+indirectement, des dettes contractées auprès du cédant par cette personne
+morale, en précisant, le cas échéant, leur montant.
+
+```catala
+champ d'application DroitDeCession:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I : 0,1 % (1°), 3 % (1° bis), 5 % (2°).
+  définition taux égal à
+    si non applicable alors 0,0
+    sinon selon droits sous forme
+    -- Actions: 0,001
+    -- Parts contenu p: 0,03
+    -- PrépondéranceImmobilière: 0,05
+
+  # II, premier alinéa : « le prix exprimé et le capital des charges qui
+  # peuvent ajouter au prix ou [...] une estimation des parties si la valeur
+  # réelle est supérieure au prix augmenté des charges ».
+  définition assiette égal à
+    si estimation > prix + charges alors estimation sinon prix + charges
+
+  # I, 1° bis : « un abattement égal au rapport entre la somme de 23 000 € et
+  # le nombre total de parts sociales de la société », sur chaque part.
+  définition abattement égal à
+    selon droits sous forme
+    -- Parts contenu p:
+      si p.parts_totales > 0 alors
+        23 000 € * ((décimal de p.parts_cédées) / (décimal de p.parts_totales))
+      sinon 0 €
+    -- n'importe quel: 0 €
+
+  définition assiette_taxable égal à
+    si assiette > abattement alors assiette - abattement sinon 0 €
+
+  # II, deuxième alinéa : aucune des perceptions du I sur une pension ;
+  # troisième alinéa : celles des 1° et 1° bis, dans les cas a à d.
+  définition droit_perçu égal à
+    applicable et
+    (selon cas sous forme
+     -- CessionTaxable: vrai
+     -- Pension: faux
+     -- n'importe quel: droits sous forme PrépondéranceImmobilière)
+
+  définition droit égal à
+    si droit_perçu alors
+      (résultat de Cgi_675.ArrondiImposition avec {
+        -- date_appréciation: date_appréciation
+        -- montant: assiette_taxable * taux }).montant_arrondi
+    sinon 0 €
+
+  définition montant_perçu égal à
+    (résultat de Cgi_674.MinimumDePerception avec {
+      -- date_appréciation: date_appréciation
+      -- droits_proportionnels: droit
+      -- tarif_proportionnel: droit_perçu }).montant_perçu
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestActions:
+  résultat sas contenu DroitDeCession
+  résultat petit contenu DroitDeCession
+  résultat groupe contenu DroitDeCession
+  résultat grand contenu DroitDeCession
+  résultat veille contenu DroitDeCession
+
+champ d'application TestActions:
+  # Actions d'une SAS cédées 240 000 € : 240 €.
+  définition sas égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2024-01-01| -- droits: Actions -- cas: CessionTaxable
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  # 10 000 € : 10 € de droit, 25 € perçus.
+  définition petit égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: Actions -- cas: CessionTaxable
+    -- prix: 10 000 € -- charges: 0 € -- estimation: 0 € }
+  définition groupe égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: Actions -- cas: MêmeGroupe
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  # Au-delà de 2^31 centimes : 30 000 000 € plus 5 000 000 € de charges.
+  définition grand égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: Actions -- cas: CessionTaxable
+    -- prix: 30 000 000 € -- charges: 5 000 000 € -- estimation: 0 € }
+  définition veille égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2023-12-31| -- droits: Actions -- cas: CessionTaxable
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  assertion sas.applicable et sas.taux = 0,001 et sas.droit = 240 €
+  assertion sas.montant_perçu = 240 €
+  assertion petit.droit = 10 € et petit.montant_perçu = 25 €
+  assertion non groupe.droit_perçu et groupe.droit = 0 €
+  assertion groupe.montant_perçu = 0 €
+  assertion grand.assiette = 35 000 000 € et grand.droit = 35 000 €
+  assertion non veille.applicable et veille.montant_perçu = 0 €
+
+#[test]
+déclaration champ d'application TestParts:
+  résultat sarl contenu DroitDeCession
+  résultat estimée contenu DroitDeCession
+  résultat sous_abattement contenu DroitDeCession
+  résultat sauvegarde contenu DroitDeCession
+
+champ d'application TestParts:
+  # BOI-ENR-DMTOM-40-10-20 : 600 parts sur 1 000 cédées 240 000 € :
+  # (240 000 - 23 000 x 600 / 1 000) x 3 % = 6 786 €.
+  définition sarl égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15|
+    -- droits: Parts contenu PartsSociales {
+         -- parts_cédées: 600 -- parts_totales: 1000 }
+    -- cas: CessionTaxable
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  définition estimée égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15|
+    -- droits: Parts contenu PartsSociales {
+         -- parts_cédées: 100 -- parts_totales: 100 }
+    -- cas: CessionTaxable
+    -- prix: 50 000 € -- charges: 0 € -- estimation: 73 000 € }
+  définition sous_abattement égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15|
+    -- droits: Parts contenu PartsSociales {
+         -- parts_cédées: 10 -- parts_totales: 100 }
+    -- cas: CessionTaxable
+    -- prix: 2 000 € -- charges: 0 € -- estimation: 0 € }
+  définition sauvegarde égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15|
+    -- droits: Parts contenu PartsSociales {
+         -- parts_cédées: 10 -- parts_totales: 100 }
+    -- cas: SauvegardeOuRedressement
+    -- prix: 200 000 € -- charges: 0 € -- estimation: 0 € }
+  assertion sarl.abattement = 13 800 € et sarl.assiette_taxable = 226 200 €
+  assertion sarl.taux = 0,03 et sarl.droit = 6 786 €
+  assertion estimée.assiette = 73 000 € et estimée.droit = 1 500 €
+  assertion sous_abattement.assiette_taxable = 0 €
+  assertion sous_abattement.droit = 0 € et sous_abattement.montant_perçu = 25 €
+  assertion non sauvegarde.droit_perçu et sauvegarde.montant_perçu = 0 €
+
+#[test]
+déclaration champ d'application TestPrépondéranceImmobilière:
+  résultat r contenu DroitDeCession
+  résultat groupe contenu DroitDeCession
+  résultat pension contenu DroitDeCession
+
+champ d'application TestPrépondéranceImmobilière:
+  définition r égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: PrépondéranceImmobilière
+    -- cas: CessionTaxable
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  # Les cas a à d du II ne visent que les 1° et 1° bis.
+  définition groupe égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: PrépondéranceImmobilière
+    -- cas: MêmeGroupe
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  définition pension égal à résultat de DroitDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: PrépondéranceImmobilière
+    -- cas: Pension
+    -- prix: 240 000 € -- charges: 0 € -- estimation: 0 € }
+  assertion r.taux = 0,05 et r.droit = 12 000 €
+  assertion groupe.droit_perçu et groupe.droit = 12 000 €
+  assertion non pension.droit_perçu et pension.montant_perçu = 0 €
+```
