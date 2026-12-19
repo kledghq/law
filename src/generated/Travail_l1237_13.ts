@@ -17,43 +17,67 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as travailR1234_2 from "./Travail_r1234_2.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 31, 12, 31, 17, ["Code du travail, article L1237-13"])
-const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 39, 12, 39, 20, ["Code du travail, article L1237-13"])
-const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 40, 12, 40, 24, ["Code du travail, article L1237-13"])
-const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 47, 12, 47, 34, ["Code du travail, article L1237-13"])
-const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 48, 12, 48, 31, ["Code du travail, article L1237-13"])
-const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 56, 27, 56, 37, ["Texte applicable", "Code du travail, article L1237-13"])
-const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 61, 22, 61, 47, ["Texte applicable", "Code du travail, article L1237-13"])
-const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 81, 5, 82, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 86, 38, 86, 43, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 87, 22, 87, 76, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 88, 42, 88, 47, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 90, 5, 90, 78, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 94, 5, 95, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 98, 52, 98, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 99, 22, 99, 46, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 101, 49, 101, 54, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 102, 22, 102, 48, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
-const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 110, 12, 110, 17, ["Tests", "Code du travail, article L1237-13"])
-const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 114, 5, 115, 52, ["Tests", "Code du travail, article L1237-13"])
-const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 116, 3, 116, 40, ["Tests", "Code du travail, article L1237-13"])
-const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 122, 12, 122, 13, ["Tests", "Code du travail, article L1237-13"])
-const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 125, 23, 129, 4, ["Tests", "Code du travail, article L1237-13"])
-const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 130, 3, 130, 23, ["Tests", "Code du travail, article L1237-13"])
-const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 131, 3, 131, 33, ["Tests", "Code du travail, article L1237-13"])
-const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 135, 12, 135, 13, ["Tests", "Code du travail, article L1237-13"])
-const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 138, 23, 142, 4, ["Tests", "Code du travail, article L1237-13"])
-const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 143, 3, 143, 27, ["Tests", "Code du travail, article L1237-13"])
-const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 144, 3, 144, 42, ["Tests", "Code du travail, article L1237-13"])
-const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 148, 12, 148, 13, ["Tests", "Code du travail, article L1237-13"])
-const $P29 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 153, 23, 157, 4, ["Tests", "Code du travail, article L1237-13"])
-const $P30 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 158, 3, 158, 52, ["Tests", "Code du travail, article L1237-13"])
-const $P31 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 159, 3, 159, 49, ["Tests", "Code du travail, article L1237-13"])
-const $P32 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 163, 12, 163, 13, ["Tests", "Code du travail, article L1237-13"])
-const $P33 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 166, 23, 170, 4, ["Tests", "Code du travail, article L1237-13"])
-const $P34 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 171, 3, 171, 52, ["Tests", "Code du travail, article L1237-13"])
-const $P35 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 172, 3, 172, 49, ["Tests", "Code du travail, article L1237-13"])
+const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 45, 12, 45, 17, ["Code du travail, article L1237-13"])
+const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 53, 12, 53, 20, ["Code du travail, article L1237-13"])
+const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 54, 12, 54, 24, ["Code du travail, article L1237-13"])
+const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 65, 12, 65, 22, ["Code du travail, article L1237-13"])
+const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 66, 12, 66, 20, ["Code du travail, article L1237-13"])
+const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 67, 12, 67, 20, ["Code du travail, article L1237-13"])
+const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 68, 12, 68, 24, ["Code du travail, article L1237-13"])
+const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 75, 12, 75, 34, ["Code du travail, article L1237-13"])
+const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 76, 12, 76, 31, ["Code du travail, article L1237-13"])
+const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 84, 27, 84, 37, ["Texte applicable", "Code du travail, article L1237-13"])
+const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 89, 22, 89, 47, ["Texte applicable", "Code du travail, article L1237-13"])
+const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 109, 5, 110, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 114, 38, 114, 43, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 115, 22, 115, 76, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 116, 42, 116, 47, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 118, 5, 118, 78, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 122, 5, 123, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 125, 5, 125, 10, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 125, 5, 125, 47, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 132, 5, 139, 19, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 140, 30, 140, 60, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 142, 5, 142, 54, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 146, 5, 147, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 150, 52, 150, 57, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 151, 22, 151, 46, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 153, 49, 153, 54, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 154, 22, 154, 48, ["Version à compter du 2008-06-27", "Code du travail, article L1237-13"])
+const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 162, 12, 162, 17, ["Tests", "Code du travail, article L1237-13"])
+const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 166, 5, 167, 52, ["Tests", "Code du travail, article L1237-13"])
+const $P29 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 168, 3, 168, 40, ["Tests", "Code du travail, article L1237-13"])
+const $P30 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 174, 12, 174, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P31 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 177, 23, 181, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P32 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 182, 3, 182, 23, ["Tests", "Code du travail, article L1237-13"])
+const $P33 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 183, 3, 183, 33, ["Tests", "Code du travail, article L1237-13"])
+const $P34 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 187, 12, 187, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P35 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 190, 23, 194, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P36 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 195, 3, 195, 27, ["Tests", "Code du travail, article L1237-13"])
+const $P37 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 196, 3, 196, 42, ["Tests", "Code du travail, article L1237-13"])
+const $P38 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 200, 12, 200, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P39 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 205, 23, 209, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P40 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 210, 3, 210, 52, ["Tests", "Code du travail, article L1237-13"])
+const $P41 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 211, 3, 211, 49, ["Tests", "Code du travail, article L1237-13"])
+const $P42 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 215, 12, 215, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P43 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 218, 23, 222, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P44 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 223, 3, 223, 52, ["Tests", "Code du travail, article L1237-13"])
+const $P45 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 224, 3, 224, 49, ["Tests", "Code du travail, article L1237-13"])
+const $P46 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 230, 12, 230, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P47 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 235, 23, 241, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P48 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 242, 3, 242, 25, ["Tests", "Code du travail, article L1237-13"])
+const $P49 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 243, 3, 243, 31, ["Tests", "Code du travail, article L1237-13"])
+const $P50 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 244, 3, 244, 27, ["Tests", "Code du travail, article L1237-13"])
+const $P51 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 245, 3, 245, 34, ["Tests", "Code du travail, article L1237-13"])
+const $P52 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 249, 12, 249, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P53 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 254, 23, 260, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P54 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 261, 3, 261, 37, ["Tests", "Code du travail, article L1237-13"])
+const $P55 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 262, 3, 262, 23, ["Tests", "Code du travail, article L1237-13"])
+const $P56 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 266, 12, 266, 13, ["Tests", "Code du travail, article L1237-13"])
+const $P57 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 269, 23, 275, 4, ["Tests", "Code du travail, article L1237-13"])
+const $P58 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_3/chapitre_7/section_3/article_l1237_13.catala_fr", 276, 3, 276, 29, ["Tests", "Code du travail, article L1237-13"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -68,6 +92,13 @@ export interface TexteApplicable {
 }
 
 export interface PlancherIndemnite {
+  readonly conforme: boolean;
+  readonly insuffisance: R.Money;
+}
+
+export interface PlancherSelonAnciennete {
+  readonly applicable: boolean;
+  readonly plancher: R.Money;
   readonly conforme: boolean;
   readonly insuffisance: R.Money;
 }
@@ -97,6 +128,18 @@ export interface TestDatesFinDeMois {
   readonly r: DatesRupture;
 }
 
+export interface TestPlancherMoinsDeHuitMois {
+  readonly r: PlancherSelonAnciennete;
+}
+
+export interface TestPlancherGrandeAnciennete {
+  readonly r: PlancherSelonAnciennete;
+}
+
+export interface TestPlancherAvantR12342 {
+  readonly r: PlancherSelonAnciennete;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -105,6 +148,14 @@ export interface PlancherIndemniteIn {
   readonly dateAppreciationIn: R.CDate;
   readonly indemniteConvenueIn: R.Money;
   readonly indemniteLegaleDeLicenciementIn: R.Money;
+}
+
+export interface PlancherSelonAncienneteIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly indemniteConvenueIn: R.Money;
+  readonly salaireDeReferenceIn: R.Money;
+  readonly anneesPleinesIn: R.Integer;
+  readonly moisCompletsIn: R.Integer;
 }
 
 export interface DatesRuptureIn {
@@ -128,7 +179,16 @@ export interface TestDatesIn {
 export interface TestDatesFinDeMoisIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35];
+export interface TestPlancherMoinsDeHuitMoisIn {
+}
+
+export interface TestPlancherGrandeAncienneteIn {
+}
+
+export interface TestPlancherAvantR12342In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -139,12 +199,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2008, 6, 27)) >= 0)) {
-    texte1 = R.present([R.inj("Travaill123713_2008_06_27", R.UNIT, 1), loc[6]] as const);
+    texte1 = R.present([R.inj("Travaill123713_2008_06_27", R.UNIT, 1), loc[10]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -181,9 +241,9 @@ export function plancherIndemnite(plancherIndemniteIn: PlancherIndemniteIn): Pla
   indemniteLegaleDeLicenciement = plancherIndemniteIn.indemniteLegaleDeLicenciementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[7]] as const);
+  texte = R.present([result1.texte, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[12]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -196,7 +256,7 @@ export function plancherIndemnite(plancherIndemniteIn: PlancherIndemniteIn): Pla
     conforme1 = true;
   }
   if (conforme1) {
-    conforme__1 = R.present([(indemniteConvenue >= indemniteLegaleDeLicenciement), loc[9]] as const);
+    conforme__1 = R.present([(indemniteConvenue >= indemniteLegaleDeLicenciement), loc[13]] as const);
   } else {
      conforme__1 = R.absent;
   }
@@ -208,7 +268,7 @@ export function plancherIndemnite(plancherIndemniteIn: PlancherIndemniteIn): Pla
     conforme = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -221,7 +281,7 @@ export function plancherIndemnite(plancherIndemniteIn: PlancherIndemniteIn): Pla
     insuffisance1 = true;
   }
   if (insuffisance1) {
-    insuffisance__1 = R.present([moneyFr.positif((indemniteLegaleDeLicenciement - indemniteConvenue)), loc[11]] as const);
+    insuffisance__1 = R.present([moneyFr.positif((indemniteLegaleDeLicenciement - indemniteConvenue)), loc[15]] as const);
   } else {
      insuffisance__1 = R.absent;
   }
@@ -233,6 +293,103 @@ export function plancherIndemnite(plancherIndemniteIn: PlancherIndemniteIn): Pla
     insuffisance = arg[0];
   }
   return { conforme: conforme, insuffisance: insuffisance };
+}
+
+export function plancherSelonAnciennete(plancherSelonAncienneteIn: PlancherSelonAncienneteIn): PlancherSelonAnciennete {
+  let dateAppreciation!: R.CDate;
+  let indemniteConvenue!: R.Money;
+  let salaireDeReference!: R.Money;
+  let anneesPleines!: R.Integer;
+  let moisComplets!: R.Integer;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable1__1!: boolean;
+  let result__1!: any;
+  let result1__1!: any;
+  let applicable11!: travailR1234_2.Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let plancher!: R.Money;
+  let plancher__1!: R.Money;
+  let plancher__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let conforme!: boolean;
+  let conforme__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let insuffisance!: R.Money;
+  let insuffisance__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = plancherSelonAncienneteIn.dateAppreciationIn;
+  indemniteConvenue = plancherSelonAncienneteIn.indemniteConvenueIn;
+  salaireDeReference = plancherSelonAncienneteIn.salaireDeReferenceIn;
+  anneesPleines = plancherSelonAncienneteIn.anneesPleinesIn;
+  moisComplets = plancherSelonAncienneteIn.moisCompletsIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[16]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Travaill123713_2008_06_27") {
+    result__1 = travailR1234_2.texteApplicable({ dateAppreciationIn: dateAppreciation });
+    result1__1 = { texte: result__1.texte };
+    applicable11 = result1__1.texte;
+    if (applicable11.tag === "AucunTexte") {
+      applicable1__1 = true;
+    }
+    else if (applicable11.tag === "Travailr12342_2017_09_27") {
+      applicable1__1 = false;
+    }
+    applicable__1 = (!applicable1__1);
+  }
+  applicable__2 = R.present([applicable__1, loc[18]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((!applicable)) {
+    plancher__1 = BigInt(0);
+  } else {
+     result__1 = travailR1234_2.indemniteMinimale({ dateAppreciationIn: dateAppreciation, salaireDeReferenceIn: salaireDeReference, anneesPleinesIn: anneesPleines, moisCompletsIn: moisComplets });
+     result1__1 = { anneesJusquADix: result__1.anneesJusquADix, anneesAuDelaDeDix: result__1.anneesAuDelaDeDix, moisDeSalaire: result__1.moisDeSalaire, indemnite: result__1.indemnite };
+     plancher__1 = result1__1.indemnite;
+  }
+  plancher__2 = R.present([plancher__1, loc[19]] as const);
+  if (plancher__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (plancher__2.tag === "Present") {
+    arg = plancher__2.value;
+    plancher = arg[0];
+  }
+  conforme__1 = R.present([(indemniteConvenue >= plancher), loc[20]] as const);
+  if (conforme__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (conforme__1.tag === "Present") {
+    arg = conforme__1.value;
+    conforme = arg[0];
+  }
+  insuffisance__1 = R.present([moneyFr.positif((plancher - indemniteConvenue)), loc[21]] as const);
+  if (insuffisance__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (insuffisance__1.tag === "Present") {
+    arg = insuffisance__1.value;
+    insuffisance = arg[0];
+  }
+  return { applicable: applicable, plancher: plancher, conforme: conforme, insuffisance: insuffisance };
 }
 
 export function datesRupture(datesRuptureIn: DatesRuptureIn): DatesRupture {
@@ -256,9 +413,9 @@ export function datesRupture(datesRuptureIn: DatesRuptureIn): DatesRupture {
   dateHomologation = datesRuptureIn.dateHomologationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[12]] as const);
+  texte = R.present([result1.texte, loc[22]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -271,19 +428,19 @@ export function datesRupture(datesRuptureIn: DatesRuptureIn): DatesRupture {
     finDelaiRetractation1 = true;
   }
   if (finDelaiRetractation1) {
-    finDelaiRetractation__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[14], dateSignature, R.duration(0, 0, 15)), loc[14]] as const);
+    finDelaiRetractation__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[24], dateSignature, R.duration(0, 0, 15)), loc[24]] as const);
   } else {
      finDelaiRetractation__1 = R.absent;
   }
   if (finDelaiRetractation__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[7]);
   }
   else if (finDelaiRetractation__1.tag === "Present") {
     arg = finDelaiRetractation__1.value;
     finDelaiRetractation = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -296,12 +453,12 @@ export function datesRupture(datesRuptureIn: DatesRuptureIn): DatesRupture {
     ruptureAuPlusTot1 = true;
   }
   if (ruptureAuPlusTot1) {
-    ruptureAuPlusTot__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[16], dateHomologation, R.duration(0, 0, 1)), loc[16]] as const);
+    ruptureAuPlusTot__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[26], dateHomologation, R.duration(0, 0, 1)), loc[26]] as const);
   } else {
      ruptureAuPlusTot__1 = R.absent;
   }
   if (ruptureAuPlusTot__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[8]);
   }
   else if (ruptureAuPlusTot__1.tag === "Present") {
     arg = ruptureAuPlusTot__1.value;
@@ -319,9 +476,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2008, 6, 26) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[18]] as const);
+  texte__1 = R.present([result1.texte, loc[28]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -335,7 +492,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[29]);
   }
   return { texte: texte };
 }
@@ -348,9 +505,9 @@ export function testPlancher(testPlancherIn: TestPlancherIn): TestPlancher {
   let arg!: readonly [PlancherIndemnite, R.SourcePosition];
   result = plancherIndemnite({ dateAppreciationIn: R.date(2026, 12, 12), indemniteConvenueIn: BigInt(375000), indemniteLegaleDeLicenciementIn: BigInt(375000) });
   result1 = { conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[21]] as const);
+  r__1 = R.present([result1, loc[31]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[30]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -358,11 +515,11 @@ export function testPlancher(testPlancherIn: TestPlancherIn): TestPlancher {
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[32]);
   }
   if ((!(r.insuffisance === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
 }
@@ -375,9 +532,9 @@ export function testSousPlancher(testSousPlancherIn: TestSousPlancherIn): TestSo
   let arg!: readonly [PlancherIndemnite, R.SourcePosition];
   result = plancherIndemnite({ dateAppreciationIn: R.date(2026, 12, 12), indemniteConvenueIn: BigInt(2500000000), indemniteLegaleDeLicenciementIn: BigInt(7500000000) });
   result1 = { conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[25]] as const);
+  r__1 = R.present([result1, loc[35]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -385,11 +542,11 @@ export function testSousPlancher(testSousPlancherIn: TestSousPlancherIn): TestSo
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(r.insuffisance === BigInt(5000000000)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[37]);
   }
   return { r: r };
 }
@@ -402,9 +559,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   let arg!: readonly [DatesRupture, R.SourcePosition];
   result = datesRupture({ dateAppreciationIn: R.date(2026, 6, 1), dateSignatureIn: R.date(2026, 6, 1), dateHomologationIn: R.date(2026, 6, 30) });
   result1 = { finDelaiRetractation: result.finDelaiRetractation, ruptureAuPlusTot: result.ruptureAuPlusTot };
-  r__1 = R.present([result1, loc[29]] as const);
+  r__1 = R.present([result1, loc[39]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[38]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -412,11 +569,11 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   if ((!(R.compareDate(r.finDelaiRetractation, R.date(2026, 6, 16)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(R.compareDate(r.ruptureAuPlusTot, R.date(2026, 7, 1)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[41]);
   }
   return { r: r };
 }
@@ -429,9 +586,9 @@ export function testDatesFinDeMois(testDatesFinDeMoisIn: TestDatesFinDeMoisIn): 
   let arg!: readonly [DatesRupture, R.SourcePosition];
   result = datesRupture({ dateAppreciationIn: R.date(2024, 2, 20), dateSignatureIn: R.date(2024, 2, 20), dateHomologationIn: R.date(2024, 2, 29) });
   result1 = { finDelaiRetractation: result.finDelaiRetractation, ruptureAuPlusTot: result.ruptureAuPlusTot };
-  r__1 = R.present([result1, loc[33]] as const);
+  r__1 = R.present([result1, loc[43]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[42]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -439,11 +596,96 @@ export function testDatesFinDeMois(testDatesFinDeMoisIn: TestDatesFinDeMoisIn): 
   }
   if ((!(R.compareDate(r.finDelaiRetractation, R.date(2024, 3, 6)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(R.compareDate(r.ruptureAuPlusTot, R.date(2024, 3, 1)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[45]);
+  }
+  return { r: r };
+}
+
+export function testPlancherMoinsDeHuitMois(testPlancherMoinsDeHuitMoisIn: TestPlancherMoinsDeHuitMoisIn): TestPlancherMoinsDeHuitMois {
+  let r!: PlancherSelonAnciennete;
+  let result!: PlancherSelonAnciennete;
+  let result1!: PlancherSelonAnciennete;
+  let r__1!: R.Option<readonly [PlancherSelonAnciennete, R.SourcePosition]>;
+  let arg!: readonly [PlancherSelonAnciennete, R.SourcePosition];
+  result = plancherSelonAnciennete({ dateAppreciationIn: R.date(2026, 12, 19), indemniteConvenueIn: BigInt(20000), salaireDeReferenceIn: BigInt(240000), anneesPleinesIn: BigInt(0), moisCompletsIn: BigInt(5) });
+  result1 = { applicable: result.applicable, plancher: result.plancher, conforme: result.conforme, insuffisance: result.insuffisance };
+  r__1 = R.present([result1, loc[47]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.applicable)) {
+    r;
+    R.error("AssertionFailed", loc[48]);
+  }
+  if ((!(r.plancher === BigInt(25000)))) {
+    r;
+    R.error("AssertionFailed", loc[49]);
+  }
+  if ((!(!r.conforme))) {
+    r;
+    R.error("AssertionFailed", loc[50]);
+  }
+  if ((!(r.insuffisance === BigInt(5000)))) {
+    r;
+    R.error("AssertionFailed", loc[51]);
+  }
+  return { r: r };
+}
+
+export function testPlancherGrandeAnciennete(testPlancherGrandeAncienneteIn: TestPlancherGrandeAncienneteIn): TestPlancherGrandeAnciennete {
+  let r!: PlancherSelonAnciennete;
+  let result!: PlancherSelonAnciennete;
+  let result1!: PlancherSelonAnciennete;
+  let r__1!: R.Option<readonly [PlancherSelonAnciennete, R.SourcePosition]>;
+  let arg!: readonly [PlancherSelonAnciennete, R.SourcePosition];
+  result = plancherSelonAnciennete({ dateAppreciationIn: R.date(2026, 12, 19), indemniteConvenueIn: BigInt(950000000), salaireDeReferenceIn: BigInt(300000000), anneesPleinesIn: BigInt(12), moisCompletsIn: BigInt(0) });
+  result1 = { applicable: result.applicable, plancher: result.plancher, conforme: result.conforme, insuffisance: result.insuffisance };
+  r__1 = R.present([result1, loc[53]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.plancher === BigInt(950000000)))) {
+    r;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!r.conforme)) {
+    r;
+    R.error("AssertionFailed", loc[55]);
+  }
+  return { r: r };
+}
+
+export function testPlancherAvantR12342(testPlancherAvantR12342In: TestPlancherAvantR12342In): TestPlancherAvantR12342 {
+  let r!: PlancherSelonAnciennete;
+  let result!: PlancherSelonAnciennete;
+  let result1!: PlancherSelonAnciennete;
+  let r__1!: R.Option<readonly [PlancherSelonAnciennete, R.SourcePosition]>;
+  let arg!: readonly [PlancherSelonAnciennete, R.SourcePosition];
+  result = plancherSelonAnciennete({ dateAppreciationIn: R.date(2017, 9, 26), indemniteConvenueIn: BigInt(0), salaireDeReferenceIn: BigInt(240000), anneesPleinesIn: BigInt(1), moisCompletsIn: BigInt(0) });
+  result1 = { applicable: result.applicable, plancher: result.plancher, conforme: result.conforme, insuffisance: result.insuffisance };
+  r__1 = R.present([result1, loc[57]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.applicable))) {
+    r;
+    R.error("AssertionFailed", loc[58]);
   }
   return { r: r };
 }
@@ -454,9 +696,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[17], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[27], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[17], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -497,11 +739,11 @@ export const __tests: Record<string, () => unknown> = {
     testDates1 = testDates({  });
     if ((!(R.compareDate(testDates1.r.finDelaiRetractation, R.date(2026, 6, 16)) === 0))) {
       testDates1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_délai_rétractation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for fin_délai_rétractation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDates1.r.ruptureAuPlusTot, R.date(2026, 7, 1)) === 0))) {
       testDates1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rupture_au_plus_tôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rupture_au_plus_tôt: inconsistency between interpreter and runtime detected");
     }
     testDatesTest = testDates1;
     return testDatesTest;
@@ -512,14 +754,83 @@ export const __tests: Record<string, () => unknown> = {
     testDatesFinDeMois1 = testDatesFinDeMois({  });
     if ((!(R.compareDate(testDatesFinDeMois1.r.finDelaiRetractation, R.date(2024, 3, 6)) === 0))) {
       testDatesFinDeMois1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_délai_rétractation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for fin_délai_rétractation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDatesFinDeMois1.r.ruptureAuPlusTot, R.date(2024, 3, 1)) === 0))) {
       testDatesFinDeMois1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rupture_au_plus_tôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rupture_au_plus_tôt: inconsistency between interpreter and runtime detected");
     }
     testDatesFinDeMoisTest = testDatesFinDeMois1;
     return testDatesFinDeMoisTest;
+  },
+  "TestPlancherMoinsDeHuitMois": () => {
+    let testPlancherMoinsDeHuitMois1!: TestPlancherMoinsDeHuitMois;
+    let testPlancherMoinsDeHuitMoisTest!: TestPlancherMoinsDeHuitMois;
+    testPlancherMoinsDeHuitMois1 = testPlancherMoinsDeHuitMois({  });
+    if ((!(testPlancherMoinsDeHuitMois1.r.applicable === true))) {
+      testPlancherMoinsDeHuitMois1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherMoinsDeHuitMois1.r.plancher === BigInt(25000)))) {
+      testPlancherMoinsDeHuitMois1;
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherMoinsDeHuitMois1.r.conforme === false))) {
+      testPlancherMoinsDeHuitMois1;
+      R.error("AssertionFailed", loc[5], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherMoinsDeHuitMois1.r.insuffisance === BigInt(5000)))) {
+      testPlancherMoinsDeHuitMois1;
+      R.error("AssertionFailed", loc[6], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    testPlancherMoinsDeHuitMoisTest = testPlancherMoinsDeHuitMois1;
+    return testPlancherMoinsDeHuitMoisTest;
+  },
+  "TestPlancherGrandeAncienneté": () => {
+    let testPlancherGrandeAnciennete1!: TestPlancherGrandeAnciennete;
+    let testPlancherGrandeAncienneteTest!: TestPlancherGrandeAnciennete;
+    testPlancherGrandeAnciennete1 = testPlancherGrandeAnciennete({  });
+    if ((!(testPlancherGrandeAnciennete1.r.applicable === true))) {
+      testPlancherGrandeAnciennete1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherGrandeAnciennete1.r.plancher === BigInt(950000000)))) {
+      testPlancherGrandeAnciennete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherGrandeAnciennete1.r.conforme === true))) {
+      testPlancherGrandeAnciennete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherGrandeAnciennete1.r.insuffisance === BigInt(0)))) {
+      testPlancherGrandeAnciennete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    testPlancherGrandeAncienneteTest = testPlancherGrandeAnciennete1;
+    return testPlancherGrandeAncienneteTest;
+  },
+  "TestPlancherAvantR12342": () => {
+    let testPlancherAvantR123421!: TestPlancherAvantR12342;
+    let testPlancherAvantR12342Test!: TestPlancherAvantR12342;
+    testPlancherAvantR123421 = testPlancherAvantR12342({  });
+    if ((!(testPlancherAvantR123421.r.applicable === false))) {
+      testPlancherAvantR123421;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherAvantR123421.r.plancher === BigInt(0)))) {
+      testPlancherAvantR123421;
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherAvantR123421.r.conforme === true))) {
+      testPlancherAvantR123421;
+      R.error("AssertionFailed", loc[5], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherAvantR123421.r.insuffisance === BigInt(0)))) {
+      testPlancherAvantR123421;
+      R.error("AssertionFailed", loc[6], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    testPlancherAvantR12342Test = testPlancherAvantR123421;
+    return testPlancherAvantR12342Test;
   },
 }
 
