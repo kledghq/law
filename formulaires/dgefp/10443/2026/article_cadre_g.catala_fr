@@ -1,0 +1,62 @@
+> Module Bpf_2026_cadre_g
+
+## Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation
+
+_Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 2; notice-50199_17.pdf, page 3._
+
+**What this part computes.** Le champ CadreG rend la ligne (5) : le nombre de
+stagiaires et d'apprentis et le nombre total d'heures qu'ils ont suivies dans
+les formations confiées à l'organisme par un autre organisme de formation
+(sous-traitance, prestation de service, honoraires), qui correspondent aux
+produits de la ligne 10 du cadre C. Lecture retenue : les heures sont
+arrondies au nombre entier le plus proche, comme au cadre E.
+
+```catala-metadata
+déclaration structure Ligne:
+  donnée stagiaires contenu entier
+  # Nombre d'heures, arrondi par le champ au nombre entier le plus proche.
+  donnée heures contenu décimal
+
+déclaration champ d'application CadreG:
+  entrée formations_confiées contenu Ligne
+  résultat ligne_5 contenu Ligne
+```
+
+### Formulaire
+
+G. BILAN PÉDAGOGIQUE : STAGIAIRES DONT LA FORMATION A ÉTÉ CONFIÉE A | Nombre de stagiaires | Nombre total d’heures de formation
+
+VOTRE ORGANISME PAR UN AUTRE ORGANISME DE FORMATION | et d’apprentis | suivies par les stagiaires et les apprentis
+
+Formations confiées à votre organisme par un autre organisme de formation : .............................. (5) | └───────────┘ | └────────────────┘
+
+### Notice
+
+**Cadre G. (page 2) – Stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation**
+
+Ce cadre doit permettre d’identifier les données relatives au nombre de
+stagiaires et au nombre d’heures suivies par l’ensemble des stagiaires lorsque
+vous êtes intervenus en application d’un contrat de prestation de service,
+d’un contrat de sous-traitance ou sur honoraires pour le compte d’un autre
+organisme de formation. Ces données correspondent aux actions pour lesquelles
+vous avez indiqué des produits ligne 10 du cadre C.
+
+```catala
+champ d'application CadreG:
+  définition ligne_5 égal à Ligne {
+    -- stagiaires: formations_confiées.stagiaires
+    -- heures: arrondi de formations_confiées.heures }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCadreG:
+  résultat r contenu CadreG
+
+champ d'application TestCadreG:
+  définition r égal à résultat de CadreG avec {
+    -- formations_confiées: Ligne { -- stagiaires: 12 -- heures: 84,5 } }
+  assertion r.ligne_5.stagiaires = 12 et r.ligne_5.heures = 85,0
+```

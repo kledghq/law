@@ -1,0 +1,104 @@
+> Module Bpf_2026_cadre_e
+
+## Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation
+
+_Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 2; notice-50199_17.pdf, page 2._
+
+**What this part computes.** Le champ CadreE rend les deux lignes du cadre :
+le nombre de personnes de l'organisme et de personnes extérieures (contrats
+de sous-traitance, de prestation de service ou honoraires) dispensant des
+heures de formation, et le nombre d'heures qu'elles ont dispensées, arrondi
+au nombre entier le plus proche (notice). Le classement de chaque formateur
+sur l'une ou l'autre ligne (salarié, mis à disposition, bénévole, dirigeant
+indépendant ; sous-traitant) reste au déclarant.
+
+```catala-metadata
+déclaration structure Personnes:
+  donnée personnes contenu entier
+  donnée heures contenu décimal
+
+déclaration champ d'application CadreE:
+  entrée de_l_organisme contenu Personnes
+  entrée extérieures contenu Personnes
+  résultat ligne_organisme contenu Personnes
+  résultat ligne_extérieures contenu Personnes
+```
+
+### Formulaire
+
+E. PERSONNES DISPENSANT DES HEURES DE FORMATION | Nombre | Nombre d’heures de
+
+formation dispensées
+
+Personnes de votre organisme dispensant des heures de formation
+
+└───────┘ | └─────────────┘
+
+Personnes extérieures à votre organisme dispensant des heures de formation dans le cadre de contrats de sous-traitance
+
+└───────┘ | └─────────────┘
+
+### Notice
+
+**Cadre E (page 2) – Personnes dispensant des heures de formation**
+
+Ce cadre vise à identifier les personnes qui interviennent pour le prestataire
+de formation. Il convient d’indiquer le nombre de formateurs et le nombre
+d’heures durant lesquelles ils ont dispensé des actions. Pour les heures de
+formation, arrondir au nombre entier le plus proche.
+
+Pour les personnes de votre organisme, il convient de comptabiliser sur la
+première ligne :
+
+- vos formateurs salariés employés en contrats de travail à durée indéterminée
+(y compris en contrat de travail à durée indéterminée intermittent), en
+contrat de travail à durée déterminée ; avec le cas échéant la qualification
+de formateur occasionnel.
+
+Un formateur occasionnel salarié est un formateur dont l’activité est
+inférieure à 30 jours par an et comporte un lien de dépendance économique : le
+lieu, la date, la composition du public sont fixés par l’organisme formateur
+(lettre circulaire ACOSS n°88-18 du 12 février 1988).
+
+- les formateurs salariés d’une autre entreprise mis à votre disposition dans
+un but non lucratif pour dispenser des heures de formation. Cette mise à
+disposition doit respecter les articles L 8241-2 et suivants du Code du
+travail régissant les opérations de prêt de main-d’œuvre à but non lucratif.
+
+- vos formateurs bénévoles ne percevant aucune rémunération.
+
+- vous-même si vous êtes travailleur indépendant immatriculé à l'URSSAF et
+exercez à titre exclusif ou principal une activité de formation en toute
+indépendance sans lien de subordination avec vos clients.
+
+Pour les personnes extérieures à votre organisme, il convient de comptabiliser
+sur la seconde ligne les formateurs qui interviennent pour votre compte dans
+le cadre de contrat de prestation de service, de contrat de sous-traitance ou
+sur honoraires.
+
+```catala
+champ d'application CadreE:
+  # « Pour les heures de formation, arrondir au nombre entier le plus
+  # proche. »
+  définition ligne_organisme égal à Personnes {
+    -- personnes: de_l_organisme.personnes
+    -- heures: arrondi de de_l_organisme.heures }
+  définition ligne_extérieures égal à Personnes {
+    -- personnes: extérieures.personnes
+    -- heures: arrondi de extérieures.heures }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCadreE:
+  résultat r contenu CadreE
+
+champ d'application TestCadreE:
+  définition r égal à résultat de CadreE avec {
+    -- de_l_organisme: Personnes { -- personnes: 3 -- heures: 1200,5 }
+    -- extérieures: Personnes { -- personnes: 2 -- heures: 40,4 } }
+  assertion r.ligne_organisme.personnes = 3 et r.ligne_organisme.heures = 1201,0
+  assertion r.ligne_extérieures.personnes = 2 et r.ligne_extérieures.heures = 40,0
+```

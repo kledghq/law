@@ -6,10 +6,14 @@
  */
 
 import { cents, money, type LawSource } from './common.js'
+import * as R from '@kledg/catala-runtime'
 import * as Ca3CadreB from '../generated/Ca3_2026_cadre_b.js'
 import * as Ca3CadreB_2025 from '../generated/Ca3_2025_cadre_b.js'
 import * as BpfC from '../generated/Bpf_2026_cadre_c.js'
 import * as BpfD from '../generated/Bpf_2026_cadre_d.js'
+import * as BpfE from '../generated/Bpf_2026_cadre_e.js'
+import * as BpfF from '../generated/Bpf_2026_cadre_f.js'
+import * as BpfG from '../generated/Bpf_2026_cadre_g.js'
 import * as T2052Works from '../generated/F2050_2026_2052.js'
 
 /** No form of that millésime is held. */
@@ -234,6 +238,110 @@ export function trainingReportFrameD(input: { millesime: number; trainingCharges
     honorairesDeFormation6226In: money(input.trainingFees6226Cents, 'trainingFees6226Cents'),
   })
   return { available: true, millesime: 2026, sources: BPF_SOURCES, totalCharges: cents(r.totalDesCharges) / 100, trainerSalaries: cents(r.dontSalairesDesFormateurs) / 100, purchasesAndFees: cents(r.dontAchatsEtHonoraires) / 100 }
+}
+
+/** A line of the BPF frames E to G: a number of people (trainers, trainees or apprentices) and of hours. */
+export interface TrainingReportLine { people: number; hours: number }
+
+const whole = (n: number, name: string): bigint => {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
+  return BigInt(n)
+}
+const hoursOf = (h: number, name: string): R.Decimal => {
+  if (!Number.isFinite(h) || h < 0) throw new RangeError(`${name} must be a number of hours, zero or more, got ${h}`)
+  return R.Decimal.of(String(h))
+}
+const decimalNumber = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+const lineIn = (l: TrainingReportLine | undefined, name: string) => ({ stagiaires: whole(l?.people ?? 0, `${name}.people`), heures: hoursOf(l?.hours ?? 0, `${name}.hours`) })
+const lineOut = (l: { stagiaires: bigint; heures: R.Decimal }): TrainingReportLine => ({ people: Number(l.stagiaires), hours: decimalNumber(l.heures) })
+
+/**
+ * BPF (cerfa 10443, millésime 2026) cadre E: the people of the body and the
+ * outside people (subcontracting, service contracts, fees) who gave training
+ * hours, with the hours rounded to the nearest whole number (notice). Which
+ * line each trainer goes on stays with the declarant.
+ */
+export function trainingReportFrameE(input: { millesime: number; ownTrainers: TrainingReportLine; outsideTrainers: TrainingReportLine }): ForMillesime<{ ownTrainers: TrainingReportLine; outsideTrainers: TrainingReportLine }> {
+  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
+  const p = (l: TrainingReportLine, name: string) => ({ personnes: whole(l.people, `${name}.people`), heures: hoursOf(l.hours, `${name}.hours`) })
+  const r = BpfE.cadreE({ deLOrganismeIn: p(input.ownTrainers, 'ownTrainers'), exterieuresIn: p(input.outsideTrainers, 'outsideTrainers') })
+  const o = (l: { personnes: bigint; heures: R.Decimal }): TrainingReportLine => ({ people: Number(l.personnes), hours: decimalNumber(l.heures) })
+  return { available: true, millesime: 2026, sources: BPF_SOURCES, ownTrainers: o(r.ligneOrganisme), outsideTrainers: o(r.ligneExterieures) }
+}
+
+export interface TrainingReportFrameFInput {
+  millesime: number
+  /** F-1: a private employees (apprentices excluded), b apprentices, c job seekers, d individuals at their own cost, e others. */
+  f1: { privateEmployees?: TrainingReportLine; apprentices?: TrainingReportLine; jobSeekers?: TrainingReportLine; individuals?: TrainingReportLine; others?: TrainingReportLine }
+  /** F-2, line (2): actions the body entrusted to another body. */
+  subcontracted?: TrainingReportLine
+  /** F-3: a RNCP and its « dont » lines by level, b specific register (RS), c CQP not registered, d other training, e skills assessments, f VAE. */
+  f3: {
+    rncp?: TrainingReportLine
+    rncpLevels6To8?: TrainingReportLine; rncpLevel5?: TrainingReportLine; rncpLevel4?: TrainingReportLine; rncpLevel3?: TrainingReportLine; rncpLevel2?: TrainingReportLine; rncpCqpWithoutLevel?: TrainingReportLine
+    specificRegister?: TrainingReportLine; unregisteredCqp?: TrainingReportLine; otherTraining?: TrainingReportLine; skillsAssessments?: TrainingReportLine; vae?: TrainingReportLine
+  }
+  /** F-4: one entry per speciality code of the annex of the notice. */
+  specialities: (TrainingReportLine & { code: number })[]
+}
+
+export interface TrainingReportFrameF {
+  /** Lines a to e of F-1, hours rounded. */
+  f1: TrainingReportLine[]
+  total1: TrainingReportLine
+  line2: TrainingReportLine
+  /** Line a, its six « dont » lines (levels 6 to 8, 5, 4, 3, 2, CQP without level), then b to f. */
+  f3: TrainingReportLine[]
+  total3: TrainingReportLine
+  /** The five main specialities: most hours, then most trainees, then the smaller code (reading kept). */
+  mainSpecialities: (TrainingReportLine & { code: number })[]
+  otherSpecialities: TrainingReportLine
+  total4: TrainingReportLine
+  /** Totals (1), (3) and (4) are equal, as the notice requires. */
+  totalsEqual: boolean
+  /** The « dont » lines do not exceed line a. */
+  levelsWithinRncp: boolean
+}
+
+/**
+ * BPF (cerfa 10443, millésime 2026) cadre F: F-1 trainees and apprentices by
+ * type and total (1), F-2 line (2), F-3 general objective and total (3), F-4
+ * the five main specialities, « Autres spécialités » and total (4); whether
+ * the totals agree. Hours rounded to the nearest whole number, line by line.
+ * Actions entrusted to the body by another go to cadre G.
+ */
+export function trainingReportFrameF(input: TrainingReportFrameFInput): ForMillesime<TrainingReportFrameF> {
+  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
+  const { f1, f3 } = input
+  const r = BpfF.cadreF({
+    salariesDEmployeursPrivesIn: lineIn(f1.privateEmployees, 'f1.privateEmployees'), apprentisIn: lineIn(f1.apprentices, 'f1.apprentices'),
+    personnesEnRechercheDEmploiIn: lineIn(f1.jobSeekers, 'f1.jobSeekers'), particuliersALeursFraisIn: lineIn(f1.individuals, 'f1.individuals'), autresStagiairesIn: lineIn(f1.others, 'f1.others'),
+    activiteSousTraiteeIn: lineIn(input.subcontracted, 'subcontracted'),
+    rncpIn: lineIn(f3.rncp, 'f3.rncp'), dontNiveau6A8In: lineIn(f3.rncpLevels6To8, 'f3.rncpLevels6To8'), dontNiveau5In: lineIn(f3.rncpLevel5, 'f3.rncpLevel5'),
+    dontNiveau4In: lineIn(f3.rncpLevel4, 'f3.rncpLevel4'), dontNiveau3In: lineIn(f3.rncpLevel3, 'f3.rncpLevel3'), dontNiveau2In: lineIn(f3.rncpLevel2, 'f3.rncpLevel2'),
+    dontCqpSansNiveauIn: lineIn(f3.rncpCqpWithoutLevel, 'f3.rncpCqpWithoutLevel'), repertoireSpecifiqueIn: lineIn(f3.specificRegister, 'f3.specificRegister'),
+    cqpNonEnregistreIn: lineIn(f3.unregisteredCqp, 'f3.unregisteredCqp'), autresFormationsIn: lineIn(f3.otherTraining, 'f3.otherTraining'),
+    bilansDeCompetencesIn: lineIn(f3.skillsAssessments, 'f3.skillsAssessments'), validationDesAcquisIn: lineIn(f3.vae, 'f3.vae'),
+    specialitesIn: input.specialities.map((s, i) => ({ code: whole(s.code, `specialities[${i}].code`), ...lineIn(s, `specialities[${i}]`) })),
+  })
+  return {
+    available: true, millesime: 2026, sources: BPF_SOURCES,
+    f1: r.f1.map(lineOut), total1: lineOut(r.total1), line2: lineOut(r.ligne2), f3: r.f3.map(lineOut), total3: lineOut(r.total3),
+    mainSpecialities: r.principalesSpecialites.map((s) => ({ code: Number(s.code), ...lineOut(s) })), otherSpecialities: lineOut(r.autresSpecialites), total4: lineOut(r.total4),
+    totalsEqual: r.totauxEgaux, levelsWithinRncp: r.dontInclusDansA,
+  }
+}
+
+/**
+ * BPF (cerfa 10443, millésime 2026) cadre G, line (5): the trainees and the
+ * hours of the training entrusted to the body by another training body; they
+ * match the products of line 10 of cadre C. Hours rounded to the nearest
+ * whole number (reading kept, as in cadre E).
+ */
+export function trainingReportFrameG(input: { millesime: number; entrusted: TrainingReportLine }): ForMillesime<{ line5: TrainingReportLine }> {
+  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
+  const r = BpfG.cadreG({ formationsConfieesIn: lineIn(input.entrusted, 'entrusted') })
+  return { available: true, millesime: 2026, sources: BPF_SOURCES, line5: lineOut(r.ligne5) }
 }
 
 /**
