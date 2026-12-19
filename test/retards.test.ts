@@ -256,3 +256,40 @@ describe('approval of the accounts (accountsApprovalDeadline, planned shape)', (
     expect(r.approvalBy).toBe('2026-09-30')
   })
 })
+
+describe('CFE late payment (CGI 1731 B) and local réclamation deadline (LPF R*196-2)', () => {
+  it('surcharges the roll sums unpaid after 45 days', () => {
+    const base = { asOf: '2026-12-16', tax: 'cfe' as const, dueDate: '2026-12-15', unpaidCents: 2_500_000_000, rollCollectionDate: '2026-10-31' }
+    const late = applied(latePaymentSurcharge(base))
+    expect(late.lastDayWithoutSurcharge).toBe('2026-12-15')
+    expect(late.ratePercent).toBe(5)
+    expect(late.surchargeCents).toBe(125_000_000)
+    expect(late.sources[0].label).toBe('CGI, art. 1731 B')
+    expect(applied(latePaymentSurcharge({ ...base, paidOn: '2026-12-15' })).surchargeCents).toBe(0)
+    expect(applied(latePaymentSurcharge({ ...base, alreadySurchargedAsInstalment: true })).surchargeCents).toBe(0)
+  })
+
+  it('surcharges an instalment unpaid on the 15th of the next month and a waived one short by a tenth', () => {
+    const inst = applied(latePaymentSurcharge({ asOf: '2026-06-16', tax: 'cfe', dueDate: '2026-06-15', unpaidCents: 100_000, instalment: { dueSince: '2026-05-31' } }))
+    expect(inst.lastDayWithoutSurcharge).toBe('2026-06-15')
+    expect(inst.surchargeCents).toBe(5_000)
+    const waived = { asOf: '2026-12-16', tax: 'cfe' as const, dueDate: '2026-06-15', unpaidCents: 200_000 }
+    expect(applied(latePaymentSurcharge({ ...waived, instalment: { waived: true, paymentsShortByMoreThanTenth: true } })).surchargeCents).toBe(10_000)
+    expect(applied(latePaymentSurcharge({ ...waived, instalment: { waived: true, paymentsShortByMoreThanTenth: true, lawAfterReductionNotice: true } })).surchargeCents).toBe(0)
+  })
+
+  it('holds no CFE rule without a roll or an instalment, nor before 2011', () => {
+    expect(latePaymentSurcharge({ asOf: '2026-12-16', tax: 'cfe', dueDate: '2026-12-15', unpaidCents: 1 }).applicable).toBe(false)
+    expect(latePaymentSurcharge({ asOf: '2010-12-16', tax: 'cfe', dueDate: '2010-12-15', unpaidCents: 1, rollCollectionDate: '2010-10-31' }).applicable).toBe(false)
+  })
+
+  it('gives 31 December of the year after for a local direct tax', () => {
+    const r = applied(claimDeadline({ asOf: '2026-12-19', kind: 'assessment', eventDate: '2025-10-31', localDirectTax: true }))
+    expect(r.lastDay).toBe('2026-12-31')
+    expect(r.sources[0].label).toBe('LPF, art. R*196-2')
+    expect(applied(claimDeadline({ asOf: '2026-07-29', kind: 'new-notice', eventDate: '2026-01-15', localDirectTax: true })).lastDay).toBe('2027-12-31')
+    expect(applied(claimDeadline({ asOf: '2026-07-30', kind: 'new-notice', eventDate: '2026-01-15', localDirectTax: true })).lastDay).toBeNull()
+    expect(applied(claimDeadline({ asOf: '2026-12-19', kind: 'withholding', eventDate: '2025-01-15', localDirectTax: true })).lastDay).toBeNull()
+    expect(claimDeadline({ asOf: '2013-07-20', kind: 'assessment', eventDate: '2012-10-31', localDirectTax: true }).applicable).toBe(false)
+  })
+})

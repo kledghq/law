@@ -1,0 +1,91 @@
+> Module Ccom_r232_6
+
+## Code de commerce, article R232-6
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux. ; Section 1 : Des documents comptables._
+
+**Communication des documents de gestion prévisionnelle.** Le champ
+Communication donne le dernier jour pour communiquer les documents et
+rapports des articles R. 232-3 et R. 232-4 au commissaire aux comptes, au
+comité d'entreprise (comité social et économique) et au conseil de
+surveillance : dans les huit jours de leur établissement. Une rédaction
+depuis le 27 mars 2007.
+
+Lecture retenue : la date d'appréciation est la date d'établissement ; « dans
+les huit jours » donne le huitième jour qui suit ; le report d'un jour non
+ouvré n'est pas fait.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2326_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Communication:
+  # Date d'établissement des documents.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr2326_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006263956
+
+Dans les huit jours de leur établissement, les documents et rapports
+mentionnés aux articles R. 232-3 et R. 232-4 sont communiqués au commissaire
+aux comptes, au comité d'entreprise et au conseil de surveillance.
+
+```catala
+champ d'application Communication:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Dans les huit jours de leur établissement »
+  définition dernier_jour égal à date_appréciation + 8 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCommunication:
+  résultat avril contenu Communication
+  résultat avant contenu Communication
+
+champ d'application TestCommunication:
+  définition avril égal à résultat de Communication avec {
+    -- date_appréciation: |2026-04-30| }
+  définition avant égal à résultat de Communication avec {
+    -- date_appréciation: |2007-03-26| }
+  assertion avril.dernier_jour = |2026-05-08|
+  assertion non avant.applicable
+```

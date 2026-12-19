@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../README.md)
 
-607 articles, 24 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+607 articles, 25 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -13,6 +13,6 @@
 - [Chapitre IV : Dispositions générales applicables aux sociétés par actions.](chapitre_4/README.md): 3 articles, 1 in Catala
 - [Chapitre V : Des sociétés anonymes.](chapitre_5/README.md): 247 articles, 10 in Catala
 - [Chapitre VI : Des sociétés en commandite par actions.](chapitre_6/README.md): 18 articles
-- [Chapitre VII : Des sociétés par actions simplifiées.](chapitre_7/README.md): 23 articles, 5 in Catala
+- [Chapitre VII : Des sociétés par actions simplifiées.](chapitre_7/README.md): 23 articles, 6 in Catala
 - [Chapitre VIII : Des valeurs mobilières émises par les sociétés par actions.](chapitre_8/README.md): 138 articles
 - [Chapitre IX : De la société européenne](chapitre_9/README.md): 15 articles

@@ -1,0 +1,164 @@
+> Module Ccom_r232_3
+
+## Code de commerce, article R232-3
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux. ; Section 1 : Des documents comptables._
+
+**Délais des documents de gestion prévisionnelle.** Le champ Délais donne,
+pour un exercice, le dernier jour pour établir chaque document : la situation
+de l'actif réalisable et disponible et du passif exigible de chaque semestre,
+dans les quatre mois qui suivent la clôture du semestre (1°) ; le tableau de
+financement, avec les comptes annuels, dans les quatre mois qui suivent la
+clôture de l'exercice (2°, a) ; le plan de financement et le compte de
+résultat prévisionnels, au plus tard à l'expiration du quatrième mois qui suit
+l'ouverture de l'exercice (2°, b et c) ; la révision du compte de résultat
+prévisionnel, dans les quatre mois qui suivent l'ouverture du second semestre.
+Une rédaction depuis le 27 mars 2007.
+
+Lectures retenues : la date d'appréciation est l'ouverture de l'exercice, sa
+clôture une entrée ; le premier semestre court six mois depuis l'ouverture,
+le second jusqu'à la clôture ; « dans les quatre mois qui suivent » un jour
+compte quatre mois depuis le lendemain, et « l'expiration du quatrième mois
+qui suit l'ouverture » quatre mois depuis l'ouverture : une clôture au
+31 décembre donne le 30 avril, une clôture de semestre au 30 juin et une
+ouverture du second semestre au 1er juillet donnent le 31 octobre ; un mois
+plus court arrondit au dernier jour du mois. Le report d'un jour non ouvré
+n'est pas fait.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2323_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Délais:
+  # Date d'ouverture de l'exercice.
+  entrée date_appréciation contenu date
+  # Date de clôture de l'exercice.
+  entrée clôture_de_l_exercice contenu date
+  interne texte contenu Texte
+  interne quatre_mois_après contenu date dépend de point contenu date
+  interne fin_du_premier_semestre contenu date
+  résultat applicable contenu booléen
+  résultat situation_premier_semestre contenu date
+  résultat situation_second_semestre contenu date
+  résultat tableau_de_financement contenu date
+  résultat plan_de_financement_prévisionnel contenu date
+  résultat compte_de_résultat_prévisionnel contenu date
+  résultat révision_du_compte_de_résultat_prévisionnel contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr2323_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006263835
+
+Le conseil d'administration, le directoire ou les gérants des sociétés
+mentionnées à l'article R. 232-2, selon le cas, établissent :
+
+1° Semestriellement, dans les quatre mois qui suivent la clôture de chacun des
+semestres de l'exercice, la situation de l'actif réalisable et disponible,
+valeurs d'exploitation exclues, et du passif exigible ;
+
+2° Annuellement :
+
+a) Le tableau de financement en même temps que les comptes annuels dans les
+quatre mois qui suivent la clôture de l'exercice écoulé ;
+
+b) Le plan de financement prévisionnel ;
+
+c) Le compte de résultat prévisionnel.
+
+Le plan de financement et le compte de résultat prévisionnels sont établis au
+plus tard à l'expiration du quatrième mois qui suit l'ouverture de l'exercice
+en cours ; le compte de résultat prévisionnel est, en outre, révisé dans les
+quatre mois qui suivent l'ouverture du second semestre de l'exercice.
+
+```catala
+champ d'application Délais:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Quatre mois comptés depuis le jour dit : le jour qui précède le même
+  # quantième, quatre mois plus tard.
+  définition quatre_mois_après de point égal à
+    Date.ajout_arrondi_inférieur de point, 4 mois - 1 jour
+  définition fin_du_premier_semestre égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 6 mois - 1 jour
+  # 1° « dans les quatre mois qui suivent la clôture de chacun des
+  # semestres »
+  définition situation_premier_semestre égal à
+    quatre_mois_après de (fin_du_premier_semestre + 1 jour)
+  définition situation_second_semestre égal à
+    quatre_mois_après de (clôture_de_l_exercice + 1 jour)
+  # 2° a) « dans les quatre mois qui suivent la clôture de l'exercice
+  # écoulé »
+  définition tableau_de_financement égal à
+    quatre_mois_après de (clôture_de_l_exercice + 1 jour)
+  # « au plus tard à l'expiration du quatrième mois qui suit l'ouverture de
+  # l'exercice en cours »
+  définition plan_de_financement_prévisionnel égal à
+    quatre_mois_après de date_appréciation
+  définition compte_de_résultat_prévisionnel égal à
+    quatre_mois_après de date_appréciation
+  # « révisé dans les quatre mois qui suivent l'ouverture du second
+  # semestre »
+  définition révision_du_compte_de_résultat_prévisionnel égal à
+    quatre_mois_après de (fin_du_premier_semestre + 1 jour)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélais:
+  résultat civil contenu Délais
+  résultat juin contenu Délais
+  résultat avant contenu Délais
+
+champ d'application TestDélais:
+  définition civil égal à résultat de Délais avec {
+    -- date_appréciation: |2026-01-01| -- clôture_de_l_exercice: |2026-12-31| }
+  # Exercice du 1er juillet au 30 juin.
+  définition juin égal à résultat de Délais avec {
+    -- date_appréciation: |2026-07-01| -- clôture_de_l_exercice: |2027-06-30| }
+  définition avant égal à résultat de Délais avec {
+    -- date_appréciation: |2007-03-26| -- clôture_de_l_exercice: |2007-12-31| }
+  assertion civil.situation_premier_semestre = |2026-10-31|
+  assertion civil.situation_second_semestre = |2027-04-30|
+  assertion civil.tableau_de_financement = |2027-04-30|
+  assertion civil.plan_de_financement_prévisionnel = |2026-04-30|
+  assertion civil.compte_de_résultat_prévisionnel = |2026-04-30|
+  assertion civil.révision_du_compte_de_résultat_prévisionnel = |2026-10-31|
+  assertion juin.situation_premier_semestre = |2027-04-30|
+  assertion juin.plan_de_financement_prévisionnel = |2026-10-31|
+  assertion juin.révision_du_compte_de_résultat_prévisionnel = |2027-04-30|
+  assertion juin.tableau_de_financement = |2027-10-31|
+  assertion non avant.applicable
+```

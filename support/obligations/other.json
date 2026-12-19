@@ -933,6 +933,7 @@
       "label": "Pay a tax paid late with its surcharge and the intérêt de retard",
       "source": [
         "CGI art. 1731",
+        "CGI art. 1731 B",
         "CGI art. 1727",
         "CGI art. 1730",
         "LPF art. L247",
@@ -947,7 +948,7 @@
       "when": "if a tax was paid after its due date",
       "cases": [],
       "frequency": "each payment made late",
-      "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 10 % for roll taxes such as the CFE (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
+      "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 5 % for the CFE (CGI art. 1731 B), 10 % for the other roll taxes (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
       "kledg": {
         "status": "partial",
         "where": [
@@ -956,7 +957,7 @@
           "components/features/late-obligations/late-obligations-view.tsx",
           "lib/mcp/late-obligation-tools.ts"
         ],
-        "note": "lib/late-obligations/assess.ts: latePaymentSurcharge and lateInterest in riskLinesAt, penaltyRemission in remissionOf, directorTaxLiability in exposureOf. Missing: the CFE late payment (CGI 1731 via 1731 B), which the law package sends to the roll taxes of 1730 (GAPS)."
+        "note": "lib/late-obligations/assess.ts: latePaymentSurcharge and lateInterest in riskLinesAt, penaltyRemission in remissionOf, directorTaxLiability in exposureOf. Missing: the CFE late payment (CGI 1731 via 1731 B): latePaymentSurcharge gives it with rollCollectionDate or instalment, which Kledg does not pass yet."
       },
       "law": [
         "latePaymentSurcharge",
@@ -981,6 +982,7 @@
         "LPF art. L180",
         "LPF art. L186",
         "LPF art. R*196-1",
+        "LPF art. R*196-2",
         "CGI art. 1741"
       ],
       "applies": {

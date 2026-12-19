@@ -1,0 +1,207 @@
+> Module Ccom_l233_13
+
+## Code de commerce, article L233-13
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 2 : Des notifications et des informations_
+
+**Actionnariat dans le rapport présenté aux actionnaires.** Le champ Détenteur
+dit, pour une personne qui détient une fraction du capital social ou des
+droits de vote, le plus haut seuil qu'elle dépasse à la clôture (plus du
+vingtième, du dixième, des trois vingtièmes, du cinquième, du quart, du
+tiers, de la moitié, des deux tiers, des dix-huit vingtièmes ou des dix-neuf
+vingtièmes) et si son identité est mentionnée dans le rapport présenté aux
+actionnaires sur les opérations de l'exercice ; si sa position a changé
+pendant l'exercice (modification à faire apparaître) ; et, pour une société
+contrôlée qui détient des actions de la société, que son nom et la part du
+capital qu'elle détient sont indiqués. Une rédaction depuis le 19 décembre
+2007.
+
+Lectures retenues : la date d'appréciation est la clôture de l'exercice ; les
+fractions détenues à l'ouverture et à la clôture sont des entrées, de 0 à 1,
+la plus haute du capital et des droits de vote, détention directe et
+indirecte comprises ; « en fonction des informations reçues en application
+des articles L. 233-7 et L. 233-12 » : l'appelant ne donne que les détentions
+dont la société a connaissance par ces notifications (pour une société non
+cotée, celles qu'elle connaît de son registre, lecture à confirmer) ; une
+modification est un changement du plus haut seuil dépassé ; le tiers et les
+deux tiers sont exacts ; le rapport des commissaires aux comptes (dernière
+phrase) n'est pas écrit.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23313_2007_12_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Seuil:
+  -- AucunSeuil
+  -- Vingtième
+  -- Dixième
+  -- TroisVingtièmes
+  -- Cinquième
+  -- Quart
+  -- Tiers
+  -- Moitié
+  -- DeuxTiers
+  -- DixHuitVingtièmes
+  -- DixNeufVingtièmes
+
+déclaration champ d'application Détenteur:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Fraction du capital ou des droits de vote détenue à l'ouverture de
+  # l'exercice, de 0 à 1.
+  entrée fraction_à_l_ouverture contenu décimal
+  # Fraction détenue à la clôture de l'exercice, de 0 à 1.
+  entrée fraction_à_la_clôture contenu décimal
+  # Le détenteur est une société contrôlée par la société.
+  entrée société_contrôlée contenu booléen
+  interne texte contenu Texte
+  interne rang contenu entier dépend de fraction contenu décimal
+  résultat applicable contenu booléen
+  résultat seuil_dépassé contenu Seuil
+  résultat identité_mentionnée contenu booléen
+  résultat modification contenu booléen
+  résultat part_de_la_société_contrôlée_mentionnée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-12-19|
+  conséquence égal à Ccoml23313_2007_12_19
+```
+
+### Version à compter du 2007-12-19 | LEGIARTI000017735411
+
+En fonction des informations reçues en application des articles L. 233-7 et L.
+233-12, le rapport présenté aux actionnaires sur les opérations de l'exercice
+mentionne l'identité des personnes physiques ou morales détenant directement
+ou indirectement plus du vingtième, du dixième, des trois vingtièmes, du
+cinquième, du quart, du tiers, de la moitié, des deux tiers, des dix-huit
+vingtièmes ou des dix-neuf vingtièmes du capital social ou des droits de vote
+aux assemblées générales. Il fait également apparaître les modifications
+intervenues au cours de l'exercice. Il indique le nom des sociétés contrôlées
+et la part du capital de la société qu'elles détiennent. Il en est fait
+mention, le cas échéant, dans le rapport des commissaires aux comptes.
+
+```catala
+champ d'application Détenteur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « plus du vingtième, du dixième, des trois vingtièmes, du cinquième, du
+  # quart, du tiers, de la moitié, des deux tiers, des dix-huit vingtièmes
+  # ou des dix-neuf vingtièmes »
+  définition rang de fraction égal à
+    si fraction * 20,0 > 19,0 alors 10
+    sinon si fraction * 20,0 > 18,0 alors 9
+    sinon si fraction * 3,0 > 2,0 alors 8
+    sinon si fraction * 2,0 > 1,0 alors 7
+    sinon si fraction * 3,0 > 1,0 alors 6
+    sinon si fraction * 4,0 > 1,0 alors 5
+    sinon si fraction * 5,0 > 1,0 alors 4
+    sinon si fraction * 20,0 > 3,0 alors 3
+    sinon si fraction * 10,0 > 1,0 alors 2
+    sinon si fraction * 20,0 > 1,0 alors 1
+    sinon 0
+  définition seuil_dépassé égal à
+    soit r égal à (si applicable alors rang de fraction_à_la_clôture sinon 0) dans
+    si r = 10 alors DixNeufVingtièmes
+    sinon si r = 9 alors DixHuitVingtièmes
+    sinon si r = 8 alors DeuxTiers
+    sinon si r = 7 alors Moitié
+    sinon si r = 6 alors Tiers
+    sinon si r = 5 alors Quart
+    sinon si r = 4 alors Cinquième
+    sinon si r = 3 alors TroisVingtièmes
+    sinon si r = 2 alors Dixième
+    sinon si r = 1 alors Vingtième
+    sinon AucunSeuil
+  # « mentionne l'identité des personnes physiques ou morales détenant [...] »
+  définition identité_mentionnée égal à
+    applicable et rang de fraction_à_la_clôture > 0
+  # « Il fait également apparaître les modifications intervenues au cours de
+  # l'exercice. »
+  définition modification égal à
+    applicable
+    et rang de fraction_à_la_clôture != rang de fraction_à_l_ouverture
+  # « Il indique le nom des sociétés contrôlées et la part du capital de la
+  # société qu'elles détiennent. »
+  définition part_de_la_société_contrôlée_mentionnée égal à
+    applicable et société_contrôlée et fraction_à_la_clôture > 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-12-18| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDétenteur:
+  résultat associé_unique contenu Détenteur
+  résultat vingtième_exact contenu Détenteur
+  résultat deux_tiers contenu Détenteur
+  résultat deux_tiers_exact contenu Détenteur
+  résultat sortie contenu Détenteur
+  résultat autocontrôle contenu Détenteur
+  résultat avant contenu Détenteur
+
+champ d'application TestDétenteur:
+  définition associé_unique égal à résultat de Détenteur avec {
+    -- date_appréciation: |2026-12-31| -- fraction_à_l_ouverture: 1,0
+    -- fraction_à_la_clôture: 1,0 -- société_contrôlée: faux }
+  définition vingtième_exact égal à résultat de Détenteur avec {
+    -- date_appréciation: |2026-12-31| -- fraction_à_l_ouverture: 0,0
+    -- fraction_à_la_clôture: 0,05 -- société_contrôlée: faux }
+  définition deux_tiers égal à résultat de Détenteur avec {
+    -- date_appréciation: |2026-12-31| -- fraction_à_l_ouverture: 0,6
+    -- fraction_à_la_clôture: 0,67 -- société_contrôlée: faux }
+  définition deux_tiers_exact égal à résultat de Détenteur avec {
+    -- date_appréciation: |2026-12-31| -- fraction_à_l_ouverture: 0,6
+    -- fraction_à_la_clôture: 0,6666 -- société_contrôlée: faux }
+  définition sortie égal à résultat de Détenteur avec {
+    -- date_appréciation: |2026-12-31| -- fraction_à_l_ouverture: 0,3
+    -- fraction_à_la_clôture: 0,0 -- société_contrôlée: faux }
+  définition autocontrôle égal à résultat de Détenteur avec {
+    -- date_appréciation: |2026-12-31| -- fraction_à_l_ouverture: 0,02
+    -- fraction_à_la_clôture: 0,02 -- société_contrôlée: vrai }
+  définition avant égal à résultat de Détenteur avec {
+    -- date_appréciation: |2007-12-18| -- fraction_à_l_ouverture: 0,0
+    -- fraction_à_la_clôture: 1,0 -- société_contrôlée: faux }
+  assertion associé_unique.seuil_dépassé = DixNeufVingtièmes
+  assertion associé_unique.identité_mentionnée
+  assertion non associé_unique.modification
+  assertion vingtième_exact.seuil_dépassé = AucunSeuil
+  assertion non vingtième_exact.identité_mentionnée
+  assertion deux_tiers.seuil_dépassé = DeuxTiers
+  assertion deux_tiers.modification
+  assertion deux_tiers_exact.seuil_dépassé = Moitié
+  assertion non deux_tiers_exact.modification
+  assertion sortie.modification
+  assertion non sortie.identité_mentionnée
+  assertion autocontrôle.part_de_la_société_contrôlée_mentionnée
+  assertion non autocontrôle.identité_mentionnée
+  assertion non avant.applicable
+  assertion avant.seuil_dépassé = AucunSeuil
+```

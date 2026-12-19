@@ -1,0 +1,126 @@
+> Module Ccom_l233_15
+
+> Usage de Ccom_l233_1
+
+> Usage de Ccom_l233_2
+
+## Code de commerce, article L233-15
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 2 : Des notifications et des informations_
+
+**Tableau des filiales et participations dans l'annexe.** Le champ Tableau
+dit si la société qui a des filiales ou des participations inclut dans son
+annexe un tableau faisant apparaître leur situation : elle détient plus de la
+moitié du capital d'une société (filiale, article L. 233-1) ou une fraction
+comprise entre 10 % et 50 % (participation, article L. 233-2). Une rédaction
+depuis le 1er janvier 2016 ; avant, pas de règle tenue ici.
+
+Lectures retenues : « au sens de la présente section » renvoie aux filiales
+et participations définies aux articles L. 233-1 et L. 233-2 ; la date
+d'appréciation est la clôture de l'exercice ; les fractions du capital
+détenues à la clôture sont des entrées, de 0 à 1. Le contenu du tableau
+(article R. 123-197 jusqu'en 2015, plan comptable général ensuite) n'est pas
+écrit ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23315_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Tableau:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Fractions du capital de chaque société détenues à la clôture, de 0 à 1.
+  entrée fractions_détenues contenu liste de décimal
+  interne texte contenu Texte
+  interne filiale_ou_participation contenu booléen dépend de fraction contenu décimal
+  résultat applicable contenu booléen
+  résultat tableau_requis contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccoml23315_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927201
+
+Le conseil d'administration, le directoire ou le gérant de toute société ayant
+des filiales ou des participations, inclut dans l'annexe de la société un
+tableau, en vue de faire apparaître la situation desdites filiales et
+participations au sens de la présente section.
+
+```catala
+champ d'application Tableau:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition filiale_ou_participation de fraction égal à
+    (résultat de Ccom_l233_1.Filiale avec {
+      -- date_appréciation: date_appréciation
+      -- fraction_du_capital: fraction }).filiale
+    ou (résultat de Ccom_l233_2.Participation avec {
+      -- date_appréciation: date_appréciation
+      -- fraction_du_capital: fraction }).participation
+  # « toute société ayant des filiales ou des participations, inclut dans
+  # l'annexe de la société un tableau »
+  définition tableau_requis égal à
+    si applicable
+    alors (existe fraction parmi fractions_détenues tel que
+      filiale_ou_participation de fraction)
+    sinon faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTableau:
+  résultat aucune contenu Tableau
+  résultat petite contenu Tableau
+  résultat participation contenu Tableau
+  résultat filiale contenu Tableau
+  résultat avant contenu Tableau
+
+champ d'application TestTableau:
+  définition aucune égal à résultat de Tableau avec {
+    -- date_appréciation: |2026-12-31| -- fractions_détenues: [] }
+  définition petite égal à résultat de Tableau avec {
+    -- date_appréciation: |2026-12-31| -- fractions_détenues: [0,05; 0,099] }
+  définition participation égal à résultat de Tableau avec {
+    -- date_appréciation: |2026-12-31| -- fractions_détenues: [0,05; 0,10] }
+  définition filiale égal à résultat de Tableau avec {
+    -- date_appréciation: |2026-12-31| -- fractions_détenues: [1,0] }
+  définition avant égal à résultat de Tableau avec {
+    -- date_appréciation: |2015-12-31| -- fractions_détenues: [1,0] }
+  assertion non aucune.tableau_requis
+  assertion non petite.tableau_requis
+  assertion participation.tableau_requis
+  assertion filiale.tableau_requis
+  assertion non avant.tableau_requis
+```

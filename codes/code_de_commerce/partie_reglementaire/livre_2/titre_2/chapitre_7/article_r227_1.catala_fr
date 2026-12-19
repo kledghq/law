@@ -1,0 +1,203 @@
+> Module Ccom_r227_1
+
+## Code de commerce, article R227-1
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Seuils de désignation d'un commissaire aux comptes dans la société par
+actions simplifiée, avant la loi n° 2019-486.** Le champ SeuilsCommissaire
+donne les seuils de l'article L. 227-9-1 (alinéa 1) : 1 000 000 € de total du
+bilan, 2 000 000 € de chiffre d'affaires hors taxe, vingt salariés permanents
+en moyenne. Le champ FinDeLObligation dit que la société n'est plus tenue de
+désigner un commissaire aux comptes quand elle n'a pas dépassé deux de ces
+trois chiffres pendant chacun des deux exercices précédant l'expiration du
+mandat (alinéa 3). Article transféré le 27 mai 2019 ; la loi n° 2019-486
+(article 20, II) applique les nouveaux seuils aux exercices clos après le
+27 mai 2019 : la rédaction s'applique ici aux clôtures jusqu'au 27 mai 2019
+inclus. Le calcul des chiffres (alinéa 2, article R. 123-200) est fait par
+l'appelant ; la désignation en justice (alinéa 4) est une procédure. Une
+rédaction depuis le 28 février 2009 ; avant, pas de règle.
+
+Lecture retenue : « n'a pas dépassé les chiffres fixés pour deux de ces trois
+critères pendant les deux exercices » : pendant chacun des deux exercices, la
+société ne dépasse pas deux des trois chiffres ; un exercice où deux sont
+dépassés maintient l'obligation. Les chiffres égaux aux seuils ne les
+dépassent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2271_2009_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Seuils:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu décimal
+
+déclaration structure Chiffres:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu décimal
+
+déclaration champ d'application SeuilsCommissaire:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuils contenu Seuils
+
+déclaration champ d'application FinDeLObligation:
+  # Date de clôture du dernier exercice avant l'expiration du mandat.
+  entrée date_appréciation contenu date
+  # Chiffres du dernier exercice et de l'exercice qui le précède.
+  entrée dernier_exercice contenu Chiffres
+  entrée exercice_précédent contenu Chiffres
+  interne texte contenu Texte
+  interne seuils contenu Seuils
+  interne deux_dépassés contenu booléen dépend de c contenu Chiffres
+  résultat applicable contenu booléen
+  résultat plus_tenue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-02-28|
+  conséquence égal à Ccomr2271_2009_02_28
+
+  # Loi n° 2019-486, article 20, II : les exercices clos après le 27 mai 2019
+  # relèvent des nouveaux seuils.
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-05-28|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2009-02-28 au 2019-05-27 | LEGIARTI000020316746
+
+Pour l'application de l'article L. 227-9-1 relatif à la désignation d'un
+commissaire aux comptes, le total du bilan est fixé à 1 000 000 €, le montant
+hors taxe du chiffre d'affaires à 2 000 000 € et le nombre moyen de salariés
+permanents employés au cours de l'exercice à vingt.
+
+Le total du bilan, le montant hors taxe du chiffre d'affaires et le nombre
+moyen de salariés sont déterminés conformément aux quatrième, cinquième et
+sixième alinéas de l'article R. 123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au quatrième alinéa de l'article L. 227-9-1, le commissaire
+aux comptes est désigné par ordonnance du président du tribunal de commerce
+statuant en la forme des référés.
+
+```catala
+champ d'application SeuilsCommissaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuils sous condition texte sous forme AucunTexte
+  conséquence égal à
+    Seuils { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 0,0 }
+  # « le total du bilan est fixé à 1 000 000 €, le montant hors taxe du
+  # chiffre d'affaires à 2 000 000 € et le nombre moyen de salariés
+  # permanents employés au cours de l'exercice à vingt »
+  définition seuils sous condition texte sous forme Ccomr2271_2009_02_28
+  conséquence égal à
+    Seuils { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 €
+      -- salariés: 20,0 }
+
+champ d'application FinDeLObligation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuils égal à
+    (résultat de SeuilsCommissaire avec
+      { -- date_appréciation: date_appréciation }).seuils
+  définition deux_dépassés de c égal à
+    soit n égal à
+      (si c.total_bilan > seuils.total_bilan alors 1 sinon 0)
+      + (si c.chiffre_affaires > seuils.chiffre_affaires alors 1 sinon 0)
+      + (si c.salariés > seuils.salariés alors 1 sinon 0) dans
+    n >= 2
+  # « n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+  # pendant les deux exercices précédant l'expiration du mandat »
+  définition plus_tenue égal à
+    applicable
+    et non (deux_dépassés de dernier_exercice)
+    et non (deux_dépassés de exercice_précédent)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-02-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestR2271:
+  résultat clos_2018 contenu SeuilsCommissaire
+  résultat clos_le_27_mai contenu SeuilsCommissaire
+  résultat clos_le_28_mai contenu SeuilsCommissaire
+  résultat sous_les_seuils contenu FinDeLObligation
+  résultat un_exercice_au_dessus contenu FinDeLObligation
+  résultat grands_montants contenu FinDeLObligation
+
+champ d'application TestR2271:
+  définition clos_2018 égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2018-12-31| }
+  définition clos_le_27_mai égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2019-05-27| }
+  définition clos_le_28_mai égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2019-05-28| }
+  # Bilan et chiffre d'affaires égaux aux seuils : non dépassés.
+  définition sous_les_seuils égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2018-12-31|
+    -- dernier_exercice: Chiffres { -- total_bilan: 1 000 000 €
+      -- chiffre_affaires: 2 000 000 € -- salariés: 25,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 900 000 €
+      -- chiffre_affaires: 2 500 000 € -- salariés: 10,0 } }
+  définition un_exercice_au_dessus égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2018-12-31|
+    -- dernier_exercice: Chiffres { -- total_bilan: 500 000 €
+      -- chiffre_affaires: 1 000 000 € -- salariés: 5,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 001 €
+      -- chiffre_affaires: 2 000 001 € -- salariés: 5,0 } }
+  # Chiffre d'affaires au-delà de 2^31 centimes.
+  définition grands_montants égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2018-12-31|
+    -- dernier_exercice: Chiffres { -- total_bilan: 900 000 €
+      -- chiffre_affaires: 30 000 000 € -- salariés: 25,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 900 000 €
+      -- chiffre_affaires: 1 000 000 € -- salariés: 5,0 } }
+  assertion clos_2018.seuils.total_bilan = 1 000 000 €
+  assertion clos_2018.seuils.chiffre_affaires = 2 000 000 €
+  assertion clos_2018.seuils.salariés = 20,0
+  assertion clos_le_27_mai.applicable
+  assertion non clos_le_28_mai.applicable
+  assertion sous_les_seuils.plus_tenue
+  assertion non un_exercice_au_dessus.plus_tenue
+  assertion non grands_montants.plus_tenue
+```

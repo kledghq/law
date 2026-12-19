@@ -1,0 +1,127 @@
+> Module Ccom_r232_7
+
+## Code de commerce, article R232-7
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux. ; Section 1 : Des documents comptables._
+
+**Rapport du commissaire aux comptes sur les documents de gestion
+prévisionnelle.** Le champ RapportDuCommissaire donne le dernier jour pour
+adresser le rapport écrit où le commissaire aux comptes consigne ses
+observations : dans le mois qui suit l'expiration des délais de l'article
+R. 232-3 (alinéa 1). Le champ CommunicationAuxAssociés donne le dernier jour
+pour communiquer ce rapport aux associés quand le commissaire le demande :
+huit jours à compter de sa réception (alinéa 2). Une rédaction depuis le
+27 mars 2007.
+
+Lectures retenues : la date d'appréciation est le dernier jour du délai de
+l'article R. 232-3, puis la réception du rapport ; « dans le mois qui suit »
+compte un mois depuis le lendemain (le 30 avril donne le 31 mai) ; « dans le
+délai de huit jours à compter de la réception » donne le huitième jour qui
+suit ; le report d'un jour non ouvré n'est pas fait.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2327_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RapportDuCommissaire:
+  # Dernier jour du délai de l'article R. 232-3.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dernier_jour contenu date
+
+déclaration champ d'application CommunicationAuxAssociés:
+  # Date de réception du rapport.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr2327_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006263990
+
+Lorsqu'en application des articles L. 232-3 et L. 232-4, le commissaire aux
+comptes formule des observations, il les consigne dans un rapport écrit
+adressé au conseil d'administration, au directoire ou aux gérants ainsi qu'au
+comité d'entreprise dans le mois qui suit l'expiration des délais prévus à
+l'article R. 232-3.
+
+Lorsqu'en application de l'article L. 232-4, le commissaire aux comptes
+demande que son rapport soit communiqué aux associés, les gérants procèdent à
+cette communication dans le délai de huit jours à compter de la réception du
+rapport.
+
+```catala
+champ d'application RapportDuCommissaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans le mois qui suit l'expiration des délais prévus à l'article
+  # R. 232-3 »
+  définition dernier_jour égal à
+    Date.ajout_arrondi_inférieur de (date_appréciation + 1 jour), 1 mois - 1 jour
+
+champ d'application CommunicationAuxAssociés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans le délai de huit jours à compter de la réception du rapport »
+  définition dernier_jour égal à date_appréciation + 8 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRapport:
+  résultat avril contenu RapportDuCommissaire
+  résultat octobre contenu RapportDuCommissaire
+  résultat associés contenu CommunicationAuxAssociés
+  résultat avant contenu RapportDuCommissaire
+
+champ d'application TestRapport:
+  définition avril égal à résultat de RapportDuCommissaire avec {
+    -- date_appréciation: |2026-04-30| }
+  définition octobre égal à résultat de RapportDuCommissaire avec {
+    -- date_appréciation: |2026-10-31| }
+  définition associés égal à résultat de CommunicationAuxAssociés avec {
+    -- date_appréciation: |2026-06-03| }
+  définition avant égal à résultat de RapportDuCommissaire avec {
+    -- date_appréciation: |2007-03-26| }
+  assertion avril.dernier_jour = |2026-05-31|
+  assertion octobre.dernier_jour = |2026-11-30|
+  assertion associés.dernier_jour = |2026-06-11|
+  assertion non avant.applicable
+```

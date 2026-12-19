@@ -607,10 +607,11 @@
           "lib/approval/pack.ts",
           "lib/approval/size.ts"
         ],
-        "note": "The approval page asks whether the company has an auditor and adds the auditor's report to the decision and the filing checklist. Missing: the thresholds of C. com. L227-9-1 and D221-5 (balance sheet, turnover, headcount, two exercices) and the case of a group head are not checked, though size.ts reads the same figures; no law function exists; no trigger, mandate or tests. Also required: when the auditor asks for explanations on facts threatening continuity, the président answers within fifteen days, otherwise the auditor informs the president of the tribunal (C. com. art. L234-2)."
+        "note": "The approval page asks whether the company has an auditor and adds the auditor's report to the decision and the filing checklist. Missing: the thresholds of C. com. L227-9-1 and D221-5 (balance sheet, turnover, headcount, two exercices) and the case of a group head are not checked, though size.ts reads the same figures; auditorRequired gives them, with the mandate and the end of the obligation, but Kledg does not call it yet; no trigger or tests. Also required: when the auditor asks for explanations on facts threatening continuity, the président answers within fifteen days, otherwise the auditor informs the president of the tribunal (C. com. art. L234-2)."
       },
       "law": [
-        "companySize"
+        "companySize",
+        "auditorRequired"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
@@ -992,6 +993,7 @@
       "source": [
         "C. com. art. L233-6",
         "C. com. art. L233-15",
+        "C. com. art. L233-13",
         "C. com. art. L247-1, I"
       ],
       "when": "if it holds or acquires shares in other companies; a holding company must draw up a management report even when small (L232-1, IV)",
@@ -1008,7 +1010,10 @@
         ],
         "note": "The annexe builder knows participations; check that the subsidiaries table (L233-15) and the management-report mentions of crossed thresholds are produced from the 26 accounts and the group links."
       },
-      "law": [],
+      "law": [
+        "stakeTaken",
+        "participationsDisclosure"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
@@ -1107,7 +1112,10 @@
         "where": [],
         "note": "Large companies only; cash forecast exists (get_cash_forecast) but not these statements."
       },
-      "law": [],
+      "law": [
+        "provisionalDocuments",
+        "provisionalDocumentCommunication"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {

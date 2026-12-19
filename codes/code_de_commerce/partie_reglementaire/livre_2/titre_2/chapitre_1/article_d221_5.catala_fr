@@ -1,0 +1,252 @@
+> Module Ccom_d221_5
+
+## Code de commerce, article D221-5
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre Ier : Des sociétés en nom collectif._
+
+**Seuils de désignation d'un commissaire aux comptes.** Le champ
+SeuilsCommissaire donne le total du bilan, le chiffre d'affaires hors taxe et
+le nombre moyen de salariés fixés pour la désignation d'un commissaire aux
+comptes (alinéa 1), seuils auxquels renvoient les articles D. 227-1 (sociétés
+par actions simplifiées), D. 823-1 et D. 821-171 (ensembles contrôlés) :
+4 000 000 €, 8 000 000 € et cinquante, puis 5 000 000 €, 10 000 000 € et
+cinquante.
+
+Lectures retenues : la date d'appréciation est la clôture de l'exercice
+(« à la clôture d'un exercice social », articles L. 221-9 et L. 227-9-1).
+L'article 20, II de la loi n° 2019-486 du 22 mai 2019 applique ces seuils « à
+compter du premier exercice clos postérieurement au 27 mai 2019 » (note LEGI) :
+la première rédaction s'applique aux clôtures à partir du 28 mai 2019. Le
+décret n° 2024-152 du 28 février 2024 (article 4, note LEGI) applique les
+seuils de 2024 « aux comptes et rapports afférents aux exercices ouverts à
+compter du 1er janvier 2024 » : ils dépendent de la date d'ouverture, une
+entrée ; un exercice ouvert avant cette date et clos après le 1er mars 2024
+garde 4 000 000 € et 8 000 000 €. Le mode de calcul des chiffres (renvoi à
+l'article D. 123-200), la fin de l'obligation et la désignation en justice,
+propres à la société en nom collectif, ne sont pas écrits ici (les articles
+D. 227-1, D. 823-1 et D. 821-171 ont leurs propres règles). Avant le 28 mai
+2019, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomd2215_2019_05_27
+  -- Ccomd2215_2020_01_01
+  -- Ccomd2215_2020_02_09
+  -- Ccomd2215_2024_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Seuils:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu décimal
+
+déclaration champ d'application SeuilsCommissaire:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Date d'ouverture de l'exercice.
+  entrée ouverture_de_l_exercice contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuils contenu Seuils
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Loi n° 2019-486, article 20, II : exercices clos après le 27 mai 2019.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-05-28|
+  conséquence égal à Ccomd2215_2019_05_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Ccomd2215_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-02-09|
+  conséquence égal à Ccomd2215_2020_02_09
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2024-03-01|
+  conséquence égal à Ccomd2215_2024_03_01
+```
+
+### Version du 2019-05-27 au 2020-01-01 | LEGIARTI000038556900
+
+Pour l'application du deuxième alinéa de l'article L. 221-9 relatif à la
+désignation d'un commissaire aux comptes, le total du bilan est fixé à 4 000
+000 euros, le montant hors taxe du chiffre d'affaires à 8 000 000 euros et le
+nombre moyen de salariés à cinquante. Le total du bilan, le montant hors taxe
+du chiffre d'affaires et le nombre moyen de salariés sont déterminés
+conformément aux quatrième, cinquième et sixième alinéas de l'article D.
+123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 221-9, le commissaire
+aux comptes est désigné par ordonnance du président du tribunal de commerce
+statuant en la forme des référés.
+
+```catala
+champ d'application SeuilsCommissaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuils sous condition texte sous forme AucunTexte
+  conséquence égal à
+    Seuils { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 0,0 }
+  # « le total du bilan est fixé à 4 000 000 euros, le montant hors taxe du
+  # chiffre d'affaires à 8 000 000 euros et le nombre moyen de salariés à
+  # cinquante » : mêmes chiffres dans les rédactions de 2020.
+  étiquette seuils_2019
+  définition seuils sous condition
+    texte sous forme Ccomd2215_2019_05_27
+    ou texte sous forme Ccomd2215_2020_01_01
+    ou texte sous forme Ccomd2215_2020_02_09
+  conséquence égal à
+    Seuils { -- total_bilan: 4 000 000 € -- chiffre_affaires: 8 000 000 €
+      -- salariés: 50,0 }
+```
+
+### Version du 2020-01-01 au 2020-02-09 | LEGIARTI000039725853
+
+Pour l'application du deuxième alinéa de l'article L. 221-9 relatif à la
+désignation d'un commissaire aux comptes, le total du bilan est fixé à 4 000
+000 euros, le montant hors taxe du chiffre d'affaires à 8 000 000 euros et le
+nombre moyen de salariés à cinquante. Le total du bilan, le montant hors taxe
+du chiffre d'affaires et le nombre moyen de salariés sont déterminés
+conformément aux quatrième, cinquième et sixième alinéas de l'article D.
+123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 221-9, le commissaire
+aux comptes est désigné par jugement du président du tribunal de commerce
+statuant selon la procédure accélérée au fond.
+
+### Version du 2020-02-09 au 2024-03-01 | LEGIARTI000041553404
+
+Pour l'application du deuxième alinéa de l'article L. 221-9 relatif à la
+désignation d'un commissaire aux comptes, le total du bilan est fixé à 4 000
+000 euros, le montant hors taxe du chiffre d'affaires à 8 000 000 euros et le
+nombre moyen de salariés à cinquante. Le total du bilan et le montant hors
+taxe du chiffre d'affaires sont déterminés conformément aux cinquième et
+sixième alinéas de l'article D. 123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 221-9, le commissaire
+aux comptes est désigné par jugement du président du tribunal de commerce
+statuant selon la procédure accélérée au fond.
+
+### Version à compter du 2024-03-01 | LEGIARTI000049216674
+
+Pour l'application du deuxième alinéa de l'article L. 221-9 relatif à la
+désignation d'un commissaire aux comptes, le total du bilan est fixé à 5 000
+000 euros, le montant hors taxe du chiffre d'affaires à 10 000 000 euros et le
+nombre moyen de salariés à cinquante. Le total du bilan et le montant hors
+taxe du chiffre d'affaires sont déterminés conformément aux cinquième et
+sixième alinéas de l'article D. 123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 221-9, le commissaire
+aux comptes est désigné par jugement du président du tribunal de commerce
+statuant selon la procédure accélérée au fond.
+
+```catala
+champ d'application SeuilsCommissaire:
+  # « le total du bilan est fixé à 5 000 000 euros, le montant hors taxe du
+  # chiffre d'affaires à 10 000 000 euros et le nombre moyen de salariés à
+  # cinquante », pour les exercices ouverts à compter du 1er janvier 2024
+  # (décret n° 2024-152, article 4) ; un exercice ouvert avant garde les
+  # chiffres de la rédaction précédente.
+  définition seuils sous condition texte sous forme Ccomd2215_2024_03_01
+  conséquence égal à
+    si ouverture_de_l_exercice >= |2024-01-01|
+    alors Seuils { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 €
+      -- salariés: 50,0 }
+    sinon Seuils { -- total_bilan: 4 000 000 € -- chiffre_affaires: 8 000 000 €
+      -- salariés: 50,0 }
+  # Exercice ouvert depuis le 1er janvier 2024 et clos avant le 1er mars.
+  exception seuils_2019
+  définition seuils sous condition
+    texte sous forme Ccomd2215_2020_02_09
+    et ouverture_de_l_exercice >= |2024-01-01|
+  conséquence égal à
+    Seuils { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 €
+      -- salariés: 50,0 }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-05-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuils:
+  résultat clos_le_27_mai contenu SeuilsCommissaire
+  résultat clos_le_28_mai contenu SeuilsCommissaire
+  résultat clos_en_2023 contenu SeuilsCommissaire
+  résultat ouvert_en_2023 contenu SeuilsCommissaire
+  résultat ouvert_en_2024 contenu SeuilsCommissaire
+  résultat court_2024 contenu SeuilsCommissaire
+
+champ d'application TestSeuils:
+  définition clos_le_27_mai égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2019-05-27| -- ouverture_de_l_exercice: |2018-05-28| }
+  définition clos_le_28_mai égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2019-05-28| -- ouverture_de_l_exercice: |2018-05-29| }
+  définition clos_en_2023 égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2023-12-31| -- ouverture_de_l_exercice: |2023-01-01| }
+  définition ouvert_en_2023 égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2024-06-30| -- ouverture_de_l_exercice: |2023-07-01| }
+  définition ouvert_en_2024 égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2024-12-31| -- ouverture_de_l_exercice: |2024-01-01| }
+  définition court_2024 égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2024-02-29| -- ouverture_de_l_exercice: |2024-01-01| }
+  assertion non clos_le_27_mai.applicable
+  assertion clos_le_28_mai.seuils.total_bilan = 4 000 000 €
+  assertion clos_le_28_mai.seuils.chiffre_affaires = 8 000 000 €
+  assertion clos_le_28_mai.seuils.salariés = 50,0
+  assertion clos_en_2023.seuils.chiffre_affaires = 8 000 000 €
+  assertion ouvert_en_2023.seuils.total_bilan = 4 000 000 €
+  assertion ouvert_en_2024.seuils.total_bilan = 5 000 000 €
+  assertion ouvert_en_2024.seuils.chiffre_affaires = 10 000 000 €
+  assertion court_2024.seuils.chiffre_affaires = 10 000 000 €
+```

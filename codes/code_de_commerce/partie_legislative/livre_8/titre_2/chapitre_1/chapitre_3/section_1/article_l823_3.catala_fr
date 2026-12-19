@@ -1,0 +1,140 @@
+> Module Ccom_l823_3
+
+## Code de commerce, article L823-3
+
+_Partie législative ; LIVRE VIII : De quelques professions réglementées. ; TITRE II : Des commissaires aux comptes. ; Chapitre Ier : De l'organisation et du contrôle de la profession. ; Chapitre III : De l'exercice du contrôle légal. ; Section 1 : De la nomination, de la récusation et de la révocation des commissaires aux comptes._
+
+**Durée du mandat du commissaire aux comptes, jusqu'en 2023.** Le champ Mandat
+donne la durée du mandat en exercices : six (alinéa 1), ou ce qui reste du
+mandat du prédécesseur pour un commissaire nommé en remplacement (alinéa 2).
+L'accès du successeur aux informations (alinéas 3 et 4) n'est pas un calcul.
+Une rédaction depuis le 17 juin 2016, transférée le 1er janvier 2024 à
+l'article L. 821-44 ; avant, une autre rédaction non tenue ici.
+
+Lectures retenues : la date d'appréciation est la date de la nomination ; le
+nombre d'exercices restant au prédécesseur est une entrée. La dérogation de
+l'article L. 823-3-2 (trois exercices) est écrite dans ce dernier.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml8233_2016_06_17
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Mandat:
+  # Date de la nomination.
+  entrée date_appréciation contenu date
+  # Commissaire nommé en remplacement d'un autre (alinéa 2).
+  entrée en_remplacement contenu booléen
+  # Exercices restant à courir du mandat du prédécesseur.
+  entrée exercices_restants_du_prédécesseur contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat durée_en_exercices contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-06-17|
+  conséquence égal à Ccoml8233_2016_06_17
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2016-06-17 au 2024-01-01 | LEGIARTI000032258668
+
+Le commissaire aux comptes est nommé pour un mandat de six exercices. Ses
+fonctions expirent après la délibération de l'assemblée générale ou de
+l'organe compétent qui statue sur les comptes du sixième exercice.
+
+Le commissaire aux comptes nommé en remplacement d'un autre ne demeure en
+fonction que jusqu'à l'expiration du mandat de son prédécesseur.
+
+Le commissaire aux comptes dont le mandat est expiré, qui a été révoqué,
+relevé de ses fonctions, suspendu, interdit temporairement d'exercer, radié,
+omis ou a donné sa démission permet au commissaire aux comptes lui succédant
+d'accéder à toutes les informations et à tous les documents pertinents
+concernant la personne ou l'entité dont les comptes sont certifiés, notamment
+ceux relatifs à la certification des comptes la plus récente.
+
+Lorsque cette personne ou cette entité est une entité d'intérêt public, les
+dispositions de l'article 18 du règlement (UE) n° 537/2014 du Parlement
+européen et du Conseil sont en outre applicables.
+
+```catala
+champ d'application Mandat:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition durée_en_exercices égal à 0
+  # « nommé pour un mandat de six exercices »
+  exception définition durée_en_exercices sous condition applicable
+  conséquence égal à
+    si en_remplacement
+    # « ne demeure en fonction que jusqu'à l'expiration du mandat de son
+    # prédécesseur »
+    alors exercices_restants_du_prédécesseur
+    sinon 6
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-06-16| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestL8233:
+  résultat avant contenu Mandat
+  résultat nomination contenu Mandat
+  résultat remplacement contenu Mandat
+
+champ d'application TestL8233:
+  définition avant égal à résultat de Mandat avec {
+    -- date_appréciation: |2016-06-16| -- en_remplacement: faux
+    -- exercices_restants_du_prédécesseur: 0 }
+  définition nomination égal à résultat de Mandat avec {
+    -- date_appréciation: |2023-12-31| -- en_remplacement: faux
+    -- exercices_restants_du_prédécesseur: 0 }
+  définition remplacement égal à résultat de Mandat avec {
+    -- date_appréciation: |2023-12-31| -- en_remplacement: vrai
+    -- exercices_restants_du_prédécesseur: 2 }
+  assertion non avant.applicable
+  assertion avant.durée_en_exercices = 0
+  assertion nomination.durée_en_exercices = 6
+  assertion remplacement.durée_en_exercices = 2
+```
+
+```catala
+#[test]
+déclaration champ d'application TestL8233Fin:
+  résultat transféré contenu Mandat
+
+champ d'application TestL8233Fin:
+  définition transféré égal à résultat de Mandat avec {
+    -- date_appréciation: |2024-01-01| -- en_remplacement: faux
+    -- exercices_restants_du_prédécesseur: 0 }
+  assertion non transféré.applicable
+```

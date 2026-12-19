@@ -1,0 +1,193 @@
+> Module Ccom_r232_2
+
+## Code de commerce, article R232-2
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux. ; Section 1 : Des documents comptables._
+
+**Sociétés tenues d'établir les documents de gestion prévisionnelle.** Le
+champ Assujettissement dit si une société commerciale est tenue d'établir les
+documents de l'article L. 232-2 : à la clôture d'un exercice, elle compte trois
+cents salariés ou plus ou son chiffre d'affaires net est égal ou supérieur à
+18 000 000 € (alinéa 1) ; une société tenue le reste tant qu'elle ne passe
+pas deux exercices successifs sans remplir aucune de ces conditions
+(alinéa 2). Deux rédactions depuis 2007, qui ne diffèrent que par le décompte
+des salariés (alinéa 3).
+
+Lectures retenues : la date d'appréciation est la clôture du dernier
+exercice ; l'effectif (salariés de la société et des sociétés dont elle
+détient plus de la moitié du capital, décomptés selon l'alinéa 3) et le
+chiffre d'affaires net (alinéa 4) sont des entrées ; l'obligation vaut pour
+l'exercice qui suit cette clôture ; le décret n° 2020-101 applique le
+décompte de 2020 aux exercices ouverts après son entrée en vigueur, sans effet
+sur la règle écrite ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2322_2007_03_27
+  -- Ccomr2322_2020_02_09
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Chiffres:
+  donnée salariés contenu décimal
+  donnée chiffre_affaires contenu argent
+
+déclaration champ d'application Assujettissement:
+  # Date de clôture du dernier exercice.
+  entrée date_appréciation contenu date
+  entrée dernier_exercice contenu Chiffres
+  entrée exercice_précédent contenu Chiffres
+  # La société était tenue d'établir les documents au titre de l'exercice
+  # précédent.
+  entrée déjà_assujettie contenu booléen
+  interne texte contenu Texte
+  interne remplit contenu booléen dépend de c contenu Chiffres
+  résultat applicable contenu booléen
+  résultat critère_rempli contenu booléen
+  résultat assujettie contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr2322_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-02-09|
+  conséquence égal à Ccomr2322_2020_02_09
+```
+
+### Version du 2007-03-27 au 2020-02-09 | LEGIARTI000006263824
+
+Les sociétés commerciales qui, à la clôture d'un exercice social, comptent
+trois cents salariés ou plus ou dont le montant net du chiffre d'affaires, à
+la même époque, est égal ou supérieur à 18 000 000 euros, sont tenues
+d'établir les documents mentionnés à l'article L. 232-2.
+
+Elles cessent d'être assujetties à cette obligation lorsqu'elles ne
+remplissent aucune de ces conditions pendant deux exercices successifs.
+
+Les salariés pris en compte sont ceux qui, par un contrat de travail à durée
+indéterminée, sont liés à la société et aux sociétés dont cette dernière
+détient directement ou indirectement plus de la moitié du capital. Le nombre
+de salariés est égal à la moyenne arithmétique des effectifs à la fin de
+chaque trimestre de l'année civile ou de l'exercice comptable lorsque celui-ci
+ne coïncide pas avec l'année civile.
+
+Le montant net du chiffre d'affaires est égal au montant des ventes de
+produits et services liés à l'activité courante diminué des réductions sur
+ventes, de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+```catala
+champ d'application Assujettissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « comptent trois cents salariés ou plus ou dont le montant net du
+  # chiffre d'affaires, à la même époque, est égal ou supérieur à
+  # 18 000 000 euros », dans les deux rédactions.
+  définition remplit de c égal à
+    c.salariés >= 300,0 ou c.chiffre_affaires >= 18 000 000 €
+  définition critère_rempli égal à applicable et remplit de dernier_exercice
+  # « Elles cessent d'être assujetties à cette obligation lorsqu'elles ne
+  # remplissent aucune de ces conditions pendant deux exercices successifs. »
+  définition assujettie égal à
+    critère_rempli
+    ou (applicable et déjà_assujettie et remplit de exercice_précédent)
+```
+
+### Version à compter du 2020-02-09 | LEGIARTI000041603987
+
+Les sociétés commerciales qui, à la clôture d'un exercice social, comptent
+trois cents salariés ou plus ou dont le montant net du chiffre d'affaires, à
+la même époque, est égal ou supérieur à 18 000 000 euros, sont tenues
+d'établir les documents mentionnés à l'article L. 232-2.
+
+Elles cessent d'être assujetties à cette obligation lorsqu'elles ne
+remplissent aucune de ces conditions pendant deux exercices successifs.
+
+Les salariés pris en compte sont les salariés permanents liés à la société et
+aux sociétés dont cette dernière détient directement ou indirectement plus de
+la moitié du capital. L'effectif est déterminé conformément aux dispositions
+de l'article D. 210-21.
+
+Le montant net du chiffre d'affaires est égal au montant des ventes de
+produits et services liés à l'activité courante diminué des réductions sur
+ventes, de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssujettissement:
+  résultat petite contenu Assujettissement
+  résultat trois_cents contenu Assujettissement
+  résultat chiffre_d_affaires contenu Assujettissement
+  résultat un_exercice_sous contenu Assujettissement
+  résultat deux_exercices_sous contenu Assujettissement
+  résultat avant contenu Assujettissement
+
+champ d'application TestAssujettissement:
+  définition petite égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- dernier_exercice: Chiffres { -- salariés: 299,75 -- chiffre_affaires: 17 999 999,99 € }
+    -- exercice_précédent: Chiffres { -- salariés: 0,0 -- chiffre_affaires: 0 € }
+    -- déjà_assujettie: faux }
+  définition trois_cents égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- dernier_exercice: Chiffres { -- salariés: 300,0 -- chiffre_affaires: 1 000 000 € }
+    -- exercice_précédent: Chiffres { -- salariés: 0,0 -- chiffre_affaires: 0 € }
+    -- déjà_assujettie: faux }
+  # Chiffre d'affaires au-delà de 2^31 centimes.
+  définition chiffre_d_affaires égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2019-12-31|
+    -- dernier_exercice: Chiffres { -- salariés: 10,0 -- chiffre_affaires: 25 000 000 € }
+    -- exercice_précédent: Chiffres { -- salariés: 0,0 -- chiffre_affaires: 0 € }
+    -- déjà_assujettie: faux }
+  définition un_exercice_sous égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- dernier_exercice: Chiffres { -- salariés: 10,0 -- chiffre_affaires: 1 000 000 € }
+    -- exercice_précédent: Chiffres { -- salariés: 10,0 -- chiffre_affaires: 18 000 000 € }
+    -- déjà_assujettie: vrai }
+  définition deux_exercices_sous égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- dernier_exercice: Chiffres { -- salariés: 10,0 -- chiffre_affaires: 1 000 000 € }
+    -- exercice_précédent: Chiffres { -- salariés: 10,0 -- chiffre_affaires: 1 000 000 € }
+    -- déjà_assujettie: vrai }
+  définition avant égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2007-03-26|
+    -- dernier_exercice: Chiffres { -- salariés: 400,0 -- chiffre_affaires: 25 000 000 € }
+    -- exercice_précédent: Chiffres { -- salariés: 0,0 -- chiffre_affaires: 0 € }
+    -- déjà_assujettie: faux }
+  assertion non petite.assujettie
+  assertion trois_cents.assujettie
+  assertion chiffre_d_affaires.assujettie
+  assertion un_exercice_sous.assujettie
+  assertion non un_exercice_sous.critère_rempli
+  assertion non deux_exercices_sous.assujettie
+  assertion non avant.assujettie
+```

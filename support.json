@@ -331,20 +331,24 @@
      }
     },
     "company-law": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 92,
+     "rules": 95,
      "counts": {
       "calls": 84,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "CO-118",
+       "CO-119",
+       "CO-120"
+      ],
       "missing": []
      }
     },
@@ -792,20 +796,24 @@
      }
     },
     "company-law": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 92,
+     "rules": 95,
      "counts": {
       "calls": 84,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "CO-118",
+       "CO-119",
+       "CO-120"
+      ],
       "missing": []
      }
     },
@@ -3542,20 +3550,24 @@
      }
     },
     "company-law": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 92,
+     "rules": 95,
      "counts": {
       "calls": 84,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "CO-118",
+       "CO-119",
+       "CO-120"
+      ],
       "missing": []
      }
     },
