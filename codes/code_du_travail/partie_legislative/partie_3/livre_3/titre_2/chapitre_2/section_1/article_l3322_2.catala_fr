@@ -1,0 +1,172 @@
+> Module Travail_l3322_2
+
+## Code du travail, article L3322-2
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; LIVRE III : INTÉRESSEMENT, PARTICIPATION ET ÉPARGNE SALARIALE ; Titre II : Participation aux résultats de l'entreprise ; Chapitre II : Mise en place de la participation ; Section 1 : Mise en place dans l'entreprise._
+
+**Entreprises tenues de garantir la participation des salariés aux
+résultats.** Obligation dit si l'entreprise doit mettre en place la
+participation au titre d'un exercice : jusqu'au 31 décembre 2018, entreprise
+employant habituellement au moins cinquante salariés pendant douze mois,
+consécutifs ou non, au cours des trois derniers exercices, au titre du
+troisième ; à compter du 1er janvier 2019, entreprise employant au moins
+cinquante salariés, l'obligation s'appliquant à compter du premier exercice
+ouvert après la période de cinq années civiles consécutives du II de
+l'article L. 130-1 du code de la sécurité sociale (article L. 3322-1, troisième
+alinéa). Il en va de même pour une unité économique et sociale d'au moins
+cinquante salariés.
+
+Lectures retenues : la date d'appréciation est le premier jour de l'exercice
+considéré ; avant 2019, le nombre de mois à au moins cinquante salariés sur
+les trois derniers exercices (le troisième étant l'exercice considéré) est
+une entrée ; à compter de 2019, le nombre d'années civiles consécutives,
+achevées avant l'ouverture de l'exercice, où le seuil de cinquante est
+atteint selon l'article L. 130-1, est une entrée, l'obligation naissant à
+cinq. La base et le calcul sont fixés par accord (deuxième alinéa) ; la
+réserve spéciale est à l'article L. 3324-1. Rédactions en vigueur depuis le
+8 août 2015 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill33222_2015_08_08
+  -- Travaill33222_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Obligation:
+  # Premier jour de l'exercice considéré.
+  entrée date_appréciation contenu date
+  # Jusqu'en 2018 : mois, consécutifs ou non, à au moins cinquante salariés
+  # au cours des trois derniers exercices.
+  entrée mois_au_moins_50_trois_exercices contenu entier
+  # Depuis 2019 : années civiles consécutives, achevées à l'ouverture de
+  # l'exercice, où le seuil de cinquante salariés est atteint (article L.
+  # 130-1 du code de la sécurité sociale).
+  entrée années_consécutives_au_moins_50 contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat obligation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2015-08-08|
+  conséquence égal à Travaill33222_2015_08_08
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill33222_2019_01_01
+```
+
+### Version du 2015-08-08 au 2019-01-01 | LEGIARTI000031012130
+
+Les entreprises employant habituellement au moins cinquante salariés pendant
+douze mois, consécutifs ou non, au cours des trois derniers exercices,
+garantissent le droit de leurs salariés à participer aux résultats de
+l'entreprise au titre du troisième exercice. Il en va de même pour les
+entreprises constituant une unité économique et sociale d'au moins cinquante
+salariés reconnue dans les conditions prévues à l'article L. 2322-4.
+
+La base, les modalités de calcul, ainsi que les modalités d'affectation et de
+gestion de la participation sont fixées par accord dans les conditions prévues
+par le présent titre.
+
+Le salarié d'un groupement d'employeurs peut bénéficier du dispositif de
+participation mis en place dans chacune des entreprises adhérentes du
+groupement auprès de laquelle il est mis à disposition dans des conditions
+fixées par décret.
+
+### Version à compter du 2019-01-01 | LEGIARTI000038613208
+
+Les entreprises employant au moins cinquante salariés garantissent le droit de
+leurs salariés à participer aux résultats de l'entreprise. Il en va de même
+pour les entreprises constituant une unité économique et sociale mentionnée à
+l'article L. 2313-8 et composée d'au moins cinquante salariés.
+
+La base, les modalités de calcul, ainsi que les modalités d'affectation et de
+gestion de la participation sont fixées par accord dans les conditions prévues
+par le présent titre.
+
+Le salarié d'un groupement d'employeurs peut bénéficier du dispositif de
+participation mis en place dans chacune des entreprises adhérentes du
+groupement auprès de laquelle il est mis à disposition dans des conditions
+fixées par décret.
+
+### Règles
+
+```catala
+champ d'application Obligation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition obligation égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    # « employant habituellement au moins cinquante salariés pendant douze
+    # mois, consécutifs ou non, au cours des trois derniers exercices »
+    -- Travaill33222_2015_08_08: mois_au_moins_50_trois_exercices >= 12
+    # « employant au moins cinquante salariés » ; article L. 3322-1 : « à
+    # compter du premier exercice ouvert postérieurement à la période des
+    # cinq années civiles consécutives ».
+    -- Travaill33222_2019_01_01: années_consécutives_au_moins_50 >= 5
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-08-07| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestObligation:
+  résultat douze_mois contenu Obligation
+  résultat onze_mois contenu Obligation
+  résultat cinq_ans contenu Obligation
+  résultat quatre_ans contenu Obligation
+  résultat avant contenu Obligation
+
+champ d'application TestObligation:
+  définition douze_mois égal à résultat de Obligation avec {
+    -- date_appréciation: |2018-12-31| -- mois_au_moins_50_trois_exercices: 12
+    -- années_consécutives_au_moins_50: 0 }
+  assertion douze_mois.obligation
+  définition onze_mois égal à résultat de Obligation avec {
+    -- date_appréciation: |2018-01-01| -- mois_au_moins_50_trois_exercices: 11
+    -- années_consécutives_au_moins_50: 5 }
+  assertion non onze_mois.obligation
+  définition cinq_ans égal à résultat de Obligation avec {
+    -- date_appréciation: |2019-01-01| -- mois_au_moins_50_trois_exercices: 0
+    -- années_consécutives_au_moins_50: 5 }
+  assertion cinq_ans.obligation
+  définition quatre_ans égal à résultat de Obligation avec {
+    -- date_appréciation: |2026-01-01| -- mois_au_moins_50_trois_exercices: 36
+    -- années_consécutives_au_moins_50: 4 }
+  assertion non quatre_ans.obligation
+  définition avant égal à résultat de Obligation avec {
+    -- date_appréciation: |2015-08-07| -- mois_au_moins_50_trois_exercices: 36
+    -- années_consécutives_au_moins_50: 5 }
+  assertion non avant.applicable
+  assertion non avant.obligation
+```
