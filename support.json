@@ -102,21 +102,19 @@
      }
     },
     "forms": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 105,
+     "rules": 106,
      "counts": {
-      "calls": 90,
-      "partial": 1,
+      "calls": 91,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
-      "partial": [
-       "FRM-114"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -384,19 +382,17 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 118,
+     "rules": 119,
      "counts": {
-      "calls": 102,
-      "partial": 1,
+      "calls": 103,
+      "partial": 0,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
-      "partial": [
-       "FRM-114"
-      ],
+      "partial": [],
       "api-unused": [
        "FRM-006"
       ],
@@ -815,19 +811,17 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 118,
+     "rules": 119,
      "counts": {
-      "calls": 102,
-      "partial": 1,
+      "calls": 103,
+      "partial": 0,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
-      "partial": [
-       "FRM-114"
-      ],
+      "partial": [],
       "api-unused": [
        "FRM-006"
       ],
@@ -1251,19 +1245,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 119,
+     "rules": 120,
      "counts": {
-      "calls": 102,
-      "partial": 2,
+      "calls": 103,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -1687,19 +1680,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 119,
+     "rules": 120,
      "counts": {
-      "calls": 102,
-      "partial": 2,
+      "calls": 103,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -2121,19 +2113,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 94,
+     "rules": 95,
      "counts": {
-      "calls": 79,
-      "partial": 2,
+      "calls": 80,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 9,
-      "no-rule": 3
+      "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -2531,19 +2522,17 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 118,
+     "rules": 119,
      "counts": {
-      "calls": 102,
-      "partial": 1,
+      "calls": 103,
+      "partial": 0,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
-      "partial": [
-       "FRM-114"
-      ],
+      "partial": [],
       "api-unused": [
        "FRM-006"
       ],
@@ -2967,19 +2956,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 119,
+     "rules": 120,
      "counts": {
-      "calls": 102,
-      "partial": 2,
+      "calls": 103,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -3403,19 +3391,17 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 118,
+     "rules": 119,
      "counts": {
-      "calls": 102,
-      "partial": 1,
+      "calls": 103,
+      "partial": 0,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
-      "partial": [
-       "FRM-114"
-      ],
+      "partial": [],
       "api-unused": [
        "FRM-006"
       ],
@@ -3836,19 +3822,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 90,
+     "rules": 91,
      "counts": {
-      "calls": 77,
-      "partial": 2,
+      "calls": 78,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 7,
-      "no-rule": 3
+      "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -4227,19 +4212,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 115,
+     "rules": 116,
      "counts": {
-      "calls": 100,
-      "partial": 2,
+      "calls": 101,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 8,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -4647,19 +4631,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 90,
+     "rules": 91,
      "counts": {
-      "calls": 77,
-      "partial": 2,
+      "calls": 78,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 7,
-      "no-rule": 3
+      "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -5041,19 +5024,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 90,
+     "rules": 91,
      "counts": {
-      "calls": 77,
-      "partial": 2,
+      "calls": 78,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 7,
-      "no-rule": 3
+      "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -5439,19 +5421,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 119,
+     "rules": 120,
      "counts": {
-      "calls": 102,
-      "partial": 2,
+      "calls": 103,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
-      "no-rule": 4
+      "no-rule": 5
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"
@@ -5873,19 +5854,18 @@
     "forms": {
      "state": "partial",
      "tagged": true,
-     "rules": 90,
+     "rules": 91,
      "counts": {
-      "calls": 77,
-      "partial": 2,
+      "calls": 78,
+      "partial": 1,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 7,
-      "no-rule": 3
+      "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-123",
-       "FRM-114"
+       "FRM-123"
       ],
       "api-unused": [
        "FRM-006"

@@ -12,21 +12,21 @@ overstates what the profile needs.
 
 | Profile | Status | accounting | company-law | corporate-tax | fec | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SASU at IS, simple | target | ✅ 200/200 | ✅ 92/92 | ✅ 139/139 | ✅ 67/67 | 🟡 104/105 | ✅ 49/49 | ✅ 44/44 | ✅ 70/70 | ✅ 201/201 |
-| SASU at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 164/165 | ✅ 67/67 | 🟡 116/118 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
-| SAS at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 164/165 | ✅ 67/67 | 🟡 116/118 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
-| SARL at IS | next | ✅ 200/200 | 🟡 92/95 | 🟡 164/165 | ✅ 67/67 | 🟡 116/119 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
-| EURL at IS (option, or a legal-person associé) | next | ✅ 200/200 | ✅ 79/79 | 🟡 164/165 | ✅ 67/67 | 🟡 116/119 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
-| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | ✅ 198/198 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🟡 91/94 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
-| SA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 164/165 | ✅ 67/67 | 🟡 116/118 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
-| SELARL at IS | later | ✅ 200/200 | 🟡 92/95 | 🟡 164/165 | ✅ 67/67 | 🟡 116/119 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
-| SELAS at IS | later | ✅ 200/200 | ✅ 95/95 | 🟡 164/165 | ✅ 67/67 | 🟡 116/118 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
-| SCI at IR | later | ✅ 198/198 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
-| SCI at IS (option) | later | ✅ 200/200 | 🟡 50/51 | 🟡 164/165 | ✅ 67/67 | 🟡 112/115 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
-| SNC at IR | later | ✅ 198/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
-| SCS at IR | later | ✅ 198/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
-| SCA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 164/165 | ✅ 67/67 | 🟡 116/119 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
-| Individual entrepreneur at IR | later | ✅ 198/198 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🟡 87/90 | ✅ 50/50 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
+| SASU at IS, simple | target | ✅ 200/200 | ✅ 92/92 | ✅ 139/139 | ✅ 67/67 | ✅ 106/106 | ✅ 49/49 | ✅ 44/44 | ✅ 70/70 | ✅ 201/201 |
+| SASU at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 164/165 | ✅ 67/67 | 🟡 118/119 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
+| SAS at IS | next | ✅ 200/200 | ✅ 95/95 | 🟡 164/165 | ✅ 67/67 | 🟡 118/119 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
+| SARL at IS | next | ✅ 200/200 | 🟡 92/95 | 🟡 164/165 | ✅ 67/67 | 🟡 118/120 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
+| EURL at IS (option, or a legal-person associé) | next | ✅ 200/200 | ✅ 79/79 | 🟡 164/165 | ✅ 67/67 | 🟡 118/120 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
+| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | ✅ 198/198 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🟡 93/95 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
+| SA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 164/165 | ✅ 67/67 | 🟡 118/119 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
+| SELARL at IS | later | ✅ 200/200 | 🟡 92/95 | 🟡 164/165 | ✅ 67/67 | 🟡 118/120 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
+| SELAS at IS | later | ✅ 200/200 | ✅ 95/95 | 🟡 164/165 | ✅ 67/67 | 🟡 118/119 | ✅ 70/70 | ✅ 74/74 | 🟡 110/112 | ✅ 217/217 |
+| SCI at IR | later | ✅ 198/198 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🟡 89/91 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
+| SCI at IS (option) | later | ✅ 200/200 | 🟡 50/51 | 🟡 164/165 | ✅ 67/67 | 🟡 114/116 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
+| SNC at IR | later | ✅ 198/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🟡 89/91 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
+| SCS at IR | later | ✅ 198/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🟡 89/91 | ✅ 49/49 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
+| SCA at IS | later | ✅ 200/200 | 🟡 88/89 | 🟡 164/165 | ✅ 67/67 | 🟡 118/120 | ✅ 70/70 | ✅ 74/74 | 🟡 124/126 | ✅ 217/217 |
+| Individual entrepreneur at IR | later | ✅ 198/198 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🟡 89/91 | ✅ 50/50 | ✅ 38/38 | 🟡 121/123 | ✅ 212/212 |
 
 ## Obligations by profile
 
@@ -3402,89 +3402,89 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SASU at IS, simple
 
-- forms: partial: FRM-114
+- none
 
 ### SASU at IS
 
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-114; api-unused: FRM-006
+- forms: api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SAS at IS
 
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-114; api-unused: FRM-006
+- forms: api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### EURL at IS (option, or a legal-person associé)
 
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### EURL at IR (sole natural-person associé, CGI 8, 4°)
 
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SA at IS
 
 - company-law: partial: CO-058
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-114; api-unused: FRM-006
+- forms: api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SELARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SELAS at IS
 
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-114; api-unused: FRM-006
+- forms: api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SCI at IR
 
 - company-law: partial: CO-058
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SCI at IS (option)
 
 - company-law: partial: CO-058
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SNC at IR
 
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SCS at IR
 
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### SCA at IS
 
 - company-law: partial: CO-058
 - corporate-tax: partial: IS-162
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119
 
 ### Individual entrepreneur at IR
 
-- forms: partial: FRM-123, FRM-114; api-unused: FRM-006
+- forms: partial: FRM-123; api-unused: FRM-006
 - payroll: partial: PAY-120; api-unused: PAY-119

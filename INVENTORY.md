@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1165 rules: 985 call `@kledg/law`.**
+**1166 rules: 986 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -27,11 +27,11 @@ fails when a `calls` row's file no longer imports the function named.
 | [VAT](#vat) | 180 | 0 | 0 | 0 | 26 | 11 | 217 |
 | [Corporate tax](#corporate-tax) | 147 | 1 | 0 | 0 | 18 | 3 | 169 |
 | [Local taxes](#local-taxes) | 65 | 0 | 0 | 0 | 5 | 1 | 71 |
-| [Forms](#forms) | 102 | 2 | 1 | 0 | 10 | 4 | 119 |
+| [Forms](#forms) | 103 | 1 | 1 | 0 | 10 | 5 | 120 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 116 | 1 | 1 | 0 | 5 | 3 | 126 |
 | [Other](#other) | 60 | 0 | 0 | 0 | 10 | 4 | 74 |
-| **Total** | **985** | **7** | **2** | **0** | **119** | **52** | **1165** |
+| **Total** | **986** | **6** | **2** | **0** | **119** | **53** | **1166** |
 
 ## Differences from the text
 
@@ -916,7 +916,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | FRM-111 | `lib/annexe/movements.ts:206` `form2054Rows` | 2054-SD « dont composants » L9, M1, M2, M3 (part of the gross value at the opening of KJ, KM, KP, KS); 2055-SD cadre B boxes named per column | form 2054-SD, 2055-SD; CGI art. 237 septies | calls | `form2054FixedAssets`, `form2055Depreciation` | components from the user, 2055 cadre B columns |
 | FRM-112 | `lib/liasse/form-2056.ts:65` `PROVISIONS_2056` | 2056-SD box 10: depreciation of the titres mis en équivalence at the closing | form 2056-SD; CGI art. 39, 1, 5° | calls | `form2056Provisions` | form2056Provisions called; equityMethodDepreciationCents concerns equity-method accounting (groups), not held |
 | FRM-113 | `lib/corporate-tax/compute.ts:206` `FORM_LINES` | 2058-A-SD « dont » boxes RB (in RA), SW and SU (in WQ), X9 to YL (in XG); 2033-B-SD box 342 as the sum of 987 to 993, « dont » 248 (in 330) and 655 to 649 (in 350) | forms 2058-A-SD, 2033-B-SD; notices 2032-NOT-SD, 2033-NOT-SD; CGI art. 39 decies to 39 decies G, 44 sexies to 44 septdecies, 217 undecies, 217 duodecies | calls | `form2058ATaxResult`, `form2033BTaxResult` | form2058ATaxResult and form2033BTaxResult called; parts/exemptions boxes not booked by Kledg |
-| FRM-114 | `lib/liasse/form-2058b.ts:30` `RISK_SLOTS` | 2058-B-SD cadre II ZT (deductible paid-leave dotations) and L1 (méthode par composants, reintegration or deduction at the opening; net at the closing) | form 2058-B-SD; CGI art. 39, 1, 1° bis, 237 septies | partial | `form2058BLeaveAndComponents` | L1 and the net amount from form2058BLeaveAndComponents with the components table typed by the user. ZT has no accounts in a held text: the 2058-B-SD (cadre II: « Montant déductible correspondant aux droits acquis par les salariés [...], dotations de l'exercice ») and its notice 2032-NOT-SD name none, nor BOI-BIC-CHG-40-40-20; the PCG list (art. 1121-1) has 4282 « Dettes provisionnées pour congés à payer » and 4382 « Charges sociales sur congés à payer » but ties them to no box, and ZT is the dotation of the exercice (with the fiscal charges, which have no account of their own), not a balance; Kledg's 4282/4382 stays its own reading |
+| FRM-114 | `lib/liasse/form-2058b.ts:30` `RISK_SLOTS` | 2058-B-SD cadre II ZT (deductible paid-leave dotations) and L1 (méthode par composants, reintegration or deduction at the opening; net at the closing) | form 2058-B-SD; CGI art. 39, 1, 1° bis, 237 septies | calls | `form2058BLeaveAndComponents` | L1 and the net amount from form2058BLeaveAndComponents with the components table typed by the user; the accounts of ZT are row FRM-127 (no-rule) |
+| FRM-127 | `lib/liasse/form-2058b.ts:30` `RISK_SLOTS` | Accounts behind line ZT of the 2058-B (allowance for paid leave and its charges) | form 2058-B-SD; CGI art. 39, 1, 1° bis, 237 septies | no-rule |  | No held text names accounts for ZT: the 2058-B-SD cadre II, its notice 2032-NOT-SD and BOI-BIC-CHG-40-40-20 give none, and the PCG list (art. 1121-1) has 4282 and 4382 without tying them to a box; ZT is the year's allowance (a flow), typed by the user |
 | FRM-115 | `lib/liasse/form-2058c.ts:119` `buildForm2058C (ZK, ZR, JS)` | 2058-C-SD renseignements divers ZK, ZR, RG, RH, régime de groupe JA to JF and JH; revenu brut social JQ to JT (2026) | form 2058-C-SD; notice 2032-NOT-SD; CGI art. 223 A, 238 bis, 217 octies | calls | `form2058CMiscellaneous` | ZR from form2058CMiscellaneous; ZK, RG, RH and group boxes manual; form2058CSocialGrossIncome concerns TNS managers, not a SAS president \| law: ZR from form2058CMiscellaneous; ZK computable with `partnerSums` (remuneration + indexation rate of each sum the associés put at disposal, highest; 0 with none, notice 2032-NOT-SD), Kledg passes the current-account rate it holds; RG (aid received giving the donor the 238 bis, 4 reduction) and RH (investment the investor depreciated under 217 octies) stay manual: facts held by the donor/investor, no account; group boxes manual; form2058CSocialGrossIncome concerns TNS managers, not a SAS president |
 | FRM-116 | `lib/liasse/value-added.ts:183` `buildValueAddedForm` | 2059-E-SD and 2033-E-SD workforce (YP / 376 the average of the quarter-end workforce, YF, YG, RL / 657, 651, 861), cadre of the mono-établissement (EV / 020, waiver of the 1330-CVAE-SD, GX / 022 brought to twelve months, EY / 023, HX / 026, period 024 to 016) | forms 2059-E-SD, 2033-E-SD; notices 2032-NOT-SD, 2033-NOT-SD, 1330-CVAE-SD; CGI art. 1586 quinquies | calls | `form2059EValueAdded`, `form2033EValueAdded` | workforce from the payroll contracts |
 | FRM-117 | `lib/liasse/renvois.ts:19` `FORM_2033A_BRUT, FORM_2033A_PASSIF, FORM_2033B` | 2033-A-SD renvois 193, 197, 199, 195 (parts of their postes), 182 and 184 (184 reported from 584 of the 2033-C-SD); 2033-B-SD box 018; 2033-C-SD box 579 | forms 2033-A-SD, 2033-B-SD, 2033-C-SD; notice 2033-NOT-SD; CGI art. 210 F, 208 C | calls | `form2033ABalanceSheet`, `form2033BAccountingResult` | renvois, fixedAssets, incomeTaxReturn passed; taxableAt19Cents not held; form2033CGains is called in lib/annexe/fixed-asset-report.ts (FRM-120) |
