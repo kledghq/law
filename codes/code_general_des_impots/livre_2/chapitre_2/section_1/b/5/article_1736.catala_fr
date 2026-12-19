@@ -4,8 +4,9 @@
 
 _Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 5 : Infractions commises par les tiers déclarants_
 
-**What this article computes.** L'amende pour défaut de déclaration des sommes versées à des tiers (1 du I),
-seule règle de l'article que ce module calcule. Le champ
+**What this article computes.** L'amende pour défaut de déclaration des
+sommes versées à des tiers (1 du I) et celle du défaut de déclaration des
+comptes d'actifs numériques ouverts à l'étranger (X). Le champ
 AmendeSommesNonDéclarées donne l'amende de 50 % des sommes non déclarées en
 méconnaissance de l'article 240 (honoraires, commissions : DAS2), du 1 de
 l'article 242 ter et de l'article 242 ter B. L'amende n'est pas appliquée en
@@ -19,7 +20,21 @@ rédactions tenues.
 
 Lecture retenue : l'amende est arrondie au centime. Laissé à l'appréciation :
 la réunion des conditions de la tolérance et de la régularisation, données en
-entrée. Les autres amendes de l'article (I, 2 à 6, III à XV) ne sont pas
+entrée.
+
+Le champ AmendeActifsNumériques donne l'amende du X, pour les infractions à
+l'article 1649 bis C (formulaire 3916-bis, module Cgi_1649_bis_c) : 750 €
+par compte (puis portefeuille, ou crypto-actif unique et non fongible) non
+déclaré et 125 € par omission ou inexactitude, portés à 1 500 € et 250 €
+lorsque la valeur vénale dépasse 50 000 € à un moment quelconque de
+l'année, dans la limite de 10 000 € par déclaration. Le X entre dans
+l'article le 1er janvier 2020 ; les rédactions de 2019 n'en ont pas
+(applicable faux). Lectures retenues : les deux montants s'additionnent
+quand une déclaration omet des comptes et en déclare d'autres de façon
+inexacte ; la limite de 10 000 € vaut aussi pour les montants portés à
+1 500 € et 250 €.
+
+Les autres amendes de l'article (I, 2 à 6, III à IX, XI à XV) ne sont pas
 écrites. Rédactions tenues depuis celle en vigueur le 1er janvier 2019.
 
 ```catala-metadata
@@ -63,6 +78,25 @@ déclaration champ d'application ParamètresAmende:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat taux contenu décimal
+
+# X : amende pour défaut de déclaration des comptes, portefeuilles et
+# crypto-actifs de l'article 1649 bis C (formulaire 3916-bis).
+déclaration champ d'application AmendeActifsNumériques:
+  entrée date_appréciation contenu date
+  # Comptes ou portefeuilles (et, à compter du 27 juin 2026, crypto-actifs
+  # uniques et non fongibles) non déclarés.
+  entrée non_déclarés contenu entier
+  # Omissions ou inexactitudes.
+  entrée omissions_ou_inexactitudes contenu entier
+  # Valeur vénale la plus haute atteinte au cours de l'année concernée.
+  entrée valeur_vénale_maximale contenu argent
+  interne texte contenu Texte
+  # Le X existe dans la rédaction applicable.
+  résultat applicable contenu booléen
+  résultat montant_par_non_déclaré contenu argent
+  résultat montant_par_omission contenu argent
+  résultat plafond contenu argent
+  résultat amende contenu argent
 ```
 
 ### Texte applicable
@@ -2089,6 +2123,40 @@ champ d'application AmendeSommesNonDéclarées:
     sinon sommes_non_déclarées * taux
 ```
 
+```catala
+champ d'application AmendeActifsNumériques:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Le X (article 1649 bis C) entre dans l'article le 1er janvier 2020.
+  définition applicable égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgi1736_2019_01_01: faux
+    -- Cgi1736_2019_06_08: faux
+    -- n'importe quel: vrai
+
+  # X, second alinéa : « portés à 1 500 € et 250 € lorsque la valeur vénale
+  # [...] est supérieure à 50 000 € à un moment quelconque de l'année ».
+  définition montant_par_non_déclaré égal à
+    si non applicable alors 0 €
+    sinon si valeur_vénale_maximale > 50 000 € alors 1 500 € sinon 750 €
+
+  définition montant_par_omission égal à
+    si non applicable alors 0 €
+    sinon si valeur_vénale_maximale > 50 000 € alors 250 € sinon 125 €
+
+  # X, premier alinéa : « dans la limite de 10 000 € par déclaration ».
+  définition plafond égal à si applicable alors 10 000 € sinon 0 €
+
+  définition amende égal à
+    soit brute égal à
+      montant_par_non_déclaré * (décimal de non_déclarés)
+      + montant_par_omission * (décimal de omissions_ou_inexactitudes) dans
+    si brute > plafond alors plafond sinon brute
+```
+
 ### Tests
 
 ```catala
@@ -2179,4 +2247,43 @@ champ d'application TestParamètres:
     { -- date_appréciation: |2018-12-31| }
   assertion r.taux = 0,5
   assertion avant.taux = 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestActifsNumériques:
+  résultat en_2019 contenu AmendeActifsNumériques
+  résultat en_2020 contenu AmendeActifsNumériques
+  résultat seuil contenu AmendeActifsNumériques
+  résultat majorée contenu AmendeActifsNumériques
+  résultat plafonnée contenu AmendeActifsNumériques
+  résultat en_2030 contenu AmendeActifsNumériques
+
+champ d'application TestActifsNumériques:
+  définition en_2019 égal à résultat de AmendeActifsNumériques avec {
+    -- date_appréciation: |2019-12-31| -- non_déclarés: 2
+    -- omissions_ou_inexactitudes: 0 -- valeur_vénale_maximale: 1 000 € }
+  définition en_2020 égal à résultat de AmendeActifsNumériques avec {
+    -- date_appréciation: |2020-01-01| -- non_déclarés: 2
+    -- omissions_ou_inexactitudes: 1 -- valeur_vénale_maximale: 1 000 € }
+  # « supérieure à 50 000 € » : à 50 000 €, les montants de base.
+  définition seuil égal à résultat de AmendeActifsNumériques avec {
+    -- date_appréciation: |2024-05-15| -- non_déclarés: 1
+    -- omissions_ou_inexactitudes: 1 -- valeur_vénale_maximale: 50 000 € }
+  définition majorée égal à résultat de AmendeActifsNumériques avec {
+    -- date_appréciation: |2025-05-15| -- non_déclarés: 1
+    -- omissions_ou_inexactitudes: 1 -- valeur_vénale_maximale: 50 000,01 € }
+  définition plafonnée égal à résultat de AmendeActifsNumériques avec {
+    -- date_appréciation: |2026-07-01| -- non_déclarés: 7
+    -- omissions_ou_inexactitudes: 0 -- valeur_vénale_maximale: 60 000 € }
+  # Valeur au-delà de 2^31 centimes.
+  définition en_2030 égal à résultat de AmendeActifsNumériques avec {
+    -- date_appréciation: |2030-01-01| -- non_déclarés: 3
+    -- omissions_ou_inexactitudes: 2 -- valeur_vénale_maximale: 25 000 000 € }
+  assertion non en_2019.applicable et en_2019.amende = 0 €
+  assertion en_2020.applicable et en_2020.amende = 1 625 €
+  assertion seuil.amende = 875 €
+  assertion majorée.amende = 1 750 €
+  assertion plafonnée.amende = 10 000 €
+  assertion en_2030.amende = 5 000 €
 ```
