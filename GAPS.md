@@ -250,3 +250,4 @@ repository.
 | 233 | The fleet incentive tax counted the whole fleet for the renewal gap; CIBS L421-132-4 counts only vehicles that joined from year−3. | `lib/other-taxes/rules.ts` | CIBS L421-132-4 | low | fixed in Kledg |
 | 234 | The facts of a share transfer (CGI 726, II case, real-estate company) can only be set when it is inscribed, not edited afterwards. | `lib/registers` | CGI 726 | low | open |
 | 235 | Kledg's text promised ZFU and ZRR reduced rates on a business purchase; since 2026 CGI 722 bis names only the FRR zones. | `lib/registration-duties/rules.ts` | CGI 722 bis | low | fixed in Kledg |
+| 236 | The DSN declares the forfait social under CTP 479 with base 05; the 2026 DSN data types and URSSAF give, for the 20 % rate, individual code 071, base 14, establishment code 045 and CTP 012 (dsnContributionCodes). | `lib/payroll/dsn/codes.ts` | CSS L137-15, DSN CT2026 | medium | open |
