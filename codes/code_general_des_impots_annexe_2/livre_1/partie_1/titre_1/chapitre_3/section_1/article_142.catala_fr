@@ -1,0 +1,238 @@
+> Module Cgian2_142
+
+> Usage de Cgi_231
+
+## Code général des impôts, annexe II, article 142
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxe sur les salaires ; Section I : Taux majorés_
+
+**What this article computes.** Le champ TaxeDuMois donne la taxe sur les
+salaires d'un salarié pour un mois, celle des relevés mensuels et
+trimestriels (n° 2501) : le taux normal de l'article 231, 1 du CGI sur toute
+la rémunération du mois, plus la majoration de cet article : 4,25 % de la
+fraction comprise entre les douzièmes des deux limites des taux majorés de
+l'article 231, 2 bis, et 9,35 % de la fraction au-delà du douzième de la
+seconde (alinéas 1 à 3), soit 8,50 % et 13,60 % en tout. Les limites sont
+celles de l'année des rémunérations (Cgi_231.Seuils). Pour une rémunération
+payée pour une période de plus d'un mois, la taxe peut être calculée sur le
+paiement ramené au mois, puis multipliée par le nombre de mois de la période
+(alinéa 4) : période_en_mois, 1 pour un salaire mensuel.
+
+Lectures retenues : outre-mer, pas de majoration (article 231, 2 bis, second
+alinéa, et 5, dans Cgi_231.TaxeIndividuelle) ; chaque produit est arrondi
+au centime le plus proche ; la régularisation annuelle est l'article 143
+(Cgian2_143).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2142_2018_06_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeDuMois:
+  entrée date_appréciation contenu date
+  # Année des rémunérations, qui donne les limites de l'article 231, 2 bis.
+  entrée millésime contenu entier
+  entrée territoire contenu Cgi_231.Territoire
+  entrée rémunération contenu argent
+  # 1 pour un salaire mensuel ; nombre de mois de la période payée sinon.
+  entrée période_en_mois contenu décimal
+  interne texte contenu Texte
+  interne barème contenu Cgi_231.TaxeIndividuelle
+  interne rémunération_mensuelle contenu argent
+  résultat seuils_connus contenu booléen
+  résultat douzième_seuil_bas contenu argent
+  résultat douzième_seuil_haut contenu argent
+  résultat base_premier_taux_majoré contenu argent
+  résultat base_second_taux_majoré contenu argent
+  résultat taxe_au_taux_normal contenu argent
+  résultat majoration contenu argent
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgian2142_2018_06_23
+```
+
+### Version à compter du 2018-06-23 | LEGIARTI000037094692
+
+Sous réserve de la régularisation prévue à l'article 143, le montant de la
+majoration de la taxe sur les salaires visée à l'article 231 du code général
+des impôts est déterminé, pour chaque mois, à raison de :
+
+4,25 % de la fraction des traitements et salaires individuels, payés au cours
+du mois, qui est comprise entre les douzièmes des seuils d'application des
+taux majorés de 8,50 % et de 13,60 % figurant à l'article 231 du code général
+des impôts ;
+
+9,35 % de la fraction de ces traitements et salaires dépassant le douzième du
+seuil d'application du taux majoré de 13,60 % figurant au même article.
+
+En ce qui concerne les rémunérations qui sont payées suivant une périodicité
+ou à des intervalles excédant un mois, l'impôt peut être déterminé en ramenant
+au mois le paiement imposable et en appliquant au montant des droits, calculé
+conformément aux dispositions des premier à troisième alinéas sur la somme
+ainsi obtenue, la proportion qui existe entre la période à laquelle s'applique
+le paiement et le mois.
+
+```catala
+champ d'application TaxeDuMois:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition barème égal à résultat de Cgi_231.TaxeIndividuelle avec {
+    -- millésime: millésime
+    -- territoire: territoire
+    -- rémunération_annuelle: 0 €
+  }
+  définition seuils_connus égal à
+    non (texte sous forme AucunTexte) et barème.seuils_connus
+  # Alinéa 4 : le paiement ramené au mois.
+  définition rémunération_mensuelle égal à
+    si période_en_mois > 1,0 alors rémunération / période_en_mois
+    sinon rémunération
+  définition douzième_seuil_bas égal à
+    (résultat de Cgi_231.Seuils avec { -- millésime: millésime }).seuil_bas
+    / 12,0
+  définition douzième_seuil_haut égal à
+    (résultat de Cgi_231.Seuils avec { -- millésime: millésime }).seuil_haut
+    / 12,0
+  définition base_premier_taux_majoré égal à
+    si non barème.taux_majorés_applicables
+       ou rémunération_mensuelle <= douzième_seuil_bas alors 0 €
+    sinon
+      (Argent.min de rémunération_mensuelle, douzième_seuil_haut)
+      - douzième_seuil_bas
+  définition base_second_taux_majoré égal à
+    si non barème.taux_majorés_applicables
+       ou rémunération_mensuelle <= douzième_seuil_haut alors 0 €
+    sinon rémunération_mensuelle - douzième_seuil_haut
+  # Alinéas 2 et 3 : 4,25 % et 9,35 % ; alinéa 4 : la proportion entre la
+  # période et le mois.
+  définition majoration égal à
+    si non seuils_connus alors 0 €
+    sinon
+      (base_premier_taux_majoré * 4,25 % + base_second_taux_majoré * 9,35 %)
+      * (si période_en_mois > 1,0 alors période_en_mois sinon 1,0)
+  # Article 231, 1 : le taux normal sur toute la rémunération.
+  définition taxe_au_taux_normal égal à rémunération * barème.taux_normal
+  définition taxe égal à
+    si seuils_connus alors taxe_au_taux_normal + majoration sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMois2026:
+  résultat bas contenu TaxeDuMois
+  résultat milieu contenu TaxeDuMois
+  résultat haut contenu TaxeDuMois
+
+champ d'application TestMois2026:
+  # Limites de 2026 : 9 229 € et 18 423 € ; douzièmes 769,08 € et
+  # 1 535,25 €.
+  définition bas égal à résultat de TaxeDuMois avec {
+    -- date_appréciation: |2026-03-31|
+    -- millésime: 2026
+    -- territoire: Cgi_231.Territoire.Métropole
+    -- rémunération: 700 €
+    -- période_en_mois: 1,0
+  }
+  définition milieu égal à résultat de TaxeDuMois avec {
+    -- date_appréciation: |2026-03-31|
+    -- millésime: 2026
+    -- territoire: Cgi_231.Territoire.Métropole
+    -- rémunération: 1 000 €
+    -- période_en_mois: 1,0
+  }
+  définition haut égal à résultat de TaxeDuMois avec {
+    -- date_appréciation: |2026-03-31|
+    -- millésime: 2026
+    -- territoire: Cgi_231.Territoire.Métropole
+    -- rémunération: 30 000 000 €
+    -- période_en_mois: 1,0
+  }
+  assertion bas.douzième_seuil_bas = 769,08 €
+  assertion bas.douzième_seuil_haut = 1 535,25 €
+  assertion bas.majoration = 0 €
+  assertion bas.taxe = 29,75 €
+  # 4,25 % de 230,92 € : 9,81 € ; 42,50 € au taux normal.
+  assertion milieu.majoration = 9,81 €
+  assertion milieu.taxe = 52,31 €
+  # 4,25 % de 766,17 € (32,56 €) et 9,35 % de 29 998 464,75 €
+  # (2 804 856,45 €) ; 1 275 000 € au taux normal.
+  assertion haut.majoration = 2 804 889,01 €
+  assertion haut.taxe = 4 079 889,01 €
+
+#[test]
+déclaration champ d'application TestTrimestre:
+  résultat r contenu TaxeDuMois
+
+champ d'application TestTrimestre:
+  # Une prime de 3 000 € payée pour un trimestre : 1 000 € par mois, la
+  # majoration de 9,81 € trois fois.
+  définition r égal à résultat de TaxeDuMois avec {
+    -- date_appréciation: |2026-03-31|
+    -- millésime: 2026
+    -- territoire: Cgi_231.Territoire.Métropole
+    -- rémunération: 3 000 €
+    -- période_en_mois: 3,0
+  }
+  assertion r.majoration = 29,43 €
+  assertion r.taxe = 156,93 €
+
+#[test]
+déclaration champ d'application TestOutreMer:
+  résultat r contenu TaxeDuMois
+
+champ d'application TestOutreMer:
+  définition r égal à résultat de TaxeDuMois avec {
+    -- date_appréciation: |2026-03-31|
+    -- millésime: 2026
+    -- territoire: Cgi_231.Territoire.GuadeloupeMartiniqueRéunion
+    -- rémunération: 30 000 000 €
+    -- période_en_mois: 1,0
+  }
+  assertion r.majoration = 0 €
+  assertion r.taxe = 885 000 €
+
+#[test]
+déclaration champ d'application TestLimitesInconnues:
+  résultat r contenu TaxeDuMois
+
+champ d'application TestLimitesInconnues:
+  définition r égal à résultat de TaxeDuMois avec {
+    -- date_appréciation: |2027-01-31|
+    -- millésime: 2027
+    -- territoire: Cgi_231.Territoire.Métropole
+    -- rémunération: 1 000 €
+    -- période_en_mois: 1,0
+  }
+  assertion non r.seuils_connus
+  assertion r.taxe = 0 €
+```
