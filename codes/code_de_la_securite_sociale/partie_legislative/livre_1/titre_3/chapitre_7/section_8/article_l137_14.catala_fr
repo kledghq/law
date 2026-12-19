@@ -1,0 +1,163 @@
+> Module Securite_sociale_l137_14
+
+## Code de la sécurité sociale, article L137-14
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 8 : Contribution salariale sur les attributions d'options de souscription ou d'achat d'actions et sur les attributions d'actions gratuites_
+
+**Contribution salariale de 10 % sur les gains d'options et d'actions
+gratuites imposés comme des salaires.** Contribution donne la contribution de
+10 % assise sur le montant des avantages des articles 80 bis (I) et 80
+quaterdecies (I) du code général des impôts lorsqu'ils sont imposés à
+l'impôt sur le revenu suivant les règles des traitements et salaires ; elle
+est établie et recouvrée comme la contribution sociale sur les revenus du
+patrimoine (III de l'article L. 136-6), donc avec l'impôt sur le revenu, et
+non par l'employeur. Lectures retenues : le régime d'imposition de l'avantage
+est une entrée ; la contribution est au centime le plus proche. Rédactions
+en vigueur depuis le 31 décembre 2016 ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13714_2016_12_31
+  -- Securitesocialel13714_2025_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  # Montant des avantages du I de l'article 80 bis ou du I de l'article 80
+  # quaterdecies du code général des impôts.
+  entrée avantage contenu argent
+  # L'avantage est imposé suivant les règles de droit commun des
+  # traitements et salaires.
+  entrée imposé_comme_salaire contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-12-31|
+  conséquence égal à Securitesocialel13714_2016_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-12-31|
+  conséquence égal à Securitesocialel13714_2025_12_31
+```
+
+### Version du 2016-12-31 au 2025-12-31 | LEGIARTI000033812493
+
+Il est institué, au profit de la Caisse nationale des allocations familiales,
+une contribution salariale de 10 % assise sur le montant des avantages
+mentionnés au I de l'article 80 bis du code général des impôts et au I de
+l'article 80 quaterdecies du même code lorsque ces derniers sont imposés à
+l'impôt sur le revenu suivant les règles de droit commun des traitements et
+salaires.
+
+Cette contribution est établie, recouvrée et contrôlée dans les conditions et
+selon les modalités prévues au III de l'article L. 136-6 du présent code.
+
+### Version à compter du 2025-12-31 | LEGIARTI000053278796
+
+Il est institué, au profit de la Caisse nationale d'assurance vieillesse et de
+la Caisse nationale de l'assurance maladie, une contribution salariale de 10 %
+assise sur le montant des avantages mentionnés au I de l'article 80 bis du
+code général des impôts et au I de l'article 80 quaterdecies du même code
+lorsque ces derniers sont imposés à l'impôt sur le revenu suivant les règles
+de droit commun des traitements et salaires.
+
+Cette contribution est établie, recouvrée et contrôlée dans les conditions et
+selon les modalités prévues au III de l'article L. 136-6 du présent code.
+
+### Règles
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « une contribution salariale de 10 % [...] lorsque ces derniers sont
+  # imposés à l'impôt sur le revenu suivant les règles de droit commun des
+  # traitements et salaires »
+  définition taux égal à
+    si applicable et imposé_comme_salaire alors 10% sinon 0,0
+
+  définition contribution égal à avantage * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat avant contenu Contribution
+  résultat salaire contenu Contribution
+  résultat autre_régime contenu Contribution
+  résultat v2026 contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestContribution:
+  définition avant égal à résultat de Contribution avec {
+    -- date_appréciation: |2016-12-30| -- avantage: 1 000 €
+    -- imposé_comme_salaire: vrai }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  définition salaire égal à résultat de Contribution avec {
+    -- date_appréciation: |2016-12-31| -- avantage: 1 234,55 €
+    -- imposé_comme_salaire: vrai }
+  assertion salaire.contribution = 123,46 €
+  définition autre_régime égal à résultat de Contribution avec {
+    -- date_appréciation: |2025-12-30| -- avantage: 1 000 €
+    -- imposé_comme_salaire: faux }
+  assertion autre_régime.contribution = 0 €
+  définition v2026 égal à résultat de Contribution avec {
+    -- date_appréciation: |2025-12-31| -- avantage: 1 000 €
+    -- imposé_comme_salaire: vrai }
+  assertion v2026.contribution = 100 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-06-30| -- avantage: 30 000 000 €
+    -- imposé_comme_salaire: vrai }
+  assertion grand.contribution = 3 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille contenu Texte
+  résultat le_jour contenu Texte
+
+champ d'application TestVersions:
+  définition veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-12-30| }).texte
+  assertion veille sous forme Securitesocialel13714_2016_12_31
+  définition le_jour égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-12-31| }).texte
+  assertion le_jour sous forme Securitesocialel13714_2025_12_31
+```
