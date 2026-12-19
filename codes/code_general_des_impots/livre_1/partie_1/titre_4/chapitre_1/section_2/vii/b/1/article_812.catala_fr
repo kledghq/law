@@ -1,0 +1,95 @@
+> Module Cgi_812
+
+## Code général des impôts, article 812
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; VII : Actes et conventions concernant les sociétés, personnes morales et groupements ; B : Dispositions particulières à certaines conventions ; 1 : Augmentations de capital_
+
+**Augmentation de capital par incorporation : enregistrement gratuit.** Le
+champ EnregistrementGratuit dit si l'augmentation du capital d'une société
+au moyen de l'incorporation de bénéfices, de réserves ou de provisions de
+toute nature est enregistrée gratuitement (I). Une rédaction, en vigueur
+depuis le 1er janvier 2019. Avant, pas de règle (le droit fixe des
+rédactions antérieures n'est pas tenu).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi812_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EnregistrementGratuit:
+  # Date de l'augmentation.
+  entrée date_appréciation contenu date
+  # L'augmentation se fait par incorporation de bénéfices, de réserves ou de
+  # provisions.
+  entrée par_incorporation contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat gratuit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi812_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037986501
+
+I. - L'augmentation, au moyen de l'incorporation de bénéfices, de réserves ou
+de provisions de toute nature, du capital des sociétés est enregistrée
+gratuitement.
+
+II. - (Abrogé).
+
+```catala
+champ d'application EnregistrementGratuit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition gratuit égal à applicable et par_incorporation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGratuit:
+  résultat incorporation contenu EnregistrementGratuit
+  résultat autre contenu EnregistrementGratuit
+  résultat veille contenu EnregistrementGratuit
+
+champ d'application TestGratuit:
+  définition incorporation égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2019-01-01| -- par_incorporation: vrai }
+  définition autre égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2026-12-15| -- par_incorporation: faux }
+  définition veille égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2018-12-31| -- par_incorporation: vrai }
+  assertion incorporation.gratuit
+  assertion non autre.gratuit
+  assertion non veille.applicable et non veille.gratuit
+```
