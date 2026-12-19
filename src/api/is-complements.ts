@@ -2,7 +2,9 @@
  * Impôt sur les sociétés: the contributions of large companies (contribution
  * exceptionnelle, balance of the contribution sociale), the research and
  * innovation credit and its claim, the taxation on cessation, the statement
- * and register of deferred gains and the fine for missing statements.
+ * and register of deferred gains and the fine for missing statements; the
+ * transfer pricing return 2257-SD and documentation and its fine, the CFC
+ * rule of CGI art. 209 B and the declaration of overseas investments.
  */
 
 import * as R from '@kledg/catala-runtime'
@@ -16,6 +18,13 @@ import * as Cess from '../generated/Cgi_201.js'
 import * as Is221 from '../generated/Cgi_221.js'
 import * as Deferred from '../generated/Cgi_54_septies.js'
 import * as Fine from '../generated/Cgi_1763.js'
+import * as Tp2257 from '../generated/Cgi_223_quinquies_b.js'
+import * as TpDoc from '../generated/Lpf_l13_aa.js'
+import * as TpDocNcst from '../generated/Lpf_l13_ab.js'
+import * as TpFine from '../generated/Cgi_1735_ter.js'
+import * as Cfc from '../generated/Cgi_209_b.js'
+import * as CfcReturn from '../generated/Cgian2_102_z.js'
+import * as Overseas from '../generated/Cgi_242_sexies.js'
 
 type Version<T extends { tag: string }> = Exclude<T['tag'], 'AucunTexte'>
 
@@ -709,5 +718,358 @@ export function missingStatementFine(input: { asOf: string; document: StatementF
     ratePercent: percentOf(r.taux),
     repairedInTime: r.repareeATemps,
     fineCents: cents(r.amende),
+  }
+}
+
+// ---------------------------------------------------------------- Transfer pricing: 2257-SD (CGI art. 223 quinquies B), documentation (LPF L13 AA, L13 AB), fine (CGI art. 1735 ter)
+
+const TP_RETURN_IDS: Record<Version<Tp2257.Texte>, string> = { Cgi223quinquiesb2016_12_11: 'LEGIARTI000033613616' }
+const TP_DOC_IDS: Record<Version<TpDoc.Texte>, string> = {
+  Lpfl13aa2018_01_01: 'LEGIARTI000036432380',
+  Lpfl13aa2024_01_01: 'LEGIARTI000048838902',
+}
+const TP_DOC_NCST_IDS: Record<Version<TpDocNcst.Texte>, string> = { Lpfl13ab2010_05_01: 'LEGIARTI000022177772' }
+const TP_FINE_IDS: Record<Version<TpFine.Texte>, string> = {
+  Cgi1735ter2015_01_01: 'LEGIARTI000030023945',
+  Cgi1735ter2023_12_31: 'LEGIARTI000048838857',
+}
+
+/** Size and links of a French company, for the transfer pricing obligations. */
+export interface TransferPricingFacts {
+  /** Turnover excluding VAT of the exercice, cents. */
+  turnoverCents: number
+  /** Gross assets, cents. */
+  grossAssetsCents: number
+  /** Holds at the closing more than half of the capital or voting rights of an entity over the threshold. Default false. */
+  holdsLargeEntity?: boolean
+  /** More than half of its capital or voting rights is held at the closing by an entity over the threshold. Default false. */
+  heldByLargeEntity?: boolean
+  /** Member of a tax group (CGI art. 223 A or 223 A bis). Default false. */
+  taxGroupMember?: boolean
+  /** The tax group includes a legal person that meets one of the conditions. Default false. */
+  groupHasLargeEntity?: boolean
+}
+
+export interface TransferPricingReturn {
+  /** The 2257-SD is due. */
+  due: boolean
+  /** Turnover or gross assets of 50 M€ or more. */
+  sizeTest: boolean
+  /** Six months after the due day of the result return (CGI art. 223, 1). */
+  dueDate: string
+  /** Filed by the parent company of the tax group (II). */
+  filedByParent: boolean
+  /** Transactions summarised by nature above this aggregate amount (I bis, 2°, b), cents. */
+  transactionThresholdCents: number
+  form: '2257-SD'
+}
+
+/**
+ * The return on the transfer pricing policy n° 2257-SD (CGI art. 223
+ * quinquies B): due by a company with turnover or gross assets of 50 M€ or
+ * more, or linked by more than half of the capital to such an entity, or in
+ * a tax group with one; filed within six months of the result return. Rule
+ * held from 2018-01-01. `asOf` is the closing day.
+ */
+export function transferPricingReturn(input: { asOf: string } & TransferPricingFacts): Dated<TransferPricingReturn> {
+  const asOf = day(input.asOf)
+  const { texte } = Tp2257.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Tp2257.declaration({
+    dateAppreciationIn: asOf,
+    chiffreAffairesHtIn: money(input.turnoverCents, 'turnoverCents'),
+    actifBrutIn: money(input.grossAssetsCents, 'grossAssetsCents'),
+    detientUneEntiteViseeIn: input.holdsLargeEntity ?? false,
+    detenueParUneEntiteViseeIn: input.heldByLargeEntity ?? false,
+    membreDUnGroupeFiscalIn: input.taxGroupMember ?? false,
+    groupeAvecUneEntiteViseeIn: input.groupHasLargeEntity ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 223 quinquies B', TP_RETURN_IDS[texte.tag])],
+    due: r.declarationDue,
+    sizeTest: r.conditionDeTaille,
+    dueDate: iso(r.dateLimite),
+    filedByParent: r.souscriteParLaSocieteMere,
+    transactionThresholdCents: cents(r.seuilDesOperations),
+    form: '2257-SD',
+  }
+}
+
+export interface TransferPricingDocumentationInput extends TransferPricingFacts {
+  /** First day of the exercice. */
+  asOf: string
+  /** Transactions of any kind with linked entities established outside France. */
+  foreignRelatedTransactions: boolean
+  /** Transactions with linked entities in a non-cooperative State or territory (CGI art. 238-0 A). Default false. */
+  nonCooperativeStateTransactions?: boolean
+  /** Day the formal notice to produce the documentation is received, if any. */
+  formalNoticeOn?: string
+}
+
+export interface TransferPricingDocumentation {
+  /** A master file and a local file are due, available at the start of a tax audit. */
+  due: boolean
+  /** Turnover or gross assets threshold: 400 M€, 150 M€ for exercices opened from 2024-01-01, cents. */
+  thresholdCents: number
+  /** The extra documentation of LPF L13 AB is due (non-cooperative State). */
+  nonCooperativeStateFileDue: boolean
+  /** Last day to answer the formal notice (thirty days), null without a notice. */
+  formalNoticeDeadline: string | null
+}
+
+/**
+ * The transfer pricing documentation (master file and local file) of LPF
+ * art. L13 AA, with the extra documentation of L13 AB for transactions with
+ * linked entities in a non-cooperative State, and the thirty days to produce
+ * it after a formal notice. Rule held from 2018-01-01. `asOf` is the first
+ * day of the exercice.
+ */
+export function transferPricingDocumentation(input: TransferPricingDocumentationInput): Dated<TransferPricingDocumentation> {
+  const asOf = day(input.asOf)
+  const { texte } = TpDoc.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = TpDoc.documentation({
+    dateAppreciationIn: asOf,
+    chiffreAffairesHtIn: money(input.turnoverCents, 'turnoverCents'),
+    actifBrutIn: money(input.grossAssetsCents, 'grossAssetsCents'),
+    detientUneEntiteViseeIn: input.holdsLargeEntity ?? false,
+    detenueParUneEntiteViseeIn: input.heldByLargeEntity ?? false,
+    membreDUnGroupeFiscalIn: input.taxGroupMember ?? false,
+    groupeAvecUneEntiteViseeIn: input.groupHasLargeEntity ?? false,
+    transactionsAvecDesEntreprisesAssocieesIn: input.foreignRelatedTransactions,
+    dateMiseEnDemeureIn: day(input.formalNoticeOn ?? input.asOf),
+  })
+  const ncst = TpDocNcst.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const c = TpDocNcst.documentationComplementaire({
+    dateAppreciationIn: asOf,
+    documentationL13AaDueIn: r.documentationDue,
+    transactionsAvecUnEtatNonCooperatifIn: input.nonCooperativeStateTransactions ?? false,
+  })
+  const sources: LawSource[] = [art('LPF, art. L13 AA', TP_DOC_IDS[texte.tag])]
+  if (ncst.tag !== 'AucunTexte') sources.push(art('LPF, art. L13 AB', TP_DOC_NCST_IDS[ncst.tag]))
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources,
+    due: r.documentationDue,
+    thresholdCents: cents(r.seuil),
+    nonCooperativeStateFileDue: c.documentationComplementaireDue,
+    formalNoticeDeadline: input.formalNoticeOn === undefined ? null : iso(r.dateLimiteMiseEnDemeure),
+  }
+}
+
+/**
+ * The fine of CGI art. 1735 ter, per exercice audited, when the transfer
+ * pricing documentation is not produced, or only in part, after the formal
+ * notice: up to the higher of 0.5 % of the transactions concerned and 5 % of
+ * the reassessments under art. 57 on them, and not below 10 000 €, 50 000 €
+ * from 2023-12-31. The administration sets it between the two by the
+ * seriousness. Rule held from 2018-01-01. `asOf` is the day the failure is
+ * found.
+ */
+export function transferPricingDocumentationFine(input: { asOf: string; transactionsCents: number; reassessmentsCents?: number }): Dated<{ minimumCents: number; maximumCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = TpFine.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = TpFine.amende({
+    dateAppreciationIn: asOf,
+    transactionsConcerneesIn: money(input.transactionsCents, 'transactionsCents'),
+    rectificationsIn: money(input.reassessmentsCents ?? 0, 'reassessmentsCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1735 ter', TP_FINE_IDS[texte.tag])],
+    minimumCents: cents(r.amendeMinimale),
+    maximumCents: cents(r.amendeMaximale),
+  }
+}
+
+// ---------------------------------------------------------------- Controlled foreign companies (CGI art. 209 B; CGI ann. II art. 102 Z)
+
+const CFC_IDS: Record<Version<Cfc.Texte>, string> = { Cgi209b2015_01_01: 'LEGIARTI000029355796' }
+const CFC_RETURN_IDS: Record<Version<CfcReturn.Texte>, string> = {
+  Cgian2102z2006_10_27: 'LEGIARTI000006295307',
+  Cgian2102z2019_06_08: 'LEGIARTI000038668471',
+}
+
+export interface ControlledForeignCompanyInput {
+  /** Closing day of the exercice of the foreign enterprise or entity. */
+  asOf: string
+  /** `branch`: an enterprise run abroad; `entity`: a legal person, trust or similar entity established abroad. */
+  form: 'branch' | 'entity'
+  /** Direct or indirect holding of shares, financial or voting rights, in percent (209 B, I, 2, holdings of a to d included). Entity only. */
+  holdingPercent?: number
+  /** More than 50 % of the entity is held by French enterprises acting in concert or linked (art. 57): threshold 5 %. Default false. */
+  heldByLinkedFrenchCompanies?: boolean
+  /** Share of the shares or financial rights held, in percent, for the taxable share (a to d left out). Default holdingPercent. */
+  sharePercent?: number
+  /** Not taxable abroad. Default false. */
+  notTaxed?: boolean
+  /** Profit tax paid abroad, cents. */
+  localTaxCents: number
+  /** Tax that would have been due in France, cents. */
+  frenchTaxCents: number
+  /** Established in an EU State. Default false. */
+  inEu?: boolean
+  /** An artificial arrangement to avoid French tax. Default false. */
+  artificial?: boolean
+  /** The company shows the operations mainly have another object and effect than locating profits there. Default false. */
+  mainPurposeProof?: boolean
+  /** Effective industrial or commercial activity, mainly in the State of establishment. Default false. */
+  effectiveActivity?: boolean
+  /** Profit of the exercice, determined by the rules of the CGI, cents (negative for a loss). */
+  profitCents: number
+  /** The local tax is comparable to the corporate tax. Default true. */
+  localTaxComparable?: boolean
+  /** Withholdings on dividends, interest or royalties of another State meeting 209 B, I, 5, at the treaty rate, cents. Default 0. */
+  thirdStateWithholdingsCents?: number
+}
+
+export interface ControlledForeignCompany {
+  /** More than 50 % (5 %) held, or a branch. */
+  controlled: boolean
+  /** Privileged tax regime (CGI art. 238 A): local tax at least 40 % lower (more than half until 2019). */
+  privilegedRegime: boolean
+  /** Set aside by 209 B, II (EU, not artificial) or III (purpose, effective activity). */
+  safeHarbour: 'eu' | 'purpose' | null
+  /** The profits are taxed in France. */
+  taxable: boolean
+  /** Positive profit in the share held, cents. */
+  taxableIncomeCents: number
+  /** Deemed received the first day of the month after the foreign closing. */
+  deemedReceivedOn: string
+  /** Local tax set off, in the share held, cents. */
+  localTaxCreditCents: number
+  /** Third State withholdings set off, cents. */
+  withholdingCreditCents: number
+  /** Return with the result return (102 Z): `full` (I, a to f), `reduced` (II: a and b, worth express mention of art. 1727), none. */
+  statement: 'full' | 'reduced' | null
+}
+
+/**
+ * The CFC rule of CGI art. 209 B: profits of an enterprise run abroad, or of
+ * an entity more than 50 % held (5 % when French linked companies hold more
+ * than 50 %), under a privileged tax regime (art. 238 A), taxed in France in
+ * the share held, unless established in the EU without artificial
+ * arrangement (II) or the company shows another main purpose, deemed for an
+ * effective industrial or commercial activity (III); local tax and treaty
+ * withholdings set off; with the statement of CGI ann. II art. 102 Z. Rule
+ * held from 2018-01-01.
+ */
+export function controlledForeignCompany(input: ControlledForeignCompanyInput): Dated<ControlledForeignCompany> {
+  const asOf = day(input.asOf)
+  const { texte } = Cfc.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const pct = (n: number | undefined, name: string): R.Decimal => {
+    const v = n ?? 0
+    if (!Number.isFinite(v) || v < 0 || v > 100) throw new RangeError(`${name} must be a percentage between 0 and 100, got ${v}`)
+    return new R.Decimal(BigInt(Math.round(v * 10_000)), 1_000_000n)
+  }
+  const r = Cfc.beneficesEtrangers({
+    dateAppreciationIn: asOf,
+    formeIn: (input.form === 'branch' ? Cfc.Forme.EntrepriseExploitee : Cfc.Forme.EntiteJuridique)(null),
+    tauxDeDetentionIn: pct(input.holdingPercent, 'holdingPercent'),
+    detenueParDesEntreprisesFrancaisesLieesIn: input.heldByLinkedFrenchCompanies ?? false,
+    proportionDetenueIn: pct(input.sharePercent ?? input.holdingPercent, 'sharePercent'),
+    nonImposableIn: input.notTaxed ?? false,
+    impotLocalIn: money(input.localTaxCents, 'localTaxCents'),
+    impotEnFranceIn: money(input.frenchTaxCents, 'frenchTaxCents'),
+    etablieDansLUnionEuropeenneIn: input.inEu ?? false,
+    montageArtificielIn: input.artificial ?? false,
+    preuveObjetPrincipalIn: input.mainPurposeProof ?? false,
+    activiteIndustrielleOuCommercialeEffectiveIn: input.effectiveActivity ?? false,
+    beneficeIn: money(input.profitCents, 'profitCents'),
+    impotLocalComparableIn: input.localTaxComparable ?? true,
+    retenuesDeSourceTierceIn: money(input.thirdStateWithholdingsCents ?? 0, 'thirdStateWithholdingsCents'),
+  })
+  const inI = r.controle && r.regimePrivilegie
+  const safeHarbour = !inI ? null : r.excluParLeIi ? 'eu' : r.excluParLeIii ? 'purpose' : null
+  const statementText = CfcReturn.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const s = CfcReturn.declarationJointe({
+    dateAppreciationIn: asOf,
+    releveDuIIn: r.imposable,
+    estimeReleverDuIiOuDuIiiIn: safeHarbour !== null,
+  })
+  const sources: LawSource[] = [art('CGI, art. 209 B', CFC_IDS[texte.tag])]
+  if (statementText.tag !== 'AucunTexte') sources.push(art('CGI, ann. II, art. 102 Z', CFC_RETURN_IDS[statementText.tag]))
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources,
+    controlled: r.controle,
+    privilegedRegime: r.regimePrivilegie,
+    safeHarbour,
+    taxable: r.imposable,
+    taxableIncomeCents: cents(r.revenuImposable),
+    deemedReceivedOn: iso(r.dateAcquisition),
+    localTaxCreditCents: cents(r.impotLocalImputable),
+    withholdingCreditCents: cents(r.retenuesImputables),
+    statement: s.declarationComplete ? 'full' : s.declarationReduite ? 'reduced' : null,
+  }
+}
+
+// ---------------------------------------------------------------- Overseas productive investments (CGI art. 242 sexies)
+
+const OVERSEAS_IDS: Record<Version<Overseas.Texte>, string> = {
+  Cgi242sexies2014_07_01: 'LEGIARTI000028418204',
+  Cgi242sexies2018_12_31: 'LEGIARTI000037992251',
+  Cgi242sexies2022_01_01: 'LEGIARTI000042912640',
+}
+
+/** The overseas investment scheme the investment benefits from (by CGI article). */
+export type OverseasInvestmentScheme = '199 undecies A' | '199 undecies B' | '199 undecies C' | '217 undecies' | '217 duodecies' | '244 quater W' | '244 quater X' | '244 quater Y' | 'other'
+
+export interface OverseasInvestmentDeclaration {
+  /** The declaration of the investment (nature, place, financing, operating conditions) is due. */
+  due: boolean
+  /** It gives the identity of the lessee. */
+  lesseeIdentity: boolean
+  /** Same day as the result return of the exercice of the investment (completion, for a building). */
+  dueDate: string
+  /** The form the administration set (CGI ann. III art. 46 quaterdecies Y fixes its model). */
+  form: '2083-SD'
+}
+
+/**
+ * The declaration of an overseas productive investment benefiting from one
+ * of the schemes of CGI art. 242 sexies (217 duodecies from 2018-12-31, 244
+ * quater Y from 2022-01-01), due with the result return of the exercice in
+ * which it is made or, for a building, completed; the lessee's identity for
+ * an investment made to be leased. Missing or late: the fine of CGI art.
+ * 1729 B (lateDocumentFine, controle-fiscal.ts). Rule held from 2018-01-01.
+ * `asOf` is the closing day of that exercice.
+ */
+export function overseasInvestmentDeclaration(input: { asOf: string; scheme: OverseasInvestmentScheme; leased?: boolean }): Dated<OverseasInvestmentDeclaration> {
+  const asOf = day(input.asOf)
+  const { texte } = Overseas.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const schemes = {
+    '199 undecies A': Overseas.Regime.Article199UndeciesA,
+    '199 undecies B': Overseas.Regime.Article199UndeciesB,
+    '199 undecies C': Overseas.Regime.Article199UndeciesC,
+    '217 undecies': Overseas.Regime.Article217Undecies,
+    '217 duodecies': Overseas.Regime.Article217Duodecies,
+    '244 quater W': Overseas.Regime.Article244QuaterW,
+    '244 quater X': Overseas.Regime.Article244QuaterX,
+    '244 quater Y': Overseas.Regime.Article244QuaterY,
+    other: Overseas.Regime.AutreRegime,
+  }
+  const r = Overseas.declaration({ dateAppreciationIn: asOf, regimeIn: schemes[input.scheme](null), donneEnLocationIn: input.leased ?? false })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 242 sexies', OVERSEAS_IDS[texte.tag])],
+    due: r.declarationDue,
+    lesseeIdentity: r.identiteDuLocataire,
+    dueDate: iso(r.dateLimite),
+    form: '2083-SD',
   }
 }
