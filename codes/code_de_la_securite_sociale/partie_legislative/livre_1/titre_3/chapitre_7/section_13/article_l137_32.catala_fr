@@ -1,6 +1,69 @@
+> Module Securite_sociale_l137_32
+
 ## Code de la sécurité sociale, article L137-32
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 13 : Contribution sociale de solidarité à la charge des sociétés_
+
+**Contribution sociale de solidarité des sociétés : taux, abattement,
+exigibilité.** Le champ Contribution donne la contribution due au titre
+d'une année : 0,16 % du chiffre d'affaires réalisé l'année précédente, après
+un abattement de 19 millions d'euros, exigible le 15 mai de l'année qui suit
+la réalisation de ce chiffre d'affaires. Son fait générateur est l'existence
+de l'entreprise au 1er janvier de l'année au titre de laquelle elle est due :
+la date d'appréciation est ce 1er janvier. Les deux rédactions tenues (14
+juin 2018, 1er janvier 2027) ont les mêmes taux, abattement et date.
+
+Lectures retenues : la contribution est arrondie au centime ; le chiffre
+d'affaires est celui de l'article L137-33, donné en entrée, après les
+exclusions des alinéas suivants (refacturations entre membres, ventes entre
+sociétés liées, coopératives, intérêts de centralisation), qui ne sont pas
+écrites ; le plafonnement en fonction de la marge, que des décrets « peuvent
+prévoir », non plus. Jusqu'au 13 juin 2018, la même règle était à l'article
+L651-3 (module Securite_sociale_l651_3). Avant le 14 juin 2018, aucune règle
+ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13732_2018_06_14
+  -- Securitesocialel13732_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  # Le 1er janvier de l'année au titre de laquelle la contribution est due.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires de l'article L137-33 réalisé l'année précédente.
+  entrée chiffre_affaires contenu argent
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat abattement contenu argent
+  résultat assiette contenu argent
+  résultat contribution contenu argent
+  # « exigible au 15 mai de l'année qui suit la réalisation de ce chiffre
+  # d'affaires ».
+  résultat exigible_le contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-06-14|
+  conséquence égal à Securitesocialel13732_2018_06_14
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Securitesocialel13732_2027_01_01
+```
 
 ### Version du 2018-06-14 au 2027-01-01 | LEGIARTI000037054450
 
@@ -122,3 +185,75 @@ montant des intérêts servis en contrepartie de ces mêmes opérations.
 Les dispositions du premier alinéa sont applicables aux entreprises de négoce
 en l'état des produits du sol et de l'élevage, engrais et produits connexes,
 achetant et vendant directement aux coopératives agricoles.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : « Son taux est fixé à 0,16 % » ; « après application
+  # d'un abattement égal à 19 millions d'euros ».
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,16 %
+
+  définition abattement égal à
+    si texte sous forme AucunTexte alors 0 € sinon 19 000 000 €
+
+  définition assiette égal à
+    si texte sous forme AucunTexte ou chiffre_affaires <= abattement alors 0 €
+    sinon chiffre_affaires - abattement
+
+  définition contribution égal à assiette * taux
+
+  # Le chiffre d'affaires est celui de l'année qui précède l'année de la
+  # contribution : l'année suivante est celle de la date d'appréciation.
+  définition exigible_le égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation), 5, 15
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu Contribution
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-13| }).texte
+  définition r égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-06-13| -- chiffre_affaires: 30 000 000 € }
+  assertion texte sous forme AucunTexte
+  assertion r.contribution = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat sous_abattement contenu Contribution
+  résultat à_l_abattement contenu Contribution
+  résultat au_dessus contenu Contribution
+  résultat en_2027 contenu Contribution
+
+champ d'application TestContribution:
+  définition sous_abattement égal à résultat de Contribution avec {
+    -- date_appréciation: |2019-01-01| -- chiffre_affaires: 800 000 € }
+  définition à_l_abattement égal à résultat de Contribution avec {
+    -- date_appréciation: |2019-01-01| -- chiffre_affaires: 19 000 000 € }
+  # Chiffre d'affaires au-delà de 2^31 centimes.
+  définition au_dessus égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-01-01| -- chiffre_affaires: 25 000 000 € }
+  définition en_2027 égal à résultat de Contribution avec {
+    -- date_appréciation: |2027-01-01| -- chiffre_affaires: 19 000 123,45 € }
+  assertion sous_abattement.contribution = 0 €
+  assertion sous_abattement.exigible_le = |2019-05-15|
+  assertion à_l_abattement.assiette = 0 € et à_l_abattement.contribution = 0 €
+  assertion au_dessus.assiette = 6 000 000 €
+  assertion au_dessus.contribution = 9 600 €
+  assertion au_dessus.exigible_le = |2026-05-15|
+  assertion en_2027.taux = 0,0016 et en_2027.contribution = 0,20 €
+```

@@ -1,6 +1,71 @@
+> Module Securite_sociale_l137_30
+
 ## Code de la sécurité sociale, article L137-30
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 13 : Contribution sociale de solidarité à la charge des sociétés_
+
+**Redevables de la contribution sociale de solidarité des sociétés, à compter
+du 14 juin 2018.** Le champ Redevable dit si une société est à la charge de la
+contribution selon sa forme : sociétés anonymes et sociétés par actions
+simplifiées (1°), sociétés à responsabilité limitée (2°), sociétés en
+commandite (3°), sociétés en nom collectif (6°), groupements d'intérêt
+économique (7°). Les autres redevables de l'article (personnes morales de
+droit public, groupements d'intérêt public, personnes morales étrangères,
+établissements de crédit, assurances, coopératives, sociétés européennes)
+ne sont pas écrits : forme AutreForme, non redevable ici.
+
+Ces règles viennent de l'article L651-1 (module Securite_sociale_l651_1),
+qui les tenait jusqu'au 13 juin 2018. Les deux rédactions tenues (14 juin
+2018, 1er janvier 2027) visent les mêmes formes. Avant le 14 juin 2018,
+aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13730_2018_06_14
+  -- Securitesocialel13730_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Forme:
+  # 1° ; la société par actions simplifiée unipersonnelle en est une.
+  -- SociétéAnonyme
+  -- SociétéParActionsSimplifiée
+  # 2° ; l'EURL en est une.
+  -- SociétéÀResponsabilitéLimitée
+  -- SociétéEnCommandite
+  -- SociétéEnNomCollectif
+  -- GroupementDIntérêtÉconomique
+  -- AutreForme
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  entrée forme contenu Forme
+  interne texte contenu Texte
+  # La rédaction applicable institue la contribution.
+  résultat visé contenu booléen
+  résultat redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-06-14|
+  conséquence égal à Securitesocialel13730_2018_06_14
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Securitesocialel13730_2027_01_01
+```
 
 ### Version du 2018-06-14 au 2027-01-01 | LEGIARTI000037054263
 
@@ -127,3 +192,61 @@ et L. 931-28 du code rural et de la pêche maritime ;
 commerce et des sociétés coopératives européennes, au sens du règlement (CE)
 1435/2003 du Conseil du 22 juillet 2003 relatif au statut de la société
 coopérative européenne.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition visé égal à non (texte sous forme AucunTexte)
+
+  # 1°, 2°, 3°, 6° et 7°, les mêmes dans les deux rédactions.
+  définition redevable égal à
+    visé et
+    selon forme sous forme
+    -- SociétéAnonyme: vrai
+    -- SociétéParActionsSimplifiée: vrai
+    -- SociétéÀResponsabilitéLimitée: vrai
+    -- SociétéEnCommandite: vrai
+    -- SociétéEnNomCollectif: vrai
+    -- GroupementDIntérêtÉconomique: vrai
+    -- AutreForme: faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-13| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat sas contenu Redevable
+  résultat sarl contenu Redevable
+  résultat autre contenu Redevable
+  résultat en_2027 contenu Redevable
+
+champ d'application TestRedevable:
+  définition sas égal à résultat de Redevable avec {
+    -- date_appréciation: |2018-06-14| -- forme: SociétéParActionsSimplifiée }
+  définition sarl égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-12-31| -- forme: SociétéÀResponsabilitéLimitée }
+  définition autre égal à résultat de Redevable avec {
+    -- date_appréciation: |2024-01-01| -- forme: AutreForme }
+  définition en_2027 égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- forme: GroupementDIntérêtÉconomique }
+  assertion sas.visé et sas.redevable
+  assertion sarl.redevable
+  assertion autre.visé et non autre.redevable
+  assertion en_2027.redevable
+```
