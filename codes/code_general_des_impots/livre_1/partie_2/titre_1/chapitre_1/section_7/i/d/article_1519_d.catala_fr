@@ -1,0 +1,716 @@
+> Module Cgi_1519_d
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, article 1519 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section VII : Autres taxes communales ; I : Taxes obligatoires ; D : Imposition forfaitaire sur les entreprises de réseaux_
+
+**Imposition forfaitaire sur les entreprises de réseaux : éoliennes
+terrestres et hydroliennes.** Le champ ImpositionÉolienne dit si
+l'installation est soumise (puissance installée d'au moins 100 kilowatts,
+I), donne le tarif par kilowatt de l'année, le montant (tarif fois la
+puissance installée au 1er janvier, III) et la date limite de la déclaration
+(deuxième jour ouvré suivant le 1er mai de l'année d'imposition, IV). Tarifs
+par kilowatt : 7,40 € (2017), 7,47 € (2018), 7,57 € (2019), 7,65 € (2020),
+7,70 € (2021), 7,82 € (2022), 8,16 € (2023), 8,36 € (2024), 8,51 € (2025),
+8,62 € (2026). Rédactions tenues depuis le 5 mai 2017 ; avant, AucunTexte.
+
+Lectures retenues. Les tarifs sont revalorisés chaque année (II de l'article
+1635-0 quinquies) et chaque rédaction publiée en cours d'année porte le tarif
+de cette année : la date d'appréciation est le 31 décembre de l'année
+d'imposition, et année_du_tarif dit l'année dont la rédaction applicable
+porte le tarif (une année dont le tarif n'est pas encore publié reçoit le
+dernier publié, année_du_tarif le montre). L'imposition est due par
+l'exploitant au 1er janvier (II) : la puissance est celle du 1er janvier.
+Le montant est arrondi au centime ; l'arrondi à l'euro des impositions
+directes est laissé à l'appelant. Reste à l'appréciation : la déclaration
+en cas de création, de changement d'exploitant ou de cessation (avant le 1er
+janvier qui suit), le recouvrement comme en matière de cotisation foncière
+des entreprises.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1519d_2017_05_05
+  -- Cgi1519d_2018_06_23
+  -- Cgi1519d_2019_06_08
+  -- Cgi1519d_2020_07_25
+  -- Cgi1519d_2021_06_12
+  -- Cgi1519d_2022_05_07
+  -- Cgi1519d_2023_06_03
+  -- Cgi1519d_2024_06_02
+  -- Cgi1519d_2025_06_19
+  -- Cgi1519d_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application ImpositionÉolienne:
+  # Le 31 décembre de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Puissance électrique installée au 1er janvier, en kilowatts.
+  entrée puissance_kw contenu décimal
+  interne texte contenu Texte
+  interne année contenu entier
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  résultat assujetti contenu booléen
+  # Année dont la rédaction applicable porte le tarif.
+  résultat année_du_tarif contenu entier
+  # En euros par kilowatt.
+  résultat tarif contenu décimal
+  résultat montant contenu argent
+  résultat date_limite_déclaration contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-05-05|
+  conséquence égal à Cgi1519d_2017_05_05
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgi1519d_2018_06_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi1519d_2019_06_08
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi1519d_2020_07_25
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi1519d_2021_06_12
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi1519d_2022_05_07
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi1519d_2023_06_03
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi1519d_2024_06_02
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi1519d_2025_06_19
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1519d_2026_07_01
+```
+
+```catala
+champ d'application ImpositionÉolienne:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  # I : « dont la puissance électrique installée [...] est supérieure ou
+  # égale à 100 kilowatts ».
+  définition assujetti égal à
+    non (texte sous forme AucunTexte) et puissance_kw >= 100,0
+
+  # III : « Le tarif annuel de l'imposition forfaitaire est fixé à [...] €
+  # par kilowatt de puissance installée ».
+  définition tarif égal à 0,0
+  exception définition tarif sous condition texte sous forme Cgi1519d_2017_05_05
+  conséquence égal à 7,40
+  exception définition tarif sous condition texte sous forme Cgi1519d_2018_06_23
+  conséquence égal à 7,47
+  exception définition tarif sous condition texte sous forme Cgi1519d_2019_06_08
+  conséquence égal à 7,57
+  exception définition tarif sous condition texte sous forme Cgi1519d_2020_07_25
+  conséquence égal à 7,65
+  exception définition tarif sous condition texte sous forme Cgi1519d_2021_06_12
+  conséquence égal à 7,70
+  exception définition tarif sous condition texte sous forme Cgi1519d_2022_05_07
+  conséquence égal à 7,82
+  exception définition tarif sous condition texte sous forme Cgi1519d_2023_06_03
+  conséquence égal à 8,16
+  exception définition tarif sous condition texte sous forme Cgi1519d_2024_06_02
+  conséquence égal à 8,36
+  exception définition tarif sous condition texte sous forme Cgi1519d_2025_06_19
+  conséquence égal à 8,51
+  exception définition tarif sous condition texte sous forme Cgi1519d_2026_07_01
+  conséquence égal à 8,62
+
+  définition année_du_tarif égal à 0
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2017_05_05
+  conséquence égal à 2017
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2018_06_23
+  conséquence égal à 2018
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2019_06_08
+  conséquence égal à 2019
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2020_07_25
+  conséquence égal à 2020
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2021_06_12
+  conséquence égal à 2021
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2022_05_07
+  conséquence égal à 2022
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2023_06_03
+  conséquence égal à 2023
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2024_06_02
+  conséquence égal à 2024
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2025_06_19
+  conséquence égal à 2025
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519d_2026_07_01
+  conséquence égal à 2026
+
+  définition montant égal à
+    si assujetti alors 1 € * (tarif * puissance_kw) sinon 0 €
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai de l'année
+  # d'imposition ».
+  définition date_limite_déclaration sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit premier_mai égal à Date.depuis_année_mois_jour de année, 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Version du 2017-05-05 au 2018-06-23 | LEGIARTI000034596661
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 7,40 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2018-06-23 au 2019-06-08 | LEGIARTI000037100127
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 7,47 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2019-06-08 au 2020-07-25 | LEGIARTI000038686776
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 7,57 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042160054
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 7,65 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2021-06-12 au 2022-05-07 | LEGIARTI000043663084
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 7,70 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045765092
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 7,82 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623305
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 8,16 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641382
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 8,36 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051764719
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 8,51 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373218
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux installations terrestres de production d'électricité utilisant
+l'énergie mécanique du vent et aux installations de production d'électricité
+utilisant l'énergie mécanique hydraulique des courants situées dans les eaux
+intérieures ou dans la mer territoriale, dont la puissance électrique
+installée au sens des articles L. 311-1 et suivants du code de l'énergie est
+supérieure ou égale à 100 kilowatts.
+
+II. – L'imposition forfaitaire est due chaque année par l'exploitant de
+l'installation de production d'électricité au 1er janvier de l'année
+d'imposition.
+
+III. – Le tarif annuel de l'imposition forfaitaire est fixé à 8,62 € par
+kilowatt de puissance installée au 1er janvier de l'année d'imposition.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition :
+
+a) Le nombre d'installations de production d'électricité utilisant l'énergie
+mécanique du vent par commune et, pour chacune d'elles, la puissance installée
+;
+
+b) Pour chaque commune où est installé un point de raccordement d'une
+installation de production d'électricité utilisant l'énergie mécanique
+hydraulique au réseau public de distribution ou de transport d'électricité, le
+nombre de ces installations et, pour chacune d'elles, la puissance installée.
+
+En cas de création d'installation de production d'électricité mentionnée au I
+ou de changement d'exploitant, la déclaration mentionnée au premier alinéa
+doit être souscrite avant le 1er janvier de l'année suivant celle de la
+création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une installation de production
+d'électricité mentionnée au I, l'exploitant est tenu d'en faire la déclaration
+au service des impôts dont dépend l'unité de production avant le 1er janvier
+de l'année suivant celle de la cessation lorsque la cessation intervient en
+cours d'année, ou avant le 1er janvier de l'année de la cessation lorsque
+celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-04| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat a2017 contenu ImpositionÉolienne
+  résultat veille_2018 contenu ImpositionÉolienne
+  résultat a2018 contenu ImpositionÉolienne
+  résultat a2025 contenu ImpositionÉolienne
+  résultat a2026 contenu ImpositionÉolienne
+  résultat a2027 contenu ImpositionÉolienne
+  résultat seuil contenu ImpositionÉolienne
+  résultat sous_seuil contenu ImpositionÉolienne
+  résultat gros_parc contenu ImpositionÉolienne
+
+champ d'application TestTarifs:
+  définition a2017 égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2017-12-31| -- puissance_kw: 2000,0 }
+  assertion a2017.tarif = 7,40 et a2017.montant = 14 800 €
+  # Veille de la rédaction du 23 juin 2018 : encore le tarif de 2017.
+  définition veille_2018 égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2018-06-22| -- puissance_kw: 2000,0 }
+  assertion veille_2018.tarif = 7,40 et veille_2018.année_du_tarif = 2017
+  définition a2018 égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2018-12-31| -- puissance_kw: 2000,0 }
+  assertion a2018.tarif = 7,47 et a2018.montant = 14 940 €
+  # 1er mai 2018 un mardi : jeudi 3 (le 2 est le premier jour ouvré).
+  assertion a2018.date_limite_déclaration = |2018-05-03|
+  définition a2025 égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2025-12-31| -- puissance_kw: 12000,0 }
+  assertion a2025.tarif = 8,51 et a2025.montant = 102 120 €
+  assertion a2025.date_limite_déclaration = |2025-05-05|
+  définition a2026 égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2026-12-31| -- puissance_kw: 12000,0 }
+  assertion a2026.tarif = 8,62 et a2026.année_du_tarif = 2026
+  assertion a2026.montant = 103 440 €
+  assertion a2026.date_limite_déclaration = |2026-05-05|
+  # Tarif de 2027 non publié : le dernier publié, celui de 2026.
+  définition a2027 égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2027-12-31| -- puissance_kw: 100,0 }
+  assertion a2027.année_du_tarif = 2026 et a2027.montant = 862 €
+  # « supérieure ou égale à 100 kilowatts ».
+  définition seuil égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2026-12-31| -- puissance_kw: 100,0 }
+  assertion seuil.assujetti
+  définition sous_seuil égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2026-12-31| -- puissance_kw: 99,9 }
+  assertion non sous_seuil.assujetti et sous_seuil.montant = 0 €
+  # Au-delà de 2^31 centimes : 3 000 000 kW x 8,62 € = 25 860 000 €.
+  définition gros_parc égal à résultat de ImpositionÉolienne avec
+    { -- date_appréciation: |2026-12-31| -- puissance_kw: 3000000,0 }
+  assertion gros_parc.montant = 25 860 000 €
+```
