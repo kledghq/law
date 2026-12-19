@@ -1,0 +1,227 @@
+> Module Idcc1486_duree_travail_4_4
+
+## Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 4.4
+
+_Chapitre II : Dispositions relatives aux horaires de travail ; Réalisation de missions avec autonomie complète ; Rémunération_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005679936
+
+**What this article computes.** PlancherForfaitJours donne la rémunération
+annuelle minimale d'un salarié en forfait annuel en jours : 120 % du minimum
+conventionnel de sa catégorie, et à compter du 1er juillet 2024 122 % pour
+la position 2.3 des cadres. Lectures : le minimum conventionnel annuel est
+douze fois le salaire minimal hiérarchique mensuel du coefficient ; le
+plancher est celui d'un forfait de 218 jours, un forfait réduit défini en
+entreprise n'est pas proratisé ici. Avant le 1er août 2014, pas de règle
+tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486dureetravail_2014_08_01
+  -- Idcc1486dureetravail_2024_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlancherForfaitJours:
+  entrée date_appréciation contenu date
+  # Salaire minimal hiérarchique mensuel du coefficient du salarié.
+  entrée salaire_minimal_mensuel contenu argent
+  # Cadre classé en position 2.3.
+  entrée position_2_3 contenu booléen
+  entrée rémunération_annuelle contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat plancher contenu argent
+  résultat conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-08-01|
+  conséquence égal à Idcc1486dureetravail_2014_08_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-07-01|
+  conséquence égal à Idcc1486dureetravail_2024_07_01
+```
+
+### Règles communes
+
+```catala
+champ d'application PlancherForfaitJours:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucun
+  définition taux égal à 0,0
+  définition plancher égal à salaire_minimal_mensuel * 12,0 * taux
+  définition conforme égal à applicable et rémunération_annuelle >= plancher
+```
+
+### Version du 2014-08-01 au 2024-07-01 | KALIARTI000029330154
+
+Le personnel ainsi concerné doit bénéficier d'une rémunération annuelle au
+moins égale à 120 % du minimum conventionnel de sa catégorie sur la base d'un
+forfait annuel de 218 jours travaillés ou sur la base du forfait défini en
+entreprise.
+
+Chaque année, l'employeur est tenu de vérifier que la rémunération annuelle
+versée au salarié est au moins égale à 120 % du minimum conventionnel de son
+coefficient.
+
+La rémunération mensuelle du salarié est lissée sur la période annuelle de
+référence quel que soit le nombre de jours travaillés au cours du mois,
+conformément aux dispositions légales et réglementaires.
+
+L'adoption de cette modalité de gestion du temps de travail ne peut entraîner
+une baisse du salaire brut en vigueur à la date de ce choix.
+
+Lorsqu'un salarié ayant conclu une convention de forfait en jours perçoit une
+rémunération manifestement sans rapport avec les sujétions qui lui sont
+imposées, il peut, nonobstant toute clause contraire, conventionnelle ou
+contractuelle, saisir le juge judiciaire afin que lui soit allouée une
+indemnité calculée en fonction du préjudice subi, eu égard notamment au niveau
+du salaire pratiqué dans l'entreprise et correspondant à sa qualification
+conformément aux dispositions légales.
+
+```catala
+champ d'application PlancherForfaitJours:
+  # « au moins égale à 120 % du minimum conventionnel de sa catégorie ».
+  exception aucun
+  définition taux sous condition texte sous forme Idcc1486dureetravail_2014_08_01
+  conséquence égal à 120 %
+```
+
+### Version à compter du 2024-07-01 | KALIARTI000049764138
+
+Le personnel ainsi concerné doit bénéficier d'une rémunération annuelle au
+moins égale à 120 % du minimum conventionnel de sa catégorie sur la base d'un
+forfait annuel de 218 jours travaillés ou sur la base du forfait défini en
+entreprise.
+
+Par dérogation au paragraphe précédent, le personnel classé en position 2.3 de
+la grille de classification des cadres doit bénéficier d'une rémunération
+annuelle au moins égale à 122 % du minimum conventionnel de sa catégorie sur
+la base d'un forfait annuel de 218 jours travaillés ou sur la base du forfait
+défini en entreprise.
+
+Chaque année, l'employeur est tenu de vérifier que la rémunération annuelle
+versée au salarié est au moins égale à, selon le cas, à 120 % ou 122 % du
+minimum conventionnel de son coefficient.
+
+La rémunération mensuelle du salarié est lissée sur la période annuelle de
+référence quel que soit le nombre de jours travaillés au cours du mois,
+conformément aux dispositions légales et réglementaires.
+
+L'adoption de cette modalité de gestion du temps de travail ne peut entraîner
+une baisse du salaire brut en vigueur à la date de ce choix.
+
+Lorsqu'un salarié ayant conclu une convention de forfait en jours perçoit une
+rémunération manifestement sans rapport avec les sujétions qui lui sont
+imposées, il peut, nonobstant toute clause contraire, conventionnelle ou
+contractuelle, saisir le juge judiciaire afin que lui soit allouée une
+indemnité calculée en fonction du préjudice subi, eu égard notamment au niveau
+du salaire pratiqué dans l'entreprise et correspondant à sa qualification
+conformément aux dispositions légales.
+
+```catala
+champ d'application PlancherForfaitJours:
+  # 120 % ; « Par dérogation [...], le personnel classé en position 2.3 [...]
+  # au moins égale à 122 % ».
+  exception aucun
+  définition taux sous condition texte sous forme Idcc1486dureetravail_2024_07_01
+  conséquence égal à si position_2_3 alors 122 % sinon 120 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu PlancherForfaitJours
+
+champ d'application TestAvant:
+  définition r égal à résultat de PlancherForfaitJours avec {
+    -- date_appréciation: |2014-07-31|
+    -- salaire_minimal_mensuel: 3 000 €
+    -- position_2_3: faux
+    -- rémunération_annuelle: 50 000 € }
+  assertion non r.applicable
+  assertion non r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremiereVersion:
+  résultat r contenu PlancherForfaitJours
+
+champ d'application TestPremiereVersion:
+  définition r égal à résultat de PlancherForfaitJours avec {
+    -- date_appréciation: |2024-06-30|
+    -- salaire_minimal_mensuel: 3 201 €
+    -- position_2_3: vrai
+    -- rémunération_annuelle: 46 094,40 € }
+  assertion r.taux = 120 %
+  assertion r.plancher = 46 094,40 €
+  assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPosition23:
+  résultat r contenu PlancherForfaitJours
+
+champ d'application TestPosition23:
+  définition r égal à résultat de PlancherForfaitJours avec {
+    -- date_appréciation: |2024-07-01|
+    -- salaire_minimal_mensuel: 3 201 €
+    -- position_2_3: vrai
+    -- rémunération_annuelle: 46 094,40 € }
+  assertion r.taux = 122 %
+  assertion r.plancher = 46 862,64 €
+  assertion non r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAutrePosition:
+  résultat r contenu PlancherForfaitJours
+
+champ d'application TestAutrePosition:
+  définition r égal à résultat de PlancherForfaitJours avec {
+    -- date_appréciation: |2025-01-01|
+    -- salaire_minimal_mensuel: 3 650 €
+    -- position_2_3: faux
+    -- rémunération_annuelle: 52 560 € }
+  assertion r.taux = 120 %
+  assertion r.plancher = 52 560 €
+  assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu PlancherForfaitJours
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de PlancherForfaitJours avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_minimal_mensuel: 20 000 000 €
+    -- position_2_3: faux
+    -- rémunération_annuelle: 288 000 000 € }
+  assertion r.plancher = 288 000 000 €
+  assertion r.conforme
+```

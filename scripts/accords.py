@@ -18,7 +18,11 @@ Three kinds of sources, all official:
   (https://echanges.dila.gouv.fr/OPENDATA/KALI/, Freemium_kali_global_*.tar.gz)
   extracted to ~/legal-data/kali/x (or KALI_DIR): an interprofessional
   agreement (ANI) extended by arrêté, a convention d'assurance chômage agreed
-  by arrêté. Versions and their dates are KALI's; headings name KALIARTI ids.
+  by arrêté, the clauses of a convention collective de branche. Versions and
+  their dates are KALI's; headings name KALIARTI ids. A clause rewritten by
+  the successive agreements of a branch (a salary grid) names its versions
+  one by one: the article of each agreement, from the agreement's date of
+  effect to the next one's (KALI keeps a replaced grid in force).
 - "legi": articles of an annex of a décret, with their own numbering (a
   number repeats between the décret and its annexes, which law.py cannot
   place), read from the LEGI extract of the text by
@@ -215,6 +219,97 @@ SOURCES = [
             },
         ],
     },
+    # Conventions collectives de branche: the clauses an employer applies to pay
+    # (minimum wages by classification, notice, dismissal indemnity, pay floors
+    # of the working-time arrangements), for the branches most common among
+    # small companies. One folder per text; the salary grids, rewritten by each
+    # salary agreement, are one article per grid with its versions named.
+    {
+        "kind": "kali",
+        "folder": "idcc_1486_salaires_minimaux",
+        "title": "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques",
+        "note": ("Grilles des salaires minimaux hiérarchiques mensuels bruts des ETAM et des ingénieurs et cadres, fixées par les accords "
+                 "de salaires successifs de la branche, chacun étendu par arrêté et en vigueur le premier jour du mois civil suivant "
+                 "la publication de l'arrêté d'extension (au plus tôt le 1er janvier 2025 pour l'accord du 26 juin 2024). Texte de KALI."),
+        "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173",
+        "module": "Idcc1486_salaires",
+        "articles": [
+            {"num": "etam", "versions": [
+                {"id": "KALIARTI000046033601", "debut": "2022-08-01", "fin": "2023-01-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033597"},
+                {"id": "KALIARTI000046816912", "debut": "2023-01-01", "fin": "2025-01-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033597"},
+                {"id": "KALIARTI000050228718", "debut": "2025-01-01", "fin": OPEN_END, "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050228699"},
+            ]},
+            {"num": "ingenieurs et cadres", "versions": [
+                {"id": "KALIARTI000046033602", "debut": "2022-08-01", "fin": "2025-01-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033597"},
+                {"id": "KALIARTI000050228718", "debut": "2025-01-01", "fin": OPEN_END, "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050228699"},
+            ]},
+        ],
+    },
+    {
+        "kind": "kali",
+        "folder": "idcc_1486_convention_2021",
+        "title": "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486)",
+        "note": "Étendue par arrêté du 5 avril 2023 (JORF du 28 avril 2023), en vigueur le 1er mai 2023. Texte consolidé de KALI.",
+        "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000044253019",
+        "module": "Idcc1486_ccn",
+        "articles": ["KALIARTI000047513833", "KALIARTI000047513839"],
+    },
+    {
+        "kind": "kali",
+        "folder": "idcc_1486_convention_1987",
+        "title": "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 (IDCC 1486)",
+        "note": "Étendue par arrêté du 13 avril 1988 ; remplacée le 1er mai 2023 par sa mise à jour de l'avenant n° 46 du 16 juillet 2021. Texte consolidé de KALI.",
+        "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005679895",
+        "module": "Idcc1486_ccn_1987",
+        "articles": ["KALIARTI000005851434", "KALIARTI000005851444", "KALIARTI000005851447"],
+    },
+    {
+        "kind": "kali",
+        "folder": "idcc_1486_accord_1999_06_22_duree_du_travail",
+        "title": "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486)",
+        "note": "Étendu par arrêté du 21 décembre 1999 (JORF du 24 décembre 1999) ; chapitre II, article 4, réécrit par l'avenant du 1er avril 2014 et par l'avenant du 13 décembre 2022. Texte consolidé de KALI.",
+        "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005679936",
+        "module": "Idcc1486_duree_travail",
+        "articles": ["KALIARTI000005851638", "KALIARTI000049764138"],
+    },
+    {
+        "kind": "kali",
+        "folder": "idcc_1979_salaires_minimaux",
+        "title": "Hôtels, cafés, restaurants (IDCC 1979), salaires minima conventionnels",
+        "note": ("Grille des salaires minima horaires bruts par niveau et échelon, fixée par les avenants de salaires successifs à la "
+                 "convention collective nationale du 30 avril 1997, chacun étendu par arrêté et en application le 1er jour du mois "
+                 "suivant la publication de l'arrêté d'extension. Texte de KALI."),
+        "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635534",
+        "module": "Idcc1979_salaires",
+        "articles": [
+            {"num": "grille", "versions": [
+                {"id": "KALIARTI000045457447", "debut": "2022-04-01", "fin": "2023-10-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000045457442"},
+                {"id": "KALIARTI000048150975", "debut": "2023-10-01", "fin": "2024-12-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000048150970"},
+                {"id": "KALIARTI000050394795", "debut": "2024-12-01", "fin": OPEN_END, "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050394790"},
+            ]},
+        ],
+    },
+    {
+        "kind": "kali",
+        "folder": "idcc_2216_salaires_minimaux",
+        "title": "Commerce de détail et de gros à prédominance alimentaire (IDCC 2216), salaires minima conventionnels hiérarchiques",
+        "note": ("Grille des salaires minima conventionnels hiérarchiques par niveau, fixée par les avenants de salaires successifs à "
+                 "la convention collective nationale du 12 juillet 2001, chacun étendu par arrêté et applicable le 1er jour du mois "
+                 "suivant la publication de l'arrêté d'extension. Texte de KALI."),
+        "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635085",
+        "module": "Idcc2216_salaires",
+        "articles": [
+            {"num": "grille", "versions": [
+                {"id": "KALIARTI000046033740", "debut": "2022-09-01", "fin": "2022-12-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033732"},
+                {"id": "KALIARTI000046598737", "debut": "2022-12-01", "fin": "2023-09-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046598729"},
+                {"id": "KALIARTI000047866390", "debut": "2023-09-01", "fin": "2024-01-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000047866382"},
+                {"id": "KALIARTI000049067577", "debut": "2024-01-01", "fin": "2024-08-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049067571"},
+                {"id": "KALIARTI000049870258", "debut": "2024-08-01", "fin": "2025-08-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049870250"},
+                {"id": "KALIARTI000051947563", "debut": "2025-08-01", "fin": "2026-08-01", "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051947555"},
+                {"id": "KALIARTI000054434587", "debut": "2026-08-01", "fin": OPEN_END, "url": "https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054434579"},
+            ]},
+        ],
+    },
 ]
 
 HEADING = re.compile(
@@ -314,6 +409,17 @@ def articles():
                 conf = [dict(v, body=doc_body(v)) for v in a.get("confirmed", [])]
                 out.append({"source": src, "num": a["num"], "path": a["path"], "module": a.get("module", src["module"]),
                             "versions": vs, "confirmed": conf})
+                continue
+            if "versions" in a:
+                # Versions named one by one: a clause rewritten by later agreements
+                # (a salary grid replaced by the next salary agreement), each version
+                # an article of its own text in KALI, which keeps the replaced ones
+                # in force. The dates are those of each agreement's effect, its
+                # extension arrêté and its clause on the date of effect.
+                vs = [dict(read_version("kali", v["id"]), debut=v["debut"], fin=v["fin"], url=v.get("url"), num=a["num"], path=a.get("path", ""))
+                      for v in a["versions"]]
+                out.append({"source": src, "num": a["num"], "path": a.get("path", ""), "module": a.get("module", src["module"]),
+                            "versions": vs, "confirmed": []})
                 continue
             first = read_version(src["kind"], a["id"], src.get("cid"))
             # The version list of a LEGI article also names its JORF original, not in the extract.
