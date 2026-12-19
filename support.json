@@ -426,9 +426,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -437,35 +437,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -578,10 +568,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -591,12 +583,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -636,11 +630,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -663,16 +661,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -897,9 +887,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -908,35 +898,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1050,10 +1030,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -1063,12 +1045,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -1108,11 +1092,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -1135,16 +1123,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -1373,9 +1353,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1384,35 +1364,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1523,10 +1493,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -1536,12 +1508,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -1581,11 +1555,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -1610,16 +1588,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -1847,9 +1817,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1858,35 +1828,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1997,10 +1957,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -2010,12 +1972,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -2055,11 +2019,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -2084,16 +2052,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -2748,9 +2708,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -2759,35 +2719,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2899,10 +2849,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -2912,12 +2864,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -2958,11 +2912,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -2986,16 +2944,8 @@
     "missing": [
      "CO-SA-FIVE-YEARS",
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -3223,9 +3173,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3234,35 +3184,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3373,10 +3313,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -3386,12 +3328,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -3431,11 +3375,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -3460,16 +3408,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -3697,9 +3637,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3708,35 +3648,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3850,10 +3780,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -3863,12 +3795,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -3908,11 +3842,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -3935,16 +3873,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -4580,9 +4510,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -4591,35 +4521,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4722,10 +4642,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -4735,12 +4657,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -4778,11 +4702,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -4805,16 +4733,8 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
@@ -5868,9 +5788,9 @@
      "tagged": true,
      "rules": 56,
      "counts": {
-      "calls": 46,
+      "calls": 49,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -5879,35 +5799,25 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [
-       "LOC-061",
-       "LOC-062",
-       "LOC-063"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 53,
      "counts": {
-      "calls": 34,
+      "calls": 39,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-049",
-       "OTH-050",
-       "OTH-051",
-       "OTH-052",
-       "OTH-053"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -6018,10 +5928,12 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "LOC-TASCOM",
      "LOC-DECLOYER",
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
      "OTH-2777",
@@ -6031,12 +5943,14 @@
      "OTH-E-REPORTING",
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
+     "OTH-C3S",
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -6076,11 +5990,15 @@
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
+     "OTH-FLEET-TAX",
+     "OTH-TSCA",
      "OTH-LATE-RETURN",
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
@@ -6105,16 +6023,8 @@
      "CO-APPROVAL-SCA",
      "CO-SA-FIVE-YEARS",
      "CO-PROVISIONAL-DOCS",
-     "LOC-TASCOM",
      "LOC-IFER",
-     "LOC-TAXE-AMENAGEMENT",
-     "LOC-FRICHES",
-     "OTH-C3S",
-     "OTH-PRINTED-ADVERTISING",
-     "OTH-FLEET-TAX",
      "OTH-TGAP",
-     "OTH-TSCA",
-     "OTH-3916-BIS",
      "PAY-OETH",
      "PAY-PARTICIPATION",
      "PAY-FORFAIT-SOCIAL",
