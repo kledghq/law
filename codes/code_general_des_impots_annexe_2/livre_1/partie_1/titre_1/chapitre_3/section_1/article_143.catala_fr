@@ -1,0 +1,374 @@
+> Module Cgian2_143
+
+## Code général des impôts, annexe II, article 143
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxe sur les salaires ; Section I : Taux majorés_
+
+**What this article computes.** Le champ Régularisation donne, pour un
+salarié et une année civile, la majoration de taxe sur les salaires due à
+la régularisation annuelle (déclaration n° 2502) : 4,25 % de la fraction de
+la rémunération de l'année comprise entre les deux limites et 9,35 % de la
+fraction qui excède la seconde, multipliés par le rapport entre la
+rémunération payée pendant la période d'application de la majoration et la
+rémunération de l'année (alinéa 2) ; sans dépasser les mêmes taux appliqués
+à la rémunération de cette période, ses fractions étant appréciées après
+ajustement à l'année (alinéas 3 à 5). Le taux normal de l'article 231, 1
+s'ajoute à cette majoration (Cgi_231).
+
+Lectures retenues : la version qui porte les limites de l'année est celle en
+vigueur le 31 décembre de l'année des rémunérations (comme Cgi_231.Seuils) ;
+les limites de 2027 ne sont pas publiées, et les versions d'avant 2023 ne
+sont pas tenues (seuils_connus faux). « Ajustée à l'année » : la
+rémunération de la période multipliée par douze et divisée par le nombre de
+mois de la période (entrée), les droits ainsi calculés étant ramenés à la
+période par le rapport inverse. Pour un salarié payé toute l'année, la
+période d'application est l'année (douze mois) : le rapport vaut un et le
+plafond égale les droits. Chaque produit est arrondi au centime le plus
+proche. Le double symbole « € € » de la rédaction de 2025 et de 2026 est
+lu comme un seul.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2143_2023_06_03
+  -- Cgian2143_2024_06_02
+  -- Cgian2143_2025_06_19
+  -- Cgian2143_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Régularisation:
+  entrée millésime contenu entier
+  # Rémunération effectivement allouée au salarié au cours de l'année civile.
+  entrée rémunération_annuelle contenu argent
+  # Rémunération payée pendant la période d'application de la majoration, et
+  # le nombre de mois de cette période (12 pour toute l'année).
+  entrée rémunération_période contenu argent
+  entrée mois_période contenu décimal
+  interne texte contenu Texte
+  interne rémunération_ajustée contenu argent
+  résultat seuils_connus contenu booléen
+  résultat seuil_bas contenu argent
+  résultat seuil_haut contenu argent
+  résultat droits contenu argent
+  résultat plafond contenu argent
+  résultat majoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgian2143_2023_06_03
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgian2143_2024_06_02
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgian2143_2025_06_19
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgian2143_2026_07_01
+```
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623550
+
+La régularisation des droits dus en vertu de l'article 231 du code général des
+impôts et des articles 142 et 383 est effectuée par année.
+
+Pour cette régularisation, le montant des droits exigibles au titre de la
+majoration de la taxe sur les salaires est déterminé en appliquant le taux de
+4,25 % à la fraction de la rémunération effectivement allouée à chaque salarié
+au cours de l'année civile, qui est comprise entre 8 573 € et 17 114 € et le
+taux de 9,35 % à la fraction excédant 17 114 € et en multipliant le chiffre
+ainsi déterminé par le rapport qui existe entre le montant de la rémunération
+qui a été payée pendant la période d'application de la majoration et le
+montant total de la rémunération annuelle.
+
+Les droits dus ne peuvent toutefois excéder le chiffre obtenu en appliquant au
+montant de la rémunération dont chaque salarié a bénéficié au cours de la
+période d'application de la majoration les taux de :
+
+4,25 % à la fraction de cette rémunération qui, ajustée à l'année, est
+comprise entre 8 573 € et 17 114 € ;
+
+9,35 % à la fraction de cette rémunération qui, ajustée à l'année, dépasse 17
+114 €.
+
+```catala
+champ d'application Régularisation:
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgian2143_2023_06_03
+  conséquence égal à 8 573 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgian2143_2023_06_03
+  conséquence égal à 17 114 €
+```
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049642259
+
+La régularisation des droits dus en vertu de l'article 231 du code général des
+impôts et des articles 142 et 383 est effectuée par année.
+
+Pour cette régularisation, le montant des droits exigibles au titre de la
+majoration de la taxe sur les salaires est déterminé en appliquant le taux de
+4,25 % à la fraction de la rémunération effectivement allouée à chaque salarié
+au cours de l'année civile, qui est comprise entre 8 985 € et 17 936 € et le
+taux de 9,35 % à la fraction excédant 17 936 € et en multipliant le chiffre
+ainsi déterminé par le rapport qui existe entre le montant de la rémunération
+qui a été payée pendant la période d'application de la majoration et le
+montant total de la rémunération annuelle.
+
+Les droits dus ne peuvent toutefois excéder le chiffre obtenu en appliquant au
+montant de la rémunération dont chaque salarié a bénéficié au cours de la
+période d'application de la majoration les taux de :
+
+4,25 % à la fraction de cette rémunération qui, ajustée à l'année, est
+comprise entre 8 985 € et 17 936 € ;
+
+9,35 % à la fraction de cette rémunération qui, ajustée à l'année, dépasse 17
+936 €.
+
+```catala
+champ d'application Régularisation:
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgian2143_2024_06_02
+  conséquence égal à 8 985 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgian2143_2024_06_02
+  conséquence égal à 17 936 €
+```
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051759735
+
+La régularisation des droits dus en vertu de l'article 231 du code général des
+impôts et des articles 142 et 383 est effectuée par année.
+
+Pour cette régularisation, le montant des droits exigibles au titre de la
+majoration de la taxe sur les salaires est déterminé en appliquant le taux de
+4,25 % à la fraction de la rémunération effectivement allouée à chaque salarié
+au cours de l'année civile, qui est comprise entre 9 147 € et 18 259 € € et le
+taux de 9,35 % à la fraction excédant 18 259 € et en multipliant le chiffre
+ainsi déterminé par le rapport qui existe entre le montant de la rémunération
+qui a été payée pendant la période d'application de la majoration et le
+montant total de la rémunération annuelle.
+
+Les droits dus ne peuvent toutefois excéder le chiffre obtenu en appliquant au
+montant de la rémunération dont chaque salarié a bénéficié au cours de la
+période d'application de la majoration les taux de :
+
+4,25 % à la fraction de cette rémunération qui, ajustée à l'année, est
+comprise entre 9 147 € et 18 259 € ;
+
+9,35 % à la fraction de cette rémunération qui, ajustée à l'année, dépasse 18
+259 €.
+
+```catala
+champ d'application Régularisation:
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgian2143_2025_06_19
+  conséquence égal à 9 147 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgian2143_2025_06_19
+  conséquence égal à 18 259 €
+```
+
+### Version à compter du 2026-07-01 | LEGIARTI000054363256
+
+La régularisation des droits dus en vertu de l'article 231 du code général des
+impôts et des articles 142 et 383 est effectuée par année.
+
+Pour cette régularisation, le montant des droits exigibles au titre de la
+majoration de la taxe sur les salaires est déterminé en appliquant le taux de
+4,25 % à la fraction de la rémunération effectivement allouée à chaque salarié
+au cours de l'année civile, qui est comprise entre 9 229 € et 18 423 € € et le
+taux de 9,35 % à la fraction excédant 18 423 € et en multipliant le chiffre
+ainsi déterminé par le rapport qui existe entre le montant de la rémunération
+qui a été payée pendant la période d'application de la majoration et le
+montant total de la rémunération annuelle.
+
+Les droits dus ne peuvent toutefois excéder le chiffre obtenu en appliquant au
+montant de la rémunération dont chaque salarié a bénéficié au cours de la
+période d'application de la majoration les taux de :
+
+4,25 % à la fraction de cette rémunération qui, ajustée à l'année, est
+comprise entre 9 229 € et 18 423 € ;
+
+9,35 % à la fraction de cette rémunération qui, ajustée à l'année, dépasse 18
+423 €.
+
+```catala
+champ d'application Régularisation:
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgian2143_2026_07_01
+  conséquence égal à 9 229 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgian2143_2026_07_01
+  conséquence égal à 18 423 €
+```
+
+```catala
+champ d'application Régularisation:
+  # Version en vigueur le 31 décembre de l'année des rémunérations.
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+          (Date.depuis_année_mois_jour de millésime, 12, 31) }).texte
+  définition seuils_connus égal à
+    non (texte sous forme AucunTexte) et millésime >= 2023
+    et millésime <= 2026
+  définition seuil_bas égal à 0 €
+  définition seuil_haut égal à 0 €
+
+  # Alinéa 2 : les taux sur les fractions de la rémunération de l'année,
+  # multipliés par le rapport entre la rémunération de la période et celle de
+  # l'année.
+  définition droits égal à
+    si non seuils_connus ou rémunération_annuelle <= 0 € alors 0 €
+    sinon
+      ((Argent.positif de
+          ((Argent.min de rémunération_annuelle, seuil_haut) - seuil_bas))
+        * 4,25 %
+       + (Argent.positif de (rémunération_annuelle - seuil_haut)) * 9,35 %)
+      * (rémunération_période / rémunération_annuelle)
+
+  # Alinéas 3 à 5 : les mêmes taux sur la rémunération de la période, ses
+  # fractions appréciées une fois ajustée à l'année.
+  définition rémunération_ajustée égal à
+    si mois_période > 0,0 alors rémunération_période * 12,0 / mois_période
+    sinon 0 €
+  définition plafond égal à
+    si non seuils_connus ou mois_période <= 0,0 alors 0 €
+    sinon
+      ((Argent.positif de
+          ((Argent.min de rémunération_ajustée, seuil_haut) - seuil_bas))
+        * 4,25 %
+       + (Argent.positif de (rémunération_ajustée - seuil_haut)) * 9,35 %)
+      * (mois_période / 12,0)
+
+  définition majoration égal à Argent.min de droits, plafond
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-06-02| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnéeEntière:
+  résultat r contenu Régularisation
+
+champ d'application TestAnnéeEntière:
+  # 2026, 12 000 € sur l'année : 4,25 % de 2 771 € = 117,77 €.
+  définition r égal à résultat de Régularisation avec {
+    -- millésime: 2026
+    -- rémunération_annuelle: 12 000 €
+    -- rémunération_période: 12 000 €
+    -- mois_période: 12,0
+  }
+  assertion r.seuil_bas = 9 229 €
+  assertion r.seuil_haut = 18 423 €
+  assertion r.droits = 117,77 €
+  assertion r.majoration = 117,77 €
+
+#[test]
+déclaration champ d'application TestPériodePartielle:
+  résultat r contenu Régularisation
+
+champ d'application TestPériodePartielle:
+  # 2025 : 24 000 € sur l'année, dont 6 000 € payés pendant une période de
+  # trois mois. Droits : (4,25 % de 9 112 € + 9,35 % de 5 741 €) x 1/4 =
+  # (387,26 € + 536,78 €) / 4 = 231,01 €. Plafond : 6 000 € ajustés à
+  # 24 000 €, mêmes droits ramenés à 3/12 : 231,01 €.
+  définition r égal à résultat de Régularisation avec {
+    -- millésime: 2025
+    -- rémunération_annuelle: 24 000 €
+    -- rémunération_période: 6 000 €
+    -- mois_période: 3,0
+  }
+  assertion r.droits = 231,01 €
+  assertion r.plafond = 231,01 €
+
+#[test]
+déclaration champ d'application TestPlafond:
+  résultat r contenu Régularisation
+
+champ d'application TestPlafond:
+  # 2024 : 30 000 000 € sur l'année, dont 9 000 € payés pendant six mois.
+  # Droits : la majoration de l'année x 9 000 / 30 000 000, au-dessus du
+  # plafond ; plafond :
+  # 18 000 € ajustés à l'année, 4,25 % de 8 951 € (380,42 €) et 9,35 % de
+  # 64 € (5,98 €), ramenés à 6/12 : 193,20 €.
+  définition r égal à résultat de Régularisation avec {
+    -- millésime: 2024
+    -- rémunération_annuelle: 30 000 000 €
+    -- rémunération_période: 9 000 €
+    -- mois_période: 6,0
+  }
+  assertion r.droits > r.plafond
+  assertion r.plafond = 193,20 €
+  assertion r.majoration = 193,20 €
+
+#[test]
+déclaration champ d'application TestAnnéesNonTenues:
+  résultat avant contenu Régularisation
+  résultat après contenu Régularisation
+  résultat premier contenu Régularisation
+
+champ d'application TestAnnéesNonTenues:
+  définition avant égal à résultat de Régularisation avec {
+    -- millésime: 2022
+    -- rémunération_annuelle: 30 000 €
+    -- rémunération_période: 30 000 €
+    -- mois_période: 12,0
+  }
+  définition après égal à résultat de Régularisation avec {
+    -- millésime: 2027
+    -- rémunération_annuelle: 30 000 €
+    -- rémunération_période: 30 000 €
+    -- mois_période: 12,0
+  }
+  définition premier égal à résultat de Régularisation avec {
+    -- millésime: 2023
+    -- rémunération_annuelle: 17 114 €
+    -- rémunération_période: 17 114 €
+    -- mois_période: 12,0
+  }
+  assertion non avant.seuils_connus
+  assertion avant.majoration = 0 €
+  assertion non après.seuils_connus
+  # 2023 : 4,25 % de 8 541 € = 362,99 €.
+  assertion premier.majoration = 362,99 €
+```

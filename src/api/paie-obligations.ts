@@ -622,7 +622,7 @@ export function constructionEffort(input: ConstructionEffortInput): Dated<{ liab
   return dated(input.asOf, texte, () => [source('CCH, art. L313-1', texte)], () => {
     const r = Peec.obligation({
       dateAppreciationIn: asOf,
-      effectifIn: whole(input.headcount ?? 0, 'headcount'),
+      effectifIn: decimal(input.headcount ?? 0, 'headcount'),
       seuilCinquanteFranchiIn: input.thresholdCrossed ?? false,
       assujettiTaxeSurLesSalairesIn: input.payrollTaxLiable,
       employeurPublicAdministratifIn: input.publicAdministration ?? false,

@@ -18,7 +18,16 @@ Entrées : la rémunération brute de la période, où l'appelant a déjà compt
 l'indemnité de congé de l'année précédente, les indemnités de contrepartie
 en repos et la rémunération reconstituée des périodes assimilées (I, 1° à
 3°) ; la rémunération reconstituée des arrêts non professionnels ; le
-maintien de salaire des jours pris (II), que l'appelant calcule.
+maintien de salaire des jours pris (II), que l'appelant calcule ou que
+donne le champ MaintienDeSalaire.
+
+MaintienDeSalaire calcule la rémunération qui aurait été perçue pendant le
+congé (II) : le salaire du mois précédant le congé (1°) à proportion des
+jours de congé qui auraient été travaillés sur les jours que le salarié
+aurait travaillés dans le mois selon l'horaire de l'établissement (2°).
+Lecture retenue : le texte ne donne pas de diviseur ; le décompte se fait
+sur l'horaire réel du salarié (jours ouvrés de son horaire), non sur un
+nombre fixe de jours ouvrables, et le montant est arrondi au centime.
 
 Lecture retenue : pour une partie du congé, l'indemnité du dixième est celle
 du congé entier à proportion des jours pris, comparée au maintien de salaire
@@ -55,6 +64,17 @@ déclaration champ d'application IndemnitéCongé:
   résultat dixième contenu argent
   résultat indemnité contenu argent
   résultat maintien_retenu contenu booléen
+
+déclaration champ d'application MaintienDeSalaire:
+  entrée date_appréciation contenu date
+  # Salaire gagné dû pour le mois précédant le congé (II, 1°).
+  entrée salaire_mensuel contenu argent
+  # Jours que le salarié aurait travaillés dans le mois, selon l'horaire de
+  # l'établissement (II, 2°), et parmi eux les jours de congé.
+  entrée jours_travaillés_du_mois contenu décimal
+  entrée jours_de_congé_travaillés contenu décimal
+  interne texte contenu Texte
+  résultat maintien_de_salaire contenu argent
 ```
 
 ### Texte applicable
@@ -177,6 +197,20 @@ champ d'application IndemnitéCongé:
   # II : pas moins que le salaire maintenu.
   définition maintien_retenu égal à maintien_de_salaire > dixième
   définition indemnité égal à Argent.max de dixième, maintien_de_salaire
+
+champ d'application MaintienDeSalaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # II, 1° et 2° : le salaire du mois à proportion des jours de congé dans
+  # l'horaire du salarié.
+  définition maintien_de_salaire sous condition
+    non (texte sous forme AucunTexte) et jours_travaillés_du_mois > 0,0
+  conséquence égal à
+    salaire_mensuel * (jours_de_congé_travaillés / jours_travaillés_du_mois)
+  définition maintien_de_salaire sous condition
+    non (texte sous forme AucunTexte) et jours_travaillés_du_mois <= 0,0
+  conséquence égal à 0 €
 ```
 
 ### Tests
@@ -300,4 +334,28 @@ champ d'application TestAuDelàDe2Puissance31:
     -- maintien_de_salaire: 0 €
   }
   assertion r.indemnité = 30 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMaintienDeSalaire:
+  résultat r contenu MaintienDeSalaire
+  résultat avant contenu MaintienDeSalaire
+
+champ d'application TestMaintienDeSalaire:
+  # Cinq jours de congé sur 21 jours de travail du mois, 2 100 € : 500 €.
+  définition r égal à résultat de MaintienDeSalaire avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_mensuel: 2 100 €
+    -- jours_travaillés_du_mois: 21,0
+    -- jours_de_congé_travaillés: 5,0
+  }
+  définition avant égal à résultat de MaintienDeSalaire avec {
+    -- date_appréciation: |2024-04-23|
+    -- salaire_mensuel: 30 000 000 €
+    -- jours_travaillés_du_mois: 20,0
+    -- jours_de_congé_travaillés: 10,0
+  }
+  assertion r.maintien_de_salaire = 500 €
+  assertion avant.maintien_de_salaire = 15 000 000 €
 ```

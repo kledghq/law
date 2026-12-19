@@ -15,6 +15,15 @@ rémunération horaire : c'est aussi la rémunération mensuelle minimale de
 l'article L3232-3. La règle ne s'applique pas aux salariés à domicile,
 saisonniers, intermittents et temporaires (alinéa 4).
 
+Le champ PaiementMensuel applique l'alinéa 3 : la rémunération est payée une
+fois par mois, et un acompte d'une quinzaine, la moitié de la rémunération
+mensuelle, est versé au salarié qui le demande. Lecture retenue pour « une
+fois par mois » : deux paiements successifs de la rémunération ne sont pas
+séparés de plus d'un mois (le paiement est conforme s'il a lieu au plus tard
+le même quantième du mois qui suit le paiement précédent, ramené au dernier
+jour d'un mois plus court) ; le texte ne fixe pas de jour de paiement.
+L'acompte est la moitié de la rémunération mensuelle, arrondie au centime.
+
 Lecture retenue : le texte ne dit pas comment arrondir ; le produit est
 calculé sur 35 × 52 / 12 exact, puis arrondi au centime le plus proche, ce
 qui donne les montants mensuels du SMIC publiés (1 801,80 € pour 11,88 €,
@@ -36,6 +45,20 @@ déclaration champ d'application Mensualisation:
   interne texte contenu Texte
   résultat heures_mensuelles contenu décimal
   résultat rémunération_mensuelle contenu argent
+
+déclaration champ d'application PaiementMensuel:
+  entrée date_appréciation contenu date
+  # Salarié à domicile, saisonnier, intermittent ou temporaire (alinéa 4).
+  entrée salarié_exclu contenu booléen
+  entrée rémunération_mensuelle contenu argent
+  entrée acompte_demandé contenu booléen
+  entrée date_paiement_précédent contenu date
+  entrée date_paiement contenu date
+  interne texte contenu Texte
+  résultat s_applique contenu booléen
+  résultat dernier_jour_admis contenu date
+  résultat acompte contenu argent
+  résultat conforme contenu booléen
 ```
 
 ### Texte applicable
@@ -83,6 +106,23 @@ champ d'application Mensualisation:
     * 52,0 / 12,0
   définition rémunération_mensuelle égal à
     rémunération_horaire * heures_mensuelles
+
+champ d'application PaiementMensuel:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Alinéa 4 : salariés à domicile, saisonniers, intermittents, temporaires.
+  définition s_applique sous condition texte sous forme Travaill32421_2008_05_01
+  conséquence égal à non salarié_exclu
+  # Alinéa 3, première phrase : « une fois par mois ».
+  définition dernier_jour_admis égal à
+    Date.ajout_arrondi_inférieur de date_paiement_précédent, 1 mois
+  définition conforme égal à
+    non s_applique ou date_paiement <= dernier_jour_admis
+  # Alinéa 3, seconde phrase : l'acompte d'une quinzaine, à la demande.
+  définition acompte égal à
+    si s_applique et acompte_demandé alors rémunération_mensuelle / 2,0
+    sinon 0 €
 ```
 
 ### Tests
@@ -135,4 +175,62 @@ champ d'application TestAuDelàDe2Puissance31:
     -- rémunération_horaire: 300 000 €
   }
   assertion r.rémunération_mensuelle = 45 500 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiementMensuel:
+  résultat dans_le_mois contenu PaiementMensuel
+  résultat en_retard contenu PaiementMensuel
+  résultat fin_de_mois contenu PaiementMensuel
+
+champ d'application TestPaiementMensuel:
+  définition dans_le_mois égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-12-19|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 30 000 000 €
+    -- acompte_demandé: vrai
+    -- date_paiement_précédent: |2026-11-28|
+    -- date_paiement: |2026-12-28|
+  }
+  définition en_retard égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-12-19|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 2 000 €
+    -- acompte_demandé: faux
+    -- date_paiement_précédent: |2026-11-28|
+    -- date_paiement: |2026-12-29|
+  }
+  # 31 janvier + 1 mois : le 28 février.
+  définition fin_de_mois égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-03-01|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 2 000 €
+    -- acompte_demandé: faux
+    -- date_paiement_précédent: |2026-01-31|
+    -- date_paiement: |2026-03-01|
+  }
+  assertion dans_le_mois.conforme
+  assertion dans_le_mois.acompte = 15 000 000 €
+  assertion non en_retard.conforme
+  assertion en_retard.acompte = 0 €
+  assertion fin_de_mois.dernier_jour_admis = |2026-02-28|
+  assertion non fin_de_mois.conforme
+
+#[test]
+déclaration champ d'application TestSalariéExclu:
+  résultat r contenu PaiementMensuel
+
+champ d'application TestSalariéExclu:
+  définition r égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-12-19|
+    -- salarié_exclu: vrai
+    -- rémunération_mensuelle: 2 000 €
+    -- acompte_demandé: vrai
+    -- date_paiement_précédent: |2026-09-30|
+    -- date_paiement: |2026-12-19|
+  }
+  assertion non r.s_applique
+  assertion r.conforme
+  assertion r.acompte = 0 €
 ```

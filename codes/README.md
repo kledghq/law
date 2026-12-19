@@ -147,16 +147,16 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 70 in Catala
+- [Code du travail](code_du_travail/README.md): 11625 articles, 73 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 215 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 225 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
-- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 19 in Catala
+- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 21 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 14 in Catala
 - [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 11 in Catala
 - [Code minier](code_minier/README.md): 167 articles
@@ -168,7 +168,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
 - [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles, 2 in Catala
-- [Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements](textes_non_codifies/decrets/decret_85_1073/README.md): 3 articles
+- [Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements](textes_non_codifies/decrets/decret_85_1073/README.md): 3 articles, 2 in Catala
 - [Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat](textes_non_codifies/decrets/decret_95_85/README.md): 6 articles, 2 in Catala
 - [Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique](textes_non_codifies/decrets/decret_2008_1354/README.md): 5 articles, 1 in Catala
 - [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala

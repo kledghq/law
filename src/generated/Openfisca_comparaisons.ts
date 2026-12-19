@@ -59,12 +59,12 @@ const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapi
 const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 222, 12, 222, 29, ["Code général des impôts, article 219"])
 const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 223, 12, 223, 29, ["Code général des impôts, article 219"])
 const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 224, 12, 224, 17, ["Code général des impôts, article 219"])
-const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 46, 12, 46, 22, ["Code de la construction et de l'habitation, article L813-5"])
-const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 48, 12, 48, 26, ["Code de la construction et de l'habitation, article L813-5"])
-const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 50, 12, 50, 21, ["Code de la construction et de l'habitation, article L813-5"])
-const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 16, ["Code de la construction et de l'habitation, article L813-5"])
-const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 52, 12, 52, 20, ["Code de la construction et de l'habitation, article L813-5"])
-const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 24, ["Code de la construction et de l'habitation, article L813-5"])
+const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 47, 12, 47, 22, ["Code de la construction et de l'habitation, article L813-5"])
+const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 49, 12, 49, 26, ["Code de la construction et de l'habitation, article L813-5"])
+const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 21, ["Code de la construction et de l'habitation, article L813-5"])
+const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 52, 12, 52, 16, ["Code de la construction et de l'habitation, article L813-5"])
+const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 20, ["Code de la construction et de l'habitation, article L813-5"])
+const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 54, 12, 54, 24, ["Code de la construction et de l'habitation, article L813-5"])
 const $P24 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 37, 12, 37, 22, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
 const $P25 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 38, 12, 38, 16, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
 const $P26 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 39, 12, 39, 24, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
@@ -1079,7 +1079,7 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
     arg = crds__1.value;
     crds = arg[0];
   }
-  result__7 = constructionEtDeLHabitationL813_5.contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(49), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400000), assietteTotaleIn: BigInt(500000) });
+  result__7 = constructionEtDeLHabitationL813_5.contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("49"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400000), assietteTotaleIn: BigInt(500000) });
   result1__7 = { applicable: result__7.applicable, seuilEffectif: result__7.seuilEffectif, plafonnee: result__7.plafonnee, taux: result__7.taux, assiette: result__7.assiette, contribution: result__7.contribution };
   fnal49__1 = R.present([result1__7, loc[146]] as const);
   if (fnal49__1.tag === "Absent") {
@@ -1089,7 +1089,7 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
     arg = fnal49__1.value;
     fnal49 = arg[0];
   }
-  result__8 = constructionEtDeLHabitationL813_5.contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(50), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400000), assietteTotaleIn: BigInt(500000) });
+  result__8 = constructionEtDeLHabitationL813_5.contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("50"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400000), assietteTotaleIn: BigInt(500000) });
   result1__8 = { applicable: result__8.applicable, seuilEffectif: result__8.seuilEffectif, plafonnee: result__8.plafonnee, taux: result__8.taux, assiette: result__8.assiette, contribution: result__8.contribution };
   fnal50__1 = R.present([result1__8, loc[147]] as const);
   if (fnal50__1.tag === "Absent") {
@@ -1250,7 +1250,7 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
     arg = seuilMobilite__1.value;
     seuilMobilite = arg[0];
   }
-  result__5 = generalDesCollectivitesTerritorialesL2333_64.assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(10), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
+  result__5 = generalDesCollectivitesTerritorialesL2333_64.assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("10"), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1__5 = { applicable: result__5.applicable, exonere: result__5.exonere, assujetti: result__5.assujetti, fractionDue: result__5.fractionDue };
   e10__1 = R.present([result1__5.assujetti, loc[170]] as const);
   if (e10__1.tag === "Absent") {
@@ -1260,7 +1260,7 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
     arg = e10__1.value;
     e10 = arg[0];
   }
-  result__6 = generalDesCollectivitesTerritorialesL2333_64.assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(11), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
+  result__6 = generalDesCollectivitesTerritorialesL2333_64.assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("11"), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1__6 = { applicable: result__6.applicable, exonere: result__6.exonere, assujetti: result__6.assujetti, fractionDue: result__6.fractionDue };
   e11__1 = R.present([result1__6.assujetti, loc[171]] as const);
   if (e11__1.tag === "Absent") {

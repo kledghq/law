@@ -1,5 +1,7 @@
 > Module Travail_l1237_13
 
+> Usage de Travail_r1234_2
+
 ## Code du travail, article L1237-13
 
 _Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre VII : Autres cas de rupture ; Section 3 : Rupture conventionnelle._
@@ -11,7 +13,19 @@ L1234-9 (alinéa 1), donné en entrée (articles R1234-1 à R1234-4).
 DatesRupture donne le dernier jour du délai de rétractation, quinze jours
 calendaires à compter de la date de signature (alinéa 3), et le premier
 jour où le contrat peut être rompu, le lendemain de l'homologation (alinéa
-2).
+2). PlancherSelonAncienneté calcule ce plancher lui-même, depuis le 27
+septembre 2017 : le montant de l'indemnité légale de licenciement de
+l'article R1234-2 (un quart de mois par année jusqu'à dix ans, un tiers
+au-delà, à proportion des mois complets d'une année incomplète) sur le
+salaire de référence de l'article R1234-4, quelle que soit l'ancienneté.
+
+Lecture retenue pour ce plancher : l'alinéa 1 renvoie au « montant » de
+l'indemnité de l'article L1234-9, pas à ses conditions ; la condition de
+huit mois d'ancienneté de cet article, propre au licenciement, ne s'applique
+pas à la rupture conventionnelle, et le plancher d'un salarié de moins de
+huit mois est le montant de R1234-2 à proportion de ses mois complets
+(position de l'administration du travail). Le plancher est nul sans aucun
+mois complet.
 
 Lecture retenue : le délai court à compter du lendemain de la signature et
 son dernier jour est le quinzième jour qui la suit. Le report au premier
@@ -36,6 +50,20 @@ déclaration champ d'application PlancherIndemnité:
   # Indemnité légale de licenciement (L1234-9, R1234-1 à R1234-4).
   entrée indemnité_légale_de_licenciement contenu argent
   interne texte contenu Texte
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+
+déclaration champ d'application PlancherSelonAncienneté:
+  entrée date_appréciation contenu date
+  entrée indemnité_convenue contenu argent
+  # Salaire mensuel de référence (R1234-4).
+  entrée salaire_de_référence contenu argent
+  # Ancienneté : années pleines, et mois complets au-delà (0 à 11).
+  entrée années_pleines contenu entier
+  entrée mois_complets contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat plancher contenu argent
   résultat conforme contenu booléen
   résultat insuffisance contenu argent
 
@@ -88,6 +116,30 @@ champ d'application PlancherIndemnité:
   définition insuffisance sous condition texte sous forme Travaill123713_2008_06_27
   conséquence égal à
     Argent.positif de (indemnité_légale_de_licenciement - indemnité_convenue)
+
+champ d'application PlancherSelonAncienneté:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Travaill123713_2008_06_27
+    et non ((résultat de Travail_r1234_2.TexteApplicable avec
+              { -- date_appréciation: date_appréciation }).texte
+            sous forme Travail_r1234_2.Texte.AucunTexte)
+  # Alinéa 1 : le montant de l'indemnité de l'article L. 1234-9, calculé par
+  # l'article R1234-2, sans la condition d'ancienneté du licenciement.
+  définition plancher égal à
+    si non applicable alors 0 €
+    sinon
+      (résultat de Travail_r1234_2.IndemnitéMinimale avec {
+        -- date_appréciation: date_appréciation
+        -- salaire_de_référence: salaire_de_référence
+        -- années_pleines: années_pleines
+        -- mois_complets: mois_complets
+      }).indemnité
+  définition conforme égal à indemnité_convenue >= plancher
+  définition insuffisance égal à
+    Argent.positif de (plancher - indemnité_convenue)
 
 champ d'application DatesRupture:
   définition texte égal à
@@ -170,4 +222,56 @@ champ d'application TestDatesFinDeMois:
   }
   assertion r.fin_délai_rétractation = |2024-03-06|
   assertion r.rupture_au_plus_tôt = |2024-03-01|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlancherMoinsDeHuitMois:
+  résultat r contenu PlancherSelonAncienneté
+
+champ d'application TestPlancherMoinsDeHuitMois:
+  # Cinq mois complets, 2 400 € de salaire de référence : 2 400 € x 1/4 x
+  # 5/12 = 250 €.
+  définition r égal à résultat de PlancherSelonAncienneté avec {
+    -- date_appréciation: |2026-12-19|
+    -- indemnité_convenue: 200 €
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 0
+    -- mois_complets: 5
+  }
+  assertion r.applicable
+  assertion r.plancher = 250 €
+  assertion non r.conforme
+  assertion r.insuffisance = 50 €
+
+#[test]
+déclaration champ d'application TestPlancherGrandeAncienneté:
+  résultat r contenu PlancherSelonAncienneté
+
+champ d'application TestPlancherGrandeAncienneté:
+  # 12 ans : 10 x 1/4 + 2 x 1/3 = 3,1666... mois de 3 000 000 € :
+  # 9 500 000 €.
+  définition r égal à résultat de PlancherSelonAncienneté avec {
+    -- date_appréciation: |2026-12-19|
+    -- indemnité_convenue: 9 500 000 €
+    -- salaire_de_référence: 3 000 000 €
+    -- années_pleines: 12
+    -- mois_complets: 0
+  }
+  assertion r.plancher = 9 500 000 €
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestPlancherAvantR12342:
+  résultat r contenu PlancherSelonAncienneté
+
+champ d'application TestPlancherAvantR12342:
+  définition r égal à résultat de PlancherSelonAncienneté avec {
+    -- date_appréciation: |2017-09-26|
+    -- indemnité_convenue: 0 €
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 1
+    -- mois_complets: 0
+  }
+  assertion non r.applicable
 ```

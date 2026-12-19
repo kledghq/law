@@ -64,7 +64,8 @@ déclaration champ d'application AssujettissementForfaitSocial:
   entrée date_appréciation contenu date
   entrée nature contenu NatureSomme
   # Effectif de l'employeur (article L. 130-1).
-  entrée effectif contenu entier
+  # Effectif décimal (code de la sécurité sociale, article L. 130-1).
+  entrée effectif contenu décimal
   # Entreprise soumise à l'obligation de mettre en place la participation
   # (article L. 3322-2 du code du travail).
   entrée obligation_participation contenu booléen
@@ -553,7 +554,7 @@ champ d'application AssujettissementForfaitSocial:
     (selon nature sous forme
      # Employeurs de moins de onze salariés : pas de forfait sur la
      # prévoyance complémentaire.
-     -- PrévoyanceComplémentaire: effectif >= 11
+     -- PrévoyanceComplémentaire: effectif >= 11,0
      # Entreprises non soumises à l'obligation de participation (dérogation
      # en vigueur depuis le 1er janvier 2019 ; avant, premier alinéa).
      -- Participation: avant_2019 ou obligation_participation
@@ -561,7 +562,7 @@ champ d'application AssujettissementForfaitSocial:
      # deux cent cinquante salariés.
      -- Intéressement:
        avant_2019 ou
-       (obligation_participation et non (effectif >= 50 et effectif < 250))
+       (obligation_participation et non (effectif >= 50,0 et effectif < 250,0))
      -- VersementPlanÉpargne: avant_2019 ou obligation_participation
      # Alinéa abrogé le 1er septembre 2023.
      -- RuptureConventionnelle: non (texte sous forme Securitesocialel13715_2023_09_01)
@@ -612,77 +613,77 @@ champ d'application TestAssujettissement:
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: PrévoyanceComplémentaire
-      -- effectif: 10
+      -- effectif: 10,0
       -- obligation_participation: faux
     }
   définition prévoyance_11 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: PrévoyanceComplémentaire
-      -- effectif: 11
+      -- effectif: 11,0
       -- obligation_participation: faux
     }
   définition participation_sans_obligation égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2019-01-01|
       -- nature: Participation
-      -- effectif: 30
+      -- effectif: 30,0
       -- obligation_participation: faux
     }
   définition participation_avec_obligation égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: Participation
-      -- effectif: 60
+      -- effectif: 60,0
       -- obligation_participation: vrai
     }
   définition intéressement_49 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: Intéressement
-      -- effectif: 49
+      -- effectif: 49,0
       -- obligation_participation: faux
     }
   définition intéressement_50 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: Intéressement
-      -- effectif: 50
+      -- effectif: 50,0
       -- obligation_participation: vrai
     }
   définition intéressement_249 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: Intéressement
-      -- effectif: 249
+      -- effectif: 249,0
       -- obligation_participation: vrai
     }
   définition intéressement_250 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: Intéressement
-      -- effectif: 250
+      -- effectif: 250,0
       -- obligation_participation: vrai
     }
   définition rupture_août_2023 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2023-08-31|
       -- nature: RuptureConventionnelle
-      -- effectif: 5
+      -- effectif: 5,0
       -- obligation_participation: faux
     }
   définition rupture_septembre_2023 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2023-09-01|
       -- nature: RuptureConventionnelle
-      -- effectif: 5
+      -- effectif: 5,0
       -- obligation_participation: faux
     }
   définition autre égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2026-06-30|
       -- nature: AutreSomme
-      -- effectif: 5
+      -- effectif: 5,0
       -- obligation_participation: faux
     }
   assertion non prévoyance_10.assujetti
@@ -732,23 +733,23 @@ champ d'application TestAvant2019:
   définition participation_2018 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2018-12-31| -- nature: Participation
-      -- effectif: 30 -- obligation_participation: faux }
+      -- effectif: 30,0 -- obligation_participation: faux }
   définition intéressement_2018 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2018-09-01| -- nature: Intéressement
-      -- effectif: 100 -- obligation_participation: vrai }
+      -- effectif: 100,0 -- obligation_participation: vrai }
   définition versement_2016 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2016-01-01| -- nature: VersementPlanÉpargne
-      -- effectif: 5 -- obligation_participation: faux }
+      -- effectif: 5,0 -- obligation_participation: faux }
   définition prévoyance_2018 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2018-06-30| -- nature: PrévoyanceComplémentaire
-      -- effectif: 10 -- obligation_participation: faux }
+      -- effectif: 10,0 -- obligation_participation: faux }
   définition participation_2019 égal à
     résultat de AssujettissementForfaitSocial avec {
       -- date_appréciation: |2019-01-01| -- nature: Participation
-      -- effectif: 30 -- obligation_participation: faux }
+      -- effectif: 30,0 -- obligation_participation: faux }
   définition versions égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2018-12-24| }).texte

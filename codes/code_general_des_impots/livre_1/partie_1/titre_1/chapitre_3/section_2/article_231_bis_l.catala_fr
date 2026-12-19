@@ -1,0 +1,142 @@
+> Module Cgi_231_bis_l
+
+## Code général des impôts, article 231 bis L
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération dit si les salaires
+versés aux personnes recrutées pour une manifestation de bienfaisance ou de
+soutien exonérée de TVA sont exonérés de taxe sur les salaires : quand
+l'employeur est l'un des organismes visés (article 261, 7, 1°, a et b, puis,
+au 1er janvier 2027, articles L. 213-104 à L. 213-106, L. 213-115 et
+L. 213-116 du CIBS) ou un organisme permanent à caractère social des
+collectivités locales et des entreprises, et que la personne est recrutée à
+l'occasion et pour la durée de la manifestation. Ces qualités sont des
+entrées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231bisl_1983_07_10
+  -- Cgi231bisl_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  entrée rémunération contenu argent
+  # Organisme visé par l'article ou organisme permanent à caractère social.
+  entrée organisme_visé contenu booléen
+  # Recruté à l'occasion et pour la durée d'une manifestation de bienfaisance
+  # ou de soutien exonérée de TVA.
+  entrée recruté_pour_la_manifestation contenu booléen
+  interne texte contenu Texte
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1983-07-10|
+  conséquence égal à Cgi231bisl_1983_07_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi231bisl_2027_01_01
+```
+
+### Version du 1983-07-10 au 2027-01-01 | LEGIARTI000006303790
+
+Les salaires versés par les organismes et oeuvres mentionnés aux a et b du 1°
+du 7 de l'article 261 ainsi que par les organismes permanents à caractère
+social des collectivités locales et des entreprises, aux personnes recrutées à
+l'occasion et pour la durée des manifestations de bienfaisance ou de soutien
+exonérées de taxe sur la valeur ajoutée en vertu du c du 1° du 7 de l'article
+261, sont exonérés de taxe sur les salaires.
+
+```catala
+champ d'application Exonération:
+  définition part_exonérée sous condition texte sous forme Cgi231bisl_1983_07_10
+  conséquence égal à
+    si organisme_visé et recruté_pour_la_manifestation alors rémunération
+    sinon 0 €
+```
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000053154609
+
+Les salaires versés par les organismes mentionnés aux articles L. 213-104 à L.
+213-106, L. 213-115 et L. 213-116 du code des impositions sur les biens
+services ainsi que par les organismes permanents à caractère social des
+collectivités locales et des entreprises, aux personnes recrutées à l'occasion
+et pour la durée des manifestations de bienfaisance ou de soutien exonérées de
+taxe sur la valeur ajoutée en application de l'article L. 213-127 du même
+code, sont exonérés de taxe sur les salaires.
+
+```catala
+champ d'application Exonération:
+  définition part_exonérée sous condition texte sous forme Cgi231bisl_2027_01_01
+  conséquence égal à
+    si organisme_visé et recruté_pour_la_manifestation alors rémunération
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1983-07-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestManifestation:
+  résultat avant contenu Exonération
+  résultat après contenu Exonération
+  résultat permanent contenu Exonération
+
+champ d'application TestManifestation:
+  définition avant égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31|
+    -- rémunération: 30 000 000 €
+    -- organisme_visé: vrai
+    -- recruté_pour_la_manifestation: vrai
+  }
+  définition après égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- rémunération: 30 000 000 €
+    -- organisme_visé: vrai
+    -- recruté_pour_la_manifestation: vrai
+  }
+  définition permanent égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- rémunération: 2 000 €
+    -- organisme_visé: vrai
+    -- recruté_pour_la_manifestation: faux
+  }
+  assertion avant.part_exonérée = 30 000 000 €
+  assertion après.part_exonérée = 30 000 000 €
+  assertion permanent.part_exonérée = 0 €
+```

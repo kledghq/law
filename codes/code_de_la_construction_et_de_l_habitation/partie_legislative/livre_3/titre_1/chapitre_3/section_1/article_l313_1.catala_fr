@@ -49,7 +49,8 @@ déclaration champ d'application Obligation:
   entrée date_appréciation contenu date
   # Effectif de l'employeur (article L. 1111-2 du code du travail jusqu'en
   # 2019).
-  entrée effectif contenu entier
+  # Effectif décimal (code de la sécurité sociale, article L. 130-1).
+  entrée effectif contenu décimal
   # Seuil de cinquante salariés franchi selon l'article L. 130-1 du code de
   # la sécurité sociale (à compter de 2020).
   entrée seuil_cinquante_franchi contenu booléen
@@ -268,7 +269,7 @@ champ d'application Obligation:
         # L. 130-1 du code de la sécurité sociale.
         alors seuil_cinquante_franchi
         # « au moins vingt salariés »
-        sinon effectif >= 20)
+        sinon effectif >= 20,0)
 
   # « des sommes représentant 0,45 % au moins »
   définition taux égal à si assujetti alors 0,45% sinon 0,0
@@ -321,45 +322,45 @@ déclaration champ d'application TestObligation:
 
 champ d'application TestObligation:
   définition vingt_2019 égal à résultat de Obligation avec {
-    -- date_appréciation: |2019-12-31| -- effectif: 20
+    -- date_appréciation: |2019-12-31| -- effectif: 20,0
     -- seuil_cinquante_franchi: faux -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 1 000 000 € -- excédent_reporté: 0 € }
   assertion vingt_2019.assujetti
   assertion vingt_2019.montant_minimum = 4 500 €
   définition dix_neuf_2019 égal à résultat de Obligation avec {
-    -- date_appréciation: |2019-12-31| -- effectif: 19
+    -- date_appréciation: |2019-12-31| -- effectif: 19,0
     -- seuil_cinquante_franchi: faux -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 1 000 000 € -- excédent_reporté: 0 € }
   assertion non dix_neuf_2019.assujetti
   assertion dix_neuf_2019.montant_minimum = 0 €
   définition vingt_2020 égal à résultat de Obligation avec {
-    -- date_appréciation: |2020-01-01| -- effectif: 49
+    -- date_appréciation: |2020-01-01| -- effectif: 49,0
     -- seuil_cinquante_franchi: faux -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 1 000 000 € -- excédent_reporté: 0 € }
   assertion non vingt_2020.assujetti
   définition cinquante_2020 égal à résultat de Obligation avec {
-    -- date_appréciation: |2026-06-30| -- effectif: 55
+    -- date_appréciation: |2026-06-30| -- effectif: 55,0
     -- seuil_cinquante_franchi: vrai -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 2 345 678,91 € -- excédent_reporté: 0 € }
   assertion cinquante_2020.montant_minimum = 10 555,56 €
   définition agricole égal à résultat de Obligation avec {
-    -- date_appréciation: |2026-06-30| -- effectif: 55
+    -- date_appréciation: |2026-06-30| -- effectif: 55,0
     -- seuil_cinquante_franchi: vrai -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: vrai
     -- rémunérations: 2 345 678,91 € -- excédent_reporté: 0 € }
   assertion non agricole.assujetti
   définition report égal à résultat de Obligation avec {
-    -- date_appréciation: |2026-06-30| -- effectif: 55
+    -- date_appréciation: |2026-06-30| -- effectif: 55,0
     -- seuil_cinquante_franchi: vrai -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 1 000 000 € -- excédent_reporté: 1 000 € }
   assertion report.reste_à_investir = 3 500 €
   définition avant égal à résultat de Obligation avec {
-    -- date_appréciation: |2016-10-21| -- effectif: 55
+    -- date_appréciation: |2016-10-21| -- effectif: 55,0
     -- seuil_cinquante_franchi: vrai -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 1 000 000 € -- excédent_reporté: 0 € }
@@ -367,7 +368,7 @@ champ d'application TestObligation:
   assertion avant.montant_minimum = 0 €
   # Au-delà de 2^31 centimes.
   définition grand égal à résultat de Obligation avec {
-    -- date_appréciation: |2026-06-30| -- effectif: 50000
+    -- date_appréciation: |2026-06-30| -- effectif: 50000,0
     -- seuil_cinquante_franchi: vrai -- assujetti_taxe_sur_les_salaires: vrai
     -- employeur_public_administratif: faux -- régime_agricole: faux
     -- rémunérations: 2 000 000 000 € -- excédent_reporté: 0 € }

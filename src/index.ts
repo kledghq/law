@@ -188,6 +188,18 @@
  *   2018; cvae1329DefBoxes, cvae1329AcBoxes (formulaires-tva-is.ts);
  *   trainingReportFrameE, trainingReportFrameF, trainingReportFrameG
  *   (formulaires.ts): BPF cadres E to G.
+ * - salaryPaymentMethod, salaryCashLimit, salaryCashAdvances,
+ *   monthlySalaryPayment, paidLeaveMaintainedPay,
+ *   conventionalTerminationMinimum, unfitnessReferenceSalary,
+ *   unfitnessDismissalIndemnities (paie-travail.ts): C. trav. L3241-1,
+ *   L3242-1, L3141-24, L1237-13, L1226-14, L1226-16, R1234-2; décret n°
+ *   85-1073 du 7 octobre 1985, art. 1 and 2.
+ * - payrollTaxExemption, payrollTaxReleve, payrollTaxRegularisation,
+ *   payrollTaxSectorBase, yearHeadcount (paie-autres.ts): CGI 231 bis D, I,
+ *   L, N, P, Q, R, S, U, V; CGI ann. II 142, 143; BOI-TPS-TS-20-30, § 190
+ *   and § 200 (doctrine); CSS L130-1, I. mobilityPaymentMaxRate
+ *   (paie-cotisations.ts): CGCT L2333-67 (local rates are deliberations,
+ *   not held).
  */
 
 export { CatalaError } from '@kledg/catala-runtime'

@@ -59,6 +59,11 @@ const whole = (n: number, name: string): R.Integer => {
   if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
   return BigInt(n)
 }
+/** A headcount, zero or more, possibly with decimals (the annual average of CSS art. L130-1), kept to four decimals. */
+const headcount = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0) throw new RangeError(`${name} must be a number, zero or more, got ${x}`)
+  return new R.Decimal(BigInt(Math.round(x * 10_000)), 10_000n)
+}
 const positive = (x: number, name: string): R.Decimal => {
   if (!Number.isFinite(x) || x <= 0) throw new RangeError(`${name} must be a positive number, got ${x}`)
   return R.Decimal.of(String(x))
@@ -382,7 +387,7 @@ export function fnalContribution(input: { asOf: string; headcount: number; agric
   return dated(input.asOf, texte, 'CCH, art. L813-5', ids, () => {
     const r = Fnal.contributionFnal({
       dateAppreciationIn: asOf,
-      effectifIn: whole(input.headcount, 'headcount'),
+      effectifIn: headcount(input.headcount, 'headcount'),
       employeurAgricoleIn: input.agriculturalEmployer ?? false,
       assiettePlafonneeIn: money(input.cappedBaseCents, 'cappedBaseCents'),
       assietteTotaleIn: money(input.totalBaseCents, 'totalBaseCents'),
@@ -396,7 +401,7 @@ export function workAccidentPricingMode(input: { asOf: string; headcount: number
   const asOf = day(input.asOf)
   const { texte } = AtMp.texteApplicable({ dateAppreciationIn: asOf })
   return dated(input.asOf, texte, 'CSS, art. D242-6-2', { Securitesocialed24262_2018_01_01: 'LEGIARTI000034668407' }, () => {
-    const r = AtMp.modeTarification({ dateAppreciationIn: asOf, effectifIn: whole(input.headcount, 'headcount') })
+    const r = AtMp.modeTarification({ dateAppreciationIn: asOf, effectifIn: headcount(input.headcount, 'headcount') })
     const mode = ({ Collective: 'collective', Mixte: 'mixed', Individuelle: 'individual' } as const)[r.mode.tag]
     return { mode }
   })
@@ -480,7 +485,7 @@ export function forfaitSocialLiability(input: { asOf: string; sum: ForfaitSocial
   const nature = { supplementary_benefits: N.PrevoyanceComplementaire, profit_sharing: N.Participation, incentive_bonus: N.Interessement, savings_plan_payment: N.VersementPlanEpargne, agreed_termination: N.RuptureConventionnelle, other: N.AutreSomme }[input.sum]
   const ids: Versions<ForfaitLiability.Texte> = { Securitesocialel13715_2016_01_01: 'LEGIARTI000031843575', Securitesocialel13715_2018_09_01: 'LEGIARTI000037074849', Securitesocialel13715_2018_12_24: 'LEGIARTI000038037421', Securitesocialel13715_2019_01_01: 'LEGIARTI000037947840', Securitesocialel13715_2020_01_01: 'LEGIARTI000038610242', Securitesocialel13715_2022_01_01: 'LEGIARTI000044626648', Securitesocialel13715_2023_09_01: 'LEGIARTI000047452686' }
   return dated(input.asOf, texte, 'CSS, art. L137-15', ids, () => {
-    const r = ForfaitLiability.assujettissementForfaitSocial({ dateAppreciationIn: asOf, natureIn: nature(null), effectifIn: whole(input.headcount, 'headcount'), obligationParticipationIn: input.participationRequired })
+    const r = ForfaitLiability.assujettissementForfaitSocial({ dateAppreciationIn: asOf, natureIn: nature(null), effectifIn: headcount(input.headcount, 'headcount'), obligationParticipationIn: input.participationRequired })
     return { liable: r.assujetti }
   })
 }
@@ -522,7 +527,7 @@ export function mobilityPaymentLiability(input: { asOf: string; headcount: numbe
   return dated(input.asOf, texte, 'CGCT, art. L2333-64', ids, () => {
     const r = MobilityLiability.assujettissementVersementMobilite({
       dateAppreciationIn: asOf,
-      effectifIn: whole(input.headcount, 'headcount'),
+      effectifIn: headcount(input.headcount, 'headcount'),
       organismeSocialReconnuUtilitePubliqueIn: input.recognisedSocialNonProfit ?? false,
       associationIntermediaireIn: input.intermediaryAssociation ?? false,
       rangAnneeFranchissementIn: whole(input.yearRankSinceThreshold ?? 0, 'yearRankSinceThreshold'),
@@ -567,6 +572,18 @@ export function mobilityPayment(input: MobilityPaymentInput): Dated<{ paymentCen
     })
     return { paymentCents: cents(r.versement), maxRateBp: bp(r.tauxMaximal), rateWithinLimit: r.tauxDansLaLimite }
   })
+}
+
+/**
+ * Highest rate of the versement mobilité a mobility authority may vote, by
+ * the population of its area and the facts L2333-67 names (CGCT art.
+ * L2333-67). The rate actually voted is a local deliberation, which LEGI
+ * does not hold: the caller supplies it to `mobilityPayment`.
+ */
+export function mobilityPaymentMaxRate(input: { asOf: string; population: number; infrastructureDecided?: boolean; canIncrease?: boolean; touristCommune?: boolean }): Dated<{ maxRateBp: number }> {
+  const r = mobilityPayment({ asOf: input.asOf, baseCents: 0, rateBp: 0, population: input.population, infrastructureDecided: input.infrastructureDecided, canIncrease: input.canIncrease, touristCommune: input.touristCommune })
+  if (!r.applicable) return r
+  return { applicable: true, asOf: r.asOf, version: r.version, sources: r.sources, maxRateBp: r.maxRateBp }
 }
 
 // Severance pay (CSS art. L242-1, II, 7°)

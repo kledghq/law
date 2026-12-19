@@ -19,82 +19,82 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 46, 12, 46, 17, ["Code de la construction et de l'habitation, article L313-1"])
-const $P1 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 67, 12, 67, 22, ["Code de la construction et de l'habitation, article L313-1"])
-const $P2 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 68, 12, 68, 21, ["Code de la construction et de l'habitation, article L313-1"])
-const $P3 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 69, 12, 69, 16, ["Code de la construction et de l'habitation, article L313-1"])
-const $P4 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 70, 12, 70, 27, ["Code de la construction et de l'habitation, article L313-1"])
-const $P5 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 71, 12, 71, 28, ["Code de la construction et de l'habitation, article L313-1"])
-const $P6 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 78, 12, 78, 22, ["Code de la construction et de l'habitation, article L313-1"])
-const $P7 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 80, 12, 80, 17, ["Code de la construction et de l'habitation, article L313-1"])
-const $P8 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 88, 27, 88, 37, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
-const $P9 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 93, 22, 93, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
-const $P10 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 98, 22, 98, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
-const $P11 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 103, 22, 103, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
-const $P12 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 108, 22, 108, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
-const $P13 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 259, 5, 260, 57, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P14 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 261, 32, 261, 65, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P15 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 261, 37, 261, 42, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P16 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 264, 5, 271, 30, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P17 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 266, 12, 266, 17, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 274, 26, 274, 60, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 275, 37, 275, 57, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 279, 5, 279, 60, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 286, 5, 287, 57, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 288, 32, 288, 65, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 288, 37, 288, 42, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P24 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 293, 5, 293, 86, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P25 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 293, 8, 293, 13, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
-const $P26 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 301, 12, 301, 17, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P27 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 305, 5, 306, 52, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P28 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 307, 3, 307, 40, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P29 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 313, 12, 313, 22, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P30 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 314, 12, 314, 25, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P31 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 315, 12, 315, 22, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P32 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 316, 12, 316, 26, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P33 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 317, 12, 317, 20, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P34 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 318, 12, 318, 18, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P35 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 319, 12, 319, 17, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P36 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 320, 12, 320, 17, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P37 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 323, 32, 327, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P38 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 328, 3, 328, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P39 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 329, 3, 329, 49, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P40 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 330, 35, 334, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P41 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 335, 3, 335, 40, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P42 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 336, 3, 336, 48, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P43 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 337, 32, 341, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P44 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 342, 3, 342, 37, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P45 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 343, 36, 347, 64, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P46 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 348, 3, 348, 57, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P47 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 349, 30, 353, 64, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P48 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 354, 3, 354, 35, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P49 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 355, 28, 359, 65, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P50 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 360, 3, 360, 46, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P51 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 361, 27, 365, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P52 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 366, 3, 366, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P53 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 367, 3, 367, 40, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P54 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 369, 27, 373, 65, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P55 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 374, 3, 374, 48, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P56 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 380, 12, 380, 18, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P57 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 381, 12, 381, 19, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P58 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 384, 28, 385, 50, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P59 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 386, 3, 386, 74, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P60 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 387, 29, 388, 50, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P61 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 389, 3, 389, 75, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P62 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 395, 12, 395, 19, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P63 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 396, 12, 396, 21, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P64 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 397, 12, 397, 20, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P65 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 398, 12, 398, 21, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P66 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 401, 29, 402, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P67 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 403, 31, 404, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P68 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 405, 30, 406, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P69 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 407, 31, 408, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P70 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 409, 3, 409, 35, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P71 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 410, 3, 410, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P72 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 411, 3, 411, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P73 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 412, 3, 412, 32, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P74 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 413, 3, 413, 32, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P75 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 414, 3, 414, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
-const $P76 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 415, 3, 415, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P1 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 68, 12, 68, 22, ["Code de la construction et de l'habitation, article L313-1"])
+const $P2 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 69, 12, 69, 21, ["Code de la construction et de l'habitation, article L313-1"])
+const $P3 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 70, 12, 70, 16, ["Code de la construction et de l'habitation, article L313-1"])
+const $P4 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 71, 12, 71, 27, ["Code de la construction et de l'habitation, article L313-1"])
+const $P5 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 72, 12, 72, 28, ["Code de la construction et de l'habitation, article L313-1"])
+const $P6 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 79, 12, 79, 22, ["Code de la construction et de l'habitation, article L313-1"])
+const $P7 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 81, 12, 81, 17, ["Code de la construction et de l'habitation, article L313-1"])
+const $P8 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 89, 27, 89, 37, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
+const $P9 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 94, 22, 94, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
+const $P10 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 99, 22, 99, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
+const $P11 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 104, 22, 104, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
+const $P12 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 109, 22, 109, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-1"])
+const $P13 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 260, 5, 261, 57, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P14 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 262, 32, 262, 65, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P15 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 262, 37, 262, 42, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P16 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 265, 5, 272, 32, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P17 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 267, 12, 267, 17, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 275, 26, 275, 60, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 276, 37, 276, 57, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 280, 5, 280, 60, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 287, 5, 288, 57, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 289, 32, 289, 65, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 289, 37, 289, 42, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P24 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 294, 5, 294, 86, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P25 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 294, 8, 294, 13, ["Règles", "Code de la construction et de l'habitation, article L313-1"])
+const $P26 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 302, 12, 302, 17, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P27 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 306, 5, 307, 52, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P28 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 308, 3, 308, 40, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P29 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 314, 12, 314, 22, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P30 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 315, 12, 315, 25, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P31 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 316, 12, 316, 22, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P32 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 317, 12, 317, 26, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P33 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 318, 12, 318, 20, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P34 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 319, 12, 319, 18, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P35 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 320, 12, 320, 17, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P36 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 321, 12, 321, 17, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P37 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 324, 32, 328, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P38 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 329, 3, 329, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P39 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 330, 3, 330, 49, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P40 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 331, 35, 335, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P41 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 336, 3, 336, 40, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P42 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 337, 3, 337, 48, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P43 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 338, 32, 342, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P44 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 343, 3, 343, 37, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P45 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 344, 36, 348, 64, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P46 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 349, 3, 349, 57, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P47 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 350, 30, 354, 64, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P48 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 355, 3, 355, 35, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P49 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 356, 28, 360, 65, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P50 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 361, 3, 361, 46, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P51 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 362, 27, 366, 61, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P52 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 367, 3, 367, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P53 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 368, 3, 368, 40, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P54 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 370, 27, 374, 65, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P55 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 375, 3, 375, 48, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P56 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 381, 12, 381, 18, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P57 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 382, 12, 382, 19, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P58 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 385, 28, 386, 50, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P59 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 387, 3, 387, 74, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P60 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 388, 29, 389, 50, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P61 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 390, 3, 390, 75, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P62 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 396, 12, 396, 19, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P63 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 397, 12, 397, 21, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P64 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 398, 12, 398, 20, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P65 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 399, 12, 399, 21, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P66 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 402, 29, 403, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P67 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 404, 31, 405, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P68 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 406, 30, 407, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P69 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 408, 31, 409, 41, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P70 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 410, 3, 410, 35, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P71 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 411, 3, 411, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P72 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 412, 3, 412, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P73 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 413, 3, 413, 32, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P74 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 414, 3, 414, 32, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P75 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 415, 3, 415, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
+const $P76 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_1.catala_fr", 416, 3, 416, 33, ["Tests", "Code de la construction et de l'habitation, article L313-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -160,7 +160,7 @@ export interface TexteApplicableIn {
 
 export interface ObligationIn {
   readonly dateAppreciationIn: R.CDate;
-  readonly effectifIn: R.Integer;
+  readonly effectifIn: R.Decimal;
   readonly seuilCinquanteFranchiIn: boolean;
   readonly assujettiTaxeSurLesSalairesIn: boolean;
   readonly employeurPublicAdministratifIn: boolean;
@@ -255,7 +255,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
 
 export function obligation(obligationIn: ObligationIn): Obligation {
   let dateAppreciation!: R.CDate;
-  let effectif!: R.Integer;
+  let effectif!: R.Decimal;
   let seuilCinquanteFranchi!: boolean;
   let assujettiTaxeSurLesSalaires!: boolean;
   let employeurPublicAdministratif!: boolean;
@@ -348,7 +348,7 @@ export function obligation(obligationIn: ObligationIn): Obligation {
   if (assujetti1) {
     assujetti__1 = seuilCinquanteFranchi;
   } else {
-     assujetti__1 = (effectif >= BigInt(20));
+     assujetti__1 = (R.compareRat(effectif, R.Decimal.of("20")) >= 0);
   }
   assujetti__2 = R.present([(applicable && (assujettiTaxeSurLesSalaires && ((!employeurPublicAdministratif) && ((!regimeAgricole) && assujetti__1)))), loc[16]] as const);
   if (assujetti__2.tag === "Absent") {
@@ -550,7 +550,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
   let result__7!: Obligation;
   let result1__7!: Obligation;
   let grand__1!: R.Option<readonly [Obligation, R.SourcePosition]>;
-  result = obligation({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: BigInt(20), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
+  result = obligation({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: R.Decimal.of("20"), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
   result1 = { applicable: result.applicable, assujetti: result.assujetti, taux: result.taux, montantMinimum: result.montantMinimum, resteAInvestir: result.resteAInvestir };
   vingt2019__1 = R.present([result1, loc[37]] as const);
   if (vingt2019__1.tag === "Absent") {
@@ -560,7 +560,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = vingt2019__1.value;
     vingt2019 = arg[0];
   }
-  result__1 = obligation({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: BigInt(19), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
+  result__1 = obligation({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: R.Decimal.of("19"), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, assujetti: result__1.assujetti, taux: result__1.taux, montantMinimum: result__1.montantMinimum, resteAInvestir: result__1.resteAInvestir };
   dixNeuf2019__1 = R.present([result1__1, loc[40]] as const);
   if (dixNeuf2019__1.tag === "Absent") {
@@ -570,7 +570,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = dixNeuf2019__1.value;
     dixNeuf2019 = arg[0];
   }
-  result__2 = obligation({ dateAppreciationIn: R.date(2020, 1, 1), effectifIn: BigInt(49), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
+  result__2 = obligation({ dateAppreciationIn: R.date(2020, 1, 1), effectifIn: R.Decimal.of("49"), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
   result1__2 = { applicable: result__2.applicable, assujetti: result__2.assujetti, taux: result__2.taux, montantMinimum: result__2.montantMinimum, resteAInvestir: result__2.resteAInvestir };
   vingt2020__1 = R.present([result1__2, loc[43]] as const);
   if (vingt2020__1.tag === "Absent") {
@@ -580,7 +580,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = vingt2020__1.value;
     vingt2020 = arg[0];
   }
-  result__3 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(55), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(234567891), excedentReporteIn: BigInt(0) });
+  result__3 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("55"), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(234567891), excedentReporteIn: BigInt(0) });
   result1__3 = { applicable: result__3.applicable, assujetti: result__3.assujetti, taux: result__3.taux, montantMinimum: result__3.montantMinimum, resteAInvestir: result__3.resteAInvestir };
   cinquante2020__1 = R.present([result1__3, loc[45]] as const);
   if (cinquante2020__1.tag === "Absent") {
@@ -590,7 +590,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = cinquante2020__1.value;
     cinquante2020 = arg[0];
   }
-  result__4 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(55), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: true, remunerationsIn: BigInt(234567891), excedentReporteIn: BigInt(0) });
+  result__4 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("55"), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: true, remunerationsIn: BigInt(234567891), excedentReporteIn: BigInt(0) });
   result1__4 = { applicable: result__4.applicable, assujetti: result__4.assujetti, taux: result__4.taux, montantMinimum: result__4.montantMinimum, resteAInvestir: result__4.resteAInvestir };
   agricole__1 = R.present([result1__4, loc[47]] as const);
   if (agricole__1.tag === "Absent") {
@@ -600,7 +600,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = agricole__1.value;
     agricole = arg[0];
   }
-  result__5 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(55), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(100000) });
+  result__5 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("55"), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(100000) });
   result1__5 = { applicable: result__5.applicable, assujetti: result__5.assujetti, taux: result__5.taux, montantMinimum: result__5.montantMinimum, resteAInvestir: result__5.resteAInvestir };
   report__1 = R.present([result1__5, loc[49]] as const);
   if (report__1.tag === "Absent") {
@@ -610,7 +610,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = report__1.value;
     report = arg[0];
   }
-  result__6 = obligation({ dateAppreciationIn: R.date(2016, 10, 21), effectifIn: BigInt(55), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
+  result__6 = obligation({ dateAppreciationIn: R.date(2016, 10, 21), effectifIn: R.Decimal.of("55"), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(100000000), excedentReporteIn: BigInt(0) });
   result1__6 = { applicable: result__6.applicable, assujetti: result__6.assujetti, taux: result__6.taux, montantMinimum: result__6.montantMinimum, resteAInvestir: result__6.resteAInvestir };
   avant__1 = R.present([result1__6, loc[51]] as const);
   if (avant__1.tag === "Absent") {
@@ -620,7 +620,7 @@ export function testObligation(testObligationIn: TestObligationIn): TestObligati
     arg = avant__1.value;
     avant = arg[0];
   }
-  result__7 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(50000), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(200000000000), excedentReporteIn: BigInt(0) });
+  result__7 = obligation({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("50000"), seuilCinquanteFranchiIn: true, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: BigInt(200000000000), excedentReporteIn: BigInt(0) });
   result1__7 = { applicable: result__7.applicable, assujetti: result__7.assujetti, taux: result__7.taux, montantMinimum: result__7.montantMinimum, resteAInvestir: result__7.resteAInvestir };
   grand__1 = R.present([result1__7, loc[54]] as const);
   if (grand__1.tag === "Absent") {

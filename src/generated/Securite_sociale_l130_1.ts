@@ -17,37 +17,48 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as securiteSocialeR130_1 from "./Securite_sociale_r130_1.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 33, 12, 33, 17, ["Code de la sécurité sociale, article L130-1"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 43, 12, 43, 17, ["Code de la sécurité sociale, article L130-1"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 44, 12, 44, 37, ["Code de la sécurité sociale, article L130-1"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 45, 12, 45, 32, ["Code de la sécurité sociale, article L130-1"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 53, 27, 53, 37, ["Texte applicable", "Code de la sécurité sociale, article L130-1"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 58, 22, 58, 53, ["Texte applicable", "Code de la sécurité sociale, article L130-1"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 63, 22, 63, 53, ["Texte applicable", "Code de la sécurité sociale, article L130-1"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 174, 5, 175, 57, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 177, 47, 177, 70, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 184, 5, 187, 77, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 195, 12, 195, 17, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 199, 5, 200, 52, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 201, 3, 201, 40, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 207, 12, 207, 25, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 208, 12, 208, 27, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 209, 12, 209, 19, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 210, 12, 210, 25, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 214, 35, 219, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 221, 37, 226, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 228, 29, 233, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 234, 35, 239, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 240, 3, 240, 47, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 241, 3, 241, 75, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 242, 3, 242, 53, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 243, 3, 243, 54, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 244, 3, 244, 45, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 245, 3, 245, 51, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 249, 12, 249, 13, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 253, 23, 258, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 259, 3, 259, 39, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 44, 12, 44, 17, ["Code de la sécurité sociale, article L130-1"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 54, 12, 54, 17, ["Code de la sécurité sociale, article L130-1"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 55, 12, 55, 37, ["Code de la sécurité sociale, article L130-1"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 56, 12, 56, 32, ["Code de la sécurité sociale, article L130-1"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 67, 12, 67, 17, ["Code de la sécurité sociale, article L130-1"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 68, 12, 68, 20, ["Code de la sécurité sociale, article L130-1"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 76, 27, 76, 37, ["Texte applicable", "Code de la sécurité sociale, article L130-1"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 81, 22, 81, 53, ["Texte applicable", "Code de la sécurité sociale, article L130-1"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 86, 22, 86, 53, ["Texte applicable", "Code de la sécurité sociale, article L130-1"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 197, 5, 198, 57, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 200, 47, 200, 70, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 207, 5, 210, 77, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 216, 5, 217, 57, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 223, 5, 229, 18, ["Version du 2026-01-01 au 2025-02-28", "Code de la sécurité sociale, article L130-1"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 237, 12, 237, 17, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 241, 5, 242, 52, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 243, 3, 243, 40, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 249, 12, 249, 25, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 250, 12, 250, 27, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 251, 12, 251, 19, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 252, 12, 252, 25, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 256, 35, 261, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 263, 37, 268, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 270, 29, 275, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 276, 35, 281, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 282, 3, 282, 47, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 283, 3, 283, 75, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 284, 3, 284, 53, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 285, 3, 285, 54, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 286, 3, 286, 45, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 287, 3, 287, 51, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 291, 12, 291, 13, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 295, 23, 300, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 301, 3, 301, 39, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 307, 12, 307, 20, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 308, 12, 308, 26, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 313, 30, 318, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 321, 36, 327, 4, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 328, 3, 328, 36, ["Tests", "Code de la sécurité sociale, article L130-1"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_preliminaire/article_l130_1.catala_fr", 329, 3, 329, 42, ["Tests", "Code de la sécurité sociale, article L130-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -69,6 +80,11 @@ export interface FranchissementSeuil {
   readonly seuilPrisEnCompte: boolean;
 }
 
+export interface EffectifDeLAnnee {
+  readonly texte: Texte;
+  readonly effectif: R.Decimal;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -84,6 +100,11 @@ export interface TestEmployeurRecent {
   readonly r: FranchissementSeuil;
 }
 
+export interface TestPremiereEmbauche {
+  readonly embauche: EffectifDeLAnnee;
+  readonly anneeSuivante: EffectifDeLAnnee;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -95,6 +116,13 @@ export interface FranchissementSeuilIn {
   readonly effectifsCinqAnneesPrecedentesIn: readonly (R.Decimal)[];
 }
 
+export interface EffectifDeLAnneeIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly anneeDeLaPremiereEmbaucheIn: boolean;
+  readonly effectifFinDuMoisDeLaPremiereEmbaucheIn: R.Decimal;
+  readonly effectifsMensuelsAnneePrecedenteIn: readonly (R.Decimal)[];
+}
+
 export interface TestAvantIn {
 }
 
@@ -104,7 +132,10 @@ export interface TestCinqAnneesIn {
 export interface TestEmployeurRecentIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29];
+export interface TestPremiereEmbaucheIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -116,13 +147,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Securitesocialel1301_2025_01_01", R.UNIT, 2), loc[6]] as const);
+    texte1__1 = R.present([R.inj("Securitesocialel1301_2025_01_01", R.UNIT, 2), loc[8]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialel1301_2020_01_01", R.UNIT, 1), loc[5]] as const);
+      texte1 = R.present([R.inj("Securitesocialel1301_2020_01_01", R.UNIT, 1), loc[7]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -132,7 +163,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -170,7 +201,7 @@ export function franchissementSeuil(franchissementSeuilIn: FranchissementSeuilIn
   effectifsCinqAnneesPrecedentes = franchissementSeuilIn.effectifsCinqAnneesPrecedentesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[7]] as const);
+  texte__1 = R.present([result1.texte, loc[9]] as const);
   if (texte__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -178,7 +209,7 @@ export function franchissementSeuil(franchissementSeuilIn: FranchissementSeuilIn
     arg = texte__1.value;
     texte = arg[0];
   }
-  seuilAtteintCetteAnnee__1 = R.present([(R.compareRat(effectifAnnee, seuil) >= 0), loc[8]] as const);
+  seuilAtteintCetteAnnee__1 = R.present([(R.compareRat(effectifAnnee, seuil) >= 0), loc[10]] as const);
   if (seuilAtteintCetteAnnee__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -200,7 +231,7 @@ export function franchissementSeuil(franchissementSeuilIn: FranchissementSeuilIn
                            e = x;
                            return (!(R.compareRat(e, seuil) >= 0));
   };
-  seuilPrisEnCompte__3 = R.present([((!seuilPrisEnCompte__1) && (seuilAtteintCetteAnnee && ((R.length(effectifsCinqAnneesPrecedentes) === BigInt(5)) && (R.find(seuilPrisEnCompte__2, effectifsCinqAnneesPrecedentes).tag === "Absent")))), loc[9]] as const);
+  seuilPrisEnCompte__3 = R.present([((!seuilPrisEnCompte__1) && (seuilAtteintCetteAnnee && ((R.length(effectifsCinqAnneesPrecedentes) === BigInt(5)) && (R.find(seuilPrisEnCompte__2, effectifsCinqAnneesPrecedentes).tag === "Absent")))), loc[11]] as const);
   if (seuilPrisEnCompte__3.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -209,6 +240,67 @@ export function franchissementSeuil(franchissementSeuilIn: FranchissementSeuilIn
     seuilPrisEnCompte = arg[0];
   }
   return { texte: texte, seuilAtteintCetteAnnee: seuilAtteintCetteAnnee, seuilPrisEnCompte: seuilPrisEnCompte };
+}
+
+export function effectifDeLAnnee(effectifDeLAnneeIn: EffectifDeLAnneeIn): EffectifDeLAnnee {
+  let dateAppreciation!: R.CDate;
+  let anneeDeLaPremiereEmbauche!: boolean;
+  let effectifFinDuMoisDeLaPremiereEmbauche!: R.Decimal;
+  let effectifsMensuelsAnneePrecedente!: readonly (R.Decimal)[];
+  let texte!: Texte;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let arg!: any;
+  let effectif!: R.Decimal;
+  let effectif__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let effectif1!: boolean;
+  let effectif1__1!: R.Decimal;
+  let result__1!: securiteSocialeR130_1.EffectifAnnuel;
+  let result1__1!: securiteSocialeR130_1.EffectifAnnuel;
+  dateAppreciation = effectifDeLAnneeIn.dateAppreciationIn;
+  anneeDeLaPremiereEmbauche = effectifDeLAnneeIn.anneeDeLaPremiereEmbaucheIn;
+  effectifFinDuMoisDeLaPremiereEmbauche = effectifDeLAnneeIn.effectifFinDuMoisDeLaPremiereEmbaucheIn;
+  effectifsMensuelsAnneePrecedente = effectifDeLAnneeIn.effectifsMensuelsAnneePrecedenteIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte__1 = R.present([result1.texte, loc[12]] as const);
+  if (texte__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (texte__1.tag === "Present") {
+    arg = texte__1.value;
+    texte = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    effectif1 = true;
+  }
+  else if (texte.tag === "Securitesocialel1301_2020_01_01") {
+    effectif1 = false;
+  }
+  else if (texte.tag === "Securitesocialel1301_2025_01_01") {
+    effectif1 = false;
+  }
+  if ((!effectif1)) {
+    if (anneeDeLaPremiereEmbauche) {
+      effectif1__1 = effectifFinDuMoisDeLaPremiereEmbauche;
+    } else {
+       result__1 = securiteSocialeR130_1.effectifAnnuel({ dateAppreciationIn: dateAppreciation, effectifsMensuelsIn: effectifsMensuelsAnneePrecedente });
+       result1__1 = { texte: result__1.texte, moyenne: result__1.moyenne, effectif: result__1.effectif };
+       effectif1__1 = result1__1.effectif;
+    }
+    effectif__1 = R.present([effectif1__1, loc[13]] as const);
+  } else {
+     effectif__1 = R.absent;
+  }
+  if (effectif__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (effectif__1.tag === "Present") {
+    arg = effectif__1.value;
+    effectif = arg[0];
+  }
+  return { texte: texte, effectif: effectif };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -220,9 +312,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[11]] as const);
+  texte__1 = R.present([result1.texte, loc[15]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -239,7 +331,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[16]);
   }
   return { texte: texte };
 }
@@ -266,9 +358,9 @@ export function testCinqAnnees(testCinqAnneesIn: TestCinqAnneesIn): TestCinqAnne
   let testCinqAnnees1!: Texte;
   result = franchissementSeuil({ dateAppreciationIn: R.date(2025, 1, 1), seuilIn: R.Decimal.of("11"), effectifAnneeIn: R.Decimal.of("25/2"), effectifsCinqAnneesPrecedentesIn: [R.Decimal.of("11"), R.Decimal.of("56/5"), R.Decimal.of("12"), R.Decimal.of("13"), R.Decimal.of("12")] });
   result1 = { texte: result.texte, seuilAtteintCetteAnnee: result.seuilAtteintCetteAnnee, seuilPrisEnCompte: result.seuilPrisEnCompte };
-  sixiemeAnnee__1 = R.present([result1, loc[17]] as const);
+  sixiemeAnnee__1 = R.present([result1, loc[21]] as const);
   if (sixiemeAnnee__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[17]);
   }
   else if (sixiemeAnnee__1.tag === "Present") {
     arg = sixiemeAnnee__1.value;
@@ -276,9 +368,9 @@ export function testCinqAnnees(testCinqAnneesIn: TestCinqAnneesIn): TestCinqAnne
   }
   result__1 = franchissementSeuil({ dateAppreciationIn: R.date(2024, 1, 1), seuilIn: R.Decimal.of("11"), effectifAnneeIn: R.Decimal.of("12"), effectifsCinqAnneesPrecedentesIn: [R.Decimal.of("9"), R.Decimal.of("11"), R.Decimal.of("56/5"), R.Decimal.of("12"), R.Decimal.of("13")] });
   result1__1 = { texte: result__1.texte, seuilAtteintCetteAnnee: result__1.seuilAtteintCetteAnnee, seuilPrisEnCompte: result__1.seuilPrisEnCompte };
-  cinquiemeAnnee__1 = R.present([result1__1, loc[18]] as const);
+  cinquiemeAnnee__1 = R.present([result1__1, loc[22]] as const);
   if (cinquiemeAnnee__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[18]);
   }
   else if (cinquiemeAnnee__1.tag === "Present") {
     arg = cinquiemeAnnee__1.value;
@@ -286,9 +378,9 @@ export function testCinqAnnees(testCinqAnneesIn: TestCinqAnneesIn): TestCinqAnne
   }
   result__2 = franchissementSeuil({ dateAppreciationIn: R.date(2026, 1, 1), seuilIn: R.Decimal.of("11"), effectifAnneeIn: R.Decimal.of("12"), effectifsCinqAnneesPrecedentesIn: [R.Decimal.of("56/5"), R.Decimal.of("12"), R.Decimal.of("1099/100"), R.Decimal.of("12"), R.Decimal.of("25/2")] });
   result1__2 = { texte: result__2.texte, seuilAtteintCetteAnnee: result__2.seuilAtteintCetteAnnee, seuilPrisEnCompte: result__2.seuilPrisEnCompte };
-  retombe__1 = R.present([result1__2, loc[19]] as const);
+  retombe__1 = R.present([result1__2, loc[23]] as const);
   if (retombe__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[19]);
   }
   else if (retombe__1.tag === "Present") {
     arg = retombe__1.value;
@@ -296,9 +388,9 @@ export function testCinqAnnees(testCinqAnneesIn: TestCinqAnneesIn): TestCinqAnne
   }
   result__3 = franchissementSeuil({ dateAppreciationIn: R.date(2026, 1, 1), seuilIn: R.Decimal.of("11"), effectifAnneeIn: R.Decimal.of("10"), effectifsCinqAnneesPrecedentesIn: [R.Decimal.of("11"), R.Decimal.of("56/5"), R.Decimal.of("12"), R.Decimal.of("13"), R.Decimal.of("12")] });
   result1__3 = { texte: result__3.texte, seuilAtteintCetteAnnee: result__3.seuilAtteintCetteAnnee, seuilPrisEnCompte: result__3.seuilPrisEnCompte };
-  sousLeSeuil__1 = R.present([result1__3, loc[20]] as const);
+  sousLeSeuil__1 = R.present([result1__3, loc[24]] as const);
   if (sousLeSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[20]);
   }
   else if (sousLeSeuil__1.tag === "Present") {
     arg = sousLeSeuil__1.value;
@@ -306,7 +398,7 @@ export function testCinqAnnees(testCinqAnneesIn: TestCinqAnneesIn): TestCinqAnne
   }
   if ((!sixiemeAnnee.seuilPrisEnCompte)) {
     sixiemeAnnee;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[25]);
   }
   testCinqAnnees1 = sixiemeAnnee.texte;
   if (testCinqAnnees1.tag === "AucunTexte") {
@@ -320,23 +412,23 @@ export function testCinqAnnees(testCinqAnneesIn: TestCinqAnneesIn): TestCinqAnne
   }
   if ((!testCinqAnnees__1)) {
     sixiemeAnnee;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(!cinquiemeAnnee.seuilPrisEnCompte))) {
     cinquiemeAnnee;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!cinquiemeAnnee.seuilAtteintCetteAnnee)) {
     cinquiemeAnnee;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[28]);
   }
   if ((!(!retombe.seuilPrisEnCompte))) {
     retombe;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[29]);
   }
   if ((!(!sousLeSeuil.seuilPrisEnCompte))) {
     sousLeSeuil;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[30]);
   }
   return { sixiemeAnnee: sixiemeAnnee, cinquiemeAnnee: cinquiemeAnnee, retombe: retombe, sousLeSeuil: sousLeSeuil };
 }
@@ -349,9 +441,9 @@ export function testEmployeurRecent(testEmployeurRecentIn: TestEmployeurRecentIn
   let arg!: readonly [FranchissementSeuil, R.SourcePosition];
   result = franchissementSeuil({ dateAppreciationIn: R.date(2026, 1, 1), seuilIn: R.Decimal.of("50"), effectifAnneeIn: R.Decimal.of("60"), effectifsCinqAnneesPrecedentesIn: [R.Decimal.of("55"), R.Decimal.of("58")] });
   result1 = { texte: result.texte, seuilAtteintCetteAnnee: result.seuilAtteintCetteAnnee, seuilPrisEnCompte: result.seuilPrisEnCompte };
-  r__1 = R.present([result1, loc[28]] as const);
+  r__1 = R.present([result1, loc[32]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[31]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -359,9 +451,50 @@ export function testEmployeurRecent(testEmployeurRecentIn: TestEmployeurRecentIn
   }
   if ((!(!r.seuilPrisEnCompte))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
+}
+
+export function testPremiereEmbauche(testPremiereEmbaucheIn: TestPremiereEmbaucheIn): TestPremiereEmbauche {
+  let embauche!: EffectifDeLAnnee;
+  let result!: EffectifDeLAnnee;
+  let result1!: EffectifDeLAnnee;
+  let embauche__1!: R.Option<readonly [EffectifDeLAnnee, R.SourcePosition]>;
+  let arg!: readonly [EffectifDeLAnnee, R.SourcePosition];
+  let anneeSuivante!: EffectifDeLAnnee;
+  let result__1!: EffectifDeLAnnee;
+  let result1__1!: EffectifDeLAnnee;
+  let anneeSuivante__1!: R.Option<readonly [EffectifDeLAnnee, R.SourcePosition]>;
+  result = effectifDeLAnnee({ dateAppreciationIn: R.date(2026, 3, 15), anneeDeLaPremiereEmbaucheIn: true, effectifFinDuMoisDeLaPremiereEmbaucheIn: R.Decimal.of("3/2"), effectifsMensuelsAnneePrecedenteIn: [] });
+  result1 = { texte: result.texte, effectif: result.effectif };
+  embauche__1 = R.present([result1, loc[36]] as const);
+  if (embauche__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (embauche__1.tag === "Present") {
+    arg = embauche__1.value;
+    embauche = arg[0];
+  }
+  result__1 = effectifDeLAnnee({ dateAppreciationIn: R.date(2027, 1, 31), anneeDeLaPremiereEmbaucheIn: false, effectifFinDuMoisDeLaPremiereEmbaucheIn: R.Decimal.of("0"), effectifsMensuelsAnneePrecedenteIn: [R.Decimal.of("0"), R.Decimal.of("0"), R.Decimal.of("3/2"), R.Decimal.of("3/2"), R.Decimal.of("3/2"), R.Decimal.of("3/2"), R.Decimal.of("2"), R.Decimal.of("2"), R.Decimal.of("2"), R.Decimal.of("2"), R.Decimal.of("2"), R.Decimal.of("2")] });
+  result1__1 = { texte: result__1.texte, effectif: result__1.effectif };
+  anneeSuivante__1 = R.present([result1__1, loc[37]] as const);
+  if (anneeSuivante__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (anneeSuivante__1.tag === "Present") {
+    arg = anneeSuivante__1.value;
+    anneeSuivante = arg[0];
+  }
+  if ((!(R.compareRat(embauche.effectif, R.Decimal.of("3/2")) === 0))) {
+    embauche;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!(R.compareRat(anneeSuivante.effectif, R.Decimal.of("9/5")) === 0))) {
+    anneeSuivante;
+    R.error("AssertionFailed", loc[39]);
+  }
+  return { embauche: embauche, anneeSuivante: anneeSuivante };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -370,9 +503,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[10], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[14], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[10], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -450,6 +583,29 @@ export const __tests: Record<string, () => unknown> = {
     }
     testEmployeurRecentTest = testEmployeurRecent1;
     return testEmployeurRecentTest;
+  },
+  "TestPremièreEmbauche": () => {
+    let testPremiereEmbauche1!: TestPremiereEmbauche;
+    let testPremiereEmbaucheTest!: TestPremiereEmbauche;
+    testPremiereEmbauche1 = testPremiereEmbauche({  });
+    if ((!R.eq(loc[4], testPremiereEmbauche1.embauche.texte, R.inj("Securitesocialel1301_2025_01_01", R.UNIT, 2)))) {
+      testPremiereEmbauche1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremiereEmbauche1.embauche.effectif, R.Decimal.of("3/2")) === 0))) {
+      testPremiereEmbauche1;
+      R.error("AssertionFailed", loc[5], "Automatic test for effectif: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testPremiereEmbauche1.anneeSuivante.texte, R.inj("Securitesocialel1301_2025_01_01", R.UNIT, 2)))) {
+      testPremiereEmbauche1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremiereEmbauche1.anneeSuivante.effectif, R.Decimal.of("9/5")) === 0))) {
+      testPremiereEmbauche1;
+      R.error("AssertionFailed", loc[5], "Automatic test for effectif: inconsistency between interpreter and runtime detected");
+    }
+    testPremiereEmbaucheTest = testPremiereEmbauche1;
+    return testPremiereEmbaucheTest;
   },
 }
 

@@ -1,0 +1,206 @@
+> Module Travail_l1226_14
+
+> Usage de Travail_r1234_2
+
+## Code du travail, article L1226-14
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 3 : Accident du travail ou maladie professionnelle ; Sous-section 4 : Indemnités et sanctions._
+
+**What this article computes.** Le champ Indemnités donne ce qui est dû au
+salarié licencié pour inaptitude d'origine professionnelle (impossibilité de
+reclassement ou refus du reclassement, article L1226-12, alinéa 2) :
+une indemnité compensatrice égale à l'indemnité compensatrice de préavis de
+l'article L1234-5 (entrée), et une indemnité spéciale de licenciement égale
+au double de l'indemnité de l'article L1234-9, sauf dispositions
+conventionnelles plus favorables (alinéa 1) ; rien quand l'employeur établit
+que le refus du reclassement proposé est abusif (alinéa 2).
+
+Lectures retenues : le double porte sur le montant de l'indemnité légale de
+l'article R1234-2 (un quart de mois par année jusqu'à dix ans, un tiers
+au-delà, à proportion des mois complets), calculé sur le salaire de
+référence de l'article L1226-16 (Travail_l1226_16) et sans la condition de
+huit mois d'ancienneté de l'article L1234-9 : l'article renvoie au montant de
+cette indemnité. L'indemnité conventionnelle plus favorable est une entrée
+(zéro sans convention) et remplace le double quand elle est plus élevée. Le
+calcul de R1234-2 n'est tenu que depuis le 27 septembre 2017 : avant, le
+champ ne s'applique pas. L'alinéa 3 (avantages conventionnels de 1981) reste
+à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill122614_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Indemnités:
+  entrée date_appréciation contenu date
+  # Indemnité compensatrice de préavis de l'article L1234-5.
+  entrée indemnité_de_préavis contenu argent
+  # Salaire de référence de l'article L1226-16.
+  entrée salaire_de_référence contenu argent
+  # Ancienneté : années pleines, et mois complets au-delà (0 à 11).
+  entrée années_pleines contenu entier
+  entrée mois_complets contenu entier
+  # Indemnité spéciale des dispositions conventionnelles, zéro sans elles.
+  entrée indemnité_conventionnelle contenu argent
+  # L'employeur établit que le refus du reclassement proposé est abusif.
+  entrée refus_abusif contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat indemnité_légale contenu argent
+  résultat indemnité_spéciale contenu argent
+  résultat indemnité_compensatrice contenu argent
+  résultat total contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaill122614_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000006900981
+
+La rupture du contrat de travail dans les cas prévus au deuxième alinéa de
+l'article L. 1226-12 ouvre droit, pour le salarié, à une indemnité
+compensatrice d'un montant égal à celui de l'indemnité compensatrice de
+préavis prévue à l'article L. 1234-5 ainsi qu'à une indemnité spéciale de
+licenciement qui, sauf dispositions conventionnelles plus favorables, est
+égale au double de l'indemnité prévue par l'article L. 1234-9.
+
+Toutefois, ces indemnités ne sont pas dues par l'employeur qui établit que le
+refus par le salarié du reclassement qui lui est proposé est abusif.
+
+Les dispositions du présent article ne se cumulent pas avec les avantages de
+même nature prévus par des dispositions conventionnelles ou contractuelles en
+vigueur au 7 janvier 1981 et destinés à compenser le préjudice résultant de la
+perte de l'emploi consécutive à l'accident du travail ou à la maladie
+professionnelle.
+
+```catala
+champ d'application Indemnités:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Travaill122614_2008_05_01
+    et non ((résultat de Travail_r1234_2.TexteApplicable avec
+              { -- date_appréciation: date_appréciation }).texte
+            sous forme Travail_r1234_2.Texte.AucunTexte)
+  définition indemnité_légale égal à
+    si non applicable alors 0 €
+    sinon
+      (résultat de Travail_r1234_2.IndemnitéMinimale avec {
+        -- date_appréciation: date_appréciation
+        -- salaire_de_référence: salaire_de_référence
+        -- années_pleines: années_pleines
+        -- mois_complets: mois_complets
+      }).indemnité
+  # Alinéa 1 : « égale au double de l'indemnité prévue par l'article
+  # L. 1234-9 », « sauf dispositions conventionnelles plus favorables » ;
+  # alinéa 2 : rien en cas de refus abusif.
+  définition indemnité_spéciale égal à
+    si non applicable ou refus_abusif alors 0 €
+    sinon Argent.max de (indemnité_légale * 2,0), indemnité_conventionnelle
+  # Alinéa 1 : le montant de l'indemnité compensatrice de préavis.
+  définition indemnité_compensatrice égal à
+    si non applicable ou refus_abusif alors 0 € sinon indemnité_de_préavis
+  définition total égal à indemnité_spéciale + indemnité_compensatrice
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInaptitude:
+  résultat r contenu Indemnités
+  résultat court contenu Indemnités
+  résultat convention contenu Indemnités
+  résultat abusif contenu Indemnités
+
+champ d'application TestInaptitude:
+  # 4 ans, 3 000 000 € : indemnité légale 3 000 000 € ; double 6 000 000 €.
+  définition r égal à résultat de Indemnités avec {
+    -- date_appréciation: |2026-12-19|
+    -- indemnité_de_préavis: 6 000 000 €
+    -- salaire_de_référence: 3 000 000 €
+    -- années_pleines: 4
+    -- mois_complets: 0
+    -- indemnité_conventionnelle: 0 €
+    -- refus_abusif: faux
+  }
+  # Six mois complets, 2 400 € : 300 €, doublés à 600 €.
+  définition court égal à résultat de Indemnités avec {
+    -- date_appréciation: |2026-12-19|
+    -- indemnité_de_préavis: 2 400 €
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 0
+    -- mois_complets: 6
+    -- indemnité_conventionnelle: 0 €
+    -- refus_abusif: faux
+  }
+  définition convention égal à résultat de Indemnités avec {
+    -- date_appréciation: |2026-12-19|
+    -- indemnité_de_préavis: 2 400 €
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 0
+    -- mois_complets: 6
+    -- indemnité_conventionnelle: 1 000 €
+    -- refus_abusif: faux
+  }
+  définition abusif égal à résultat de Indemnités avec {
+    -- date_appréciation: |2026-12-19|
+    -- indemnité_de_préavis: 2 400 €
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 3
+    -- mois_complets: 0
+    -- indemnité_conventionnelle: 0 €
+    -- refus_abusif: vrai
+  }
+  assertion r.indemnité_légale = 3 000 000 €
+  assertion r.indemnité_spéciale = 6 000 000 €
+  assertion r.total = 12 000 000 €
+  assertion court.indemnité_spéciale = 600 €
+  assertion court.total = 3 000 €
+  assertion convention.indemnité_spéciale = 1 000 €
+  assertion abusif.total = 0 €
+
+#[test]
+déclaration champ d'application TestAvantR12342:
+  résultat r contenu Indemnités
+
+champ d'application TestAvantR12342:
+  définition r égal à résultat de Indemnités avec {
+    -- date_appréciation: |2017-09-26|
+    -- indemnité_de_préavis: 2 400 €
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 3
+    -- mois_complets: 0
+    -- indemnité_conventionnelle: 0 €
+    -- refus_abusif: faux
+  }
+  assertion non r.applicable
+  assertion r.total = 0 €
+```

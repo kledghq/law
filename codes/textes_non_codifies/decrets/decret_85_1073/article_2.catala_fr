@@ -1,0 +1,120 @@
+> Module Decret_85_1073_2
+
+> Usage de Decret_85_1073_1
+
+## Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements, article 2
+
+__
+
+**What this article computes.** Le champ Acomptes dit si les acomptes
+sur le traitement ou salaire se versent en espèces au salarié qui le
+demande : seulement si le montant total du traitement ou salaire n'excède
+pas la limite de l'article 1er (1 500 euros, Decret_85_1073_1). Avant le
+1er janvier 2002 la limite était en francs, non tenue ici : le champ ne
+donne rien.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret8510732_1985_10_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Acomptes:
+  entrée date_appréciation contenu date
+  entrée salaire_total contenu argent
+  entrée demande_du_salarié contenu booléen
+  interne texte contenu Texte
+  résultat limite contenu argent
+  résultat acomptes_en_espèces contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1985-10-11|
+  conséquence égal à Decret8510732_1985_10_11
+```
+
+### Version à compter du 1985-10-11 | LEGIARTI000006735424
+
+Si le traitement ou salaire fait l'objet d'acomptes, ceux-ci sont versés en
+espèces au salarié qui en fait la demande, sous réserve que le montant total
+du traitement ou salaire n'excède pas la limite fixée à l'article 1er.
+
+```catala
+champ d'application Acomptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition limite égal à
+    (résultat de Decret_85_1073_1.Montant avec
+      { -- date_appréciation: date_appréciation }).montant
+  # « sous réserve que le montant total du traitement ou salaire n'excède
+  # pas la limite » : jusqu'à la limite comprise.
+  définition acomptes_en_espèces sous condition
+    texte sous forme Decret8510732_1985_10_11
+    et date_appréciation >= |2002-01-01|
+  conséquence égal à demande_du_salarié et salaire_total <= limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1985-10-10| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptesSousLaLimite:
+  résultat r contenu Acomptes
+
+champ d'application TestAcomptesSousLaLimite:
+  définition r égal à résultat de Acomptes avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_total: 1 500 €
+    -- demande_du_salarié: vrai
+  }
+  assertion r.limite = 1 500 €
+  assertion r.acomptes_en_espèces
+
+#[test]
+déclaration champ d'application TestAcomptesAuDelà:
+  résultat r contenu Acomptes
+
+champ d'application TestAcomptesAuDelà:
+  définition r égal à résultat de Acomptes avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_total: 30 000 000 €
+    -- demande_du_salarié: vrai
+  }
+  assertion non r.acomptes_en_espèces
+
+#[test]
+déclaration champ d'application TestSansDemande:
+  résultat r contenu Acomptes
+
+champ d'application TestSansDemande:
+  définition r égal à résultat de Acomptes avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_total: 1 000 €
+    -- demande_du_salarié: faux
+  }
+  assertion non r.acomptes_en_espèces
+```

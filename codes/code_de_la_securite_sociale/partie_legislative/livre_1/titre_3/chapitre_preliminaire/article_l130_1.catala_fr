@@ -1,5 +1,7 @@
 > Module Securite_sociale_l130_1
 
+> Usage de Securite_sociale_r130_1
+
 ## Code de la sécurité sociale, article L130-1
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre préliminaire : Décompte et déclaration des effectifs_
@@ -15,12 +17,21 @@ Lecture retenue (celle du Bulletin officiel de la sécurité sociale,
 rubrique Effectif) : le seuil s'applique l'année N si l'effectif de l'année
 N et ceux des cinq années précédentes l'atteignent tous. L'effectif d'une
 année (I) est la moyenne des effectifs mensuels de l'année civile
-précédente : Securite_sociale_r130_1, EffectifAnnuel. Les dispositions
+précédente : Securite_sociale_r130_1, EffectifAnnuel. Le champ
+EffectifDeLAnnée applique le I, alinéas 1 et 3 : l'effectif d'une année est
+la moyenne des mois de l'année civile précédente (Securite_sociale_r130_1),
+et, pour l'année de la première embauche d'un salarié titulaire d'un contrat
+de travail, l'effectif présent le dernier jour du mois de cette embauche ;
+cet effectif est décimal (temps partiels et mois incomplets, R130-1, II).
+Lecture retenue : l'alinéa 3 ne vaut que pour l'année civile de la première
+embauche ; l'année suivante, l'effectif redevient la moyenne de l'année
+précédente, où les mois sans salarié ne comptent pas (R130-1, I). Les
+dispositions
 transitoires de la loi n° 2019-486 du 22 mai 2019 (article 11, XII et XIII :
 employeurs déjà au-dessus d'un seuil en 2019) ne sont pas dans l'article et
-ne sont pas écrites ici. Le I, alinéas 2 et 3 (accidents du travail, année de
-la première embauche) et le III (groupements d'employeurs) sont des
-qualifications laissées à l'appelant.
+ne sont pas écrites ici. Le I, alinéa 2 (accidents du travail) et les III et
+IV (groupements d'employeurs) sont des qualifications laissées à
+l'appelant.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -43,6 +54,18 @@ déclaration champ d'application FranchissementSeuil:
   résultat texte contenu Texte
   résultat seuil_atteint_cette_année contenu booléen
   résultat seuil_pris_en_compte contenu booléen
+
+déclaration champ d'application EffectifDeLAnnée:
+  entrée date_appréciation contenu date
+  # L'année considérée est l'année civile de la première embauche d'un
+  # salarié titulaire d'un contrat de travail dans l'entreprise.
+  entrée année_de_la_première_embauche contenu booléen
+  # Effectif présent le dernier jour du mois de cette première embauche.
+  entrée effectif_fin_du_mois_de_la_première_embauche contenu décimal
+  # Effectifs de chacun des mois de l'année civile précédente.
+  entrée effectifs_mensuels_année_précédente contenu liste de décimal
+  résultat texte contenu Texte
+  résultat effectif contenu décimal
 ```
 
 ### Texte applicable
@@ -187,6 +210,25 @@ champ d'application FranchissementSeuil:
     et (pour tout e parmi effectifs_cinq_années_précédentes on a e >= seuil)
 ```
 
+```catala
+champ d'application EffectifDeLAnnée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # I, alinéa 1 : la moyenne des mois de l'année civile précédente
+  # (R130-1) ; alinéa 3 : l'année de la première embauche, l'effectif du
+  # dernier jour du mois de cette embauche.
+  définition effectif sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si année_de_la_première_embauche
+    alors effectif_fin_du_mois_de_la_première_embauche
+    sinon
+      (résultat de Securite_sociale_r130_1.EffectifAnnuel avec {
+        -- date_appréciation: date_appréciation
+        -- effectifs_mensuels: effectifs_mensuels_année_précédente
+      }).effectif
+```
+
 ### Tests
 
 ```catala
@@ -257,4 +299,32 @@ champ d'application TestEmployeurRécent:
     -- effectifs_cinq_années_précédentes: [55,0; 58,0]
   }
   assertion non r.seuil_pris_en_compte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremièreEmbauche:
+  résultat embauche contenu EffectifDeLAnnée
+  résultat année_suivante contenu EffectifDeLAnnée
+
+champ d'application TestPremièreEmbauche:
+  # Première embauche en mars 2026 : un salarié à temps plein et un à mi-temps
+  # le 31 mars, effectif 1,5 pour 2026.
+  définition embauche égal à résultat de EffectifDeLAnnée avec {
+    -- date_appréciation: |2026-03-15|
+    -- année_de_la_première_embauche: vrai
+    -- effectif_fin_du_mois_de_la_première_embauche: 1,5
+    -- effectifs_mensuels_année_précédente: []
+  }
+  # 2027 : moyenne des mois de 2026 où un salarié est employé (mars à
+  # décembre, 1,5 puis 2 à partir de juillet).
+  définition année_suivante égal à résultat de EffectifDeLAnnée avec {
+    -- date_appréciation: |2027-01-31|
+    -- année_de_la_première_embauche: faux
+    -- effectif_fin_du_mois_de_la_première_embauche: 0,0
+    -- effectifs_mensuels_année_précédente:
+         [0,0; 0,0; 1,5; 1,5; 1,5; 1,5; 2,0; 2,0; 2,0; 2,0; 2,0; 2,0]
+  }
+  assertion embauche.effectif = 1,5
+  assertion année_suivante.effectif = 1,8
 ```

@@ -26,6 +26,11 @@ import * as D3121_24 from '../generated/Travail_d3121_24.js'
 import * as L3123_21 from '../generated/Travail_l3123_21.js'
 import * as L3123_29 from '../generated/Travail_l3123_29.js'
 import * as L3242_1 from '../generated/Travail_l3242_1.js'
+import * as L3241_1 from '../generated/Travail_l3241_1.js'
+import * as Cash1 from '../generated/Decret_85_1073_1.js'
+import * as Cash2 from '../generated/Decret_85_1073_2.js'
+import * as L1226_14 from '../generated/Travail_l1226_14.js'
+import * as L1226_16 from '../generated/Travail_l1226_16.js'
 import * as D3231_3 from '../generated/Travail_d3231_3.js'
 import * as D3231_5 from '../generated/Travail_d3231_5.js'
 import * as D3231_6 from '../generated/Travail_d3231_6.js'
@@ -365,6 +370,25 @@ export function paidLeaveIndemnity(input: PaidLeaveIndemnityInput): Dated<PaidLe
   })
 }
 
+/**
+ * Pay the employee would have earned during the leave (L3141-24, II): the
+ * pay of the month before the leave in proportion of the leave days the
+ * employee would have worked to the days he would have worked in the month,
+ * by his own working schedule (a reading: the text gives no divisor). Feeds
+ * `maintainedPayCents` of `paidLeaveIndemnity`.
+ */
+export function paidLeaveMaintainedPay(input: { asOf: string; monthlyPayCents: number; workingDaysInMonth: number; leaveWorkingDays: number }): Dated<{ maintainedPayCents: number }> {
+  return dated(input.asOf, L3141_24.texteApplicable, byVersion(`${CT}L3141-24, II`, { Travaill314124_2016_08_10: 'LEGIARTI000033020699', Travaill314124_2024_04_24: 'LEGIARTI000049461568' }), (asOf) => {
+    const r = L3141_24.maintienDeSalaire({
+      dateAppreciationIn: asOf,
+      salaireMensuelIn: amount(input.monthlyPayCents, 'monthlyPayCents'),
+      joursTravaillesDuMoisIn: quantity(input.workingDaysInMonth, 'workingDaysInMonth'),
+      joursDeCongeTravaillesIn: quantity(input.leaveWorkingDays, 'leaveWorkingDays'),
+    })
+    return { maintainedPayCents: cents(r.maintienDeSalaire) }
+  })
+}
+
 // Dismissal (L1234-9, R1234-1, R1234-2, R1234-4)
 
 /** Whether a dismissed employee is entitled to the legal dismissal indemnity: a CDI, 8 uninterrupted months of seniority, no faute grave (L1234-9). */
@@ -405,11 +429,132 @@ export function conventionalTerminationFloor(input: { asOf: string; agreedIndemn
   })
 }
 
+/**
+ * The floor of the indemnity of a rupture conventionnelle computed here (L1237-13, al. 1, with
+ * R1234-2): the amount of the legal dismissal indemnity on the reference
+ * salary of R1234-4, a quarter of a month per year up to ten years and a
+ * third beyond, in proportion of the complete months, whatever the
+ * seniority. The eight months of L1234-9 are a condition of the dismissal
+ * indemnity, not of its amount, and do not apply (a reading, the labour
+ * administration's). Before R1234-2 (27 September 2017), not applicable.
+ */
+export function conventionalTerminationMinimum(input: { asOf: string; agreedIndemnityCents: number; referenceSalaryCents: number; fullYears: number; extraMonths?: number }): Dated<{ floorCents: number; compliant: boolean; shortfallCents: number }> {
+  const asOf = day(input.asOf)
+  const r = L1237_13.plancherSelonAnciennete({ dateAppreciationIn: asOf, indemniteConvenueIn: amount(input.agreedIndemnityCents, 'agreedIndemnityCents'), salaireDeReferenceIn: amount(input.referenceSalaryCents, 'referenceSalaryCents'), anneesPleinesIn: whole(input.fullYears, 'fullYears'), moisCompletsIn: whole(input.extraMonths ?? 0, 'extraMonths') })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Travaill123713_2008_06_27', sources: [art(`${CT}L1237-13`, 'LEGIARTI000019071182'), art(`${CT}R1234-2`, 'LEGIARTI000035644692')], floorCents: cents(r.plancher), compliant: r.conforme, shortfallCents: cents(r.insuffisance) }
+}
+
+// Dismissal for unfitness of occupational origin (L1226-14, L1226-16)
+
+/** Reference salary of the indemnities of L1226-14: the average of what the employee would have earned in the last three months at his former post (L1226-16). */
+export function unfitnessReferenceSalary(input: { asOf: string; last3MonthsCents: number }): Dated<{ referenceCents: number }> {
+  return dated(input.asOf, L1226_16.texteApplicable, one(`${CT}L1226-16`, 'LEGIARTI000006900983'), (asOf) => {
+    const r = L1226_16.salaireDeReference({ dateAppreciationIn: asOf, salaireTroisMoisIn: amount(input.last3MonthsCents, 'last3MonthsCents') })
+    return { referenceCents: cents(r.salaireMoyen) }
+  })
+}
+
+export interface UnfitnessDismissalInput {
+  asOf: string
+  /** The notice indemnity of L1234-5 the employee would have received. */
+  noticeIndemnityCents: number
+  /** Reference salary of L1226-16 (`unfitnessReferenceSalary`). */
+  referenceSalaryCents: number
+  fullYears: number
+  extraMonths?: number
+  /** Special indemnity of a more favourable agreement; none by default. */
+  conventionalIndemnityCents?: number
+  /** The employer shows the refusal of the reclassification offered was abusive. */
+  abusiveRefusal?: boolean
+}
+
+/**
+ * Indemnities of an employee dismissed for unfitness of occupational origin
+ * (L1226-14): a compensatory indemnity equal to the notice indemnity of
+ * L1234-5, and a special indemnity of twice the legal dismissal indemnity
+ * (R1234-2 on the salary of L1226-16, without the eight months of L1234-9),
+ * or the conventional one when higher; nothing when the refusal of the
+ * reclassification is abusive. Not applicable before R1234-2 (27 September 2017).
+ */
+export function unfitnessDismissalIndemnities(input: UnfitnessDismissalInput): Dated<{ legalIndemnityCents: number; specialIndemnityCents: number; compensatoryIndemnityCents: number; totalCents: number }> {
+  const asOf = day(input.asOf)
+  const r = L1226_14.indemnites({
+    dateAppreciationIn: asOf,
+    indemniteDePreavisIn: amount(input.noticeIndemnityCents, 'noticeIndemnityCents'),
+    salaireDeReferenceIn: amount(input.referenceSalaryCents, 'referenceSalaryCents'),
+    anneesPleinesIn: whole(input.fullYears, 'fullYears'),
+    moisCompletsIn: whole(input.extraMonths ?? 0, 'extraMonths'),
+    indemniteConventionnelleIn: amount(input.conventionalIndemnityCents ?? 0, 'conventionalIndemnityCents'),
+    refusAbusifIn: input.abusiveRefusal ?? false,
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Travaill122614_2008_05_01',
+    sources: [art(`${CT}L1226-14`, 'LEGIARTI000006900981'), art(`${CT}L1226-16`, 'LEGIARTI000006900983'), art(`${CT}R1234-2`, 'LEGIARTI000035644692')],
+    legalIndemnityCents: cents(r.indemniteLegale),
+    specialIndemnityCents: cents(r.indemniteSpeciale),
+    compensatoryIndemnityCents: cents(r.indemniteCompensatrice),
+    totalCents: cents(r.total),
+  }
+}
+
 /** Dates of a rupture conventionnelle: last day of the 15 calendar days of retraction after the signature (no carry-over to a working day, R1231-1 not applied), and first day the contract may end, the day after the homologation (L1237-13, al. 2 and 3). */
 export function conventionalTerminationDates(input: { asOf: string; signedOn: string; homologatedOn: string }): Dated<{ retractionEnds: string; earliestEnd: string }> {
   return dated(input.asOf, L1237_13.texteApplicable, one(`${CT}L1237-13`, 'LEGIARTI000019071182'), (asOf) => {
     const r = L1237_13.datesRupture({ dateAppreciationIn: asOf, dateSignatureIn: day(input.signedOn), dateHomologationIn: day(input.homologatedOn) })
     return { retractionEnds: iso(r.finDelaiRetractation), earliestEnd: iso(r.ruptureAuPlusTot) }
+  })
+}
+
+// Payment of the salary (L3241-1, décret n° 85-1073, L3242-1)
+
+const CASH_LIMIT_SOURCE = art('Décret n° 85-1073 du 7 octobre 1985, art. 1', 'LEGIARTI000006735404')
+
+export type SalaryPaymentMethod = 'cash' | 'crossed_cheque' | 'transfer'
+
+/**
+ * Whether the payment method of a month's salary is allowed (L3241-1): cash,
+ * crossed cheque or transfer while the month's pay, all payments together,
+ * does not exceed the limit (1 500 €, décret n° 85-1073 art. 1), cash being
+ * owed when the employee asks for it (`cashAllowed`); above it, crossed
+ * cheque or transfer only; from 27 December 2022 a transfer to an account of
+ * which the employee is the holder or a joint holder.
+ */
+export function salaryPaymentMethod(input: { asOf: string; monthlyPayCents: number; method: SalaryPaymentMethod; cashRequestedByEmployee?: boolean; employeeAccount?: boolean }): Dated<{ limitKnown: boolean; cashLimitCents: number; cashAllowed: boolean; chequeOrTransferRequired: boolean; compliant: boolean }> {
+  const M = L3241_1.Mode
+  const mode = { cash: M.Especes, crossed_cheque: M.ChequeBarre, transfer: M.Virement }[input.method]
+  return dated(input.asOf, L3241_1.texteApplicable, byVersion(`${CT}L3241-1`, { Travaill32411_2008_05_01: 'LEGIARTI000006902857', Travaill32411_2022_12_27: 'LEGIARTI000044605341' }, [CASH_LIMIT_SOURCE]), (asOf) => {
+    const r = L3241_1.modeDePaiement({ dateAppreciationIn: asOf, salaireMensuelIn: amount(input.monthlyPayCents, 'monthlyPayCents'), modeIn: mode(null), demandeEspecesIn: input.cashRequestedByEmployee ?? false, compteDuSalarieIn: input.employeeAccount ?? true })
+    return { limitKnown: r.montantConnu, cashLimitCents: cents(r.limite), cashAllowed: r.especesSurDemande, chequeOrTransferRequired: r.chequeOuVirementObligatoire, compliant: r.conforme }
+  })
+}
+
+/** Cash advances (décret n° 85-1073, art. 2): when the whole pay does not exceed the limit of art. 1, advances may be paid in cash at the employee's request. */
+export function salaryCashAdvances(input: { asOf: string; totalPayCents: number; requestedByEmployee: boolean }): Dated<{ cashLimitCents: number; cashAdvancesAllowed: boolean }> {
+  return dated(input.asOf, Cash2.texteApplicable, () => [art('Décret n° 85-1073 du 7 octobre 1985, art. 2', 'LEGIARTI000006735424'), CASH_LIMIT_SOURCE], (asOf) => {
+    const r = Cash2.acomptes({ dateAppreciationIn: asOf, salaireTotalIn: amount(input.totalPayCents, 'totalPayCents'), demandeDuSalarieIn: input.requestedByEmployee })
+    return { cashLimitCents: cents(r.limite), cashAdvancesAllowed: r.acomptesEnEspeces }
+  })
+}
+
+/** The monthly cash limit of L3241-1: 1 500 € from 1 January 2002 (décret n° 85-1073, art. 1). */
+export function salaryCashLimit(input: { asOf: string }): Dated<{ limitCents: number }> {
+  return dated(input.asOf, Cash1.texteApplicable, () => [CASH_LIMIT_SOURCE], (asOf) => ({ limitCents: cents(Cash1.montant({ dateAppreciationIn: asOf }).montant) }))
+}
+
+/**
+ * Monthly payment of the salary (L3242-1): at least once a month for the
+ * employees it covers (not homeworkers, seasonal, intermittent and temporary
+ * workers: `excluded`), at most one month after the previous payment; an
+ * advance of half the monthly pay for the fortnight when the employee asks.
+ */
+export function monthlySalaryPayment(input: { asOf: string; excluded?: boolean; monthlyPayCents: number; advanceRequested?: boolean; previousPaymentOn: string; paymentOn: string }): Dated<{ applies: boolean; latestPaymentOn: string; advanceCents: number; compliant: boolean }> {
+  return dated(input.asOf, L3242_1.texteApplicable, one(`${CT}L3242-1`, 'LEGIARTI000006902858'), (asOf) => {
+    const r = L3242_1.paiementMensuel({ dateAppreciationIn: asOf, salarieExcluIn: input.excluded ?? false, remunerationMensuelleIn: amount(input.monthlyPayCents, 'monthlyPayCents'), acompteDemandeIn: input.advanceRequested ?? false, datePaiementPrecedentIn: day(input.previousPaymentOn), datePaiementIn: day(input.paymentOn) })
+    return { applies: r.sApplique, latestPaymentOn: iso(r.dernierJourAdmis), advanceCents: cents(r.acompte), compliant: r.conforme }
   })
 }
 

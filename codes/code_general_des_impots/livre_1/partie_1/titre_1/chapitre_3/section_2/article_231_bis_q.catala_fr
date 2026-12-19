@@ -1,0 +1,135 @@
+> Module Cgi_231_bis_q
+
+## Code général des impôts, article 231 bis Q
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération donne la part
+exonérée de taxe sur les salaires de la rémunération d'une personne venue
+de l'étranger (impatriée) : le montant exonéré d'impôt sur le revenu par le
+1 du I de l'article 155 B (entrée), ou 30 % de la rémunération quand la
+personne a opté pour l'évaluation forfaitaire de ce 1 (I) ; seulement pour
+une prise de fonction en France à compter du 6 juillet 2016, et dans les
+conditions de domicile fiscal et de durée de l'article 155 B (II, entrée).
+
+Lecture retenue : la part exonérée ne dépasse pas la rémunération.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231bisq_2017_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  entrée rémunération contenu argent
+  entrée date_prise_de_fonction contenu date
+  # Conditions de domiciliation fiscale et de durée du 1 du I de l'article
+  # 155 B remplies.
+  entrée conditions_155_b contenu booléen
+  # Option pour la fraction forfaitaire du premier alinéa du 1 du I de
+  # l'article 155 B.
+  entrée option_forfaitaire contenu booléen
+  # Montant exonéré d'impôt sur le revenu par le 1 du I de l'article 155 B.
+  entrée montant_exonéré_155_b contenu argent
+  interne texte contenu Texte
+  résultat éligible contenu booléen
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi231bisq_2017_01_01
+```
+
+### Version à compter du 2017-01-01 | LEGIARTI000033805452
+
+I. – Les éléments de rémunération mentionnés au 1 du I de l'article 155 B
+versés aux personnes dont la prise de fonction en France est intervenue à
+compter du 6 juillet 2016 sont exonérés de taxe sur les salaires pour le
+montant résultant de l'application du même 1. Pour les salariés et personnes
+éligibles à l'option prévue au premier alinéa dudit 1, cette exonération porte
+sur une fraction de 30 % de leur rémunération.
+
+II. – Le I du présent article s'applique dans les mêmes conditions de
+domiciliation fiscale et de durée que celles prévues au 1 du I de l'article
+155 B. L'employeur est informé par les personnes mentionnées au I du présent
+article de leur éligibilité au régime prévu au 1 du I de l'article 155 B.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # I : prise de fonction à compter du 6 juillet 2016 ; II : conditions de
+  # l'article 155 B.
+  définition éligible égal à
+    date_prise_de_fonction >= |2016-07-06| et conditions_155_b
+  définition part_exonérée sous condition texte sous forme Cgi231bisq_2017_01_01
+  conséquence égal à
+    si non éligible alors 0 €
+    sinon si option_forfaitaire alors rémunération * 30 %
+    sinon Argent.min de rémunération, montant_exonéré_155_b
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImpatrié:
+  résultat forfait contenu Exonération
+  résultat réel contenu Exonération
+  résultat trop_tôt contenu Exonération
+
+champ d'application TestImpatrié:
+  définition forfait égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 30 000 000 €
+    -- date_prise_de_fonction: |2016-07-06|
+    -- conditions_155_b: vrai
+    -- option_forfaitaire: vrai
+    -- montant_exonéré_155_b: 0 €
+  }
+  définition réel égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 100 000 €
+    -- date_prise_de_fonction: |2025-01-01|
+    -- conditions_155_b: vrai
+    -- option_forfaitaire: faux
+    -- montant_exonéré_155_b: 25 000 €
+  }
+  définition trop_tôt égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 100 000 €
+    -- date_prise_de_fonction: |2016-07-05|
+    -- conditions_155_b: vrai
+    -- option_forfaitaire: vrai
+    -- montant_exonéré_155_b: 0 €
+  }
+  assertion forfait.part_exonérée = 9 000 000 €
+  assertion réel.part_exonérée = 25 000 €
+  assertion trop_tôt.part_exonérée = 0 €
+```

@@ -1,0 +1,90 @@
+> Module Cgi_231_bis_d
+
+## Code général des impôts, article 231 bis D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération donne la part exonérée
+de taxe sur les salaires d'une rémunération de la nature que vise l'article,
+les allocations, indemnités et contributions des articles L. 5122-2
+(activité partielle), L. 5123-2 et L. 5123-5 (allocations du Fonds national
+de l'emploi), L. 5422-10 (contributions d'assurance chômage), L. 5428-1,
+premier et deuxième alinéas (allocations de chômage) et L. 3232-6
+(allocation complémentaire de la rémunération mensuelle minimale) du code du
+travail : exonération totale. La nature de la somme est une qualification
+laissée à l'appelant : le champ reçoit une somme de cette nature et rend sa
+part exonérée, toute la somme.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231bisd_2013_06_17
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  # Somme de la nature visée par l'article.
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2013-06-17|
+  conséquence égal à Cgi231bisd_2013_06_17
+```
+
+### Version à compter du 2013-06-17 | LEGIARTI000027565898
+
+Conformément aux dispositions des articles L. 5122-2, L. 5123-2 et L. 5123-5,
+de l'article L. 5422-10, des premier et deuxième alinéas de l'article L.
+5428-1 et de l'article L. 3232-6 du code du travail, les allocations,
+indemnités et contributions mentionnées à ces mêmes articles sont exonérées de
+la taxe sur les salaires prévue à l'article 231.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition part_exonérée sous condition texte sous forme Cgi231bisd_2013_06_17
+  conséquence égal à rémunération
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-06-16| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat r contenu Exonération
+
+champ d'application TestExonération:
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2013-06-17|
+    -- rémunération: 30 000 000 €
+  }
+  assertion r.part_exonérée = 30 000 000 €
+```
