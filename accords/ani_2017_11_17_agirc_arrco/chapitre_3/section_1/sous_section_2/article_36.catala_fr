@@ -1,0 +1,108 @@
+> Module Agirc_arrco_36
+
+> Usage de Agirc_arrco_35
+
+## Accord national interprofessionnel du 17 novembre 2017 relatif au régime AGIRC-ARRCO de retraite complémentaire, article 36
+
+_Chapitre III Cotisations et recouvrement ; Section 1 Cotisations ; Sous-section 2 Taux de cotisations_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682
+
+**What this article computes.** TauxAppelés donne les taux de cotisation
+AGIRC-ARRCO appelés : les taux de calcul des points de l'article 35 multipliés
+par le pourcentage d'appel de 127 %, arrondis au centième (de point) : 7,87 %
+sur la tranche 1 (6,20 % x 1,27 = 7,874 %) et 21,59 % sur la tranche 2 (17 % x
+1,27). Un demi-centième est compté pour un centième. Avant le 1er janvier
+2019, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrco_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxAppelés:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne calcul contenu Agirc_arrco_35.TauxCalcul
+  résultat applicable contenu booléen
+  résultat pourcentage_appel contenu décimal
+  résultat taux_tranche_1 contenu décimal
+  résultat taux_tranche_2 contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Agircarrco_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | KALIARTI000036731899
+
+Un pourcentage d'appel, fixé à 127 %, est appliqué aux taux visés à l'article
+35.
+
+Les taux ainsi appelés sont arrondis au centième.
+
+### Règles
+
+```catala
+déclaration au_centième contenu décimal dépend de taux contenu décimal égal à
+  # Un centième de point de pourcentage : 0,0001.
+  (arrondi de (taux * 10000,0)) / 10000,0
+
+champ d'application TauxAppelés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition calcul égal à
+    résultat de Agirc_arrco_35.TauxCalcul avec {
+      -- date_appréciation: date_appréciation }
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et calcul.applicable
+  # « Un pourcentage d'appel, fixé à 127 %, est appliqué aux taux visés à
+  # l'article 35. Les taux ainsi appelés sont arrondis au centième. »
+  définition pourcentage_appel égal à 127 %
+  définition taux_tranche_1 égal à
+    si applicable alors au_centième de (calcul.taux_tranche_1 * pourcentage_appel)
+    sinon 0,0
+  définition taux_tranche_2 égal à
+    si applicable alors au_centième de (calcul.taux_tranche_2 * pourcentage_appel)
+    sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu TauxAppelés
+
+champ d'application TestAvant:
+  définition r égal à résultat de TauxAppelés avec {
+    -- date_appréciation: |2018-12-31| }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu TauxAppelés
+
+champ d'application TestTaux:
+  définition r égal à résultat de TauxAppelés avec {
+    -- date_appréciation: |2019-01-01| }
+  assertion r.applicable
+  assertion r.taux_tranche_1 = 7,87 %
+  assertion r.taux_tranche_2 = 21,59 %
+```
