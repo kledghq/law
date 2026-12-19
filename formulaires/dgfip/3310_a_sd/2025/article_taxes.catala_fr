@@ -63,6 +63,13 @@ montants reportés :
   non 3,3475 %) ; pas de rubrique pour les lignes 47, 59 à 60B, 65, 96 à 98,
   129 et 130.
 
+Le champ TotalDeLAnnexe fait le total des lignes 47 à 133 avec les lignes
+que l'annexe calcule à partir de leur base (47, 51, 90A) et le montant
+des autres lignes servies : chaque ligne calculée y entre une fois, sans être
+reportée parmi les autres. Le champ LigneDeTaxeSurLaPublicitéImprimée donne
+la ligne et le code de case de la taxe sur la publicité imprimée : ligne 47,
+case 4213.
+
 Le champ LigneDeTaxeSurLesVéhicules donne la ligne et le code de case des
 deux taxes annuelles sur les véhicules de tourisme (CIBS, art. L421-94, 1°) :
 la taxe sur les émissions de dioxyde de carbone ligne 117 (case 4323), la
@@ -102,6 +109,28 @@ déclaration énumération LigneDuVéhicule:
 déclaration champ d'application LigneDeTaxeSurLesVéhicules:
   entrée taxe contenu TaxeSurLesVéhiculesDeTourisme
   résultat ligne contenu LigneDuVéhicule
+  résultat code contenu entier
+
+déclaration champ d'application TotalDeLAnnexe:
+  # Base imposable de la ligne 47.
+  entrée base_ligne_47 contenu argent
+  # Base imposable de la ligne 51.
+  entrée base_ligne_51 contenu argent
+  # Bases imposables de la ligne 90A, au taux de 0,9 % (a) et de 0,1 % (b).
+  entrée base_ligne_90a_a contenu argent
+  entrée base_ligne_90a_b contenu argent
+  # Montant de la taxe de chacune des autres lignes servies, avant arrondi.
+  entrée autres_taxes contenu liste de argent
+  résultat ligne_47 contenu argent
+  résultat ligne_51 contenu argent
+  résultat ligne_90a contenu argent
+  résultat total_lignes_47_à_133 contenu argent
+
+déclaration énumération LigneDeLaPublicitéImprimée:
+  -- Ligne47
+
+déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  résultat ligne contenu LigneDeLaPublicitéImprimée
   résultat code contenu entier
 ```
 
@@ -1319,6 +1348,28 @@ champ d'application LigneDeTaxeSurLesVéhicules:
     -- ÉmissionsDePolluantsAtmosphériques: 4313
 ```
 
+```catala
+champ d'application TotalDeLAnnexe:
+  définition ligne_47 égal à
+    (résultat de TaxePublicitéImprimés avec { -- base_imposable: base_ligne_47 }).ligne_47
+  définition ligne_51 égal à
+    (résultat de TaxeRéductionsCapital avec { -- base_imposable: base_ligne_51 }).ligne_51
+  définition ligne_90a égal à
+    (résultat de TaxeProduitsPhytopharmaceutiques avec {
+      -- base_a: base_ligne_90a_a -- base_b: base_ligne_90a_b }).ligne_90a
+  # « TOTAL DES LIGNES 47 à 133 (à reporter ligne 29 de la CA3) » : les
+  # lignes calculées, puis les autres.
+  définition total_lignes_47_à_133 égal à
+    (résultat de TaxesAssimilées avec {
+      -- taxes: [ligne_47; ligne_51; ligne_90a] ++ autres_taxes }).total_lignes_47_à_133
+
+champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  # « 47 Taxe sur certaines dépenses de publicité (CGI, art. 302 bis MA) au
+  # taux de 1 % | Base imposable | 4213 »
+  définition ligne égal à Ligne47
+  définition code égal à 4213
+```
+
 ### Pénalités
 
 Le champ d'application PénalitésDuCadreRéservé reprend le cadre « Pénalités »
@@ -1419,6 +1470,33 @@ champ d'application TestTaxesSurLesVéhicules:
   assertion co2.code = 4323
   assertion polluants.ligne sous forme Ligne118
   assertion polluants.code = 4313
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTotalDeLAnnexe:
+  résultat r contenu TotalDeLAnnexe
+  résultat vide contenu TotalDeLAnnexe
+  résultat publicité contenu LigneDeTaxeSurLaPublicitéImprimée
+
+champ d'application TestTotalDeLAnnexe:
+  # Lignes 47 (30 000 001 €), 51 (240 000 004 €) et 90A (951 €), au-delà de
+  # 2^31 centimes, et une ligne 62 de 1 999 999 999,50 €, arrondie.
+  définition r égal à résultat de TotalDeLAnnexe avec {
+    -- base_ligne_47: 3 000 000 050 € -- base_ligne_51: 3 000 000 050 €
+    -- base_ligne_90a_a: 100 000 € -- base_ligne_90a_b: 50 500 €
+    -- autres_taxes: [1 999 999 999,50 €] }
+  assertion r.ligne_47 = 30 000 001 €
+  assertion r.ligne_51 = 240 000 004 €
+  assertion r.ligne_90a = 951 €
+  assertion r.total_lignes_47_à_133 = 2 270 000 956 €
+  définition vide égal à résultat de TotalDeLAnnexe avec {
+    -- base_ligne_47: 0 € -- base_ligne_51: 0 €
+    -- base_ligne_90a_a: 0 € -- base_ligne_90a_b: 0 € -- autres_taxes: [] }
+  assertion vide.total_lignes_47_à_133 = 0 €
+  définition publicité égal à résultat de LigneDeTaxeSurLaPublicitéImprimée
+  assertion publicité.ligne sous forme Ligne47
+  assertion publicité.code = 4213
 ```
 
 ```catala

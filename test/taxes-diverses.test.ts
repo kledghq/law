@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import {
   c3sContribution,
+  c3sLiableForm,
+  developmentTaxAmount,
+  lowEmissionVehicle,
+  printedAdvertisingReturn,
   commercialWastelandTax,
   cryptoAssetAccountsDeclaration,
   cryptoAssetAccountsFine,
@@ -198,3 +202,111 @@ describe('Taxe incitative véhicules à faibles émissions (CIBS art. L421-132-2
     expect(small.taxCents).toBe(0)
   })
 })
+
+describe('printedAdvertisingReturn (CIBS art. D454-9, D161-27, A161-28; CGI art. 302 bis MA, V)', () => {
+  it('puts the expenses from 2025 on the CA3 of March or of the first quarter, due between the 15 and the 24 April', () => {
+    const r = ok(printedAdvertisingReturn({ expensesYear: 2025, vatRegime: 'monthly', filingDay: 19 }))
+    expect(r).toMatchObject({ form: 'CA3', return: 'CA3-march', annex: '3310-A', returnPeriodEnd: '2026-03-31', exerciceHolding: null, line: '47', code: 4213, dueDate: '2026-04-19' })
+    expect(r.sources.map((x) => x.label)).toEqual(expect.arrayContaining(['CIBS, art. D454-9', 'CIBS, art. D161-27', 'CIBS, art. L454-34']))
+    const q = ok(printedAdvertisingReturn({ expensesYear: 2025, vatRegime: 'quarterly' }))
+    expect(q).toMatchObject({ return: 'CA3-first-quarter', dueDate: null })
+    expect(() => printedAdvertisingReturn({ expensesYear: 2025, vatRegime: 'monthly', filingDay: 25 })).toThrow(RangeError)
+  })
+  it('puts them on the CA12 of the exercice running on 31 December at the simplified regime', () => {
+    const r = ok(printedAdvertisingReturn({ expensesYear: 2026, vatRegime: 'simplified', exerciceEnd: '2026-12-31' }))
+    expect(r).toMatchObject({ form: 'CA12', return: 'CA12', annex: null, exerciceHolding: '2026-12-31', returnPeriodEnd: '2026-12-31', dueDate: '2027-05-04', line: null })
+    expect(ok(printedAdvertisingReturn({ expensesYear: 2025, vatRegime: 'simplified', exerciceEnd: '2026-06-30' })).dueDate).toBe('2026-09-30')
+    expect(ok(printedAdvertisingReturn({ expensesYear: 2025, vatRegime: 'simplified' })).dueDate).toBeNull()
+  })
+  it('keeps the March return of CGI art. 302 bis MA for the expenses up to 2024', () => {
+    const r = ok(printedAdvertisingReturn({ expensesYear: 2024, vatRegime: 'monthly', filingDay: 20 }))
+    expect(r).toMatchObject({ return: 'CA3-march', returnPeriodEnd: '2025-03-31', line: '47', code: 4213, dueDate: '2025-04-20' })
+    expect(r.sources[0]!.url).toContain('LEGIARTI000050084828')
+    expect(r.sources[1]!.url).toContain('LEGIARTI000048626351')
+    const ca12 = ok(printedAdvertisingReturn({ expensesYear: 2024, vatRegime: 'simplified', exerciceEnd: '2025-12-31' }))
+    expect(ca12).toMatchObject({ exerciceHolding: '2025-03-31', dueDate: '2026-05-05' })
+    const old = ok(printedAdvertisingReturn({ expensesYear: 2023, vatRegime: 'quarterly', filingDay: 16 }))
+    expect(old).toMatchObject({ return: 'CA3-first-quarter', returnPeriodEnd: '2024-03-31', dueDate: null, line: null })
+    expect(old.sources[0]!.url).toContain('LEGIARTI000006304574')
+    expect(printedAdvertisingReturn({ expensesYear: 2000, vatRegime: 'monthly' }).applicable).toBe(false)
+  })
+})
+
+describe('developmentTaxAmount (CGI art. 1635 quater L to N)', () => {
+  it('has no rule before 1 September 2022', () => {
+    expect(developmentTaxAmount({ permitDate: '2022-08-31', baseCents: 4_460_000, communalRateBp: 500, departmentalRateBp: 250 }).applicable).toBe(false)
+  })
+  it('multiplies the base by each rate voted', () => {
+    const r = ok(developmentTaxAmount({ permitDate: '2024-07-01', baseCents: 4_460_000, communalRateBp: 500, departmentalRateBp: 250, regionalRateBp: 100 }))
+    expect(r).toMatchObject({ communalRateBp: 500, communalTaxCents: 223_000, departmentalTaxCents: 111_500, regionalTaxCents: 44_600, taxCents: 379_100, communalMinRateBp: 100, communalMaxRateBp: 500, departmentalMaxRateBp: 250, regionalMaxRateBp: 100, ratesWithinBounds: true })
+    expect(r.sources[0]!.url).toContain('LEGIARTI000047623408')
+    expect(ok(developmentTaxAmount({ permitDate: '2023-06-02', baseCents: 100, communalRateBp: 100, departmentalRateBp: 0 })).sources[0]!.url).toContain('LEGIARTI000045913783')
+  })
+  it('applies 1 % without a deliberation where the tax is instituted by right, nothing elsewhere', () => {
+    expect(ok(developmentTaxAmount({ permitDate: '2026-01-01', baseCents: 4_460_000, departmentalRateBp: 150 }))).toMatchObject({ communalRateBp: 100, communalTaxCents: 44_600, taxCents: 111_500 })
+    expect(ok(developmentTaxAmount({ permitDate: '2026-01-01', baseCents: 4_460_000, communalRateBp: null, instituteByRight: false, departmentalRateBp: 150 }))).toMatchObject({ communalRateBp: 0, communalTaxCents: 0, taxCents: 66_900, ratesWithinBounds: true })
+  })
+  it('allows up to 20 % in a raised sector', () => {
+    expect(ok(developmentTaxAmount({ permitDate: '2026-01-01', baseCents: 4_460_000, communalRateBp: 2000, departmentalRateBp: 250 })).ratesWithinBounds).toBe(false)
+    const raised = ok(developmentTaxAmount({ permitDate: '2026-01-01', baseCents: 4_460_000, communalRateBp: 2000, raisedSector: true, departmentalRateBp: 250 }))
+    expect(raised).toMatchObject({ communalMaxRateBp: 2000, ratesWithinBounds: true, communalTaxCents: 892_000 })
+    expect(raised.sources.map((x) => x.label)).toContain('CGI, art. 1635 quater N')
+  })
+  it('computes above 2^31 cents', () => {
+    const r = ok(developmentTaxAmount({ permitDate: '2026-07-01', baseCents: 5_000_000_010, communalRateBp: 450, departmentalRateBp: 250, regionalRateBp: 100 }))
+    expect(r).toMatchObject({ communalTaxCents: 225_000_000, departmentalTaxCents: 125_000_000, regionalTaxCents: 50_000_000, taxCents: 400_000_000 })
+    expect(() => developmentTaxAmount({ permitDate: '2026-07-01', baseCents: 1, communalRateBp: 4.5, departmentalRateBp: 0 })).toThrow(RangeError)
+  })
+})
+
+describe('c3sLiableForm (CSS art. L137-30, L651-1)', () => {
+  it('reads a SASU as a SAS, an EURL as a SARL, an SCS as a société en commandite', () => {
+    expect(ok(c3sLiableForm({ year: 2026, legalForm: 'SASU' }))).toMatchObject({ c3sForm: 'SAS', liable: true })
+    expect(ok(c3sLiableForm({ year: 2026, legalForm: 'SELAS' }))).toMatchObject({ c3sForm: 'SAS', liable: true })
+    expect(ok(c3sLiableForm({ year: 2026, legalForm: 'EURL' }))).toMatchObject({ c3sForm: 'SARL', liable: true })
+    expect(ok(c3sLiableForm({ year: 2027, legalForm: 'SELARL' }))).toMatchObject({ c3sForm: 'SARL', liable: true })
+    expect(ok(c3sLiableForm({ year: 2026, legalForm: 'SCS' }))).toMatchObject({ c3sForm: 'SCA', liable: true })
+    expect(ok(c3sLiableForm({ year: 2026, legalForm: 'GIE' }))).toMatchObject({ c3sForm: 'GIE', liable: true })
+    const sci = ok(c3sLiableForm({ year: 2026, legalForm: 'SCI' }))
+    expect(sci).toMatchObject({ c3sForm: 'other', liable: false })
+    expect(sci.sources[0]!.url).toContain('LEGIARTI000037054263')
+    expect(ok(c3sLiableForm({ year: 2026, legalForm: 'EI' })).liable).toBe(false)
+  })
+  it('reads CSS art. L651-1 for 2018 and nothing before 8 April 2017', () => {
+    const r = ok(c3sLiableForm({ year: 2018, legalForm: 'SASU' }))
+    expect(r).toMatchObject({ c3sForm: 'SAS', liable: true })
+    expect(r.sources[0]!.label).toBe('CSS, art. L651-1')
+    expect(c3sLiableForm({ year: 2017, legalForm: 'SASU' }).applicable).toBe(false)
+    const sasu = ok(c3sLiableForm({ year: 2026, legalForm: 'SASU' }))
+    expect(ok(c3sContribution({ year: 2026, legalForm: sasu.c3sForm, turnoverCents: 2_500_000_000 })).contributionCents).toBe(960_000)
+  })
+})
+
+describe('lowEmissionVehicle (CIBS art. L421-3-1; C. env. art. L224-6-2 and L224-6-4)', () => {
+  const phev = { category: 'M1' as const, wltp: true, co2GramsPerKm: 30, pollutantsWithin80Percent: true, energy: 'other' as const }
+  it('has no rule before 1 March 2025', () => {
+    expect(lowEmissionVehicle({ asOf: '2025-02-28', ...phev }).applicable).toBe(false)
+  })
+  it('takes WLTP at most 50 g/km with pollutants within 80 % of the limit', () => {
+    expect(ok(lowEmissionVehicle({ asOf: '2025-03-01', ...phev }))).toMatchObject({ lowEmission: true, veryLowEmission: false })
+    expect(ok(lowEmissionVehicle({ asOf: '2025-12-31', ...phev, category: 'N1', co2GramsPerKm: 50 })).lowEmission).toBe(true)
+    expect(ok(lowEmissionVehicle({ asOf: '2025-12-31', ...phev, co2GramsPerKm: 51 })).lowEmission).toBe(false)
+    expect(ok(lowEmissionVehicle({ asOf: '2025-12-31', ...phev, pollutantsWithin80Percent: false })).lowEmission).toBe(false)
+    expect(ok(lowEmissionVehicle({ asOf: '2025-12-31', ...phev, category: 'other' })).lowEmission).toBe(false)
+  })
+  it('takes electric and hydrogen vehicles, very low emission', () => {
+    const ev = ok(lowEmissionVehicle({ asOf: '2026-06-30', category: 'M1', wltp: true, co2GramsPerKm: null, pollutantsWithin80Percent: true, energy: 'electricity' }))
+    expect(ev).toMatchObject({ lowEmission: true, veryLowEmission: true })
+    expect(ev.sources.map((x) => x.label)).toEqual(['CIBS, art. L421-3-1', 'C. env., art. L224-6-2', 'C. env., art. L224-6-4'])
+    expect(ok(lowEmissionVehicle({ asOf: '2026-06-30', category: 'N1', wltp: false, co2GramsPerKm: null, pollutantsWithin80Percent: false, energy: 'hydrogen' })).veryLowEmission).toBe(true)
+    expect(ok(lowEmissionVehicle({ asOf: '2026-06-30', category: 'M1', wltp: false, co2GramsPerKm: 40, pollutantsWithin80Percent: true, energy: 'other' })).lowEmission).toBe(false)
+  })
+  it('adds L6e and L7e on 1 March 2026', () => {
+    const quad = { category: 'L7e' as const, wltp: false, co2GramsPerKm: null, pollutantsWithin80Percent: false, energy: 'electricity' as const }
+    expect(ok(lowEmissionVehicle({ asOf: '2026-02-28', ...quad })).lowEmission).toBe(false)
+    const r = ok(lowEmissionVehicle({ asOf: '2026-03-01', ...quad }))
+    expect(r.lowEmission).toBe(true)
+    expect(r.sources[1]!.url).toContain('LEGIARTI000053545044')
+  })
+})
+

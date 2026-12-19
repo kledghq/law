@@ -15,6 +15,9 @@ import * as R from '@kledg/catala-runtime'
 import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
 import { decimalOf, percentOf } from './decimals.js'
 import { fleetIncentiveTaxLiability } from './impots-locaux.js'
+import { printedAdvertisingTaxLine } from './formulaires-tva-is.js'
+import { vatReturnDueDate } from './tva-echeances.js'
+import type { CompanyLegalForm } from './societes-comptes.js'
 import * as Crypto from '../generated/Cgi_1649_bis_c.js'
 import * as Fine from '../generated/Cgi_1736.js'
 import * as C3sForm from '../generated/Securite_sociale_l137_30.js'
@@ -32,6 +35,7 @@ import * as TaDue from '../generated/Cgi_1635_quater_g.js'
 import * as TaValue from '../generated/Cgi_1635_quater_h.js'
 import * as TaBase from '../generated/Cgi_1635_quater_i.js'
 import * as TaRates from '../generated/Cgi_1635_quater_m.js'
+import * as TaAmount from '../generated/Cgi_1635_quater_l.js'
 import * as TaFiling from '../generated/Cgi_1635_quater_p.js'
 import * as Archaeology from '../generated/Cgi_235_ter_zg.js'
 import * as InsExempt from '../generated/Cgi_1000.js'
@@ -40,6 +44,10 @@ import * as InsPayer from '../generated/Cgian3_390.js'
 import * as AdOld from '../generated/Cgi_302_bis_ma.js'
 import * as AdExempt from '../generated/Cibs_l454_36.js'
 import * as AdTax from '../generated/Cibs_l454_37.js'
+import * as AdFiling from '../generated/Cibs_d454_9.js'
+import * as FilingPeriod from '../generated/Cibs_d161_27.js'
+import * as LightVehicle from '../generated/Cibs_l421_3_1.js'
+import * as LowEmission from '../generated/Environnement_l224_6_2.js'
 import * as FleetTax from '../generated/Cibs_l421_132_2.js'
 import * as FleetTariff from '../generated/Cibs_l421_132_3.js'
 import * as FleetGap from '../generated/Cibs_l421_132_4.js'
@@ -202,6 +210,38 @@ export interface C3s {
   deadline: string
   filingSurchargeCents: number
   paymentSurchargeCents: number
+}
+
+export interface C3sLiableForm {
+  /** The form of CSS art. L137-30 (L651-1 until 13 June 2018) to pass to `c3sContribution`. */
+  c3sForm: C3sLegalForm
+  /** Liable by its form (1°, 2°, 3°, 6° or 7° of the article). */
+  liable: boolean
+}
+
+/**
+ * The form of CSS art. L137-30 (L651-1 until 13 June 2018) that a legal form
+ * falls under, and whether it makes the company liable to the C3S: SASU and
+ * SELAS as SAS (1°), EURL and SELARL as SARL (2°), SCS and SCA as sociétés en
+ * commandite (3°), SNC (6°), GIE (7°); a société civile (SCI) or an
+ * entrepreneur individuel is not liable by its form.
+ */
+export function c3sLiableForm(input: { year: number; legalForm: CompanyLegalForm | 'GIE' }): Dated<C3sLiableForm> {
+  const asOfText = yearOf(input.year)
+  const asOf = day(asOfText)
+  const kinds = { SA: 'SA', SAS: 'SAS', SASU: 'SASU', SELAS: 'SELAS', SARL: 'SARL', EURL: 'EURL', SELARL: 'SELARL', SCS: 'SCS', SCA: 'SCA', SNC: 'SNC', GIE: 'GIE', SCI: 'SocieteCivile', EI: 'EntrepreneurIndividuel' } as const
+  const back = { SocieteAnonyme: 'SA', SocieteParActionsSimplifiee: 'SAS', SocieteAResponsabiliteLimitee: 'SARL', SocieteEnCommandite: 'SCA', SocieteEnNomCollectif: 'SNC', GroupementDInteretEconomique: 'GIE', AutreForme: 'other' } as const
+  const kind = kinds[input.legalForm]
+  if (kind === undefined) throw new RangeError(`unknown legal form ${input.legalForm}`)
+  const recent = C3sForm.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (recent.tag !== 'AucunTexte') {
+    const r = C3sForm.formeVisee({ dateAppreciationIn: asOf, formeJuridiqueIn: C3sForm.FormeJuridique[kind](null) })
+    return { applicable: true, asOf: asOfText, version: recent.tag, sources: [art('CSS, art. L137-30', C3S_IDS[recent.tag]!)], c3sForm: back[r.forme.tag], liable: r.redevable }
+  }
+  const old = C3sForm2018.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (old.tag !== 'Securitesocialel6511_2017_04_08') return { applicable: false, asOf: asOfText }
+  const r = C3sForm2018.formeVisee({ dateAppreciationIn: asOf, formeJuridiqueIn: C3sForm2018.FormeJuridique[kind](null) })
+  return { applicable: true, asOf: asOfText, version: old.tag, sources: [art('CSS, art. L651-1', C3S_IDS[old.tag]!)], c3sForm: back[r.forme.tag], liable: r.redevable }
 }
 
 /** The C3S of a year: 0.16 % of the previous year's turnover above 19 M€, declared and paid by 15 May when the turnover exceeds the allowance. */
@@ -532,6 +572,93 @@ export function developmentTax(input: DevelopmentTaxInput): Dated<DevelopmentTax
   }
 }
 
+const TA_AMOUNT_IDS: Versions<TaAmount.Texte> = {
+  Cgi1635quaterl2022_09_01: 'LEGIARTI000045913783',
+  Cgi1635quaterl2023_06_03: 'LEGIARTI000047623408',
+}
+const TA_RAISED_SOURCE = art('CGI, art. 1635 quater N', 'LEGIARTI000045913787')
+
+/** A rate in basis points (100 = 1 %), from 0 to 10000. */
+const rateBp = (bp: number, name: string): R.Decimal => {
+  if (!Number.isSafeInteger(bp) || bp < 0 || bp > 10_000) throw new RangeError(`${name} must be a whole number of basis points from 0 to 10000, got ${bp}`)
+  return new R.Decimal(BigInt(bp), 10_000n)
+}
+const bpOf = (d: R.Decimal): number => Math.round(decimalOf(d) * 10_000)
+
+export interface DevelopmentTaxAmountInput {
+  /** Day the building permit (or non-opposition) was granted: the fait générateur, whose rules apply. */
+  permitDate: string
+  /** Base of the construction (`developmentTax(...).baseCents`), in cents. */
+  baseCents: number
+  /** Rate voted by the commune or the EPCI for the sector, in basis points (450 = 4,5 %); null or absent when no deliberation fixed it. */
+  communalRateBp?: number | null
+  /** The tax is instituted de plein droit there (CGI art. 1635 quater A, I, 1°: commune with a PLU or a POS): without a deliberation, the rate is 1 %. Default true. */
+  instituteByRight?: boolean
+  /** The sector's communal rate was raised by a motivated deliberation (art. 1635 quater N, up to 20 %). */
+  raisedSector?: boolean
+  /** Departmental rate in basis points (0 when the department did not institute the tax). */
+  departmentalRateBp: number
+  /** Rate of the région Île-de-France in basis points (0 outside Île-de-France or when not instituted). */
+  regionalRateBp?: number
+}
+
+export interface DevelopmentTaxAmount {
+  communalRateBp: number
+  communalTaxCents: number
+  departmentalTaxCents: number
+  regionalTaxCents: number
+  taxCents: number
+  /** Bounds of the rates (art. 1635 quater M; the communal ceiling is 20 % in a raised sector, art. 1635 quater N). */
+  communalMinRateBp: number
+  communalMaxRateBp: number
+  departmentalMaxRateBp: number
+  regionalMaxRateBp: number
+  ratesWithinBounds: boolean
+}
+
+/**
+ * The taxe d'aménagement of a construction: each part (communal or
+ * intercommunal, departmental, regional in Île-de-France) is the base by
+ * the rate the collectivity voted (CGI art. 1635 quater L), rounded to the
+ * cent, with the bounds of the rates (art. 1635 quater M and N).
+ */
+export function developmentTaxAmount(input: DevelopmentTaxAmountInput): Dated<DevelopmentTaxAmount> {
+  const asOf = day(input.permitDate)
+  const { texte } = TaAmount.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.permitDate }
+  const communal = input.communalRateBp ?? null
+  const r = TaAmount.montantDeLaTaxe({
+    dateAppreciationIn: asOf,
+    assietteIn: money(input.baseCents, 'baseCents'),
+    tauxCommuneVoteIn: communal === null ? R.absent : R.present(rateBp(communal, 'communalRateBp')),
+    institutionDePleinDroitIn: input.instituteByRight ?? true,
+    secteurMajoreIn: input.raisedSector ?? false,
+    tauxDepartementIn: rateBp(input.departmentalRateBp, 'departmentalRateBp'),
+    tauxRegionIn: rateBp(input.regionalRateBp ?? 0, 'regionalRateBp'),
+  })
+  const mTexte = TaRates.texteApplicable({ dateAppreciationIn: asOf }).texte
+  return {
+    applicable: true,
+    asOf: input.permitDate,
+    version: joined(texte, mTexte),
+    sources: [
+      art('CGI, art. 1635 quater L', TA_AMOUNT_IDS[texte.tag]),
+      art('CGI, art. 1635 quater M', TA_IDS[mTexte.tag]!),
+      ...(input.raisedSector ? [TA_RAISED_SOURCE] : []),
+    ],
+    communalRateBp: bpOf(r.tauxCommune),
+    communalTaxCents: cents(r.partCommunale),
+    departmentalTaxCents: cents(r.partDepartementale),
+    regionalTaxCents: cents(r.partRegionale),
+    taxCents: cents(r.taxe),
+    communalMinRateBp: bpOf(r.tauxCommuneMinimal),
+    communalMaxRateBp: bpOf(r.tauxCommuneMaximal),
+    departmentalMaxRateBp: bpOf(r.tauxDepartementMaximal),
+    regionalMaxRateBp: bpOf(r.tauxRegionMaximal),
+    ratesWithinBounds: r.dansLesBornes,
+  }
+}
+
 // Taxe spéciale sur les conventions d'assurances paid by the insured (CGI art. 1000 and 1001, CGI ann. III art. 390)
 
 const INSURANCE_IDS: Record<string, string> = {
@@ -680,6 +807,127 @@ export function printedAdvertisingTax(input: PrintedAdvertisingTaxInput): Dated<
   }
 }
 
+const AD_FILING_SOURCES = {
+  d4549: art('CIBS, art. D454-9', 'LEGIARTI000049804472'),
+  d16127: art('CIBS, art. D161-27', 'LEGIARTI000049803714'),
+  l45434: art('CIBS, art. L454-34', 'LEGIARTI000048626361'),
+  l45429: art('CIBS, art. L454-29 (note : ordonnance n° 2023-1210, art. 41, 1°)', 'LEGIARTI000048626351'),
+}
+
+export type PrintedAdvertisingVatRegime = 'monthly' | 'quarterly' | 'simplified'
+
+export interface PrintedAdvertisingReturnInput {
+  /** Year the expenses were incurred. */
+  expensesYear: number
+  /** VAT regime of the company when it declares the tax: monthly or quarterly CA3, or the simplified regime (CA12). */
+  vatRegime: PrintedAdvertisingVatRegime
+  /**
+   * Simplified regime: closing of the exercice whose CA12 carries the tax,
+   * the one that holds `exerciceHolding` of the result (without it,
+   * `dueDate` is null).
+   */
+  exerciceEnd?: string
+  /** Monthly or quarterly regime: the filing day, 15 to 24 (`vatFilingDay`); without it, `dueDate` is null. */
+  filingDay?: number
+}
+
+export interface PrintedAdvertisingReturn {
+  form: 'CA3' | 'CA12'
+  /** The return that carries the tax: the CA3 of March or of the first quarter of the next year (with its annex 3310-A), or the CA12. */
+  return: 'CA3-march' | 'CA3-first-quarter' | 'CA12'
+  annex: '3310-A' | null
+  /** Last day of the period of that return: 31 March of the next year for a CA3, `exerciceEnd` for a CA12 (null when not given). */
+  returnPeriodEnd: string | null
+  /** CA12: the day its exercice holds (31 December of the expenses year from 2025; up to 2024, March of the next year); null for a CA3. */
+  exerciceHolding: string | null
+  /** Line 47, code 4213 of the form filed (millésime of the next year), null when the form is not held. */
+  line: string | null
+  code: number | null
+  /** Day by which the tax is declared and paid; null when an input is missing or the text sets no date. */
+  dueDate: string | null
+}
+
+/**
+ * The return that carries the tax on printed advertising of the expenses of
+ * a year, and its due date. Expenses from 2025: the tax falls due on 31
+ * December (CIBS art. L454-34) and is declared on the common return for the
+ * calendar year (D454-9, D161-27 last paragraph), due between the 15 and the
+ * 24 April of the next year at the monthly or quarterly regime (A161-28),
+ * i.e. on the CA3 of March or of the first quarter, and on the CA12 of the
+ * exercice running on 31 December at the simplified regime (second working
+ * day of May, or three months after a closing other than 31 December).
+ * Expenses up to 2024 (CGI art. 302 bis MA, V; for 2024, the note of CIBS
+ * art. L454-29): the annex to the return of the operations of March of the
+ * next year, paid when it is filed; at the simplified regime, the CA12 that
+ * declares the operations of that March.
+ */
+export function printedAdvertisingReturn(input: PrintedAdvertisingReturnInput): Dated<PrintedAdvertisingReturn> {
+  const year = input.expensesYear
+  const simplified = input.vatRegime === 'simplified'
+  if (input.filingDay !== undefined && !(Number.isInteger(input.filingDay) && input.filingDay >= 15 && input.filingDay <= 24)) throw new RangeError(`filingDay must be a day from 15 to 24, got ${input.filingDay}`)
+  const lineOf = () => {
+    const l = printedAdvertisingTaxLine({ form: simplified ? '3517-S' : '3310-A', millesime: year + 1 })
+    return l.available ? { line: l.line, code: l.code } : { line: null, code: null }
+  }
+  const shape = {
+    form: simplified ? ('CA12' as const) : ('CA3' as const),
+    return: simplified ? ('CA12' as const) : input.vatRegime === 'monthly' ? ('CA3-march' as const) : ('CA3-first-quarter' as const),
+    annex: simplified ? null : ('3310-A' as const),
+    returnPeriodEnd: simplified ? (input.exerciceEnd ?? null) : yearOf(year + 1, 3, 31),
+  }
+  if (year >= 2025) {
+    const asOfText = yearOf(year, 12, 31)
+    const asOf = day(asOfText)
+    const { texte } = AdFiling.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: asOfText }
+    const regimes = { monthly: FilingPeriod.Regime.Mensuel, quarterly: FilingPeriod.Regime.Trimestriel, simplified: FilingPeriod.Regime.Simplifie }
+    const r = AdFiling.declaration({
+      dateAppreciationIn: asOf,
+      regimeIn: regimes[input.vatRegime](null),
+      clotureExerciceIn: input.exerciceEnd !== undefined ? day(input.exerciceEnd) : asOf,
+      jourA161_29In: BigInt(input.filingDay ?? 15),
+    })
+    const known = simplified ? input.exerciceEnd !== undefined : input.filingDay !== undefined
+    const due = vatReturnDueDate({ asOf: asOfText, regime: simplified ? 'simplified' : 'monthly_or_quarterly', period: 'calendar_year', periodEnd: asOfText, exerciceEnd: input.exerciceEnd ?? asOfText, filingDay: input.filingDay ?? 15 })
+    return {
+      applicable: true,
+      asOf: asOfText,
+      version: texte.tag,
+      sources: [AD_FILING_SOURCES.l45434, AD_FILING_SOURCES.d4549, AD_FILING_SOURCES.d16127, ...(due.applicable ? due.sources : [])],
+      ...shape,
+      exerciceHolding: simplified ? asOfText : null,
+      ...lineOf(),
+      dueDate: known && r.echeance.tag === 'Present' ? iso(r.echeance.value) : null,
+    }
+  }
+  // Up to the 2024 expenses: CGI art. 302 bis MA, V, the return of the operations of March of the next year.
+  const asOfText = yearOf(year, 12, 31)
+  const { texte } = AdOld.texteApplicable({ dateAppreciationIn: day(asOfText) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: asOfText }
+  const march = yearOf(year + 1, 3, 31)
+  let dueDate: string | null = null
+  let dueSources: LawSource[] = []
+  if (simplified ? input.exerciceEnd !== undefined : input.filingDay !== undefined) {
+    const due = simplified
+      ? vatReturnDueDate({ asOf: input.exerciceEnd!, regime: 'simplified', period: input.exerciceEnd!.slice(5) === '12-31' ? 'calendar_year' : 'other', periodEnd: input.exerciceEnd!, exerciceEnd: input.exerciceEnd! })
+      : vatReturnDueDate({ asOf: march, regime: 'monthly_or_quarterly', period: input.vatRegime === 'monthly' ? 'calendar_month' : 'calendar_quarter', periodEnd: march, filingDay: input.filingDay! })
+    if (due.applicable) {
+      dueDate = due.dueDate
+      dueSources = due.sources
+    }
+  }
+  return {
+    applicable: true,
+    asOf: asOfText,
+    version: texte.tag,
+    sources: [art('CGI, art. 302 bis MA', AD_IDS[texte.tag]!), ...(year === 2024 ? [AD_FILING_SOURCES.l45429] : []), ...dueSources],
+    ...shape,
+    exerciceHolding: simplified ? march : null,
+    ...lineOf(),
+    dueDate,
+  }
+}
+
 // Taxe incitative relative à l'acquisition de véhicules légers à faibles émissions (CIBS art. L421-132-2 to L421-132-6)
 
 const FLEET_TAX_IDS: Record<string, string> = {
@@ -764,5 +1012,73 @@ export function fleetIncentiveTax(input: FleetIncentiveTaxInput): Dated<FleetInc
     gap: decimalOf(r.ecart),
     renewalRate: decimalOf(r.tauxRenouvellement),
     taxCents: liable ? cents(r.taxe) : 0,
+  }
+}
+
+// Véhicules légers à faibles et à très faibles émissions (CIBS art. L421-3-1; C. env. art. L224-6-2 and L224-6-4)
+
+const LIGHT_VEHICLE_IDS: Versions<LightVehicle.Texte> = { Cibsl42131_2025_03_01: 'LEGIARTI000051214858' }
+const LOW_EMISSION_IDS: Versions<LowEmission.Texte> = {
+  Environnementl22462_2025_03_01: 'LEGIARTI000051215009',
+  Environnementl22462_2026_03_01: 'LEGIARTI000053545044',
+}
+const VERY_LOW_EMISSION_SOURCE = art('C. env., art. L224-6-4', 'LEGIARTI000051215005')
+
+export type LightVehicleCategory = 'M1' | 'N1' | 'L6e' | 'L7e' | 'other'
+export type VehicleEnergy = 'electricity' | 'hydrogen' | 'electricity-hydrogen' | 'other'
+
+export interface LowEmissionVehicleInput {
+  /** A day the vehicle is qualified on (for the fleet tax, a day of the year). */
+  asOf: string
+  /** Category of the vehicle (M1: tourist car, N1: van; L6e and L7e from 1 March 2026). */
+  category: LightVehicleCategory
+  /** Registered under the WLTP method (CIBS art. L421-7). */
+  wltp: boolean
+  /** CO2 emissions in g/km (CIBS art. L421-8); null when unknown or not WLTP. */
+  co2GramsPerKm: number | null
+  /** Each pollutant level of C. env. art. L224-6-3 is on the certificate of conformity and at most 80 % of the strictest limit (1° and 2° of art. L224-6-2). */
+  pollutantsWithin80Percent: boolean
+  /** Under article 2 of regulation (EC) No 715/2007 (Euro 5 and Euro 6); default true for M1 and N1, false for L6e and L7e. */
+  euroRegulation?: boolean
+  energy: VehicleEnergy
+}
+
+/**
+ * Whether a light vehicle is a low-emission one (C. env. art. L224-6-2:
+ * M1 or N1, L6e or L7e from 1 March 2026; WLTP, CO2 at most 50 g/km and
+ * pollutants at most 80 % of the strictest limit, or, not WLTP or outside
+ * the Euro 5/6 regulation, electricity or hydrogen only) and a very low
+ * emission one (art. L224-6-4: low-emission and electricity or hydrogen
+ * only), as the taxes on vehicles used for economic purposes mean it (CIBS
+ * art. L421-3-1). The low carbon footprint (art. L224-6-5) is not computed.
+ */
+export function lowEmissionVehicle(input: LowEmissionVehicleInput): Dated<{ lowEmission: boolean; veryLowEmission: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = LightVehicle.texteApplicable({ dateAppreciationIn: asOf })
+  const lTexte = LowEmission.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (texte.tag === 'AucunTexte' || lTexte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (input.co2GramsPerKm !== null && !(Number.isSafeInteger(input.co2GramsPerKm) && input.co2GramsPerKm >= 0)) throw new RangeError(`co2GramsPerKm must be a whole number at least 0, got ${input.co2GramsPerKm}`)
+  if (input.wltp && input.co2GramsPerKm === null && input.energy === 'other') throw new TypeError('co2GramsPerKm is required for a WLTP vehicle that is not electric or hydrogen')
+  const C = LowEmission.Categorie
+  const E = LowEmission.SourceDEnergie
+  const category = { M1: C.M1, N1: C.N1, L6e: C.L6e, L7e: C.L7e, other: C.AutreCategorie }[input.category]
+  const energy = { electricity: E.Electricite, hydrogen: E.Hydrogene, 'electricity-hydrogen': E.ElectriciteEtHydrogene, other: E.AutreSource }[input.energy]
+  const r = LightVehicle.vehiculeLeger({
+    dateAppreciationIn: asOf,
+    categorieIn: category(null),
+    immatriculeWltpIn: input.wltp,
+    // Electric or hydrogen without a figure: 0 g/km.
+    emissionsCo2In: BigInt(input.co2GramsPerKm ?? 0),
+    polluantsAuPlus80PourCentIn: input.pollutantsWithin80Percent,
+    releveDuReglement715_2007In: input.euroRegulation ?? (input.category === 'M1' || input.category === 'N1'),
+    sourceDEnergieIn: energy(null),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: joined(texte, lTexte),
+    sources: [art('CIBS, art. L421-3-1', LIGHT_VEHICLE_IDS[texte.tag]), art('C. env., art. L224-6-2', LOW_EMISSION_IDS[lTexte.tag]), VERY_LOW_EMISSION_SOURCE],
+    lowEmission: r.faiblesEmissions,
+    veryLowEmission: r.tresFaiblesEmissions,
   }
 }

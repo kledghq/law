@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
 import {
   annex3310A,
+  printedAdvertisingTaxLine,
   ca12Totals,
   ca3CadreA,
   ca3ReverseChargeFine,
@@ -47,7 +48,17 @@ describe('ca3CadreA and annex3310A', () => {
 
   it('totals the annex and computes lines 47 and 90A', () => {
     const r = held(annex3310A({ millesime: 2026, taxesCents: [12_050, 3_049, 25_000_000 * E], printedAdvertisingBaseCents: 3_000_000_050 * E, plantProtectionBaseACents: 100_000 * E, plantProtectionBaseBCents: 50_500 * E }))
-    expect(r).toMatchObject({ totalLines47To133: 25_000_151, line47: 30_000_001, line90A: 951 })
+    // The total holds lines 47 and 90A computed from their bases (since 0.40) and the other lines of taxesCents.
+    expect(r).toMatchObject({ totalLines47To133: 55_001_103, line47: 30_000_001, line90A: 951 })
+    // Without a base, the total is that of taxesCents, as before.
+    expect(held(annex3310A({ millesime: 2026, taxesCents: [12_050, 3_049, 25_000_000 * E] })).totalLines47To133).toBe(25_000_151)
+  })
+
+  it('gives the line and code of the tax on printed advertising on the 3310-A and the CA12', () => {
+    expect(held(printedAdvertisingTaxLine({ form: '3310-A', millesime: 2026 }))).toMatchObject({ line: '47', code: 4213 })
+    expect(held(printedAdvertisingTaxLine({ form: '3517-S', millesime: 2025 }))).toMatchObject({ line: '47', code: 4213 })
+    expect(held(printedAdvertisingTaxLine({ form: '3517-S', millesime: 2026 })).sources[0]!.url).toContain('3517')
+    expect(printedAdvertisingTaxLine({ form: '3517-S', millesime: 2027 }).available).toBe(false)
   })
 })
 

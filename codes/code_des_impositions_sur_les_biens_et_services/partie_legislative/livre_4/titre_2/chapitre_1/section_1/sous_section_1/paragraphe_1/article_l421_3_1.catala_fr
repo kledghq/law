@@ -1,0 +1,132 @@
+> Module Cibs_l421_3_1
+
+> Usage de Environnement_l224_6_2
+
+> Usage de Environnement_l224_6_4
+
+## Code des impositions sur les biens et services, article L421-3-1
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 1 : Dispositions générales ; Sous-section unique : Eléments taxables et territoires ; Paragraphe 1 : Véhicules et catégories de véhicules_
+
+**Véhicules légers à faibles et à très faibles émissions, pour les taxes du
+chapitre.** Le champ VéhiculeLéger dit si un véhicule est à faibles émissions
+(code de l'environnement, art. L224-6-2) et à très faibles émissions (art.
+L224-6-4), au sens où les taxes sur l'affectation des véhicules à des fins
+économiques l'entendent (dont la taxe incitative des articles L421-132-2 et
+suivants). Le véhicule à faible empreinte carbone (art. L224-6-5 : masse en
+ordre de marche, empreinte carbone attestée) n'est pas écrit. Une seule
+rédaction, depuis le 1er mars 2025 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl42131_2025_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application VéhiculeLéger:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Environnement_l224_6_2.Catégorie
+  entrée immatriculé_wltp contenu booléen
+  entrée émissions_co2 contenu entier
+  entrée polluants_au_plus_80_pour_cent contenu booléen
+  entrée relève_du_règlement_715_2007 contenu booléen
+  entrée source_d_énergie contenu Environnement_l224_6_2.SourceDÉnergie
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat faibles_émissions contenu booléen
+  résultat très_faibles_émissions contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cibsl42131_2025_03_01
+```
+
+### Version à compter du 2025-03-01 | LEGIARTI000051214858
+
+Les véhicules légers à faibles émissions, à très faibles émissions et à faible
+empreinte carbone s'entendent au sens respectivement des articles L. 224-6-2,
+L. 224-6-4 et L. 224-6-5 du code de l'environnement.
+
+```catala
+champ d'application VéhiculeLéger:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition faibles_émissions égal à
+    applicable et
+    (résultat de Environnement_l224_6_4.VéhiculeÀTrèsFaiblesÉmissions avec {
+      -- date_appréciation: date_appréciation
+      -- catégorie: catégorie
+      -- immatriculé_wltp: immatriculé_wltp
+      -- émissions_co2: émissions_co2
+      -- polluants_au_plus_80_pour_cent: polluants_au_plus_80_pour_cent
+      -- relève_du_règlement_715_2007: relève_du_règlement_715_2007
+      -- source_d_énergie: source_d_énergie }).faibles_émissions
+
+  définition très_faibles_émissions égal à
+    applicable et
+    (résultat de Environnement_l224_6_4.VéhiculeÀTrèsFaiblesÉmissions avec {
+      -- date_appréciation: date_appréciation
+      -- catégorie: catégorie
+      -- immatriculé_wltp: immatriculé_wltp
+      -- émissions_co2: émissions_co2
+      -- polluants_au_plus_80_pour_cent: polluants_au_plus_80_pour_cent
+      -- relève_du_règlement_715_2007: relève_du_règlement_715_2007
+      -- source_d_énergie: source_d_énergie }).très_faibles_émissions
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVéhiculeLéger:
+  résultat veille contenu VéhiculeLéger
+  résultat hybride contenu VéhiculeLéger
+  résultat électrique contenu VéhiculeLéger
+
+champ d'application TestVéhiculeLéger:
+  définition veille égal à résultat de VéhiculeLéger avec {
+    -- date_appréciation: |2025-02-28| -- catégorie: Environnement_l224_6_2.Catégorie.M1
+    -- immatriculé_wltp: vrai -- émissions_co2: 0 -- polluants_au_plus_80_pour_cent: vrai
+    -- relève_du_règlement_715_2007: vrai
+    -- source_d_énergie: Environnement_l224_6_2.SourceDÉnergie.Électricité }
+  assertion non veille.applicable et non veille.faibles_émissions
+  définition hybride égal à résultat de VéhiculeLéger avec {
+    -- date_appréciation: |2025-03-01| -- catégorie: Environnement_l224_6_2.Catégorie.N1
+    -- immatriculé_wltp: vrai -- émissions_co2: 50 -- polluants_au_plus_80_pour_cent: vrai
+    -- relève_du_règlement_715_2007: vrai
+    -- source_d_énergie: Environnement_l224_6_2.SourceDÉnergie.AutreSource }
+  assertion hybride.faibles_émissions et non hybride.très_faibles_émissions
+  définition électrique égal à résultat de VéhiculeLéger avec {
+    -- date_appréciation: |2026-12-31| -- catégorie: Environnement_l224_6_2.Catégorie.M1
+    -- immatriculé_wltp: vrai -- émissions_co2: 0 -- polluants_au_plus_80_pour_cent: vrai
+    -- relève_du_règlement_715_2007: vrai
+    -- source_d_énergie: Environnement_l224_6_2.SourceDÉnergie.Hydrogène }
+  assertion électrique.faibles_émissions et électrique.très_faibles_émissions
+```
