@@ -631,9 +631,10 @@
       "kledg": {
         "status": "partial",
         "where": [
+          "lib/late-payments/payment-delays.ts",
           "lib/approval/pack.ts"
         ],
-        "note": "paymentDelaysReport is called (pack.ts) and only produces a warning that Kledg does not generate the table yet; no test. Missing: the tables of C. com. D441-6 (invoices received and issued unpaid at the closing, by delay band, number, amount and share of purchases or turnover) from the invoices Kledg holds, inserted in the management report, with tests."
+        "note": "Both D441-6 I tables are built from the posted invoices and printed in the management report; paymentDelaysReport decides whether they are due, the presentation and the auditor attestation. The five delay bands stay local: the A441-2 annex models are not held in the law package."
       },
       "law": [
         "paymentDelaysReport"

@@ -159,14 +159,12 @@
       "issue": "large-companies",
       "frequency": "each exercice, with the instalments (2571) and the balance (2572)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/corporate-tax/rules.ts",
-          "lib/corporate-tax/compute.ts",
           "lib/corporate-tax/acomptes.ts",
           "lib/corporate-tax/form-2572.ts"
         ],
-        "note": "socialContribution computes the contribution (rules.ts, compute.ts), socialContributionInstalments and socialContributionAdvancePayment its instalments (line B03) (tests law-rules.test.ts). Missing: the 2572 box 03 does not deduct the instalments paid (socialContributionPaidCents is not passed); a single B03 amount serves the four instalments, so the first one, due on the previous exercice, is wrong when the base changes.",
+        "note": "2572 box 03 deducts the contribution sociale paid with the acomptes (socialContributionInstalments on the bases brought to twelve months, recorded or booked amounts capped at what was paid); B05 shown on the IS balance card and returned by the MCP tool.",
         "evidence": "socialContributionBalance in lib/corporate-tax/form-2572.ts nets the instalments in box 03 with the law date. Missing: instalments paid recorded on their own (inferred), first-instalment B03 split."
       },
       "law": [
@@ -198,14 +196,12 @@
       "issue": "premises",
       "frequency": "each exercice, with the instalments and the balance of the corporate tax",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/corporate-tax/acomptes.ts",
-          "lib/corporate-tax/form-2572.ts",
-          "lib/liasse/form-2065.ts",
-          "components/features/corporate-tax/corporate-tax-page.tsx"
+          "lib/corporate-tax/rental-income.ts",
+          "lib/premises"
         ],
-        "note": "From the rents typed on the IS worksheet, Kledg computes the instalment (isInstalment2571 line B01, with the last instalment) and the balance (isBalance2572 IV, rentalIncomeContribution) (tests law-rules.test.ts, vehicles-and-inputs.test.ts). Missing: rentalIncomeScope (premises of fifteen years or more, outside VAT) is never called and the rents are not read from the books; 2065 cadre E stays manual; the 2572 box 04 does not deduct the B01 instalment paid (rentalContributionPaidCents not passed)."
+        "note": "Premises can be marked as let; the rent read from its account in the books (or typed) goes through rentalIncomeScope to 2065 cadre E and the CRL, and the B01 instalment is deducted on 2572 box 04."
       },
       "law": [
         "rentalIncomeContribution",
@@ -265,16 +261,11 @@
       "issue": "tax-credits",
       "frequency": "event-driven, with the return of the deficit exercice",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/corporate-tax/forms.ts",
-          "lib/corporate-tax/compute.ts",
-          "lib/corporate-tax/adjustments.ts",
-          "lib/corporate-tax/checks.ts",
-          "components/features/corporate-tax/corporate-tax-page.tsx",
-          "lib/mcp/corporate-tax-tools.ts"
+          "lib/corporate-tax/forms.ts"
         ],
-        "note": "carryBackForm2039 calls form2039, carryBackClaimRefund and carryBackClaimUse, and carryBackCap and carryBackClaim feed the worksheet (tests vehicles-and-inputs.test.ts, law-rules.test.ts, corporate-tax-page.test.tsx). Missing: only nine summary figures are shown, not the boxes of the form by column (Kledg says it computes the amounts without reproducing the boxes); the distributed part is split between columns pro rata; the 2039 is not in the IS PDF or CSV (page and MCP only)."
+        "note": "form2039 fills lines 2 to 14 in the normal and reduced columns and boxes 15 to 20, on the IS page, in the PDF and the CSV."
       },
       "law": [
         "form2039",
@@ -514,9 +505,12 @@
       "issue": "rare-events",
       "frequency": "event-driven, within sixty days",
       "kledg": {
-        "status": "partial",
-        "where": [],
-        "note": "Kledg has no cessation event. Supporting it would take a cessation date on the company, a short last exercice closed at that date (the liasse and IS worksheet already work on any exercice) and the sixty-day deadline.",
+        "status": "supported",
+        "where": [
+          "lib/deadlines/engine.ts",
+          "lib/corporate-tax/checks.ts"
+        ],
+        "note": "Company.cessationKind and cessationPublishedOn; cessationDeadlines gives the sixty-day return and the forty-five-day notice, the last exercice must close on the cessation day (blocking check), cessationTaxation for a dissolution, carry-back refused for that exercice.",
         "evidence": "cessationDeadlines and cessationTaxation in lib/corporate-tax/checks.ts and an is-cessation deadline (lib/deadlines) for a dissolution (liquidationStartedOn); activityChange as a reminder. Missing: sale, closure, death, EU transfer by fifths."
       },
       "law": [
