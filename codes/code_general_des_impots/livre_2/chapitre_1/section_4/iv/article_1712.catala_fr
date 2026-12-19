@@ -1,0 +1,120 @@
+> Module Cgi_1712
+
+## Code général des impôts, article 1712
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section IV : Enregistrement, publicité foncière, impôt de solidarité sur la fortune, timbre ; IV : Contribution au paiement_
+
+**Qui supporte les droits d'enregistrement.** Le champ ChargeDesDroits dit
+qui supporte les droits d'un acte : les nouveaux possesseurs pour un acte
+emportant translation de propriété ou d'usufruit de meubles ou d'immeubles
+(l'acquéreur des droits sociaux ou du fonds de commerce), les parties
+auxquelles l'acte profite pour tout autre acte, sauf stipulation contraire
+de l'acte. Une rédaction, en vigueur depuis le 30 avril 1950. Avant, pas de
+règle.
+
+Lecture retenue : la règle répartit la charge entre les parties ; qui
+acquitte les droits auprès de l'administration est à l'article 1705 (module
+Cgi_1705). La solidarité des parties envers le Trésor n'est pas dans
+l'article.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1712_1950_04_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Débiteur:
+  -- AucunDébiteur
+  -- NouveauxPossesseurs
+  -- PartiesAuxquellesLActeProfite
+  -- SelonLesStipulationsDeLActe
+
+déclaration champ d'application ChargeDesDroits:
+  # Date de l'acte.
+  entrée date_appréciation contenu date
+  # L'acte emporte translation de propriété ou d'usufruit de meubles ou
+  # d'immeubles.
+  entrée translation contenu booléen
+  entrée stipulation_contraire contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat débiteur contenu Débiteur
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1950-04-30|
+  conséquence égal à Cgi1712_1950_04_30
+```
+
+### Version à compter du 1950-04-30 | LEGIARTI000006313656
+
+Les droits des actes civils et judiciaires emportant translation de propriété
+ou d'usufruit de meubles ou immeubles, sont supportés par les nouveaux
+possesseurs, et ceux de tous les autres actes le sont par les parties
+auxquelles les actes profitent, lorsque, dans ces divers cas, il n'a pas été
+stipulé de dispositions contraires dans les actes.
+
+```catala
+champ d'application ChargeDesDroits:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition débiteur égal à
+    si non applicable alors AucunDébiteur
+    sinon si stipulation_contraire alors SelonLesStipulationsDeLActe
+    sinon si translation alors NouveauxPossesseurs
+    sinon PartiesAuxquellesLActeProfite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1950-04-29| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCharge:
+  résultat cession contenu ChargeDesDroits
+  résultat stipulé contenu ChargeDesDroits
+  résultat autre contenu ChargeDesDroits
+  résultat veille contenu ChargeDesDroits
+
+champ d'application TestCharge:
+  définition cession égal à résultat de ChargeDesDroits avec {
+    -- date_appréciation: |1950-04-30| -- translation: vrai
+    -- stipulation_contraire: faux }
+  définition stipulé égal à résultat de ChargeDesDroits avec {
+    -- date_appréciation: |2026-12-15| -- translation: vrai
+    -- stipulation_contraire: vrai }
+  définition autre égal à résultat de ChargeDesDroits avec {
+    -- date_appréciation: |2026-12-15| -- translation: faux
+    -- stipulation_contraire: faux }
+  définition veille égal à résultat de ChargeDesDroits avec {
+    -- date_appréciation: |1950-04-29| -- translation: vrai
+    -- stipulation_contraire: faux }
+  assertion cession.débiteur = NouveauxPossesseurs
+  assertion stipulé.débiteur = SelonLesStipulationsDeLActe
+  assertion autre.débiteur = PartiesAuxquellesLActeProfite
+  assertion non veille.applicable et veille.débiteur = AucunDébiteur
+```
