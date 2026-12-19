@@ -112,10 +112,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/dividends/rules.ts",
-          "components/features/dividends/dividends-page.tsx"
+          "lib/dividends/rules.ts"
         ],
-        "note": "withholdingOn in lib/dividends/rules.ts calls nonResidentDividendWithholding and nonResidentWithholdingRate (CGI 187 rates, 75 % for a payment in a non-cooperative State, box on the dividends page; a treaty rate typed by the user wins), placed on 2777 cadre 7 lines HE, HK, HF or HA. Missing: separate beneficial owner, foreign funds, 111 a advances, forms 5000/5001, IFU boxes for non-residents, and the 75 % for a resident paid in a non-cooperative State.",
+        "note": "lib/dividends/rules.ts calls nonResidentDividendWithholding (also for a resident paid in a non-cooperative State, 75 %) and fills the IFU zones BN and BP through ifuBoxes; a treaty rate applies only once the company says it holds forms 5000/5001, otherwise the art. 187 rate with a notice. Missing: the beneficiary's part of forms 5000/5001, which Kledg cannot fill, and the sorting of non-resident payments into BN and BP, LAW-MISSING.",
         "evidence": "withholdingOn in lib/dividends/rules.ts calls nonResidentDividendWithholding (scope, rate, amount); treaty rate typed by the user overrides it; 2777 cadre 7 via form2777Lines. Missing: separate beneficial owner, foreign funds, 111 a advances, forms 5000/5001, non-resident IFU boxes."
       },
       "law": [
@@ -526,12 +525,12 @@
       "issue": "non-residents",
       "frequency": "each payment, declared and paid by the 15th of the month after the calendar quarter of the payment (CGI 1671 A)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/invoices/non-resident-withholding.ts",
-          "lib/deadlines/engine.ts"
+          "lib/invoices/form-2494.ts",
+          "lib/invoices/non-resident-withholding.ts"
         ],
-        "note": "purchaseWithholdingOf calls nonResidentFeeWithholding (territory nonCooperative when the supplier is flagged) and nonResidentWithholdingPayment; each purchase from abroad carries a choice (supplier's record, withhold, none), the withholding is booked on 4425, and the quarterly 2494-SD deadline comes from the engine (migration 20270327090000). Missing: the 2494-SD form, the supplier's legal form, the actual payment date (the invoice date is used), the payer's proof lifting the 75 %.",
+        "note": "lib/invoices/form-2494.ts fills the 2494-SD of a quarter with form2494 and form2494LineOf from the purchases withheld (lib/invoices/non-resident-withholding.ts): page Retenues des non-résidents (2494) with the quarter, the due date, warnings and a PDF/CSV export, MCP get_form_2494 and export_report form_2494. Never filed.",
         "evidence": "lib/invoices/non-resident-withholding.ts calls nonResidentFeeWithholding: warning on purchase invoices from suppliers established abroad, booking on 4425 with the supplier owed the net when the tiers record says withhold (Tiers.nonResidentWithholding, migration 20270318090000), 2494-SD deadline per quarter (lib/deadlines). Missing: the 2494-SD form, the non-cooperative States list (75 %), the supplier legal form, the actual payment date."
       },
       "law": [
@@ -1057,12 +1056,11 @@
       "frequency": "each payment, paid by the 15th of the month after the quarter",
       "penalty": "the withholding not made is due by the payer with interest and 40 % or 80 % surcharges (CGI art. 1727 and 1729)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/invoices/non-resident-withholding.ts",
-          "lib/deadlines/engine.ts"
+          "lib/invoices/form-2494.ts"
         ],
-        "note": "purchaseWithholdingOf calls nonResidentArtistWithholding (10 % allowance, 75 % in a non-cooperative State after the allowance) with the same per-purchase choice, 4425 entry and 2494-SD deadline as OTH-182B. Missing: the 2494-SD form and the actual payment date.",
+        "note": "lib/invoices/form-2494.ts adds the salary lines (salaryLineOf with nonResidentSalaryWithholding and flatRateExpenseDeductionRules) to the 2494-SD of the quarter from the payslips of non-resident employees and the artistic pay withheld; PDF/CSV export and MCP get_form_2494.",
         "evidence": "nonResidentArtistWithholding in lib/invoices/non-resident-withholding.ts when the supplier record says artist or sports; same booking and 2494 deadline. Missing: as OTH-182B."
       },
       "law": [

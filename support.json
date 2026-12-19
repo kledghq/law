@@ -178,23 +178,20 @@
      }
     },
     "vat": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 201,
      "counts": {
-      "calls": 163,
+      "calls": 165,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 25,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "api-unused": [],
       "missing": []
      }
     }
@@ -394,8 +391,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -405,7 +402,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -442,9 +438,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -452,7 +448,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -492,21 +487,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -600,6 +592,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -609,6 +602,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -652,6 +646,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -669,13 +664,10 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -856,8 +848,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -867,7 +859,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -904,9 +895,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -914,7 +905,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -954,21 +944,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -1063,6 +1050,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -1072,6 +1060,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -1115,6 +1104,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -1132,13 +1122,10 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -1323,8 +1310,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -1334,7 +1321,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -1371,9 +1357,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1381,7 +1367,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -1421,21 +1406,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -1527,6 +1509,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -1536,6 +1519,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -1579,6 +1563,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -1596,15 +1581,12 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -1789,8 +1771,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -1800,7 +1782,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -1837,9 +1818,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1847,7 +1828,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -1887,21 +1867,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -1993,6 +1970,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -2002,6 +1980,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2045,6 +2024,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -2062,15 +2042,12 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -2250,8 +2227,8 @@
      "tagged": true,
      "rules": 94,
      "counts": {
-      "calls": 76,
-      "partial": 4,
+      "calls": 77,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 9,
@@ -2261,7 +2238,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -2341,21 +2317,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -2417,9 +2388,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2463,6 +2436,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -2483,12 +2457,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
@@ -2680,8 +2651,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -2691,7 +2662,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -2728,9 +2698,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2738,7 +2708,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -2778,21 +2747,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -2885,6 +2851,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -2894,6 +2861,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2937,6 +2905,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -2955,13 +2924,10 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "CO-SA-FIVE-YEARS"
@@ -3147,8 +3113,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -3158,7 +3124,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -3195,9 +3160,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3205,7 +3170,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -3245,21 +3209,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -3351,6 +3312,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -3360,6 +3322,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -3403,6 +3366,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -3420,15 +3384,12 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -3613,8 +3574,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -3624,7 +3585,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -3661,9 +3621,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3671,7 +3631,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -3711,21 +3670,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -3820,6 +3776,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -3829,6 +3786,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -3872,6 +3830,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -3889,13 +3848,10 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -4074,8 +4030,8 @@
      "tagged": true,
      "rules": 90,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
@@ -4085,7 +4041,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -4165,21 +4120,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -4232,9 +4182,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -4278,6 +4230,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -4294,12 +4247,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-PARTNERS",
@@ -4485,8 +4435,8 @@
      "tagged": true,
      "rules": 110,
      "counts": {
-      "calls": 92,
-      "partial": 4,
+      "calls": 93,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 8,
@@ -4496,7 +4446,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -4533,9 +4482,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4543,7 +4492,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -4583,21 +4531,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -4680,6 +4625,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -4689,6 +4635,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -4732,6 +4679,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -4748,13 +4696,10 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -4932,8 +4877,8 @@
      "tagged": true,
      "rules": 90,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
@@ -4943,7 +4888,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -5023,21 +4967,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -5090,9 +5029,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -5136,6 +5077,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -5154,12 +5096,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
@@ -5343,8 +5282,8 @@
      "tagged": true,
      "rules": 90,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
@@ -5354,7 +5293,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -5434,21 +5372,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -5501,9 +5434,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -5547,6 +5482,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -5565,12 +5501,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
@@ -5761,8 +5694,8 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 94,
-      "partial": 4,
+      "calls": 95,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
@@ -5772,7 +5705,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -5809,9 +5741,9 @@
      "tagged": true,
      "rules": 63,
      "counts": {
-      "calls": 45,
+      "calls": 46,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5819,7 +5751,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-058",
        "OTH-061",
        "OTH-063",
        "OTH-062"
@@ -5859,21 +5790,18 @@
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 174,
-      "partial": 2,
-      "api-unused": 4,
+      "calls": 176,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [
-       "VAT-210",
        "VAT-217"
       ],
       "api-unused": [
-       "VAT-215",
-       "VAT-216",
        "VAT-218",
        "VAT-219"
       ],
@@ -5965,6 +5893,7 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -5974,6 +5903,7 @@
      "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-3916-BIS",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -6017,6 +5947,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -6034,13 +5965,10 @@
      "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "CO-APPROVAL-SCA",
@@ -6222,8 +6150,8 @@
      "tagged": true,
      "rules": 90,
      "counts": {
-      "calls": 74,
-      "partial": 4,
+      "calls": 75,
+      "partial": 3,
       "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
@@ -6233,7 +6161,6 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-065",
        "FRM-114"
       ],
       "api-unused": [],
@@ -6313,21 +6240,16 @@
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 172,
-      "partial": 1,
-      "api-unused": 2,
+      "calls": 174,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 1,
-      "not-suited": 25,
+      "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-210"
-      ],
-      "api-unused": [
-       "VAT-215",
-       "VAT-216"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": [
        "VAT-186"
       ]
@@ -6376,9 +6298,11 @@
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
+     "OTH-182B",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -6422,6 +6346,7 @@
      "VAT-OSS",
      "VAT-DES",
      "VAT-FRANCHISE",
+     "VAT-REGULARISATION",
      "VAT-INVOICES",
      "VAT-RECAP-GOODS",
      "VAT-REVERSE-CHARGE",
@@ -6442,12 +6367,9 @@
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
-     "OTH-182B",
      "OTH-TGAP",
-     "OTH-182A-BIS",
      "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT",
-     "VAT-REGULARISATION"
+     "PAY-SALARY-PAYMENT"
     ],
     "missing": [
      "IR-2031",
