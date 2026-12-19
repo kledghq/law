@@ -292,9 +292,15 @@
       "issue": "premises",
       "frequency": "each year, by 15 May",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg; concerns an SCI or a company owning premises. Supporting it would take the property owned (value at 1 January) and the associés above 1 %, which Kledg holds."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "realEstateTax3Percent from the balance-sheet total of the last closed exercice and associés above 1 %; exempt for premises used for its own business; 15 May deadline; notice when no exercice is closed."
       },
       "law": [
         "realEstateTax3Percent"

@@ -231,9 +231,15 @@
       "issue": "premises",
       "frequency": "each year, on the avis",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "Each owned premises held on 1 January shows its taxe foncière (propertyTaxLiability: debtor, accounts 63512/447) with a 15 October deadline marked estimated until the avis is entered; a late payment shows the 10 % surcharge (rollTaxLatePayment) and a dashboard warning. Tests real-estate.test.ts, premises.db.test.ts. LAW-MISSING: provisional roll date before the avis."
       },
       "law": [
         "propertyTaxLiability",
@@ -255,9 +261,15 @@
       "issue": "premises",
       "frequency": "event-driven, before 1 July of each year",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "housingOccupancyDeclaration: deadline 30 June when a dwelling was never declared or its occupation changed; after it, housingOccupancyFine (150 € per local) and a dashboard warning."
       },
       "law": [
         "housingOccupancyDeclaration",
@@ -280,9 +292,15 @@
       "issue": "premises",
       "frequency": "each year",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C)."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "idfOfficeTax from the tariff district and surfaces per category, deadline 6705-B; under the thresholds exempt. 2027 shows a notice that the tariffs are not set (no amount)."
       },
       "law": [
         "idfOfficeTax"
@@ -370,9 +388,15 @@
       "issue": "premises",
       "frequency": "each year, on the avis (15 December)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not tracked."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "A furnished dwelling not used as main residence shows the taxe d'habitation (secondHomeTaxScope) with a 15 December deadline and the 10 % surcharge if paid late."
       },
       "law": [
         "secondHomeTaxScope",
@@ -395,9 +419,15 @@
       "issue": "premises",
       "frequency": "each year, on the avis",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not tracked; it follows the occupation declared on GMBI (LOC-GMBI)."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "vacantDwellingTax: 17 % then 34 % of the rental value, deadline on the avis; from 2027 a visible notice says the law covers 2023 to 2026 only (CGI 1406 bis replacement not held)."
       },
       "law": [
         "vacantDwellingTax",
@@ -421,9 +451,15 @@
       "frequency": "event-driven, within ninety days of completion",
       "penalty": "150 € per declaration not filed, 15 € per omission (CGI art. 1729 C); loss of temporary exemptions",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg."
+        "status": "supported",
+        "where": [
+          "lib/premises/rules.ts",
+          "lib/premises/schemas.ts",
+          "lib/deadlines/rules.ts",
+          "lib/company-checks/rules.ts",
+          "components/features/premises/real-estate-card.tsx"
+        ],
+        "note": "propertyChangeDeclaration: deadline 90 days after completion while not filed; late filing shows propertyDeclarationFine and the day the exemption resumes."
       },
       "law": [
         "propertyChangeDeclaration",
