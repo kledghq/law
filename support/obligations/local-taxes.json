@@ -84,7 +84,8 @@
         "note": "Simple case: due the year of creation and when premises are taken in a new commune, by 31 December (cfeDeclarationsDue); a PDF worksheet with the company, establishments and premises, the turnover over twelve months (cfeDeclaration1447), the band and the missing fields (simple-case.db.test.ts). Field list LAW-MISSING."
       },
       "law": [
-        "cfeDeclarationsDue"
+        "cfeDeclarationsDue",
+        "cfe1447EmployeeCount"
       ]
     },
     {

@@ -418,7 +418,9 @@
         "latePaymentMentions",
         "simplifiedInvoiceMentions",
         "paymentTerm",
-        "maxPaymentDueDate"
+        "maxPaymentDueDate",
+        "exemptionReference",
+        "reverseChargeMention"
       ]
     },
     {
