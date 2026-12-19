@@ -1,0 +1,180 @@
+> Module Ccom_d821_171
+
+> Usage de Ccom_d221_5
+
+## Code de commerce, article D821-171
+
+_Partie réglementaire ; LIVRE VIII : De quelques professions réglementées. ; TITRE II : Des commissaires aux comptes. ; Chapitre Ier : De l'organisation et du contrôle de la profession ; Section 3 : De l'exercice des missions et des prestations par les commissaires aux comptes ; Sous-section 1 : De la nomination, de la récusation et de la révocation des commissaires aux comptes_
+
+**Seuils de désignation d'un commissaire aux comptes par la tête d'un
+petit groupe (article L. 821-43).** Le champ SeuilsEnsemble donne les seuils
+du premier alinéa de l'article L. 821-43 : ceux de l'article D. 221-5
+(alinéa 1). Le champ FinDeLObligation dit que la personne ou l'entité n'est
+plus tenue de désigner un commissaire aux comptes quand l'ensemble n'a pas
+dépassé deux des trois chiffres cumulés pendant chacun des deux exercices
+précédant l'expiration du mandat (alinéa 3). Le cumul des chiffres des
+entités de l'ensemble (alinéa 2) est fait par l'appelant. Une rédaction
+depuis le 1er février 2024 (avant, l'article D. 823-1).
+
+Lectures retenues : la date d'appréciation est la clôture de l'exercice, la
+date d'ouverture choisit les seuils de 2024 (article D. 221-5) ; « pendant
+les deux exercices » : pendant chacun des deux. Les chiffres égaux aux seuils
+ne les dépassent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomd821171_2024_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Chiffres:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu décimal
+
+déclaration champ d'application SeuilsEnsemble:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Date d'ouverture de l'exercice.
+  entrée ouverture_de_l_exercice contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuils contenu Ccom_d221_5.Seuils
+
+déclaration champ d'application FinDeLObligation:
+  # Date de clôture du dernier exercice avant l'expiration du mandat.
+  entrée date_appréciation contenu date
+  entrée ouverture_de_l_exercice contenu date
+  # Chiffres du dernier exercice et de l'exercice qui le précède.
+  entrée dernier_exercice contenu Chiffres
+  entrée exercice_précédent contenu Chiffres
+  interne texte contenu Texte
+  interne seuils contenu Ccom_d221_5.Seuils
+  interne deux_dépassés contenu booléen dépend de c contenu Chiffres
+  résultat applicable contenu booléen
+  résultat plus_tenue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-02-01|
+  conséquence égal à Ccomd821171_2024_02_01
+```
+
+### Version à compter du 2024-02-01 | LEGIARTI000048876313
+
+Les seuils mentionnés au premier alinéa de l'article L. 821-43 relatif à la
+désignation d'un commissaire aux comptes sont ceux définis à l'article D.
+221-5.
+
+Le total cumulé du bilan, le montant cumulé hors taxe du chiffre d'affaires et
+le nombre moyen cumulé de salariés sont déterminés en additionnant le total du
+bilan, le montant hors taxe du chiffre d'affaires et le nombre moyen de
+salariés, définis conformément aux cinquième, sixième et septième alinéas de
+l'article D. 123-200, des entités comprises dans l'ensemble mentionné au
+premier alinéa de l'article L. 821-43.
+
+La personne ou l'entité n'est plus tenue de désigner un commissaire aux
+comptes dès lors que l'ensemble qu'elle forme avec les sociétés qu'elle
+contrôle n'a pas dépassé les chiffres cumulés fixés pour deux de ces trois
+critères pendant les deux exercices précédant l'expiration du mandat du
+commissaire aux comptes.
+
+```catala
+champ d'application SeuilsEnsemble:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les seuils mentionnés au premier alinéa de l'article L. 821-43 [...]
+  # sont ceux définis à l'article D. 221-5. »
+  définition seuils égal à
+    (résultat de Ccom_d221_5.SeuilsCommissaire avec {
+      -- date_appréciation: date_appréciation
+      -- ouverture_de_l_exercice: ouverture_de_l_exercice }).seuils
+
+champ d'application FinDeLObligation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuils égal à
+    (résultat de SeuilsEnsemble avec {
+      -- date_appréciation: date_appréciation
+      -- ouverture_de_l_exercice: ouverture_de_l_exercice }).seuils
+  définition deux_dépassés de c égal à
+    soit n égal à
+      (si c.total_bilan > seuils.total_bilan alors 1 sinon 0)
+      + (si c.chiffre_affaires > seuils.chiffre_affaires alors 1 sinon 0)
+      + (si c.salariés > seuils.salariés alors 1 sinon 0) dans
+    n >= 2
+  # « n'est plus tenue de désigner un commissaire aux comptes dès lors que
+  # l'ensemble qu'elle forme avec les sociétés qu'elle contrôle n'a pas
+  # dépassé les chiffres cumulés fixés pour deux de ces trois critères
+  # pendant les deux exercices précédant l'expiration du mandat »
+  définition plus_tenue égal à
+    applicable
+    et non (deux_dépassés de dernier_exercice)
+    et non (deux_dépassés de exercice_précédent)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestD821171:
+  résultat avant contenu SeuilsEnsemble
+  résultat premier_jour contenu SeuilsEnsemble
+  résultat ouvert_2024 contenu SeuilsEnsemble
+  résultat sous_les_seuils contenu FinDeLObligation
+  résultat encore_tenue contenu FinDeLObligation
+
+champ d'application TestD821171:
+  définition avant égal à résultat de SeuilsEnsemble avec {
+    -- date_appréciation: |2024-01-31| -- ouverture_de_l_exercice: |2018-06-01| }
+  définition premier_jour égal à résultat de SeuilsEnsemble avec {
+    -- date_appréciation: |2024-02-01| -- ouverture_de_l_exercice: |2018-06-01| }
+  définition ouvert_2024 égal à résultat de SeuilsEnsemble avec {
+    -- date_appréciation: |2024-12-31| -- ouverture_de_l_exercice: |2024-01-01| }
+  définition sous_les_seuils égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2024-02-01| -- ouverture_de_l_exercice: |2018-06-01|
+    -- dernier_exercice: Chiffres { -- total_bilan: 4 000 000 €
+      -- chiffre_affaires: 9 000 000 € -- salariés: 50,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 3 000 000 €
+      -- chiffre_affaires: 7 000 000 € -- salariés: 60,0 } }
+  # Chiffre d'affaires cumulé au-delà de 2^31 centimes.
+  définition encore_tenue égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2024-02-01| -- ouverture_de_l_exercice: |2018-06-01|
+    -- dernier_exercice: Chiffres { -- total_bilan: 4 000 001 €
+      -- chiffre_affaires: 25 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 €
+      -- chiffre_affaires: 1 000 000 € -- salariés: 10,0 } }
+  assertion non avant.applicable
+  assertion premier_jour.seuils.total_bilan = 4 000 000 €
+  assertion premier_jour.seuils.chiffre_affaires = 8 000 000 €
+  assertion sous_les_seuils.plus_tenue
+  assertion non encore_tenue.plus_tenue
+  assertion ouvert_2024.seuils.total_bilan = 5 000 000 €
+```

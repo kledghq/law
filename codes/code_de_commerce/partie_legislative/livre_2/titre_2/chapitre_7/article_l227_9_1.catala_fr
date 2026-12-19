@@ -1,0 +1,335 @@
+> Module Ccom_l227_9_1
+
+> Usage de Ccom_d221_5
+
+> Usage de Ccom_r227_1
+
+> Usage de Ccom_d227_1
+
+## Code de commerce, article L227-9-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Commissaire aux comptes de la société par actions simplifiée.** Le champ
+Désignation dit si la société est tenue de désigner au moins un commissaire
+aux comptes, et pourquoi : elle dépasse, à la clôture d'un exercice, deux des
+trois seuils fixés par décret (total du bilan, chiffre d'affaires hors taxe,
+nombre moyen de salariés : article R. 227-1, puis article D. 227-1) ;
+jusqu'à la loi n° 2019-486, elle contrôle une ou plusieurs sociétés ou est
+contrôlée par une ou plusieurs sociétés au sens des II et III de l'article
+L. 233-16 ; depuis le 21 juillet 2019, un ou plusieurs associés représentant
+au moins le tiers du capital en font la demande motivée, pour un mandat de
+trois exercices. Il dit aussi que les associés peuvent toujours nommer un
+commissaire (alinéa 1) et que, sans obligation, des associés représentant au
+moins le dixième du capital peuvent en demander la nomination en justice.
+Trois rédactions : celle de 2008 pour les exercices clos jusqu'au 27 mai
+2019, celles de la loi n° 2019-486 pour les exercices clos après le 27 mai
+2019 (article 20, II, note LEGI), complétée le 21 juillet 2019. Depuis 2019,
+la société qui contrôle d'autres sociétés ou qui est contrôlée relève de
+l'article L. 823-2-2, puis de l'article L. 821-43.
+
+Lectures retenues : la date d'appréciation est la clôture de l'exercice ;
+la date d'ouverture de l'exercice choisit les seuils de 2024 (article
+D. 221-5) ; « dépassent [...] deux des seuils » : strictement, un chiffre égal
+au seuil ne le dépasse pas ; les chiffres (calculés selon l'article D. 123-200)
+et le contrôle sont des entrées ; la demande du tiers du capital est
+appréciée au même jour. La nomination pour l'application de l'article
+L. 225-146 (alinéa 4 de la troisième rédaction) n'est pas écrite. L'article
+20, III de la loi (outre-mer, 2021) n'est pas écrit. Depuis 2009 ; avant,
+pas de règle tenue ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22791_2009_01_01
+  -- Ccoml22791_2019_05_27
+  -- Ccoml22791_2019_07_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Chiffres:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu décimal
+
+déclaration champ d'application Désignation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Date d'ouverture de l'exercice.
+  entrée ouverture_de_l_exercice contenu date
+  # Chiffres de l'exercice, calculés selon l'article D. 123-200.
+  entrée chiffres contenu Chiffres
+  # Rédaction de 2008 : la société contrôle une ou plusieurs sociétés ou est
+  # contrôlée par une ou plusieurs sociétés, au sens des II et III de
+  # l'article L. 233-16.
+  entrée contrôle_ou_contrôlée contenu booléen
+  # Depuis le 21 juillet 2019 : un ou plusieurs associés représentant au
+  # moins le tiers du capital en font la demande motivée.
+  entrée demande_du_tiers_du_capital contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuils contenu Chiffres
+  résultat seuils_dépassés contenu booléen
+  résultat obligation_par_les_seuils contenu booléen
+  résultat obligation_par_le_contrôle contenu booléen
+  résultat obligation_par_la_demande contenu booléen
+  résultat désignation_obligatoire contenu booléen
+  résultat mandat_de_trois_exercices contenu booléen
+  résultat nomination_volontaire_possible contenu booléen
+  résultat nomination_en_justice_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Ccoml22791_2009_01_01
+
+  # Loi n° 2019-486, article 20, II : « à compter du premier exercice clos
+  # postérieurement au 27 mai 2019 ».
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-05-28|
+  conséquence égal à Ccoml22791_2019_05_27
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22791_2019_07_21
+```
+
+### Version du 2009-01-01 au 2019-05-27 | LEGIARTI000019291771
+
+Les associés peuvent nommer un ou plusieurs commissaires aux comptes dans les
+conditions prévues à l'article L. 227-9.
+
+Sont tenues de désigner au moins un commissaire aux comptes les sociétés par
+actions simplifiées qui dépassent, à la clôture d'un exercice social, deux des
+seuils suivants, fixés par décret en Conseil d'État : le total de leur bilan,
+le montant de leur chiffre d'affaires hors taxe ou le nombre moyen de leurs
+salariés au cours de l'exercice.
+
+Sont également tenues de désigner au moins un commissaire aux comptes les
+sociétés par actions simplifiées qui contrôlent, au sens des II et III de
+l'article L. 233-16, une ou plusieurs sociétés, ou qui sont contrôlées, au
+sens des mêmes II et III, par une ou plusieurs sociétés.
+
+Même si les conditions prévues aux deux alinéas précédents ne sont pas
+atteintes, la nomination d'un commissaire aux comptes peut être demandée en
+justice par un ou plusieurs associés représentant au moins le dixième du
+capital.
+
+```catala
+champ d'application Désignation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « seuils [...] fixés par décret en Conseil d'État » : article R. 227-1
+  # jusqu'au 27 mai 2019, article D. 227-1 ensuite.
+  définition seuils égal à
+    soit anciens égal à résultat de Ccom_r227_1.SeuilsCommissaire avec {
+      -- date_appréciation: date_appréciation } dans
+    si anciens.applicable
+    alors Chiffres { -- total_bilan: anciens.seuils.total_bilan
+      -- chiffre_affaires: anciens.seuils.chiffre_affaires
+      -- salariés: anciens.seuils.salariés }
+    sinon
+      soit nouveaux égal à (résultat de Ccom_d227_1.SeuilsCommissaire avec {
+        -- date_appréciation: date_appréciation
+        -- ouverture_de_l_exercice: ouverture_de_l_exercice }).seuils dans
+      Chiffres { -- total_bilan: nouveaux.total_bilan
+        -- chiffre_affaires: nouveaux.chiffre_affaires
+        -- salariés: nouveaux.salariés }
+  # « qui dépassent, à la clôture d'un exercice social, deux des seuils
+  # suivants », dans les trois rédactions.
+  définition seuils_dépassés égal à
+    applicable et
+    ((si chiffres.total_bilan > seuils.total_bilan alors 1 sinon 0)
+     + (si chiffres.chiffre_affaires > seuils.chiffre_affaires alors 1 sinon 0)
+     + (si chiffres.salariés > seuils.salariés alors 1 sinon 0)) >= 2
+  définition obligation_par_les_seuils égal à seuils_dépassés
+  # « Les associés peuvent nommer un ou plusieurs commissaires aux comptes »
+  définition nomination_volontaire_possible égal à applicable
+  # « Sont également tenues [...] les sociétés par actions simplifiées qui
+  # contrôlent, au sens des II et III de l'article L. 233-16, une ou
+  # plusieurs sociétés, ou qui sont contrôlées »
+  définition obligation_par_le_contrôle égal à faux
+  exception définition obligation_par_le_contrôle
+  sous condition texte sous forme Ccoml22791_2009_01_01
+  conséquence égal à contrôle_ou_contrôlée
+  définition obligation_par_la_demande égal à faux
+  définition mandat_de_trois_exercices égal à obligation_par_la_demande
+  définition désignation_obligatoire égal à
+    obligation_par_les_seuils ou obligation_par_le_contrôle
+    ou obligation_par_la_demande
+  # « Même si les conditions prévues aux deux alinéas précédents ne sont
+  # pas atteintes, la nomination d'un commissaire aux comptes peut être
+  # demandée en justice par un ou plusieurs associés représentant au moins
+  # le dixième du capital » (au deuxième alinéa depuis 2019).
+  définition nomination_en_justice_possible égal à
+    applicable et non obligation_par_les_seuils
+    et non obligation_par_le_contrôle
+```
+
+### Version du 2019-05-27 au 2019-07-21 | LEGIARTI000038610322
+
+Les associés peuvent nommer un ou plusieurs commissaires aux comptes dans les
+conditions prévues à l'article L. 227-9.
+
+Sont tenues de désigner au moins un commissaire aux comptes les sociétés par
+actions simplifiées qui dépassent, à la clôture d'un exercice social, deux des
+seuils suivants, fixés par décret : le total de leur bilan, le montant de leur
+chiffre d'affaires hors taxe ou le nombre moyen de leurs salariés au cours de
+l'exercice.
+
+Même si les conditions prévues au deuxième alinéa ne sont pas atteintes, la
+nomination d'un commissaire aux comptes peut être demandée en justice par un
+ou plusieurs associés représentant au moins le dixième du capital.
+
+### Version à compter du 2019-07-21 | LEGIARTI000038799598
+
+Les associés peuvent nommer un ou plusieurs commissaires aux comptes dans les
+conditions prévues à l'article L. 227-9.
+
+Sont tenues de désigner au moins un commissaire aux comptes les sociétés par
+actions simplifiées qui dépassent, à la clôture d'un exercice social, deux des
+seuils suivants, fixés par décret : le total de leur bilan, le montant de leur
+chiffre d'affaires hors taxe ou le nombre moyen de leurs salariés au cours de
+l'exercice.
+
+Même si les conditions prévues au deuxième alinéa ne sont pas atteintes, la
+nomination d'un commissaire aux comptes peut être demandée en justice par un
+ou plusieurs associés représentant au moins le dixième du capital.
+
+Lorsque les conditions prévues au deuxième alinéa du présent article ne sont
+pas atteintes, un commissaire aux comptes peut être nommé pour faire
+application du second alinéa de l'article L. 225-146.
+
+Sont également tenues de désigner un commissaire aux comptes, pour un mandat
+de trois exercices, les sociétés dont un ou plusieurs associés représentant au
+moins le tiers du capital en font la demande motivée auprès de la société.
+
+```catala
+champ d'application Désignation:
+  # « Sont également tenues de désigner un commissaire aux comptes, pour un
+  # mandat de trois exercices, les sociétés dont un ou plusieurs associés
+  # représentant au moins le tiers du capital en font la demande motivée
+  # auprès de la société. »
+  exception définition obligation_par_la_demande
+  sous condition texte sous forme Ccoml22791_2019_07_21
+  conséquence égal à demande_du_tiers_du_capital
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDésignation:
+  résultat clos_2018 contenu Désignation
+  résultat clos_2018_filiale contenu Désignation
+  résultat clos_le_27_mai contenu Désignation
+  résultat clos_le_28_mai contenu Désignation
+  résultat clos_le_28_mai_filiale contenu Désignation
+  résultat demande_juin contenu Désignation
+  résultat demande_juillet contenu Désignation
+  résultat seuils_2024 contenu Désignation
+  résultat ouvert_2023 contenu Désignation
+  résultat sasu_simple contenu Désignation
+
+champ d'application TestDésignation:
+  # Rédaction de 2008 : 1 000 000 €, 2 000 000 €, vingt salariés.
+  définition clos_2018 égal à résultat de Désignation avec {
+    -- date_appréciation: |2018-12-31| -- ouverture_de_l_exercice: |2018-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 1 500 000 € -- chiffre_affaires: 2 500 000 €
+      -- salariés: 5,0 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: faux }
+  définition clos_2018_filiale égal à résultat de Désignation avec {
+    -- date_appréciation: |2018-12-31| -- ouverture_de_l_exercice: |2018-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 100 000 € -- chiffre_affaires: 100 000 €
+      -- salariés: 0,0 }
+    -- contrôle_ou_contrôlée: vrai -- demande_du_tiers_du_capital: faux }
+  définition clos_le_27_mai égal à résultat de Désignation avec {
+    -- date_appréciation: |2019-05-27| -- ouverture_de_l_exercice: |2018-05-28|
+    -- chiffres: Chiffres { -- total_bilan: 1 500 000 € -- chiffre_affaires: 2 500 000 €
+      -- salariés: 5,0 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: faux }
+  définition clos_le_28_mai égal à résultat de Désignation avec {
+    -- date_appréciation: |2019-05-28| -- ouverture_de_l_exercice: |2018-05-29|
+    -- chiffres: Chiffres { -- total_bilan: 1 500 000 € -- chiffre_affaires: 2 500 000 €
+      -- salariés: 5,0 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: faux }
+  définition clos_le_28_mai_filiale égal à résultat de Désignation avec {
+    -- date_appréciation: |2019-05-28| -- ouverture_de_l_exercice: |2018-05-29|
+    -- chiffres: Chiffres { -- total_bilan: 100 000 € -- chiffre_affaires: 100 000 €
+      -- salariés: 0,0 }
+    -- contrôle_ou_contrôlée: vrai -- demande_du_tiers_du_capital: faux }
+  définition demande_juin égal à résultat de Désignation avec {
+    -- date_appréciation: |2019-07-20| -- ouverture_de_l_exercice: |2018-07-21|
+    -- chiffres: Chiffres { -- total_bilan: 100 000 € -- chiffre_affaires: 100 000 €
+      -- salariés: 0,0 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: vrai }
+  définition demande_juillet égal à résultat de Désignation avec {
+    -- date_appréciation: |2019-07-21| -- ouverture_de_l_exercice: |2018-07-22|
+    -- chiffres: Chiffres { -- total_bilan: 100 000 € -- chiffre_affaires: 100 000 €
+      -- salariés: 0,0 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: vrai }
+  # Chiffre d'affaires au-delà de 2^31 centimes ; bilan sous 5 000 000 €,
+  # effectif au-delà de cinquante.
+  définition seuils_2024 égal à résultat de Désignation avec {
+    -- date_appréciation: |2024-12-31| -- ouverture_de_l_exercice: |2024-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 4 500 000 € -- chiffre_affaires: 30 000 000 €
+      -- salariés: 50,5 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: faux }
+  # Exercice ouvert en 2023, clos en 2024 : seuils de 4 000 000 € et
+  # 8 000 000 €.
+  définition ouvert_2023 égal à résultat de Désignation avec {
+    -- date_appréciation: |2024-06-30| -- ouverture_de_l_exercice: |2023-07-01|
+    -- chiffres: Chiffres { -- total_bilan: 4 500 000 € -- chiffre_affaires: 9 000 000 €
+      -- salariés: 10,0 }
+    -- contrôle_ou_contrôlée: faux -- demande_du_tiers_du_capital: faux }
+  définition sasu_simple égal à résultat de Désignation avec {
+    -- date_appréciation: |2026-12-31| -- ouverture_de_l_exercice: |2026-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 €
+      -- salariés: 0,0 }
+    -- contrôle_ou_contrôlée: vrai -- demande_du_tiers_du_capital: faux }
+  assertion clos_2018.seuils.chiffre_affaires = 2 000 000 €
+  assertion clos_2018.désignation_obligatoire
+  assertion clos_2018.obligation_par_les_seuils
+  assertion non clos_2018.nomination_en_justice_possible
+  assertion clos_2018_filiale.obligation_par_le_contrôle
+  assertion non clos_2018_filiale.seuils_dépassés
+  assertion clos_le_27_mai.désignation_obligatoire
+  assertion non clos_le_28_mai.désignation_obligatoire
+  assertion clos_le_28_mai.seuils.total_bilan = 4 000 000 €
+  assertion clos_le_28_mai.nomination_en_justice_possible
+  assertion non clos_le_28_mai_filiale.désignation_obligatoire
+  assertion non demande_juin.désignation_obligatoire
+  assertion demande_juillet.obligation_par_la_demande
+  assertion demande_juillet.mandat_de_trois_exercices
+  assertion seuils_2024.désignation_obligatoire
+  assertion seuils_2024.seuils.total_bilan = 5 000 000 €
+  assertion ouvert_2023.désignation_obligatoire
+  assertion non sasu_simple.désignation_obligatoire
+  assertion sasu_simple.nomination_volontaire_possible
+```

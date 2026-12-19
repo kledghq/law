@@ -1,0 +1,124 @@
+> Module Ccom_l821_46
+
+## Code de commerce, article L821-46
+
+_Partie législative ; LIVRE VIII : De quelques professions réglementées. ; TITRE II : Des commissaires aux comptes. ; Chapitre Ier : De l'organisation et du contrôle de la profession. ; Chapitre III : De l'exercice du contrôle légal. ; Section 1 : De la nomination, de la récusation et de la révocation des commissaires aux comptes._
+
+**Mandat de trois exercices.** Le champ MandatDeTroisExercices dit si la
+société peut limiter à trois exercices le mandat de son commissaire aux
+comptes : quand il est désigné de manière volontaire ou en application du
+premier ou du dernier alinéa de l'article L. 821-43 (petits groupes). Une
+rédaction depuis le 1er janvier 2024 (avant, l'article L. 823-3-2).
+
+Lecture retenue : la date d'appréciation est la date de la nomination. Le
+mandat de trois exercices demandé par le tiers des associés d'une société par
+actions simplifiée est écrit à l'article L. 227-9-1.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml82146_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Désignation:
+  -- Volontaire
+  # Premier alinéa de l'article : tête d'un petit groupe.
+  -- TêteDeGroupe
+  # Dernier alinéa de l'article : société contrôlée.
+  -- SociétéContrôlée
+  # Toute autre désignation (seuils de la société, demande en justice...).
+  -- AutreDésignation
+
+déclaration champ d'application MandatDeTroisExercices:
+  # Date de la nomination.
+  entrée date_appréciation contenu date
+  entrée désignation contenu Désignation
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat limitation_possible contenu booléen
+  résultat durée_limitée_en_exercices contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Ccoml82146_2024_01_01
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048525342
+
+Par dérogation au premier alinéa de l'article L. 821-44, lorsque le
+commissaire aux comptes est désigné par une société de manière volontaire ou
+en application des premier ou dernier alinéas de l'article L. 821-43, la
+société peut décider de limiter la durée de son mandat à trois exercices.
+
+```catala
+champ d'application MandatDeTroisExercices:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « désigné par une société de manière volontaire ou en application des
+  # premier ou dernier alinéas de l'article L. 821-43 »
+  définition limitation_possible égal à
+    applicable et
+    selon désignation sous forme
+    -- Volontaire: vrai
+    -- TêteDeGroupe: vrai
+    -- SociétéContrôlée: vrai
+    -- AutreDésignation: faux
+  # « limiter la durée de son mandat à trois exercices »
+  définition durée_limitée_en_exercices égal à
+    si limitation_possible alors 3 sinon 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestL82146:
+  résultat avant contenu MandatDeTroisExercices
+  résultat volontaire contenu MandatDeTroisExercices
+  résultat tête contenu MandatDeTroisExercices
+  résultat filiale contenu MandatDeTroisExercices
+  résultat seuils contenu MandatDeTroisExercices
+
+champ d'application TestL82146:
+  définition avant égal à résultat de MandatDeTroisExercices avec {
+    -- date_appréciation: |2023-12-31| -- désignation: Volontaire }
+  définition volontaire égal à résultat de MandatDeTroisExercices avec {
+    -- date_appréciation: |2024-01-01| -- désignation: Volontaire }
+  définition tête égal à résultat de MandatDeTroisExercices avec {
+    -- date_appréciation: |2024-01-01| -- désignation: TêteDeGroupe }
+  définition filiale égal à résultat de MandatDeTroisExercices avec {
+    -- date_appréciation: |2024-01-01| -- désignation: SociétéContrôlée }
+  définition seuils égal à résultat de MandatDeTroisExercices avec {
+    -- date_appréciation: |2024-01-01| -- désignation: AutreDésignation }
+  assertion non avant.limitation_possible
+  assertion volontaire.durée_limitée_en_exercices = 3
+  assertion tête.limitation_possible
+  assertion filiale.limitation_possible
+  assertion non seuils.limitation_possible
+```

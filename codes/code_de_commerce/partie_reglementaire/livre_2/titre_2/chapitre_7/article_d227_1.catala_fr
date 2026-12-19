@@ -1,0 +1,228 @@
+> Module Ccom_d227_1
+
+> Usage de Ccom_d221_5
+
+## Code de commerce, article D227-1
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Seuils de désignation d'un commissaire aux comptes dans la société par
+actions simplifiée.** Le champ SeuilsCommissaire donne les seuils de
+l'article L. 227-9-1, ceux de l'article D. 221-5 (alinéa 1). Le champ
+FinDeLObligation dit que la société n'est plus tenue de désigner un
+commissaire aux comptes quand elle n'a pas dépassé deux de ces trois chiffres
+pendant chacun des deux exercices précédant l'expiration du mandat
+(alinéa 3). Trois rédactions depuis le 27 mai 2019, appliquées comme l'article
+20, II de la loi n° 2019-486 le prévoit aux exercices clos après le 27 mai
+2019 ; avant, l'article R. 227-1. Le calcul des chiffres (alinéa 2, article
+D. 123-200) est fait par l'appelant ; la désignation en justice (alinéa 4) est
+une procédure.
+
+Lectures retenues : la date d'appréciation est la clôture de l'exercice, la
+date d'ouverture choisit les seuils de 2024 (article D. 221-5) ; « pendant
+les deux exercices » : pendant chacun des deux, la société ne dépasse pas
+deux des trois chiffres. Les chiffres égaux aux seuils ne les dépassent
+pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomd2271_2019_05_27
+  -- Ccomd2271_2020_01_01
+  -- Ccomd2271_2020_02_09
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Chiffres:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu décimal
+
+déclaration champ d'application SeuilsCommissaire:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Date d'ouverture de l'exercice.
+  entrée ouverture_de_l_exercice contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuils contenu Ccom_d221_5.Seuils
+
+déclaration champ d'application FinDeLObligation:
+  # Date de clôture du dernier exercice avant l'expiration du mandat.
+  entrée date_appréciation contenu date
+  entrée ouverture_de_l_exercice contenu date
+  # Chiffres du dernier exercice et de l'exercice qui le précède.
+  entrée dernier_exercice contenu Chiffres
+  entrée exercice_précédent contenu Chiffres
+  interne texte contenu Texte
+  interne seuils contenu Ccom_d221_5.Seuils
+  interne deux_dépassés contenu booléen dépend de c contenu Chiffres
+  résultat applicable contenu booléen
+  résultat plus_tenue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Loi n° 2019-486, article 20, II : exercices clos après le 27 mai 2019.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-05-28|
+  conséquence égal à Ccomd2271_2019_05_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Ccomd2271_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-02-09|
+  conséquence égal à Ccomd2271_2020_02_09
+```
+
+### Version du 2019-05-27 au 2020-01-01 | LEGIARTI000038557963
+
+Les seuils mentionnés à l'article L. 227-9-1 relatif à la désignation d'un
+commissaire aux comptes sont ceux définis à l'article D. 221-5.
+
+Le total du bilan, le montant hors taxe du chiffre d'affaires et le nombre
+moyen de salariés sont déterminés conformément aux quatrième, cinquième et
+sixième alinéas de l'article D. 123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 227-9-1, le commissaire
+aux comptes est désigné par ordonnance du président du tribunal de commerce
+statuant en la forme des référés.
+
+```catala
+champ d'application SeuilsCommissaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « ceux définis à l'article D. 221-5 », dans les trois rédactions.
+  définition seuils égal à
+    (résultat de Ccom_d221_5.SeuilsCommissaire avec {
+      -- date_appréciation: date_appréciation
+      -- ouverture_de_l_exercice: ouverture_de_l_exercice }).seuils
+
+champ d'application FinDeLObligation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuils égal à
+    (résultat de SeuilsCommissaire avec {
+      -- date_appréciation: date_appréciation
+      -- ouverture_de_l_exercice: ouverture_de_l_exercice }).seuils
+  définition deux_dépassés de c égal à
+    soit n égal à
+      (si c.total_bilan > seuils.total_bilan alors 1 sinon 0)
+      + (si c.chiffre_affaires > seuils.chiffre_affaires alors 1 sinon 0)
+      + (si c.salariés > seuils.salariés alors 1 sinon 0) dans
+    n >= 2
+  # « n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+  # pendant les deux exercices précédant l'expiration du mandat », dans les
+  # trois rédactions.
+  définition plus_tenue égal à
+    applicable
+    et non (deux_dépassés de dernier_exercice)
+    et non (deux_dépassés de exercice_précédent)
+```
+
+### Version du 2020-01-01 au 2020-02-09 | LEGIARTI000039725830
+
+Les seuils mentionnés à l'article L. 227-9-1 relatif à la désignation d'un
+commissaire aux comptes sont ceux définis à l'article D. 221-5.
+
+Le total du bilan, le montant hors taxe du chiffre d'affaires et le nombre
+moyen de salariés sont déterminés conformément aux quatrième, cinquième et
+sixième alinéas de l'article D. 123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 227-9-1, le commissaire
+aux comptes est désigné par jugement du président du tribunal de commerce
+statuant selon la procédure accélérée au fond.
+
+### Version à compter du 2020-02-09 | LEGIARTI000041553414
+
+Les seuils mentionnés à l'article L. 227-9-1 relatif à la désignation d'un
+commissaire aux comptes sont ceux définis à l'article D. 221-5.
+
+Le total du bilan et le montant hors taxe du chiffre d'affaires sont
+déterminés conformément aux cinquième et sixième alinéas de l'article D.
+123-200.
+
+La société n'est plus tenue de désigner un commissaire aux comptes dès lors
+qu'elle n'a pas dépassé les chiffres fixés pour deux de ces trois critères
+pendant les deux exercices précédant l'expiration du mandat du commissaire aux
+comptes.
+
+Dans le cas prévu au troisième alinéa de l'article L. 227-9-1, le commissaire
+aux comptes est désigné par jugement du président du tribunal de commerce
+statuant selon la procédure accélérée au fond.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-05-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestD2271:
+  résultat clos_le_27_mai contenu SeuilsCommissaire
+  résultat clos_le_28_mai contenu SeuilsCommissaire
+  résultat clos_en_2024 contenu SeuilsCommissaire
+  résultat sous_les_seuils contenu FinDeLObligation
+  résultat encore_tenue contenu FinDeLObligation
+
+champ d'application TestD2271:
+  définition clos_le_27_mai égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2019-05-27| -- ouverture_de_l_exercice: |2018-05-28| }
+  définition clos_le_28_mai égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2019-05-28| -- ouverture_de_l_exercice: |2018-05-29| }
+  définition clos_en_2024 égal à résultat de SeuilsCommissaire avec {
+    -- date_appréciation: |2024-12-31| -- ouverture_de_l_exercice: |2024-01-01| }
+  définition sous_les_seuils égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2025-12-31| -- ouverture_de_l_exercice: |2025-01-01|
+    -- dernier_exercice: Chiffres { -- total_bilan: 5 000 000 €
+      -- chiffre_affaires: 10 000 000 € -- salariés: 50,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 6 000 000 €
+      -- chiffre_affaires: 9 000 000 € -- salariés: 40,0 } }
+  # Chiffre d'affaires au-delà de 2^31 centimes, avec le bilan.
+  définition encore_tenue égal à résultat de FinDeLObligation avec {
+    -- date_appréciation: |2025-12-31| -- ouverture_de_l_exercice: |2025-01-01|
+    -- dernier_exercice: Chiffres { -- total_bilan: 6 000 000 €
+      -- chiffre_affaires: 30 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 €
+      -- chiffre_affaires: 1 000 000 € -- salariés: 10,0 } }
+  assertion non clos_le_27_mai.applicable
+  assertion clos_le_28_mai.seuils.total_bilan = 4 000 000 €
+  assertion clos_en_2024.seuils.chiffre_affaires = 10 000 000 €
+  assertion sous_les_seuils.plus_tenue
+  assertion non encore_tenue.plus_tenue
+```
