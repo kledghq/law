@@ -37,9 +37,10 @@ describe('tgap', () => {
     const r = ok<{ lines: { unit: string; rateCents: number; provided: boolean }[] }>(
       tgap({ asOf: '2026-04-01', components: [{ operation: 'mercury', quantity: 2 }, { operation: 'sulphur-oxides', quantity: 1 }] }),
     )
-    expect(r.lines[0]).toMatchObject({ unit: 'kilogram', rateCents: 100000, provided: true })
+    // The code's figure is 1 000 €/kg; the arrêté du 13 décembre 2022 (art. 10-16) states 1 222,91 € for 2026.
+    expect(r.lines[0]).toMatchObject({ unit: 'kilogram', rateCents: 122291, provided: true })
     expect(r.lines[1].provided).toBe(false)
-    expect(r.version).toBe('Cgi299quater2026_03_31')
+    expect(r.version.split(' ')[0]).toBe('Cgi299quater2026_03_31')
   })
 })
 

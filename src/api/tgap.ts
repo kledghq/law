@@ -7,19 +7,24 @@
  *   (CIBS art. L433-45 storage, L433-74 thermal treatment);
  * - the rates (C. douanes art. 266 nonies, then CGI art. 299 quater; CIBS art.
  *   L433-57, L433-58, L433-86, L433-88, L433-90). Most rates are indexed each
- *   year on inflation and the indexed rate is not in the text: then
- *   `rateGiven` is false, the rate is the base the text gives, and the
- *   amount is left out of the total;
+ *   year on inflation and the indexed rate is not in the code: for 2026 the
+ *   arrêté du 13 décembre 2022 (art. 10-13, 10-14, 10-16) states it, and it
+ *   is applied; otherwise `rateGiven` is false, the rate is the base the
+ *   text gives, and the amount is left out of the total;
+ * - the components each operation belongs to (tgapOperationComponents);
  * - the declaration and payment calendar (C. douanes art. 266 undecies, then
- *   CGI art. 299 septies). The number, days and amounts of the instalments
- *   from 2020 are set by a regulation not held here.
+ *   CGI art. 299 septies) and, from 2020, the single instalment, its amount
+ *   and its day (décret n° 2020-442, art. 5 to 7: tgapInstalment);
+ * - the calendar of the taxes on waste from 1 March 2026: paid by
+ *   instalments (CIBS art. L433-70, L433-103), declared on the common return
+ *   of the taxes on goods and services (D161-27, A161-28): wasteTaxCalendar.
  *
  * The day (asOf) is the day of the taxable event (reception, emission,
  * delivery). Amounts in cents.
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, day, iso, type Dated, type LawSource } from './common.js'
+import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
 import * as Sexies from '../generated/Douanes_266_sexies.js'
 import * as Nonies from '../generated/Douanes_266_nonies.js'
 import * as Undecies from '../generated/Douanes_266_undecies.js'
@@ -33,6 +38,16 @@ import * as L74 from '../generated/Cibs_l433_74.js'
 import * as L86 from '../generated/Cibs_l433_86.js'
 import * as L88 from '../generated/Cibs_l433_88.js'
 import * as L90 from '../generated/Cibs_l433_90.js'
+import * as L70 from '../generated/Cibs_l433_70.js'
+import * as L103 from '../generated/Cibs_l433_103.js'
+import * as A1013 from '../generated/Arrete_2022_12_13_820130_10_13.js'
+import * as A1014 from '../generated/Arrete_2022_12_13_820130_10_14.js'
+import * as A1016 from '../generated/Arrete_2022_12_13_820130_10_16.js'
+import * as D5 from '../generated/Decret_2020_442_5.js'
+import * as D6 from '../generated/Decret_2020_442_6.js'
+import * as D7 from '../generated/Decret_2020_442_7.js'
+import * as FilingPeriod from '../generated/Cibs_d161_27.js'
+import { vatReturnDueDate, type FilingPeriodKind } from './tva-echeances.js'
 
 const unit: R.Unit = null
 
@@ -44,6 +59,29 @@ const IDS: Readonly<Record<string, string>> = {
   Cgi299septies_2026_03_31: 'LEGIARTI000053189817', Cgi299septies_2026_07_01: 'LEGIARTI000054374033', Cgi299septies_2027_01_01: 'LEGIARTI000053370868',
   Cibsl43345_2026_03_01: 'LEGIARTI000053562808', Cibsl43357_2026_03_01: 'LEGIARTI000053562773', Cibsl43358_2026_03_01: 'LEGIARTI000053562771',
   Cibsl43374_2026_03_01: 'LEGIARTI000053562716', Cibsl43386_2026_03_01: 'LEGIARTI000053562680', Cibsl43388_2026_03_01: 'LEGIARTI000053562676', Cibsl43390_2026_03_01: 'LEGIARTI000053562669',
+  Cibsl43370_2026_03_01: 'LEGIARTI000053562736', Cibsl433103_2026_03_01: 'LEGIARTI000053562634',
+  Arrete202212138201301013_2026_01_29: 'LEGIARTI000053409982', Arrete202212138201301013_2026_03_31: 'LEGIARTI000053410170',
+  Arrete202212138201301014_2026_01_29: 'LEGIARTI000053409984', Arrete202212138201301014_2026_03_31: 'LEGIARTI000053410211',
+  Arrete202212138201301016_2026_01_29: 'LEGIARTI000053409988', Arrete202212138201301016_2026_03_31: 'LEGIARTI000053410265',
+  Decret20204425_2020_04_19: 'LEGIARTI000041808958', Decret20204425_2026_03_31: 'LEGIARTI000053189919',
+  Decret20204426_2020_04_19: 'LEGIARTI000041808956', Decret20204426_2021_04_18: 'LEGIARTI000043394048', Decret20204426_2026_03_31: 'LEGIARTI000053189968',
+  Decret20204427_2020_04_19: 'LEGIARTI000041808960', Decret20204427_2021_04_18: 'LEGIARTI000043394044', Decret20204427_2022_01_01: 'LEGIARTI000044948905',
+}
+const ARRETE = 'Arrêté du 13 décembre 2022 constatant divers tarifs, art.'
+const DECRET = 'Décret n° 2020-442 du 16 avril 2020, art.'
+
+/**
+ * The 2026 rate the arrêté du 13 décembre 2022 states for an operation of
+ * 266 nonies or 299 quater (art. 10-13 storage, 10-14 thermal treatment,
+ * 10-16 the B table): read for any taxable event of 2026, even before its
+ * publication on 29 January 2026. Null when the arrêté states none.
+ */
+function statedRate(d: R.CDate, op: Nonies.Operation): { rateCents: number; tag: string; label: string } | null {
+  for (const [m, n] of [[A1013, '10-13'], [A1014, '10-14'], [A1016, '10-16']] as const) {
+    const r = m.tarifDeLAnnee({ dateAppreciationIn: d, operationIn: op })
+    if (r.constate) return { rateCents: rateCentsOf(r.tarif), tag: r.texte.tag, label: `${ARRETE} ${n}` }
+  }
+  return null
 }
 const source = (label: string, tag: string): LawSource => {
   const id = IDS[tag] ?? IDS[tag.replace(/([a-z])(\d{4}_\d{2}_\d{2})$/, '$1_$2')]
@@ -138,23 +176,25 @@ export interface TgapLine {
   quantity: number
   /** The version applied has a rate for the operation. */
   provided: boolean
-  /** The rate is the year's (false when indexed each year: the rate is then the base of the text). */
+  /** The rate is the year's: given by the code, or stated by the arrêté for 2026 (false when indexed and not stated: the rate is then the base of the text). */
   rateGiven: boolean
-  /** Euros per unit, in cents (0 when not provided). */
+  /** Euros per unit, in cents (0 when not provided): the stated rate when the arrêté gives one, else the figure of the code. */
   rateCents: number
   unit: 'tonne' | 'kilogram'
   /** quantity × rate; null when the rate is not given. */
   amountCents: number | null
-  /** quantity × the rate of the text, given or base. */
+  /** quantity × the figure of the code (266 nonies or 299 quater), given or base. */
   baseAmountCents: number
 }
 
 /**
  * The TGAP of the components on `asOf`: per operation (quantity in tonnes,
  * or kilograms for metals, benzene and PAH) the rate, its unit and the
- * amount; the total of the amounts whose rate the text gives (complete when
- * every rate is given) and the annual minimum per waste installation (450 €
- * until 1 March 2026).
+ * amount; the total of the amounts whose rate is given (complete when every
+ * rate is given) and the annual minimum per waste installation (450 € until
+ * 1 March 2026). For a 2026 event an indexed rate is the one the arrêté du
+ * 13 décembre 2022 states (66,20 € per tonne for storage, for example),
+ * with the arrêté in the sources and its version tag after the code's.
  */
 export function tgap(input: { asOf: string; components: { operation: TgapOperation; quantity: number }[] }): Dated<{ lines: TgapLine[]; totalCents: number; complete: boolean; minimumPerInstallationCents: number }> {
   const { asOf } = input
@@ -173,8 +213,12 @@ export function tgap(input: { asOf: string; components: { operation: TgapOperati
       const op = QUATER[c.operation]
       if (!op) { lines.push({ operation: c.operation, quantity, provided: false, rateGiven: false, rateCents: 0, unit: 'tonne', amountCents: null, baseAmountCents: 0 }); continue }
       const r = C299q.tarifTgap({ dateAppreciationIn: d, operationIn: op(unit) })
-      const rateCents = rateCentsOf(r.quotite)
-      lines.push({ operation: c.operation, quantity, provided: r.prevu, rateGiven: r.tarifDonne, rateCents, unit: r.unite.tag === 'Kilogramme' ? 'kilogram' : 'tonne', amountCents: r.tarifDonne ? amountOf(quantity, rateCents) : null, baseAmountCents: amountOf(quantity, rateCents) })
+      const baseCents = rateCentsOf(r.quotite)
+      const stated = r.prevu && !r.tarifDonne ? statedRate(d, NONIES[c.operation](unit)) : null
+      if (stated) { sources.push(source(stated.label, stated.tag)); version += ` ${stated.tag}` }
+      const given = r.tarifDonne || stated !== null
+      const rateCents = stated ? stated.rateCents : baseCents
+      lines.push({ operation: c.operation, quantity, provided: r.prevu, rateGiven: given, rateCents, unit: r.unite.tag === 'Kilogramme' ? 'kilogram' : 'tonne', amountCents: given ? amountOf(quantity, rateCents) : null, baseAmountCents: amountOf(quantity, baseCents) })
     }
   } else {
     const { texte } = Nonies.texteApplicable({ dateAppreciationIn: d })
@@ -184,9 +228,13 @@ export function tgap(input: { asOf: string; components: { operation: TgapOperati
     for (const c of input.components) {
       const quantity = quantityOf(c.quantity, 'quantity')
       const r = Nonies.tarifTgap({ dateAppreciationIn: d, operationIn: NONIES[c.operation](unit) })
-      const rateCents = rateCentsOf(r.quotite)
+      const baseCents = rateCentsOf(r.quotite)
       minimumPerInstallationCents = cents(r.montantMinimal)
-      lines.push({ operation: c.operation, quantity, provided: r.prevu, rateGiven: r.tarifDonne, rateCents, unit: r.unite.tag === 'Kilogramme' ? 'kilogram' : 'tonne', amountCents: r.tarifDonne ? amountOf(quantity, rateCents) : null, baseAmountCents: amountOf(quantity, rateCents) })
+      const stated = r.prevu && !r.tarifDonne ? statedRate(d, NONIES[c.operation](unit)) : null
+      if (stated) { sources.push(source(stated.label, stated.tag)); version += ` ${stated.tag}` }
+      const given = r.tarifDonne || stated !== null
+      const rateCents = stated ? stated.rateCents : baseCents
+      lines.push({ operation: c.operation, quantity, provided: r.prevu, rateGiven: given, rateCents, unit: r.unite.tag === 'Kilogramme' ? 'kilogram' : 'tonne', amountCents: given ? amountOf(quantity, rateCents) : null, baseAmountCents: amountOf(quantity, baseCents) })
     }
     if (input.components.length === 0) minimumPerInstallationCents = cents(Nonies.tarifTgap({ dateAppreciationIn: d, operationIn: Nonies.Operation.StockageAutre(unit) }).montantMinimal)
   }
@@ -306,4 +354,165 @@ export function wasteTax(input: { asOf: string; kind: 'storage' | 'thermal'; ope
   const totalCents = lines.reduce((s, l) => s + (l.amountCents ?? 0), 0)
   if (!Number.isSafeInteger(totalCents)) throw new RangeError('Waste tax total out of the safe integer range')
   return { applicable: true, asOf, version: [...tags].join(' '), sources: [...tags].map((tag) => source(label(tag), tag)), lines, totalCents, complete: lines.every((l) => l.amountCents !== null) }
+}
+
+// Components of the operations
+
+const SEXIES_COMPONENT: Record<string, TgapComponent> = {
+  ReceptionDechets: 'waste-reception', TransfertDechets: 'waste-transfer', DechetsRadioactifsMetalliques: 'radioactive-metallic-waste',
+  Emissions: 'emissions', Lubrifiants: 'lubricants', Lessives: 'washing-products', MateriauxExtraction: 'extraction-materials',
+}
+const C299_COMPONENT: Record<string, TgapComponent> = { Emissions: 'emissions', Lessives: 'washing-products', MateriauxExtraction: 'extraction-materials' }
+
+/**
+ * The components of the TGAP (C. douanes art. 266 sexies, then CGI art.
+ * 299) an operation of the tariff table belongs to on `asOf`: the waste of
+ * the A and the first two lines of the B, « réceptionnés » in an
+ * installation or « transférés » to one in another State, to the reception
+ * and the transfer of waste; the substances emitted into the air to the
+ * emissions; lubricants, washing products and extraction materials to their
+ * own. `provided` says whether the table has a rate for it on that day
+ * (tgap). Before 2018: not applicable; from 31 March 2026 only the
+ * operations of CGI art. 299 quater (others: no component).
+ */
+export function tgapOperationComponents(input: { asOf: string; operation: TgapOperation }): Dated<{ components: TgapComponent[]; provided: boolean }> {
+  const { asOf } = input
+  const d = day(asOf)
+  if (asOf >= CGI_FROM) {
+    const { texte } = C299q.texteApplicable({ dateAppreciationIn: d })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+    const op = QUATER[input.operation]
+    const sources = [source('CGI, art. 299 quater', texte.tag)]
+    if (!op) return { applicable: true, asOf, version: texte.tag, sources, components: [], provided: false }
+    const r = C299q.composanteDeLOperation({ dateAppreciationIn: d, operationIn: op(unit) })
+    return { applicable: true, asOf, version: texte.tag, sources, components: r.prevue ? [C299_COMPONENT[r.composante.tag]!] : [], provided: C299q.tarifTgap({ dateAppreciationIn: d, operationIn: op(unit) }).prevu }
+  }
+  const { texte } = Nonies.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const op = NONIES[input.operation](unit)
+  const r = Nonies.composantesDeLOperation({ dateAppreciationIn: d, operationIn: op })
+  return { applicable: true, asOf, version: texte.tag, sources: [source('C. douanes, art. 266 nonies', texte.tag)], components: r.composantes.map((c) => SEXIES_COMPONENT[c.tag]!), provided: Nonies.tarifTgap({ dateAppreciationIn: d, operationIn: op }).prevu }
+}
+
+// Instalment (décret n° 2020-442, art. 5 to 7)
+
+export interface TgapInstalmentComponent {
+  component: TgapComponent
+  /** Amount of the component that became due in the previous year. */
+  previousYearCents: number
+  /** The payer reduces the value of the component (art. 6, III) to this amount. */
+  reducedToCents?: number
+  /** Amount finally due for the component, once known (to check the reduction). */
+  finalCents?: number
+}
+
+export interface TgapInstalmentLine {
+  component: TgapComponent
+  /** Previous year's amount × (1 + the 1 bis rate), to the cent. */
+  valueCents: number
+  /** The component counts in the instalment (not the oils one until 17 April 2021). */
+  counted: boolean
+  paidCents: number
+  /** The reduction is admitted: the final amount is not more than 20 % above the reduced value. */
+  reductionAdmitted: boolean
+  /** Base of the late interest (CGI art. 1727) and the surcharge (art. 1731) when the reduction is not admitted. */
+  penaltyBaseCents: number
+}
+
+/**
+ * The instalment of the TGAP paid in `year` (décret n° 2020-442, from 19
+ * April 2020): one instalment (art. 5), none on a cessation before its day,
+ * the tax of the year being then established at once and declared with VAT
+ * or within sixty days; its amount, the sum over the components of the
+ * previous year's amount raised by the rate of the 1 bis of 266 nonies
+ * (then 299 quater), that is the inflation of the year, not in the text:
+ * `inflationRate` (art. 6), with the reductions and their penalty base; its
+ * day by the VAT regime (art. 7): normal regime, with the VAT return filed
+ * in October (the annex to the September return in 2020); simplified, by 24
+ * October; others, by 25 October. `asOf` is the day of the payment.
+ */
+export function tgapInstalment(input: { asOf: string; year: number; vatRegime: 'normal' | 'simplified' | 'none'; inflationRate: number; components: TgapInstalmentComponent[]; cessationBeforeInstalment?: boolean }): Dated<{
+  count: number
+  establishedAtOnce: boolean
+  fallbackDays: number
+  lines: TgapInstalmentLine[]
+  instalmentCents: number
+  withoutReductionCents: number
+  dueBy: string
+  /** False for the normal regime: the day is the one of the VAT return filed in October (dueBy is then 31 October, the bound of that month). */
+  dayFixed: boolean
+  with: 'september-vat-return-annex' | 'form-by-october-vat-return-deadline' | 'form-by-date'
+}> {
+  const { asOf } = input
+  const d = day(asOf)
+  const { texte } = D6.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  if (!Number.isInteger(input.year)) throw new RangeError(`year must be a whole year, got ${input.year}`)
+  if (!Number.isFinite(input.inflationRate) || input.inflationRate < 0) throw new RangeError(`inflationRate must be a number at least 0, got ${input.inflationRate}`)
+  const n = D5.nombreDAcomptes({ dateAppreciationIn: d, cessationAvantLaDateDeLAcompteIn: input.cessationBeforeInstalment ?? false })
+  const r = D6.acompte({
+    dateAppreciationIn: d,
+    tauxDu1BisIn: R.Decimal.of(String(input.inflationRate)),
+    composantesIn: input.components.map((c) => ({
+      montantAnneePrecedente: money(c.previousYearCents, 'previousYearCents'),
+      porteSurLesHuiles: c.component === 'lubricants',
+      minoree: c.reducedToCents !== undefined,
+      valeurMinoree: money(c.reducedToCents ?? 0, 'reducedToCents'),
+      montantFinalementDu: money(c.finalCents ?? 0, 'finalCents'),
+    })),
+  })
+  const v = D7.versementDeLAcompte({ dateAppreciationIn: d, anneeIn: BigInt(input.year), regimeIn: { normal: D7.Regime.ReelNormal, simplified: D7.Regime.ReelSimplifie, none: D7.Regime.AutresCas }[input.vatRegime](unit) })
+  const none = n.nombreDAcomptes === 0n
+  const lines = r.valeurs.map((x, i) => ({ component: input.components[i]!.component, valueCents: cents(x.valeur), counted: x.compteDansLAcompte, paidCents: none ? 0 : cents(x.verse), reductionAdmitted: x.minorationAdmise, penaltyBaseCents: none ? 0 : cents(x.baseDesPenalites) }))
+  const tags = [n.texte.tag, r.texte.tag, v.texte.tag]
+  return {
+    applicable: true, asOf, version: tags.join(' '),
+    sources: tags.filter((t) => t !== 'AucunTexte').map((t) => source(`${DECRET} ${t.slice(13, 14)}`, t)),
+    count: Number(n.nombreDAcomptes), establishedAtOnce: n.etablieImmediatement, fallbackDays: Number(n.delaiADefautEnJours),
+    lines, instalmentCents: none ? 0 : cents(r.acompte), withoutReductionCents: none ? 0 : cents(r.acompteSansMinoration),
+    dueBy: iso(v.dateLimite), dayFixed: v.dateFixee,
+    with: ({ AnnexeALaDeclarationDeSeptembre: 'september-vat-return-annex', FormulaireAvantLaDateLimiteDeLaDeclarationDOctobre: 'form-by-october-vat-return-deadline', FormulaireADate: 'form-by-date' } as const)[v.modalite.tag],
+  }
+}
+
+// Calendar of the taxes on waste (from 1 March 2026)
+
+export type CibsWasteRegime = 'monthly' | 'quarterly' | 'agricultural' | 'simplified' | 'annual'
+
+/**
+ * How the tax on the storage or the thermal treatment of waste that becomes
+ * due on `asOf` is declared and paid (CIBS, from 1 March 2026): paid by
+ * instalments (L433-70, L433-103), whose number, days and amounts a decree
+ * sets (L172-3, D172-2), not held (`instalmentsByRegulation`); declared on
+ * the common return of the taxes on goods and services for the period of
+ * the payer's regime (D161-27) and due on the day of A161-28 for that
+ * period (`periodEnd`, last day of the period; `filingDay` from 15 to 24 for
+ * the monthly or quarterly regime, `exerciceEnd` for the simplified one).
+ */
+export function wasteTaxCalendar(input: { asOf: string; kind: 'storage' | 'thermal'; regime: CibsWasteRegime; periodEnd: string; exerciceEnd?: string; filingDay?: number }): Dated<{
+  paidByInstalments: boolean
+  instalmentsByRegulation: boolean
+  period: 'calendar_month' | 'calendar_quarter' | 'calendar_year' | 'exercice'
+  dueOn: string | null
+}> {
+  const { asOf } = input
+  const d = day(asOf)
+  const m = input.kind === 'storage' ? L70 : L103
+  const { texte } = m.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const pay = m.paiement({ dateAppreciationIn: d })
+  const G = FilingPeriod.Regime
+  const p = FilingPeriod.periodeDeclarative({ dateAppreciationIn: d, regimeIn: { monthly: G.Mensuel, quarterly: G.Trimestriel, agricultural: G.Agricole, simplified: G.Simplifie, annual: G.Annuel }[input.regime](unit), periodePropreIn: false })
+  const pTag = FilingPeriod.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  if (p.periode.tag !== 'Present' || p.periode.value.tag === 'PeriodePropre') return { applicable: false, asOf }
+  const period = ({ MoisCivil: 'calendar_month', TrimestreCivil: 'calendar_quarter', AnneeCivile: 'calendar_year', ExerciceComptable: 'exercice' } as const)[p.periode.value.tag]
+  const kind: FilingPeriodKind = period === 'exercice' ? 'other' : period
+  const due = vatReturnDueDate({ asOf, regime: input.regime === 'monthly' || input.regime === 'quarterly' ? 'monthly_or_quarterly' : input.regime, period: kind, periodEnd: input.periodEnd, exerciceEnd: input.exerciceEnd, filingDay: input.filingDay })
+  const label = input.kind === 'storage' ? 'CIBS, art. L433-70' : 'CIBS, art. L433-103'
+  const sources = [source(label, texte.tag), art('CIBS, art. L172-3', 'LEGIARTI000051214399'), art('CIBS, art. D161-27', 'LEGIARTI000049803714')]
+  if (due.applicable) sources.push(...due.sources)
+  return {
+    applicable: true, asOf, version: [texte.tag, pTag, due.applicable ? due.version : ''].filter(Boolean).join(' '), sources,
+    paidByInstalments: pay.parAcomptes, instalmentsByRegulation: pay.parAcomptes, period, dueOn: due.applicable ? due.dueDate : null,
+  }
 }
