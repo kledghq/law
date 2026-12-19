@@ -604,6 +604,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -631,8 +632,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "CO-PAYMENT-DELAYS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "CO-PAYMENT-DELAYS"
     ],
     "missing": [],
     "out-of-scope": [
@@ -1032,6 +1032,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -1059,8 +1060,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "CO-PAYMENT-DELAYS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "CO-PAYMENT-DELAYS"
     ],
     "missing": [],
     "out-of-scope": [
@@ -1463,6 +1463,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -1492,8 +1493,7 @@
     "partial": [
      "CO-PAYMENT-DELAYS",
      "PAY-TNS-DIRECTOR",
-     "PAY-TNS-DIVIDENDS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "PAY-TNS-DIVIDENDS"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -1896,6 +1896,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -1925,8 +1926,7 @@
     "partial": [
      "CO-PAYMENT-DELAYS",
      "PAY-TNS-DIRECTOR",
-     "PAY-TNS-DIVIDENDS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "PAY-TNS-DIVIDENDS"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -2294,6 +2294,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -2325,8 +2326,7 @@
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
-     "IR-MICRO-CEILING",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "IR-MICRO-CEILING"
     ],
     "missing": [
      "IR-2031",
@@ -2735,6 +2735,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -2763,8 +2764,7 @@
     ],
     "partial": [
      "CO-SA-GOVERNANCE",
-     "CO-PAYMENT-DELAYS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "CO-PAYMENT-DELAYS"
     ],
     "missing": [
      "CO-SA-FIVE-YEARS"
@@ -3168,6 +3168,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -3197,8 +3198,7 @@
     "partial": [
      "CO-PAYMENT-DELAYS",
      "PAY-TNS-DIRECTOR",
-     "PAY-TNS-DIVIDENDS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "PAY-TNS-DIVIDENDS"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -3602,6 +3602,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -3629,8 +3630,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "CO-PAYMENT-DELAYS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "CO-PAYMENT-DELAYS"
     ],
     "missing": [],
     "out-of-scope": [
@@ -3988,6 +3988,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -4015,8 +4016,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "IR-CFE-SCI",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "IR-CFE-SCI"
     ],
     "missing": [
      "IR-PARTNERS",
@@ -4411,6 +4411,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -4437,9 +4438,7 @@
      "VAT-REVERSE-CHARGE-DOMESTIC",
      "VAT-EU-REFUND"
     ],
-    "partial": [
-     "PAY-COLLECTIVE-AGREEMENT"
-    ],
+    "partial": [],
     "missing": [
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
@@ -4795,6 +4794,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -4824,8 +4824,7 @@
     "partial": [
      "CO-PAYMENT-DELAYS",
      "IR-BNC-BOOKS",
-     "IR-FEC-BNC",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "IR-FEC-BNC"
     ],
     "missing": [
      "IR-2031",
@@ -5188,6 +5187,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -5217,8 +5217,7 @@
     "partial": [
      "CO-PAYMENT-DELAYS",
      "IR-BNC-BOOKS",
-     "IR-FEC-BNC",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "IR-FEC-BNC"
     ],
     "missing": [
      "IR-2031",
@@ -5627,6 +5626,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -5654,8 +5654,7 @@
      "VAT-EU-REFUND"
     ],
     "partial": [
-     "CO-PAYMENT-DELAYS",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "CO-PAYMENT-DELAYS"
     ],
     "missing": [
      "CO-APPROVAL-SCA",
@@ -6012,6 +6011,7 @@
      "PAY-PAID-LEAVE-FUND",
      "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-COLLECTIVE-AGREEMENT",
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
@@ -6043,8 +6043,7 @@
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
      "IR-MICRO-CEILING",
-     "IR-EI-DENOMINATION",
-     "PAY-COLLECTIVE-AGREEMENT"
+     "IR-EI-DENOMINATION"
     ],
     "missing": [
      "IR-2031",
