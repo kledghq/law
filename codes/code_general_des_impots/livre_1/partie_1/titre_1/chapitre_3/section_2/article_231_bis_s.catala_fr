@@ -1,0 +1,89 @@
+> Module Cgi_231_bis_s
+
+## Code général des impôts, article 231 bis S
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération donne la part exonérée
+de taxe sur les salaires d'une rémunération de la nature que vise l'article,
+l'avantage d'une augmentation de capital réservée aux adhérents d'un plan
+d'épargne d'entreprise (écart entre le prix de souscription et la moyenne
+des cours ou le prix de cession, ou attribution gratuite d'actions, article
+L. 3332-22 du code du travail) : exonération totale. La nature de la somme
+est une qualification laissée à l'appelant : le champ reçoit une somme de
+cette nature et rend sa part exonérée, toute la somme.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231biss_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  # Somme de la nature visée par l'article.
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Cgi231biss_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018619606
+
+Conformément aux dispositions de l'article L. 3332-22 du code du travail,
+lorsqu'une société procède à une augmentation de capital réservée aux
+adhérents d'un plan d'épargne d'entreprise, l'avantage constitué par l'écart
+entre le prix de souscription et la moyenne des cours, entre le prix de
+souscription et le prix de cession ou par l'attribution gratuite d'actions est
+exonéré de taxe sur les salaires.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition part_exonérée sous condition texte sous forme Cgi231biss_2008_05_01
+  conséquence égal à rémunération
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat r contenu Exonération
+
+champ d'application TestExonération:
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2008-05-01|
+    -- rémunération: 30 000 000 €
+  }
+  assertion r.part_exonérée = 30 000 000 €
+```

@@ -1,0 +1,119 @@
+> Module Cgi_231_bis_p
+
+## Code général des impôts, article 231 bis P
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération dit si les
+rémunérations versées par un particulier employeur sont exonérées de taxe
+sur les salaires : pour un seul salarié à domicile (dans les conditions de
+l'article 199 sexdecies) ou un seul assistant maternel (alinéa 1), ou pour
+plusieurs salariés à domicile quand l'employeur ou une personne de son foyer
+doit recourir à l'assistance d'une tierce personne pour les actes ordinaires
+de la vie (alinéa 2). Ces qualités sont des entrées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231bisp_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  entrée rémunération contenu argent
+  # Salariés à domicile ou assistants maternels employés par le particulier.
+  entrée nombre_de_salariés contenu entier
+  entrée assistance_tierce_personne contenu booléen
+  interne texte contenu Texte
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Cgi231bisp_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018619609
+
+Les rémunérations versées par un particulier pour l'emploi d'un seul salarié à
+domicile dans les conditions prévues à l'article 199 sexdecies ou d'un seul
+assistant maternel régi par les articles L. 421-1 et suivants et L. 423-1 et
+suivants du code de l'action sociale et des familles sont exonérées de taxe
+sur les salaires.
+
+La même exonération s'applique pour l'emploi de plusieurs salariés à domicile
+dont la présence au domicile de l'employeur est nécessitée par l'obligation
+pour ce dernier ou toute autre personne présente à son foyer de recourir à
+l'assistance d'une tierce personne pour accomplir les actes ordinaires de la
+vie.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Alinéa 1 : un seul salarié ; alinéa 2 : plusieurs, avec l'assistance
+  # d'une tierce personne.
+  définition part_exonérée sous condition texte sous forme Cgi231bisp_2008_05_01
+  conséquence égal à
+    si nombre_de_salariés = 1
+       ou (nombre_de_salariés > 1 et assistance_tierce_personne)
+    alors rémunération
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParticulier:
+  résultat un contenu Exonération
+  résultat deux contenu Exonération
+  résultat deux_assistance contenu Exonération
+
+champ d'application TestParticulier:
+  définition un égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 30 000 000 €
+    -- nombre_de_salariés: 1
+    -- assistance_tierce_personne: faux
+  }
+  définition deux égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 2 000 €
+    -- nombre_de_salariés: 2
+    -- assistance_tierce_personne: faux
+  }
+  définition deux_assistance égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 2 000 €
+    -- nombre_de_salariés: 2
+    -- assistance_tierce_personne: vrai
+  }
+  assertion un.part_exonérée = 30 000 000 €
+  assertion deux.part_exonérée = 0 €
+  assertion deux_assistance.part_exonérée = 2 000 €
+```

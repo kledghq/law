@@ -1,0 +1,128 @@
+> Module Cgi_231_bis_i
+
+## Code général des impôts, article 231 bis I
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération donne la part
+exonérée de taxe sur les salaires de la rémunération d'un apprenti : toute
+la rémunération chez l'employeur qui emploie au plus dix salariés (1) ;
+ailleurs, la partie égale à 11 % du salaire minimum de croissance (3).
+
+Lectures retenues : l'effectif est une entrée (décimal, compté par
+l'appelant) ; le SMIC donné en entrée est celui de la période que couvre la
+rémunération (le SMIC mensuel pour un salaire mensuel), et la partie
+exonérée ne dépasse pas la rémunération. Le renvoi du 3 à l'ancien article
+L. 118-5 du code du travail ne change pas le calcul.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231bisi_1997_04_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  entrée rémunération contenu argent
+  entrée effectif contenu décimal
+  # SMIC de la période que couvre la rémunération.
+  entrée smic contenu argent
+  interne texte contenu Texte
+  résultat petite_entreprise contenu booléen
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1997-04-11|
+  conséquence égal à Cgi231bisi_1997_04_11
+```
+
+### Version à compter du 1997-04-11 | LEGIARTI000006303786
+
+1. Les rémunérations versées aux apprentis par les entreprises qui emploient
+au plus dix salariés sont exonérées de la taxe sur les salaires.
+
+2. (Abrogé pour les salaires versés à compter du 1er janvier 1996).
+
+3. Pour les entreprises autres que celles mentionnées au 1, ainsi qu'il est
+dit au premier alinéa de l'article L. 118-5 du code du travail, la partie du
+salaire versé aux apprentis égale à 11 % du salaire minimum de croissance
+n'est pas soumise à la taxe sur les salaires.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1 : « entreprises qui emploient au plus dix salariés ».
+  définition petite_entreprise égal à effectif <= 10,0
+  définition part_exonérée sous condition texte sous forme Cgi231bisi_1997_04_11
+  conséquence égal à
+    si petite_entreprise alors rémunération
+    # 3 : la partie égale à 11 % du SMIC.
+    sinon Argent.min de rémunération, (smic * 11 %)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1997-04-10| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPetiteEntreprise:
+  résultat r contenu Exonération
+
+champ d'application TestPetiteEntreprise:
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 30 000 000 €
+    -- effectif: 10,0
+    -- smic: 1 823,03 €
+  }
+  assertion r.petite_entreprise
+  assertion r.part_exonérée = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestAutreEntreprise:
+  résultat r contenu Exonération
+  résultat faible contenu Exonération
+
+champ d'application TestAutreEntreprise:
+  # 11 % de 1 823,03 € : 200,53 €.
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 1 000 €
+    -- effectif: 10,01
+    -- smic: 1 823,03 €
+  }
+  définition faible égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-19|
+    -- rémunération: 150 €
+    -- effectif: 11,0
+    -- smic: 1 823,03 €
+  }
+  assertion non r.petite_entreprise
+  assertion r.part_exonérée = 200,53 €
+  assertion faible.part_exonérée = 150 €
+```

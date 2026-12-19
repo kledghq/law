@@ -1,0 +1,83 @@
+> Module Cgi_231_bis_r
+
+## Code général des impôts, article 231 bis R
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Le champ Exonération donne la part exonérée
+de taxe sur les salaires d'une rémunération de la nature que vise l'article,
+les rémunérations des enseignants des centres de formation d'apprentis :
+exonération totale. La nature de la somme est une qualification laissée à
+l'appelant : le champ reçoit une somme de cette nature et rend sa part
+exonérée, toute la somme.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231bisr_2006_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  # Somme de la nature visée par l'article.
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat part_exonérée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Cgi231bisr_2006_01_01
+```
+
+### Version à compter du 2006-01-01 | LEGIARTI000006303803
+
+Les rémunérations versées aux enseignants des centres de formation d'apprentis
+sont exonérées de la taxe sur les salaires.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition part_exonérée sous condition texte sous forme Cgi231bisr_2006_01_01
+  conséquence égal à rémunération
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat r contenu Exonération
+
+champ d'application TestExonération:
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2006-01-01|
+    -- rémunération: 30 000 000 €
+  }
+  assertion r.part_exonérée = 30 000 000 €
+```
