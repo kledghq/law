@@ -261,3 +261,5 @@ repository.
 | 244 | Law package: a rupture conventionnelle under 8 months of seniority gets no floor, because the dismissal seniority condition is applied to it. | `src/api/paie.ts (law package)` | C. trav. art. L1237-13 | medium | open |
 | 245 | A taxe sur les salaires row typed without a linked employee is added to the payslip bases; Kledg warns of a double count but does not prevent it. | `lib/payroll-tax/load-payroll-tax.service.ts` | CGI art. 231 | low | open |
 | 246 | Cash pay above 1 500 € is checked against the whole net pay, not per payment. | `lib/payroll/salary-payment.ts` | C. trav. art. D3241-1 | low | open |
+| 247 | Law package: from 2027-01-01 LPF L66 3° reads taxes sur les biens et services (ordonnance 2025-1247), which may cover the CIBS vehicle taxes, but officialAssessment answers no-rule for vehicle-taxes. | `src/api/retards.ts (law package)` | LPF art. L66 | low | open |
+| 248 | The 1447 employee count is the headcount at 31 December, not the count of the 1447-C notice (people employed during the year, prorated). | `lib/local-taxes/cfe-declaration.service.tsx` | CGI art. 1477; notice 1447-C | low | open |

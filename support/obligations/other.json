@@ -908,14 +908,11 @@
       "frequency": "each return filed late, as soon as the delay is known",
       "penalty": "10 % of the duties, 40 % when not filed within 30 days of a mise en demeure, 80 % for a hidden activity (CGI art. 1728); interest of 0,20 % a month (CGI art. 1727); taxation d'office after the notice, at once for VAT (LPF art. L66 to L68); 150 € for other documents (CGI art. 1729 B)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/late-obligations/assess.ts",
-          "lib/late-obligations/law.ts",
-          "components/features/late-obligations/late-obligations-view.tsx",
-          "lib/mcp/late-obligation-tools.ts"
+          "lib/late-obligations/assess.ts"
         ],
-        "note": "lib/late-obligations/assess.ts: lateFilingSurcharge in riskLinesAt, procedureOf and actionsOf, officialAssessment in procedureOf; the page Obligations en retard, the MCP tool list_late_obligations and the regularisation letters show the surcharge, its stage and the day the next stage starts. Not computed (shown as such): taxation d'office for the CVAE, CFE, withholding and vehicle-tax returns, which L66 does not name."
+        "note": "lib/late-obligations/assess.ts: officialAssessment in procedureOf, and for the CVAE, CFE, withholding and vehicle-tax returns that LPF L66 does not name, a Pas de taxation d'office step explaining L73, L74 and the contradictory procedure of L55 until reassessmentLimit, with the CGI 1728 surcharge; page Obligations en retard, MCP list_late_obligations, regularisation letters."
       },
       "law": [
         "lateFilingSurcharge",
@@ -990,11 +987,13 @@
       "frequency": "each error found, before the end of the reassessment limit (usually 31 December of the third year)",
       "penalty": "interest of 0,20 % a month (CGI art. 1727), 40 % or 80 % surcharge for a deliberate failure, an abuse of law or fraud (CGI art. 1729); tax fraud above the thresholds of CGI art. 1741",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/late-obligations/corrective-return.ts",
+          "lib/late-obligations/corrective-returns.service.ts",
           "lib/late-obligations/law.ts"
         ],
-        "note": "lib/late-obligations/law.ts wraps claimDeadline (with the LPF R*196-2 deadline of local direct taxes), inaccuracySurcharge, rightToError, reassessmentLimit and taxFraudOffence, shown in the actions of each late case. Kledg has no corrective-return flow: the action shows the rates, the right to error and the deadline."
+        "note": "lib/late-obligations/corrective-return.ts assesses a correction of a filed return (VAT, IS, DAS2, 2777, CFE 1447) with lateInterest (50 % off for a spontaneous return, CGI 1727 V), inaccuracySurcharge, rightToError, lateDocumentFine, reassessmentLimit and claimDeadline through lib/late-obligations/law.ts; lib/late-obligations/corrective-returns.service.ts detects entries validated after the filing day and recomputes the return; the Déclarations rectificatives section of the Obligations en retard page drafts the corrective return (never filed), MCP list_corrective_returns and prepare_corrective_return (migration 20270402090000)."
       },
       "law": [
         "lateInterest",
