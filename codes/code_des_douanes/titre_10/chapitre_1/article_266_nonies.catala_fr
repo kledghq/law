@@ -1,5 +1,7 @@
 > Module Douanes_266_nonies
 
+> Usage de Douanes_266_sexies
+
 ## Code des douanes, article 266 nonies
 
 _Titre X : Taxes diverses perçues par la douane ; Chapitre Ier : Taxes intérieures._
@@ -37,6 +39,16 @@ installation non autorisée (A-0 : le plus élevé majoré de 110 € par tonne 
 rédaction de 2019 : ligne A), la majoration du stockage au-delà de
 l'objectif annuel (de 5 à 10 € par tonne par arrêté, 2025), les réfactions
 outre-mer et en Corse, les déchets radioactifs métalliques (A bis).
+
+Le champ ComposantesDeLOpération donne la ou les composantes de l'article
+266 sexies dont relève une opération du tableau : les déchets du A et les
+deux premières lignes du B, « réceptionnés » dans une installation ou
+« transférés » vers une installation d'un autre État, relèvent de la
+réception ou du transfert de déchets ; les substances émises dans
+l'atmosphère, des émissions ; les lubrifiants, les lessives et les matériaux
+d'extraction, de leur composante. Lecture retenue : la liste ne dépend pas de
+la rédaction, seule la présence d'un tarif à la date en dépend (TarifTgap,
+prévu) ; avant et après les rédactions tenues, la liste est vide.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -141,6 +153,12 @@ déclaration champ d'application TarifTgap:
   # 2 : montant minimal annuel par installation de stockage ou de traitement
   # thermique de déchets (0 € quand le texte n'en prévoit pas).
   résultat montant_minimal contenu argent
+
+déclaration champ d'application ComposantesDeLOpération:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  interne texte contenu Texte
+  résultat composantes contenu liste de Douanes_266_sexies.Composante
 ```
 
 ### Texte applicable
@@ -1325,6 +1343,42 @@ champ d'application TarifTgap:
       ou texte sous forme Douanes266nonies_2025_02_16
       ou texte sous forme Douanes266nonies_2025_03_01
     alors 450 € sinon 0 €
+```
+
+```catala
+champ d'application ComposantesDeLOpération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition composantes égal à
+    si texte sous forme AucunTexte alors []
+    sinon si (opération sous forme StockageIso14001
+      ou opération sous forme StockageBiogaz
+      ou opération sous forme StockageBioréacteur
+      ou opération sous forme StockageBiogazBioréacteur
+      ou opération sous forme StockageAutre
+      ou opération sous forme IncinérationIso50001
+      ou opération sous forme IncinérationNox
+      ou opération sous forme IncinérationRendement
+      ou opération sous forme IncinérationIso50001Nox
+      ou opération sous forme IncinérationIso50001Rendement
+      ou opération sous forme IncinérationNoxRendement
+      ou opération sous forme IncinérationIso50001NoxRendement
+      ou opération sous forme IncinérationTriPerformant
+      ou opération sous forme IncinérationAutre
+      ou opération sous forme DangereuxTraitementThermique
+      ou opération sous forme DangereuxStockage)
+    alors [Douanes_266_sexies.Composante.RéceptionDéchets;
+      Douanes_266_sexies.Composante.TransfertDéchets]
+    sinon si opération sous forme Lubrifiants
+    alors [Douanes_266_sexies.Composante.Lubrifiants]
+    sinon si (opération sous forme LessivesMoinsDe5
+      ou opération sous forme LessivesDe5À30
+      ou opération sous forme LessivesPlusDe30)
+    alors [Douanes_266_sexies.Composante.Lessives]
+    sinon si opération sous forme MatériauxExtraction
+    alors [Douanes_266_sexies.Composante.MatériauxExtraction]
+    sinon [Douanes_266_sexies.Composante.Émissions]
 ```
 
 ### Version du 2018-01-01 au 2019-01-01 | LEGIARTI000036426719
@@ -9057,4 +9111,37 @@ champ d'application TestTarifs:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2026-03-31| }).texte
   assertion après sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComposantes:
+  résultat stockage contenu ComposantesDeLOpération
+  résultat mercure contenu ComposantesDeLOpération
+  résultat lessive contenu ComposantesDeLOpération
+  résultat extraction contenu ComposantesDeLOpération
+  résultat lubrifiants contenu ComposantesDeLOpération
+  résultat avant contenu ComposantesDeLOpération
+
+champ d'application TestComposantes:
+  définition stockage égal à résultat de ComposantesDeLOpération avec
+    { -- date_appréciation: |2026-01-31| -- opération: StockageAutre }
+  définition mercure égal à résultat de ComposantesDeLOpération avec
+    { -- date_appréciation: |2018-01-01| -- opération: Mercure }
+  définition lessive égal à résultat de ComposantesDeLOpération avec
+    { -- date_appréciation: |2026-03-30| -- opération: LessivesDe5À30 }
+  définition extraction égal à résultat de ComposantesDeLOpération avec
+    { -- date_appréciation: |2024-06-01| -- opération: MatériauxExtraction }
+  définition lubrifiants égal à résultat de ComposantesDeLOpération avec
+    { -- date_appréciation: |2020-06-01| -- opération: Lubrifiants }
+  définition avant égal à résultat de ComposantesDeLOpération avec
+    { -- date_appréciation: |2017-12-31| -- opération: Mercure }
+  assertion stockage.composantes = [Douanes_266_sexies.Composante.RéceptionDéchets;
+    Douanes_266_sexies.Composante.TransfertDéchets]
+  assertion mercure.composantes = [Douanes_266_sexies.Composante.Émissions]
+  assertion lessive.composantes = [Douanes_266_sexies.Composante.Lessives]
+  assertion extraction.composantes =
+    [Douanes_266_sexies.Composante.MatériauxExtraction]
+  assertion lubrifiants.composantes = [Douanes_266_sexies.Composante.Lubrifiants]
+  assertion nombre de avant.composantes = 0
 ```
