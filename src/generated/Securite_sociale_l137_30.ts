@@ -18,31 +18,53 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 30, 12, 30, 17, ["Code de la sécurité sociale, article L137-30"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 48, 12, 48, 16, ["Code de la sécurité sociale, article L137-30"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 49, 12, 49, 21, ["Code de la sécurité sociale, article L137-30"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 57, 27, 57, 37, ["Texte applicable", "Code de la sécurité sociale, article L137-30"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 62, 22, 62, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-30"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 67, 22, 67, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-30"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 199, 5, 200, 57, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 202, 26, 202, 59, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 202, 31, 202, 36, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 206, 5, 214, 24, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 222, 12, 222, 17, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 226, 5, 227, 52, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 228, 3, 228, 40, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 234, 12, 234, 15, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 235, 12, 235, 16, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 236, 12, 236, 17, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 237, 12, 237, 19, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 240, 25, 241, 79, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 242, 26, 243, 81, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 244, 27, 245, 62, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 246, 29, 247, 80, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 248, 3, 248, 38, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 249, 3, 249, 27, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 250, 3, 250, 46, ["Tests", "Code de la sécurité sociale, article L137-30"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 251, 3, 251, 30, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 38, 12, 38, 17, ["Code de la sécurité sociale, article L137-30"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 86, 12, 86, 16, ["Code de la sécurité sociale, article L137-30"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 87, 12, 87, 21, ["Code de la sécurité sociale, article L137-30"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 91, 12, 91, 17, ["Code de la sécurité sociale, article L137-30"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 92, 12, 92, 21, ["Code de la sécurité sociale, article L137-30"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 100, 27, 100, 37, ["Texte applicable", "Code de la sécurité sociale, article L137-30"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 105, 22, 105, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-30"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 110, 22, 110, 54, ["Texte applicable", "Code de la sécurité sociale, article L137-30"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 242, 5, 243, 57, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 245, 26, 245, 59, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 245, 31, 245, 36, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 249, 5, 257, 24, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 268, 5, 282, 25, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 284, 5, 285, 75, ["Version à compter du 2027-01-01", "Code de la sécurité sociale, article L137-30"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 293, 12, 293, 17, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 297, 5, 298, 52, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 299, 3, 299, 40, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 305, 12, 305, 15, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 306, 12, 306, 16, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 307, 12, 307, 17, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 308, 12, 308, 19, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 311, 25, 312, 79, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 313, 26, 314, 81, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 315, 27, 316, 62, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 317, 29, 318, 80, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 319, 3, 319, 38, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 320, 3, 320, 27, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 321, 3, 321, 46, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 322, 3, 322, 30, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 328, 12, 328, 16, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 329, 12, 329, 16, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 330, 12, 330, 15, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 331, 12, 331, 15, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 332, 12, 332, 14, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 333, 12, 333, 17, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 336, 26, 337, 66, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 338, 3, 338, 80, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 339, 26, 340, 66, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 341, 3, 341, 82, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 342, 25, 343, 65, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 344, 3, 344, 70, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 345, 25, 346, 75, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 347, 3, 347, 30, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 348, 24, 349, 84, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 350, 3, 350, 29, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 351, 27, 352, 66, ["Tests", "Code de la sécurité sociale, article L137-30"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr", 353, 3, 353, 32, ["Tests", "Code de la sécurité sociale, article L137-30"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -72,12 +94,49 @@ export const Forme = {
   AutreForme: (v: R.Unit): Forme => R.inj("AutreForme", v, 6),
 } as const
 
+export type FormeJuridique =
+  | R.Enum<"SA", R.Unit>
+  | R.Enum<"SAS", R.Unit>
+  | R.Enum<"SASU", R.Unit>
+  | R.Enum<"SELAS", R.Unit>
+  | R.Enum<"SARL", R.Unit>
+  | R.Enum<"EURL", R.Unit>
+  | R.Enum<"SELARL", R.Unit>
+  | R.Enum<"SCS", R.Unit>
+  | R.Enum<"SCA", R.Unit>
+  | R.Enum<"SNC", R.Unit>
+  | R.Enum<"GIE", R.Unit>
+  | R.Enum<"SocieteCivile", R.Unit>
+  | R.Enum<"EntrepreneurIndividuel", R.Unit>
+  | R.Enum<"Autre", R.Unit>;
+export const FormeJuridique = {
+  SA: (v: R.Unit): FormeJuridique => R.inj("SA", v, 0),
+  SAS: (v: R.Unit): FormeJuridique => R.inj("SAS", v, 1),
+  SASU: (v: R.Unit): FormeJuridique => R.inj("SASU", v, 2),
+  SELAS: (v: R.Unit): FormeJuridique => R.inj("SELAS", v, 3),
+  SARL: (v: R.Unit): FormeJuridique => R.inj("SARL", v, 4),
+  EURL: (v: R.Unit): FormeJuridique => R.inj("EURL", v, 5),
+  SELARL: (v: R.Unit): FormeJuridique => R.inj("SELARL", v, 6),
+  SCS: (v: R.Unit): FormeJuridique => R.inj("SCS", v, 7),
+  SCA: (v: R.Unit): FormeJuridique => R.inj("SCA", v, 8),
+  SNC: (v: R.Unit): FormeJuridique => R.inj("SNC", v, 9),
+  GIE: (v: R.Unit): FormeJuridique => R.inj("GIE", v, 10),
+  SocieteCivile: (v: R.Unit): FormeJuridique => R.inj("SocieteCivile", v, 11),
+  EntrepreneurIndividuel: (v: R.Unit): FormeJuridique => R.inj("EntrepreneurIndividuel", v, 12),
+  Autre: (v: R.Unit): FormeJuridique => R.inj("Autre", v, 13),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface Redevable {
   readonly vise: boolean;
+  readonly redevable: boolean;
+}
+
+export interface FormeVisee {
+  readonly forme: Forme;
   readonly redevable: boolean;
 }
 
@@ -92,6 +151,15 @@ export interface TestRedevable {
   readonly en2027: Redevable;
 }
 
+export interface TestFormeVisee {
+  readonly sasu: FormeVisee;
+  readonly eurl: FormeVisee;
+  readonly scs: FormeVisee;
+  readonly sci: FormeVisee;
+  readonly ei: FormeVisee;
+  readonly avant: FormeVisee;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -101,13 +169,21 @@ export interface RedevableIn {
   readonly formeIn: Forme;
 }
 
+export interface FormeViseeIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly formeJuridiqueIn: FormeJuridique;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestRedevableIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export interface TestFormeViseeIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -119,13 +195,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Securitesocialel13730_2027_01_01", R.UNIT, 2), loc[5]] as const);
+    texte1__1 = R.present([R.inj("Securitesocialel13730_2027_01_01", R.UNIT, 2), loc[7]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 6, 14)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialel13730_2018_06_14", R.UNIT, 1), loc[4]] as const);
+      texte1 = R.present([R.inj("Securitesocialel13730_2018_06_14", R.UNIT, 1), loc[6]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -135,7 +211,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -169,9 +245,9 @@ export function redevable(redevableIn: RedevableIn): Redevable {
   forme = redevableIn.formeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -186,7 +262,7 @@ export function redevable(redevableIn: RedevableIn): Redevable {
   else if (vise1.tag === "Securitesocialel13730_2027_01_01") {
     vise__1 = false;
   }
-  vise__2 = R.present([(!vise__1), loc[7]] as const);
+  vise__2 = R.present([(!vise__1), loc[9]] as const);
   if (vise__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -215,7 +291,7 @@ export function redevable(redevableIn: RedevableIn): Redevable {
   else if (forme.tag === "AutreForme") {
     redevable1__1 = false;
   }
-  redevable1__2 = R.present([(vise && redevable1__1), loc[9]] as const);
+  redevable1__2 = R.present([(vise && redevable1__1), loc[11]] as const);
   if (redevable1__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -224,6 +300,82 @@ export function redevable(redevableIn: RedevableIn): Redevable {
     redevable1 = arg[0];
   }
   return { vise: vise, redevable: redevable1 };
+}
+
+export function formeVisee(formeViseeIn: FormeViseeIn): FormeVisee {
+  let dateAppreciation!: R.CDate;
+  let formeJuridique!: FormeJuridique;
+  let forme!: Forme;
+  let forme__1!: Forme;
+  let forme__2!: R.Option<readonly [Forme, R.SourcePosition]>;
+  let arg!: any;
+  let redevable1!: boolean;
+  let result!: Redevable;
+  let result1!: Redevable;
+  let redevable1__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = formeViseeIn.dateAppreciationIn;
+  formeJuridique = formeViseeIn.formeJuridiqueIn;
+  if (formeJuridique.tag === "SA") {
+    forme__1 = R.inj("SocieteAnonyme", R.UNIT, 0);
+  }
+  else if (formeJuridique.tag === "SAS") {
+    forme__1 = R.inj("SocieteParActionsSimplifiee", R.UNIT, 1);
+  }
+  else if (formeJuridique.tag === "SASU") {
+    forme__1 = R.inj("SocieteParActionsSimplifiee", R.UNIT, 1);
+  }
+  else if (formeJuridique.tag === "SELAS") {
+    forme__1 = R.inj("SocieteParActionsSimplifiee", R.UNIT, 1);
+  }
+  else if (formeJuridique.tag === "SARL") {
+    forme__1 = R.inj("SocieteAResponsabiliteLimitee", R.UNIT, 2);
+  }
+  else if (formeJuridique.tag === "EURL") {
+    forme__1 = R.inj("SocieteAResponsabiliteLimitee", R.UNIT, 2);
+  }
+  else if (formeJuridique.tag === "SELARL") {
+    forme__1 = R.inj("SocieteAResponsabiliteLimitee", R.UNIT, 2);
+  }
+  else if (formeJuridique.tag === "SCS") {
+    forme__1 = R.inj("SocieteEnCommandite", R.UNIT, 3);
+  }
+  else if (formeJuridique.tag === "SCA") {
+    forme__1 = R.inj("SocieteEnCommandite", R.UNIT, 3);
+  }
+  else if (formeJuridique.tag === "SNC") {
+    forme__1 = R.inj("SocieteEnNomCollectif", R.UNIT, 4);
+  }
+  else if (formeJuridique.tag === "GIE") {
+    forme__1 = R.inj("GroupementDInteretEconomique", R.UNIT, 5);
+  }
+  else if (formeJuridique.tag === "SocieteCivile") {
+    forme__1 = R.inj("AutreForme", R.UNIT, 6);
+  }
+  else if (formeJuridique.tag === "EntrepreneurIndividuel") {
+    forme__1 = R.inj("AutreForme", R.UNIT, 6);
+  }
+  else if (formeJuridique.tag === "Autre") {
+    forme__1 = R.inj("AutreForme", R.UNIT, 6);
+  }
+  forme__2 = R.present([forme__1, loc[12]] as const);
+  if (forme__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (forme__2.tag === "Present") {
+    arg = forme__2.value;
+    forme = arg[0];
+  }
+  result = redevable({ dateAppreciationIn: dateAppreciation, formeIn: forme });
+  result1 = { vise: result.vise, redevable: result.redevable };
+  redevable1__1 = R.present([result1.redevable, loc[13]] as const);
+  if (redevable1__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (redevable1__1.tag === "Present") {
+    arg = redevable1__1.value;
+    redevable1 = arg[0];
+  }
+  return { forme: forme, redevable: redevable1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -235,9 +387,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 6, 13) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[11]] as const);
+  texte__1 = R.present([result1.texte, loc[15]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -254,7 +406,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[16]);
   }
   return { texte: texte };
 }
@@ -279,9 +431,9 @@ export function testRedevable(testRedevableIn: TestRedevableIn): TestRedevable {
   let en2027__1!: R.Option<readonly [Redevable, R.SourcePosition]>;
   result = redevable({ dateAppreciationIn: R.date(2018, 6, 14), formeIn: R.inj("SocieteParActionsSimplifiee", R.UNIT, 1) });
   result1 = { vise: result.vise, redevable: result.redevable };
-  sas__1 = R.present([result1, loc[17]] as const);
+  sas__1 = R.present([result1, loc[21]] as const);
   if (sas__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[17]);
   }
   else if (sas__1.tag === "Present") {
     arg = sas__1.value;
@@ -289,9 +441,9 @@ export function testRedevable(testRedevableIn: TestRedevableIn): TestRedevable {
   }
   result__1 = redevable({ dateAppreciationIn: R.date(2026, 12, 31), formeIn: R.inj("SocieteAResponsabiliteLimitee", R.UNIT, 2) });
   result1__1 = { vise: result__1.vise, redevable: result__1.redevable };
-  sarl__1 = R.present([result1__1, loc[18]] as const);
+  sarl__1 = R.present([result1__1, loc[22]] as const);
   if (sarl__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[18]);
   }
   else if (sarl__1.tag === "Present") {
     arg = sarl__1.value;
@@ -299,9 +451,9 @@ export function testRedevable(testRedevableIn: TestRedevableIn): TestRedevable {
   }
   result__2 = redevable({ dateAppreciationIn: R.date(2024, 1, 1), formeIn: R.inj("AutreForme", R.UNIT, 6) });
   result1__2 = { vise: result__2.vise, redevable: result__2.redevable };
-  autre__1 = R.present([result1__2, loc[19]] as const);
+  autre__1 = R.present([result1__2, loc[23]] as const);
   if (autre__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[19]);
   }
   else if (autre__1.tag === "Present") {
     arg = autre__1.value;
@@ -309,9 +461,9 @@ export function testRedevable(testRedevableIn: TestRedevableIn): TestRedevable {
   }
   result__3 = redevable({ dateAppreciationIn: R.date(2027, 1, 1), formeIn: R.inj("GroupementDInteretEconomique", R.UNIT, 5) });
   result1__3 = { vise: result__3.vise, redevable: result__3.redevable };
-  en2027__1 = R.present([result1__3, loc[20]] as const);
+  en2027__1 = R.present([result1__3, loc[24]] as const);
   if (en2027__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[20]);
   }
   else if (en2027__1.tag === "Present") {
     arg = en2027__1.value;
@@ -319,21 +471,206 @@ export function testRedevable(testRedevableIn: TestRedevableIn): TestRedevable {
   }
   if ((!(sas.vise && sas.redevable))) {
     sas;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[25]);
   }
   if ((!sarl.redevable)) {
     sarl;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(autre.vise && (!autre.redevable)))) {
     autre;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!en2027.redevable)) {
     en2027;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { sas: sas, sarl: sarl, autre: autre, en2027: en2027 };
+}
+
+export function testFormeVisee(testFormeViseeIn: TestFormeViseeIn): TestFormeVisee {
+  let sasu!: FormeVisee;
+  let result!: FormeVisee;
+  let result1!: FormeVisee;
+  let sasu__1!: R.Option<readonly [FormeVisee, R.SourcePosition]>;
+  let arg!: readonly [FormeVisee, R.SourcePosition];
+  let eurl!: FormeVisee;
+  let result__1!: FormeVisee;
+  let result1__1!: FormeVisee;
+  let eurl__1!: R.Option<readonly [FormeVisee, R.SourcePosition]>;
+  let scs!: FormeVisee;
+  let result__2!: FormeVisee;
+  let result1__2!: FormeVisee;
+  let scs__1!: R.Option<readonly [FormeVisee, R.SourcePosition]>;
+  let sci!: FormeVisee;
+  let result__3!: FormeVisee;
+  let result1__3!: FormeVisee;
+  let sci__1!: R.Option<readonly [FormeVisee, R.SourcePosition]>;
+  let ei!: FormeVisee;
+  let result__4!: FormeVisee;
+  let result1__4!: FormeVisee;
+  let ei__1!: R.Option<readonly [FormeVisee, R.SourcePosition]>;
+  let avant!: FormeVisee;
+  let result__5!: FormeVisee;
+  let result1__5!: FormeVisee;
+  let avant__1!: R.Option<readonly [FormeVisee, R.SourcePosition]>;
+  let testFormeVisee__1!: boolean;
+  let testFormeVisee1!: Forme;
+  let testFormeVisee__2!: boolean;
+  let testFormeVisee2!: Forme;
+  let testFormeVisee__3!: boolean;
+  let testFormeVisee3!: Forme;
+  result = formeVisee({ dateAppreciationIn: R.date(2018, 6, 14), formeJuridiqueIn: R.inj("SASU", R.UNIT, 2) });
+  result1 = { forme: result.forme, redevable: result.redevable };
+  sasu__1 = R.present([result1, loc[35]] as const);
+  if (sasu__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (sasu__1.tag === "Present") {
+    arg = sasu__1.value;
+    sasu = arg[0];
+  }
+  result__1 = formeVisee({ dateAppreciationIn: R.date(2018, 6, 14), formeJuridiqueIn: R.inj("EURL", R.UNIT, 5) });
+  result1__1 = { forme: result__1.forme, redevable: result__1.redevable };
+  eurl__1 = R.present([result1__1, loc[37]] as const);
+  if (eurl__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (eurl__1.tag === "Present") {
+    arg = eurl__1.value;
+    eurl = arg[0];
+  }
+  result__2 = formeVisee({ dateAppreciationIn: R.date(2018, 6, 14), formeJuridiqueIn: R.inj("SCS", R.UNIT, 7) });
+  result1__2 = { forme: result__2.forme, redevable: result__2.redevable };
+  scs__1 = R.present([result1__2, loc[39]] as const);
+  if (scs__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (scs__1.tag === "Present") {
+    arg = scs__1.value;
+    scs = arg[0];
+  }
+  result__3 = formeVisee({ dateAppreciationIn: R.date(2018, 6, 14), formeJuridiqueIn: R.inj("SocieteCivile", R.UNIT, 11) });
+  result1__3 = { forme: result__3.forme, redevable: result__3.redevable };
+  sci__1 = R.present([result1__3, loc[41]] as const);
+  if (sci__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (sci__1.tag === "Present") {
+    arg = sci__1.value;
+    sci = arg[0];
+  }
+  result__4 = formeVisee({ dateAppreciationIn: R.date(2018, 6, 14), formeJuridiqueIn: R.inj("EntrepreneurIndividuel", R.UNIT, 12) });
+  result1__4 = { forme: result__4.forme, redevable: result__4.redevable };
+  ei__1 = R.present([result1__4, loc[43]] as const);
+  if (ei__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (ei__1.tag === "Present") {
+    arg = ei__1.value;
+    ei = arg[0];
+  }
+  result__5 = formeVisee({ dateAppreciationIn: R.date(2018, 6, 13), formeJuridiqueIn: R.inj("SASU", R.UNIT, 2) });
+  result1__5 = { forme: result__5.forme, redevable: result__5.redevable };
+  avant__1 = R.present([result1__5, loc[45]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  testFormeVisee1 = sasu.forme;
+  if (testFormeVisee1.tag === "SocieteAnonyme") {
+    testFormeVisee__1 = false;
+  }
+  else if (testFormeVisee1.tag === "SocieteParActionsSimplifiee") {
+    testFormeVisee__1 = sasu.redevable;
+  }
+  else if (testFormeVisee1.tag === "SocieteAResponsabiliteLimitee") {
+    testFormeVisee__1 = false;
+  }
+  else if (testFormeVisee1.tag === "SocieteEnCommandite") {
+    testFormeVisee__1 = false;
+  }
+  else if (testFormeVisee1.tag === "SocieteEnNomCollectif") {
+    testFormeVisee__1 = false;
+  }
+  else if (testFormeVisee1.tag === "GroupementDInteretEconomique") {
+    testFormeVisee__1 = false;
+  }
+  else if (testFormeVisee1.tag === "AutreForme") {
+    testFormeVisee__1 = false;
+  }
+  if ((!testFormeVisee__1)) {
+    sasu;
+    R.error("AssertionFailed", loc[36]);
+  }
+  testFormeVisee2 = eurl.forme;
+  if (testFormeVisee2.tag === "SocieteAnonyme") {
+    testFormeVisee__2 = false;
+  }
+  else if (testFormeVisee2.tag === "SocieteParActionsSimplifiee") {
+    testFormeVisee__2 = false;
+  }
+  else if (testFormeVisee2.tag === "SocieteAResponsabiliteLimitee") {
+    testFormeVisee__2 = eurl.redevable;
+  }
+  else if (testFormeVisee2.tag === "SocieteEnCommandite") {
+    testFormeVisee__2 = false;
+  }
+  else if (testFormeVisee2.tag === "SocieteEnNomCollectif") {
+    testFormeVisee__2 = false;
+  }
+  else if (testFormeVisee2.tag === "GroupementDInteretEconomique") {
+    testFormeVisee__2 = false;
+  }
+  else if (testFormeVisee2.tag === "AutreForme") {
+    testFormeVisee__2 = false;
+  }
+  if ((!testFormeVisee__2)) {
+    eurl;
+    R.error("AssertionFailed", loc[38]);
+  }
+  testFormeVisee3 = scs.forme;
+  if (testFormeVisee3.tag === "SocieteAnonyme") {
+    testFormeVisee__3 = false;
+  }
+  else if (testFormeVisee3.tag === "SocieteParActionsSimplifiee") {
+    testFormeVisee__3 = false;
+  }
+  else if (testFormeVisee3.tag === "SocieteAResponsabiliteLimitee") {
+    testFormeVisee__3 = false;
+  }
+  else if (testFormeVisee3.tag === "SocieteEnCommandite") {
+    testFormeVisee__3 = scs.redevable;
+  }
+  else if (testFormeVisee3.tag === "SocieteEnNomCollectif") {
+    testFormeVisee__3 = false;
+  }
+  else if (testFormeVisee3.tag === "GroupementDInteretEconomique") {
+    testFormeVisee__3 = false;
+  }
+  else if (testFormeVisee3.tag === "AutreForme") {
+    testFormeVisee__3 = false;
+  }
+  if ((!testFormeVisee__3)) {
+    scs;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!(!sci.redevable))) {
+    sci;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(!ei.redevable))) {
+    ei;
+    R.error("AssertionFailed", loc[44]);
+  }
+  if ((!(!avant.redevable))) {
+    avant;
+    R.error("AssertionFailed", loc[46]);
+  }
+  return { sasu: sasu, eurl: eurl, scs: scs, sci: sci, ei: ei, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -342,9 +679,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[10], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[14], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[10], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -387,6 +724,61 @@ export const __tests: Record<string, () => unknown> = {
     }
     testRedevableTest = testRedevable1;
     return testRedevableTest;
+  },
+  "TestFormeVisée": () => {
+    let testFormeVisee1!: TestFormeVisee;
+    let testFormeViseeTest!: TestFormeVisee;
+    testFormeVisee1 = testFormeVisee({  });
+    if ((!R.eq(loc[3], testFormeVisee1.sasu.forme, R.inj("SocieteParActionsSimplifiee", R.UNIT, 1)))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormeVisee1.sasu.redevable === true))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormeVisee1.eurl.forme, R.inj("SocieteAResponsabiliteLimitee", R.UNIT, 2)))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormeVisee1.eurl.redevable === true))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormeVisee1.scs.forme, R.inj("SocieteEnCommandite", R.UNIT, 3)))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormeVisee1.scs.redevable === true))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormeVisee1.sci.forme, R.inj("AutreForme", R.UNIT, 6)))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormeVisee1.sci.redevable === false))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormeVisee1.ei.forme, R.inj("AutreForme", R.UNIT, 6)))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormeVisee1.ei.redevable === false))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormeVisee1.avant.forme, R.inj("SocieteParActionsSimplifiee", R.UNIT, 1)))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormeVisee1.avant.redevable === false))) {
+      testFormeVisee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    testFormeViseeTest = testFormeVisee1;
+    return testFormeViseeTest;
   },
 }
 
