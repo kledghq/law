@@ -1,0 +1,121 @@
+> Module Cibs_l211_108
+
+> Usage de Cibs_l211_107
+
+## Code des impositions sur les biens et services, article L211-108
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 5 : Dispositifs particuliers ; Sous-section 1 : Règles particulières d'assujettissement ; Paragraphe 3 : Transmission d'une activité économique autonome_
+
+**Transmission d'une activité économique autonome : pas de livraison ni de
+prestation.** Le champ TransmissionActivité dit que les livraisons de biens
+et prestations de services effectuées dans le cadre de la transmission d'une
+activité économique autonome (article L. 211-107, module Cibs_l211_107) sont
+réputées ne pas être intervenues, et que le bénéficiaire est réputé avoir
+acquis les biens et services transmis, supporté et déduit la taxe aux
+conditions et dates de l'auteur du transfert : il en reprend les
+régularisations. Une rédaction, en vigueur à compter du 1er janvier 2027 ;
+jusque-là, l'article 257 bis du code général des impôts (module
+Cgi_257_bis). Avant 2027, pas de règle.
+
+Lecture retenue : à la différence de l'article 257 bis, le texte ne
+subordonne pas la règle à une transmission entre redevables.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl211108_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TransmissionActivité:
+  # Jour de la transmission.
+  entrée date_appréciation contenu date
+  entrée poursuite_activité contenu booléen
+  entrée ensemble_suffisant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat opérations_réputées_non_intervenues contenu booléen
+  résultat bénéficiaire_continue_l_auteur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl211108_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526653
+
+Les livraisons de biens et prestations de services effectuées dans le cadre de
+la transmission d'une activité économique autonome sont réputées ne pas être
+intervenues.
+
+Le bénéficiaire de la transmission est réputé avoir acquis les biens et
+services transmis aux conditions et dates auxquelles l'auteur du transfert les
+a lui-même acquis. Il est réputé avoir supporté et déduit la taxe grevant ces
+biens et services dans les conditions où l'auteur du transfert l'a
+effectivement supportée et déduite.
+
+```catala
+champ d'application TransmissionActivité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition opérations_réputées_non_intervenues égal à
+    applicable et
+    (résultat de Cibs_l211_107.ActivitéAutonome avec {
+      -- date_appréciation: date_appréciation
+      -- poursuite_activité: poursuite_activité
+      -- ensemble_suffisant: ensemble_suffisant }).transmission
+  # « réputé avoir acquis les biens et services transmis aux conditions et
+  # dates auxquelles l'auteur du transfert les a lui-même acquis ».
+  définition bénéficiaire_continue_l_auteur égal à
+    opérations_réputées_non_intervenues
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmission:
+  résultat fonds contenu TransmissionActivité
+  résultat biens_isolés contenu TransmissionActivité
+  résultat veille contenu TransmissionActivité
+
+champ d'application TestTransmission:
+  définition fonds égal à résultat de TransmissionActivité avec {
+    -- date_appréciation: |2027-01-01| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai }
+  définition biens_isolés égal à résultat de TransmissionActivité avec {
+    -- date_appréciation: |2027-06-30| -- poursuite_activité: faux
+    -- ensemble_suffisant: vrai }
+  définition veille égal à résultat de TransmissionActivité avec {
+    -- date_appréciation: |2026-12-31| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai }
+  assertion fonds.opérations_réputées_non_intervenues
+  assertion fonds.bénéficiaire_continue_l_auteur
+  assertion non biens_isolés.opérations_réputées_non_intervenues
+  assertion non veille.applicable
+```

@@ -1,0 +1,243 @@
+> Module Cgi_635
+
+## Code général des impôts, article 635
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; I : Des formalités ; A : Champ d'application respectif de la formalité de l'enregistrement et de la formalité fusionnée - Délais ; 1 : Actes et mutations soumis à la formalité de l'enregistrement ; a : Actes publics et sous seings privés_
+
+**Actes à enregistrer dans le délai d'un mois.** Le champ Enregistrement dit
+si un acte doit être enregistré (1 et 2) et le dernier jour du délai d'un
+mois à compter de sa date. Pour une société : l'acte de transformation, celui
+d'augmentation de capital autre qu'en numéraire ou par incorporation de
+bénéfices, de réserves ou de provisions (1, 5°), l'acte de cession de fonds
+de commerce, de clientèle ou de droit au bail (2, 5°), de cession d'actions
+ou de parts sociales (2, 7°) ou de participations dans une personne morale à
+prépondérance immobilière (2, 7° bis). Une rédaction, en vigueur depuis le
+1er janvier 2021. Avant, pas de règle.
+
+Lectures retenues. L'appelant dit de quel acte il s'agit ; un acte que
+l'article n'énumère pas (acte de formation, de dissolution, de réduction de
+capital, de fusion, augmentation en numéraire) n'est pas à enregistrer dans
+le délai, ce que dit le résultat. Le délai se compte de quantième en
+quantième, le jour de l'acte non compté ; parti du dernier jour d'un mois, il
+expire le dernier jour du mois suivant ; à défaut de quantième identique, le
+dernier jour du mois (BOI-ENR-DG-40-10-40, n° 30 et 40). Non écrits : les
+réserves des articles 637 et 647, la prorogation au premier jour ouvrable
+(article 648), les actes sans écrit (articles 638, 638 A et 639, modules à
+part).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi635_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération ModeAugmentation:
+  -- Numéraire
+  # Incorporation de bénéfices, de réserves ou de provisions.
+  -- Incorporation
+  # Augmentation nette d'une société à capital variable constatée à la
+  # clôture d'un exercice.
+  -- CapitalVariable
+  # Toute autre augmentation, par apport en nature notamment.
+  -- AutreAugmentation
+
+déclaration énumération Acte:
+  # 1, 1° : acte de notaire (hors article 636).
+  -- ActeNotarié
+  # 1, 3° : transmission de propriété ou d'usufruit d'immeubles.
+  -- TransmissionImmeuble
+  # 1, 4° : mutation de jouissance à vie ou à durée illimitée d'immeubles,
+  # de fonds de commerce ou de clientèles.
+  -- JouissanceIllimitée
+  # 1, 5° : transformation d'une société.
+  -- Transformation
+  # 1, 5° : augmentation du capital d'une société.
+  -- AugmentationDeCapital contenu ModeAugmentation
+  # 1, 7° : partage de biens.
+  -- Partage
+  # 1, 8° : contrat de fiducie.
+  -- Fiducie
+  # 2, 5° : transmission de propriété ou d'usufruit de fonds de commerce, de
+  # clientèles ou d'offices, cession de droit à un bail ou du bénéfice d'une
+  # promesse de bail.
+  -- FondsDeCommerce
+  # 2, 7° : cession d'actions, de parts de fondateurs ou de parts
+  # bénéficiaires, ou de parts sociales.
+  -- CessionDeDroitsSociaux
+  # 2, 7° bis : cession de participations dans une personne morale à
+  # prépondérance immobilière.
+  -- CessionPrépondéranceImmobilière
+  # 2, 10° : cession et rachat taxables de parts de fonds de placement
+  # immobilier.
+  -- FondsPlacementImmobilier
+  # Un acte que l'article n'énumère pas.
+  -- AutreActe
+
+déclaration champ d'application Enregistrement:
+  # Date de l'acte.
+  entrée date_appréciation contenu date
+  entrée acte contenu Acte
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat obligatoire contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi635_2021_01_01
+```
+
+### Version à compter du 2021-01-01 | LEGIARTI000042911346
+
+Doivent être enregistrés dans le délai d'un mois à compter de leur date :
+
+1. Sous réserve des dispositions des articles 637 et 647 :
+
+1° Les actes des notaires à l'exception de ceux visés à l'article 636 ;
+
+2° (Abrogé) ;
+
+3° Les actes portant transmission de propriété ou d'usufruit de biens
+immeubles ;
+
+4° Les actes portant mutation de jouissance à vie ou à durée illimitée de
+biens immeubles de fonds de commerce ou de clientèles ;
+
+5° Les actes constatant la transformation d'une société et ceux constatant
+l'augmentation de son capital, à l'exception des augmentations de capital en
+numéraire et par incorporation de bénéfices, de réserves ou de provisions et
+des augmentations nettes de capital de société à capital variable constatées à
+la clôture d'un exercice ;
+
+6° (Abrogé) ;
+
+7° Les actes constatant un partage de biens à quelque titre que ce soit ;
+
+8° Les actes constatant la formation, la modification ou l'extinction d'un
+contrat de fiducie, et le transfert de biens ou droits supplémentaires au
+fiduciaire dans les conditions prévues par l'article 2019 du code civil ;
+
+9° La transaction prévoyant, en contrepartie du versement d'une somme d'argent
+ou de l'octroi d'un avantage en nature, le désistement du recours pour excès
+de pouvoir formé contre un permis de construire, de démolir ou d'aménager.
+
+2. 1° Les décisions des juridictions de l'ordre judiciaire lorsqu'elles
+donnent ouverture à un droit proportionnel ou progressif ;
+
+2° (Abrogé) ;
+
+3° (Abrogé) ;
+
+4° (Abrogé) ;
+
+5° Les actes portant transmission de propriété ou d'usufruit de fonds de
+commerce, de clientèles ou d'offices, ou cession de droit à un bail ou du
+bénéfice d'une promesse de bail portant sur tout ou partie d'un immeuble ;
+
+6° (Abrogé) ;
+
+7° Les actes portant cession d'actions, de parts de fondateurs ou de parts
+bénéficiaires ou cession de parts sociales dans les sociétés dont le capital
+n'est pas divisé en actions ;
+
+7° bis Les actes portant cession de participations dans des personnes morales
+à prépondérance immobilière au sens du troisième alinéa du 2° du I de
+l'article 726, y compris lorsque ces cessions sont réalisées à l'étranger et
+quelle que soit la nationalité des parties ;
+
+8° et 9° (Abrogés) ;
+
+10° Les actes portant cession et rachat taxables de parts de fonds de
+placement immobilier.
+
+```catala
+champ d'application Enregistrement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1, 5° : « à l'exception des augmentations de capital en numéraire et par
+  # incorporation de bénéfices, de réserves ou de provisions et des
+  # augmentations nettes de capital de société à capital variable constatées
+  # à la clôture d'un exercice ».
+  définition obligatoire égal à
+    applicable et
+    (selon acte sous forme
+     -- AugmentationDeCapital contenu m: m sous forme AutreAugmentation
+     -- AutreActe: faux
+     -- n'importe quel: vrai)
+  # « dans le délai d'un mois à compter de leur date ».
+  définition date_limite égal à
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors
+      Date.dernier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois)
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEnregistrement:
+  résultat cession contenu Enregistrement
+  résultat fin_juin contenu Enregistrement
+  résultat fin_janvier contenu Enregistrement
+  résultat apport contenu Enregistrement
+  résultat numéraire contenu Enregistrement
+  résultat dissolution contenu Enregistrement
+  résultat fonds contenu Enregistrement
+  résultat veille contenu Enregistrement
+
+champ d'application TestEnregistrement:
+  définition cession égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2026-03-10| -- acte: CessionDeDroitsSociaux }
+  définition fin_juin égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2026-06-30| -- acte: Transformation }
+  définition fin_janvier égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2026-01-30| -- acte: Transformation }
+  définition apport égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2021-01-01|
+    -- acte: AugmentationDeCapital contenu AutreAugmentation }
+  définition numéraire égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2026-03-10|
+    -- acte: AugmentationDeCapital contenu Numéraire }
+  définition dissolution égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2026-03-10| -- acte: AutreActe }
+  définition fonds égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2024-02-29| -- acte: FondsDeCommerce }
+  définition veille égal à résultat de Enregistrement avec {
+    -- date_appréciation: |2020-12-31| -- acte: CessionDeDroitsSociaux }
+  assertion cession.obligatoire et cession.date_limite = |2026-04-10|
+  assertion fin_juin.date_limite = |2026-07-31|
+  assertion fin_janvier.date_limite = |2026-02-28|
+  assertion apport.applicable et apport.obligatoire
+  assertion non numéraire.obligatoire
+  assertion non dissolution.obligatoire
+  assertion fonds.obligatoire et fonds.date_limite = |2024-03-31|
+  assertion non veille.applicable et non veille.obligatoire
+```

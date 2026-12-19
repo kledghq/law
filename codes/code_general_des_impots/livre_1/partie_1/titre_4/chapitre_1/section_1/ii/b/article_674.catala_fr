@@ -1,0 +1,125 @@
+> Module Cgi_674
+
+## Code général des impôts, article 674
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; II : Des impositions ; B : Assiette et liquidation_
+
+**Minimum de perception des droits proportionnels ou progressifs.** Le champ
+MinimumDePerception donne le montant perçu quand une opération est soumise à
+un droit ou une taxe proportionnels ou à un droit progressif : au moins 25
+€. Une rédaction, en vigueur depuis le 1er janvier 2006.
+
+Lectures retenues. L'appelant donne le total des droits et taxes
+proportionnels de l'opération, taxes additionnelles comprises (le minimum
+couvre l'ensemble, BOI-ENR-DG-60-20, n° 30), et dit si l'opération relève
+d'un tarif proportionnel ou progressif, même quand il est nul sur la
+fraction taxée (fonds de commerce de 23 000 € au plus, article 719) : une
+opération exonérée ou enregistrée gratuitement n'est pas soumise au
+minimum. Avant le 1er janvier 2006, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi674_2006_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MinimumDePerception:
+  entrée date_appréciation contenu date
+  # Total des droits et taxes proportionnels ou progressifs de l'opération.
+  entrée droits_proportionnels contenu argent
+  # L'opération relève d'un tarif proportionnel ou progressif.
+  entrée tarif_proportionnel contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat montant_minimum contenu argent
+  résultat minimum_appliqué contenu booléen
+  résultat montant_perçu contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Cgi674_2006_01_01
+```
+
+### Version à compter du 2006-01-01 | LEGIARTI000006310182
+
+Il ne peut être perçu moins de 25 € dans les cas où les sommes et valeurs ne
+produiraient pas 25 € de droit ou taxe proportionnels ou de droit progressif.
+
+```catala
+champ d'application MinimumDePerception:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition montant_minimum égal à si applicable alors 25 € sinon 0 €
+  # « Il ne peut être perçu moins de 25 € dans les cas où les sommes et
+  # valeurs ne produiraient pas 25 € de droit ou taxe proportionnels ou de
+  # droit progressif. »
+  définition minimum_appliqué égal à
+    applicable et tarif_proportionnel et droits_proportionnels < montant_minimum
+  définition montant_perçu égal à
+    si minimum_appliqué alors montant_minimum sinon droits_proportionnels
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMinimum:
+  résultat nul contenu MinimumDePerception
+  résultat petit contenu MinimumDePerception
+  résultat au_minimum contenu MinimumDePerception
+  résultat grand contenu MinimumDePerception
+  résultat exonéré contenu MinimumDePerception
+  résultat avant contenu MinimumDePerception
+
+champ d'application TestMinimum:
+  définition nul égal à résultat de MinimumDePerception avec {
+    -- date_appréciation: |2006-01-01| -- droits_proportionnels: 0 €
+    -- tarif_proportionnel: vrai }
+  définition petit égal à résultat de MinimumDePerception avec {
+    -- date_appréciation: |2026-12-15| -- droits_proportionnels: 24 €
+    -- tarif_proportionnel: vrai }
+  définition au_minimum égal à résultat de MinimumDePerception avec {
+    -- date_appréciation: |2026-12-15| -- droits_proportionnels: 25 €
+    -- tarif_proportionnel: vrai }
+  définition grand égal à résultat de MinimumDePerception avec {
+    -- date_appréciation: |2026-12-15| -- droits_proportionnels: 25 000 000 €
+    -- tarif_proportionnel: vrai }
+  définition exonéré égal à résultat de MinimumDePerception avec {
+    -- date_appréciation: |2026-12-15| -- droits_proportionnels: 0 €
+    -- tarif_proportionnel: faux }
+  définition avant égal à résultat de MinimumDePerception avec {
+    -- date_appréciation: |2005-12-31| -- droits_proportionnels: 0 €
+    -- tarif_proportionnel: vrai }
+  assertion nul.minimum_appliqué et nul.montant_perçu = 25 €
+  assertion petit.montant_perçu = 25 €
+  assertion non au_minimum.minimum_appliqué et au_minimum.montant_perçu = 25 €
+  assertion grand.montant_perçu = 25 000 000 €
+  assertion non exonéré.minimum_appliqué et exonéré.montant_perçu = 0 €
+  assertion non avant.applicable et avant.montant_perçu = 0 €
+```

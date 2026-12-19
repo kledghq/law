@@ -1,0 +1,180 @@
+> Module Cgi_719
+
+> Usage de Cgi_675
+
+## Code général des impôts, article 719
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; III : Mutations de propriété à titre onéreux de meubles ; A : Cessions de fonds de commerce et de clientèles et conventions assimilées ; 1 : Régime normal_
+
+**Droit d'enregistrement sur les ventes de fonds de commerce.** Le champ
+DroitDeMutation donne le droit d'enregistrement d'une mutation de propriété
+à titre onéreux d'un fonds de commerce ou d'une clientèle : 0 % jusqu'à 23
+000 €, 2 % de 23 000 € à 107 000 €, 0,60 % de 107 000 € à 200 000 €, 2,60 %
+au-delà, chaque taux sur sa fraction de la valeur taxable, puis arrondi à
+l'euro le plus proche (article 675, module Cgi_675). Une rédaction, en
+vigueur depuis le 6 août 2008. Avant, pas de règle.
+
+Lectures retenues. La valeur taxable est le prix de l'achalandage, de la
+cession du droit au bail et des objets mobiliers servant à l'exploitation,
+que l'appelant additionne. Le taux de 2 % est réduit à 0 % quand l'article
+722 bis s'applique (module Cgi_722_bis), ce que l'appelant dit. Les taxes
+additionnelles départementale (article 1595) et communale (articles 1584 et
+1595 bis), qui portent le total à 3 % puis 5 %, sont dans leurs modules ; le
+minimum de perception de 25 € (article 674) porte sur le total. Non écrits
+: les marchandises neuves (article 723), l'inventaire détaillé et
+estimatif.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi719_2008_08_06
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DroitDeMutation:
+  # Date de la mutation.
+  entrée date_appréciation contenu date
+  entrée valeur_taxable contenu argent
+  # Le taux de 2 % est réduit à 0 % (article 722 bis).
+  entrée taux_réduit_722_bis contenu booléen
+  interne texte contenu Texte
+  interne fraction contenu argent dépend de
+    plancher contenu argent, plafond contenu optionnel de argent
+  résultat applicable contenu booléen
+  résultat droit_tranche_2 contenu argent
+  résultat droit_tranche_3 contenu argent
+  résultat droit_tranche_4 contenu argent
+  résultat droit contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Cgi719_2008_08_06
+```
+
+### Version à compter du 2008-08-06 | LEGIARTI000019291809
+
+Les mutations de propriété à titre onéreux de fonds de commerce ou de
+clientèles sont soumises à un droit d'enregistrement dont les taux sont fixés
+à :
+
+FRACTION DE LA VALEUR TAXABLE
+
+Tarif applicable
+
+(en pourcentage)
+
+N'excédant pas 23 000 €
+
+0
+
+Supérieure à 23 000 € et n'excédant pas 107 000 €
+
+2
+
+Supérieure à 107 000 € et n'excédant pas 200 000 €
+
+0,60
+
+Supérieure à 200 000 €
+
+2,60
+
+Le droit est perçu sur le prix de la vente de l'achalandage, de la cession du
+droit au bail et des objets mobiliers ou autres servant à l'exploitation du
+fonds. Ces objets doivent donner lieu à un inventaire, détaillé et estimatif,
+dans un état distinct dont trois exemplaires, rédigés sur des formules
+spéciales fournies par l'administration, doivent rester déposés au service des
+impôts où la formalité est requise.
+
+```catala
+champ d'application DroitDeMutation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Fraction de la valeur taxable « supérieure à » plancher et « n'excédant
+  # pas » plafond.
+  définition fraction de plancher, plafond égal à
+    soit haut égal à
+      selon plafond sous forme
+      -- Présent contenu p: si valeur_taxable < p alors valeur_taxable sinon p
+      -- Absent: valeur_taxable
+    dans
+    si haut > plancher alors haut - plancher sinon 0 €
+  définition droit_tranche_2 égal à
+    si applicable et non taux_réduit_722_bis alors
+      fraction de 23 000 €, Présent contenu 107 000 € * 0,02
+    sinon 0 €
+  définition droit_tranche_3 égal à
+    si applicable alors fraction de 107 000 €, Présent contenu 200 000 € * 0,006
+    sinon 0 €
+  définition droit_tranche_4 égal à
+    si applicable alors fraction de 200 000 €, Absent * 0,026 sinon 0 €
+  définition droit égal à
+    (résultat de Cgi_675.ArrondiImposition avec {
+      -- date_appréciation: date_appréciation
+      -- montant: droit_tranche_2 + droit_tranche_3 + droit_tranche_4 })
+    .montant_arrondi
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-08-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDroit:
+  résultat exemple contenu DroitDeMutation
+  résultat au_seuil contenu DroitDeMutation
+  résultat zone contenu DroitDeMutation
+  résultat grand contenu DroitDeMutation
+  résultat veille contenu DroitDeMutation
+
+champ d'application TestDroit:
+  # BOI-ENR-DMTOM-10-20-20 : 250 000 € donnent 1 680 + 558 + 1 300 = 3 538 €.
+  définition exemple égal à résultat de DroitDeMutation avec {
+    -- date_appréciation: |2008-08-06| -- valeur_taxable: 250 000 €
+    -- taux_réduit_722_bis: faux }
+  définition au_seuil égal à résultat de DroitDeMutation avec {
+    -- date_appréciation: |2026-12-15| -- valeur_taxable: 23 000 €
+    -- taux_réduit_722_bis: faux }
+  définition zone égal à résultat de DroitDeMutation avec {
+    -- date_appréciation: |2026-12-15| -- valeur_taxable: 250 000 €
+    -- taux_réduit_722_bis: vrai }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de DroitDeMutation avec {
+    -- date_appréciation: |2026-12-15| -- valeur_taxable: 30 000 000 €
+    -- taux_réduit_722_bis: faux }
+  définition veille égal à résultat de DroitDeMutation avec {
+    -- date_appréciation: |2008-08-05| -- valeur_taxable: 250 000 €
+    -- taux_réduit_722_bis: faux }
+  assertion exemple.droit_tranche_2 = 1 680 €
+  assertion exemple.droit_tranche_3 = 558 €
+  assertion exemple.droit_tranche_4 = 1 300 €
+  assertion exemple.droit = 3 538 €
+  assertion au_seuil.droit = 0 €
+  assertion zone.droit = 1 858 €
+  assertion grand.droit = 1 680 € + 558 € + 774 800 €
+  assertion non veille.applicable et veille.droit = 0 €
+```

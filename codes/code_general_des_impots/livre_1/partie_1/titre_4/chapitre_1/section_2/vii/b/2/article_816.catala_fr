@@ -1,0 +1,94 @@
+> Module Cgi_816
+
+## Code général des impôts, article 816
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; VII : Actes et conventions concernant les sociétés, personnes morales et groupements ; B : Dispositions particulières à certaines conventions ; 2 : Actes de fusion_
+
+**Fusions entre sociétés à l'impôt sur les sociétés : enregistrement
+gratuit.** Le champ EnregistrementGratuit dit si l'acte qui constate une
+fusion, et la prise en charge du passif des apports qu'il mentionne, est
+enregistré gratuitement : quand y participent exclusivement des personnes
+morales ou organismes passibles de l'impôt sur les sociétés. Une rédaction,
+en vigueur depuis le 1er janvier 2019. Avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi816_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EnregistrementGratuit:
+  # Date de l'acte.
+  entrée date_appréciation contenu date
+  # Toutes les personnes qui participent à la fusion sont passibles de
+  # l'impôt sur les sociétés.
+  entrée participants_tous_passibles_is contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat gratuit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi816_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037986490
+
+Les actes qui constatent des opérations de fusion auxquelles participent
+exclusivement des personnes morales ou organismes passibles de l'impôt sur les
+sociétés, ainsi que la prise en charge du passif dont sont grevés les apports
+mentionnés dans ces actes, sont enregistrés gratuitement.
+
+```catala
+champ d'application EnregistrementGratuit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition gratuit égal à applicable et participants_tous_passibles_is
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGratuit:
+  résultat fusion contenu EnregistrementGratuit
+  résultat mixte contenu EnregistrementGratuit
+  résultat veille contenu EnregistrementGratuit
+
+champ d'application TestGratuit:
+  définition fusion égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2019-01-01| -- participants_tous_passibles_is: vrai }
+  définition mixte égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2026-12-15| -- participants_tous_passibles_is: faux }
+  définition veille égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2018-12-31| -- participants_tous_passibles_is: vrai }
+  assertion fusion.gratuit
+  assertion non mixte.gratuit
+  assertion non veille.applicable et non veille.gratuit
+```

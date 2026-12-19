@@ -546,7 +546,12 @@
         "where": [],
         "note": "Not in Kledg (CO-DISSOLUTION and IS-CESSATION are missing too)."
       },
-      "law": [],
+      "law": [
+        "vatCessation",
+        "vatBusinessTransfer",
+        "globalVatRegularisation",
+        "vatRepaymentDeadline"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {

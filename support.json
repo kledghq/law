@@ -457,11 +457,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -469,7 +469,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -495,11 +498,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -508,7 +511,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -914,11 +920,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -926,7 +932,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -952,11 +961,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -965,7 +974,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -1376,11 +1388,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1388,7 +1400,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -1414,11 +1429,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -1427,7 +1442,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -1837,11 +1855,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1849,7 +1867,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -1875,11 +1896,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -1888,7 +1909,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -2724,11 +2748,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2736,7 +2760,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -2762,11 +2789,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -2775,7 +2802,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -3186,11 +3216,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3198,7 +3228,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -3224,11 +3257,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -3237,7 +3270,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -3647,11 +3683,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3659,7 +3695,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -3685,11 +3724,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -3698,7 +3737,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -4515,11 +4557,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4527,7 +4569,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -4553,11 +4598,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -4566,7 +4611,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -5788,11 +5836,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 40,
+     "rules": 43,
      "counts": {
       "calls": 25,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5800,7 +5848,10 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "OTH-040"
+       "OTH-040",
+       "OTH-041",
+       "OTH-042",
+       "OTH-043"
       ],
       "missing": []
      }
@@ -5826,11 +5877,11 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 210,
+     "rules": 212,
      "counts": {
       "calls": 172,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 2,
       "missing": 1,
       "not-suited": 25,
       "no-rule": 11
@@ -5839,7 +5890,10 @@
       "partial": [
        "VAT-210"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-213",
+       "VAT-214"
+      ],
       "missing": [
        "VAT-186"
       ]

@@ -1,0 +1,232 @@
+> Module Cgi_810
+
+## Code général des impôts, article 810
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; VII : Actes et conventions concernant les sociétés, personnes morales et groupements ; A : Dispositions générales ; 2° : Apports à une société, personne morale ou groupement_
+
+**Apports en société : enregistrement gratuit, ou droit de mutation sur les
+apports à titre onéreux.** Le champ Apport donne le régime d'un apport : il
+est enregistré gratuitement (I) ; l'apport assimilé à une mutation à titre
+onéreux par l'article 809 (apport par une personne non soumise à l'impôt sur
+les sociétés d'un immeuble, d'un fonds de commerce, d'une clientèle, d'un
+droit à un bail ou à une promesse de bail à une personne morale qui y est
+soumise, I, 3°, I bis et II de cet article) est taxé à 2,20 % pour un
+immeuble ou un droit immobilier, au tarif de l'article 719 pour un fonds, une
+clientèle ou un droit au bail (III, premier alinéa), sauf engagement de
+conserver trois ans les titres reçus (III, deuxième alinéa) ; l'apport d'un
+immeuble dans le champ de la taxe sur la valeur ajoutée est enregistré
+gratuitement (IV). Une rédaction, en vigueur depuis le 1er janvier 2019.
+Avant, pas de règle.
+
+Lectures retenues. L'appelant dit si l'apport relève de l'article 809 (que
+ce champ n'apprécie pas) et si l'engagement de conservation est pris. Les
+immeubles non compris dans l'apport de l'ensemble des éléments d'actif
+immobilisés affectés à une activité professionnelle restent taxés malgré
+l'engagement. Le droit au tarif de l'article 719 se calcule avec le module
+Cgi_719. Non écrits : la reprise en cas de non-respect de l'engagement
+(troisième et quatrième alinéas du III), le cinquième alinéa du III, le VI.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi810_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération ObjetDeLApport:
+  # Immeuble ou droit immobilier compris dans l'apport de l'ensemble des
+  # éléments d'actif immobilisés affectés à une activité professionnelle.
+  -- ImmeubleAvecActivité
+  # Autre immeuble ou droit immobilier.
+  -- ImmeubleIsolé
+  # Fonds de commerce, clientèle, droit à un bail ou à une promesse de bail.
+  -- FondsDeCommerce
+  -- AutreBien
+
+déclaration énumération Régime:
+  -- Gratuit
+  -- TauxProportionnel contenu décimal
+  -- TarifArticle719
+
+déclaration champ d'application Apport:
+  # Date de l'apport.
+  entrée date_appréciation contenu date
+  entrée objet contenu ObjetDeLApport
+  # L'apport est l'un de ceux mentionnés au 3° du I, au I bis et au II de
+  # l'article 809.
+  entrée apport_article_809 contenu booléen
+  entrée engagement_conservation_trois_ans contenu booléen
+  # Apport d'un immeuble entrant dans le champ de la taxe sur la valeur
+  # ajoutée.
+  entrée immeuble_soumis_tva contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat régime contenu Régime
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi810_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037986520
+
+I. - Les apports sont enregistrés gratuitement.
+
+II. - (Abrogé).
+
+III. - Le tarif normal du droit d'enregistrement ou de la taxe de publicité
+foncière perçus sur les apports mentionnés au 3° du I, au I bis et au II de
+l'article 809 est fixé à 2,20 % pour les apports qui ont pour objet un
+immeuble ou des droits immobiliers et, selon le tarif prévu à l'article 719,
+pour ceux qui ont pour objet un fonds de commerce, une clientèle, un droit à
+un bail ou à une promesse de bail.
+
+Toutefois, sauf pour les immeubles ou droits immobiliers n'étant pas compris
+dans l'apport de l'ensemble des éléments d'actif immobilisés affectés à
+l'exercice d'une activité professionnelle, ces apports sont enregistrés
+gratuitement si l'apporteur, ou les associés en cas de changement de régime
+fiscal, s'engagent à conserver pendant trois ans les titres remis en
+contrepartie de l'apport ou détenus à la date de changement de régime fiscal.
+
+En cas de non-respect de l'engagement de conservation des titres, ou, pour les
+apports mentionnés au I bis de l'article 809, si la société cesse de remplir
+les conditions qui lui ont permis de bénéficier de cet avantage, le droit
+prévu au premier alinéa du présent III majoré des taxes additionnelles est
+exigible immédiatement.
+
+Toutefois, la reprise n'est pas effectuée en cas de donation, si le donataire
+prend, dans l'acte, et respecte l'engagement de conserver les titres jusqu'au
+terme de la troisième année suivant l'apport ou le changement du régime
+fiscal.
+
+Les biens qui n'ont pas été soumis au droit proportionnel mentionné au premier
+alinéa du présent III sont soumis au droit de mutation à titre onéreux s'ils
+sont attribués, lors du partage social, à un associé autre que l'apporteur et
+au régime prévu au 3° du I de l'article 809 s'ils sont apportés à une autre
+société passible de l'impôt sur les sociétés.
+
+III bis. - (Disposition périmée).
+
+III ter. - (Dispositions devenues sans objet).
+
+IV. - L'enregistrement gratuit mentionné au I se substitue aux droits
+proportionnels visés au III pour les apports d'immeubles entrant dans le champ
+d'application de la taxe sur la valeur ajoutée.
+
+V. - (Abrogé).
+
+VI. - Les opérations visées aux I et II de l'article 208 septies sont
+enregistrées gratuitement.
+
+```catala
+champ d'application Apport:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I : « Les apports sont enregistrés gratuitement. »
+  étiquette gratuit
+  définition régime égal à Gratuit
+
+  # III, premier alinéa.
+  étiquette apport_onéreux
+  exception gratuit
+  définition régime sous condition
+    applicable et apport_article_809 et non (objet sous forme AutreBien)
+  conséquence égal à
+    selon objet sous forme
+    -- FondsDeCommerce: TarifArticle719
+    -- n'importe quel: TauxProportionnel contenu 0,022
+
+  # III, deuxième alinéa : engagement de conserver les titres trois ans,
+  # « sauf pour les immeubles ou droits immobiliers n'étant pas compris dans
+  # l'apport de l'ensemble des éléments d'actif immobilisés ».
+  étiquette engagement
+  exception apport_onéreux
+  définition régime sous condition
+    applicable et apport_article_809 et engagement_conservation_trois_ans
+    et non (objet sous forme ImmeubleIsolé)
+  conséquence égal à Gratuit
+
+  # IV : apports d'immeubles entrant dans le champ de la taxe sur la valeur
+  # ajoutée.
+  exception engagement
+  définition régime sous condition
+    applicable et immeuble_soumis_tva
+    et (objet sous forme ImmeubleAvecActivité ou objet sous forme ImmeubleIsolé)
+  conséquence égal à Gratuit
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApport:
+  résultat pur contenu Apport
+  résultat fonds contenu Apport
+  résultat fonds_engagé contenu Apport
+  résultat immeuble contenu Apport
+  résultat isolé_engagé contenu Apport
+  résultat tva contenu Apport
+  résultat veille contenu Apport
+
+champ d'application TestApport:
+  définition pur égal à résultat de Apport avec {
+    -- date_appréciation: |2019-01-01| -- objet: FondsDeCommerce
+    -- apport_article_809: faux -- engagement_conservation_trois_ans: faux
+    -- immeuble_soumis_tva: faux }
+  définition fonds égal à résultat de Apport avec {
+    -- date_appréciation: |2026-12-15| -- objet: FondsDeCommerce
+    -- apport_article_809: vrai -- engagement_conservation_trois_ans: faux
+    -- immeuble_soumis_tva: faux }
+  définition fonds_engagé égal à résultat de Apport avec {
+    -- date_appréciation: |2026-12-15| -- objet: FondsDeCommerce
+    -- apport_article_809: vrai -- engagement_conservation_trois_ans: vrai
+    -- immeuble_soumis_tva: faux }
+  définition immeuble égal à résultat de Apport avec {
+    -- date_appréciation: |2026-12-15| -- objet: ImmeubleAvecActivité
+    -- apport_article_809: vrai -- engagement_conservation_trois_ans: faux
+    -- immeuble_soumis_tva: faux }
+  définition isolé_engagé égal à résultat de Apport avec {
+    -- date_appréciation: |2026-12-15| -- objet: ImmeubleIsolé
+    -- apport_article_809: vrai -- engagement_conservation_trois_ans: vrai
+    -- immeuble_soumis_tva: faux }
+  définition tva égal à résultat de Apport avec {
+    -- date_appréciation: |2026-12-15| -- objet: ImmeubleIsolé
+    -- apport_article_809: vrai -- engagement_conservation_trois_ans: faux
+    -- immeuble_soumis_tva: vrai }
+  définition veille égal à résultat de Apport avec {
+    -- date_appréciation: |2018-12-31| -- objet: FondsDeCommerce
+    -- apport_article_809: vrai -- engagement_conservation_trois_ans: faux
+    -- immeuble_soumis_tva: faux }
+  assertion pur.régime = Gratuit
+  assertion fonds.régime = TarifArticle719
+  assertion fonds_engagé.régime = Gratuit
+  assertion immeuble.régime = TauxProportionnel contenu 0,022
+  assertion isolé_engagé.régime = TauxProportionnel contenu 0,022
+  assertion tva.régime = Gratuit
+  assertion non veille.applicable et veille.régime = Gratuit
+```

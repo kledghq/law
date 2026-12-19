@@ -7,9 +7,9 @@
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; B : Déclarations de recettes_
 
 **Déclarations de TVA : périodicité de la CA3, déclaration et acomptes du
-régime simplifié.** Code général des impôts, article 287, dans ses rédactions
+régime simplifié, déclaration de cessation.** Code général des impôts, article 287, dans ses rédactions
 en vigueur depuis le 1er janvier 2011, vérifiées le 13 décembre 2026 dans la
-base LEGI de la DILA. Trois champs :
+base LEGI de la DILA. Quatre champs :
 
 - PériodicitéCA3 : dépôt mensuel ou trimestriel de la déclaration du régime
   réel normal. Jusqu'au 31 décembre 2026 (2, troisième alinéa), trimestriel
@@ -29,6 +29,10 @@ base LEGI de la DILA. Trois champs :
   quart) et décembre (le cinquième) jusqu'au 31 décembre 2014 ; deux acomptes
   semestriels en juillet (55 %) et décembre (40 %) ensuite ; aucun lorsque la
   taxe due au titre de l'exercice précédent est inférieure à 1 000 €.
+- DéclarationDeCessation : en cas de cession ou de cessation d'une activité
+  professionnelle, la déclaration du 1 est souscrite dans les trente jours,
+  soixante pour les entreprises placées sous le régime simplifié (4, le même
+  dans toutes les rédactions tenues).
 
 Entrée en vigueur de la rédaction de 2027. Elle s'applique aux opérations dont
 la taxe devient exigible à compter du 1er janvier 2027, sauf pour le
@@ -53,7 +57,11 @@ trimestriel du 3 ter ne vise que les redevables du 3 ter. La modulation et
 la dispense sur déclaration du redevable (troisième à cinquième alinéas du 3),
 les acomptes des nouveaux redevables (80 %) et les mois des acomptes d'un
 exercice qui ne finit pas en décembre (annexe II, article 242 septies A) ne
-sont pas calculés. Les rédactions de 2017 à 2021 ne changent pas les 2, 3 et
+sont pas calculés. Le délai du 4 court du jour de la cession ou de la
+cessation, qui n'est pas compté ; l'appelant dit si l'entreprise est placée
+sous le régime simplifié (la rédaction de 2027 garde les soixante jours, pour
+les redevables qui y restent pendant l'exercice transitoire). Les rédactions
+de 2017 à 2021 ne changent pas les 2, 3 et
 3 bis ; les rédactions mort-nées (LEGIARTI000028447693, 037993400, 041471140,
 042914621, 044873485) n'ont pas d'étiquette. Avant le 1er janvier 2011, pas
 de règle.
@@ -189,6 +197,18 @@ déclaration champ d'application AcomptesRégimeSimplifié:
   résultat dispense contenu booléen
   # Vide en cas de dispense ou en 2027.
   résultat acomptes contenu liste de Acompte
+
+# 4 : déclaration à souscrire en cas de cession ou de cessation d'une
+# activité professionnelle.
+déclaration champ d'application DéclarationDeCessation:
+  # Jour de la cession ou de la cessation.
+  entrée date_appréciation contenu date
+  # L'entreprise est placée sous le régime simplifié d'imposition.
+  entrée régime_simplifié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat délai_jours contenu entier
+  résultat date_limite contenu date
 
 # 3 bis, rédaction de 2027 : durée minimale de l'option pour le dépôt
 # mensuel, en trimestres civils ; Absent avant.
@@ -347,6 +367,30 @@ ajoutée relative aux biens constituant des immobilisations, est inférieure à 
 dépôt de la déclaration annuelle mentionnée au premier alinéa.
 
 [...]
+
+4. En cas de cession ou de cessation d'une activité professionnelle, les
+redevables sont tenus de souscrire dans les trente jours la déclaration prévue
+au 1. Toutefois, ce délai est porté à soixante jours pour les entreprises
+placées sous le régime simplifié d'imposition.
+
+[...]
+
+(Le code du 4 ci-dessous vaut pour toutes les rédactions tenues, qui le
+reprennent mot pour mot, celle de 2027 comprise.)
+
+```catala
+champ d'application DéclarationDeCessation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans les trente jours » ; « porté à soixante jours pour les entreprises
+  # placées sous le régime simplifié d'imposition ».
+  définition délai_jours égal à
+    si non applicable alors 0
+    sinon si régime_simplifié alors 60 sinon 30
+  définition date_limite égal à date_appréciation + (1 jour * délai_jours)
+```
 
 (Le code du 2, troisième alinéa, ci-dessous vaut pour toutes les rédactions
 jusqu'au 31 décembre 2026, qui le reprennent mot pour mot.)
@@ -1276,4 +1320,31 @@ champ d'application TestOptionMensuelle:
     -- date_appréciation: |2027-01-01| }
   assertion option_2026.durée_minimale_trimestres = Absent
   assertion option_2027.durée_minimale_trimestres = Présent contenu 4
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCessation:
+  résultat normal contenu DéclarationDeCessation
+  résultat simplifié contenu DéclarationDeCessation
+  résultat début contenu DéclarationDeCessation
+  résultat après_2027 contenu DéclarationDeCessation
+  résultat veille contenu DéclarationDeCessation
+
+champ d'application TestCessation:
+  définition normal égal à résultat de DéclarationDeCessation avec {
+    -- date_appréciation: |2026-12-15| -- régime_simplifié: faux }
+  définition simplifié égal à résultat de DéclarationDeCessation avec {
+    -- date_appréciation: |2026-12-15| -- régime_simplifié: vrai }
+  définition début égal à résultat de DéclarationDeCessation avec {
+    -- date_appréciation: |2011-01-01| -- régime_simplifié: faux }
+  définition après_2027 égal à résultat de DéclarationDeCessation avec {
+    -- date_appréciation: |2027-01-01| -- régime_simplifié: faux }
+  définition veille égal à résultat de DéclarationDeCessation avec {
+    -- date_appréciation: |2010-12-31| -- régime_simplifié: faux }
+  assertion normal.applicable et normal.date_limite = |2027-01-14|
+  assertion simplifié.délai_jours = 60 et simplifié.date_limite = |2027-02-13|
+  assertion début.date_limite = |2011-01-31|
+  assertion après_2027.applicable et après_2027.date_limite = |2027-01-31|
+  assertion non veille.applicable
 ```

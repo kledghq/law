@@ -1,0 +1,111 @@
+> Module Cgi_811
+
+## Code général des impôts, article 811
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; VII : Actes et conventions concernant les sociétés, personnes morales et groupements ; A : Dispositions générales ; 2° : Apports à une société, personne morale ou groupement_
+
+**Prorogation et dissolution de société : enregistrement gratuit.** Le champ
+EnregistrementGratuit dit si un acte est enregistré gratuitement : l'acte de
+prorogation pure et simple d'une société (1°), l'acte de dissolution qui ne
+porte aucune transmission de biens meubles ou immeubles entre les associés
+ou autres personnes (2°). Une rédaction, en vigueur depuis le 1er janvier
+2019. Avant, pas de règle (le droit fixe de 375 € ou 500 € des rédactions
+antérieures n'est pas tenu).
+
+Lecture retenue : l'appelant dit si la dissolution transmet des biens ; si
+oui, l'acte relève des droits de mutation ou de partage, non écrits ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi811_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Acte:
+  -- ProrogationPureEtSimple
+  -- DissolutionSansTransmission
+  -- DissolutionAvecTransmission
+  -- AutreActe
+
+déclaration champ d'application EnregistrementGratuit:
+  # Date de l'acte.
+  entrée date_appréciation contenu date
+  entrée acte contenu Acte
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat gratuit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi811_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037986504
+
+Sont enregistrés gratuitement :
+
+1° Les actes constatant des prorogations pures et simples de sociétés ;
+
+2° Les actes de dissolution de sociétés qui ne portent aucune transmission de
+biens meubles ou immeubles entre les associés ou autres personnes.
+
+```catala
+champ d'application EnregistrementGratuit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition gratuit égal à
+    applicable et
+    (acte sous forme ProrogationPureEtSimple ou
+     acte sous forme DissolutionSansTransmission)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGratuit:
+  résultat dissolution contenu EnregistrementGratuit
+  résultat prorogation contenu EnregistrementGratuit
+  résultat transmission contenu EnregistrementGratuit
+  résultat veille contenu EnregistrementGratuit
+
+champ d'application TestGratuit:
+  définition dissolution égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2019-01-01| -- acte: DissolutionSansTransmission }
+  définition prorogation égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2026-12-15| -- acte: ProrogationPureEtSimple }
+  définition transmission égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2026-12-15| -- acte: DissolutionAvecTransmission }
+  définition veille égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2018-12-31| -- acte: DissolutionSansTransmission }
+  assertion dissolution.gratuit
+  assertion prorogation.gratuit
+  assertion non transmission.gratuit
+  assertion non veille.applicable et non veille.gratuit
+```

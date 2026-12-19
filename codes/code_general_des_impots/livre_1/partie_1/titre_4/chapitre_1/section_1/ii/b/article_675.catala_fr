@@ -1,0 +1,95 @@
+> Module Cgi_675
+
+## Code général des impôts, article 675
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; II : Des impositions ; B : Assiette et liquidation_
+
+**Arrondi des droits d'enregistrement proportionnels ou progressifs.** Le
+champ ArrondiImposition arrondit une imposition proportionnelle ou
+progressive à l'euro le plus proche, 0,50 € compté pour 1. Une rédaction,
+en vigueur depuis le 31 mars 2002. Lecture retenue : l'arrondi porte sur
+chaque imposition liquidée (le droit et chaque taxe additionnelle), pas sur
+leur somme ; la somme de l'appelant est celle des montants arrondis. Avant le
+31 mars 2002, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi675_2002_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ArrondiImposition:
+  entrée date_appréciation contenu date
+  entrée montant contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat montant_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi675_2002_03_31
+```
+
+### Version à compter du 2002-03-31 | LEGIARTI000006305226
+
+Les impositions proportionnelles ou progressives sont arrondies à l'euro le
+plus proche. La fraction d'euro égale à 0,50 est comptée pour 1.
+
+```catala
+champ d'application ArrondiImposition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition montant_arrondi égal à
+    si applicable alors arrondi de montant sinon montant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestArrondi:
+  résultat demi contenu ArrondiImposition
+  résultat sous_demi contenu ArrondiImposition
+  résultat grand contenu ArrondiImposition
+  résultat avant contenu ArrondiImposition
+
+champ d'application TestArrondi:
+  définition demi égal à résultat de ArrondiImposition avec {
+    -- date_appréciation: |2002-03-31| -- montant: 1 680,50 € }
+  définition sous_demi égal à résultat de ArrondiImposition avec {
+    -- date_appréciation: |2026-12-15| -- montant: 1 680,49 € }
+  définition grand égal à résultat de ArrondiImposition avec {
+    -- date_appréciation: |2026-12-15| -- montant: 30 000 000,50 € }
+  définition avant égal à résultat de ArrondiImposition avec {
+    -- date_appréciation: |2002-03-30| -- montant: 1 680,49 € }
+  assertion demi.applicable et demi.montant_arrondi = 1 681 €
+  assertion sous_demi.montant_arrondi = 1 680 €
+  assertion grand.montant_arrondi = 30 000 001 €
+  assertion non avant.applicable et avant.montant_arrondi = 1 680,49 €
+```

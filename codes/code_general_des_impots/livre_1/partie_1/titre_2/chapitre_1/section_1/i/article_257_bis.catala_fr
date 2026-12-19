@@ -1,0 +1,143 @@
+> Module Cgi_257_bis
+
+## Code général des impôts, article 257 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I : Opérations obligatoirement imposables_
+
+**Transmission d'une universalité de biens : pas de livraison ni de
+prestation.** Le champ TransmissionUniversalité dit, pour la transmission à
+titre onéreux, à titre gratuit ou sous forme d'apport à une société d'une
+universalité totale ou partielle de biens entre redevables de la taxe sur la
+valeur ajoutée, qu'aucune livraison de biens ni prestation de services n'est
+réputée intervenir (premier alinéa), l'adhésion ou la sortie d'un membre
+d'un assujetti unique y étant assimilée (deuxième alinéa), et que le
+bénéficiaire continue la personne du cédant, notamment pour les
+régularisations de la taxe déduite (troisième alinéa) : le cédant n'opère
+alors pas les régularisations du III de l'article 207 de l'annexe II (4, 1°
+de ce III, module Cgian2_207). Rédaction tenue : celle du 1er janvier 2023,
+jusqu'au 31 décembre 2026 ; à compter du 1er janvier 2027, la règle est aux
+articles L. 211-107 et L. 211-108 du code des impositions sur les biens et
+services (modules Cibs_l211_107 et Cibs_l211_108). Avant 2023, pas de
+règle.
+
+Lecture retenue : l'appelant dit si ce qui est transmis est une universalité
+totale ou partielle de biens (un ensemble permettant de poursuivre une
+activité, BOI-TVA-CHAMP-10-10-50-10) et si cédant et bénéficiaire sont
+redevables de la taxe ; ce champ ne l'apprécie pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi257bis_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TransmissionUniversalité:
+  # Jour de la transmission.
+  entrée date_appréciation contenu date
+  # Transmission à titre onéreux, à titre gratuit ou sous forme d'apport à
+  # une société d'une universalité totale ou partielle de biens, ou adhésion
+  # ou sortie d'un membre d'un assujetti unique.
+  entrée universalité contenu booléen
+  entrée entre_redevables contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat aucune_livraison contenu booléen
+  résultat bénéficiaire_continue_le_cédant contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi257bis_2023_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2023-01-01 au 2027-01-01 | LEGIARTI000046869020
+
+Lors de la transmission à titre onéreux, à titre gratuit ou sous forme
+d'apport à une société d'une universalité totale ou partielle de biens
+effectuée entre redevables de la taxe sur la valeur ajoutée, aucune livraison
+de biens ou prestation de services n'est réputée intervenir.
+
+L'adhésion ou la sortie d'un assujetti en tant que membre d'un assujetti
+unique constitué en application de l'article 256 C constitue le transfert
+d'une universalité totale bénéficiant des dispositions du présent article.
+
+Le bénéficiaire est réputé continuer la personne du cédant, notamment à raison
+des régularisations de la taxe déduite par ce dernier, ainsi que, s'il y a
+lieu, pour l'application des dispositions du e du 1 de l'article 266, de
+l'article 268 ou de l'article 297 A.
+
+```catala
+champ d'application TransmissionUniversalité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « aucune livraison de biens ou prestation de services n'est réputée
+  # intervenir ».
+  définition aucune_livraison égal à
+    applicable et universalité et entre_redevables
+  # « Le bénéficiaire est réputé continuer la personne du cédant, notamment à
+  # raison des régularisations de la taxe déduite par ce dernier ».
+  définition bénéficiaire_continue_le_cédant égal à aucune_livraison
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmission:
+  résultat cession contenu TransmissionUniversalité
+  résultat non_redevable contenu TransmissionUniversalité
+  résultat biens_isolés contenu TransmissionUniversalité
+  résultat fin contenu TransmissionUniversalité
+  résultat veille contenu TransmissionUniversalité
+
+champ d'application TestTransmission:
+  définition cession égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2023-01-01| -- universalité: vrai
+    -- entre_redevables: vrai }
+  définition non_redevable égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2026-12-31| -- universalité: vrai
+    -- entre_redevables: faux }
+  définition biens_isolés égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2026-12-31| -- universalité: faux
+    -- entre_redevables: vrai }
+  définition fin égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2027-01-01| -- universalité: vrai
+    -- entre_redevables: vrai }
+  définition veille égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2022-12-31| -- universalité: vrai
+    -- entre_redevables: vrai }
+  assertion cession.aucune_livraison et cession.bénéficiaire_continue_le_cédant
+  assertion non non_redevable.aucune_livraison
+  assertion non biens_isolés.aucune_livraison
+  assertion non fin.applicable et non fin.aucune_livraison
+  assertion non veille.applicable
+```

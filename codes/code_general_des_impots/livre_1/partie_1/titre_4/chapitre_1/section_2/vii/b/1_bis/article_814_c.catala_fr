@@ -1,0 +1,129 @@
+> Module Cgi_814_c
+
+## Code général des impôts, article 814 C
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; VII : Actes et conventions concernant les sociétés, personnes morales et groupements ; B : Dispositions particulières à certaines conventions ; 1 bis : Réductions de capital_
+
+**Réductions de capital : enregistrement gratuit.** Le champ
+EnregistrementGratuit dit si une réduction de capital est enregistrée
+gratuitement : contre annulation ou réduction du nominal ou du nombre de
+titres (1°), consécutive au rachat par la société de ses propres titres avec
+attribution de biens sociaux aux associés, numéraire compris, constatée par
+un seul acte (2°) ou par deux actes distincts (3°). Une rédaction, en
+vigueur depuis le 1er janvier 2019. Avant, pas de règle.
+
+Lecture retenue : la réserve du dernier alinéa du III de l'article 810
+(biens attribués lors du partage social à un associé autre que l'apporteur)
+est donnée par l'appelant ; le droit de mutation qu'elle rend exigible n'est
+pas écrit ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi814c_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Réduction:
+  # 1° : annulation ou réduction du nominal ou du nombre de titres.
+  -- AnnulationOuRéductionDuNominal
+  # 2° et 3° : rachat par la société de ses propres titres.
+  -- RachatDeSesPropresTitres
+  -- AutreRéduction
+
+déclaration champ d'application EnregistrementGratuit:
+  # Date de la réduction.
+  entrée date_appréciation contenu date
+  entrée réduction contenu Réduction
+  # Réserve du dernier alinéa du III de l'article 810 : des biens non soumis
+  # au droit proportionnel sont attribués à un associé autre que l'apporteur.
+  entrée réserve_article_810 contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat gratuit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi814c_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037986496
+
+Sous réserve des dispositions du dernier alinéa du III de l'article 810, sont
+enregistrés gratuitement :
+
+1° Les réductions de capital de sociétés contre annulation ou réduction du
+nominal ou du nombre de titres ;
+
+2° Les réductions de capital consécutives au rachat par les sociétés de leurs
+propres titres, avec attribution de biens sociaux aux associés, y compris du
+numéraire, lorsqu'un seul acte est établi pour constater les deux opérations ;
+
+3° Les actes de réductions de capital consécutives au rachat par les sociétés
+de leurs propres titres lorsque deux actes distincts sont dressés pour
+constater les deux opérations.
+
+```catala
+champ d'application EnregistrementGratuit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition gratuit égal à
+    applicable et non réserve_article_810 et
+    non (réduction sous forme AutreRéduction)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGratuit:
+  résultat nominal contenu EnregistrementGratuit
+  résultat rachat contenu EnregistrementGratuit
+  résultat réserve contenu EnregistrementGratuit
+  résultat veille contenu EnregistrementGratuit
+
+champ d'application TestGratuit:
+  définition nominal égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2019-01-01|
+    -- réduction: AnnulationOuRéductionDuNominal
+    -- réserve_article_810: faux }
+  définition rachat égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2026-12-15| -- réduction: RachatDeSesPropresTitres
+    -- réserve_article_810: faux }
+  définition réserve égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2026-12-15| -- réduction: RachatDeSesPropresTitres
+    -- réserve_article_810: vrai }
+  définition veille égal à résultat de EnregistrementGratuit avec {
+    -- date_appréciation: |2018-12-31|
+    -- réduction: AnnulationOuRéductionDuNominal
+    -- réserve_article_810: faux }
+  assertion nominal.gratuit
+  assertion rachat.gratuit
+  assertion non réserve.gratuit
+  assertion non veille.applicable et non veille.gratuit
+```

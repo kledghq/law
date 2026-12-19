@@ -1,0 +1,272 @@
+> Module Cgi_722_bis
+
+## Code général des impôts, article 722 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section II : Les tarifs et leur application ; III : Mutations de propriété à titre onéreux de meubles ; A : Cessions de fonds de commerce et de clientèles et conventions assimilées ; 2 : Régimes spéciaux et exonérations ; 3° : Aménagement et développement du territoire_
+
+**Taux de 0 % du droit sur les fonds de commerce dans certaines zones.** Le
+champ TauxRéduit dit si le taux de 2 % du droit de mutation de l'article 719
+(fraction de 23 000 € à 107 000 €) est réduit à 0 % pour l'acquisition d'un
+fonds de commerce ou d'une clientèle : dans une zone franche
+urbaine-territoire entrepreneur ou une zone de revitalisation rurale
+(rédaction du 6 juin 2015), une zone franche urbaine-territoire entrepreneur
+ou une zone France ruralités revitalisation (rédactions du 1er juillet 2024
+et du 16 février 2025), une zone France ruralités revitalisation seule
+(rédaction du 1er janvier 2026) ; si l'acquéreur s'engage à maintenir
+l'exploitation cinq ans et dans le respect du règlement de minimis. Avant le
+6 juin 2015, pas de règle.
+
+Lectures retenues. L'appelant dit la zone où le fonds est acquis, s'il prend
+l'engagement et si l'aide respecte le plafond de minimis (que ce champ
+n'apprécie pas). Le complément d'imposition dû quand l'engagement n'est pas
+tenu (troisième alinéa) n'est pas calculé ici : c'est l'écart entre le droit
+de l'article 719 sans et avec la réduction.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi722bis_2015_06_06
+  -- Cgi722bis_2024_07_01
+  -- Cgi722bis_2025_02_16
+  -- Cgi722bis_2026_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Zone:
+  -- ZoneFrancheUrbaine
+  -- ZoneRevitalisationRurale
+  -- ZoneFranceRuralitésRevitalisation
+  -- AutreZone
+
+déclaration champ d'application TauxRéduit:
+  # Date de la mutation.
+  entrée date_appréciation contenu date
+  entrée zone contenu Zone
+  entrée engagement_cinq_ans contenu booléen
+  entrée de_minimis_respecté contenu booléen
+  interne texte contenu Texte
+  interne zone_éligible contenu booléen
+  résultat applicable contenu booléen
+  résultat réduction contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2015-06-06|
+  conséquence égal à Cgi722bis_2015_06_06
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-07-01|
+  conséquence égal à Cgi722bis_2024_07_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi722bis_2025_02_16
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cgi722bis_2026_01_01
+```
+
+### Version du 2015-06-06 au 2024-07-01 | LEGIARTI000030701777
+
+Le taux de 2 % du droit de mutation prévu à l'article 719 est réduit à 0 %
+pour les acquisitions de fonds de commerce et de clientèles réalisées dans les
+zones franches urbaines-territoires entrepreneurs définies au B du 3 de
+l'article 42 de la loi n° 95-115 du 4 février 1995 d'orientation pour
+l'aménagement et le développement du territoire, ainsi que dans les zones de
+revitalisation rurale mentionnées à l'article 1465 A.
+
+Pour bénéficier du taux réduit, l'acquéreur doit prendre, lors de la mutation,
+l'engagement de maintenir l'exploitation du bien acquis pendant une période
+minimale de cinq ans à compter de cette date.
+
+Lorsque l'engagement prévu au deuxième alinéa n'est pas respecté, l'acquéreur
+est tenu d'acquitter, à première réquisition, le complément d'imposition dont
+il avait été dispensé.
+
+Le bénéfice de la réduction est subordonné au respect du règlement (UE) n°
+1407/2013 de la Commission, du 18 décembre 2013, relatif à l'application des
+articles 107 et 108 du traité sur le fonctionnement de l'Union européenne aux
+aides de minimis.
+
+
+```catala
+champ d'application TauxRéduit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette zone_2015
+  définition zone_éligible égal à
+    texte sous forme Cgi722bis_2015_06_06 et
+    (zone sous forme ZoneFrancheUrbaine ou
+     zone sous forme ZoneRevitalisationRurale)
+  # « l'engagement de maintenir l'exploitation du bien acquis pendant une
+  # période minimale de cinq ans » ; « subordonné au respect du règlement
+  # [...] de minimis ».
+  définition réduction égal à
+    applicable et zone_éligible et engagement_cinq_ans et de_minimis_respecté
+```
+
+### Version du 2024-07-01 au 2025-02-16 | LEGIARTI000048846440
+
+Le taux de 2 % du droit de mutation prévu à l'article 719 est réduit à 0 %
+pour les acquisitions de fonds de commerce et de clientèles réalisées dans les
+zones franches urbaines-territoires entrepreneurs définies au B du 3 de
+l'article 42 de la loi n° 95-115 du 4 février 1995 d'orientation pour
+l'aménagement et le développement du territoire, ainsi que dans les zones
+France ruralités revitalisation mentionnées aux II et III de l'article 44
+quindecies A.
+
+Pour bénéficier du taux réduit, l'acquéreur doit prendre, lors de la mutation,
+l'engagement de maintenir l'exploitation du bien acquis pendant une période
+minimale de cinq ans à compter de cette date.
+
+Lorsque l'engagement prévu au deuxième alinéa n'est pas respecté, l'acquéreur
+est tenu d'acquitter, à première réquisition, le complément d'imposition dont
+il avait été dispensé.
+
+Le bénéfice de la réduction est subordonné au respect du règlement (UE) n°
+1407/2013 de la Commission, du 18 décembre 2013, relatif à l'application des
+articles 107 et 108 du traité sur le fonctionnement de l'Union européenne aux
+aides de minimis.
+
+
+```catala
+champ d'application TauxRéduit:
+  exception zone_2015
+  définition zone_éligible
+  sous condition
+    texte sous forme Cgi722bis_2024_07_01 ou
+    texte sous forme Cgi722bis_2025_02_16
+  conséquence égal à
+    zone sous forme ZoneFrancheUrbaine ou
+    zone sous forme ZoneFranceRuralitésRevitalisation
+```
+
+### Version du 2025-02-16 au 2026-01-01 | LEGIARTI000051217133
+
+Le taux de 2 % du droit de mutation prévu à l'article 719 est réduit à 0 %
+pour les acquisitions de fonds de commerce et de clientèles réalisées dans les
+zones franches urbaines-territoires entrepreneurs définies au B du 3 de
+l'article 42 de la loi n° 95-115 du 4 février 1995 d'orientation pour
+l'aménagement et le développement du territoire, ainsi que dans les zones
+France ruralités revitalisation mentionnées aux II et III de l'article 44
+quindecies A.
+
+Pour bénéficier du taux réduit, l'acquéreur doit prendre, lors de la mutation,
+l'engagement de maintenir l'exploitation du bien acquis pendant une période
+minimale de cinq ans à compter de cette date.
+
+Lorsque l'engagement prévu au deuxième alinéa n'est pas respecté, l'acquéreur
+est tenu d'acquitter, à première réquisition, le complément d'imposition dont
+il avait été dispensé.
+
+Le bénéfice de la réduction est subordonné au respect du règlement (UE)
+2023/2831 de la Commission du 13 décembre 2023 relatif à l'application des
+articles 107 et 108 du traité sur le fonctionnement de l'Union européenne aux
+aides de minimis.
+
+
+(Le code de la rédaction du 1er juillet 2024 vaut aussi pour celle-ci ; seul
+le règlement de minimis visé change.)
+
+### Version à compter du 2026-01-01 | LEGIARTI000053544523
+
+Le taux de 2 % du droit de mutation prévu à l'article 719 est réduit à 0 %
+pour les acquisitions de fonds de commerce et de clientèles réalisées dans les
+zones France ruralités revitalisation mentionnées aux II et III de l'article
+44 quindecies A.
+
+Pour bénéficier du taux réduit, l'acquéreur doit prendre, lors de la mutation,
+l'engagement de maintenir l'exploitation du bien acquis pendant une période
+minimale de cinq ans à compter de cette date.
+
+Lorsque l'engagement prévu au deuxième alinéa n'est pas respecté, l'acquéreur
+est tenu d'acquitter, à première réquisition, le complément d'imposition dont
+il avait été dispensé.
+
+Le bénéfice de la réduction est subordonné au respect du règlement (UE)
+2023/2831 de la Commission du 13 décembre 2023 relatif à l'application des
+articles 107 et 108 du traité sur le fonctionnement de l'Union européenne aux
+aides de minimis.
+
+
+```catala
+champ d'application TauxRéduit:
+  exception zone_2015
+  définition zone_éligible
+  sous condition texte sous forme Cgi722bis_2026_01_01
+  conséquence égal à zone sous forme ZoneFranceRuralitésRevitalisation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-06-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxRéduit:
+  résultat zrr_2015 contenu TauxRéduit
+  résultat zrr_2024 contenu TauxRéduit
+  résultat zfu_2025 contenu TauxRéduit
+  résultat zfu_2026 contenu TauxRéduit
+  résultat frr_2026 contenu TauxRéduit
+  résultat sans_engagement contenu TauxRéduit
+  résultat veille contenu TauxRéduit
+
+champ d'application TestTauxRéduit:
+  définition zrr_2015 égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2024-06-30| -- zone: ZoneRevitalisationRurale
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  définition zrr_2024 égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2024-07-01| -- zone: ZoneRevitalisationRurale
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  définition zfu_2025 égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2025-12-31| -- zone: ZoneFrancheUrbaine
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  définition zfu_2026 égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2026-01-01| -- zone: ZoneFrancheUrbaine
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  définition frr_2026 égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2026-01-01|
+    -- zone: ZoneFranceRuralitésRevitalisation
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  définition sans_engagement égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2026-12-15|
+    -- zone: ZoneFranceRuralitésRevitalisation
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: vrai }
+  définition veille égal à résultat de TauxRéduit avec {
+    -- date_appréciation: |2015-06-05| -- zone: ZoneFrancheUrbaine
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  assertion zrr_2015.réduction
+  assertion non zrr_2024.réduction
+  assertion zfu_2025.réduction
+  assertion non zfu_2026.réduction
+  assertion frr_2026.réduction
+  assertion non sans_engagement.réduction
+  assertion non veille.applicable et non veille.réduction
+```

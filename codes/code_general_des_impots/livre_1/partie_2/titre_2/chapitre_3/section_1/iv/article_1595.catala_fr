@@ -1,0 +1,192 @@
+> Module Cgi_1595
+
+> Usage de Cgi_675
+
+## Code général des impôts, article 1595
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre II : Impositions départementales ; Chapitre III : Enregistrement ; Section I : Droit d'enregistrement et taxe de publicité foncière ; IV : Réduction des droits_
+
+**Taxe additionnelle départementale sur les ventes de fonds de commerce.** Le
+champ TaxeAdditionnelle donne la taxe additionnelle perçue au profit du
+département sur la mutation à titre onéreux d'un office ministériel (3°),
+d'un fonds de commerce ou d'une clientèle (4°), d'un droit à bail ou du
+bénéfice d'une promesse de bail (5°) : 0 jusqu'à 23 000 €, 0,60 % de 23 000
+€ à 107 000 €, 1,40 % au-delà, arrondie à l'euro le plus proche (article
+675, module Cgi_675). Une rédaction, en vigueur depuis le 31 mars 2002.
+Avant, pas de règle.
+
+Lectures retenues. La valeur taxable est celle du droit auquel la taxe
+s'ajoute (article 719 pour un fonds, 725 pour un droit au bail). « Comprise
+entre 23 000 € et 107 000 € » : la fraction supérieure à 23 000 € et
+n'excédant pas 107 000 €. Non écrits : les taux de 1,60 % et 0,50 % (1° et
+2°, immeubles et meubles vendus publiquement).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1595_2002_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Mutation:
+  # 3° : office ministériel.
+  -- Office
+  # 4° : fonds de commerce ou clientèle.
+  -- FondsDeCommerce
+  # 5° : droit à bail ou bénéfice d'une promesse de bail.
+  -- DroitAuBail
+  # Toute autre mutation (immeubles, meubles vendus publiquement) : non
+  # écrite ici.
+  -- AutreMutation
+
+déclaration champ d'application TaxeAdditionnelle:
+  # Date de l'acte ou de la convention.
+  entrée date_appréciation contenu date
+  entrée mutation contenu Mutation
+  entrée valeur_taxable contenu argent
+  interne texte contenu Texte
+  interne fraction contenu argent dépend de
+    plancher contenu argent, plafond contenu optionnel de argent
+  résultat applicable contenu booléen
+  résultat perçue contenu booléen
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi1595_2002_03_31
+```
+
+### Version à compter du 2002-03-31 | LEGIARTI000006312235
+
+Est perçue au profit des départements une taxe additionnelle aux droits
+d'enregistrement ou à la taxe de publicité foncière exigibles sur les
+mutations à titre onéreux :
+
+1° d'immeubles ou de droits immobiliers situés sur leur territoire passibles
+de la taxe de publicité foncière ou de droits d'enregistrement aux taux prévus
+aux articles 683 bis et 810 ;
+
+2° de meubles corporels vendus publiquement dans le département ;
+
+3° d'offices ministériels ayant leur siège dans le département ;
+
+4° de fonds de commerce ou de clientèle établis sur leur territoire et de
+marchandises neuves dépendant de ces fonds ;
+
+5° de droit à bail ou de bénéfice d'une promesse de bail portant sur tout ou
+partie d'un immeuble quelle que soit la forme donnée par les parties, qu'elle
+soit qualifiée cession de pas de porte, indemnité de départ ou autrement.
+
+Cette taxe, dont la perception est confiée au service des impôts, est fixée à
+1,60%. Le taux est fixé à 0,50% pour les mutations à titre onéreux visées au
+2°. Pour les mutations visées aux 3°, 4° et 5° ci-dessus constatées par un
+acte passé ou une convention conclue à compter du 1er janvier 2002, les taux
+de la taxe sont fixés à :
+
+FRACTION DE LA VALEUR TAXABLE
+
+TARIF APPLICABLE
+
+%
+
+N'excédant pas 23 000 €
+
+0
+
+Comprise entre 23 000 € et 107 000 €
+
+0,60
+
+Supérieure à 107 000 €
+
+1,40
+
+Elle est soumise aux règles qui gouvernent l'exigibilité, la restitution et le
+recouvrement des droits ou de la taxe auxquels elle s'ajoute (1).
+
+```catala
+champ d'application TaxeAdditionnelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition perçue égal à
+    applicable et
+    (mutation sous forme Office ou mutation sous forme FondsDeCommerce
+     ou mutation sous forme DroitAuBail)
+  définition fraction de plancher, plafond égal à
+    soit haut égal à
+      selon plafond sous forme
+      -- Présent contenu p: si valeur_taxable < p alors valeur_taxable sinon p
+      -- Absent: valeur_taxable
+    dans
+    si haut > plancher alors haut - plancher sinon 0 €
+  # Barème des 3°, 4° et 5° : 0 jusqu'à 23 000 €, 0,60 % de 23 000 € à 107
+  # 000 €, 1,40 % au-delà.
+  définition taxe égal à
+    si perçue alors
+      (résultat de Cgi_675.ArrondiImposition avec {
+        -- date_appréciation: date_appréciation
+        -- montant:
+             fraction de 23 000 €, Présent contenu 107 000 € * 0,006
+             + fraction de 107 000 €, Absent * 0,014 }).montant_arrondi
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat exemple contenu TaxeAdditionnelle
+  résultat au_seuil contenu TaxeAdditionnelle
+  résultat grand contenu TaxeAdditionnelle
+  résultat autre contenu TaxeAdditionnelle
+  résultat veille contenu TaxeAdditionnelle
+
+champ d'application TestTaxe:
+  # BOI-ENR-DMTOM-10-20-20 : fonds de 250 000 €.
+  définition exemple égal à résultat de TaxeAdditionnelle avec {
+    -- date_appréciation: |2002-03-31| -- mutation: FondsDeCommerce
+    -- valeur_taxable: 250 000 € }
+  définition au_seuil égal à résultat de TaxeAdditionnelle avec {
+    -- date_appréciation: |2026-12-15| -- mutation: FondsDeCommerce
+    -- valeur_taxable: 23 000 € }
+  définition grand égal à résultat de TaxeAdditionnelle avec {
+    -- date_appréciation: |2026-12-15| -- mutation: DroitAuBail
+    -- valeur_taxable: 30 000 000 € }
+  définition autre égal à résultat de TaxeAdditionnelle avec {
+    -- date_appréciation: |2026-12-15| -- mutation: AutreMutation
+    -- valeur_taxable: 250 000 € }
+  définition veille égal à résultat de TaxeAdditionnelle avec {
+    -- date_appréciation: |2002-03-30| -- mutation: FondsDeCommerce
+    -- valeur_taxable: 250 000 € }
+  assertion exemple.perçue et exemple.taxe = 2 506 €
+  assertion au_seuil.taxe = 0 €
+  assertion grand.taxe = 504 € + 418 502 €
+  assertion non autre.perçue et autre.taxe = 0 €
+  assertion non veille.applicable et veille.taxe = 0 €
+```

@@ -1,0 +1,141 @@
+> Module Cgi_638_a
+
+## Code général des impôts, article 638 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; I : Des formalités ; A : Champ d'application respectif de la formalité de l'enregistrement et de la formalité fusionnée - Délais ; 1 : Actes et mutations soumis à la formalité de l'enregistrement ; b : Mutations et autres opérations résultant de conventions verbales_
+
+**Opérations sur le capital sans acte : déclaration dans le mois.** Le champ
+DéclarationDOpération dit si la formation, la transformation ou
+l'augmentation du capital d'une société ou d'un groupement d'intérêt
+économique, faite sans acte, doit être déclarée, et le dernier jour du mois
+qui suit sa réalisation ; les augmentations en numéraire, par incorporation
+de bénéfices, de réserves ou de provisions, et les augmentations nettes des
+sociétés à capital variable constatées à la clôture d'un exercice ne le sont
+pas. Une rédaction, en vigueur depuis le 1er janvier 2021. Avant, pas de
+règle.
+
+Lectures retenues. Le mois se compte de quantième en quantième,
+le jour de départ non compté ; parti du dernier jour d'un mois, il expire le
+dernier jour du mois suivant ; à défaut de quantième identique, le dernier
+jour du mois (BOI-ENR-DG-40-10-40, n° 30 et 40). La prorogation au premier
+jour ouvrable (article 648) n'est pas écrite. Les opérations sont passibles
+des mêmes droits que les actes correspondants (deuxième alinéa) : l'appelant
+les tient des articles 810 à 816 (modules Cgi_810 à Cgi_816). Le décret
+d'application n'est pas écrit.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi638a_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération ModeAugmentation:
+  -- Numéraire
+  -- Incorporation
+  -- CapitalVariable
+  -- AutreAugmentation
+
+déclaration énumération Opération:
+  -- Formation
+  -- Transformation
+  -- AugmentationDeCapital contenu ModeAugmentation
+
+déclaration champ d'application DéclarationDOpération:
+  # Date de réalisation de l'opération.
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi638a_2021_01_01
+```
+
+### Version à compter du 2021-01-01 | LEGIARTI000042911335
+
+A défaut d'acte les constatant, la formation ou la transformation d'une
+société ou d'un groupement d'intérêt économique, l'augmentation, de leur
+capital, à l'exception des augmentations de capital en numéraire et par
+incorporation de bénéfices, de réserves ou de provisions et des augmentations
+nettes de capital de société à capital variable constatées à la clôture d'un
+exercice, doivent donner lieu au dépôt d'une déclaration au service des impôts
+compétent dans le mois qui suit leur réalisation.
+
+Ces opérations sont passibles des mêmes droits ou taxes que les actes
+correspondants.
+
+Un décret fixe les conditions d'application du présent article (1).
+
+```catala
+champ d'application DéclarationDOpération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition déclaration_due égal à
+    applicable et
+    (selon opération sous forme
+     -- AugmentationDeCapital contenu m: m sous forme AutreAugmentation
+     -- n'importe quel: vrai)
+  # « dans le mois qui suit leur réalisation ».
+  définition date_limite égal à
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors
+      Date.dernier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois)
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat formation contenu DéclarationDOpération
+  résultat apport contenu DéclarationDOpération
+  résultat réserves contenu DéclarationDOpération
+  résultat veille contenu DéclarationDOpération
+
+champ d'application TestDéclaration:
+  définition formation égal à résultat de DéclarationDOpération avec {
+    -- date_appréciation: |2021-01-01| -- opération: Formation }
+  définition apport égal à résultat de DéclarationDOpération avec {
+    -- date_appréciation: |2026-05-31|
+    -- opération: AugmentationDeCapital contenu AutreAugmentation }
+  définition réserves égal à résultat de DéclarationDOpération avec {
+    -- date_appréciation: |2026-05-31|
+    -- opération: AugmentationDeCapital contenu Incorporation }
+  définition veille égal à résultat de DéclarationDOpération avec {
+    -- date_appréciation: |2020-12-31| -- opération: Formation }
+  assertion formation.déclaration_due et formation.date_limite = |2021-02-01|
+  assertion apport.déclaration_due et apport.date_limite = |2026-06-30|
+  assertion non réserves.déclaration_due
+  assertion non veille.applicable et non veille.déclaration_due
+```
