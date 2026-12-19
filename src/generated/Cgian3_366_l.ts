@@ -17,6 +17,7 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi1668 from "./Cgi_1668.js"
 import * as cgi1668D from "./Cgi_1668_d.js"
 
 const $P0 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3_quater/article_366_l.catala_fr", 36, 12, 36, 17, ["Code général des impôts, annexe III, article 366 L"])
