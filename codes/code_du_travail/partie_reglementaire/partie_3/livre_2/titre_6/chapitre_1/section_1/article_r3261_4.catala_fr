@@ -1,0 +1,123 @@
+> Module Travail_r3261_4
+
+## Code du travail, article R3261-4
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre VI : Avantages divers ; Chapitre Ier : Frais de transport ; Section 1 Prise en charge des frais de transports publics dans la région Ile-de-france_
+
+**Délai de remboursement des titres de transport et répartition mensuelle
+des titres annuels.** Remboursement donne le dernier jour où l'employeur
+rembourse les titres validés pour un mois (« au plus tard, à la fin du mois
+suivant celui pour lequel ils ont été validés ») et, pour un titre annuel,
+la prise en charge répartie mensuellement sur la période d'utilisation.
+Lectures retenues : la date d'appréciation est un jour du mois pour lequel
+les titres ont été validés ; la part mensuelle d'un titre annuel est la
+prise en charge totale divisée par le nombre de mois d'utilisation, au
+centime le plus proche. Rédaction du 1er janvier 2009 seule tenue ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr32614_2009_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Remboursement:
+  # Un jour du mois pour lequel les titres ont été validés.
+  entrée date_appréciation contenu date
+  # Prise en charge totale d'un titre annuel (zéro sinon).
+  entrée prise_en_charge_titre_annuel contenu argent
+  # Nombre de mois d'utilisation du titre annuel.
+  entrée mois_utilisation contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat part_mensuelle contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Travailr32614_2009_01_01
+```
+
+### Version à compter du 2009-01-01 | LEGIARTI000020080265
+
+L'employeur procède au remboursement des titres achetés par les salariés dans
+les meilleurs délais et, au plus tard, à la fin du mois suivant celui pour
+lequel ils ont été validés. Les titres dont la période de validité est
+annuelle font l'objet d'une prise en charge répartie mensuellement pendant la
+période d'utilisation.
+
+### Règles
+
+```catala
+champ d'application Remboursement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « au plus tard, à la fin du mois suivant celui pour lequel ils ont été
+  # validés »
+  définition date_limite égal à
+    Date.dernier_jour_du_mois de
+      (Date.premier_jour_du_mois de date_appréciation + 1 mois)
+
+  # « une prise en charge répartie mensuellement pendant la période
+  # d'utilisation »
+  définition part_mensuelle égal à
+    si non applicable ou mois_utilisation <= 0 alors 0 €
+    sinon prise_en_charge_titre_annuel / (décimal de mois_utilisation)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRemboursement:
+  résultat janvier contenu Remboursement
+  résultat décembre contenu Remboursement
+  résultat annuel contenu Remboursement
+  résultat avant contenu Remboursement
+
+champ d'application TestRemboursement:
+  définition janvier égal à résultat de Remboursement avec {
+    -- date_appréciation: |2026-01-15| -- prise_en_charge_titre_annuel: 0 €
+    -- mois_utilisation: 0 }
+  assertion janvier.date_limite = |2026-02-28|
+  définition décembre égal à résultat de Remboursement avec {
+    -- date_appréciation: |2026-12-31| -- prise_en_charge_titre_annuel: 0 €
+    -- mois_utilisation: 0 }
+  assertion décembre.date_limite = |2027-01-31|
+  définition annuel égal à résultat de Remboursement avec {
+    -- date_appréciation: |2026-01-01| -- prise_en_charge_titre_annuel: 488,40 €
+    -- mois_utilisation: 11 }
+  assertion annuel.part_mensuelle = 44,40 €
+  définition avant égal à résultat de Remboursement avec {
+    -- date_appréciation: |2008-12-31| -- prise_en_charge_titre_annuel: 488,40 €
+    -- mois_utilisation: 11 }
+  assertion non avant.applicable
+  assertion avant.part_mensuelle = 0 €
+```
