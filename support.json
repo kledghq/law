@@ -476,9 +476,9 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 85,
+      "calls": 93,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -486,14 +486,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -956,9 +948,9 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 85,
+      "calls": 93,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -966,14 +958,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -1441,9 +1425,9 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 99,
+      "calls": 107,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -1451,14 +1435,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -1925,9 +1901,9 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 99,
+      "calls": 107,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -1935,14 +1911,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -2391,9 +2359,9 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 96,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -2401,14 +2369,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -2844,9 +2804,9 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 85,
+      "calls": 93,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -2854,14 +2814,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -3329,9 +3281,9 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 99,
+      "calls": 107,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -3339,14 +3291,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -3813,9 +3757,9 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 85,
+      "calls": 93,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -3823,14 +3767,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -4279,9 +4215,9 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 96,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -4289,14 +4225,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -4713,9 +4641,9 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 99,
+      "calls": 107,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -4723,14 +4651,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -5165,9 +5085,9 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 96,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -5175,14 +5095,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -5586,9 +5498,9 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 96,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -5596,14 +5508,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -6027,9 +5931,9 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 99,
+      "calls": 107,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -6037,14 +5941,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
@@ -6493,9 +6389,9 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 96,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 19,
+      "api-unused": 11,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -6503,14 +6399,6 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "PAY-103",
-       "PAY-104",
-       "PAY-105",
-       "PAY-106",
-       "PAY-107",
-       "PAY-108",
-       "PAY-109",
-       "PAY-110",
        "PAY-116",
        "PAY-117",
        "PAY-118",
