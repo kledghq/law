@@ -1,0 +1,110 @@
+> Module Cibs_l211_107
+
+## Code des impositions sur les biens et services, article L211-107
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 5 : Dispositifs particuliers ; Sous-section 1 : Règles particulières d'assujettissement ; Paragraphe 3 : Transmission d'une activité économique autonome_
+
+**Transmission d'une activité économique autonome : définition.** Le champ
+ActivitéAutonome dit si le transfert d'un ensemble d'éléments corporels et,
+le cas échéant, incorporels est la transmission d'une activité économique
+autonome : il a pour objet la poursuite d'une activité économique (1°) et
+l'ensemble transféré suffit au bénéficiaire pour la poursuivre de manière
+autonome (2°). Une rédaction, en vigueur à compter du 1er janvier 2027 ;
+jusque-là, l'article 257 bis du code général des impôts (module Cgi_257_bis).
+Avant 2027, pas de règle.
+
+Lecture retenue : l'appelant apprécie les deux conditions, la seconde
+« compte tenu des caractéristiques propres de l'activité économique en
+cause » ; ce champ les combine.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl211107_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ActivitéAutonome:
+  # Jour du transfert.
+  entrée date_appréciation contenu date
+  entrée poursuite_activité contenu booléen
+  entrée ensemble_suffisant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat transmission contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl211107_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526655
+
+La transmission d'une activité économique autonome s'entend du transfert d'un
+ensemble d'éléments corporels et, le cas échéant, incorporels qui remplit
+l'ensemble des conditions suivantes :
+
+1° Ce transfert a pour objet la poursuite d'une activité économique ;
+
+2° L'ensemble des éléments transféré est suffisant pour permettre au
+bénéficiaire de la transmission de poursuivre, de manière autonome, cette
+activité. Cette condition est appréciée compte tenu des caractéristiques
+propres de l'activité économique en cause.
+
+```catala
+champ d'application ActivitéAutonome:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « l'ensemble des conditions suivantes » : 1° et 2°.
+  définition transmission égal à
+    applicable et poursuite_activité et ensemble_suffisant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestActivité:
+  résultat fonds contenu ActivitéAutonome
+  résultat insuffisant contenu ActivitéAutonome
+  résultat veille contenu ActivitéAutonome
+
+champ d'application TestActivité:
+  définition fonds égal à résultat de ActivitéAutonome avec {
+    -- date_appréciation: |2027-01-01| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai }
+  définition insuffisant égal à résultat de ActivitéAutonome avec {
+    -- date_appréciation: |2027-06-30| -- poursuite_activité: vrai
+    -- ensemble_suffisant: faux }
+  définition veille égal à résultat de ActivitéAutonome avec {
+    -- date_appréciation: |2026-12-31| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai }
+  assertion fonds.transmission
+  assertion non insuffisant.transmission
+  assertion non veille.applicable et non veille.transmission
+```
