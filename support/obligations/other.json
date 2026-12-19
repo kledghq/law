@@ -677,12 +677,13 @@
       "issue": "regulated-activities",
       "frequency": "each year: balance by April or May (according to the VAT regime), instalment in October",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/other-taxes/tgap-kinds.ts",
+          "components/features/other-taxes/tgap-section.tsx",
+          "lib/mcp/small-returns-tools.ts",
           "lib/other-taxes/tgap.ts"
         ],
-        "note": "lib/other-taxes/tgap.ts calls tgapInstalment and wasteTaxCalendar, lib/other-taxes/tgap-kinds.ts calls tgapOperationComponents; the page shows the instalment and the waste-tax due days, deadline tgap-acompte. Partial: the indexation rate is typed by the user, the decree on the waste-tax instalments is not held, the instalment reduction and cessation are not offered."
+        "note": "lib/other-taxes/tgap.ts calls tgapInstalment (with the reduced values declared per component and the final amount once every line is known), the cessation rule (cessationBeforeInstalment, vatCessation, fallbackDays), lateInterest and latePaymentSurcharge for the amounts at risk; components/features/other-taxes/tgap-section.tsx lets the user declare a reduced instalment and a cessation date and shows the admitted / not admitted state, the new deadline and the risk; MCP get_tgap / save_tgap_facts (lib/mcp/small-returns-tools.ts). The indexation rate stays typed: no held text gives it (an arrêté records the inflation)."
       },
       "law": [
         "tgapLiability",

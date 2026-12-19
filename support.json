@@ -342,21 +342,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -380,22 +378,20 @@
      }
     },
     "forms": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 119,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -436,24 +432,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 102,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 104,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -566,6 +558,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -607,6 +600,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -633,9 +627,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -771,21 +763,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -809,22 +799,20 @@
      }
     },
     "forms": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 119,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -865,24 +853,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 102,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 104,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -996,6 +980,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -1037,6 +1022,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -1063,9 +1049,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -1205,21 +1189,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -1247,9 +1229,9 @@
      "tagged": true,
      "rules": 120,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
@@ -1258,9 +1240,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1301,24 +1281,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 116,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 118,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1429,6 +1405,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -1470,6 +1447,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -1496,11 +1474,9 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -1640,21 +1616,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -1682,9 +1656,9 @@
      "tagged": true,
      "rules": 120,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
@@ -1693,9 +1667,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1736,24 +1708,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 116,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 118,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1864,6 +1832,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -1905,6 +1874,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -1931,11 +1901,9 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -2115,9 +2083,9 @@
      "tagged": true,
      "rules": 95,
      "counts": {
-      "calls": 80,
+      "calls": 81,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 9,
       "no-rule": 4
@@ -2126,9 +2094,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2169,24 +2135,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 113,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 115,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2267,6 +2229,7 @@
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-TGAP",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
@@ -2303,6 +2266,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -2333,9 +2297,7 @@
      "IR-MICRO-BOOKS",
      "IR-MICRO-CEILING",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "IR-2031",
@@ -2482,21 +2444,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -2520,22 +2480,20 @@
      }
     },
     "forms": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 119,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2576,24 +2534,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 102,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 104,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2705,6 +2659,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -2746,6 +2701,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -2773,9 +2729,7 @@
      "CO-SA-GOVERNANCE",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "CO-SA-FIVE-YEARS"
@@ -2916,21 +2870,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -2958,9 +2910,9 @@
      "tagged": true,
      "rules": 120,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
@@ -2969,9 +2921,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3012,24 +2962,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 116,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 118,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3140,6 +3086,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -3181,6 +3128,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -3207,11 +3155,9 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -3351,21 +3297,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -3389,22 +3333,20 @@
      }
     },
     "forms": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 119,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3445,24 +3387,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 102,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 104,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3576,6 +3514,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -3617,6 +3556,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -3643,9 +3583,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [],
     "out-of-scope": [
@@ -3824,9 +3762,9 @@
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 78,
+      "calls": 79,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 7,
       "no-rule": 4
@@ -3835,9 +3773,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3878,24 +3814,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 113,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 115,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3967,6 +3899,7 @@
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-TGAP",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
@@ -4003,6 +3936,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -4029,9 +3963,7 @@
      "ACC-ANTI-FRAUD",
      "IR-CFE-SCI",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "IR-PARTNERS",
@@ -4172,21 +4104,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -4214,9 +4144,9 @@
      "tagged": true,
      "rules": 116,
      "counts": {
-      "calls": 101,
+      "calls": 102,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 5
@@ -4225,9 +4155,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4268,24 +4196,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 116,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 118,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4387,6 +4311,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -4428,6 +4353,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -4453,9 +4379,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "TNS-DECLARATION",
@@ -4633,9 +4557,9 @@
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 78,
+      "calls": 79,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 7,
       "no-rule": 4
@@ -4644,9 +4568,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4687,24 +4609,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 113,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 115,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4776,6 +4694,7 @@
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-TGAP",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
@@ -4812,6 +4731,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -4840,9 +4760,7 @@
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "IR-2031",
@@ -5026,9 +4944,9 @@
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 78,
+      "calls": 79,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 7,
       "no-rule": 4
@@ -5037,9 +4955,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5080,24 +4996,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 113,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 115,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5169,6 +5081,7 @@
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-TGAP",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
@@ -5205,6 +5118,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -5233,9 +5147,7 @@
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "IR-2031",
@@ -5381,21 +5293,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 146,
-      "partial": 1,
+      "calls": 147,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-162"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -5423,9 +5333,9 @@
      "tagged": true,
      "rules": 120,
      "counts": {
-      "calls": 103,
+      "calls": 104,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 5
@@ -5434,9 +5344,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5477,24 +5385,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 116,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 118,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5605,6 +5509,7 @@
      "OTH-182B",
      "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
+     "OTH-TGAP",
      "OTH-TSCA",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
@@ -5646,6 +5551,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -5672,9 +5578,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "CO-APPROVAL-SCA",
@@ -5856,9 +5760,9 @@
      "tagged": true,
      "rules": 91,
      "counts": {
-      "calls": 78,
+      "calls": 79,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 7,
       "no-rule": 4
@@ -5867,9 +5771,7 @@
       "partial": [
        "FRM-123"
       ],
-      "api-unused": [
-       "FRM-006"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5910,24 +5812,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 113,
-      "partial": 1,
-      "api-unused": 1,
+      "calls": 115,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "PAY-120"
-      ],
-      "api-unused": [
-       "PAY-119"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5995,6 +5893,7 @@
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-TGAP",
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
@@ -6031,6 +5930,7 @@
      "PAY-TERMINATION-CONTRIBUTION",
      "PAY-SICK-PAY",
      "PAY-TRANSPORT",
+     "PAY-SALARY-PAYMENT",
      "PAY-APPRENTICE-CONTRACT",
      "PAY-VALUE-SHARING-11",
      "VAT-CA3",
@@ -6061,9 +5961,7 @@
      "IR-MICRO-CEILING",
      "IR-EI-DENOMINATION",
      "LOC-1329-DEF",
-     "OTH-TGAP",
-     "PAY-COLLECTIVE-AGREEMENT",
-     "PAY-SALARY-PAYMENT"
+     "PAY-COLLECTIVE-AGREEMENT"
     ],
     "missing": [
      "IR-2031",

@@ -1903,11 +1903,12 @@
       "frequency": "each month",
       "penalty": "Fine of the 3rd class (C. trav. art. R3246-1)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/payroll/pay-period.service.ts",
           "lib/payroll/salary-payment.ts"
         ],
-        "note": "lib/payroll/salary-payment.ts calls salaryPaymentMethod, salaryCashAdvances, salaryCashLimit and monthlySalaryPayment (from the previous recorded payment); checks and hint on the payroll month and the MCP pay-period view. Partial: no record of the employee asking for cash, no account-holder condition, excluded workers (homeworkers, seasonal, intermittent, temporary) not passed, the half-month advance on request not offered."
+        "note": "lib/payroll/salary-payment.ts calls salaryPaymentMethod, salaryCashAdvances, salaryCashLimit and monthlySalaryPayment per employee (from the previous recorded payment; a corporate officer excluded, Kledg's contract kinds hold no homeworker, seasonal, intermittent or temporary worker); the employee form records the cash request and the fortnight advance request (migration 20270407093000_employee_salary_payment_requests), a cash advance without request and a refused cash request are flagged, the advance the law gives is shown with the checks on the payroll month (lib/payroll/pay-period.service.ts) and in MCP. Not held: the account-holder condition (Kledg holds no employee bank account data)."
       },
       "law": [
         "salaryCashLimit",
