@@ -462,7 +462,10 @@
         ],
         "note": "The share register notes on a transfer that the 2759 is due within the month; Kledg computes no duty and produces no 2759."
       },
-      "law": [],
+      "law": [
+        "shareTransferDuty",
+        "registrationDutyPayer"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
@@ -485,7 +488,9 @@
         "where": [],
         "note": "Kledg holds the capital changes only as accounting entries."
       },
-      "law": [],
+      "law": [
+        "corporateActRegistration"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
@@ -894,7 +899,9 @@
         "where": [],
         "note": "Kledg records the purchase as fixed assets. Missing: the registration and the duties computed from the price."
       },
-      "law": [],
+      "law": [
+        "businessPurchaseDuty"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
