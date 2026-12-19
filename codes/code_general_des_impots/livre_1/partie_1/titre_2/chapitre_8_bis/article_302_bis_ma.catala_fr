@@ -1,0 +1,226 @@
+> Module Cgi_302_bis_ma
+
+## Code général des impôts, article 302 bis MA
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre VIII bis : Taxe sur certaines dépenses de publicité_
+
+**Taxe sur certaines dépenses de publicité (imprimés publicitaires et
+journaux gratuits), jusqu'à la taxe due au titre de 2024.** Le champ Taxe
+donne la taxe due au titre d'une année : 1 % du montant hors taxe des
+dépenses engagées l'année civile précédente pour la réalisation ou la
+distribution d'imprimés publicitaires et les annonces dans les journaux
+gratuits (III et IV), par toute personne assujettie à la TVA dont le
+chiffre d'affaires de l'année civile précédente est supérieur à 763 000 €
+hors TVA (II). Elle est déclarée et liquidée sur l'annexe à la déclaration
+des opérations du mois de mars de l'année au titre de laquelle elle est due
+(V : ligne de l'annexe 3310-A), et acquittée au plus tard lors de son dépôt.
+
+Lectures retenues : la date d'appréciation est dans l'année au titre de
+laquelle la taxe est due (l'année qui suit les dépenses) ; les dépenses
+sont données en entrée hors exclusions a) et b) ; « supérieur à 763 000 € » :
+à 763 000 €, la taxe n'est pas due ; la taxe est arrondie au centime.
+L'article est abrogé le 1er janvier 2025 : les dépenses engagées à compter
+de 2024 relèvent des articles L454-30 et suivants du code des impositions
+sur les biens et services (modules Cibs_l454_36 et Cibs_l454_37), qui les
+taxent au titre de l'année où elles sont engagées. Rédactions tenues :
+celles du 31 mars 2002 et du 1er janvier 2024.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi302bisma_2002_03_31
+  -- Cgi302bisma_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taxe:
+  # Un jour de l'année au titre de laquelle la taxe est due.
+  entrée date_appréciation contenu date
+  entrée assujetti_à_la_tva contenu booléen
+  # Chiffre d'affaires hors TVA de l'année civile précédente.
+  entrée chiffre_affaires contenu argent
+  # Dépenses hors TVA de l'année civile précédente (III), hors exclusions.
+  entrée dépenses contenu argent
+  interne texte contenu Texte
+  résultat due contenu booléen
+  résultat taux contenu décimal
+  résultat taxe contenu argent
+  # Premier jour du mois de mars dont la déclaration porte l'annexe.
+  résultat mois_de_déclaration contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi302bisma_2002_03_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi302bisma_2024_01_01
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2002-03-31 au 2024-01-01 | LEGIARTI000006304574
+
+I. – Il est institué à compter du 1er janvier 1998 une taxe sur certaines
+dépenses de publicité.
+
+II. – Cette taxe est due par toute personne assujettie à la taxe sur la valeur
+ajoutée dont le chiffre d'affaires de l'année civile précédente est supérieur
+à 763 000 € hors taxe sur la valeur ajoutée.
+
+III. – Elle est assise sur les dépenses engagées au cours de l'année civile
+précédente et ayant pour objet :
+
+1° La réalisation ou la distribution d'imprimés publicitaires ;
+
+2° Les annonces et insertions dans les journaux mis gratuitement à la
+disposition du public.
+
+Sont toutefois exclues de l'assiette de la taxe :
+
+a) Les dépenses engagées pour les besoins d'activités non soumises à la taxe
+sur la valeur ajoutée en application des dispositions de l'article 256 B, du
+9° du 4 ou du 1° du 7 de l'article 261 ;
+
+b) Les dépenses afférentes à la réalisation ou à la distribution de catalogues
+adressés, destinés à des opérations de vente par correspondance ou à distance.
+
+IV. – Le taux de la taxe est fixé à 1 % du montant hors taxe sur la valeur
+ajoutée de ces dépenses.
+
+V. – La taxe est déclarée et liquidée sur l'annexe à la déclaration des
+opérations du mois de mars de l'année au titre de laquelle la taxe est due,
+déposée en application de l'article 287.
+
+Elle est acquittée au plus tard lors du dépôt de cette déclaration.
+
+VI. – La taxe est constatée, recouvrée et contrôlée selon les mêmes procédures
+et sous les mêmes sanctions, garanties et privilèges que la taxe sur la valeur
+ajoutée.
+
+Les réclamations sont présentées, instruites et jugées selon les règles
+applicables à cette même taxe.
+
+### Version du 2024-01-01 au 2025-01-01 | LEGIARTI000050084828
+
+I. – Il est institué à compter du 1er janvier 1998 une taxe sur certaines
+dépenses de publicité.
+
+II. – Cette taxe est due par toute personne assujettie à la taxe sur la valeur
+ajoutée dont le chiffre d'affaires de l'année civile précédente est supérieur
+à 763 000 € hors taxe sur la valeur ajoutée.
+
+III. – Elle est assise sur les dépenses engagées au cours de l'année civile
+précédente et ayant pour objet :
+
+1° La réalisation ou la distribution d'imprimés publicitaires ;
+
+2° Les annonces et insertions dans les journaux mis gratuitement à la
+disposition du public.
+
+Sont toutefois exclues de l'assiette de la taxe :
+
+a) Les dépenses engagées pour les besoins d'activités non soumises à la taxe
+sur la valeur ajoutée en application des dispositions de l'article 256 B, du
+9° du 4 ou du 1° du 7 de l'article 261 ;
+
+b) Les dépenses afférentes à la réalisation ou à la distribution de catalogues
+adressés, destinés à des opérations de vente par correspondance ou à distance.
+
+IV. – Le taux de la taxe est fixé à 1 % du montant hors taxe sur la valeur
+ajoutée de ces dépenses.
+
+V. – La taxe est déclarée et liquidée sur l'annexe à la déclaration des
+opérations du mois de mars de l'année au titre de laquelle la taxe est due,
+déposée en application de l'article 287.
+
+Elle est acquittée au plus tard lors du dépôt de cette déclaration.
+
+VI. – La taxe est constatée, recouvrée et contrôlée selon les mêmes procédures
+et sous les mêmes sanctions, garanties et privilèges que la taxe sur la valeur
+ajoutée.
+
+Les réclamations sont présentées, instruites et jugées selon les règles
+applicables à cette même taxe.
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II : « supérieur à 763 000 € hors taxe sur la valeur ajoutée ».
+  définition due égal à
+    non (texte sous forme AucunTexte) et assujetti_à_la_tva
+    et chiffre_affaires > 763 000 €
+
+  # IV : « 1 % du montant hors taxe sur la valeur ajoutée de ces dépenses ».
+  définition taux égal à si due alors 1 % sinon 0,0
+
+  définition taxe égal à dépenses * taux
+
+  # V : « la déclaration des opérations du mois de mars de l'année au titre
+  # de laquelle la taxe est due ».
+  définition mois_de_déclaration égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation), 3, 1
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Taxe
+
+champ d'application TestAvant:
+  # Abrogé le 1er janvier 2025.
+  définition r égal à résultat de Taxe avec {
+    -- date_appréciation: |2025-01-01| -- assujetti_à_la_tva: vrai
+    -- chiffre_affaires: 2 000 000 € -- dépenses: 10 000 € }
+  assertion non r.due et r.taxe = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat en_2018 contenu Taxe
+  résultat seuil contenu Taxe
+  résultat en_2024 contenu Taxe
+  résultat non_assujetti contenu Taxe
+
+champ d'application TestTaxe:
+  définition en_2018 égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-03-01| -- assujetti_à_la_tva: vrai
+    -- chiffre_affaires: 763 000,01 € -- dépenses: 12 345,67 € }
+  définition seuil égal à résultat de Taxe avec {
+    -- date_appréciation: |2023-12-31| -- assujetti_à_la_tva: vrai
+    -- chiffre_affaires: 763 000 € -- dépenses: 12 345,67 € }
+  # Dépenses au-delà de 2^31 centimes.
+  définition en_2024 égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-12-31| -- assujetti_à_la_tva: vrai
+    -- chiffre_affaires: 500 000 000 € -- dépenses: 30 000 000 € }
+  définition non_assujetti égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-03-01| -- assujetti_à_la_tva: faux
+    -- chiffre_affaires: 2 000 000 € -- dépenses: 10 000 € }
+  assertion en_2018.due et en_2018.taxe = 123,46 €
+  assertion en_2018.mois_de_déclaration = |2018-03-01|
+  assertion non seuil.due et seuil.taxe = 0 €
+  assertion en_2024.taxe = 300 000 €
+  assertion en_2024.mois_de_déclaration = |2024-03-01|
+  assertion non non_assujetti.due
+```
