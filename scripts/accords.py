@@ -157,6 +157,33 @@ SOURCES = [
     },
     {
         "kind": "document",
+        "folder": "agirc_arrco_parametres_apec",
+        "title": "Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année",
+        "note": ("La cotisation des cadres à l'Association pour l'emploi des cadres est recouvrée par les institutions "
+                 "Agirc-Arrco (protocole Agirc-Arrco - Apec) ; la circulaire des paramètres de chaque année en donne le taux, "
+                 "sa répartition et son assiette."),
+        "url": "https://www.agirc-arrco.fr/",
+        "module": "Agirc_arrco",
+        "articles": [
+            {
+                "num": "apec",
+                "path": "",
+                "versions": [
+                    {"id": "AGIRC-ARRCO-CIRC-2020-22-DRJ", "file": "agirc_arrco_circulaire_2020_22_drj", "debut": "2021-01-01", "fin": "2025-01-01",
+                     "url": "https://www.agirc-arrco.fr/wp-content/uploads/2021/11/2020-22-DRJ_Circulaire_Parametres-2020-2021.pdf",
+                     "start": r"^COTISATIONS APEC RECOUVREES", "end": r"^5$"},
+                    {"id": "AGIRC-ARRCO-CIRC-2024-18-DRJ", "file": "agirc_arrco_circulaire_2024_18_drj", "debut": "2025-01-01", "fin": "2026-01-01",
+                     "url": "https://www.agirc-arrco.fr/storage/2024/12/CirculaireAgircArrco2024_18drj.pdf",
+                     "start": r"^Cotisation APEC recouvrée", "end": r"^Valeur d’achat du point"},
+                    {"id": "AGIRC-ARRCO-CIRC-2025-16-SG-DRJ", "file": "agirc_arrco_circulaire_2025_16_sg_drj", "debut": "2026-01-01", "fin": OPEN_END,
+                     "url": "https://www.agirc-arrco.fr/storage/CirculaireAgircArrco2025-16sg-drj.pdf",
+                     "start": r"^Cotisation APEC recouvrée", "end": r"^Valeur d’achat du point", "skip": [r"^￼$"]},
+                ],
+            },
+        ],
+    },
+    {
+        "kind": "document",
         "folder": "ags_taux_de_cotisation",
         "title": "Taux de la cotisation au régime de garantie des salaires, décisions du conseil d'administration de l'AGS",
         "note": ("Le conseil d'administration de l'Association pour la gestion du régime de garantie des créances des salariés "
