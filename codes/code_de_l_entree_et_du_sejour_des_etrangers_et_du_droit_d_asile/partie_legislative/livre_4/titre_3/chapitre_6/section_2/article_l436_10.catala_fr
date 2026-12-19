@@ -1,0 +1,338 @@
+> Module Entree_et_du_sejour_des_etrangers_et_du_droit_d_asile_l436_10
+> Usage de Entree_et_du_sejour_des_etrangers_et_du_droit_d_asile_d436_1
+
+## Code de l'entrée et du séjour des étrangers et du droit d'asile, article L436-10
+
+_Partie législative ; Livre IV : SÉJOUR EN FRANCE ; Titre III : PROCÉDURE ADMINISTRATIVE ; Chapitre VI : DISPOSITIONS FISCALES ; Section 2 : Taxe à acquitter par l'employeur d'un travailleur étranger ou accueillant un salarié détaché temporairement par une entreprise non établie en France_
+
+**Taxe due par l'employeur d'un travailleur étranger.** Taxe donne la taxe
+due par l'employeur qui embauche un travailleur étranger, ou accueille un
+salarié détaché par une entreprise non établie en France, lors de sa
+première entrée en France ou de sa première admission au séjour comme
+salarié (depuis 2023 : première admission au séjour au titre d'une activité
+salariée soumise à autorisation de travail, le fait générateur étant le visa
+du contrat ou l'autorisation de travail) : pour une embauche d'au moins
+douze mois, 55 % du salaire (mensuel brut depuis 2023), pris dans la limite
+de 2,5 fois le salaire minimum de croissance (mensuel brut depuis 2023) ;
+pour un emploi temporaire de plus de trois et moins de douze mois, ou pour
+un jeune professionnel, le montant de l'article D. 436-1 ; pour un emploi
+saisonnier, 50 € par mois d'activité complet ou incomplet ; depuis 2023,
+rien pour un assistant de langue ; rien pour les employeurs exonérés
+(chercheurs et enseignants embauchés par les organismes énumérés, employeurs
+de citoyens de l'Union du régime transitoire, et depuis 2023 particuliers
+employeurs). Depuis 2023, la taxe est exigible à la fin du mois du premier
+jour d'activité en France.
+
+Lectures retenues : la date d'appréciation est celle du fait générateur
+(entrée, admission au séjour, puis visa ou autorisation de travail) ; la
+durée de l'embauche, son caractère saisonnier, la qualité de jeune
+professionnel ou d'assistant de langue et l'exonération sont des entrées ;
+jusqu'en 2022 le « salaire versé » est lu comme le salaire mensuel brut,
+comme le texte le précise ensuite ; une embauche non saisonnière de trois
+mois au plus ne donne lieu à aucune taxe (aucun alinéa ne la vise) ; la taxe
+est au centime le plus proche. Le prédécesseur de l'article (L. 311-15,
+abrogé au 1er mai 2021) n'est pas écrit. Rédactions en vigueur depuis le 1er
+mai 2021 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Entreeetdusejourdesetrangersetdudroitdasilel43610_2021_05_01
+  -- Entreeetdusejourdesetrangersetdudroitdasilel43610_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taxe:
+  entrée date_appréciation contenu date
+  # Durée de l'embauche en mois.
+  entrée durée_mois contenu décimal
+  entrée saisonnier contenu booléen
+  # Mois d'activité salariée complets ou incomplets (emploi saisonnier).
+  entrée mois_activité_saisonnière contenu entier
+  entrée jeune_professionnel contenu booléen
+  entrée assistant_de_langue contenu booléen
+  entrée employeur_exonéré contenu booléen
+  entrée salaire_brut_mensuel contenu argent
+  entrée smic_brut_mensuel contenu argent
+  # Premier jour d'activité professionnelle en France.
+  entrée premier_jour_activité contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taxe contenu argent
+  résultat date_exigibilité contenu date
+  résultat exigibilité_fixée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-05-01|
+  conséquence égal à Entreeetdusejourdesetrangersetdudroitdasilel43610_2021_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Entreeetdusejourdesetrangersetdudroitdasilel43610_2023_01_01
+```
+
+### Version du 2021-05-01 au 2023-01-01 | LEGIARTI000042776280
+
+Tout employeur qui embauche un travailleur étranger ou qui accueille un
+salarié détaché temporairement par une entreprise non établie en France dans
+les conditions prévues au titre VI du livre II de la première partie du code
+du travail acquitte, lors de la première entrée en France de cet étranger ou
+lors de sa première admission au séjour en qualité de salarié, une taxe.
+
+Lorsque l'embauche intervient pour une durée supérieure ou égale à douze mois,
+le montant de cette taxe est égal à 55 % du salaire versé à ce travailleur
+étranger, pris en compte dans la limite de 2,5 fois le salaire minimum de
+croissance.
+
+Lorsque l'embauche intervient pour un emploi temporaire d'une durée supérieure
+à trois mois et inférieure à douze mois, le montant de cette taxe, fixé par
+décret, varie selon le niveau du salaire dans des limites comprises entre 50
+euros et 300 euros.
+
+Lorsque l'embauche intervient pour un emploi à caractère saisonnier, le
+montant de cette taxe est modulé selon la durée de l'embauche à raison de 50
+euros par mois d'activité salariée complet ou incomplet. Chaque embauche donne
+lieu à l'acquittement de la taxe.
+
+Lorsque l'embauche intervient pour un jeune professionnel recruté dans le
+cadre d'un accord bilatéral d'échanges de jeunes professionnels, le montant de
+cette taxe est fixé par décret dans des limites comprises entre 50 et 300
+euros.
+
+Sont exonérés de la taxe prévue au premier alinéa les employeurs des citoyens
+de l'Union européenne mentionnés au troisième alinéa de l'article L. 121-2,
+les organismes de recherche publics, les établissements d'enseignement
+supérieur délivrant un diplôme conférant un grade de master, les fondations de
+coopération scientifique, les établissements publics de coopération
+scientifique et les fondations reconnues d'utilité publique du secteur de la
+recherche agréées conformément à l'article L. 421-13 qui embauchent, pour une
+durée supérieure à trois mois, un ressortissant étranger aux fins de mener des
+travaux de recherche ou de dispenser un enseignement de niveau universitaire,
+quels que soient la durée du contrat et le montant de la rémunération.
+
+L'Office français de l'immigration et de l'intégration mentionné à l'article
+L. 121-13 du code de l'action sociale et des familles est chargé de constater,
+de liquider et de recouvrer la taxe prévue au présent article pour le compte
+de l'Etat.
+
+Les modalités d'application du présent article sont précisées, en tant que de
+besoin, par décret.
+
+### Version à compter du 2023-01-01 | LEGIARTI000046872799
+
+Est soumise à une taxe la première admission au séjour en France, au titre de
+l'exercice d'une activité professionnelle salariée soumise à la condition
+prévue au 2° de l'article L. 5221-2 du code du travail, d'un travailleur
+étranger ou d'un salarié détaché temporairement par une entreprise non établie
+en France dans les conditions prévues au titre VI du livre II de la première
+partie du même code.
+
+Le fait générateur de la taxe est constitué par le visa du contrat de travail
+délivré par l'autorité administrative ou l'obtention de l'autorisation de
+travail mentionnés au 2° de l'article L. 5221-2 dudit code.
+
+Le redevable est l'employeur qui embauche le travailleur étranger ou qui
+accueille le salarié détaché.
+
+Lorsque l'embauche intervient pour une durée supérieure ou égale à douze mois,
+le montant de cette taxe est égal à 55 % du salaire brut mensuel versé à ce
+travailleur étranger, pris en compte dans la limite de 2,5 fois le salaire
+minimum de croissance brut mensuel.
+
+Lorsque l'embauche intervient pour un emploi temporaire d'une durée supérieure
+à trois mois et inférieure à douze mois, le montant de cette taxe, fixé par
+décret, varie selon le niveau du salaire dans des limites comprises entre 50
+euros et 300 euros.
+
+Lorsque l'embauche intervient pour un emploi à caractère saisonnier, le
+montant de cette taxe est modulé selon la durée de l'embauche à raison de 50
+euros par mois d'activité salariée complet ou incomplet. Chaque embauche donne
+lieu à l'acquittement de la taxe.
+
+Lorsque l'embauche intervient pour un jeune professionnel recruté dans le
+cadre d'un accord bilatéral d'échanges de jeunes professionnels, le montant de
+cette taxe est fixé par décret dans des limites comprises entre 50 et 300
+euros.
+
+Lorsque l'embauche intervient pour un emploi temporaire d'assistant de langue,
+le montant de cette taxe est nul.
+
+Sont exonérés de la taxe prévue au premier alinéa du présent article les
+particuliers employeurs mentionnés au second alinéa de l'article L. 7221-1 du
+code du travail, les employeurs des citoyens de l'Union européenne mentionnés
+au premier alinéa de l'article L. 233-4 du présent code, les organismes de
+recherche publics, les établissements d'enseignement supérieur délivrant un
+diplôme conférant un grade de master, les fondations de coopération
+scientifique, les établissements publics de coopération scientifique et les
+fondations reconnues d'utilité publique du secteur de la recherche agréées
+conformément aux articles L. 421-14 et L. 421-15 qui embauchent, pour une
+durée supérieure à trois mois, un ressortissant étranger aux fins de mener des
+travaux de recherche ou de dispenser un enseignement de niveau universitaire,
+quels que soient la durée du contrat et le montant de la rémunération.
+
+La taxe est exigible à la fin du mois au cours duquel intervient le premier
+jour d'activité professionnelle en France du travailleur étranger ou du
+salarié détaché.
+
+Les modalités d'application du présent article sont précisées, en tant que de
+besoin, par décret.
+
+### Règles
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition taxe égal à
+    soit décret égal à
+      (résultat de Entree_et_du_sejour_des_etrangers_et_du_droit_d_asile_d436_1.MontantDécret avec {
+        -- date_appréciation: date_appréciation
+        -- salaire_mensuel: salaire_brut_mensuel
+        -- smic_mensuel: smic_brut_mensuel
+        -- jeune_professionnel: jeune_professionnel }).montant dans
+    si non applicable ou employeur_exonéré alors 0 €
+    # « Lorsque l'embauche intervient pour un emploi temporaire d'assistant
+    # de langue, le montant de cette taxe est nul. »
+    sinon si assistant_de_langue
+      et texte sous forme Entreeetdusejourdesetrangersetdudroitdasilel43610_2023_01_01
+    alors 0 €
+    # « jeune professionnel [...] fixé par décret »
+    sinon si jeune_professionnel alors décret
+    # « à raison de 50 euros par mois d'activité salariée complet ou
+    # incomplet »
+    sinon si saisonnier alors 50 € * (décimal de mois_activité_saisonnière)
+    # « égal à 55 % du salaire [...] dans la limite de 2,5 fois le salaire
+    # minimum de croissance »
+    sinon si durée_mois >= 12,0 alors
+      (Argent.min de salaire_brut_mensuel, (smic_brut_mensuel * 2,5)) * 55%
+    # « d'une durée supérieure à trois mois et inférieure à douze mois »
+    sinon si durée_mois > 3,0 alors décret
+    sinon 0 €
+
+  # « La taxe est exigible à la fin du mois au cours duquel intervient le
+  # premier jour d'activité professionnelle en France »
+  définition exigibilité_fixée égal à
+    texte sous forme Entreeetdusejourdesetrangersetdudroitdasilel43610_2023_01_01
+  définition date_exigibilité égal à
+    Date.dernier_jour_du_mois de premier_jour_activité
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat cdi contenu Taxe
+  résultat cdi_plafonné contenu Taxe
+  résultat six_mois contenu Taxe
+  résultat saison contenu Taxe
+  résultat jeune contenu Taxe
+  résultat assistant_2022 contenu Taxe
+  résultat assistant_2023 contenu Taxe
+  résultat trois_mois contenu Taxe
+  résultat exonéré contenu Taxe
+  résultat avant contenu Taxe
+
+champ d'application TestTaxe:
+  définition cdi égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-03-10| -- durée_mois: 12,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 3 000 € -- smic_brut_mensuel: 1 823,03 €
+    -- premier_jour_activité: |2026-04-15| }
+  assertion cdi.taxe = 1 650 €
+  assertion cdi.exigibilité_fixée
+  assertion cdi.date_exigibilité = |2026-04-30|
+  définition cdi_plafonné égal à résultat de Taxe avec {
+    -- date_appréciation: |2022-12-31| -- durée_mois: 24,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 6 000 € -- smic_brut_mensuel: 1 678,95 €
+    -- premier_jour_activité: |2023-01-15| }
+  assertion cdi_plafonné.taxe = 2 308,56 €
+  assertion non cdi_plafonné.exigibilité_fixée
+  définition six_mois égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-03-10| -- durée_mois: 6,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 2 000 € -- smic_brut_mensuel: 1 823,03 €
+    -- premier_jour_activité: |2026-04-15| }
+  assertion six_mois.taxe = 210 €
+  définition saison égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-03-10| -- durée_mois: 2,5 -- saisonnier: vrai
+    -- mois_activité_saisonnière: 3 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 2 000 € -- smic_brut_mensuel: 1 823,03 €
+    -- premier_jour_activité: |2026-04-15| }
+  assertion saison.taxe = 150 €
+  définition jeune égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-03-10| -- durée_mois: 18,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: vrai
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 2 000 € -- smic_brut_mensuel: 1 823,03 €
+    -- premier_jour_activité: |2026-04-15| }
+  assertion jeune.taxe = 72 €
+  définition assistant_2022 égal à résultat de Taxe avec {
+    -- date_appréciation: |2022-09-01| -- durée_mois: 7,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: vrai -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 1 000 € -- smic_brut_mensuel: 1 645,58 €
+    -- premier_jour_activité: |2022-10-01| }
+  assertion assistant_2022.taxe = 74 €
+  définition assistant_2023 égal à résultat de Taxe avec {
+    -- date_appréciation: |2023-01-01| -- durée_mois: 7,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: vrai -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 1 000 € -- smic_brut_mensuel: 1 709,28 €
+    -- premier_jour_activité: |2023-10-01| }
+  assertion assistant_2023.taxe = 0 €
+  définition trois_mois égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-03-10| -- durée_mois: 3,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 2 000 € -- smic_brut_mensuel: 1 823,03 €
+    -- premier_jour_activité: |2026-04-15| }
+  assertion trois_mois.taxe = 0 €
+  définition exonéré égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-03-10| -- durée_mois: 12,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: vrai
+    -- salaire_brut_mensuel: 3 000 € -- smic_brut_mensuel: 1 823,03 €
+    -- premier_jour_activité: |2026-04-15| }
+  assertion exonéré.taxe = 0 €
+  définition avant égal à résultat de Taxe avec {
+    -- date_appréciation: |2021-04-30| -- durée_mois: 12,0 -- saisonnier: faux
+    -- mois_activité_saisonnière: 0 -- jeune_professionnel: faux
+    -- assistant_de_langue: faux -- employeur_exonéré: faux
+    -- salaire_brut_mensuel: 3 000 € -- smic_brut_mensuel: 1 554,58 €
+    -- premier_jour_activité: |2021-05-15| }
+  assertion non avant.applicable
+  assertion avant.taxe = 0 €
+```
