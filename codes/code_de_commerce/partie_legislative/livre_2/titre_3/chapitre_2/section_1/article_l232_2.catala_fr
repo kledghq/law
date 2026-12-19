@@ -1,0 +1,126 @@
+> Module Ccom_l232_2
+
+## Code de commerce, article L232-2
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 1 : Des documents comptables_
+
+**Documents de gestion prévisionnelle.** Le champ Documents dit, pour une
+société commerciale qui répond aux critères du décret (article R. 232-2),
+qu'elle établit une situation de l'actif réalisable et disponible, valeurs
+d'exploitation exclues, et du passif exigible, un compte de résultat
+prévisionnel, un tableau de financement en même temps que le bilan annuel et
+un plan de financement prévisionnel (alinéa 1). La périodicité et les délais
+sont à l'article R. 232-3 (alinéa 2). Une rédaction depuis le 21 septembre
+2000.
+
+Lectures retenues : le critère rempli est une entrée (article R. 232-2) ; le
+décompte des salariés des sociétés dont elle détient plus de la moitié du
+capital (alinéa 3) est fait par l'appelant ; pour la société par actions
+simplifiée, le président tient le rôle des organes cités (article L. 227-1).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2322_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Documents:
+  entrée date_appréciation contenu date
+  # La société répond à l'un des critères du décret (article R. 232-2).
+  entrée critère_rempli contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat situation_actif_réalisable_passif_exigible contenu booléen
+  résultat compte_de_résultat_prévisionnel contenu booléen
+  résultat tableau_de_financement contenu booléen
+  résultat plan_de_financement_prévisionnel contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml2322_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006228895
+
+Dans les sociétés commerciales qui répondent à l'un des critères définis par
+décret en Conseil d'Etat et tirés du nombre de salariés ou du chiffre
+d'affaires, compte tenu éventuellement de la nature de l'activité, le conseil
+d'administration, le directoire ou les gérants sont tenus d'établir une
+situation de l'actif réalisable et disponible, valeurs d'exploitation exclues,
+et du passif exigible, un compte de résultat prévisionnel, un tableau de
+financement en même temps que le bilan annuel et un plan de financement
+prévisionnel.
+
+Le décret en Conseil d'Etat ci-dessus mentionné précise la périodicité, les
+délais et les modalités d'établissement de ces documents.
+
+Pour la détermination du nombre des salariés, sont assimilés aux salariés de
+la société, ceux des sociétés, quelle que soit leur forme, dont elle détient
+directement ou indirectement plus de la moitié du capital.
+
+```catala
+champ d'application Documents:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « sont tenus d'établir une situation de l'actif réalisable et
+  # disponible, valeurs d'exploitation exclues, et du passif exigible, un
+  # compte de résultat prévisionnel, un tableau de financement en même temps
+  # que le bilan annuel et un plan de financement prévisionnel »
+  définition situation_actif_réalisable_passif_exigible égal à
+    applicable et critère_rempli
+  définition compte_de_résultat_prévisionnel égal à
+    applicable et critère_rempli
+  définition tableau_de_financement égal à applicable et critère_rempli
+  définition plan_de_financement_prévisionnel égal à
+    applicable et critère_rempli
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDocuments:
+  résultat tenue contenu Documents
+  résultat non_tenue contenu Documents
+  résultat avant contenu Documents
+
+champ d'application TestDocuments:
+  définition tenue égal à résultat de Documents avec {
+    -- date_appréciation: |2026-12-31| -- critère_rempli: vrai }
+  définition non_tenue égal à résultat de Documents avec {
+    -- date_appréciation: |2026-12-31| -- critère_rempli: faux }
+  définition avant égal à résultat de Documents avec {
+    -- date_appréciation: |2000-09-20| -- critère_rempli: vrai }
+  assertion tenue.situation_actif_réalisable_passif_exigible
+  assertion tenue.plan_de_financement_prévisionnel
+  assertion tenue.tableau_de_financement
+  assertion tenue.compte_de_résultat_prévisionnel
+  assertion non non_tenue.tableau_de_financement
+  assertion non avant.plan_de_financement_prévisionnel
+```
