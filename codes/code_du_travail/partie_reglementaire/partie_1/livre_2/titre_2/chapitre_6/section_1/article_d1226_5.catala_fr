@@ -1,0 +1,117 @@
+> Module Travail_d1226_5
+
+## Code du travail, article D1226-5
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 1 : Absences pour maladie ou accident_
+
+**Déduction des indemnités journalières et de la prévoyance.** Complément
+donne l'indemnité complémentaire due par l'employeur : le montant garanti
+(article D. 1226-1) diminué des allocations que le salarié perçoit de la
+sécurité sociale et, pour les régimes complémentaires de prévoyance, de la
+seule part des prestations résultant des versements de l'employeur.
+Lectures retenues : les allocations et la part de la prévoyance financée par
+l'employeur sont des entrées sur la même période ; l'indemnité n'est jamais
+négative. Rédaction du 1er mai 2008 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild12265_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Complément:
+  entrée date_appréciation contenu date
+  # Montant garanti (article D. 1226-1).
+  entrée garantie contenu argent
+  # Indemnités journalières de la sécurité sociale.
+  entrée indemnités_journalières contenu argent
+  # Prestations de prévoyance résultant des versements de l'employeur.
+  entrée prévoyance_part_employeur contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat indemnité_complémentaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild12265_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018537762
+
+Sont déduites de l'indemnité complémentaire les allocations que le salarié
+perçoit de la sécurité sociale et des régimes complémentaires de prévoyance,
+mais en ne retenant dans ce dernier cas que la part des prestations résultant
+des versements de l'employeur.
+
+### Règles
+
+```catala
+champ d'application Complément:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « Sont déduites de l'indemnité complémentaire les allocations que le
+  # salarié perçoit de la sécurité sociale et des régimes complémentaires de
+  # prévoyance, mais en ne retenant dans ce dernier cas que la part des
+  # prestations résultant des versements de l'employeur. »
+  définition indemnité_complémentaire égal à
+    si non applicable alors 0 €
+    sinon Argent.max de
+      (garantie - indemnités_journalières - prévoyance_part_employeur), 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComplément:
+  résultat simple contenu Complément
+  résultat négatif contenu Complément
+  résultat avant contenu Complément
+  résultat grand contenu Complément
+
+champ d'application TestComplément:
+  définition simple égal à résultat de Complément avec {
+    -- date_appréciation: |2026-02-02| -- garantie: 2 700 €
+    -- indemnités_journalières: 1 500 € -- prévoyance_part_employeur: 200 € }
+  assertion simple.indemnité_complémentaire = 1 000 €
+  définition négatif égal à résultat de Complément avec {
+    -- date_appréciation: |2026-02-02| -- garantie: 1 000 €
+    -- indemnités_journalières: 1 500 € -- prévoyance_part_employeur: 0 € }
+  assertion négatif.indemnité_complémentaire = 0 €
+  définition avant égal à résultat de Complément avec {
+    -- date_appréciation: |2008-04-30| -- garantie: 2 700 €
+    -- indemnités_journalières: 1 500 € -- prévoyance_part_employeur: 200 € }
+  assertion non avant.applicable
+  assertion avant.indemnité_complémentaire = 0 €
+  définition grand égal à résultat de Complément avec {
+    -- date_appréciation: |2026-02-02| -- garantie: 27 000 000 €
+    -- indemnités_journalières: 1 000 000 € -- prévoyance_part_employeur: 0 € }
+  assertion grand.indemnité_complémentaire = 26 000 000 €
+```
