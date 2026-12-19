@@ -1,0 +1,126 @@
+> Module Cgi_638
+
+## Code général des impôts, article 638
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; I : Des formalités ; A : Champ d'application respectif de la formalité de l'enregistrement et de la formalité fusionnée - Délais ; 1 : Actes et mutations soumis à la formalité de l'enregistrement ; b : Mutations et autres opérations résultant de conventions verbales_
+
+**Mutations sans acte : déclaration dans le mois de l'entrée en
+possession.** Le champ DéclarationDeMutation dit si une mutation faite sans
+acte doit être déclarée, et le dernier jour du mois de l'entrée en
+possession : mutation de propriété ou d'usufruit d'immeubles, de fonds de
+commerce, de clientèles ou d'offices, cession de droit à un bail ou du
+bénéfice d'une promesse de bail. Une rédaction, en vigueur depuis le 1er
+juillet 1979. Avant, pas de règle.
+
+Lectures retenues. Le mois se compte de quantième en quantième,
+le jour de départ non compté ; parti du dernier jour d'un mois, il expire le
+dernier jour du mois suivant ; à défaut de quantième identique, le dernier
+jour du mois (BOI-ENR-DG-40-10-40, n° 30 et 40). La prorogation au premier
+jour ouvrable (article 648) n'est pas écrite. Les « formules spéciales
+délivrées par l'administration » (formulaire n° 2672 pour un fonds de
+commerce) ne sont pas dans l'article ; le droit dû est celui de l'article 719
+(module Cgi_719).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi638_1979_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Mutation:
+  -- Immeuble
+  # Fonds de commerce, clientèle ou office.
+  -- FondsDeCommerce
+  # Cession de droit à un bail ou du bénéfice d'une promesse de bail portant
+  # sur tout ou partie d'un immeuble.
+  -- DroitAuBail
+  -- AutreMutation
+
+déclaration champ d'application DéclarationDeMutation:
+  # Date de l'entrée en possession.
+  entrée date_appréciation contenu date
+  entrée mutation contenu Mutation
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1979-07-01|
+  conséquence égal à Cgi638_1979_07_01
+```
+
+### Version à compter du 1979-07-01 | LEGIARTI000006305168
+
+A défaut d'actes, les mutations de propriété ou d'usufruit de biens immeubles,
+de fonds de commerce, de clientèles ou d'offices et les cessions de droit à un
+bail ou du bénéfice d'une promesse de bail portant sur tout ou partie d'un
+immeuble font l'objet, dans le mois de l'entrée en possession, de déclarations
+détaillées et estimatives sur des formules spéciales délivrées par
+l'administration.
+
+```catala
+champ d'application DéclarationDeMutation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition déclaration_due égal à
+    applicable et non (mutation sous forme AutreMutation)
+  # « dans le mois de l'entrée en possession ».
+  définition date_limite égal à
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors
+      Date.dernier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois)
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1979-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat fonds contenu DéclarationDeMutation
+  résultat bail contenu DéclarationDeMutation
+  résultat autre contenu DéclarationDeMutation
+  résultat veille contenu DéclarationDeMutation
+
+champ d'application TestDéclaration:
+  définition fonds égal à résultat de DéclarationDeMutation avec {
+    -- date_appréciation: |2026-11-30| -- mutation: FondsDeCommerce }
+  définition bail égal à résultat de DéclarationDeMutation avec {
+    -- date_appréciation: |1979-07-01| -- mutation: DroitAuBail }
+  définition autre égal à résultat de DéclarationDeMutation avec {
+    -- date_appréciation: |2026-11-30| -- mutation: AutreMutation }
+  définition veille égal à résultat de DéclarationDeMutation avec {
+    -- date_appréciation: |1979-06-30| -- mutation: FondsDeCommerce }
+  assertion fonds.déclaration_due et fonds.date_limite = |2026-12-31|
+  assertion bail.déclaration_due et bail.date_limite = |1979-08-01|
+  assertion non autre.déclaration_due
+  assertion non veille.applicable et non veille.déclaration_due
+```
