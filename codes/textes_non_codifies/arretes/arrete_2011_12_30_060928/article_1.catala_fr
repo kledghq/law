@@ -1,0 +1,122 @@
+> Module Arrete_2011_12_30_060928_1
+
+## Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs du
+plafond de la sécurité sociale fixées par ce texte : mensuelle (3 031 €),
+journalière (167 €), pour les rémunérations ou gains versés du 1er janvier au
+31 décembre 2012, la date d'appréciation étant celle du versement. en_vigueur
+suit la période que le texte fixe lui-même, pourvu que le texte soit en
+vigueur le premier jour de la période. Le texte est en vigueur à compter du
+2012-01-01 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete201112300609281_2012_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne texte_au_premier_jour contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_journalière contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à Arrete201112300609281_2012_01_01
+```
+
+### Version à compter du 2012-01-01 | LEGIARTI000025097569
+
+Pour les rémunérations ou gains versés à compter du 1er janvier et jusqu'au 31
+décembre 2012, les valeurs mensuelles et journalières du plafond de la
+sécurité sociale mentionnées à l'article D. 242-17 du code de la sécurité
+sociale sont les suivantes :
+
+― valeur mensuelle : 3 031 euros ;
+
+― valeur journalière : 167 euros.
+
+### Règles
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition texte_au_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-01-01| }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Pour les rémunérations ou gains versés à compter du 1er janvier et
+  # jusqu'au 31 décembre 2012 ».
+  définition date_effet égal à |2012-01-01|
+  définition en_vigueur égal à
+    non (texte_au_premier_jour sous forme AucunTexte)
+    et date_appréciation >= |2012-01-01|
+    et date_appréciation <= |2012-12-31|
+  définition valeur_mensuelle égal à 3 031 €
+  définition valeur_journalière égal à 167 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2011-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2012-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2012-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2013-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_mensuelle = 3 031 €
+  assertion premier_jour.valeur_journalière = 167 €
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.valeur_mensuelle = 3 031 €
+  assertion non fin_d_année.en_vigueur
+```
