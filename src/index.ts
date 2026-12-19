@@ -111,9 +111,15 @@
  *   latePaymentSurcharge, officialAssessment, reassessmentLimit,
  *   penaltyRemission, claimDeadline, rightToError, directorTaxLiability,
  *   taxFraudOffence, socialLateSurcharge, socialSurchargeRemission,
- *   dsnLatePenalty (retards.ts): CGI 1727, 1728, 1729, 1731, 1741; LPF L62,
- *   L66, L67, L68, L169, L174, L176, L180, L186, L247, L251, L267, R*196-1;
- *   CRPA L123-1; CSS R243-12, R243-16, R243-18, R243-20;
+ *   dsnLatePenalty (retards.ts): CGI 1727, 1728, 1729, 1731, 1731 B, 1741; LPF L62,
+ *   L66, L67, L68, L169, L174, L176, L180, L186, L247, L251, L267, R*196-1,
+ *   R*196-2; CRPA L123-1; CSS R243-12, R243-16, R243-18, R243-20;
+ * - auditorRequired, provisionalDocuments, provisionalDocumentCommunication
+ *   (societes-commissaire.ts): C. com. L227-9-1, R227-1, D227-1, D221-5,
+ *   L823-2-2, D823-1, D823-1-1, L821-43, D821-171, D821-172, L823-3, L821-44,
+ *   L823-3-2, L821-46; L232-2, R232-2, R232-3, R232-6, R232-7;
+ * - participationsDisclosure (societes-comptes.ts): C. com. L233-6, L233-13,
+ *   L233-15;
  * - feesReturnAmounts (ir-regimes.ts): CGI 240, 1 and 1 bis;
  * - das2Columns, das2AmountToDeclare, das2BeneficiaryListed
  *   (formulaires-das2.ts): form DAS2-T-SD 2025 and 2026 and its remarks;
@@ -158,6 +164,7 @@ export * from './api/societes-decisions.js'
 export * from './api/paie-autres.js'
 export * from './api/paie-travail.js'
 export * from './api/societes-comptes.js'
+export * from './api/societes-commissaire.js'
 export * from './api/paie-reductions.js'
 export * from './api/paie-cotisations.js'
 export * from './api/paie-avantages.js'

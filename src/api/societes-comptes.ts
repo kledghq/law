@@ -36,6 +36,8 @@ import * as L23225 from '../generated/Ccom_l232_25.js'
 import * as L2331 from '../generated/Ccom_l233_1.js'
 import * as L2332 from '../generated/Ccom_l233_2.js'
 import * as L2336 from '../generated/Ccom_l233_6.js'
+import * as L23313 from '../generated/Ccom_l233_13.js'
+import * as L23315 from '../generated/Ccom_l233_15.js'
 import * as L23316 from '../generated/Ccom_l233_16.js'
 import * as L44111 from '../generated/Ccom_l441_11.js'
 import * as L102B from '../generated/Lpf_l102_b.js'
@@ -1003,6 +1005,113 @@ export function stakeTaken(input: StakeTakenInput): Dated<StakeTaken> {
     thresholdCrossed: r.seuilFranchi,
     mentionRequired: r.mentionRequise,
   }
+}
+
+// Participations in the report and the annex (L233-6, L233-13, L233-15)
+
+/** A stake the company holds in another company. */
+export interface HeldStake {
+  /** Caller's label, returned as is. */
+  name: string
+  /** Share of the capital held at the opening of the year, in basis points. */
+  openingBasisPoints: number
+  /** Share of the capital held at the closing, in basis points. */
+  closingBasisPoints: number
+  /** The company held has its registered office in France. */
+  seatInFrance: boolean
+  /** Control of the company was taken during the year (L233-3); default false. */
+  controlTaken?: boolean
+}
+
+/** A person holding shares or voting rights of the company, as the notifications of L233-7 and L233-12 (or the share register) show. */
+export interface Holder {
+  /** Caller's label, returned as is. */
+  name: string
+  /** Higher of the shares of capital and voting rights held at the opening, direct and indirect, in basis points. */
+  openingBasisPoints: number
+  /** The same at the closing. */
+  closingBasisPoints: number
+  /** The holder is a company controlled by the company (L233-3); default false. */
+  controlledCompany?: boolean
+}
+
+/** Highest threshold of L233-13 exceeded. */
+export type HolderThreshold =
+  | 'none' | 'twentieth' | 'tenth' | 'three-twentieths' | 'fifth' | 'quarter'
+  | 'third' | 'half' | 'two-thirds' | 'eighteen-twentieths' | 'nineteen-twentieths'
+
+const HOLDER_THRESHOLDS: Record<L23313.Seuil['tag'], HolderThreshold> = {
+  AucunSeuil: 'none',
+  Vingtieme: 'twentieth',
+  Dixieme: 'tenth',
+  TroisVingtiemes: 'three-twentieths',
+  Cinquieme: 'fifth',
+  Quart: 'quarter',
+  Tiers: 'third',
+  Moitie: 'half',
+  DeuxTiers: 'two-thirds',
+  DixHuitVingtiemes: 'eighteen-twentieths',
+  DixNeufVingtiemes: 'nineteen-twentieths',
+}
+
+export interface ParticipationsDisclosure {
+  /** Stakes taken during the year that the management report mentions (L233-6, al. 1). */
+  stakesToMention: { name: string; thresholdExceeded: StakeThreshold; controlTaken: boolean }[]
+  /** The annex includes the table of subsidiaries and participations (L233-15, since 2016): a holding above 10 % at the closing. */
+  annexTableRequired: boolean | null
+  /** Holders whose identity the report names (L233-13), with the change of their position during the year and, for a controlled company, its name and share of the capital. */
+  holdersToMention: { name: string; thresholdExceeded: HolderThreshold; changedDuringYear: boolean; controlledCompanyShareMentioned: boolean }[]
+}
+
+const L23313_SOURCES: Versions<L23313.Texte> = {
+  Ccoml23313_2007_12_19: [art('Code de commerce, art. L233-13', 'LEGIARTI000017735411')],
+}
+const L23315_SOURCES: Versions<L23315.Texte> = {
+  Ccoml23315_2016_01_01: [art('Code de commerce, art. L233-15', 'LEGIARTI000030927201')],
+}
+
+/**
+ * What the report on the year and the annex say of the company's
+ * participations, from the holdings at the opening and the closing: the
+ * stakes taken in French companies (L233-6, al. 1), the table of
+ * subsidiaries and participations in the annex (L233-15, null before 2016,
+ * when no version is held), and the holders of its own capital above the
+ * thresholds of L233-13. A share is in basis points, so a third is
+ * exceeded from 3334 and the two thirds from 6667.
+ */
+export function participationsDisclosure(input: { asOf: string; stakes: HeldStake[]; holders?: Holder[] }): Dated<ParticipationsDisclosure> {
+  const asOf = day(input.asOf)
+  const t6 = L2336.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t6.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const sources: LawSource[] = [...STAKE_SOURCES[t6.tag]]
+  const stakesToMention: ParticipationsDisclosure['stakesToMention'] = []
+  for (const s of input.stakes) {
+    const r = stakeTaken({ asOf: input.asOf, openingBasisPoints: s.openingBasisPoints, closingBasisPoints: s.closingBasisPoints, seatInFrance: s.seatInFrance, controlTaken: s.controlTaken })
+    if (r.applicable && r.mentionRequired) stakesToMention.push({ name: s.name, thresholdExceeded: r.thresholdExceeded, controlTaken: s.controlTaken ?? false })
+  }
+  const t15 = L23315.texteApplicable({ dateAppreciationIn: asOf }).texte
+  let annexTableRequired: boolean | null = null
+  if (t15.tag !== 'AucunTexte') {
+    annexTableRequired = L23315.tableau({ dateAppreciationIn: asOf, fractionsDetenuesIn: input.stakes.map((s, i) => share(s.closingBasisPoints, `stakes[${i}].closingBasisPoints`)) }).tableauRequis
+    sources.push(...L23315_SOURCES[t15.tag])
+  }
+  const holdersToMention: ParticipationsDisclosure['holdersToMention'] = []
+  const t13 = L23313.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t13.tag !== 'AucunTexte') {
+    for (const [i, h] of (input.holders ?? []).entries()) {
+      const r = L23313.detenteur({
+        dateAppreciationIn: asOf,
+        fractionALOuvertureIn: share(h.openingBasisPoints, `holders[${i}].openingBasisPoints`),
+        fractionALaClotureIn: share(h.closingBasisPoints, `holders[${i}].closingBasisPoints`),
+        societeControleeIn: h.controlledCompany ?? false,
+      })
+      if (r.identiteMentionnee || r.modification || r.partDeLaSocieteControleeMentionnee) {
+        holdersToMention.push({ name: h.name, thresholdExceeded: HOLDER_THRESHOLDS[r.seuilDepasse.tag], changedDuringYear: r.modification, controlledCompanyShareMentioned: r.partDeLaSocieteControleeMentionnee })
+      }
+    }
+    if ((input.holders ?? []).length > 0) sources.push(...L23313_SOURCES[t13.tag])
+  }
+  return { applicable: true, asOf: input.asOf, version: t6.tag, sources, stakesToMention, annexTableRequired, holdersToMention }
 }
 
 // Exclusive or joint control, consolidated accounts (Code de commerce art. L233-16)
