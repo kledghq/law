@@ -28,6 +28,18 @@ import * as Csa from '../generated/Travail_l6242_1.js'
 import * as Seuil from '../generated/Securite_sociale_l130_1.js'
 import * as Effectif from '../generated/Securite_sociale_r130_1.js'
 import * as Ts from '../generated/Cgi_231.js'
+import * as TsBisD from '../generated/Cgi_231_bis_d.js'
+import * as TsBisI from '../generated/Cgi_231_bis_i.js'
+import * as TsBisL from '../generated/Cgi_231_bis_l.js'
+import * as TsBisN from '../generated/Cgi_231_bis_n.js'
+import * as TsBisP from '../generated/Cgi_231_bis_p.js'
+import * as TsBisQ from '../generated/Cgi_231_bis_q.js'
+import * as TsBisR from '../generated/Cgi_231_bis_r.js'
+import * as TsBisS from '../generated/Cgi_231_bis_s.js'
+import * as TsBisU from '../generated/Cgi_231_bis_u.js'
+import * as TsBisV from '../generated/Cgi_231_bis_v.js'
+import * as TsReleve from '../generated/Cgian2_142.js'
+import * as TsRegularisation from '../generated/Cgian2_143.js'
 import * as TsMembre from '../generated/Cgi_231_a.js'
 import * as TsDecote from '../generated/Cgi_1679.js'
 import * as TsAbattement from '../generated/Cgi_1679_a.js'
@@ -51,6 +63,18 @@ const VERSION_IDS = {
   travail_l6241_2: { '2019_01_01': 'LEGIARTI000037386928', '2019_08_23': 'LEGIARTI000038951775', '2022_01_01': 'LEGIARTI000043701705' },
   travail_l6242_1: { '2014_08_10': 'LEGIARTI000029355070', '2022_01_01': 'LEGIARTI000043701803', '2023_12_31': 'LEGIARTI000048839886' },
   securite_sociale_l130_1: { '2020_01_01': 'LEGIARTI000038610270', '2025_01_01': 'LEGIARTI000051287151' },
+  cgi_231_bis_d: { '2013_06_17': 'LEGIARTI000027565898' },
+  cgi_231_bis_i: { '1997_04_11': 'LEGIARTI000006303786' },
+  cgi_231_bis_l: { '1983_07_10': 'LEGIARTI000006303790', '2027_01_01': 'LEGIARTI000053154609' },
+  cgi_231_bis_n: { '2016_06_13': 'LEGIARTI000032701654' },
+  cgi_231_bis_p: { '2008_05_01': 'LEGIARTI000018619609' },
+  cgi_231_bis_q: { '2017_01_01': 'LEGIARTI000033805452' },
+  cgi_231_bis_r: { '2006_01_01': 'LEGIARTI000006303803' },
+  cgi_231_bis_s: { '2008_05_01': 'LEGIARTI000018619606' },
+  cgi_231_bis_u: { '2015_06_06': 'LEGIARTI000030701106' },
+  cgi_231_bis_v: { '2016_01_01': 'LEGIARTI000031768756' },
+  cgian2_142: { '2018_06_23': 'LEGIARTI000037094692' },
+  cgian2_143: { '2023_06_03': 'LEGIARTI000047623550', '2024_06_02': 'LEGIARTI000049642259', '2025_06_19': 'LEGIARTI000051759735', '2026_07_01': 'LEGIARTI000054363256' },
   securite_sociale_r130_1: { '2018_01_01': 'LEGIARTI000034668388', '2020_01_02': 'LEGIARTI000041455619' },
 } as const
 
@@ -962,3 +986,194 @@ export function healthCoverEmployerShare(input: { asOf: string; totalCents: numb
     compliant: r.conforme,
   }
 }
+
+// First year of hiring (CSS art. L130-1, I, al. 2)
+
+/**
+ * Headcount of an employer for a calendar year (CSS art. L130-1, I): in the
+ * year of its first hire, the headcount at the last day of the month of that
+ * hire; otherwise the annual average of R130-1 over the months of the
+ * previous year. `monthlyHeadcounts` are those months, used only outside the
+ * first year.
+ */
+export function yearHeadcount(input: { asOf: string; firstHireYear: boolean; headcountAtEndOfFirstHireMonth?: number; monthlyHeadcounts?: readonly number[] }): Dated<{ headcount: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Seuil.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Seuil.effectifDeLAnnee({
+    dateAppreciationIn: asOf,
+    anneeDeLaPremiereEmbaucheIn: input.firstHireYear,
+    effectifFinDuMoisDeLaPremiereEmbaucheIn: decimal(input.headcountAtEndOfFirstHireMonth ?? 0, 'headcountAtEndOfFirstHireMonth'),
+    effectifsMensuelsAnneePrecedenteIn: (input.monthlyHeadcounts ?? []).map((n, i) => decimal(n, `monthlyHeadcounts[${i}]`)),
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [versionSource('securite_sociale_l130_1', 'Code de la sécurité sociale, art. L130-1, I', texte.tag)], headcount: number(r.effectif) }
+}
+
+// Taxe sur les salaires: exempt pay (CGI art. 231 bis D to 231 bis V)
+
+/**
+ * Kind of pay an exemption of the taxe sur les salaires covers: the whole sum
+ * for partial activity and unemployment allowances (231 bis D), CAE and
+ * contrat d'avenir pay (231 bis N), CFA teachers (231 bis R), the advantage
+ * of a reserved capital increase (231 bis S), technical industrial centres
+ * (231 bis U), staff made available to a consular higher-education school
+ * (231 bis V); an apprentice's pay (231 bis I); staff hired for a charity
+ * event (231 bis L); a private employer's home employee (231 bis P); an
+ * impatriate's bonus (231 bis Q).
+ */
+export type PayrollTaxExemptPay =
+  | { kind: 'partial_activity_or_unemployment' }
+  | { kind: 'cae_or_contrat_avenir' }
+  | { kind: 'cfa_teacher' }
+  | { kind: 'reserved_capital_increase' }
+  | { kind: 'technical_industrial_centre' }
+  | { kind: 'consular_school_staff' }
+  | { kind: 'apprentice'; headcount: number; smicCents: number }
+  | { kind: 'charity_event'; eligibleOrganisation: boolean; hiredForTheEvent: boolean }
+  | { kind: 'home_employee'; employees: number; thirdPartyAssistance: boolean }
+  | { kind: 'impatriate'; tookOfficeOn: string; article155BConditions: boolean; flatRateOption: boolean; exemptUnder155BCents: number }
+
+const EXEMPT_LABEL = (letter: string) => `CGI, art. 231 bis ${letter}`
+
+/**
+ * The part of a pay that is exempt from the taxe sur les salaires, by the
+ * kind of pay (CGI art. 231 bis D, I, L, N, P, Q, R, S, U, V). The kind is
+ * the caller's qualification; the exempt part never exceeds the pay.
+ */
+export function payrollTaxExemption(input: { asOf: string; payCents: number } & PayrollTaxExemptPay): Dated<{ exemptCents: number; taxableCents: number }> {
+  const asOf = day(input.asOf)
+  const pay = money(input.payCents, 'payCents')
+  if (pay < 0n) throw new RangeError('payCents must not be negative')
+  const base = { dateAppreciationIn: asOf, remunerationIn: pay }
+  type Rule = { texteApplicable: (i: { dateAppreciationIn: R.CDate }) => { texte: { tag: string } }; article: Article; letter: string; part: () => R.Money }
+  const rule = ((): Rule => {
+    switch (input.kind) {
+      case 'partial_activity_or_unemployment': return { texteApplicable: TsBisD.texteApplicable, article: 'cgi_231_bis_d', letter: 'D', part: () => TsBisD.exoneration(base).partExoneree }
+      case 'cae_or_contrat_avenir': return { texteApplicable: TsBisN.texteApplicable, article: 'cgi_231_bis_n', letter: 'N', part: () => TsBisN.exoneration(base).partExoneree }
+      case 'cfa_teacher': return { texteApplicable: TsBisR.texteApplicable, article: 'cgi_231_bis_r', letter: 'R', part: () => TsBisR.exoneration(base).partExoneree }
+      case 'reserved_capital_increase': return { texteApplicable: TsBisS.texteApplicable, article: 'cgi_231_bis_s', letter: 'S', part: () => TsBisS.exoneration(base).partExoneree }
+      case 'technical_industrial_centre': return { texteApplicable: TsBisU.texteApplicable, article: 'cgi_231_bis_u', letter: 'U', part: () => TsBisU.exoneration(base).partExoneree }
+      case 'consular_school_staff': return { texteApplicable: TsBisV.texteApplicable, article: 'cgi_231_bis_v', letter: 'V', part: () => TsBisV.exoneration(base).partExoneree }
+      case 'apprentice': {
+        const i = { ...base, effectifIn: decimal(input.headcount, 'headcount'), smicIn: money(input.smicCents, 'smicCents') }
+        return { texteApplicable: TsBisI.texteApplicable, article: 'cgi_231_bis_i', letter: 'I', part: () => TsBisI.exoneration(i).partExoneree }
+      }
+      case 'charity_event': {
+        const i = { ...base, organismeViseIn: input.eligibleOrganisation, recrutePourLaManifestationIn: input.hiredForTheEvent }
+        return { texteApplicable: TsBisL.texteApplicable, article: 'cgi_231_bis_l', letter: 'L', part: () => TsBisL.exoneration(i).partExoneree }
+      }
+      case 'home_employee': {
+        if (!Number.isSafeInteger(input.employees) || input.employees < 0) throw new RangeError(`employees must be a whole number, got ${input.employees}`)
+        const i = { ...base, nombreDeSalariesIn: BigInt(input.employees), assistanceTiercePersonneIn: input.thirdPartyAssistance }
+        return { texteApplicable: TsBisP.texteApplicable, article: 'cgi_231_bis_p', letter: 'P', part: () => TsBisP.exoneration(i).partExoneree }
+      }
+      case 'impatriate': {
+        const i = { ...base, datePriseDeFonctionIn: day(input.tookOfficeOn), conditions155BIn: input.article155BConditions, optionForfaitaireIn: input.flatRateOption, montantExonere155BIn: money(input.exemptUnder155BCents, 'exemptUnder155BCents') }
+        return { texteApplicable: TsBisQ.texteApplicable, article: 'cgi_231_bis_q', letter: 'Q', part: () => TsBisQ.exoneration(i).partExoneree }
+      }
+    }
+  })()
+  const { texte } = rule.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = { texte, partExoneree: rule.part() }
+  const article = rule.article
+  const letter = rule.letter
+  const exempt = cents(r.partExoneree)
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource(article, EXEMPT_LABEL(letter), r.texte.tag)], exemptCents: exempt, taxableCents: input.payCents - exempt }
+}
+
+// Taxe sur les salaires: relevé of a month or a quarter, annual regularisation (CGI ann. II art. 142 and 143)
+
+/**
+ * Tax of a relevé 2501 (CGI ann. II art. 142): the pay of the period at the
+ * normal rate, and the higher rates on the twelfths of the yearly thresholds
+ * of CGI art. 231 times the months of the period (1 for a month, 3 for a
+ * quarter). Not applicable when the thresholds of `year` are not known.
+ */
+export function payrollTaxReleve(input: { asOf: string; year: number; payCents: number; months: number; territory?: PayrollTaxTerritory }): Dated<{ lowerThresholdCents: number; upperThresholdCents: number; firstHigherBaseCents: number; secondHigherBaseCents: number; normalTaxCents: number; increaseCents: number; taxCents: number }> {
+  const asOf = day(input.asOf)
+  const pay = money(input.payCents, 'payCents')
+  if (pay < 0n) throw new RangeError('payCents must not be negative')
+  if (!(input.months > 0)) throw new RangeError(`months must be positive, got ${input.months}`)
+  const { texte } = TsReleve.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = TsReleve.taxeDuMois({ dateAppreciationIn: asOf, millesimeIn: year(input.year), territoireIn: TERRITORY[input.territory ?? 'mainland'](null), remunerationIn: pay, periodeEnMoisIn: decimal(input.months, 'months') })
+  if (!r.seuilsConnus) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [versionSource('cgian2_142', 'CGI, annexe II, art. 142', texte.tag)],
+    lowerThresholdCents: cents(r.douziemeSeuilBas),
+    upperThresholdCents: cents(r.douziemeSeuilHaut),
+    firstHigherBaseCents: cents(r.basePremierTauxMajore),
+    secondHigherBaseCents: cents(r.baseSecondTauxMajore),
+    normalTaxCents: cents(r.taxeAuTauxNormal),
+    increaseCents: cents(r.majoration),
+    taxCents: cents(r.taxe),
+  }
+}
+
+/**
+ * Annual regularisation of the higher rates of the taxe sur les salaires for
+ * an employee paid for only part of the year (CGI ann. II art. 143): the
+ * higher-rate duties on the pay adjusted to a full year, within a ceiling,
+ * keeping the lower of the two. `months` is the length of the period paid.
+ * Not applicable for a year whose thresholds the article does not give.
+ */
+export function payrollTaxRegularisation(input: { year: number; annualPayCents: number; periodPayCents: number; months: number }): Dated<{ lowerThresholdCents: number; upperThresholdCents: number; dutiesCents: number; ceilingCents: number; increaseCents: number }> {
+  const asOf = `${input.year}-12-31`
+  if (!(input.months > 0 && input.months <= 12)) throw new RangeError(`months must be between 0 and 12, got ${input.months}`)
+  const { texte } = TsRegularisation.texteApplicable({ dateAppreciationIn: day(asOf) })
+  const r = TsRegularisation.regularisation({ millesimeIn: year(input.year), remunerationAnnuelleIn: money(input.annualPayCents, 'annualPayCents'), remunerationPeriodeIn: money(input.periodPayCents, 'periodPayCents'), moisPeriodeIn: decimal(input.months, 'months') })
+  if (texte.tag === 'AucunTexte' || !r.seuilsConnus) return { applicable: false, asOf }
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [versionSource('cgian2_143', 'CGI, annexe II, art. 143', texte.tag)],
+    lowerThresholdCents: cents(r.seuilBas),
+    upperThresholdCents: cents(r.seuilHaut),
+    dutiesCents: cents(r.droits),
+    ceilingCents: cents(r.plafond),
+    increaseCents: cents(r.majoration),
+  }
+}
+
+// Taxe sur les salaires: distinct sectors (BOI-TPS-TS-20-30, § 190 and § 200)
+
+export interface PayrollTaxSector {
+  payCents: number
+  totalReceiptsCents: number
+  nonDeductibleReceiptsCents: number
+}
+
+/**
+ * Base of the taxe sur les salaires of an employer with distinct sectors of
+ * activity for VAT: the pay of each sector times its own ratio, and the pay
+ * common to several sectors times the general ratio. No CGI article gives
+ * this rule; it is the doctrine of BOI-TPS-TS-20-30, § 190 and § 200 (CE, 28
+ * July 1999), applicable from 5 February 2025.
+ */
+export function payrollTaxSectorBase(input: { asOf: string; sectors: readonly PayrollTaxSector[]; commonPayCents: number; totalReceiptsCents: number; nonDeductibleReceiptsCents: number }): Dated<{ generalRatioPercent: number; sectors: { ratioPercent: number; baseCents: number }[]; commonBaseCents: number; baseCents: number }> {
+  const asOf = day(input.asOf)
+  const r = Ts.assietteParSecteurs({
+    dateAppreciationIn: asOf,
+    secteursIn: input.sectors.map((x, i) => ({ remunerations: money(x.payCents, `sectors[${i}].payCents`), recettesTotales: money(x.totalReceiptsCents, `sectors[${i}].totalReceiptsCents`), recettesSansDroitADeduction: money(x.nonDeductibleReceiptsCents, `sectors[${i}].nonDeductibleReceiptsCents`) })),
+    remunerationsCommunesIn: money(input.commonPayCents, 'commonPayCents'),
+    recettesTotalesIn: money(input.totalReceiptsCents, 'totalReceiptsCents'),
+    recettesSansDroitADeductionIn: money(input.nonDeductibleReceiptsCents, 'nonDeductibleReceiptsCents'),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'BOI-TPS-TS-20-30-20250205',
+    sources: [{ label: 'BOI-TPS-TS-20-30, § 190 et § 200 (doctrine administrative)', url: 'https://bofip.impots.gouv.fr/bofip/5975-PGP.html/identifiant=BOI-TPS-TS-20-30-20250205' }],
+    generalRatioPercent: percent(r.rapportGeneral),
+    sectors: r.parSecteur.map((x) => ({ ratioPercent: percent(x.rapport), baseCents: cents(x.assiette) })),
+    commonBaseCents: cents(r.assietteCommune),
+    baseCents: cents(r.assiette),
+  }
+}
+
