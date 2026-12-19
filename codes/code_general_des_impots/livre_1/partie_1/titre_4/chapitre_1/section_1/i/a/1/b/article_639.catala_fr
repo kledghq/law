@@ -1,0 +1,139 @@
+> Module Cgi_639
+
+## Code général des impôts, article 639
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; I : Des formalités ; A : Champ d'application respectif de la formalité de l'enregistrement et de la formalité fusionnée - Délais ; 1 : Actes et mutations soumis à la formalité de l'enregistrement ; b : Mutations et autres opérations résultant de conventions verbales_
+
+**Cessions de droits sociaux sans acte : déclaration dans le mois.** Le champ
+DéclarationDeCession dit si une cession de droits sociaux faite sans acte
+doit être déclarée, et le dernier jour du mois qui suit sa date : actions,
+parts de fondateurs ou parts bénéficiaires des sociétés dont les droits ne
+sont pas négociés sur un marché réglementé ou un système multilatéral de
+négociation, parts des sociétés dont le capital n'est pas divisé en actions,
+participations dans une personne morale à prépondérance immobilière. Une
+rédaction, en vigueur depuis le 6 août 2008. Avant, pas de règle.
+
+Lectures retenues. L'appelant dit si les droits cédés sont négociés sur un
+marché réglementé ou un système multilatéral de négociation ; une
+participation à prépondérance immobilière est à déclarer dans tous les cas.
+Le mois se compte de quantième en quantième,
+le jour de départ non compté ; parti du dernier jour d'un mois, il expire le
+dernier jour du mois suivant ; à défaut de quantième identique, le dernier
+jour du mois (BOI-ENR-DG-40-10-40, n° 30 et 40). La prorogation au premier
+jour ouvrable (article 648) n'est pas écrite. Le droit dû est celui de l'article 726 (module
+Cgi_726) ; le modèle de la déclaration (formulaire n° 2759) n'est pas dans
+l'article.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi639_2008_08_06
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération DroitsCédés:
+  # Actions, parts de fondateurs ou parts bénéficiaires.
+  -- Actions contenu booléen
+  # Parts d'une société dont le capital n'est pas divisé en actions.
+  -- PartsSociales
+  # Participations dans une personne morale à prépondérance immobilière.
+  -- PrépondéranceImmobilière
+
+déclaration champ d'application DéclarationDeCession:
+  # Date de la cession.
+  entrée date_appréciation contenu date
+  # Pour des actions : vrai quand elles sont négociées sur un marché
+  # réglementé ou un système multilatéral de négociation.
+  entrée droits contenu DroitsCédés
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Cgi639_2008_08_06
+```
+
+### Version à compter du 2008-08-06 | LEGIARTI000019291811
+
+A défaut d'actes les cessions d'actions, de parts de fondateurs, de parts
+bénéficiaires des sociétés dont les droits sociaux ne sont pas négociés sur un
+marché réglementé d'instruments financiers au sens de l'article L. 421-1 du
+code monétaire et financier ou sur un système multilatéral de négociation au
+sens de l'article L. 424-1 du même code, de parts des sociétés dont le capital
+n'est pas divisé en actions, ou de participations dans des personnes morales à
+prépondérance immobilière au sens du troisième alinéa du 2° du I de l'article
+726 doivent être déclarées dans le mois de leur date.
+
+```catala
+champ d'application DéclarationDeCession:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition déclaration_due égal à
+    applicable et
+    (selon droits sous forme
+     -- Actions contenu négociées: non négociées
+     -- n'importe quel: vrai)
+  # « doivent être déclarées dans le mois de leur date ».
+  définition date_limite égal à
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors
+      Date.dernier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois)
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-08-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat sas contenu DéclarationDeCession
+  résultat cotées contenu DéclarationDeCession
+  résultat parts contenu DéclarationDeCession
+  résultat immobilière contenu DéclarationDeCession
+  résultat veille contenu DéclarationDeCession
+
+champ d'application TestDéclaration:
+  définition sas égal à résultat de DéclarationDeCession avec {
+    -- date_appréciation: |2008-08-06| -- droits: Actions contenu faux }
+  définition cotées égal à résultat de DéclarationDeCession avec {
+    -- date_appréciation: |2026-12-15| -- droits: Actions contenu vrai }
+  définition parts égal à résultat de DéclarationDeCession avec {
+    -- date_appréciation: |2026-12-31| -- droits: PartsSociales }
+  définition immobilière égal à résultat de DéclarationDeCession avec {
+    -- date_appréciation: |2026-01-31| -- droits: PrépondéranceImmobilière }
+  définition veille égal à résultat de DéclarationDeCession avec {
+    -- date_appréciation: |2008-08-05| -- droits: Actions contenu faux }
+  assertion sas.déclaration_due et sas.date_limite = |2008-09-06|
+  assertion non cotées.déclaration_due
+  assertion parts.déclaration_due et parts.date_limite = |2027-01-31|
+  assertion immobilière.date_limite = |2026-02-28|
+  assertion non veille.applicable et non veille.déclaration_due
+```
