@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../README.md) › [Partie législative](../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../README.md)
 
-159 articles, 11 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+159 articles, 14 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -16,7 +16,7 @@
 - [Chapitre 4 : Compensation](chapitre_4/README.md): 10 articles
 - [Chapitre 5 bis : Fonds de réserve pour les retraites](chapitre_5_bis/README.md): 10 articles
 - [Chapitre 6 : Contribution sociale généralisée](chapitre_6/README.md): 13 articles, 5 in Catala
-- [Chapitre 7 : Recettes diverses](chapitre_7/README.md): 34 articles, 3 in Catala
+- [Chapitre 7 : Recettes diverses](chapitre_7/README.md): 34 articles, 6 in Catala
 - [Chapitre 8 : Contributions à la charge des entreprises de vente en gros de spécialités pharmaceutiques et des entreprises assurant l'exploitation d'une ou plusieurs spécialités pharmaceutiques au sens de l'article L. 596 du code de la santé publique](chapitre_8/README.md): 21 articles
 - [Chapitre 8 bis : Dispositions communes aux contributions recouvrées par les organismes de recouvrement du régime général](chapitre_8_bis/README.md): 4 articles
 - [Chapitre 9 bis : Neutralisation des effets de trésorerie des relations financières entre l'Etat, les organismes concourant au financement des régimes obligatoires de base et ces régimes](chapitre_9_bis/README.md): 1 article

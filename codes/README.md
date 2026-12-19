@@ -100,14 +100,14 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code de l'aviation civile](code_de_l_aviation_civile/README.md): 46 articles
 - [Code de l'éducation](code_de_l_education/README.md): 5056 articles
 - [Code de l'énergie](code_de_l_energie/README.md): 3224 articles
-- [Code de l'entrée et du séjour des étrangers et du droit d'asile](code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md): 2508 articles
+- [Code de l'entrée et du séjour des étrangers et du droit d'asile](code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md): 2508 articles, 3 in Catala
 - [Code de l'environnement](code_de_l_environnement/README.md): 7285 articles
 - [Code de l'expropriation pour cause d'utilité publique](code_de_l_expropriation_pour_cause_d_utilite_publique/README.md): 372 articles
 - [Code de l'organisation judiciaire](code_de_l_organisation_judiciaire/README.md): 1022 articles
 - [Code de l'urbanisme](code_de_l_urbanisme/README.md): 2458 articles
 - [Code de la commande publique](code_de_la_commande_publique/README.md): 1811 articles
 - [Code de la consommation](code_de_la_consommation/README.md): 2092 articles
-- [Code de la construction et de l'habitation](code_de_la_construction_et_de_l_habitation/README.md): 4143 articles, 1 in Catala
+- [Code de la construction et de l'habitation](code_de_la_construction_et_de_l_habitation/README.md): 4143 articles, 4 in Catala
 - [Code de la défense](code_de_la_defense/README.md): 3431 articles
 - [Code de la famille et de l'aide sociale](code_de_la_famille_et_de_l_aide_sociale/README.md): 12 articles
 - [Code de la justice pénale des mineurs](code_de_la_justice_penale_des_mineurs/README.md): 566 articles
@@ -118,7 +118,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code de la route](code_de_la_route/README.md): 1174 articles
 - [Code de la santé publique](code_de_la_sante_publique/README.md): 13697 articles
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
-- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 50 in Catala
+- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 56 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
 - [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles, 1 in Catala
 - [Code de procédure pénale](code_de_procedure_penale/README.md): 8817 articles
@@ -146,7 +146,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 45 in Catala
+- [Code du travail](code_du_travail/README.md): 11625 articles, 68 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles
@@ -196,7 +196,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [LOI n° 2008-776 du 4 août 2008 de modernisation de l'économie](textes_non_codifies/lois/loi_2008_776/README.md): 176 articles
 - [LOI n° 2016-1691 du 9 décembre 2016 relative à la transparence, à la lutte contre la corruption et à la modernisation de la vie économique](textes_non_codifies/lois/loi_2016_1691/README.md): 175 articles
 - [LOI n° 2022-1157 du 16 août 2022 de finances rectificative pour 2022](textes_non_codifies/lois/loi_2022_1157/README.md): 48 articles, 1 in Catala
-- [LOI n° 2023-1107 du 29 novembre 2023 portant transposition de l'accord national interprofessionnel relatif au partage de la valeur au sein de l'entreprise](textes_non_codifies/lois/loi_2023_1107/README.md): 19 articles
+- [LOI n° 2023-1107 du 29 novembre 2023 portant transposition de l'accord national interprofessionnel relatif au partage de la valeur au sein de l'entreprise](textes_non_codifies/lois/loi_2023_1107/README.md): 19 articles, 1 in Catala
 - [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](textes_non_codifies/lois/loi_2023_1250/README.md): 117 articles
 - [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](textes_non_codifies/lois/loi_2025_127/README.md): 199 articles, 3 in Catala
 - [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](textes_non_codifies/lois/loi_2025_1403/README.md): 116 articles
