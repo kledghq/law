@@ -4,14 +4,17 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 
 - [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
+- [Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013](textes_non_codifies/arretes/arrete_2012_12_12_805244/README.md): 2 articles, 1 in Catala
 - [Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services](textes_non_codifies/arretes/arrete_2022_12_13_820130/README.md): 48 articles, 3 in Catala
 - [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2025 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2025_12_15_165408/README.md): 3 articles, 1 in Catala
 - [Arrêté du 15 juin 2020 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2020_06_15_007291/README.md): 3 articles, 1 in Catala
+- [Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007](textes_non_codifies/arretes/arrete_2006_11_15_616003/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 octobre 2014 relatif à l'allégement des obligations de publicité des comptes annuels des micro-entreprises](textes_non_codifies/arretes/arrete_2014_10_15_596999/README.md): 8 articles
 - [Arrêté du 16 juin 2021 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2021_06_16_699419/README.md): 3 articles, 1 in Catala
 - [Arrêté du 17 décembre 2015 portant fixation du plafond de la sécurité sociale pour 2016](textes_non_codifies/arretes/arrete_2015_12_17_680291/README.md): 2 articles, 1 in Catala
 - [Arrêté du 17 décembre 2024 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2024_12_17_793726/README.md): 3 articles, 1 in Catala
+- [Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010](textes_non_codifies/arretes/arrete_2009_11_18_334833/README.md): 0 article
 - [Arrêté du 18 novembre 2026 portant fixation du plafond de la sécurité sociale pour l'année 2027](textes_non_codifies/arretes/arrete_2026_11_18_159295/README.md): 2 articles, 1 in Catala
 - [Arrêté du 19 avril 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_04_19_602317/README.md): 4 articles, 1 in Catala
 - [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles, 1 in Catala
@@ -40,6 +43,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 26 juin 2019 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2019_06_26_689341/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 juin 2024 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2024_06_26_797659/README.md): 1 article, 1 in Catala
 - [Arrêté du 26 juin 2026 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2026_06_26_341315/README.md): 3 articles, 1 in Catala
+- [Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011](textes_non_codifies/arretes/arrete_2010_11_26_140577/README.md): 2 articles, 1 in Catala
 - [Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015](textes_non_codifies/arretes/arrete_2014_11_26_862934/README.md): 2 articles, 1 in Catala
 - [Arrêté du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/arretes/arrete_2026_07_27_499535/README.md): 2 articles
 - [Arrêté du 27 juin 2018 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2018_06_27_111972/README.md): 3 articles, 1 in Catala
@@ -50,11 +54,14 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 28 décembre 2017 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2017_12_28_336005/README.md): 3 articles, 1 in Catala
 - [Arrêté du 29 décembre 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_12_29_735433/README.md): 3 articles, 1 in Catala
 - [Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_07_29_113517/README.md): 4 articles, 1 in Catala
+- [Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006](textes_non_codifies/arretes/arrete_2005_12_02_636240/README.md): 2 articles, 1 in Catala
 - [Arrêté du 2 décembre 2019 portant fixation du plafond de la sécurité sociale pour 2020](textes_non_codifies/arretes/arrete_2019_12_02_440180/README.md): 2 articles, 1 in Catala
 - [Arrêté du 2 juillet 2013 fixant le délai de transmission des événements dans le cadre de la déclaration sociale nominative](textes_non_codifies/arretes/arrete_2013_07_02_683422/README.md): 2 articles, 1 in Catala
+- [Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012](textes_non_codifies/arretes/arrete_2011_12_30_060928/README.md): 3 articles, 2 in Catala
 - [Arrêté du 30 décembre 2025 relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2026](textes_non_codifies/arretes/arrete_2025_12_30_228984/README.md): 8 articles
 - [Arrêté du 30 juin 2023 modifiant l'arrêté du 27 juin 2023 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2023_06_30_772808/README.md): 2 articles
 - [Arrêté du 30 mai 2016 relatif à l'allégement des obligations de publicité des comptes annuels des petites entreprises](textes_non_codifies/arretes/arrete_2016_05_30_673023/README.md): 6 articles
+- [Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008.](textes_non_codifies/arretes/arrete_2007_10_30_651144/README.md): 0 article
 - [Arrêté du 5 décembre 2016 portant fixation du plafond de la sécurité sociale pour 2017](textes_non_codifies/arretes/arrete_2016_12_05_578230/README.md): 2 articles, 1 in Catala
 - [Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018](textes_non_codifies/arretes/arrete_2017_12_05_171732/README.md): 2 articles, 1 in Catala
 - [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
@@ -166,11 +173,16 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code pénitentiaire](code_penitentiaire/README.md): 1877 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
+- [Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002](textes_non_codifies/decrets/decret_2001_1069/README.md): 0 article
+- [Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003](textes_non_codifies/decrets/decret_2002_1374/README.md): 3 articles, 1 in Catala
+- [Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004](textes_non_codifies/decrets/decret_2003_1159/README.md): 0 article
+- [Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005.](textes_non_codifies/decrets/decret_2004_1292/README.md): 0 article
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
 - [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles, 2 in Catala
 - [Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements](textes_non_codifies/decrets/decret_85_1073/README.md): 3 articles, 2 in Catala
 - [Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat](textes_non_codifies/decrets/decret_95_85/README.md): 6 articles, 2 in Catala
 - [Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique](textes_non_codifies/decrets/decret_2008_1354/README.md): 5 articles, 1 in Catala
+- [Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009](textes_non_codifies/decrets/decret_2008_1394/README.md): 0 article
 - [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala
 - [Décret n° 2014-1569 du 22 décembre 2014 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2014_1569/README.md): 4 articles, 1 in Catala
 - [Décret n° 2015-1688 du 17 décembre 2015 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2015_1688/README.md): 4 articles, 1 in Catala
