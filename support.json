@@ -66,21 +66,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 136,
      "counts": {
-      "calls": 117,
-      "partial": 1,
+      "calls": 118,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
-      "partial": [
-       "IS-141"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -256,6 +254,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
      "PAY-LATE-DSN",
@@ -278,7 +277,6 @@
     ],
     "partial": [
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN"
     ],
     "missing": [],
@@ -334,34 +332,30 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 95,
      "counts": {
-      "calls": 84,
+      "calls": 87,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-118",
-       "CO-119",
-       "CO-120"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -370,7 +364,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -431,11 +424,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -444,18 +437,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -464,40 +463,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 86,
+     "rules": 88,
      "counts": {
-      "calls": 65,
+      "calls": 80,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -547,11 +536,14 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -560,6 +552,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -603,6 +596,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -611,11 +605,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -637,12 +646,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -658,7 +664,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -673,24 +678,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
-     "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11"
+     "OTH-TGAP"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -805,34 +794,30 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 95,
      "counts": {
-      "calls": 84,
+      "calls": 87,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-118",
-       "CO-119",
-       "CO-120"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -841,7 +826,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -902,11 +886,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -915,18 +899,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -935,40 +925,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 86,
+     "rules": 88,
      "counts": {
-      "calls": 65,
+      "calls": 80,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1019,11 +999,14 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -1032,6 +1015,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -1075,6 +1059,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -1083,11 +1068,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1109,12 +1109,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -1130,7 +1127,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -1145,24 +1141,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
-     "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11"
+     "OTH-TGAP"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -1301,10 +1281,10 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -1313,7 +1293,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -1374,11 +1353,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1387,18 +1366,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1407,40 +1392,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 100,
+     "rules": 102,
      "counts": {
-      "calls": 79,
+      "calls": 94,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1489,10 +1464,13 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -1501,6 +1479,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -1544,6 +1523,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -1552,11 +1532,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1578,12 +1573,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -1599,7 +1591,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -1616,24 +1607,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -1771,10 +1746,10 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -1783,7 +1758,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -1844,11 +1818,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1857,18 +1831,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1877,40 +1857,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 100,
+     "rules": 102,
      "counts": {
-      "calls": 79,
+      "calls": 94,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1959,10 +1929,13 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -1971,6 +1944,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -2014,6 +1988,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2022,11 +1997,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2048,12 +2038,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -2069,7 +2056,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -2086,24 +2072,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -2339,34 +2309,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 97,
+     "rules": 99,
      "counts": {
-      "calls": 76,
+      "calls": 91,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2415,10 +2371,13 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -2454,11 +2413,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2480,9 +2454,7 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
@@ -2507,7 +2479,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "IR-2031",
      "IR-2033",
      "IR-2050",
@@ -2519,21 +2490,6 @@
      "IR-PAS-ACOMPTE",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -2671,10 +2627,10 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -2683,7 +2639,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -2744,11 +2699,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -2757,18 +2712,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2777,40 +2738,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 86,
+     "rules": 88,
      "counts": {
-      "calls": 65,
+      "calls": 80,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2859,11 +2810,14 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -2872,6 +2826,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -2915,6 +2870,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -2923,11 +2879,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2950,12 +2921,9 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-SA-GOVERNANCE",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -2971,7 +2939,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -2987,24 +2954,8 @@
     ],
     "missing": [
      "CO-SA-FIVE-YEARS",
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
-     "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11"
+     "OTH-TGAP"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -3142,10 +3093,10 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -3154,7 +3105,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -3215,11 +3165,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3228,18 +3178,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3248,40 +3204,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 100,
+     "rules": 102,
      "counts": {
-      "calls": 79,
+      "calls": 94,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3330,10 +3276,13 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -3342,6 +3291,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -3385,6 +3335,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -3393,11 +3344,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3419,12 +3385,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -3440,7 +3403,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -3457,24 +3419,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -3592,34 +3538,30 @@
      }
     },
     "company-law": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 95,
      "counts": {
-      "calls": 84,
+      "calls": 87,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "CO-118",
-       "CO-119",
-       "CO-120"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -3628,7 +3570,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -3689,11 +3630,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3702,18 +3643,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3722,40 +3669,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 86,
+     "rules": 88,
      "counts": {
-      "calls": 65,
+      "calls": 80,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3806,11 +3743,14 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -3819,6 +3759,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -3862,6 +3803,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -3870,11 +3812,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3896,12 +3853,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -3917,7 +3871,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -3932,24 +3885,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
-     "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11"
+     "OTH-TGAP"
     ],
     "out-of-scope": [
      "ACC-CONSOLIDATION",
@@ -4185,34 +4122,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 97,
+     "rules": 99,
      "counts": {
-      "calls": 76,
+      "calls": 91,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4257,6 +4180,8 @@
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -4292,11 +4217,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -4318,7 +4258,6 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-CFE-SCI",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -4340,7 +4279,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "IR-PARTNERS",
      "IR-2072",
      "IR-SCI-46B",
@@ -4349,21 +4287,6 @@
      "IR-PAS-ACOMPTE",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP"
@@ -4498,10 +4421,10 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -4510,7 +4433,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -4571,11 +4493,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -4584,18 +4506,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4604,40 +4532,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 100,
+     "rules": 102,
      "counts": {
-      "calls": 79,
+      "calls": 94,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4682,6 +4600,8 @@
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -4690,6 +4610,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -4733,6 +4654,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -4741,11 +4663,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -4767,10 +4704,8 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -4786,7 +4721,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -4801,24 +4735,8 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -5052,34 +4970,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 97,
+     "rules": 99,
      "counts": {
-      "calls": 76,
+      "calls": 91,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5124,6 +5028,8 @@
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -5159,11 +5065,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -5186,7 +5107,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "LOC-1329-AC",
@@ -5209,7 +5129,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "IR-2031",
      "IR-2033",
      "IR-2050",
@@ -5220,21 +5139,6 @@
      "IR-PAS-ACOMPTE",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -5468,34 +5372,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 97,
+     "rules": 99,
      "counts": {
-      "calls": 76,
+      "calls": 91,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5540,6 +5430,8 @@
      "CO-BENEFICIAL-OWNERS",
      "CO-MENTIONS",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -5575,11 +5467,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -5602,7 +5509,6 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "LOC-1329-AC",
@@ -5625,7 +5531,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "IR-2031",
      "IR-2033",
      "IR-2050",
@@ -5636,21 +5541,6 @@
      "IR-PAS-ACOMPTE",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -5788,10 +5678,10 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 157,
+     "rules": 158,
      "counts": {
-      "calls": 130,
-      "partial": 8,
+      "calls": 132,
+      "partial": 7,
       "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
@@ -5800,7 +5690,6 @@
      "open": {
       "partial": [
        "IS-008",
-       "IS-141",
        "IS-143",
        "IS-145",
        "IS-146",
@@ -5861,11 +5750,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -5874,18 +5763,24 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 55,
+     "rules": 59,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5894,40 +5789,30 @@
       "partial": [],
       "api-unused": [
        "OTH-054",
-       "OTH-055"
+       "OTH-055",
+       "OTH-056",
+       "OTH-057",
+       "OTH-058",
+       "OTH-059"
       ],
       "missing": []
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 100,
+     "rules": 102,
      "counts": {
-      "calls": 79,
+      "calls": 94,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5975,11 +5860,14 @@
      "CO-LEGAL-RESERVE",
      "CO-DIVIDENDS",
      "CO-EQUITY-HALF",
+     "CO-AUDITOR",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
      "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -5988,6 +5876,7 @@
      "IS-2573",
      "IS-2039",
      "IS-2067",
+     "IS-EXCEPTIONAL",
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
@@ -6031,6 +5920,7 @@
      "OTH-E-FILING",
      "OTH-E-PAYMENT",
      "OTH-RIGHT-OF-COMMUNICATION",
+     "OTH-LATE-PAYMENT",
      "OTH-3916-BIS",
      "PAY-DSN",
      "PAY-LATE-CONTRIBUTIONS",
@@ -6039,11 +5929,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -6065,12 +5970,9 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-EXCEPTIONAL",
      "IS-GROUP",
      "IS-209B",
      "IS-54-SEPTIES",
@@ -6086,7 +5988,6 @@
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-LATE-RETURN",
-     "OTH-LATE-PAYMENT",
      "OTH-CORRECTIVE-RETURN",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -6103,24 +6004,8 @@
     "missing": [
      "CO-APPROVAL-SCA",
      "CO-SA-FIVE-YEARS",
-     "CO-PROVISIONAL-DOCS",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",
@@ -6356,34 +6241,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 97,
+     "rules": 99,
      "counts": {
-      "calls": 76,
+      "calls": 91,
       "partial": 0,
-      "api-unused": 13,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-088",
-       "PAY-089",
-       "PAY-090",
-       "PAY-091",
-       "PAY-092",
-       "PAY-093",
-       "PAY-094",
-       "PAY-095",
-       "PAY-096",
-       "PAY-097",
-       "PAY-098",
-       "PAY-099",
-       "PAY-100"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -6424,6 +6295,8 @@
      "ACC-RETENTION",
      "ACC-BANK-ACCOUNT",
      "CO-NO-LOANS-TO-DIRECTORS",
+     "CO-PARTICIPATIONS-DISCLOSURE",
+     "CO-PROVISIONAL-DOCS",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -6459,11 +6332,26 @@
      "PAY-PAS",
      "PAY-PAYSLIP",
      "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
      "PAY-FNAL",
+     "PAY-PEEC",
      "PAY-TA-BALANCE",
+     "PAY-CSA",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
+     "PAY-FOREIGN-WORKER-TAX",
+     "PAY-C2P",
+     "PAY-PAID-LEAVE-FUND",
+     "PAY-EQUITY-GRANTS",
      "PAY-AT-RATE",
+     "PAY-TERMINATION-CONTRIBUTION",
+     "PAY-SICK-PAY",
+     "PAY-TRANSPORT",
+     "PAY-APPRENTICE-CONTRACT",
+     "PAY-VALUE-SHARING-11",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -6485,7 +6373,6 @@
     ],
     "partial": [
      "ACC-ANTI-FRAUD",
-     "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
@@ -6511,7 +6398,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-PROVISIONAL-DOCS",
      "IR-2031",
      "IR-2033",
      "IR-2050",
@@ -6523,21 +6409,6 @@
      "IR-PAS-ACOMPTE",
      "LOC-IFER",
      "OTH-TGAP",
-     "PAY-OETH",
-     "PAY-PARTICIPATION",
-     "PAY-FORFAIT-SOCIAL",
-     "PAY-HEALTH-COVER",
-     "PAY-PEEC",
-     "PAY-CSA",
-     "PAY-FOREIGN-WORKER-TAX",
-     "PAY-C2P",
-     "PAY-PAID-LEAVE-FUND",
-     "PAY-EQUITY-GRANTS",
-     "PAY-TERMINATION-CONTRIBUTION",
-     "PAY-SICK-PAY",
-     "PAY-TRANSPORT",
-     "PAY-APPRENTICE-CONTRACT",
-     "PAY-VALUE-SHARING-11",
      "TNS-DECLARATION",
      "TNS-CONTRIBUTIONS",
      "TNS-CFP",

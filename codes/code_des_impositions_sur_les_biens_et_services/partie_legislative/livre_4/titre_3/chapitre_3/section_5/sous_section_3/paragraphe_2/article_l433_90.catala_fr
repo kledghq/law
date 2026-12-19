@@ -1,0 +1,135 @@
+> Module Cibs_l433_90
+
+## Code des impositions sur les biens et services, article L433-90
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 5 : Taxe sur les déchets incinérés ; Sous-section 3 : Montant ; Paragraphe 2 : Dispositions particulières_
+
+**Taxe sur le traitement thermique de déchets : résidus de tri
+performant.** Le champ TarifRésidusDeTri donne le tarif applicable aux
+résidus de tri performant (article L. 433-89 : installation d'une
+performance d'au moins 70 %, résidus d'un tri de déchets collectés
+séparément), en euros par tonne : 8 ; 8,5 ; 9 ; 9,5 et 10 euros de 2026 à
+2030. Rédaction tenue à compter du 1er mars 2026 ; avant, AucunTexte.
+
+Lectures retenues. L'année est celle du fait générateur. Le tableau
+s'arrête en 2030 : après, le tarif indexé (article L. 433-85) n'est pas dans
+le texte, tarif_donné est faux et quotité vaut 10 euros, base de
+l'indexation. Les conditions de l'article L. 433-89 sont dites par
+l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl43390_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifRésidusDeTri:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne année contenu entier
+  résultat prévu contenu booléen
+  résultat tarif_donné contenu booléen
+  # En euros par tonne (0 avant la rédaction).
+  résultat quotité contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl43390_2026_03_01
+```
+
+```catala
+champ d'application TarifRésidusDeTri:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+  définition prévu égal à non (texte sous forme AucunTexte)
+
+  définition quotité égal à
+    si non prévu alors 0,0
+    sinon si année <= 2026 alors 8,0
+    sinon si année = 2027 alors 8,5
+    sinon si année = 2028 alors 9,0
+    sinon si année = 2029 alors 9,5
+    sinon 10,0
+
+  définition tarif_donné égal à prévu et année <= 2030
+```
+
+### Version à compter du 2026-03-01 | LEGIARTI000053562669
+
+Le tarif applicable aux résidus de tri performant mentionné à l'article L.
+433-89, exprimé en euro par tonne et déterminé en fonction de l'année civile
+considérée, est le suivant :
+
+(En euros par tonne)
+
+2026
+
+2027
+
+2028
+
+2029
+
+2030
+
+8
+
+8,5
+
+9
+
+9,5
+
+10
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat avant contenu TarifRésidusDeTri
+  résultat t2026 contenu TarifRésidusDeTri
+  résultat t2029 contenu TarifRésidusDeTri
+  résultat t2031 contenu TarifRésidusDeTri
+
+champ d'application TestTarifs:
+  définition avant égal à résultat de TarifRésidusDeTri avec
+    { -- date_appréciation: |2026-02-28| }
+  assertion non avant.prévu
+  définition t2026 égal à résultat de TarifRésidusDeTri avec
+    { -- date_appréciation: |2026-03-01| }
+  assertion t2026.quotité = 8,0 et t2026.tarif_donné
+  définition t2029 égal à résultat de TarifRésidusDeTri avec
+    { -- date_appréciation: |2029-03-01| }
+  assertion t2029.quotité = 9,5
+  définition t2031 égal à résultat de TarifRésidusDeTri avec
+    { -- date_appréciation: |2031-03-01| }
+  assertion t2031.quotité = 10,0 et non t2031.tarif_donné
+```

@@ -1,0 +1,462 @@
+> Module Douanes_266_undecies
+
+## Code des douanes, article 266 undecies
+
+_Titre X : Taxes diverses perçues par la douane ; Chapitre Ier : Taxes intérieures._
+
+**Taxe générale sur les activités polluantes : déclaration et paiement.** Le
+champ Déclaration dit, pour la taxe devenue exigible un jour, sur quelle
+déclaration elle est déclarée et liquidée, la date limite quand le texte la
+fixe et le régime des acomptes. Rédaction de 2017 : déclaration annuelle de
+la taxe de l'année précédente au plus tard le 31 mai, trois acomptes au plus
+tard les 31 mai, 31 juillet et 31 octobre de l'année au titre de laquelle la
+taxe est due (chacun un tiers de la base de l'année précédente aux tarifs de
+l'année), régularisation sur la déclaration. Rédactions de 2020 et 2022 :
+avec la déclaration de taxe sur la valeur ajoutée, au réel normal celle
+déposée au titre du mois suivant le premier trimestre civil de l'année
+suivante (avril ; ou, depuis 2022, au titre du premier trimestre civil),
+au réel simplifié la déclaration annuelle de l'exercice au cours duquel la
+taxe est devenue exigible, sinon au service de recouvrement au plus tard le
+25 avril de l'année suivante ; au plus trois acomptes dans les conditions
+définies par voie réglementaire, et une régularisation au plus tard lors de
+la déclaration. Rédactions tenues du 1er janvier 2017 au 31 mars 2026 (puis
+article 299 septies du code général des impôts) ; avant et après,
+AucunTexte.
+
+Lectures retenues. La date d'appréciation est le jour où la taxe devient
+exigible (fait générateur). Comme le dit la note de la rédaction de 2020
+(VI de l'article 193 de la loi n° 2018-1317), la rédaction de 2017 reste
+applicable aux déchets (1 et 1 bis de l'article 266 septies) dont le fait
+générateur intervient avant le 1er janvier 2021. Les dates de dépôt des
+déclarations de taxe sur la valeur ajoutée sont celles de ces déclarations,
+que l'appelant calcule. Le nombre, les dates et les montants des acomptes
+de 2020 à 2026 relèvent d'un texte réglementaire que les données locales ne
+tiennent pas. Reste à l'appréciation : la déclaration en cas de cessation
+(trente jours, rédaction de 2017), les majorations de 0,2 % et de 5 %.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Douanes266undecies_2017_01_01
+  -- Douanes266undecies_2020_01_01
+  -- Douanes266undecies_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération RégimeTva:
+  # Réel normal (2 de l'article 287 du code général des impôts).
+  -- RéelNormal
+  # Réel simplifié (articles 302 septies A et 298 bis du même code).
+  -- RéelSimplifié
+  -- AutreCas
+
+déclaration énumération Support:
+  # Rédaction de 2017 : déclaration annuelle de la taxe.
+  -- DéclarationAnnuelle
+  # Déclaration de taxe sur la valeur ajoutée déposée au titre du mois
+  # suivant le premier trimestre civil (avril) de l'année suivante.
+  -- TvaAvril
+  # Celle déposée au titre du premier trimestre civil ou du mois suivant.
+  -- TvaPremierTrimestreOuAvril
+  # Déclaration annuelle de taxe sur la valeur ajoutée de l'exercice au
+  # cours duquel la taxe est devenue exigible.
+  -- TvaAnnuelle
+  # Déclaration au service de recouvrement, au plus tard le 25 avril.
+  -- ServiceDeRecouvrement
+
+déclaration champ d'application Déclaration:
+  # Jour où la taxe est devenue exigible.
+  entrée date_appréciation contenu date
+  entrée régime_tva contenu RégimeTva
+  # Composante déchets (1 et 1 bis de l'article 266 septies).
+  entrée déchets contenu booléen
+  interne texte contenu Texte
+  interne année contenu entier
+  interne régime_de_2017 contenu booléen
+  résultat support contenu Support
+  # Année du dépôt (celle qui suit, ou l'année même pour la déclaration
+  # annuelle de taxe sur la valeur ajoutée d'un exercice civil : l'appelant
+  # en connaît la date).
+  résultat date_limite contenu optionnel de date
+  # Rédaction de 2017 : les dates des trois acomptes de l'année.
+  résultat acomptes contenu liste de date
+  résultat nombre_maximal_acomptes contenu entier
+  # Les acomptes sont définis par voie réglementaire (2020 et 2022).
+  résultat acomptes_réglementaires contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Douanes266undecies_2017_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Douanes266undecies_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Douanes266undecies_2022_01_01
+
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à AucunTexte
+```
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  # Note de la rédaction de 2020 : la rédaction de 2017 reste applicable aux
+  # déchets dont le fait générateur intervient avant le 1er janvier 2021.
+  définition régime_de_2017 égal à
+    texte sous forme Douanes266undecies_2017_01_01
+    ou (texte sous forme Douanes266undecies_2020_01_01 et déchets
+        et date_appréciation < |2021-01-01|)
+
+  définition support sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si régime_de_2017 alors DéclarationAnnuelle
+    sinon selon régime_tva sous forme
+    -- RéelNormal:
+      si texte sous forme Douanes266undecies_2020_01_01 alors TvaAvril
+      sinon TvaPremierTrimestreOuAvril
+    -- RéelSimplifié: TvaAnnuelle
+    -- AutreCas: ServiceDeRecouvrement
+
+  # 2017 : « au plus tard le 31 mai de chaque année » pour la taxe de l'année
+  # précédente ; 2020 et 2022, 3° : « au plus tard le 25 avril de l'année
+  # qui suit celle au cours de laquelle la taxe est devenue exigible ».
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon support sous forme
+    -- DéclarationAnnuelle:
+      Présent contenu (Date.depuis_année_mois_jour de (année + 1), 5, 31)
+    -- ServiceDeRecouvrement:
+      Présent contenu (Date.depuis_année_mois_jour de (année + 1), 4, 25)
+    -- n'importe quel: Absent
+
+  # 2017 : « au plus tard les 31 mai, 31 juillet et 31 octobre de l'année au
+  # titre de laquelle la taxe est due ».
+  définition acomptes égal à
+    si régime_de_2017 alors
+      [(Date.depuis_année_mois_jour de année, 5, 31);
+       (Date.depuis_année_mois_jour de année, 7, 31);
+       (Date.depuis_année_mois_jour de année, 10, 31)]
+    sinon []
+
+  # 2017 : « trois acomptes » ; 2020 et 2022, II : « au moyen d'acomptes
+  # dont le nombre ne peut excéder trois ».
+  définition nombre_maximal_acomptes égal à 3
+
+  définition acomptes_réglementaires égal à
+    non régime_de_2017 et non (texte sous forme AucunTexte)
+```
+
+### Version du 2017-01-01 au 2020-01-01 | LEGIARTI000031827043
+
+Les assujettis liquident et acquittent la taxe mentionnée à l'article 266
+sexies sous la forme d'une déclaration annuelle et de trois acomptes. Ces
+acomptes font l'objet d'un paiement au plus tard les 31 mai, 31 juillet et 31
+octobre de l'année au titre de laquelle la taxe est due. Chaque acompte est
+égal à un tiers du montant obtenu en appliquant à la base des opérations
+mentionnées aux 1, 1 bis, 2, 4, 5 et 6 de l'article 266 septies réalisées
+l'année précédente les tarifs en vigueur à compter du 1er janvier de l'année
+au titre de laquelle la taxe est due.
+
+La déclaration de la taxe due au titre de l'année précédente est souscrite par
+voie électronique, au plus tard le 31 mai de chaque année.
+
+En cas de cessation définitive d'activité taxable, les assujettis déposent la
+déclaration susvisée dans les trente jours qui suivent la date de fin de leur
+activité. La taxe due est immédiatement établie. La déclaration est le cas
+échéant accompagnée du paiement.
+
+Les assujettis sont dispensés de joindre à la déclaration les pièces
+mentionnées au 6 de l'article 266 decies. Ils doivent néanmoins pouvoir les
+présenter à première réquisition du service des douanes.
+
+L'écart entre le montant de la taxe payée sous la forme d'acomptes et le
+montant de la taxe porté sur la déclaration fait l'objet d'une régularisation.
+Cette régularisation est liquidée par le redevable sur la déclaration.
+
+Lorsque le montant des acomptes versés est inférieur à celui de la taxe porté
+sur la déclaration, le redevable acquitte la différence en même temps que le
+premier acompte de l'année en cours.
+
+Lorsque le montant des acomptes versés est supérieur au montant de la taxe
+porté sur la déclaration, le redevable est autorisé à imputer cet excédent sur
+les acomptes à venir, jusqu'à épuisement de cet excédent. Si l'excédent
+constaté est supérieur à la somme des trois acomptes dus au titre de l'année
+en cours, la fraction de taxe excédant la somme des acomptes est remboursée et
+aucun acompte n'est versé au titre de cette année.
+
+Les acomptes sont versés spontanément par les redevables.
+
+Le paiement de la taxe et des acomptes est effectué par télérèglement
+
+La méconnaissance des modalités de paiement prévues au présent article
+entraîne l'application d'une majoration de 0, 2 % du montant des sommes dont
+le versement a été effectué selon un autre moyen de paiement. Cette majoration
+est recouvrée selon les règles, garanties et sanctions prévues en matière de
+droits de douane.
+
+Si le montant de l'un des acomptes dus est supérieur de plus de 20 % au
+montant versé, une majoration de 5 % est appliquée aux sommes dont le paiement
+a été différé.
+
+### Version du 2020-01-01 au 2022-01-01 | LEGIARTI000037993338
+
+I.-La taxe générale sur les activités polluantes est déclarée et liquidée par
+les redevables selon les modalités suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, sur des déclarations adressées concomitamment à la déclaration
+mentionnée au 1 du même article 287 et déposées au titre du mois suivant le
+premier trimestre civil de l'année suivant celle au cours de laquelle la taxe
+est devenue exigible ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition prévu à l'article 302 septies A du même code, sur des
+déclarations adressées concomitamment à la déclaration annuelle mentionnée au
+3 de l'article 287 dudit code et déposées au titre de l'exercice au cours
+duquel la taxe est devenue exigible ;
+
+3° Dans tous les autres cas, sur des déclarations adressées au service de
+recouvrement dont relève le siège ou le principal établissement du redevable,
+au plus tard le 25 avril de l'année qui suit celle au cours de laquelle la
+taxe est devenue exigible.
+
+La déclaration susmentionnée est conforme au modèle établi par
+l'administration.
+
+II.-La taxe est acquittée, dans les conditions définies par voie
+réglementaire, au moyen d'acomptes dont le nombre ne peut excéder trois ainsi
+que, le cas échéant, d'une régularisation intervenant au plus tard lors de la
+déclaration prévue au I.
+
+La taxe est recouvrée et contrôlée selon les mêmes procédures et sous les
+mêmes sanctions, garanties, sûretés et privilèges que les taxes sur le chiffre
+d'affaires. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à ces mêmes taxes.
+
+III.-Les redevables conservent, à l'appui de leur comptabilité, l'information
+des poids trimestriels afférents à chacune des exemptions mentionnées au II de
+l'article 266 sexies, à chacun des tarifs prévus à l'article 266 nonies et à
+chacune des exonérations et livraisons en suspension mentionnées à l'article
+266 nonies A, en distinguant, le cas échéant, ceux afférents aux livraisons,
+ceux afférents aux réceptions et ceux afférents aux transferts hors de France.
+
+Ces informations et les attestations mentionnées au II du même article 266
+nonies A sont tenues à la disposition de l'administration et lui sont
+communiquées à première demande.
+
+IV.-Les I à III s'appliquent également à toute personne acquérant les produits
+en suspension de la taxe dans les conditions prévues au II de l'article 266
+nonies A pour les quantités concernées.
+
+V.-Lorsque le redevable n'est pas établi dans un Etat membre de l'Union
+européenne ou dans tout autre Etat partie à l'accord sur l'Espace économique
+européen ayant conclu avec la France une convention fiscale qui contient une
+clause d'assistance administrative en vue de lutter contre la fraude et
+l'évasion fiscales ainsi qu'une convention d'assistance mutuelle en matière de
+recouvrement de l'impôt, il fait accréditer auprès du service des impôts
+compétent un représentant assujetti à la taxe sur la valeur ajoutée établi en
+France qui s'engage à remplir les formalités au nom et pour le compte du
+représenté et, le cas échéant, à acquitter la taxe à sa place.
+
+### Version du 2022-01-01 au 2026-03-31 | LEGIARTI000044872602
+
+I.-La taxe générale sur les activités polluantes est déclarée et liquidée par
+les redevables selon les modalités suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, sur des déclarations adressées concomitamment à la déclaration
+mentionnée au 1 du même article 287 et déposées au titre du premier trimestre
+civil ou au titre du mois suivant le premier trimestre civil de l'année
+suivant celle au cours de laquelle la taxe est devenue exigible ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition prévu aux articles 302 septies A et 298 bis du même
+code, sur des déclarations adressées concomitamment à la déclaration annuelle
+mentionnée au 3 de l'article 287 ou au I de l'article 298 bis dudit code et
+déposées au titre de l'exercice au cours duquel la taxe est devenue exigible ;
+
+3° Dans tous les autres cas, sur des déclarations adressées au service de
+recouvrement dont relève le siège ou le principal établissement du redevable,
+au plus tard le 25 avril de l'année qui suit celle au cours de laquelle la
+taxe est devenue exigible.
+
+La déclaration susmentionnée est conforme au modèle établi par
+l'administration.
+
+II.-La taxe est acquittée, dans les conditions définies par voie
+réglementaire, au moyen d'acomptes dont le nombre ne peut excéder trois ainsi
+que, le cas échéant, d'une régularisation intervenant au plus tard lors de la
+déclaration prévue au I.
+
+La taxe est recouvrée et contrôlée selon les mêmes procédures et sous les
+mêmes sanctions, garanties, sûretés et privilèges que les taxes sur le chiffre
+d'affaires. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à ces mêmes taxes.
+
+III.-Les redevables conservent, à l'appui de leur comptabilité, l'information
+des poids trimestriels afférents à chacune des exemptions mentionnées au II de
+l'article 266 sexies, à chacun des tarifs prévus à l'article 266 nonies et à
+chacune des exonérations et livraisons en suspension mentionnées à l'article
+266 nonies A, en distinguant, le cas échéant, ceux afférents aux livraisons,
+ceux afférents aux réceptions et ceux afférents aux transferts hors de France.
+
+Ces informations et les attestations mentionnées au II du même article 266
+nonies A sont tenues à la disposition de l'administration et lui sont
+communiquées à première demande.
+
+IV.-Les I à III s'appliquent également à toute personne acquérant les produits
+en suspension de la taxe dans les conditions prévues au II de l'article 266
+nonies A pour les quantités concernées.
+
+V.-Lorsque le redevable n'est pas établi dans un Etat membre de l'Union
+européenne ou dansl'un des Etats mentionnés au 1° du I de l'article 289 A du
+code général des impôts, il fait accréditer auprès du service des impôts
+compétent, dans les conditions prévues au IV du même article, un représentant
+assujetti à la taxe sur la valeur ajoutée établi en France qui s'engage à
+remplir les formalités au nom et pour le compte du représenté et, le cas
+échéant, à acquitter la taxe à sa place.
+
+### Version du 2027-01-01 au 2026-03-31 | LEGIARTI000051191235
+
+I.-La taxe générale sur les activités polluantes est déclarée et liquidée par
+les redevables selon les modalités suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée, sur des déclarations
+adressées concomitamment à la déclaration mentionnée au 1 de l'article 287 du
+code général des impôts et déposées au titre du premier trimestre civil ou au
+titre du mois suivant le premier trimestre civil de l'année suivant celle au
+cours de laquelle la taxe est devenue exigible ;
+
+2° (Abrogé) ;
+
+3° Dans tous les autres cas, sur des déclarations adressées au service de
+recouvrement dont relève le siège ou le principal établissement du redevable,
+au plus tard le 25 avril de l'année qui suit celle au cours de laquelle la
+taxe est devenue exigible.
+
+La déclaration susmentionnée est conforme au modèle établi par
+l'administration.
+
+II.-La taxe est acquittée, dans les conditions définies par voie
+réglementaire, au moyen d'acomptes dont le nombre ne peut excéder trois ainsi
+que, le cas échéant, d'une régularisation intervenant au plus tard lors de la
+déclaration prévue au I.
+
+La taxe est recouvrée et contrôlée selon les mêmes procédures et sous les
+mêmes sanctions, garanties, sûretés et privilèges que les taxes sur le chiffre
+d'affaires. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à ces mêmes taxes.
+
+III.-Les redevables conservent, à l'appui de leur comptabilité, l'information
+des poids trimestriels afférents à chacune des exemptions mentionnées au II de
+l'article 266 sexies, à chacun des tarifs prévus à l'article 266 nonies et à
+chacune des exonérations et livraisons en suspension mentionnées à l'article
+266 nonies A, en distinguant, le cas échéant, ceux afférents aux livraisons,
+ceux afférents aux réceptions et ceux afférents aux transferts hors de France.
+
+Ces informations et les attestations mentionnées au II du même article 266
+nonies A sont tenues à la disposition de l'administration et lui sont
+communiquées à première demande.
+
+IV.-Les I à III s'appliquent également à toute personne acquérant les produits
+en suspension de la taxe dans les conditions prévues au II de l'article 266
+nonies A pour les quantités concernées.
+
+V.-Lorsque le redevable n'est pas établi dans un Etat membre de l'Union
+européenne ou dansl'un des Etats mentionnés au 1° du I de l'article 289 A du
+code général des impôts, il fait accréditer auprès du service des impôts
+compétent, dans les conditions prévues au IV du même article, un représentant
+assujetti à la taxe sur la valeur ajoutée établi en France qui s'engage à
+remplir les formalités au nom et pour le compte du représenté et, le cas
+échéant, à acquitter la taxe à sa place.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCalendrier:
+  résultat a2019 contenu Déclaration
+  résultat normal_2020 contenu Déclaration
+  résultat déchets_2020 contenu Déclaration
+  résultat déchets_2021 contenu Déclaration
+  résultat simplifié_2021 contenu Déclaration
+  résultat autre_2021 contenu Déclaration
+  résultat normal_2022 contenu Déclaration
+  résultat après contenu Texte
+
+champ d'application TestCalendrier:
+  définition a2019 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2019-12-31| -- régime_tva: RéelNormal
+      -- déchets: faux }
+  assertion a2019.support = DéclarationAnnuelle
+  assertion a2019.date_limite = Présent contenu |2020-05-31|
+  assertion a2019.acomptes = [|2019-05-31|; |2019-07-31|; |2019-10-31|]
+  définition normal_2020 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2020-01-01| -- régime_tva: RéelNormal
+      -- déchets: faux }
+  assertion normal_2020.support = TvaAvril et normal_2020.date_limite = Absent
+  assertion normal_2020.acomptes_réglementaires et normal_2020.acomptes = []
+  # Déchets : régime de 2017 jusqu'au 31 décembre 2020.
+  définition déchets_2020 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2020-12-31| -- régime_tva: RéelNormal
+      -- déchets: vrai }
+  assertion déchets_2020.support = DéclarationAnnuelle
+  assertion déchets_2020.date_limite = Présent contenu |2021-05-31|
+  définition déchets_2021 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2021-01-01| -- régime_tva: RéelNormal
+      -- déchets: vrai }
+  assertion déchets_2021.support = TvaAvril
+  définition simplifié_2021 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2021-06-30| -- régime_tva: RéelSimplifié
+      -- déchets: faux }
+  assertion simplifié_2021.support = TvaAnnuelle
+  définition autre_2021 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2021-06-30| -- régime_tva: AutreCas
+      -- déchets: faux }
+  assertion autre_2021.date_limite = Présent contenu |2022-04-25|
+  définition normal_2022 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2022-01-01| -- régime_tva: RéelNormal
+      -- déchets: vrai }
+  assertion normal_2022.support = TvaPremierTrimestreOuAvril
+  assertion normal_2022.nombre_maximal_acomptes = 3
+  définition après égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-03-31| }).texte
+  assertion après sous forme AucunTexte
+```
