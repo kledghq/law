@@ -73,6 +73,10 @@ deux taxes annuelles sur les véhicules de tourisme (CIBS, art. L421-94, 1°) :
 la taxe sur les émissions de dioxyde de carbone ligne 70B (case 4323), la
 taxe sur les émissions de polluants atmosphériques ligne 70C (case 4313).
 
+Le champ LigneDeTaxeSurLaPublicitéImprimée donne la ligne et le code de case
+de la taxe sur la publicité imprimée : ligne 47, case 4213, dont le champ
+TaxeÀTaux calcule le montant (Ligne47).
+
 ```catala-metadata
 # Lignes dont le formulaire imprime le taux.
 déclaration énumération LigneÀTaux:
@@ -209,6 +213,10 @@ déclaration énumération LigneDuVéhicule:
 déclaration champ d'application LigneDeTaxeSurLesVéhicules:
   entrée taxe contenu TaxeSurLesVéhiculesDeTourisme
   résultat ligne contenu LigneDuVéhicule
+  résultat code contenu entier
+déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  # Parmi les lignes dont le formulaire imprime le taux.
+  résultat ligne contenu LigneÀTaux
   résultat code contenu entier
 ```
 
@@ -1055,6 +1063,12 @@ champ d'application LigneDeTaxeSurLesVéhicules:
     selon taxe sous forme
     -- ÉmissionsDeDioxydeDeCarbone: 4323
     -- ÉmissionsDePolluantsAtmosphériques: 4313
+
+champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  # « 47 Taxe sur certaines dépenses de publicité au taux de 1 % (CGI, art
+  # 302 bis MA) | Base imposable | 4213 »
+  définition ligne égal à Ligne47
+  définition code égal à 4213
 ```
 
 ### Codes du résultat net
@@ -1299,6 +1313,20 @@ champ d'application TestTaxesSurLesVéhicules:
   assertion co2.code = 4323
   assertion polluants.ligne sous forme Ligne70C
   assertion polluants.code = 4313
+
+#[test]
+déclaration champ d'application TestPublicitéImprimée:
+  résultat r contenu LigneDeTaxeSurLaPublicitéImprimée
+  résultat taxe contenu TaxeÀTaux
+
+champ d'application TestPublicitéImprimée:
+  définition r égal à résultat de LigneDeTaxeSurLaPublicitéImprimée
+  assertion r.ligne sous forme Ligne47
+  assertion r.code = 4213
+  # Base au-delà de 2^31 centimes : 3 000 000 050 € × 1 %.
+  définition taxe égal à résultat de TaxeÀTaux avec {
+    -- ligne: Ligne47 -- base_imposable: 3 000 000 050 € }
+  assertion taxe.taxe_brute = 30 000 001 €
 ```
 
 ```catala
