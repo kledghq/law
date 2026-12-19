@@ -676,7 +676,12 @@
         "where": [],
         "note": "Not tracked."
       },
-      "law": [],
+      "law": [
+        "tgapLiability",
+        "tgap",
+        "tgapCalendar",
+        "wasteTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
     {
@@ -953,14 +958,11 @@
       "frequency": "each payment made late",
       "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 5 % for the CFE (CGI art. 1731 B), 10 % for the other roll taxes (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/late-obligations/assess.ts",
-          "lib/late-obligations/law.ts",
-          "components/features/late-obligations/late-obligations-view.tsx",
-          "lib/mcp/late-obligation-tools.ts"
+          "lib/late-obligations/law.ts"
         ],
-        "note": "lib/late-obligations/assess.ts: latePaymentSurcharge and lateInterest in riskLinesAt, penaltyRemission in remissionOf, directorTaxLiability in exposureOf. Missing: the CFE late payment (CGI 1731 via 1731 B): latePaymentSurcharge gives it with rollCollectionDate or instalment, which Kledg does not pass yet."
+        "note": "lib/late-obligations/law.ts wraps latePaymentSurcharge (now the CFE of CGI 1731 B from the avis date or an estimated roll date), lateInterest, penaltyRemission and directorTaxLiability, used by assess.ts on the Obligations en retard page, the MCP tool and the letters."
       },
       "law": [
         "latePaymentSurcharge",
@@ -1000,12 +1002,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/late-obligations/assess.ts",
-          "lib/late-obligations/law.ts",
-          "components/features/late-obligations/late-obligations-view.tsx",
-          "lib/mcp/late-obligation-tools.ts"
+          "lib/late-obligations/law.ts"
         ],
-        "note": "lib/late-obligations/assess.ts: inaccuracySurcharge, rightToError and claimDeadline in actionsOf, reassessmentLimit in procedureOf, taxFraudOffence in exposureOf (information only). Kledg has no corrective-return flow, so the action shows the rates and the right to error, not amounts; the CFE claim deadline (LPF R*196-2) is not given by the law package."
+        "note": "lib/late-obligations/law.ts wraps claimDeadline (with the LPF R*196-2 deadline of local direct taxes), inaccuracySurcharge, rightToError, reassessmentLimit and taxFraudOffence, shown in the actions of each late case. Kledg has no corrective-return flow: the action shows the rates, the right to error and the deadline."
       },
       "law": [
         "lateInterest",

@@ -306,12 +306,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/corporate-tax/adjustments.ts",
-          "lib/corporate-tax/checks.ts",
-          "lib/corporate-tax/compute.ts",
-          "lib/corporate-tax/forms.ts"
+          "lib/corporate-tax/form-2069-rci.ts"
         ],
-        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base). Also required: the statement of donations above 10 000 € in an exercice (amount, date, beneficiaries, counterparts) filed with the return, owed for returns filed until 31 December 2026 (CGI art. 238 bis, 6, abrogated from 2027); the research credit statement (CGI art. 244 quater B, III bis); online filing of the 2069-RCI and 2069-A (CGI art. 1649 quater B quater, XI and XIII).",
+        "note": "form2069Rci in lib/corporate-tax/form-2069-rci.ts calls form2069RciLines (mécénat, research, family, overseas), overseasCredits in international.ts calls overseasInvestmentCredit; a « Réductions et crédits d'impôt » card, the PDF, the CSV and get_corporate_tax, carried to the 2572. Missing: the 2069-A-SD boxes and the family credit computation (typed), LAW-MISSING.",
         "evidence": "researchTaxCredit and the 199 ter B claim functions in lib/corporate-tax/adjustments.ts and compute.ts from five research/innovation line types; excess shown as a claim. Missing: 2069-RCI/2069-A for the other categories, earlier claims, overseasInvestmentCredit."
       },
       "law": [
@@ -383,12 +380,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/corporate-tax/non-professional-assets.ts",
-          "lib/corporate-tax/adjustments.ts",
-          "lib/corporate-tax/checks.ts",
-          "lib/deadlines/rules.ts"
+          "lib/corporate-tax/non-professional-assets.ts"
         ],
-        "note": "nonProfessionalAssetsTest calls nonProfessionalAssetsTax with a zero base only to flag a company that may be liable, from book values and passive income; the balance deadline names the tax. Missing: the tax itself (classification and market value of the assets at the closing, control by natural persons), its annex to the return and its entry."
+        "note": "nonProfessionalAssetsTaxOf in lib/corporate-tax/non-professional-assets.ts calls nonProfessionalAssetsTest and nonProfessionalAssetsTax on the market values, holding share and base typed (migration 20270327190000): a card with the three conditions, the tax and a check. Missing: the form, the 2572 line and the due date (LAW-MISSING)."
       },
       "law": [
         "nonProfessionalAssetsTax",
@@ -415,9 +409,12 @@
       "issue": "large-companies",
       "frequency": "each exercice concerned, with the balance of the tax",
       "kledg": {
-        "status": "partial",
-        "where": [],
-        "note": "docs/conformite.md says Kledg does not compute it; no small company reaches the threshold. The law package has exceptionalContributionTurnover and form2065ExceptionalContribution.",
+        "status": "supported",
+        "where": [
+          "lib/corporate-tax/form-2572.ts",
+          "lib/liasse/form-2065.ts"
+        ],
+        "note": "compute.ts and lib/liasse/form-2065.ts call exceptionalContributionTurnover and form2065ExceptionalContribution (cadre F, « Non due » below the threshold); above it a row on the corporate-tax page, the advance typed and passed to isBalance2572 (line V-A07 of the 2572 in lib/corporate-tax/form-2572.ts). Not handled: the turnover made in France and the group sum, which a small SASU does not reach.",
         "evidence": "exceptionalContribution in lib/corporate-tax/compute.ts adds the contribution to the total tax and to cadre V of the 2572 with the 98 % advance and balance date. Missing: turnover made in France and group sum, record of the advance payment, 2571 B07 to B11, form2065ExceptionalContribution."
       },
       "law": [
@@ -649,7 +646,7 @@
         "where": [
           "lib/corporate-tax/international.ts"
         ],
-        "note": "controlledForeignCompany gives the taxable share and the 102 Z statement as a check; the taxable profit is not added to the 2058-A (no 209 B line in the law package): the user adds it as a manual reintegration."
+        "note": "controlledForeignReintegrations in lib/corporate-tax/international.ts calls controlledForeignCompany and proposes the 209 B profit as a manual reintegration added in one click. Missing: a 2058-A line for it in the law package."
       },
       "law": [
         "controlledForeignCompany"

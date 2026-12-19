@@ -533,9 +533,11 @@
       "issue": "headcount-thresholds",
       "frequency": "each year, in the DSN",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg (no payroll)."
+        "status": "supported",
+        "where": [
+          "lib/payroll/annual/obligations.ts"
+        ],
+        "note": "oeth in lib/payroll/annual/obligations.ts calls disabledEmploymentObligation and disabledEmploymentContribution on the CSS L130-1 average headcount: the yearly card of the payroll page shows whether the DOETH is due (20 employees), the contribution and its DSN deadline."
       },
       "law": [
         "disabledEmploymentObligation",
@@ -564,9 +566,11 @@
       "issue": "headcount-thresholds",
       "frequency": "each exercice",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg; account 691 is placed on the statements but the special reserve is not computed. Supporting it would take the formula of C. trav. art. L3324-1 on the tax result and equity."
+        "status": "supported",
+        "where": [
+          "lib/payroll/annual/obligations.ts"
+        ],
+        "note": "participation in lib/payroll/annual/obligations.ts calls participationRequired (50 employees over five years) and participationReserve from the profit, equity and value added of the books."
       },
       "law": [
         "participationRequired",
@@ -594,9 +598,9 @@
       "issue": "salaries",
       "frequency": "with the DSN of the payment",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Not in Kledg. The law package has forfaitSocial and forfaitSocialLiability."
+        "note": "computePayslip calls forfaitSocial, forfaitSocialLiability and participationRequired: intéressement and participation entered in the pay elements are paid outside the gross with their forfait social lines when due."
       },
       "law": [
         "forfaitSocial",
@@ -627,9 +631,11 @@
       "issue": "salaries",
       "frequency": "continuous",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg; the remuneration simulator leaves out the mutuelle. An accounting app can only check that a contribution is booked each month. Also required: the act setting up the cover (unilateral decision given in writing to each employee, agreement or referendum, CSS art. L911-1), the membership waivers the employee may choose (CSS art. R242-1-6), and the free continuation of cover after the contract ends (portabilité, CSS art. L911-8), at least as good as the collective agreement requires."
+        "status": "supported",
+        "where": [
+          "lib/payroll/health-cover.ts"
+        ],
+        "note": "computePayslip calls healthCoverEmployerShare and healthCoverPortability (mutuelle line, employer share checked, portabilité at contract end); lib/payroll/health-cover.ts calls healthCoverDispense and healthCoverWaiver for the waivers on the employee record, flagged when not admitted. The contract is not declared in the DSN (gap)."
       },
       "law": [
         "healthCoverEmployerShare",
@@ -994,9 +1000,9 @@
       "issue": "headcount-thresholds",
       "frequency": "each year: investment by 31 December of the year after the pay; failing that, bordereau 2485-SD filed and the 2 % paid by 30 April of the second year after the pay (CCH L313-4)",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg computes the headcount thresholds (employerThresholds) for the payslip but neither the PEEC base nor the 2485-SD."
+        "note": "peec calls constructionEffort and constructionEffortContribution: the investment due, the 2485-SD deadline (30 April of the second year), dropped once the investment covers it."
       },
       "law": [
         "constructionEffort",
@@ -1057,9 +1063,9 @@
       "issue": "headcount-thresholds",
       "frequency": "each year, in the DSN of February (paid in March), on the pay of the previous year",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "apprenticeshipSurcharge exists in @kledg/law; Kledg does not call it."
+        "note": "csa calls apprenticeshipSurcharge with employerThresholds (250 employees, work-study quota entered in the yearly facts)."
       },
       "law": [
         "apprenticeshipSurcharge",
@@ -1178,9 +1184,9 @@
       "issue": "salaries",
       "frequency": "each year, on the 3310-A (line 61) for the hirings of the previous year",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg records no nationality or work permit and does not fill the 3310-A."
+        "note": "foreignWorkers calls foreignWorkerTax and foreignWorkerTaxFiling: the tax per foreign worker entered in the yearly facts, filed with the VAT return (3310-A or CA12) or by 25 February outside those regimes."
       },
       "law": [
         "foreignWorkerTax",
@@ -1208,9 +1214,9 @@
       "issue": "salaries",
       "frequency": "each year, in the DSN of December (or at the end of the contract)",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg records no exposure and the DSN export writes none."
+        "note": "c2p calls riskExposure on the exposures entered in the yearly facts, declared in the December DSN."
       },
       "law": [
         "riskExposure",
@@ -1237,9 +1243,9 @@
       "issue": "regulated-activities",
       "frequency": "membership from the first employee, then monthly or quarterly declarations and contributions to the caisse",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg computes no contribution to a caisse de congés payés and records no collective agreement effect on leave."
+        "note": "paidLeaveFund calls paidLeaveFundMembership (BTP and other funds) on the yearly card."
       },
       "law": [
         "paidLeaveFundMembership"
@@ -1266,9 +1272,11 @@
       "issue": "rare-events",
       "frequency": "contribution with the DSN of the month of acquisition (free shares) or of the grant (options); report each year at the approval of the accounts",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg records no grant of shares or options."
+        "status": "supported",
+        "where": [
+          "lib/payroll/equity-gains.ts"
+        ],
+        "note": "lib/payroll/equity-gains.ts calls equityGrantContribution and equityGainContribution: the employer contribution with its DSN month and the employee 10 % on the equity gains card."
       },
       "law": [
         "equityGrantContribution",
@@ -1714,9 +1722,9 @@
       "frequency": "event-driven, with the DSN of the payment",
       "penalty": "Late-payment surcharges of 5 % plus 0,2 % a month (CSS art. R243-16)",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg's law package has conventionalTerminationFloor for the indemnity but the contribution is not computed on the payslip or the DSN."
+        "note": "computePayslip calls severancePayBase and terminationContribution on the rupture indemnity of the last month: the excluded part is exempt and the employer contribution of CSS L137-12 is charged except for a dismissal. The non-taxable part (CGI 80 duodecies) is entered."
       },
       "law": [
         "terminationContribution",
@@ -1833,9 +1841,9 @@
       "frequency": "event-driven, during each sick leave",
       "penalty": "Civil: back pay claim before the conseil de prud'hommes",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Not in Kledg (no sickness absence or IJSS subrogation in the payslip; the event DSN for sick leave is handled in PAY-DSN by another session)."
+        "note": "sickPayOfMonth and stoppageSickPay call sickPayEntitlement and sickPay on each work stoppage (waiting days, 90 % and two thirds, guarantee); the top-up is a maintien-salaire item on the payslip."
       },
       "law": [
         "sickPayEntitlement",
@@ -1864,9 +1872,9 @@
       "frequency": "each month, on the payslip",
       "penalty": "Civil: claim of the employee",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Not in Kledg's payslip (no transport reimbursement line)."
+        "note": "computePayslip calls transportPassRefund and transportRefundSchedule: half of the transport passes refunded as an exempt item with its deadline. Not declared in the DSN (gap)."
       },
       "law": [
         "transportPassRefund",
@@ -1925,9 +1933,9 @@
       "frequency": "event-driven, five working days",
       "penalty": "OPCO refuses to file it: no funding of the training and no hiring aid",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg computes the payslip of an apprentice (compute-payslip.ts) but does not track the contract filing."
+        "note": "apprenticeContracts calls apprenticeContractFilingDeadline on the apprenticeship contracts entered in the yearly facts (Kledg has no apprentice contract kind, gap)."
       },
       "law": [
         "apprenticeContractFilingDeadline"
@@ -1982,9 +1990,9 @@
       "frequency": "each exercice",
       "penalty": "No specific sanction in the text",
       "kledg": {
-        "status": "missing",
+        "status": "supported",
         "where": [],
-        "note": "Kledg has the tax profit and turnover (corporate tax module) so it could test the 1 % condition over three exercices and warn."
+        "note": "valueSharing calls valueSharingRequired (11 to 49 employees, three profitable years from the books) on the yearly card."
       },
       "law": [
         "valueSharingRequired"

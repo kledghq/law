@@ -165,6 +165,13 @@
  *   nonProfessionalAssetsTaxFiling (is-resultat.ts): CGI 235 ter C, V and
  *   VII, 1668; form2069ALines (formulaires-is-annexes.ts): form 2069-A-SD
  *   2026.
+ * - ifer (ifer.ts): IFER of wind, thermal, photovoltaic and hydraulic
+ *   plants, transformers and radio stations (CGI 1519 D to 1519 H, 1635-0
+ *   quinquies), declared by the second working day after 1 May.
+ * - tgapLiability, tgap, tgapCalendar, wasteTax (tgap.ts): TGAP (C. douanes
+ *   266 sexies, 266 nonies, 266 undecies until March 2026; CGI 299, 299
+ *   quater, 299 septies) and the taxes on waste (CIBS L433-45, L433-57,
+ *   L433-58, L433-74, L433-86, L433-88, L433-90).
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -196,6 +203,8 @@ export * from './api/paie-dsn.js'
 export * from './api/paie-obligations.js'
 export * from './api/paie-imposable.js'
 export * from './api/impots-locaux.js'
+export * from './api/ifer.js'
+export * from './api/tgap.js'
 export * from './api/taxes-diverses.js'
 export * from './api/is-resultat.js'
 export * from './api/is-complements.js'

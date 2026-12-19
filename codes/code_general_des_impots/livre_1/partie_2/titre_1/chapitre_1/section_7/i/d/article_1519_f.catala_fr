@@ -1,0 +1,1131 @@
+> Module Cgi_1519_f
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, article 1519 F
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section VII : Autres taxes communales ; I : Taxes obligatoires ; D : Imposition forfaitaire sur les entreprises de réseaux_
+
+**Imposition forfaitaire sur les entreprises de réseaux : centrales
+photovoltaïques et hydrauliques.** Le champ ImpositionCentrale dit si la
+centrale est soumise (puissance installée d'au moins 100 kilowatts, hors
+éoliennes et hydroliennes de l'article 1519 D, hors centrales exploitées pour
+son propre usage par un consommateur final ou sur son site par un tiers qui
+lui revend l'électricité, I), donne le tarif par kilowatt de l'année, le
+montant (tarif fois la puissance installée au 1er janvier, II) et la date
+limite de la déclaration (deuxième jour ouvré suivant le 1er mai, III).
+
+Tarifs par kilowatt (hydraulique / photovoltaïque) : 3,084 / 7,40 € (2017),
+3,115 / 7,47 € (2018), 3,155 / 7,57 € (2019), 3,187 / 7,65 € (2020),
+3,206 / 7,70 € (2021), 3,254 / 7,82 € (2022), 3,394 / 8,16 € (2023),
+3,479 / 8,36 € (2024), 3,542 / 8,51 € (2025), 3,588 / 8,62 € (2026).
+Depuis la rédaction du 1er janvier 2022 (impositions établies à compter de
+2022), le tarif photovoltaïque est ramené à celui de l'hydraulique pendant
+les vingt premières années d'imposition des centrales mises en service après
+le 1er janvier 2021 (premier raccordement au réseau). Depuis la rédaction du
+21 février 2026, le tarif photovoltaïque est majoré de 7,54 € par kilowatt
+entre le 1er janvier 2027 et le 31 décembre 2029. Depuis celle du 1er
+septembre 2026, les centrales hydrauliques relevant du régime de concession
+(premier alinéa de l'article L. 511-5 du code de l'énergie) ont un tarif de
+7,6 € par kilowatt, à compter des impositions de l'année qui suit la
+résiliation de leur contrat de concession ; le tarif hydraulique de 3,588 €
+est celui du régime d'autorisation. Rédactions tenues depuis le 5 mai 2017 ;
+avant, AucunTexte.
+
+Lectures retenues. Comme pour l'article 1519 D : la date d'appréciation est
+le 31 décembre de l'année d'imposition, la rédaction publiée en cours d'année
+portant le tarif revalorisé de l'année (II de l'article 1635-0 quinquies) ;
+année_du_tarif dit l'année du tarif retenu (la rédaction du 1er janvier 2022
+porte les tarifs de 2021, celle du 21 février 2026 ceux de 2025). La
+première année d'imposition d'une centrale est l'année qui suit sa mise en
+service, ou l'année même si elle est mise en service un 1er janvier (la
+centrale est imposée sur sa situation au 1er janvier) ; « après le 1er
+janvier 2021 » exclut le 1er janvier 2021. La majoration de 2027 à 2029
+porte sur « le dernier tarif » de la première phrase, le tarif photovoltaïque
+plein : elle ne s'ajoute pas au tarif ramené au niveau de l'hydraulique. Une
+centrale hydraulique en concession dont le contrat n'est pas résilié
+(ou résilié l'année même) reste au tarif hydraulique de la première
+phrase ; l'entrée concession_résiliée_année_précédente dit le contraire.
+Le montant est arrondi au centime.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1519f_2017_05_05
+  -- Cgi1519f_2018_06_23
+  -- Cgi1519f_2019_06_08
+  -- Cgi1519f_2020_07_25
+  -- Cgi1519f_2021_06_12
+  -- Cgi1519f_2022_01_01
+  -- Cgi1519f_2022_05_07
+  -- Cgi1519f_2023_06_03
+  -- Cgi1519f_2024_06_02
+  -- Cgi1519f_2025_06_19
+  -- Cgi1519f_2026_02_21
+  -- Cgi1519f_2026_07_01
+  -- Cgi1519f_2026_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Origine:
+  -- Photovoltaïque
+  -- Hydraulique
+
+déclaration champ d'application ImpositionCentrale:
+  # Le 31 décembre de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée origine contenu Origine
+  # Puissance électrique installée au 1er janvier, en kilowatts.
+  entrée puissance_kw contenu décimal
+  # Date du premier raccordement au réseau électrique.
+  entrée date_mise_en_service contenu date
+  # Exploitée pour son propre usage par un consommateur final, ou sur le
+  # site de consommation par un tiers qui lui revend l'électricité (I).
+  entrée autoconsommation contenu booléen
+  # Centrale hydraulique relevant du régime de concession (premier alinéa
+  # de l'article L. 511-5 du code de l'énergie) dont le contrat a été
+  # résilié avant l'année d'imposition.
+  entrée concession_résiliée_année_précédente contenu booléen
+  interne texte contenu Texte
+  interne année contenu entier
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  interne tarif_hydraulique contenu décimal
+  interne tarif_photovoltaïque contenu décimal
+  interne première_année_imposition contenu entier
+  résultat assujetti contenu booléen
+  résultat année_du_tarif contenu entier
+  # Le tarif photovoltaïque est ramené à celui de l'hydraulique.
+  résultat tarif_réduit contenu booléen
+  # Majoration de 2027 à 2029, en euros par kilowatt.
+  résultat majoration contenu décimal
+  # En euros par kilowatt, majoration comprise.
+  résultat tarif contenu décimal
+  résultat montant contenu argent
+  résultat date_limite_déclaration contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-05-05|
+  conséquence égal à Cgi1519f_2017_05_05
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgi1519f_2018_06_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi1519f_2019_06_08
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi1519f_2020_07_25
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi1519f_2021_06_12
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1519f_2022_01_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi1519f_2022_05_07
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi1519f_2023_06_03
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi1519f_2024_06_02
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi1519f_2025_06_19
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1519f_2026_02_21
+
+  étiquette version_12
+  exception version_11
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1519f_2026_07_01
+
+  étiquette version_13
+  exception version_12
+  définition texte sous condition date_appréciation >= |2026-09-01|
+  conséquence égal à Cgi1519f_2026_09_01
+```
+
+```catala
+champ d'application ImpositionCentrale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  # I : « dont la puissance électrique installée [...] est supérieure ou
+  # égale à 100 kilowatts » ; « n'est pas due au titre des centrales
+  # exploitées pour son propre usage par un consommateur final ».
+  définition assujetti égal à
+    non (texte sous forme AucunTexte) et puissance_kw >= 100,0
+    et non autoconsommation
+
+  # II : « fixé à [...] € par kilowatt [...] pour les centrales [...]
+  # d'origine hydraulique et à [...] € par kilowatt [...] pour les
+  # centrales [...] d'origine photovoltaïque ».
+  définition tarif_hydraulique égal à 0,0
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2017_05_05
+  conséquence égal à 3,084
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2018_06_23
+  conséquence égal à 3,115
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2019_06_08
+  conséquence égal à 3,155
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2020_07_25
+  conséquence égal à 3,187
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2021_06_12
+  conséquence égal à 3,206
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2022_01_01
+  conséquence égal à 3,206
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2022_05_07
+  conséquence égal à 3,254
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2023_06_03
+  conséquence égal à 3,394
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2024_06_02
+  conséquence égal à 3,479
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2025_06_19
+  conséquence égal à 3,542
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2026_02_21
+  conséquence égal à 3,542
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2026_07_01
+  conséquence égal à 3,588
+  exception définition tarif_hydraulique sous condition texte sous forme Cgi1519f_2026_09_01
+  conséquence égal à 3,588
+
+  définition tarif_photovoltaïque égal à 0,0
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2017_05_05
+  conséquence égal à 7,40
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2018_06_23
+  conséquence égal à 7,47
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2019_06_08
+  conséquence égal à 7,57
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2020_07_25
+  conséquence égal à 7,65
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2021_06_12
+  conséquence égal à 7,70
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2022_01_01
+  conséquence égal à 7,70
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2022_05_07
+  conséquence égal à 7,82
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2023_06_03
+  conséquence égal à 8,16
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2024_06_02
+  conséquence égal à 8,36
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2025_06_19
+  conséquence égal à 8,51
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2026_02_21
+  conséquence égal à 8,51
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2026_07_01
+  conséquence égal à 8,62
+  exception définition tarif_photovoltaïque sous condition texte sous forme Cgi1519f_2026_09_01
+  conséquence égal à 8,62
+
+  définition année_du_tarif égal à 0
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2017_05_05
+  conséquence égal à 2017
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2018_06_23
+  conséquence égal à 2018
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2019_06_08
+  conséquence égal à 2019
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2020_07_25
+  conséquence égal à 2020
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2021_06_12
+  conséquence égal à 2021
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2022_01_01
+  conséquence égal à 2021
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2022_05_07
+  conséquence égal à 2022
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2023_06_03
+  conséquence égal à 2023
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2024_06_02
+  conséquence égal à 2024
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2025_06_19
+  conséquence égal à 2025
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2026_02_21
+  conséquence égal à 2025
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2026_07_01
+  conséquence égal à 2026
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519f_2026_09_01
+  conséquence égal à 2026
+
+  # Imposée sur sa situation au 1er janvier : l'année qui suit la mise en
+  # service, ou l'année même pour une mise en service un 1er janvier.
+  définition première_année_imposition égal à
+    si Date.accès_mois de date_mise_en_service = 1
+      et Date.accès_jour de date_mise_en_service = 1
+    alors Date.accès_année de date_mise_en_service
+    sinon Date.accès_année de date_mise_en_service + 1
+
+  # II (rédactions depuis le 1er janvier 2022) : « ce dernier tarif est
+  # ramené, pendant les vingt premières années d'imposition, au niveau de
+  # celui applicable aux centrales [...] d'origine hydraulique [...], pour
+  # les centrales mises en service après le 1er janvier 2021 ».
+  définition tarif_réduit égal à faux
+  exception définition tarif_réduit sous condition
+    texte sous forme Cgi1519f_2022_01_01
+    ou texte sous forme Cgi1519f_2022_05_07
+    ou texte sous forme Cgi1519f_2023_06_03
+    ou texte sous forme Cgi1519f_2024_06_02
+    ou texte sous forme Cgi1519f_2025_06_19
+    ou texte sous forme Cgi1519f_2026_02_21
+    ou texte sous forme Cgi1519f_2026_07_01
+    ou texte sous forme Cgi1519f_2026_09_01
+  conséquence égal à
+    origine = Photovoltaïque
+    et date_mise_en_service > |2021-01-01|
+    et année - première_année_imposition < 20
+
+  # II (rédactions depuis le 21 février 2026) : « Le dernier tarif [...] est
+  # majoré, entre le 1er janvier 2027 et le 31 décembre 2029, de 7,54 € par
+  # kilowatt ».
+  définition majoration égal à 0,0
+  exception définition majoration sous condition
+    (texte sous forme Cgi1519f_2026_02_21
+    ou texte sous forme Cgi1519f_2026_07_01
+    ou texte sous forme Cgi1519f_2026_09_01)
+    et origine = Photovoltaïque et non tarif_réduit
+    et année >= 2027 et année <= 2029
+  conséquence égal à 7,54
+
+  définition tarif égal à
+    selon origine sous forme
+    -- Hydraulique: tarif_hydraulique
+    -- Photovoltaïque:
+      (si tarif_réduit alors tarif_hydraulique sinon tarif_photovoltaïque)
+      + majoration
+  # Rédaction du 1er septembre 2026 : « à 7,6 € par kilowatt [...] pour les
+  # centrales [...] d'origine hydraulique relevant du régime d'autorisation
+  # mentionné au premier alinéa du même article L. 511-5 », à compter des
+  # impositions de l'année qui suit la résiliation du contrat de concession.
+  exception définition tarif sous condition
+    texte sous forme Cgi1519f_2026_09_01
+    et origine = Hydraulique et concession_résiliée_année_précédente
+  conséquence égal à 7,6
+
+  définition montant égal à
+    si assujetti alors 1 € * (tarif * puissance_kw) sinon 0 €
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai de l'année
+  # d'imposition ».
+  définition date_limite_déclaration sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit premier_mai égal à Date.depuis_année_mois_jour de année, 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Version du 2017-05-05 au 2018-06-23 | LEGIARTI000034596639
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,084 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,40 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2018-06-23 au 2019-06-08 | LEGIARTI000037100614
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,115 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,47 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2019-06-08 au 2020-07-25 | LEGIARTI000038686760
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,155 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,57 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042160049
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,187 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,65 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2021-06-12 au 2022-01-01 | LEGIARTI000043663075
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,206 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,70 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2022-01-01 au 2022-05-07 | LEGIARTI000041470787
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,206 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,70 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045765078
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,254 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 7,82 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623285
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,394 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 8,16 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641366
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,479 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 8,36 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2025-06-19 au 2026-02-21 | LEGIARTI000051764703
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,542 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 8,51 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2026-02-21 au 2026-07-01 | LEGIARTI000053545331
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,542 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 8,51 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+Le dernier tarif prévu à la première phrase du deuxième alinéa du présent II
+est majoré, entre le 1er janvier 2027 et le 31 décembre 2029, de 7,54 € par
+kilowatt de puissance électrique installée. Le produit de cette majoration est
+affecté au budget général de l'Etat.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2026-07-01 au 2026-09-01 | LEGIARTI000054374015
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,588 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique et à 8,62 €
+par kilowatt de puissance électrique installée au 1er janvier de l'année
+d'imposition pour les centrales de production d'énergie électrique d'origine
+photovoltaïque. Par exception, ce dernier tarif est ramené, pendant les vingt
+premières années d'imposition, au niveau de celui applicable aux centrales de
+production d'énergie électrique d'origine hydraulique, pour les centrales
+mises en service après le 1er janvier 2021. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+Le dernier tarif prévu à la première phrase du deuxième alinéa du présent II
+est majoré, entre le 1er janvier 2027 et le 31 décembre 2029, de 7,54 € par
+kilowatt de puissance électrique installée. Le produit de cette majoration est
+affecté au budget général de l'Etat.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version à compter du 2026-09-01 | LEGIARTI000054356142
+
+I. - L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux centrales de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique, à l'exception de celles mentionnées à l'article
+1519 D, dont la puissance électrique installée au sens des articles L. 311-1
+et suivants du code de l'énergie est supérieure ou égale à 100 kilowatts.
+
+L'imposition mentionnée au présent I n'est pas due au titre des centrales
+exploitées pour son propre usage par un consommateur final d'électricité ou
+exploitées sur le site de consommation par un tiers auquel le consommateur
+final rachète l'électricité produite pour son propre usage.
+
+II. - L'imposition forfaitaire est due chaque année par l'exploitant de la
+centrale de production d'énergie électrique d'origine photovoltaïque ou
+hydraulique au 1er janvier de l'année d'imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 3,588€ par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine hydraulique relevant du
+régime d'autorisation mentionné au deuxième alinéa de l'article L. 511-5 du
+code de l'énergie, à 7,6 € par kilowatt de puissance électrique installée au
+1er janvier de l'année d'imposition pour les centrales de production d'énergie
+électrique d'origine hydraulique relevant du régime d'autorisation mentionné
+au premier alinéa du même article L. 511-5 et à 8,62 € par kilowatt de
+puissance électrique installée au 1er janvier de l'année d'imposition pour les
+centrales de production d'énergie électrique d'origine photovoltaïque. Par
+exception, ce dernier tarif est ramené, pendant les vingt premières années
+d'imposition, au niveau de celui applicable aux centrales de production
+d'énergie électrique d'origine hydraulique relevant du régime d'autorisation
+mentionné au deuxième alinéa dudit article L. 511-5, pour les centrales mises
+en service après le 1er janvier 2021. La date de mise en service s'entend de
+celle du premier raccordement au réseau électrique.
+
+Le dernier tarif prévu à la première phrase du deuxième alinéa du présent II
+est majoré, entre le 1er janvier 2027 et le 31 décembre 2029, de 7,54 € par
+kilowatt de puissance électrique installée. Le produit de cette majoration est
+affecté au budget général de l'Etat.
+
+III. - Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de centrales de
+production d'énergie électrique d'origine photovoltaïque ou hydraulique par
+commune et, pour chacune d'elles, la puissance électrique installée.
+
+En cas de création de centrale de production d'énergie électrique d'origine
+photovoltaïque ou hydraulique ou de changement d'exploitant, la déclaration
+mentionnée à l'alinéa précédent doit être souscrite avant le 1er janvier de
+l'année suivant celle de la création ou du changement.
+
+En cas de cessation définitive d'exploitation d'une centrale de production
+d'énergie électrique d'origine photovoltaïque ou hydraulique, l'exploitant est
+tenu d'en faire la déclaration au service des impôts dont dépend la centrale
+de production avant le 1er janvier de l'année suivant celle de la cessation
+lorsque la cessation intervient en cours d'année, ou avant le 1er janvier de
+l'année de la cessation lorsque celle-ci prend effet au 1er janvier.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-04| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat pv_2021 contenu ImpositionCentrale
+  résultat pv_2021_neuve contenu ImpositionCentrale
+  résultat pv_2022_neuve contenu ImpositionCentrale
+  résultat pv_2022_1er_janvier_2021 contenu ImpositionCentrale
+  résultat pv_2025 contenu ImpositionCentrale
+  résultat pv_2026 contenu ImpositionCentrale
+  résultat pv_2027 contenu ImpositionCentrale
+  résultat pv_2027_neuve contenu ImpositionCentrale
+  résultat pv_2030 contenu ImpositionCentrale
+  résultat pv_vingt_ans contenu ImpositionCentrale
+  résultat pv_vingt_et_un_ans contenu ImpositionCentrale
+  résultat hydro_2018 contenu ImpositionCentrale
+  résultat hydro_veille_sept_2026 contenu ImpositionCentrale
+  résultat hydro_concession contenu ImpositionCentrale
+  résultat seuil contenu ImpositionCentrale
+  résultat sous_seuil contenu ImpositionCentrale
+  résultat propre_usage contenu ImpositionCentrale
+  résultat grande contenu ImpositionCentrale
+
+champ d'application TestTarifs:
+  # Avant 2022, pas de tarif réduit, même pour une centrale de 2021.
+  définition pv_2021 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2021-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2021.tarif = 7,70 et pv_2021.montant = 1 925 €
+  définition pv_2021_neuve égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2021-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2021-03-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion non pv_2021_neuve.tarif_réduit et pv_2021_neuve.tarif = 7,70
+  # Mise en service le 1er mars 2021 : tarif hydraulique en 2022.
+  définition pv_2022_neuve égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2022-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2021-03-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2022_neuve.tarif_réduit et pv_2022_neuve.tarif = 3,254
+  assertion pv_2022_neuve.montant = 813,50 €
+  # « après le 1er janvier 2021 » : pas le 1er janvier 2021 lui-même.
+  définition pv_2022_1er_janvier_2021 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2022-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2021-01-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion non pv_2022_1er_janvier_2021.tarif_réduit
+  assertion pv_2022_1er_janvier_2021.tarif = 7,82
+  définition pv_2025 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2025-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2025.tarif = 8,51 et pv_2025.année_du_tarif = 2025
+  définition pv_2026 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2026.tarif = 8,62 et pv_2026.majoration = 0,0
+  assertion pv_2026.montant = 2 155 €
+  assertion pv_2026.date_limite_déclaration = |2026-05-05|
+  # 2027 : majoration de 7,54 € ; tarif de 2027 non publié (celui de 2026).
+  définition pv_2027 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2027-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2027.majoration = 7,54 et pv_2027.tarif = 16,16
+  assertion pv_2027.année_du_tarif = 2026 et pv_2027.montant = 4 040 €
+  définition pv_2027_neuve égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2027-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2023-05-10|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2027_neuve.majoration = 0,0 et pv_2027_neuve.tarif = 3,588
+  définition pv_2030 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2030-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_2030.majoration = 0,0 et pv_2030.tarif = 8,62
+  # Mise en service en 2022 : imposée de 2023 à 2042 au tarif réduit.
+  définition pv_vingt_ans égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2042-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2022-04-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion pv_vingt_ans.tarif_réduit
+  définition pv_vingt_et_un_ans égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2043-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 250,0 -- date_mise_en_service: |2022-04-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion non pv_vingt_et_un_ans.tarif_réduit et pv_vingt_et_un_ans.tarif = 8,62
+  définition hydro_2018 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2018-12-31| -- origine: Hydraulique
+      -- puissance_kw: 1000,0 -- date_mise_en_service: |1990-01-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion hydro_2018.tarif = 3,115 et hydro_2018.montant = 3 115 €
+  # Veille du 1er septembre 2026 : pas de tarif de concession.
+  définition hydro_veille_sept_2026 égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-08-31| -- origine: Hydraulique
+      -- puissance_kw: 1000,0 -- date_mise_en_service: |1990-01-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: vrai }
+  assertion hydro_veille_sept_2026.tarif = 3,588
+  définition hydro_concession égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-12-31| -- origine: Hydraulique
+      -- puissance_kw: 1000,0 -- date_mise_en_service: |1990-01-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: vrai }
+  assertion hydro_concession.tarif = 7,6 et hydro_concession.montant = 7 600 €
+  # « supérieure ou égale à 100 kilowatts ».
+  définition seuil égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 100,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion seuil.assujetti et seuil.montant = 862 €
+  définition sous_seuil égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 99,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion non sous_seuil.assujetti et sous_seuil.montant = 0 €
+  définition propre_usage égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 500,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: vrai -- concession_résiliée_année_précédente: faux }
+  assertion non propre_usage.assujetti
+  # Au-delà de 2^31 centimes : 3 000 000 kW x 8,62 € = 25 860 000 €.
+  définition grande égal à résultat de ImpositionCentrale avec
+    { -- date_appréciation: |2026-12-31| -- origine: Photovoltaïque
+      -- puissance_kw: 3000000,0 -- date_mise_en_service: |2015-06-01|
+      -- autoconsommation: faux -- concession_résiliée_année_précédente: faux }
+  assertion grande.montant = 25 860 000 €
+```

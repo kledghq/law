@@ -602,12 +602,11 @@
       "issue": "large-companies",
       "frequency": "event-driven, for six exercices",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/approval/pack.ts",
-          "lib/approval/size.ts"
+          "lib/approval/auditor.ts"
         ],
-        "note": "The approval page asks whether the company has an auditor and adds the auditor's report to the decision and the filing checklist. Missing: the thresholds of C. com. L227-9-1 and D221-5 (balance sheet, turnover, headcount, two exercices) and the case of a group head are not checked, though size.ts reads the same figures; auditorRequired gives them, with the mandate and the end of the obligation, but Kledg does not call it yet; no trigger or tests. Also required: when the auditor asks for explanations on facts threatening continuity, the président answers within fifteen days, otherwise the auditor informs the president of the tribunal (C. com. art. L234-2)."
+        "note": "auditorObligation in lib/approval/auditor.ts calls auditorRequired on the closing figures of the books, the payroll average headcount and the control links of the share register: a card on the approval page (grounds, mandate of six or three exercices, end), a warning and the auditor-required company check when none is recorded."
       },
       "law": [
         "companySize",
@@ -1004,11 +1003,11 @@
       "frequency": "each exercice",
       "penalty": "18 000 € fine for the président (L247-1, I)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/annexe/build-annexe.ts"
+          "lib/approval/participations-disclosure.ts"
         ],
-        "note": "The annexe builder knows participations; check that the subsidiaries table (L233-15) and the management-report mentions of crossed thresholds are produced from the 26 accounts and the group links."
+        "note": "lib/approval/participations-disclosure.ts calls participationsDisclosure: stakes taken (L233-6) and holders (L233-13) in the management report, the L233-15 table of subsidiaries and participations in the annexe."
       },
       "law": [
         "stakeTaken",
@@ -1108,9 +1107,11 @@
       "frequency": "half-yearly and yearly, within four months of the period",
       "penalty": "none specific; the auditor reports on them and may start the alert procedure",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Large companies only; cash forecast exists (get_cash_forecast) but not these statements."
+        "status": "supported",
+        "where": [
+          "lib/approval/provisional-documents.ts"
+        ],
+        "note": "lib/approval/provisional-documents.ts calls provisionalDocuments and provisionalDocumentCommunication: the documents due, their dates (due, sent, auditor observations) on the approval page and the previsionnel-* deadlines in the calendar only when due."
       },
       "law": [
         "provisionalDocuments",
