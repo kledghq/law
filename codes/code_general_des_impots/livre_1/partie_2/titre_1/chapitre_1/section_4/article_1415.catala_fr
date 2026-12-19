@@ -1,0 +1,210 @@
+> Module Cgi_1415
+
+## Code général des impôts, article 1415
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section IV : Dispositions communes aux taxes foncières et à la taxe d'habitation_
+
+**Annualité des taxes foncières et de la taxe d'habitation.** Le champ
+FaitsAuPremierJanvier donne, pour une année d'imposition, le jour dont les
+faits fondent l'imposition, le 1er janvier, et dit si une personne qui
+détient un bien depuis un jour donné (et jusqu'à un jour donné, le cas
+échéant) l'y détient : elle est alors imposée pour l'année entière, même si
+elle cède le bien en cours d'année ; celle qui l'acquiert en cours d'année
+ne l'est pas cette année-là. La règle vaut pour la taxe foncière sur les
+propriétés bâties, celle sur les propriétés non bâties et la taxe
+d'habitation (sur les résidences secondaires depuis 2023).
+
+La date d'appréciation est un jour de l'année d'imposition.
+
+Lectures retenues. Le bien acquis le 1er janvier est détenu ce jour-là par
+l'acquéreur ; le cédant dont la détention prend fin le 1er janvier ne le
+détient plus. Ce que la personne doit au titre du bien (débiteur, art.
+1400 ; exonérations) est laissé à l'appelant. Rédactions en vigueur depuis
+le 1er juillet 1979, le 1er janvier 2023 et le 16 février 2025, de même
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1415_1979_07_01
+  -- Cgi1415_2023_01_01
+  -- Cgi1415_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application FaitsAuPremierJanvier:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Premier jour où la personne détient le bien.
+  entrée début_détention contenu date
+  # Vrai si la détention a pris fin : fin_détention est alors le premier
+  # jour où la personne ne le détient plus.
+  entrée détention_terminée contenu booléen
+  entrée fin_détention contenu date
+  interne texte contenu Texte
+  résultat année_imposition contenu entier
+  # « d'après les faits existants au 1er janvier de l'année de l'imposition »
+  résultat date_des_faits contenu date
+  résultat détenu_au_premier_janvier contenu booléen
+  # « établies pour l'année entière »
+  résultat imposé_pour_l_année_entière contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1979-07-01|
+  conséquence égal à Cgi1415_1979_07_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1415_2023_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1415_2025_02_16
+```
+
+### Version du 1979-07-01 au 2023-01-01 | LEGIARTI000006306109
+
+La taxe foncière sur les propriétés bâties, la taxe foncière sur les
+propriétés non bâties et la taxe d'habitation sont établies pour l'année
+entière d'après les faits existants au 1er janvier de l'année de l'imposition.
+
+### Version du 2023-01-01 au 2025-02-16 | LEGIARTI000041464809
+
+La taxe foncière sur les propriétés bâties, la taxe foncière sur les
+propriétés non bâties et la taxe d'habitation sur les résidences secondaires
+et autres locaux meublés non affectés à l'habitation principale sont établies
+pour l'année entière d'après les faits existants au 1er janvier de l'année de
+l'imposition.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051219169
+
+La taxe foncière sur les propriétés bâties, la taxe foncière sur les
+propriétés non bâties et la taxe d'habitation sur les résidences secondaires
+sont établies pour l'année entière d'après les faits existants au 1er janvier
+de l'année de l'imposition.
+
+### Règles calculées
+
+```catala
+champ d'application FaitsAuPremierJanvier:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année_imposition égal à Date.accès_année de date_appréciation
+
+  # « d'après les faits existants au 1er janvier de l'année de l'imposition »
+  définition date_des_faits égal à
+    Date.depuis_année_mois_jour de année_imposition, 1, 1
+
+  définition détenu_au_premier_janvier égal à
+    début_détention <= date_des_faits
+    et (non détention_terminée ou fin_détention > date_des_faits)
+
+  # « sont établies pour l'année entière »
+  définition imposé_pour_l_année_entière égal à
+    non (texte sous forme AucunTexte) et détenu_au_premier_janvier
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1979-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJanvier:
+  résultat détenu contenu FaitsAuPremierJanvier
+  résultat cédé_en_cours contenu FaitsAuPremierJanvier
+  résultat acquis_en_cours contenu FaitsAuPremierJanvier
+  résultat acquis_le_1er contenu FaitsAuPremierJanvier
+  résultat cédé_le_1er contenu FaitsAuPremierJanvier
+  résultat cédé_le_31 contenu FaitsAuPremierJanvier
+  résultat version_2023 contenu FaitsAuPremierJanvier
+  résultat veille_2025 contenu FaitsAuPremierJanvier
+
+champ d'application TestPremierJanvier:
+  définition détenu égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2026-06-30| -- début_détention: |2010-03-15|
+      -- détention_terminée: faux -- fin_détention: |2010-03-15| }
+  assertion détenu.année_imposition = 2026
+  assertion détenu.date_des_faits = |2026-01-01|
+  assertion détenu.imposé_pour_l_année_entière
+  # Cédé le 2 janvier : imposé pour toute l'année.
+  définition cédé_en_cours égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2026-01-01| -- début_détention: |2010-03-15|
+      -- détention_terminée: vrai -- fin_détention: |2026-01-02| }
+  assertion cédé_en_cours.imposé_pour_l_année_entière
+  # Acquis le 2 janvier : pas imposé cette année-là.
+  définition acquis_en_cours égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2026-01-01| -- début_détention: |2026-01-02|
+      -- détention_terminée: faux -- fin_détention: |2026-01-02| }
+  assertion non acquis_en_cours.imposé_pour_l_année_entière
+  définition acquis_le_1er égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2026-01-01| -- début_détention: |2026-01-01|
+      -- détention_terminée: faux -- fin_détention: |2026-01-01| }
+  assertion acquis_le_1er.imposé_pour_l_année_entière
+  définition cédé_le_1er égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2026-01-01| -- début_détention: |2010-03-15|
+      -- détention_terminée: vrai -- fin_détention: |2026-01-01| }
+  assertion non cédé_le_1er.imposé_pour_l_année_entière
+  définition cédé_le_31 égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2026-01-01| -- début_détention: |2010-03-15|
+      -- détention_terminée: vrai -- fin_détention: |2025-12-31| }
+  assertion non cédé_le_31.imposé_pour_l_année_entière
+  # Bornes des rédactions.
+  définition version_2023 égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2023-01-01| -- début_détention: |2020-01-01|
+      -- détention_terminée: faux -- fin_détention: |2020-01-01| }
+  assertion version_2023.imposé_pour_l_année_entière
+  définition veille_2025 égal à résultat de FaitsAuPremierJanvier avec
+    { -- date_appréciation: |2025-02-15| -- début_détention: |2020-01-01|
+      -- détention_terminée: faux -- fin_détention: |2020-01-01| }
+  assertion veille_2025.imposé_pour_l_année_entière
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+  résultat v3_veille contenu Texte
+  résultat v3 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-12-31| }).texte
+  assertion v1 sous forme Cgi1415_1979_07_01
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion v2 sous forme Cgi1415_2023_01_01
+  définition v3_veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-15| }).texte
+  assertion v3_veille sous forme Cgi1415_2023_01_01
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte
+  assertion v3 sous forme Cgi1415_2025_02_16
+```

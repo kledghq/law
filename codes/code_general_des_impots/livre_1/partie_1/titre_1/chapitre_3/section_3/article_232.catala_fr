@@ -1,0 +1,363 @@
+> Module Cgi_232
+
+## Code général des impôts, article 232
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section III : Taxe annuelle sur les logements vacants._
+
+**Taxe annuelle sur les logements vacants.** Le champ Taxe dit si la taxe
+est due pour un logement une année donnée, dans une commune où elle est
+instituée (I, liste fixée par décret) : logement vacant depuis au moins une
+année au 1er janvier de l'année d'imposition (II), sans occupation de plus
+de quatre-vingt-dix jours consécutifs pendant cette année de référence (V),
+vacance qui ne soit pas indépendante de la volonté du contribuable (VI),
+hors logements sociaux des organismes HLM et des SEM (II), à la charge du
+propriétaire, usufruitier, preneur ou emphytéote qui dispose du logement
+depuis le début de la période de vacance (III). Il donne le taux, 17 % la
+première année d'imposition et 34 % à compter de la deuxième, et la taxe :
+la valeur locative du logement (art. 1409) multipliée par ce taux (IV). Le
+recouvrement suit les règles de la taxe foncière sur les propriétés bâties
+(VII).
+
+La date d'appréciation est un jour de l'année d'imposition.
+
+Lectures retenues. La période de référence du II est l'année qui précède
+le 1er janvier de l'année d'imposition : vacant « depuis au moins une
+année » veut dire vacant depuis le 1er janvier de l'année précédente au
+plus tard. Le redevable qui n'a pas disposé du logement depuis le début de
+la vacance n'est pas redevable, et personne d'autre ne l'est à sa place.
+Restent à l'appelant : la liste des communes (décret), la valeur locative,
+le caractère involontaire de la vacance, le rang de l'année d'imposition.
+Rédaction en vigueur du 1er janvier 2023 au 31 décembre 2026 ; avant 2023,
+aucune règle tenue ; à partir de 2027, l'article est abrogé (taxe sur la
+vacance des locaux d'habitation de l'article 1406 bis, non écrite ici).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi232_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Taxe:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # La commune figure sur la liste du décret du I.
+  entrée commune_où_la_taxe_est_instituée contenu booléen
+  # Premier jour de la vacance en cours.
+  entrée début_vacance contenu date
+  # V : occupé plus de quatre-vingt-dix jours consécutifs pendant la période
+  # de référence.
+  entrée occupé_plus_de_90_jours_consécutifs contenu booléen
+  # II : logement d'un organisme HLM ou d'une SEM destiné à être attribué
+  # sous conditions de ressources.
+  entrée logement_social contenu booléen
+  # III : le contribuable dispose du logement depuis le début de la période
+  # de vacance.
+  entrée dispose_depuis_le_début_de_la_vacance contenu booléen
+  # VI : vacance indépendante de la volonté du contribuable.
+  entrée vacance_involontaire contenu booléen
+  # IV : première année d'imposition du logement à cette taxe.
+  entrée première_année_d_imposition contenu booléen
+  # IV : valeur locative du logement (art. 1409).
+  entrée valeur_locative contenu argent
+  interne texte contenu Texte
+  résultat date_des_faits contenu date
+  résultat vacant contenu booléen
+  résultat taxe_due contenu booléen
+  résultat taux contenu décimal
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi232_2023_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2023-01-01 au 2027-01-01 | LEGIARTI000046872468
+
+I. – La taxe annuelle sur les logements vacants est applicable :
+
+1° Dans les communes appartenant à une zone d'urbanisation continue de plus de
+cinquante mille habitants où il existe un déséquilibre marqué entre l'offre et
+la demande de logements entraînant des difficultés sérieuses d'accès au
+logement sur l'ensemble du parc résidentiel existant, qui se caractérisent
+notamment par le niveau élevé des loyers, le niveau élevé des prix
+d'acquisition des logements anciens ou le nombre élevé de demandes de logement
+par rapport au nombre d'emménagements annuels dans le parc locatif social ;
+
+2° Dans les communes ne respectant pas les conditions prévues au 1° du présent
+I où il existe un déséquilibre marqué entre l'offre et la demande de logements
+entraînant des difficultés sérieuses d'accès au logement sur l'ensemble du
+parc résidentiel existant, qui se caractérisent notamment par le niveau élevé
+des loyers, le niveau élevé des prix d'acquisition des logements anciens ou la
+proportion élevée de logements affectés à l'habitation autres que ceux
+affectés à l'habitation principale par rapport au nombre total de logements.
+
+Un décret fixe la liste des communes où la taxe est instituée.
+
+II. – La taxe est due pour chaque logement vacant depuis au moins une année,
+au 1er janvier de l'année d'imposition, à l'exception des logements détenus
+par les organismes d'habitations à loyer modéré et les sociétés d'économie
+mixte et destinés à être attribués sous conditions de ressources.
+
+III. – La taxe est acquittée par le propriétaire, l'usufruitier, le preneur à
+bail à construction ou à réhabilitation ou l'emphytéote qui dispose du
+logement depuis le début de la période de vacance mentionnée au II.
+
+IV. – L'assiette de la taxe est constituée par la valeur locative du logement
+mentionnée à l'article 1409. Son taux est fixé à 17 % la première année
+d'imposition et à 34 % à compter de la deuxième.
+
+V. – Pour l'application de la taxe, n'est pas considéré comme vacant un
+logement dont la durée d'occupation est supérieure à quatre-vingt-dix jours
+consécutifs au cours de la période de référence définie au II.
+
+VI. – La taxe n'est pas due en cas de vacance indépendante de la volonté du
+contribuable.
+
+VII. – Le contrôle, le recouvrement, le contentieux, les garanties et les
+sanctions de la taxe sont régis comme en matière de taxe foncière sur les
+propriétés bâties.
+
+VIII. – (Abrogé).
+
+### Règles calculées
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition date_des_faits égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation), 1, 1
+
+  # II. « pour chaque logement vacant depuis au moins une année, au 1er
+  # janvier de l'année d'imposition » ; V. « n'est pas considéré comme
+  # vacant un logement dont la durée d'occupation est supérieure à
+  # quatre-vingt-dix jours consécutifs au cours de la période de référence »
+  définition vacant égal à
+    début_vacance <= date_des_faits - 1 an
+    et non occupé_plus_de_90_jours_consécutifs
+
+  # I, II, III et VI.
+  définition taxe_due égal à
+    non (texte sous forme AucunTexte)
+    et commune_où_la_taxe_est_instituée
+    et vacant
+    et non logement_social
+    et dispose_depuis_le_début_de_la_vacance
+    et non vacance_involontaire
+
+  # IV. « Son taux est fixé à 17 % la première année d'imposition et à 34 %
+  # à compter de la deuxième. »
+  définition taux égal à
+    si non taxe_due alors 0 %
+    sinon si première_année_d_imposition alors 17 % sinon 34 %
+
+  # IV. « L'assiette de la taxe est constituée par la valeur locative du
+  # logement »
+  définition montant égal à valeur_locative * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat première contenu Taxe
+  résultat deuxième contenu Taxe
+  résultat moins_d_un_an contenu Taxe
+  résultat un_an_juste contenu Taxe
+  résultat occupé contenu Taxe
+  résultat hors_zone contenu Taxe
+  résultat involontaire contenu Taxe
+  résultat acquis contenu Taxe
+  résultat social contenu Taxe
+  résultat grosse contenu Taxe
+  résultat abrogé contenu Taxe
+  résultat avant contenu Taxe
+
+champ d'application TestTaxe:
+  définition première égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2024-06-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion première.taxe_due
+  assertion première.taux = 17 %
+  assertion première.montant = 680 €
+  définition deuxième égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-12-31|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2024-06-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: faux
+      -- valeur_locative: 4 000 € }
+  assertion deuxième.taux = 34 %
+  assertion deuxième.montant = 1 360 €
+  # Vacant depuis le 2 janvier de l'année précédente : moins d'un an.
+  définition moins_d_un_an égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2025-01-02|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion non moins_d_un_an.taxe_due
+  assertion moins_d_un_an.montant = 0 €
+  définition un_an_juste égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2025-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion un_an_juste.taxe_due
+  définition occupé égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: vrai
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion non occupé.vacant
+  assertion non occupé.taxe_due
+  définition hors_zone égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: faux
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion non hors_zone.taxe_due
+  définition involontaire égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: vrai
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion non involontaire.taxe_due
+  définition acquis égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: faux
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion non acquis.taxe_due
+  définition social égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: vrai
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: vrai
+      -- valeur_locative: 4 000 € }
+  assertion non social.taxe_due
+  # Au-delà de 2^31 centimes.
+  définition grosse égal à résultat de Taxe avec
+    { -- date_appréciation: |2023-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: faux
+      -- valeur_locative: 100 000 000 € }
+  assertion grosse.montant = 34 000 000 €
+  définition abrogé égal à résultat de Taxe avec
+    { -- date_appréciation: |2027-01-01|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: faux
+      -- valeur_locative: 4 000 € }
+  assertion non abrogé.taxe_due
+  définition avant égal à résultat de Taxe avec
+    { -- date_appréciation: |2022-12-31|
+      -- commune_où_la_taxe_est_instituée: vrai
+      -- début_vacance: |2020-01-01|
+      -- occupé_plus_de_90_jours_consécutifs: faux
+      -- logement_social: faux
+      -- dispose_depuis_le_début_de_la_vacance: vrai
+      -- vacance_involontaire: faux
+      -- première_année_d_imposition: faux
+      -- valeur_locative: 4 000 € }
+  assertion non avant.taxe_due
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat dernier_jour contenu Texte
+  résultat abrogé contenu Texte
+
+champ d'application TestVersions:
+  définition dernier_jour égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-12-31| }).texte
+  assertion dernier_jour sous forme Cgi232_2023_01_01
+  définition abrogé égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2027-01-01| }).texte
+  assertion abrogé sous forme AucunTexte
+```

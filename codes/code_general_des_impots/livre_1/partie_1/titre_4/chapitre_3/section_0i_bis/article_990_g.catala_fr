@@ -1,0 +1,90 @@
+> Module Cgi_990_g
+
+## Code général des impôts, article 990 G
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre III : Autres droits et taxes ; Section 0I bis : Taxe sur la valeur vénale des immeubles possédés en France par des entités juridiques_
+
+**Non-déductibilité de la taxe de 3 %.** Le champ Déductibilité dit que la
+taxe de l'article 990 D n'est pas déductible pour l'assiette de l'impôt sur
+le revenu ou de l'impôt sur les sociétés. Rédaction en vigueur depuis le 31
+mars 1999 ; avant, aucune règle tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi990g_1999_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Déductibilité:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Vrai quand une rédaction s'applique.
+  résultat règle_applicable contenu booléen
+  résultat déductible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1999-03-31|
+  conséquence égal à Cgi990g_1999_03_31
+```
+
+### Version à compter du 1999-03-31 | LEGIARTI000006305699
+
+La taxe prévue à l'article 990 D n'est pas déductible pour l'assiette de
+l'impôt sur le revenu ou de l'impôt sur les sociétés.
+
+### Règles calculées
+
+```catala
+champ d'application Déductibilité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition règle_applicable égal à non (texte sous forme AucunTexte)
+  # « n'est pas déductible pour l'assiette de l'impôt sur le revenu ou de
+  # l'impôt sur les sociétés »
+  définition déductible égal à faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1999-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéductibilité:
+  résultat d contenu Déductibilité
+  résultat avant contenu Déductibilité
+
+champ d'application TestDéductibilité:
+  définition d égal à résultat de Déductibilité avec
+    { -- date_appréciation: |2026-05-15| }
+  assertion d.règle_applicable
+  assertion non d.déductible
+  définition avant égal à résultat de Déductibilité avec
+    { -- date_appréciation: |1999-03-30| }
+  assertion non avant.règle_applicable
+```

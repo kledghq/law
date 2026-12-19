@@ -1,0 +1,160 @@
+> Module Cgi_1729_c
+
+## Code général des impôts, article 1729 C
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 2 : Infractions relatives aux autres documents_
+
+**Amendes des déclarations foncières (art. 1406, 1496 ter, 1518 ter, III,
+et loi n° 2019-1479, art. 146, VI).** Le champ Amende donne l'amende due
+pour une de ces déclarations : 150 € pour le défaut de production dans le
+délai, 15 € par omission ou inexactitude, le total par déclaration n'étant
+ni inférieur à 60 € ni supérieur à 150 €.
+
+Lectures retenues. Le minimum de 60 € ne joue que si une amende est due
+(déclaration non produite à temps, ou au moins une omission ou
+inexactitude) ; le plafond de 150 € couvre ensemble le défaut de production
+et les omissions de la même déclaration. Rédaction en vigueur depuis le 31
+décembre 2020 ; avant, aucune règle tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1729c_2020_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Amende:
+  entrée date_appréciation contenu date
+  # La déclaration n'a pas été produite dans le délai prescrit.
+  entrée défaut_de_production contenu booléen
+  # Omissions ou inexactitudes constatées dans la déclaration.
+  entrée omissions contenu entier
+  interne texte contenu Texte
+  résultat amende_défaut_de_production contenu argent
+  résultat amende_par_omission contenu argent
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi1729c_2020_12_31
+```
+
+### Version à compter du 2020-12-31 | LEGIARTI000042913666
+
+Le défaut de production dans le délai prescrit de l'une des déclarations
+mentionnées à l'article 1406, à l'article 1496 ter, au III de l'article 1518
+ter et au VI de l'article 146 de la loi n° 2019-1479 du 28 décembre 2019 de
+finances pour 2020 entraîne l'application d'une amende de 150 €. Les omissions
+ou inexactitudes constatées dans les mêmes déclarations entraînent
+l'application d'une amende de 15 € par omission ou inexactitude, sans que le
+total des amendes applicables par déclaration puisse être inférieur à 60 € ni
+supérieur à 150 €.
+
+### Règles calculées
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « entraîne l'application d'une amende de 150 € »
+  définition amende_défaut_de_production égal à
+    si texte sous forme AucunTexte ou non défaut_de_production alors 0 €
+    sinon 150 €
+
+  # « une amende de 15 € par omission ou inexactitude »
+  définition amende_par_omission égal à
+    si texte sous forme AucunTexte alors 0 € sinon 15 €
+
+  # « sans que le total des amendes applicables par déclaration puisse être
+  # inférieur à 60 € ni supérieur à 150 € »
+  définition amende égal à
+    soit total égal à amende_défaut_de_production
+      + amende_par_omission * (décimal de (Entier.max de 0, omissions)) dans
+    si total = 0 € alors 0 €
+    sinon Argent.min de 150 €, (Argent.max de 60 €, total)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat défaut contenu Amende
+  résultat une contenu Amende
+  résultat cinq contenu Amende
+  résultat douze contenu Amende
+  résultat défaut_et_omissions contenu Amende
+  résultat aucune contenu Amende
+  résultat beaucoup contenu Amende
+
+champ d'application TestAmende:
+  définition défaut égal à résultat de Amende avec
+    { -- date_appréciation: |2020-12-31| -- défaut_de_production: vrai
+      -- omissions: 0 }
+  assertion défaut.amende = 150 €
+  # Une omission : 15 €, porté au minimum de 60 €.
+  définition une égal à résultat de Amende avec
+    { -- date_appréciation: |2026-01-01| -- défaut_de_production: faux
+      -- omissions: 1 }
+  assertion une.amende = 60 €
+  définition cinq égal à résultat de Amende avec
+    { -- date_appréciation: |2026-01-01| -- défaut_de_production: faux
+      -- omissions: 5 }
+  assertion cinq.amende = 75 €
+  définition douze égal à résultat de Amende avec
+    { -- date_appréciation: |2026-01-01| -- défaut_de_production: faux
+      -- omissions: 12 }
+  assertion douze.amende = 150 €
+  définition défaut_et_omissions égal à résultat de Amende avec
+    { -- date_appréciation: |2026-01-01| -- défaut_de_production: vrai
+      -- omissions: 3 }
+  assertion défaut_et_omissions.amende = 150 €
+  définition aucune égal à résultat de Amende avec
+    { -- date_appréciation: |2026-01-01| -- défaut_de_production: faux
+      -- omissions: 0 }
+  assertion aucune.amende = 0 €
+  # Au-delà de 2^31 centimes d'amendes avant plafond.
+  définition beaucoup égal à résultat de Amende avec
+    { -- date_appréciation: |2026-01-01| -- défaut_de_production: faux
+      -- omissions: 200000000 }
+  assertion beaucoup.amende = 150 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantAmende:
+  résultat avant contenu Amende
+
+champ d'application TestAvantAmende:
+  définition avant égal à résultat de Amende avec
+    { -- date_appréciation: |2020-12-30| -- défaut_de_production: vrai
+      -- omissions: 2 }
+  assertion avant.amende = 0 €
+```

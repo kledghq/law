@@ -1,0 +1,168 @@
+> Module Cgi_1406
+
+## Code général des impôts, article 1406
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section II : Taxes foncières ; III : Dispositions communes aux taxes foncières sur les propriétés bâties et non bâties ; D : Déclaration des constructions nouvelles ainsi que des changements de consistance, d'affectation ou d'utilisation_
+
+**Déclaration des constructions nouvelles et des changements des
+propriétés.** Le champ Déclaration donne le dernier jour pour porter à la
+connaissance de l'administration une construction nouvelle, un changement
+de consistance ou d'affectation d'une propriété bâtie ou non bâtie, ou l'un
+des autres changements du I : quatre-vingt-dix jours après sa réalisation
+définitive. Pour une déclaration déposée un jour donné, il dit si elle est
+hors délai et, dans ce cas, à partir de quand une exonération temporaire de
+taxe foncière motivée par le changement s'applique : pour la seule période
+restant à courir après le 31 décembre de l'année suivante (II).
+
+La date d'appréciation est le jour de la réalisation définitive.
+
+Lectures retenues. « dans les quatre-vingt-dix jours de leur réalisation
+définitive » : le dernier jour est la réalisation plus quatre-vingt-dix
+jours. « l'année suivante » est l'année suivant celle du dépôt de la
+déclaration (lecture de la doctrine, BOI-IF-TFB-10-70) : l'exonération
+reprend le 1er janvier de la deuxième année après le dépôt. Restent à
+l'appelant : la déclaration sur demande de l'administration (I bis), le
+formulaire et ses modalités (décret), la durée de l'exonération. Rédaction en
+vigueur depuis le 1er janvier 2020 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1406_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Déclaration:
+  # Le jour de la réalisation définitive du changement.
+  entrée date_appréciation contenu date
+  # Vrai si la déclaration a été déposée, le jour date_dépôt.
+  entrée déposée contenu booléen
+  entrée date_dépôt contenu date
+  interne texte contenu Texte
+  résultat date_limite contenu date
+  résultat hors_délai contenu booléen
+  # II : premier jour de la période où l'exonération temporaire s'applique
+  # encore, lorsque la déclaration est hors délai.
+  résultat exonération_à_compter_du contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi1406_2020_01_01
+```
+
+### Version à compter du 2020-01-01 | LEGIARTI000041471070
+
+I. – Les constructions nouvelles, ainsi que les changements de consistance ou
+d'affectation des propriétés bâties et non bâties, sont portés par les
+propriétaires à la connaissance de l'administration, dans les quatre-vingt-dix
+jours de leur réalisation définitive et selon les modalités fixées par décret.
+Il en est de même pour les changements d'utilisation des propriétés bâties
+mentionnées au I de l'article 1498, pour les changements de catégorie des
+propriétés bâties mentionnées au I de l'article 146 de la loi n° 2019-1479 du
+28 décembre 2019 de finances pour 2020 et pour les changements de méthode de
+détermination de la valeur locative en application des articles 1499-00 A ou
+1500 du présent code.
+
+I bis. – Pour procéder à la mise à jour de la valeur locative des propriétés
+bâties, les propriétaires sont tenus de souscrire une déclaration sur demande
+de l'administration fiscale selon des modalités fixées par décret.
+
+II. – Le bénéfice des exonérations temporaires de taxe foncière sur les
+propriétés bâties et non bâties est subordonné à la déclaration du changement
+qui les motive. Lorsque la déclaration est souscrite hors délais,
+l'exonération s'applique pour la période restant à courir après le 31 décembre
+de l'année suivante.
+
+### Règles calculées
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I. « dans les quatre-vingt-dix jours de leur réalisation définitive »
+  définition date_limite égal à date_appréciation + 90 jour
+
+  définition hors_délai égal à
+    non (texte sous forme AucunTexte) et déposée et date_dépôt > date_limite
+
+  # II. « Lorsque la déclaration est souscrite hors délais, l'exonération
+  # s'applique pour la période restant à courir après le 31 décembre de
+  # l'année suivante. »
+  définition exonération_à_compter_du égal à
+    si hors_délai
+    alors Date.depuis_année_mois_jour de
+      ((Date.accès_année de date_dépôt) + 2), 1, 1
+    sinon date_appréciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat à_temps contenu Déclaration
+  résultat dernier_jour contenu Déclaration
+  résultat tardive contenu Déclaration
+  résultat tardive_décembre contenu Déclaration
+  résultat non_déposée contenu Déclaration
+  résultat avant contenu Déclaration
+
+champ d'application TestDéclaration:
+  # Achèvement le 15 mars 2026 : dernier jour le 13 juin 2026.
+  définition à_temps égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-03-15| -- déposée: vrai
+      -- date_dépôt: |2026-05-01| }
+  assertion à_temps.date_limite = |2026-06-13|
+  assertion non à_temps.hors_délai
+  définition dernier_jour égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-03-15| -- déposée: vrai
+      -- date_dépôt: |2026-06-13| }
+  assertion non dernier_jour.hors_délai
+  définition tardive égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-03-15| -- déposée: vrai
+      -- date_dépôt: |2026-06-14| }
+  assertion tardive.hors_délai
+  assertion tardive.exonération_à_compter_du = |2028-01-01|
+  # Réalisation en novembre 2020 : délai sur l'année suivante.
+  définition tardive_décembre égal à résultat de Déclaration avec
+    { -- date_appréciation: |2020-11-15| -- déposée: vrai
+      -- date_dépôt: |2021-03-01| }
+  assertion tardive_décembre.date_limite = |2021-02-13|
+  assertion tardive_décembre.exonération_à_compter_du = |2023-01-01|
+  définition non_déposée égal à résultat de Déclaration avec
+    { -- date_appréciation: |2020-01-01| -- déposée: faux
+      -- date_dépôt: |2020-01-01| }
+  assertion non non_déposée.hors_délai
+  assertion non_déposée.date_limite = |2020-03-31|
+  définition avant égal à résultat de Déclaration avec
+    { -- date_appréciation: |2019-12-31| -- déposée: vrai
+      -- date_dépôt: |2021-01-01| }
+  assertion non avant.hors_délai
+```
