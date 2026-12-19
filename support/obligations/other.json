@@ -120,7 +120,8 @@
       },
       "law": [
         "nonResidentDividendWithholding",
-        "nonResidentWithholdingRate"
+        "nonResidentWithholdingRate",
+        "form2494"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
@@ -544,7 +545,9 @@
       },
       "law": [
         "nonResidentFeeWithholding",
-        "nonResidentWithholdingPayment"
+        "nonResidentWithholdingPayment",
+        "form2494",
+        "form2494LineOf"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
@@ -1075,7 +1078,9 @@
       },
       "law": [
         "nonResidentArtistWithholding",
-        "nonResidentWithholdingPayment"
+        "nonResidentWithholdingPayment",
+        "form2494",
+        "form2494LineOf"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },

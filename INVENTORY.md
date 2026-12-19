@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1081 rules: 874 call `@kledg/law`.**
+**1085 rules: 874 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 148 | 0 | 0 | 0 | 32 | 18 | 198 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 54 | 0 | 0 | 0 | 8 | 5 | 67 |
-| [VAT](#vat) | 174 | 1 | 0 | 1 | 25 | 11 | 212 |
+| [VAT](#vat) | 174 | 1 | 2 | 1 | 25 | 11 | 214 |
 | [Corporate tax](#corporate-tax) | 131 | 8 | 1 | 0 | 18 | 3 | 161 |
 | [Local taxes](#local-taxes) | 50 | 1 | 0 | 0 | 5 | 1 | 57 |
 | [Forms](#forms) | 93 | 4 | 0 | 2 | 10 | 4 | 113 |
 | [Company law](#company-law) | 106 | 3 | 3 | 0 | 5 | 3 | 120 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 79 | 0 | 13 | 0 | 5 | 3 | 100 |
-| [Other](#other) | 39 | 0 | 0 | 0 | 10 | 4 | 53 |
-| **Total** | **874** | **17** | **17** | **3** | **118** | **52** | **1081** |
+| [Other](#other) | 39 | 0 | 2 | 0 | 10 | 4 | 55 |
+| **Total** | **874** | **17** | **21** | **3** | **118** | **52** | **1085** |
 
 ## Differences from the text
 
@@ -545,6 +545,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | VAT-212 | `lib/deadlines/rules.ts:344` `RULES` | Refund of VAT paid in another member state through the French portal: by 30 September of the next year, period of three months to a year, at least 400 € (50 € for a year), invoice copies from 1 000 € (250 € for fuel) | CGI art. 289 D; CGI ann. II art. 242-0 R, 242-0 T and 242-0 U (Directive 2008/9/CE art. 15 to 17) (not cited) | calls | `euVatRefundClaim` | deadline tva-remboursement-ue and a check |
 | VAT-213 | `lib/deadlines/rules.ts:430` `RULES (no VAT cessation rule)` | On a sale or cessation of the activity: the declaration of cessation and the last VAT return within thirty days, sixty at the simplified regime | CGI art. 286, I, 1°; 287, 4 (not cited) | calls | `vatCessation` | Kledg has the IS cessation deadline (is-cessation) but none for VAT; vatCessation (scope DéclarationDeCessation of Cgi_287, Cgi_286) gives the days and the last day from the date of the cessation |
 | VAT-214 | `lib/fixed-assets/record-disposal.service.ts:861` `computeVatReturn` | Transfer of a universality of goods (a whole business or an autonomous branch): no supply, the beneficiary continues the transferor, who makes no regularisation of deductions; otherwise the regularisations of ann. II 207 apply | CGI art. 257 bis; CGI ann. II art. 207, III, 4, 1°; CIBS art. L211-107, L211-108 (not cited) | calls | `vatBusinessTransfer` | the VAT return holds no cessation case; vatBusinessTransfer (Cgi_257_bis until 2026, Cibs_l211_108 from 2027) says whether the sale is a transfer of a universality, and globalVatRegularisation (exempted) gives the regularisations otherwise |
+| VAT-215 | `lib/vat-returns/compute.ts:397` `reversalExplanation` | VAT deducted on goods other than fixed assets and on services paid back when they disappear or serve an untaxed operation (none for a proven theft, or a proven destruction before any use or sale), before the 25th of the next month, CA3 line 15 / CA12 line 18; stock coming to serve taxed operations deducted at the coefficient of the change (CA3 21 / CA12 25); from 2027 the CIBS reduction or complement, and goods held on cessation as a final consumption | CGI ann. II art. 207, IV, 2 and VI; CIBS art. L221-17, L224-8, L211-45 (from 2027-01-01) | api-unused | `vatRegularisationNonFixedAssets` | LAW-MISSING in Kledg: it gives only the deadline (vatRepaymentDeadline) and says it does not compute the amount; vatRegularisationNonFixedAssets gives the amount, the exemption, the deadline and the lines |
+| VAT-216 | `lib/vat-returns/compute.ts:660` `computeVatReturn (CA12 rate lines)` | No CA12 line for the VAT of an import: an importer files under the normal regime, imports on CA3 lines A4, I1 to I6 and 24 | Notice 3517-S-NOT-SD (millésimes 2025 and 2026); CGI art. 1695, II; 287 | api-unused | `ca12ImportLine` | LAW-MISSING in Kledg: it puts the self-assessed imports on the CA12 rate lines; ca12ImportLine says no CA12 line holds them |
 
 ## Corporate tax
 
@@ -1179,3 +1181,5 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | OTH-051 | `lib/other-taxes/rules.ts:14` | Insurance premium tax paid by the insured when neither the insurer (or its representative) nor an intermediary pays it: rate by contract (fire 30 %, professional property 7 % then 12 % from 16 February 2025, other 9 %...), exempt for risks outside France, paid on the 2787 by the 15th of the month after each premium | CGI art. 1000; 1001; CGI ann. III art. 390 (not cited) | calls | `insurancePremiumTax` | Kledg books premiums (616) without the insurer's establishment |
 | OTH-052 | `lib/other-taxes/rules.ts:10` | Tax on advertising printed matter and free newspapers: 1 % of the expenses; CGI 302 bis MA for expenses up to 2023 (VAT payer with a turnover above 763 000 €, on the 3310-A of the March return of the next year), CIBS from 2024 (exempt below 763 000 € of turnover of the year before; not above it from 2027) | CGI art. 302 bis MA; CIBS art. L454-36; L454-37 (not cited) | calls | `printedAdvertisingTax`, `annex3310A` | annex3310A fills line 47 from the base; Kledg does not compute the liability |
 | OTH-053 | `lib/other-taxes/rules.ts:19` `fleetThresholdOn` | Incentive tax on the acquisition of low-emission vehicles, fleets of 100 vehicles or more: tariff (2 000 €, 4 000 €, 5 000 € from 2027) × gap to the target (15 % in 2025 to 48 % in 2030 of the fleet, less the low-emission fleet increased by 50 %, 100 % or 150 %) × renewal rate; nil when the gap is negative | CIBS art. L421-132-2 to L421-132-6 (not cited) | calls | `fleetIncentiveTax` | Kledg reads only the 100-vehicle threshold (fleetIncentiveTaxLiability) |
+| OTH-054 | `lib/invoices/non-resident-withholding.ts:240` `withholdingNote` | Return n° 2494-SD: page 4 columns 3 to 7 (artistic or sports performances in column 6, other income of CGI 182 B in column 7), page 3 columns 9 to 11 at 12 % and 20 % (8 % and 14,4 % overseas), totals, recapitulation, due date the 15th of the month after the quarter, 0,2 % surcharge (60 € minimum) when paid by cheque | Formulaire 2494-SD (cerfa n° 10325*31, millésime 2026); CGI art. 182 A, 182 A bis, 182 B, 1671 A (not cited) | api-unused | `form2494`, `form2494LineOf` | Kledg names the 2494-SD but fills none of its lines; form2494LineOf turns each nonResidentFeeWithholding or nonResidentArtistWithholding result into a page 4 line |
+| OTH-055 | `lib/dividends/rules.ts:158` `withholdingOn` | Withholding of CGI 119 bis, 2 at 75 % on a dividend paid to a resident in a non-cooperative State (CGI 187, 2) | CGI art. 119 bis, 2; 187, 2 (not cited) | api-unused | `nonResidentDividendWithholding` | withholdingOn calls nonResidentDividendWithholding only for a non-resident; for a resident paid in a non-cooperative State call it with nonCooperativeState true (in scope even for a resident) |
