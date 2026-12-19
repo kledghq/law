@@ -256,7 +256,7 @@
         "where": [
           "lib/accounting/integrity/cash-register.ts"
         ],
-        "note": "lib/accounting/integrity/cash-register.ts calls cashRegisterSoftware, cashRegisterSoftwareFine and CASH_REGISTER_ATTESTATION_MODEL; shown in the Archives du grand livre card of the Contrôle fiscal page and in MCP get_ledger_archives. Out of scope for Kledg itself by the user's decision of 2026-12-19: Kledg will not seek a certificate from an accredited body (needed from 2027-01-01 to prove compliance); it warns the user of the duty and of the fine, and does not claim a certificate."
+        "note": "Kledg is accounting software, not a cash system: the certificate duty (CGI 286, I, 3° bis; from 2027-01-01 a certificate from an accredited body) falls on the company's own cash system. lib/accounting/integrity/cash-register.ts calls cashRegisterSoftware and cashRegisterSoftwareFine to tell the company whether its cash system must be certified and the fine it risks. Out of scope for Kledg itself by the user's decision of 2026-12-19: Kledg gives no attestation and seeks no certificate."
       },
       "law": [
         "entryCanChange",
