@@ -1,6 +1,78 @@
+> Module Cgi_299
+
 ## Code général des impôts, article 299
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre II : Taxe spéciale sur les activités bancaires et financières_
+
+**Taxe générale sur les activités polluantes : redevables (code général des
+impôts).** Le champ Redevable dit si une personne doit la taxe pour une
+composante (I) : émissions dans l'atmosphère d'une installation classée
+au-delà des seuils fixés par décret en Conseil d'État (2), lessives et
+produits assouplissants livrés ou utilisés pour la première fois en France
+(5), matériaux d'extraction (6). Rédaction tenue à compter du 31 mars 2026
+(la taxe vient de l'article 266 sexies du code des douanes) ; avant,
+AucunTexte.
+
+Lectures retenues. Les seuils d'assujettissement des émissions sont fixés
+par décret, que les données locales ne tiennent pas : l'appelant dit si
+l'installation les dépasse. Reste à l'appréciation : les exemptions du II
+(injection d'effluents, recyclage et silice, expédition ou exportation
+directe).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi299_2026_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Composante:
+  -- Émissions
+  -- Lessives
+  -- MatériauxExtraction
+
+déclaration champ d'application Redevable:
+  # Jour du fait générateur.
+  entrée date_appréciation contenu date
+  entrée composante contenu Composante
+  # La personne exploite l'installation, ou livre ou utilise pour la
+  # première fois les produits, pour les besoins de son activité économique.
+  entrée activité contenu booléen
+  # Émissions : l'installation dépasse les seuils du décret en Conseil d'État.
+  entrée au_delà_des_seuils contenu booléen
+  interne texte contenu Texte
+  résultat redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à Cgi299_2026_03_31
+```
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition redevable égal à
+    non (texte sous forme AucunTexte) et activité
+    et (selon composante sous forme
+        # 2 : « dépassent certains seuils fixés par décret en Conseil d'Etat ».
+        -- Émissions: au_delà_des_seuils
+        -- n'importe quel: vrai)
+```
 
 ### Version à compter du 2026-03-31 | LEGIARTI000053189804
 
@@ -120,3 +192,44 @@ communautaire aux lubrifiants ;
 III. - (Abrogé).
 
 IV. - (Abrogé).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevables:
+  résultat avant contenu Redevable
+  résultat émissions contenu Redevable
+  résultat sous_seuil contenu Redevable
+  résultat extraction contenu Redevable
+
+champ d'application TestRedevables:
+  définition avant égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-03-30| -- composante: Lessives
+      -- activité: vrai -- au_delà_des_seuils: faux }
+  assertion non avant.redevable
+  définition émissions égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-03-31| -- composante: Émissions
+      -- activité: vrai -- au_delà_des_seuils: vrai }
+  assertion émissions.redevable
+  définition sous_seuil égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-06-30| -- composante: Émissions
+      -- activité: vrai -- au_delà_des_seuils: faux }
+  assertion non sous_seuil.redevable
+  définition extraction égal à résultat de Redevable avec
+    { -- date_appréciation: |2027-01-01| -- composante: MatériauxExtraction
+      -- activité: vrai -- au_delà_des_seuils: faux }
+  assertion extraction.redevable
+```

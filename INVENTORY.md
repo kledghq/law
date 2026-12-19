@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1084 rules: 894 call `@kledg/law`.**
+**1093 rules: 894 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -26,12 +26,12 @@ fails when a `calls` row's file no longer imports the function named.
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 54 | 0 | 0 | 0 | 8 | 5 | 67 |
 | [VAT](#vat) | 174 | 1 | 0 | 1 | 25 | 11 | 212 |
 | [Corporate tax](#corporate-tax) | 133 | 7 | 1 | 0 | 18 | 3 | 162 |
-| [Local taxes](#local-taxes) | 50 | 1 | 0 | 0 | 5 | 1 | 57 |
+| [Local taxes](#local-taxes) | 50 | 1 | 5 | 0 | 5 | 1 | 62 |
 | [Forms](#forms) | 93 | 4 | 0 | 2 | 10 | 4 | 113 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 94 | 0 | 0 | 0 | 5 | 3 | 102 |
-| [Other](#other) | 39 | 0 | 0 | 0 | 10 | 4 | 53 |
-| **Total** | **894** | **16** | **1** | **3** | **118** | **52** | **1084** |
+| [Other](#other) | 39 | 0 | 4 | 0 | 10 | 4 | 57 |
+| **Total** | **894** | **16** | **10** | **3** | **118** | **52** | **1093** |
 
 ## Differences from the text
 
@@ -774,6 +774,11 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | LOC-061 | `lib/premises/rules.ts:23` | TASCOM: retail premises above 400 m² (or a network above 4 000 m²) opened from 1960 with a turnover of 460 000 € or more; 5,74 € to 34,12 € per m² by turnover per m² (8,32 € to 35,70 € with fuel sales, 70 m² per fuel position), reductions of 30 % and 20 %, +30 % above 5 000 m², +50 % above 2 500 m² with a 50 % instalment, 1 500 € franchise in a QPV; form 3350-SD before 15 June | Loi n° 72-657 art. 3 and 4; décret n° 95-85 art. 1 and 3 (not cited) | calls | `tascom` | No surface or retail turnover in Kledg |
 | LOC-062 | `lib/premises/rules.ts:24` `PropertyTaxLine` | Tax on commercial wasteland: premises valued under CGI 1498 without activity for two years, unoccupied by the owner's choice, where the commune voted it: 10 %, 15 %, then 20 % of the rental value, times a coefficient of 1 to 2 | CGI art. 1530 (not cited) | calls | `commercialWastelandTax` | Kledg holds premises but not their activity |
 | LOC-063 | `lib/premises/rules.ts:26` `RealEstatePremises` | Taxe d'aménagement from 1 September 2022: value per m² of the permit's year (820 € to 1 054 €, Île-de-France apart), halved for industrial premises, warehouses, covered parkings and some housing, communal rate 1 % to 5 %, departmental at most 2,5 %, Île-de-France at most 1 %; taxe d'archéologie préventive 0,40 % of the same base; exigible at completion, declared within 90 days on « Gérer mes biens immobiliers » | CGI art. 1635 quater G; H; I; M; P; 235 ter ZG (not cited) | calls | `developmentTax` | No building permit in Kledg |
+| LOC-064 | `lib/local-taxes/cfe.ts:1` | IFER of onshore wind and tidal turbines of 100 kW or more: tariff per kW of installed power on 1 January (7,40 € in 2017 to 8,62 € in 2026), on the 1447-M by the second working day after 1 May, paid with the CFE | CGI art. 1519 D; 1635-0 quinquies (not cited) | api-unused | `ifer` | Kledg has no IFER; the CFE avis amount is entered by the user (LOC-IFER) |
+| LOC-065 | `lib/local-taxes/cfe.ts:1` | IFER of thermal power plants of 50 MW or more not used for self-consumption: tariff per MW (3 084 € in 2017 to 3 588 € in 2026) | CGI art. 1519 E (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
+| LOC-066 | `lib/local-taxes/cfe.ts:1` | IFER of photovoltaic and hydraulic plants of 100 kW or more: tariff per kW, reduced for photovoltaic plants commissioned after 1 January 2021 for twenty years, increase for photovoltaic plants from 2027 and for hydraulic plants after the end of a concession | CGI art. 1519 F (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
+| LOC-067 | `lib/local-taxes/cfe.ts:1` | IFER of electrical transformers of the public networks by upstream voltage (above 350, 130 or 50 kV) | CGI art. 1519 G (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
+| LOC-068 | `lib/local-taxes/cfe.ts:1` | IFER of radio stations: amount per station (audiovisual stations, emitters without agreement 10 %), 75 % reduction the first three years of a new station, half in white zones, divided among the operators sharing it | CGI art. 1519 H (not cited) | api-unused | `ifer` | Kledg has no IFER (LOC-IFER) |
 
 ## Forms
 
@@ -1182,3 +1187,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | OTH-051 | `lib/other-taxes/rules.ts:14` | Insurance premium tax paid by the insured when neither the insurer (or its representative) nor an intermediary pays it: rate by contract (fire 30 %, professional property 7 % then 12 % from 16 February 2025, other 9 %...), exempt for risks outside France, paid on the 2787 by the 15th of the month after each premium | CGI art. 1000; 1001; CGI ann. III art. 390 (not cited) | calls | `insurancePremiumTax` | Kledg books premiums (616) without the insurer's establishment |
 | OTH-052 | `lib/other-taxes/rules.ts:10` | Tax on advertising printed matter and free newspapers: 1 % of the expenses; CGI 302 bis MA for expenses up to 2023 (VAT payer with a turnover above 763 000 €, on the 3310-A of the March return of the next year), CIBS from 2024 (exempt below 763 000 € of turnover of the year before; not above it from 2027) | CGI art. 302 bis MA; CIBS art. L454-36; L454-37 (not cited) | calls | `printedAdvertisingTax`, `annex3310A` | annex3310A fills line 47 from the base; Kledg does not compute the liability |
 | OTH-053 | `lib/other-taxes/rules.ts:19` `fleetThresholdOn` | Incentive tax on the acquisition of low-emission vehicles, fleets of 100 vehicles or more: tariff (2 000 €, 4 000 €, 5 000 € from 2027) × gap to the target (15 % in 2025 to 48 % in 2030 of the fleet, less the low-emission fleet increased by 50 %, 100 % or 150 %) × renewal rate; nil when the gap is negative | CIBS art. L421-132-2 to L421-132-6 (not cited) | calls | `fleetIncentiveTax` | Kledg reads only the 100-vehicle threshold (fleetIncentiveTaxLiability) |
+| OTH-054 | `lib/other-taxes/rules.ts:1` | TGAP liability by component: waste reception and transfer (until 1 March 2026), radioactive metallic waste, emissions above the thresholds of the decree, lubricants (until 2020), washing products, extraction materials | C. douanes art. 266 sexies; CGI art. 299 (not cited) | api-unused | `tgapLiability` | Kledg does not track the TGAP (OTH-TGAP) |
+| OTH-055 | `lib/other-taxes/rules.ts:1` | TGAP rates by operation and year: waste storage and thermal treatment by category, hazardous waste, emissions, washing products by phosphate content, extraction materials; indexed rates flagged; 450 € minimum per waste installation | C. douanes art. 266 nonies; CGI art. 299 quater (not cited) | api-unused | `tgap` | Kledg does not track the TGAP (OTH-TGAP) |
+| OTH-056 | `lib/other-taxes/rules.ts:1` | TGAP declaration and payment: annual return by 31 May with instalments on 31 May, 31 July and 31 October (until 2019, waste until 2020), then with the CA3 of the first quarter or April, the CA12 of the exercice, or by 25 April; at most three instalments | C. douanes art. 266 undecies; CGI art. 299 septies (not cited) | api-unused | `tgapCalendar` | Kledg does not track the TGAP (OTH-TGAP); the instalment regulation is not held |
+| OTH-057 | `lib/other-taxes/rules.ts:1` | Taxes on the storage and the thermal treatment of waste from 1 March 2026: taxed operations, tariffs per tonne 2026 to 2030 by hazard and performance, sorting residues, 200 € surcharge for irregular operations in 2026 | CIBS art. L433-45; L433-57; L433-58; L433-74; L433-86; L433-88; L433-90 (not cited) | api-unused | `wasteTax` | Kledg does not track the taxes on waste (OTH-TGAP) |

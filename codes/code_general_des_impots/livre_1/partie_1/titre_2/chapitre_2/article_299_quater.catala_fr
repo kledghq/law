@@ -1,0 +1,377 @@
+> Module Cgi_299_quater
+
+## Code général des impôts, article 299 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre II : Taxe spéciale sur les activités bancaires et financières_
+
+**Taxe générale sur les activités polluantes : tarifs (code général des
+impôts).** Le champ TarifTgap donne, pour une opération imposable, la
+quotité du tableau du B (en euros par tonne ou par kilogramme) : substances
+émises dans l'atmosphère, lessives selon la teneur en phosphate, matériaux
+d'extraction ; et l'unité de perception. Rédaction tenue à compter du 31
+mars 2026 (les tarifs viennent de l'article 266 nonies du code des douanes) ;
+avant, AucunTexte.
+
+Lectures retenues. Le 1 bis indexe ces tarifs sur l'inflation dans les
+conditions du chapitre II du titre III du livre Ier du code des impositions
+sur les biens et services : les quotités du tableau sont des bases, le tarif
+de l'année n'est pas dans le texte (tarif_donné est toujours faux). Les
+chiffres entre parenthèses (2009, 2011, 2012) sont des tarifs passés et ne
+sont pas tenus. Les oxydes de soufre et l'acide chlorhydrique ne figurent
+plus au tableau.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi299quater_2026_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Opération:
+  -- ProtoxydeDAzote
+  -- OxydesDAzote
+  -- ComposésOrganiquesVolatils
+  -- Poussières
+  -- Arsenic
+  -- Sélénium
+  -- Mercure
+  -- Benzène
+  -- HydrocarburesAromatiquesPolycycliques
+  -- Plomb
+  -- Zinc
+  -- Chrome
+  -- Cuivre
+  -- Nickel
+  -- Cadmium
+  -- Vanadium
+  -- LessivesMoinsDe5
+  -- LessivesDe5À30
+  -- LessivesPlusDe30
+  -- MatériauxExtraction
+
+déclaration énumération Unité:
+  -- Tonne
+  -- Kilogramme
+
+déclaration champ d'application TarifTgap:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  interne texte contenu Texte
+  résultat prévu contenu booléen
+  # Toujours faux : le 1 bis indexe les tarifs, le chiffre est une base.
+  résultat tarif_donné contenu booléen
+  # Le chiffre du tableau, en euros par unité (0 avant la rédaction).
+  résultat quotité contenu décimal
+  résultat unité contenu Unité
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à Cgi299quater_2026_03_31
+```
+
+```catala
+champ d'application TarifTgap:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition prévu égal à non (texte sous forme AucunTexte)
+  définition tarif_donné égal à faux
+
+  définition quotité sous condition texte sous forme AucunTexte conséquence égal à 0,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = ProtoxydeDAzote
+  conséquence égal à 64,86
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = OxydesDAzote
+  conséquence égal à 51,89
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = ComposésOrganiquesVolatils
+  conséquence égal à 136,02
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Poussières
+  conséquence égal à 259,86
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Arsenic
+  conséquence égal à 500,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Sélénium
+  conséquence égal à 500,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Mercure
+  conséquence égal à 1000,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Benzène
+  conséquence égal à 5,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = HydrocarburesAromatiquesPolycycliques
+  conséquence égal à 50,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Plomb
+  conséquence égal à 10,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Zinc
+  conséquence égal à 5,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Chrome
+  conséquence égal à 20,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Cuivre
+  conséquence égal à 5,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Nickel
+  conséquence égal à 100,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Cadmium
+  conséquence égal à 500,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = Vanadium
+  conséquence égal à 5,0
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = LessivesMoinsDe5
+  conséquence égal à 39,51
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = LessivesDe5À30
+  conséquence égal à 170,19
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = LessivesPlusDe30
+  conséquence égal à 283,65
+  définition quotité sous condition
+    texte sous forme Cgi299quater_2026_03_31 et opération = MatériauxExtraction
+  conséquence égal à 0,20
+
+  définition unité égal à
+    si opération = Arsenic
+      ou opération = Sélénium
+      ou opération = Mercure
+      ou opération = Benzène
+      ou opération = HydrocarburesAromatiquesPolycycliques
+      ou opération = Plomb
+      ou opération = Zinc
+      ou opération = Chrome
+      ou opération = Cuivre
+      ou opération = Nickel
+      ou opération = Cadmium
+      ou opération = Vanadium
+    alors Kilogramme sinon Tonne
+```
+
+### Version à compter du 2026-03-31 | LEGIARTI000053189794
+
+1. Les tarifs de la taxe mentionnée à l'article 299 sont fixés comme suit :
+
+A-0.- (Abrogé).
+
+A.-(Abrogé).
+
+A bis.- (Abrogé).
+
+B.-Pour les autres composantes de la taxe mentionnée à l'article 299, les
+tarifs sont fixés comme suit :
+
+DÉSIGNATION DES MATIÈRES
+
+ou opérations imposables
+
+UNITÉ DE PERCEPTION
+
+QUOTITÉ
+
+(en euros)
+
+-protoxyde d'azote
+
+Tonne
+
+64,86 (66,74 en 2009)
+
+-oxydes d'azote et autres composés oxygénés de l'azote, à l'exception du
+protoxyde d'azote
+
+Tonne
+
+51,89 (53,39 en 2009, 107,2 en 2011 et 160,8 à compter du 1er janvier 2012)
+
+hydrocarbures non méthaniques, solvants et autres composés organiques volatils
+
+Tonne
+
+136,02
+
+-poussières totales en suspension
+
+Tonne
+
+259,86
+
+Arsenic
+
+Kilogramme
+
+500
+
+Sélénium
+
+Kilogramme
+
+500
+
+Mercure
+
+Kilogramme
+
+1 000
+
+Benzène
+
+Kilogramme
+
+5
+
+Hydrocarbures aromatiques polycycliques
+
+Kilogramme
+
+50
+
+Plomb
+
+Kilogramme
+
+10
+
+Zinc
+
+Kilogramme
+
+5
+
+Chrome
+
+Kilogramme
+
+20
+
+Cuivre
+
+Kilogramme
+
+5
+
+Nickel
+
+Kilogramme
+
+100
+
+Cadmium
+
+Kilogramme
+
+500
+
+Vanadium
+
+Kilogramme
+
+5
+
+Préparations pour lessives, y compris les préparations auxiliaires de lavage,
+et produits adoucissants ou assouplissants pour le linge :
+
+-dont la teneur en phosphate est inférieure à 5 % du poids
+
+Tonne
+
+39,51(40,66 en 2009)
+
+-dont la teneur en phosphate est comprise entre 5 % et 30 % du poids
+
+Tonne
+
+170,19 (175,13 en 2009)
+
+-dont la teneur en phosphate est supérieure à 30 % du poids
+
+Tonne
+
+283,65 (291,88 en 2009)
+
+Matériaux d'extraction.
+
+Tonne
+
+0,20
+
+1 bis. Les tarifs mentionnés au 1 du présent article sont indexés sur
+l'inflation dans les conditions prévues au chapitre II du titre III du livre
+Ier du code des impositions sur les biens et services. Le tarif révisé est
+arrondi au centième d'euro par unité de perception. La révision ultérieure est
+réalisée à partir du tarif non arrondi.
+
+2. (Abrogé).
+
+3. (Abrogé).
+
+4. (Abrogé).
+
+4 bis. (Abrogé).
+
+5. (Abrogé).
+
+6. Le poids des oxydes d'azote et autres composés oxygénés de l'azote est
+exprimé en équivalent dioxyde d'azote hormis pour le protoxyde d'azote.
+
+7. (Abrogé).
+
+8. Le seuil d'assujettissement des émissions de poussières totales en
+suspension mentionnées au 2 de l'article 299 est fixé à 5 tonnes par an.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat avant contenu TarifTgap
+  résultat nox contenu TarifTgap
+  résultat mercure contenu TarifTgap
+  résultat extraction contenu TarifTgap
+
+champ d'application TestTarifs:
+  définition avant égal à résultat de TarifTgap avec
+    { -- date_appréciation: |2026-03-30| -- opération: OxydesDAzote }
+  assertion non avant.prévu et avant.quotité = 0,0
+  définition nox égal à résultat de TarifTgap avec
+    { -- date_appréciation: |2026-03-31| -- opération: OxydesDAzote }
+  assertion nox.prévu et non nox.tarif_donné et nox.quotité = 51,89
+  définition mercure égal à résultat de TarifTgap avec
+    { -- date_appréciation: |2027-06-01| -- opération: Mercure }
+  assertion mercure.quotité = 1000,0 et mercure.unité = Kilogramme
+  définition extraction égal à résultat de TarifTgap avec
+    { -- date_appréciation: |2026-12-31| -- opération: MatériauxExtraction }
+  assertion extraction.quotité = 0,20 et extraction.unité = Tonne
+```

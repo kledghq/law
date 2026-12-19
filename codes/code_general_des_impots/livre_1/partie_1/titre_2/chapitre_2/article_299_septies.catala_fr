@@ -1,0 +1,342 @@
+> Module Cgi_299_septies
+
+## Code général des impôts, article 299 septies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre II : Taxe spéciale sur les activités bancaires et financières_
+
+**Taxe générale sur les activités polluantes : déclaration et paiement
+(code général des impôts).** Le champ Déclaration dit, pour la taxe devenue
+exigible un jour, sur quelle déclaration elle est déclarée et liquidée et la
+date limite quand le texte la fixe (I) : au réel normal de taxe sur la
+valeur ajoutée, avec la déclaration déposée au titre du premier trimestre
+civil ou du mois suivant de l'année suivante ; au réel simplifié, avec la
+déclaration annuelle de l'exercice au cours duquel la taxe est devenue
+exigible ; sinon au service de recouvrement au plus tard le 25 avril de
+l'année suivante. À compter du 1er janvier 2027, tout redevable de la taxe
+sur la valeur ajoutée déclare avec la déclaration du premier trimestre ou
+du mois suivant (2° abrogé). La taxe est acquittée au moyen d'au plus trois
+acomptes dans les conditions définies par voie réglementaire, et d'une
+régularisation au plus tard lors de la déclaration (II). Rédactions tenues à
+compter du 31 mars 2026 (l'article vient de l'article 266 undecies du code
+des douanes) ; avant, AucunTexte.
+
+Lectures retenues. La rédaction du 1er juillet 2026 ne change que des
+renvois. Les dates de dépôt des déclarations de taxe sur la valeur ajoutée
+sont celles de ces déclarations, que l'appelant calcule. Le nombre, les
+dates et les montants des acomptes relèvent d'un texte réglementaire que les
+données locales ne tiennent pas. La taxe exigible avant le 31 mars 2026 suit
+l'article 266 undecies du code des douanes ; la date d'appréciation est
+donc le jour où la taxe est devenue exigible.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi299septies_2026_03_31
+  -- Cgi299septies_2026_07_01
+  -- Cgi299septies_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération RégimeTva:
+  # Réel normal (2 de l'article 287).
+  -- RéelNormal
+  # Réel simplifié (articles 302 septies A et 298 bis).
+  -- RéelSimplifié
+  -- AutreCas
+
+déclaration énumération Support:
+  # Déclaration de taxe sur la valeur ajoutée déposée au titre du premier
+  # trimestre civil ou du mois suivant de l'année suivante.
+  -- TvaPremierTrimestreOuAvril
+  # Déclaration annuelle de taxe sur la valeur ajoutée de l'exercice au
+  # cours duquel la taxe est devenue exigible.
+  -- TvaAnnuelle
+  # Déclaration au service de recouvrement, au plus tard le 25 avril.
+  -- ServiceDeRecouvrement
+
+déclaration champ d'application Déclaration:
+  # Jour où la taxe est devenue exigible.
+  entrée date_appréciation contenu date
+  entrée régime_tva contenu RégimeTva
+  interne texte contenu Texte
+  interne année contenu entier
+  résultat support contenu Support
+  résultat date_limite contenu optionnel de date
+  résultat nombre_maximal_acomptes contenu entier
+  # Les acomptes sont définis par voie réglementaire (II).
+  résultat acomptes_réglementaires contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à Cgi299septies_2026_03_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi299septies_2026_07_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi299septies_2027_01_01
+```
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  définition support sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon régime_tva sous forme
+    -- RéelNormal: TvaPremierTrimestreOuAvril
+    # 2°, abrogé par la rédaction du 1er janvier 2027 : le 1° vise alors
+    # « les redevables de la taxe sur la valeur ajoutée ».
+    -- RéelSimplifié:
+      si texte sous forme Cgi299septies_2027_01_01
+      alors TvaPremierTrimestreOuAvril sinon TvaAnnuelle
+    -- AutreCas: ServiceDeRecouvrement
+
+  # 3° : « au plus tard le 25 avril de l'année qui suit celle au cours de
+  # laquelle la taxe est devenue exigible ».
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon support sous forme
+    -- ServiceDeRecouvrement:
+      Présent contenu (Date.depuis_année_mois_jour de (année + 1), 4, 25)
+    -- n'importe quel: Absent
+
+  # II : « au moyen d'acomptes dont le nombre ne peut excéder trois ».
+  définition nombre_maximal_acomptes égal à 3
+  définition acomptes_réglementaires égal à non (texte sous forme AucunTexte)
+```
+
+### Version du 2026-03-31 au 2026-07-01 | LEGIARTI000053189817
+
+I.-La taxe générale sur les activités polluantes est déclarée et liquidée par
+les redevables selon les modalités suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, sur des déclarations adressées concomitamment à la déclaration
+mentionnée au 1 du même article 287 et déposées au titre du premier trimestre
+civil ou au titre du mois suivant le premier trimestre civil de l'année
+suivant celle au cours de laquelle la taxe est devenue exigible ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition prévu aux articles 302 septies A et 298 bis du même
+code, sur des déclarations adressées concomitamment à la déclaration annuelle
+mentionnée au 3 de l'article 287 ou au I de l'article 298 bis dudit code et
+déposées au titre de l'exercice au cours duquel la taxe est devenue exigible ;
+
+3° Dans tous les autres cas, sur des déclarations adressées au service de
+recouvrement dont relève le siège ou le principal établissement du redevable,
+au plus tard le 25 avril de l'année qui suit celle au cours de laquelle la
+taxe est devenue exigible.
+
+La déclaration susmentionnée est conforme au modèle établi par
+l'administration.
+
+II.-La taxe est acquittée, dans les conditions définies par voie
+réglementaire, au moyen d'acomptes dont le nombre ne peut excéder trois ainsi
+que, le cas échéant, d'une régularisation intervenant au plus tard lors de la
+déclaration prévue au I.
+
+La taxe est recouvrée et contrôlée selon les mêmes procédures et sous les
+mêmes sanctions, garanties, sûretés et privilèges que les taxes sur le chiffre
+d'affaires. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à ces mêmes taxes.
+
+III.-Les redevables conservent, à l'appui de leur comptabilité, l'information
+des poids trimestriels afférents à chacune des exemptions mentionnées au II de
+l'article 299, à chacun des tarifs prévus à l'article 299 quater et à chacune
+des exonérations et livraisons en suspension mentionnées à l'article 299
+quinquies, en distinguant, le cas échéant, ceux afférents aux livraisons, ceux
+afférents aux réceptions et ceux afférents aux transferts hors de France.
+
+Ces informations et les attestations mentionnées au II du même article 299
+quinquies sont tenues à la disposition de l'administration et lui sont
+communiquées à première demande.
+
+IV.-Les I à III s'appliquent également à toute personne acquérant les produits
+en suspension de la taxe dans les conditions prévues au II de l'article 299
+quinquies pour les quantités concernées.
+
+V.-Lorsque le redevable n'est pas établi dans un Etat membre de l'Union
+européenne ou dansl'un des Etats mentionnés au 1° du I de l'article 289 A du
+code général des impôts, il fait accréditer auprès du service des impôts
+compétent, dans les conditions prévues au IV du même article, un représentant
+assujetti à la taxe sur la valeur ajoutée établi en France qui s'engage à
+remplir les formalités au nom et pour le compte du représenté et, le cas
+échéant, à acquitter la taxe à sa place.
+
+### Version du 2026-07-01 au 2027-01-01 | LEGIARTI000054374033
+
+I.-La taxe générale sur les activités polluantes est déclarée et liquidée par
+les redevables selon les modalités suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+normal d'imposition mentionné au 2 de l'article 287 , sur des déclarations
+adressées concomitamment à la déclaration mentionnée au 1 du même article 287
+et déposées au titre du premier trimestre civil ou au titre du mois suivant le
+premier trimestre civil de l'année suivant celle au cours de laquelle la taxe
+est devenue exigible ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition prévu aux articles 302 septies A et 298 bis , sur des
+déclarations adressées concomitamment à la déclaration annuelle mentionnée au
+3 de l'article 287 ou au I de l'article 298 bis et déposées au titre de
+l'exercice au cours duquel la taxe est devenue exigible ;
+
+3° Dans tous les autres cas, sur des déclarations adressées au service de
+recouvrement dont relève le siège ou le principal établissement du redevable,
+au plus tard le 25 avril de l'année qui suit celle au cours de laquelle la
+taxe est devenue exigible.
+
+La déclaration susmentionnée est conforme au modèle établi par
+l'administration.
+
+II.-La taxe est acquittée, dans les conditions définies par voie
+réglementaire, au moyen d'acomptes dont le nombre ne peut excéder trois ainsi
+que, le cas échéant, d'une régularisation intervenant au plus tard lors de la
+déclaration prévue au I.
+
+La taxe est recouvrée et contrôlée selon les mêmes procédures et sous les
+mêmes sanctions, garanties, sûretés et privilèges que les taxes sur le chiffre
+d'affaires. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à ces mêmes taxes.
+
+III.-Les redevables conservent, à l'appui de leur comptabilité, l'information
+des poids trimestriels afférents à chacune des exemptions mentionnées au II de
+l'article 299, à chacun des tarifs prévus à l'article 299 quater et à chacune
+des exonérations et livraisons en suspension mentionnées à l'article 299
+quinquies, en distinguant, le cas échéant, ceux afférents aux livraisons, ceux
+afférents aux réceptions et ceux afférents aux transferts hors de France.
+
+Ces informations et les attestations mentionnées au II du même article 299
+quinquies sont tenues à la disposition de l'administration et lui sont
+communiquées à première demande.
+
+IV.-Les I à III s'appliquent également à toute personne acquérant les produits
+en suspension de la taxe dans les conditions prévues au II de l'article 299
+quinquies pour les quantités concernées.
+
+V.-Lorsque le redevable n'est pas établi dans un Etat membre de l'Union
+européenne ou dansl'un des Etats mentionnés au 1° du I de l'article 289 A , il
+fait accréditer auprès du service des impôts compétent, dans les conditions
+prévues au IV du même article, un représentant assujetti à la taxe sur la
+valeur ajoutée établi en France qui s'engage à remplir les formalités au nom
+et pour le compte du représenté et, le cas échéant, à acquitter la taxe à sa
+place.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053370868
+
+I.-La taxe générale sur les activités polluantes est déclarée et liquidée par
+les redevables selon les modalités suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée, sur des déclarations
+adressées concomitamment à la déclaration mentionnée au 1 de l'article 287 et
+déposées au titre du premier trimestre civil ou au titre du mois suivant le
+premier trimestre civil de l'année suivant celle au cours de laquelle la taxe
+est devenue exigible ;
+
+2° (Abrogé) ;
+
+3° Dans tous les autres cas, sur des déclarations adressées au service de
+recouvrement dont relève le siège ou le principal établissement du redevable,
+au plus tard le 25 avril de l'année qui suit celle au cours de laquelle la
+taxe est devenue exigible.
+
+La déclaration susmentionnée est conforme au modèle établi par
+l'administration.
+
+II.-La taxe est acquittée, dans les conditions définies par voie
+réglementaire, au moyen d'acomptes dont le nombre ne peut excéder trois ainsi
+que, le cas échéant, d'une régularisation intervenant au plus tard lors de la
+déclaration prévue au I.
+
+La taxe est recouvrée et contrôlée selon les mêmes procédures et sous les
+mêmes sanctions, garanties, sûretés et privilèges que les taxes sur le chiffre
+d'affaires. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à ces mêmes taxes.
+
+III.-Les redevables conservent, à l'appui de leur comptabilité, l'information
+des poids trimestriels afférents à chacune des exemptions mentionnées au II de
+l'article 299, à chacun des tarifs prévus à l'article 299 quater et à chacune
+des exonérations et livraisons en suspension mentionnées à l'article 299
+quinquies, en distinguant, le cas échéant, ceux afférents aux livraisons, ceux
+afférents aux réceptions et ceux afférents aux transferts hors de France.
+
+Ces informations et les attestations mentionnées au II du même article 299
+quinquies sont tenues à la disposition de l'administration et lui sont
+communiquées à première demande.
+
+IV.-Les I à III s'appliquent également à toute personne acquérant les produits
+en suspension de la taxe dans les conditions prévues au II de l'article 299
+quinquies pour les quantités concernées.
+
+V.-Lorsque le redevable n'est pas établi dans un Etat membre de l'Union
+européenne ou dansl'un des Etats mentionnés au 1° du I de l'article 289 A , il
+fait accréditer auprès du service des impôts compétent, dans les conditions
+prévues au IV du même article, un représentant assujetti à la taxe sur la
+valeur ajoutée établi en France qui s'engage à remplir les formalités au nom
+et pour le compte du représenté et, le cas échéant, à acquitter la taxe à sa
+place.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCalendrier:
+  résultat normal contenu Déclaration
+  résultat simplifié_2026 contenu Déclaration
+  résultat simplifié_2027 contenu Déclaration
+  résultat autre contenu Déclaration
+  résultat avant contenu Texte
+
+champ d'application TestCalendrier:
+  définition normal égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-03-31| -- régime_tva: RéelNormal }
+  assertion normal.support = TvaPremierTrimestreOuAvril
+  assertion normal.date_limite = Absent et normal.acomptes_réglementaires
+  définition simplifié_2026 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-12-31| -- régime_tva: RéelSimplifié }
+  assertion simplifié_2026.support = TvaAnnuelle
+  définition simplifié_2027 égal à résultat de Déclaration avec
+    { -- date_appréciation: |2027-01-01| -- régime_tva: RéelSimplifié }
+  assertion simplifié_2027.support = TvaPremierTrimestreOuAvril
+  définition autre égal à résultat de Déclaration avec
+    { -- date_appréciation: |2026-07-01| -- régime_tva: AutreCas }
+  assertion autre.date_limite = Présent contenu |2027-04-25|
+  assertion autre.nombre_maximal_acomptes = 3
+  définition avant égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-03-30| }).texte
+  assertion avant sous forme AucunTexte
+```

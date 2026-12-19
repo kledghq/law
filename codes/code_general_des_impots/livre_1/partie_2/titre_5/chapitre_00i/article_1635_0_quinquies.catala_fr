@@ -1,0 +1,185 @@
+> Module Cgi_1635_0_quinquies
+
+## Code général des impôts, article 1635-0 quinquies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre V : Dispositions communes aux Titres I à III bis ; Chapitre 00I : Imposition forfaitaire sur les entreprises de réseaux_
+
+**Imposition forfaitaire sur les entreprises de réseaux : institution et
+revalorisation.** Le champ Composante dit si un article fait partie de
+l'imposition forfaitaire sur les entreprises de réseaux (I : articles 1519
+D, 1519 E, 1519 F, 1519 G, 1519 H, 1519 HA, 1599 quater A, 1599 quater A bis
+et 1599 quater B ; 1519 HB depuis la rédaction du 30 décembre 2019) et si
+ses montants et tarifs sont revalorisés chaque année comme la prévision
+d'inflation hors tabac du projet de loi de finances (II ; sauf l'article
+1599 quater B jusqu'à la rédaction du 1er janvier 2019). Rédactions tenues
+depuis le 1er janvier 2014 ; avant, AucunTexte.
+
+Lectures retenues. Le taux de revalorisation n'est pas dans le texte : les
+tarifs revalorisés sont ceux que publient les rédactions successives de
+chaque article (une par an) ; les articles 1519 D à 1519 H les portent. La
+note de la rédaction du 1er janvier 2019 (la revalorisation ne s'applique
+pas à l'article 1599 quater B pour 2019) n'est pas suivie ici : l'article
+1599 quater B n'est pas écrit.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi16350quinquies_2014_01_01
+  -- Cgi16350quinquies_2019_01_01
+  -- Cgi16350quinquies_2019_12_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Article:
+  -- Article1519D
+  -- Article1519E
+  -- Article1519F
+  -- Article1519G
+  -- Article1519H
+  -- Article1519HA
+  -- Article1519HB
+  -- Article1599QuaterA
+  -- Article1599QuaterABis
+  -- Article1599QuaterB
+
+déclaration champ d'application Composante:
+  entrée date_appréciation contenu date
+  entrée article contenu Article
+  interne texte contenu Texte
+  # L'article détermine une composante de l'imposition (I).
+  résultat composante contenu booléen
+  # Ses montants et tarifs sont revalorisés chaque année (II).
+  résultat revalorisée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi16350quinquies_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi16350quinquies_2019_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-12-30|
+  conséquence égal à Cgi16350quinquies_2019_12_30
+```
+
+```catala
+champ d'application Composante:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « Cette imposition est déterminée dans les conditions prévues aux
+  # articles 1519 D, 1519 E, 1519 F, 1519 G, 1519 H, 1519 HA, [1519 HB,]
+  # 1599 quater A, 1599 quater A bis et 1599 quater B. »
+  définition composante égal à
+    si texte sous forme AucunTexte alors faux
+    sinon selon article sous forme
+    -- Article1519HB: texte sous forme Cgi16350quinquies_2019_12_30
+    -- n'importe quel: vrai
+
+  # II : « Les montants et tarifs [...] à l'exception de ceux prévus à
+  # l'article 1599 quater B, sont revalorisés chaque année » (rédaction de
+  # 2014) ; sans exception depuis le 1er janvier 2019.
+  définition revalorisée égal à
+    composante
+    et non (texte sous forme Cgi16350quinquies_2014_01_01
+            et article = Article1599QuaterB)
+```
+
+### Version du 2014-01-01 au 2019-01-01 | LEGIARTI000028448899
+
+I. – Il est institué au profit des collectivités territoriales ou de leurs
+établissements publics de coopération intercommunale une imposition
+forfaitaire sur les entreprises de réseaux. Cette imposition est déterminée
+dans les conditions prévues aux articles 1519 D, 1519 E, 1519 F, 1519 G, 1519
+H, 1519 HA, 1599 quater A, 1599 quater A bis et 1599 quater B.
+
+II. – Les montants et tarifs de l'imposition forfaitaire sur les entreprises
+de réseaux, à l'exception de ceux prévus à l'article 1599 quater B, sont
+revalorisés chaque année comme le taux prévisionnel, associé au projet de loi
+de finances de l'année, d'évolution des prix à la consommation des ménages,
+hors tabac, pour la même année.
+
+### Version du 2019-01-01 au 2019-12-30 | LEGIARTI000036364992
+
+I. – Il est institué au profit des collectivités territoriales ou de leurs
+établissements publics de coopération intercommunale une imposition
+forfaitaire sur les entreprises de réseaux. Cette imposition est déterminée
+dans les conditions prévues aux articles 1519 D, 1519 E, 1519 F, 1519 G, 1519
+H, 1519 HA, 1599 quater A, 1599 quater A bis et 1599 quater B.
+
+II. – Les montants et tarifs de l'imposition forfaitaire sur les entreprises
+de réseaux sont revalorisés chaque année comme le taux prévisionnel, associé
+au projet de loi de finances de l'année, d'évolution des prix à la
+consommation des ménages, hors tabac, pour la même année.
+
+### Version à compter du 2019-12-30 | LEGIARTI000041471017
+
+I. – Il est institué au profit des collectivités territoriales ou de leurs
+établissements publics de coopération intercommunale une imposition
+forfaitaire sur les entreprises de réseaux. Cette imposition est déterminée
+dans les conditions prévues aux articles 1519 D, 1519 E, 1519 F, 1519 G, 1519
+H, 1519 HA, 1519 HB, 1599 quater A, 1599 quater A bis et 1599 quater B.
+
+II. – Les montants et tarifs de l'imposition forfaitaire sur les entreprises
+de réseaux sont revalorisés chaque année comme le taux prévisionnel, associé
+au projet de loi de finances de l'année, d'évolution des prix à la
+consommation des ménages, hors tabac, pour la même année.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComposantes:
+  résultat d_2018 contenu Composante
+  résultat hb_2019 contenu Composante
+  résultat hb_2020 contenu Composante
+  résultat b_2018 contenu Composante
+  résultat b_2019 contenu Composante
+
+champ d'application TestComposantes:
+  définition d_2018 égal à résultat de Composante avec
+    { -- date_appréciation: |2018-01-01| -- article: Article1519D }
+  assertion d_2018.composante et d_2018.revalorisée
+  # 1519 HB : à compter de la rédaction du 30 décembre 2019.
+  définition hb_2019 égal à résultat de Composante avec
+    { -- date_appréciation: |2019-12-29| -- article: Article1519HB }
+  assertion non hb_2019.composante
+  définition hb_2020 égal à résultat de Composante avec
+    { -- date_appréciation: |2019-12-30| -- article: Article1519HB }
+  assertion hb_2020.composante et hb_2020.revalorisée
+  définition b_2018 égal à résultat de Composante avec
+    { -- date_appréciation: |2018-12-31| -- article: Article1599QuaterB }
+  assertion b_2018.composante et non b_2018.revalorisée
+  définition b_2019 égal à résultat de Composante avec
+    { -- date_appréciation: |2019-01-01| -- article: Article1599QuaterB }
+  assertion b_2019.revalorisée
+```

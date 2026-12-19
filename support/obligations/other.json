@@ -676,7 +676,12 @@
         "where": [],
         "note": "Not tracked."
       },
-      "law": [],
+      "law": [
+        "tgapLiability",
+        "tgap",
+        "tgapCalendar",
+        "wasteTax"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
     {

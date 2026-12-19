@@ -421,11 +421,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -434,25 +434,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -867,11 +878,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -880,25 +891,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -1318,11 +1340,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1331,25 +1353,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -1767,11 +1800,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -1780,25 +1813,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -2629,11 +2673,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -2642,25 +2686,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -3079,11 +3134,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3092,25 +3147,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -3528,11 +3594,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -3541,25 +3607,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -4372,11 +4449,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -4385,25 +4462,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },
@@ -5607,11 +5695,11 @@
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 56,
+     "rules": 61,
      "counts": {
       "calls": 49,
       "partial": 1,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
@@ -5620,25 +5708,36 @@
       "partial": [
        "LOC-053"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-064",
+       "LOC-065",
+       "LOC-066",
+       "LOC-067",
+       "LOC-068"
+      ],
       "missing": []
      }
     },
     "other": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 53,
+     "rules": 57,
      "counts": {
       "calls": 39,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "OTH-054",
+       "OTH-055",
+       "OTH-056",
+       "OTH-057"
+      ],
       "missing": []
      }
     },

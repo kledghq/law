@@ -1,0 +1,200 @@
+> Module Cibs_l433_86
+
+## Code des impositions sur les biens et services, article L433-86
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 5 : Taxe sur les déchets incinérés ; Sous-section 3 : Montant ; Paragraphe 1 : Dispositions générales_
+
+**Taxe sur le traitement thermique de déchets : tarif.** Le champ
+TarifTraitementThermique donne le tarif, en euros par tonne, selon la
+dangerosité des déchets, la performance de l'installation (article
+L. 433-87) et l'année civile : non dangereux, performance de 65 % à 100 % :
+16, 17, 18, 19 et 20 euros de 2026 à 2030 ; inférieure à 65 % : 29, 33, 37,
+41 et 45 euros ; dangereux : 15,18 euros en 2026, puis « indexation ».
+Rédaction tenue à compter du 1er mars 2026 ; avant, AucunTexte.
+
+Lectures retenues. L'année est celle du fait générateur. La performance est
+le rendement énergétique fixé par arrêté, réputé nul quand l'opération est
+irrégulière (article L. 433-87) : l'appelant la donne en pourcentage. Quand
+le tableau porte « indexation » ou s'arrête (après 2030), le tarif est indexé
+(article L. 433-85) et n'est pas dans le texte : tarif_donné est faux et
+quotité est la dernière valeur chiffrée. Les résidus de tri performant
+relèvent de l'article L. 433-90.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl43386_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifTraitementThermique:
+  entrée date_appréciation contenu date
+  entrée dangereux contenu booléen
+  # Performance de l'installation, en pourcentage (rendement énergétique).
+  entrée performance contenu décimal
+  interne texte contenu Texte
+  interne année contenu entier
+  résultat prévu contenu booléen
+  résultat tarif_donné contenu booléen
+  # En euros par tonne (0 avant la rédaction).
+  résultat quotité contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl43386_2026_03_01
+```
+
+```catala
+champ d'application TarifTraitementThermique:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+  définition prévu égal à non (texte sous forme AucunTexte)
+
+  définition quotité égal à
+    si non prévu alors 0,0
+    sinon si dangereux alors 15,18
+    # « De 65 % à 100 % ».
+    sinon si performance >= 65,0 alors
+      (si année <= 2026 alors 16,0
+       sinon si année = 2027 alors 17,0
+       sinon si année = 2028 alors 18,0
+       sinon si année = 2029 alors 19,0
+       sinon 20,0)
+    # « Inférieure à 65 % ».
+    sinon
+      (si année <= 2026 alors 29,0
+       sinon si année = 2027 alors 33,0
+       sinon si année = 2028 alors 37,0
+       sinon si année = 2029 alors 41,0
+       sinon 45,0)
+
+  définition tarif_donné égal à
+    prévu et (si dangereux alors année <= 2026 sinon année <= 2030)
+```
+
+### Version à compter du 2026-03-01 | LEGIARTI000053562680
+
+Le tarif, exprimé en euro par tonne et déterminé en fonction de la dangerosité
+des déchets, de la performance de l'installation au sens de l'article L.
+433-87, de l'année civile considérée et, le cas échéant, à compter de 2027, de
+l'application de l'indexation mentionnée au dernier alinéa de l'article L.
+433-85, est le suivant :
+
+(En euros par tonne)
+
+Dangerosité des déchets
+
+Performance de l'installation
+
+Tarif en 2026
+
+Tarif en 2027
+
+Tarif en 2028
+
+Tarif en 2029
+
+Tarif en 2030
+
+Non dangereux
+
+De 65 % à 100 %
+
+16
+
+17
+
+18
+
+19
+
+20
+
+Inférieure à 65 %
+
+29
+
+33
+
+37
+
+41
+
+45
+
+Dangereux
+
+-
+
+15,18
+
+indexation
+
+indexation
+
+indexation
+
+indexation
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat avant contenu TarifTraitementThermique
+  résultat perf_2026 contenu TarifTraitementThermique
+  résultat faible_2027 contenu TarifTraitementThermique
+  résultat seuil contenu TarifTraitementThermique
+  résultat perf_2031 contenu TarifTraitementThermique
+  résultat d_2026 contenu TarifTraitementThermique
+  résultat d_2029 contenu TarifTraitementThermique
+
+champ d'application TestTarifs:
+  définition avant égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2026-02-28| -- dangereux: faux -- performance: 80,0 }
+  assertion non avant.prévu
+  définition perf_2026 égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2026-03-01| -- dangereux: faux -- performance: 80,0 }
+  assertion perf_2026.tarif_donné et perf_2026.quotité = 16,0
+  définition faible_2027 égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2027-01-01| -- dangereux: faux -- performance: 40,0 }
+  assertion faible_2027.quotité = 33,0
+  définition seuil égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2030-06-01| -- dangereux: faux -- performance: 65,0 }
+  assertion seuil.quotité = 20,0 et seuil.tarif_donné
+  définition perf_2031 égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2031-01-01| -- dangereux: faux -- performance: 64,9 }
+  assertion perf_2031.quotité = 45,0 et non perf_2031.tarif_donné
+  définition d_2026 égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2026-12-31| -- dangereux: vrai -- performance: 0,0 }
+  assertion d_2026.quotité = 15,18 et d_2026.tarif_donné
+  définition d_2029 égal à résultat de TarifTraitementThermique avec
+    { -- date_appréciation: |2029-01-01| -- dangereux: vrai -- performance: 0,0 }
+  assertion non d_2029.tarif_donné
+```

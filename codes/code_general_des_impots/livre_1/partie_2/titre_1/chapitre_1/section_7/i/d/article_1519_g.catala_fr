@@ -1,0 +1,812 @@
+> Module Cgi_1519_g
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, article 1519 G
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section VII : Autres taxes communales ; I : Taxes obligatoires ; D : Imposition forfaitaire sur les entreprises de réseaux_
+
+**Imposition forfaitaire sur les entreprises de réseaux : transformateurs
+électriques.** Le champ ImpositionTransformateur dit si un transformateur
+relevant des réseaux publics de transport et de distribution d'électricité
+est imposé (I) et donne son tarif selon la tension en amont au 1er janvier
+(III) : plus de 350 kV, plus de 130 kV jusqu'à 350 kV, plus de 50 kV jusqu'à
+130 kV ; le barème ne prévoit rien jusqu'à 50 kV (tarif nul). Tarifs (plus de
+350 / 130 à 350 / 50 à 130 kV) : 146 645 / 49 765 / 14 293 € (2017),
+148 111 / 50 263 / 14 436 € (2018), 150 036 / 50 916 / 14 624 € (2019),
+151 536 / 51 425 / 14 770 € (2020), 152 445 / 51 734 / 14 859 € (2021),
+154 732 / 52 510 / 15 082 € (2022), 161 385 / 54 768 / 15 731 € (2023),
+165 420 / 56 137 / 16 124 € (2024), 168 398 / 57 147 / 16 414 € (2025),
+170 587 / 57 890 / 16 627 € (2026). Date limite de la déclaration : deuxième
+jour ouvré suivant le 1er mai (IV). Rédactions tenues depuis le 5 mai 2017 ;
+avant, AucunTexte.
+
+Lectures retenues. Comme pour l'article 1519 D : la date d'appréciation est
+le 31 décembre de l'année d'imposition, la rédaction publiée en cours d'année
+portant le tarif revalorisé de l'année (II de l'article 1635-0 quinquies).
+Un transformateur dont la tension en amont n'excède pas 50 kV n'est pas
+imposé, le barème ne lui donnant aucun tarif. Reste à l'appréciation : qui
+est redevable (le propriétaire, ou le concessionnaire, II), l'exonération
+des coopératives agricoles d'électrification, qui ne vaut que pour 2010.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1519g_2017_05_05
+  -- Cgi1519g_2018_06_23
+  -- Cgi1519g_2019_06_08
+  -- Cgi1519g_2020_07_25
+  -- Cgi1519g_2021_06_12
+  -- Cgi1519g_2022_05_07
+  -- Cgi1519g_2023_06_03
+  -- Cgi1519g_2024_06_02
+  -- Cgi1519g_2025_06_19
+  -- Cgi1519g_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application ImpositionTransformateur:
+  # Le 31 décembre de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Le transformateur relève des réseaux publics de transport et de
+  # distribution d'électricité (I).
+  entrée réseau_public contenu booléen
+  # Tension électrique en entrée du transformateur au 1er janvier, en kV.
+  entrée tension_amont_kv contenu décimal
+  interne texte contenu Texte
+  interne année contenu entier
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  interne tarif_plus_de_350 contenu argent
+  interne tarif_130_à_350 contenu argent
+  interne tarif_50_à_130 contenu argent
+  résultat assujetti contenu booléen
+  résultat année_du_tarif contenu entier
+  # Tarif par transformateur, égal au montant.
+  résultat montant contenu argent
+  résultat date_limite_déclaration contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-05-05|
+  conséquence égal à Cgi1519g_2017_05_05
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgi1519g_2018_06_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi1519g_2019_06_08
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi1519g_2020_07_25
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi1519g_2021_06_12
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi1519g_2022_05_07
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi1519g_2023_06_03
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi1519g_2024_06_02
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi1519g_2025_06_19
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1519g_2026_07_01
+```
+
+```catala
+champ d'application ImpositionTransformateur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  définition tarif_plus_de_350 égal à 0 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2017_05_05
+  conséquence égal à 146 645 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2018_06_23
+  conséquence égal à 148 111 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2019_06_08
+  conséquence égal à 150 036 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2020_07_25
+  conséquence égal à 151 536 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2021_06_12
+  conséquence égal à 152 445 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2022_05_07
+  conséquence égal à 154 732 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2023_06_03
+  conséquence égal à 161 385 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2024_06_02
+  conséquence égal à 165 420 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2025_06_19
+  conséquence égal à 168 398 €
+  exception définition tarif_plus_de_350 sous condition texte sous forme Cgi1519g_2026_07_01
+  conséquence égal à 170 587 €
+
+  définition tarif_130_à_350 égal à 0 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2017_05_05
+  conséquence égal à 49 765 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2018_06_23
+  conséquence égal à 50 263 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2019_06_08
+  conséquence égal à 50 916 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2020_07_25
+  conséquence égal à 51 425 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2021_06_12
+  conséquence égal à 51 734 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2022_05_07
+  conséquence égal à 52 510 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2023_06_03
+  conséquence égal à 54 768 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2024_06_02
+  conséquence égal à 56 137 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2025_06_19
+  conséquence égal à 57 147 €
+  exception définition tarif_130_à_350 sous condition texte sous forme Cgi1519g_2026_07_01
+  conséquence égal à 57 890 €
+
+  définition tarif_50_à_130 égal à 0 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2017_05_05
+  conséquence égal à 14 293 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2018_06_23
+  conséquence égal à 14 436 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2019_06_08
+  conséquence égal à 14 624 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2020_07_25
+  conséquence égal à 14 770 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2021_06_12
+  conséquence égal à 14 859 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2022_05_07
+  conséquence égal à 15 082 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2023_06_03
+  conséquence égal à 15 731 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2024_06_02
+  conséquence égal à 16 124 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2025_06_19
+  conséquence égal à 16 414 €
+  exception définition tarif_50_à_130 sous condition texte sous forme Cgi1519g_2026_07_01
+  conséquence égal à 16 627 €
+
+  définition année_du_tarif égal à 0
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2017_05_05
+  conséquence égal à 2017
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2018_06_23
+  conséquence égal à 2018
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2019_06_08
+  conséquence égal à 2019
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2020_07_25
+  conséquence égal à 2020
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2021_06_12
+  conséquence égal à 2021
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2022_05_07
+  conséquence égal à 2022
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2023_06_03
+  conséquence égal à 2023
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2024_06_02
+  conséquence égal à 2024
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2025_06_19
+  conséquence égal à 2025
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519g_2026_07_01
+  conséquence égal à 2026
+
+  # III : barème selon la tension en amont ; rien jusqu'à 50 kV.
+  définition montant égal à
+    si non réseau_public ou texte sous forme AucunTexte alors 0 €
+    sinon si tension_amont_kv > 350,0 alors tarif_plus_de_350
+    sinon si tension_amont_kv > 130,0 alors tarif_130_à_350
+    sinon si tension_amont_kv > 50,0 alors tarif_50_à_130
+    sinon 0 €
+
+  définition assujetti égal à montant > 0 €
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai de l'année
+  # d'imposition ».
+  définition date_limite_déclaration sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit premier_mai égal à Date.depuis_année_mois_jour de année, 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Version du 2017-05-05 au 2018-06-23 | LEGIARTI000034596629
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en Kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+146 645
+
+Supérieure à 130 et inférieure ou égale à 350
+
+49 765
+
+Supérieure à 50 et inférieure ou égale à 130
+
+14 293
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2018-06-23 au 2019-06-08 | LEGIARTI000037100604
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+148 111
+
+Supérieure à 130 et inférieure ou égale à 350
+
+50 263
+
+Supérieure à 50 et inférieure ou égale à 130
+
+14 436
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2019-06-08 au 2020-07-25 | LEGIARTI000038686753
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+150 036
+
+Supérieure à 130 et inférieure ou égale à 350
+
+50 916
+
+Supérieure à 50 et inférieure ou égale à 130
+
+14 624
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042160041
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+151 536
+
+Supérieure à 130 et inférieure ou égale à 350
+
+51 425
+
+Supérieure à 50 et inférieure ou égale à 130
+
+14 770
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2021-06-12 au 2022-05-07 | LEGIARTI000043663068
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+152 445
+
+Supérieure à 130 et inférieure ou égale à 350
+
+51 734
+
+Supérieure à 50 et inférieure ou égale à 130
+
+14 859
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045765070
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+154 732
+
+Supérieure à 130 et inférieure ou égale à 350
+
+52 510
+
+Supérieure à 50 et inférieure ou égale à 130
+
+15 082
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623276
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+161 385
+
+Supérieure à 130 et inférieure ou égale à 350
+
+54 768
+
+Supérieure à 50 et inférieure ou égale à 130
+
+15 731
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641359
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+165 420
+
+Supérieure à 130 et inférieure ou égale à 350
+
+56 137
+
+Supérieure à 50 et inférieure ou égale à 130
+
+16 124
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051764696
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+168 398
+
+Supérieure à 130 et inférieure ou égale à 350
+
+57 147
+
+Supérieure à 50 et inférieure ou égale à 130
+
+16 414
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373204
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux transformateurs électriques relevant des réseaux publics de
+transport et de distribution d'électricité au sens du code de l'énergie.
+
+II. – L'imposition forfaitaire est due par le propriétaire des transformateurs
+au 1er janvier de l'année d'imposition. Toutefois, pour les transformateurs
+qui font l'objet d'un contrat de concession, l'imposition est due par le
+concessionnaire.
+
+Les sociétés coopératives agricoles et leurs unions qui se consacrent à
+l'électrification mentionnées à l'article 1451 sont exonérées de l'imposition
+mentionnée au I au titre de l'année 2010.
+
+III. – Le montant de l'imposition est fixé en fonction de la tension en amont
+des transformateurs au 1er janvier de l'année d'imposition selon le barème
+suivant :
+
+TENSION EN AMONT
+
+(en kilovolts)
+
+TARIF PAR TRANSFORMATEUR
+
+(en euros)
+
+Supérieure à 350
+
+170 587
+
+Supérieure à 130 et inférieure ou égale à 350
+
+57 890
+
+Supérieure à 50 et inférieure ou égale à 130
+
+16 627
+
+La tension en amont s'entend de la tension électrique en entrée du
+transformateur.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de transformateurs
+électriques par commune et, pour chacun d'eux, la tension en amont.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-04| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBarème:
+  résultat t400 contenu ImpositionTransformateur
+  résultat t350 contenu ImpositionTransformateur
+  résultat t130 contenu ImpositionTransformateur
+  résultat t63 contenu ImpositionTransformateur
+  résultat t50 contenu ImpositionTransformateur
+  résultat privé contenu ImpositionTransformateur
+  résultat a2018 contenu ImpositionTransformateur
+  résultat veille_2019 contenu ImpositionTransformateur
+
+champ d'application TestBarème:
+  définition t400 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2026-12-31| -- réseau_public: vrai
+      -- tension_amont_kv: 400,0 }
+  assertion t400.montant = 170 587 € et t400.année_du_tarif = 2026
+  assertion t400.date_limite_déclaration = |2026-05-05|
+  # « Supérieure à 130 et inférieure ou égale à 350 ».
+  définition t350 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2026-12-31| -- réseau_public: vrai
+      -- tension_amont_kv: 350,0 }
+  assertion t350.montant = 57 890 €
+  définition t130 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2026-12-31| -- réseau_public: vrai
+      -- tension_amont_kv: 130,0 }
+  assertion t130.montant = 16 627 €
+  définition t63 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2025-12-31| -- réseau_public: vrai
+      -- tension_amont_kv: 63,0 }
+  assertion t63.montant = 16 414 € et t63.année_du_tarif = 2025
+  définition t50 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2026-12-31| -- réseau_public: vrai
+      -- tension_amont_kv: 50,0 }
+  assertion non t50.assujetti et t50.montant = 0 €
+  définition privé égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2026-12-31| -- réseau_public: faux
+      -- tension_amont_kv: 400,0 }
+  assertion non privé.assujetti
+  définition a2018 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2018-12-31| -- réseau_public: vrai
+      -- tension_amont_kv: 225,0 }
+  assertion a2018.montant = 50 263 €
+  # Veille de la rédaction du 8 juin 2019 : tarif de 2018.
+  définition veille_2019 égal à résultat de ImpositionTransformateur avec
+    { -- date_appréciation: |2019-06-07| -- réseau_public: vrai
+      -- tension_amont_kv: 225,0 }
+  assertion veille_2019.montant = 50 263 € et veille_2019.année_du_tarif = 2018
+```
