@@ -432,20 +432,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 112,
+     "rules": 117,
      "counts": {
       "calls": 104,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -853,20 +859,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 112,
+     "rules": 117,
      "counts": {
       "calls": 104,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -1281,20 +1293,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 126,
+     "rules": 131,
      "counts": {
       "calls": 118,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -1708,20 +1726,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 126,
+     "rules": 131,
      "counts": {
       "calls": 118,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -2135,20 +2159,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 123,
+     "rules": 128,
      "counts": {
       "calls": 115,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -2534,20 +2564,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 112,
+     "rules": 117,
      "counts": {
       "calls": 104,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -2962,20 +2998,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 126,
+     "rules": 131,
      "counts": {
       "calls": 118,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -3387,20 +3429,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 112,
+     "rules": 117,
      "counts": {
       "calls": 104,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -3814,20 +3862,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 123,
+     "rules": 128,
      "counts": {
       "calls": 115,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -4196,20 +4250,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 126,
+     "rules": 131,
      "counts": {
       "calls": 118,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -4609,20 +4669,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 123,
+     "rules": 128,
      "counts": {
       "calls": 115,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -4996,20 +5062,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 123,
+     "rules": 128,
      "counts": {
       "calls": 115,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -5385,20 +5457,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 126,
+     "rules": 131,
      "counts": {
       "calls": 118,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },
@@ -5812,20 +5890,26 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 123,
+     "rules": 128,
      "counts": {
       "calls": 115,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-127",
+       "PAY-128",
+       "PAY-129",
+       "PAY-130",
+       "PAY-131"
+      ],
       "missing": []
      }
     },

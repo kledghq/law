@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1166 rules: 990 call `@kledg/law`.**
+**1171 rules: 990 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ fails when a `calls` row's file no longer imports the function named.
 | [Local taxes](#local-taxes) | 65 | 0 | 0 | 0 | 5 | 1 | 71 |
 | [Forms](#forms) | 104 | 1 | 0 | 0 | 10 | 5 | 120 |
 | [Company law](#company-law) | 109 | 3 | 0 | 0 | 5 | 3 | 120 |
-| [Remuneration and payroll](#remuneration-and-payroll) | 118 | 0 | 0 | 0 | 5 | 3 | 126 |
+| [Remuneration and payroll](#remuneration-and-payroll) | 118 | 0 | 5 | 0 | 5 | 3 | 131 |
 | [Other](#other) | 60 | 0 | 0 | 0 | 10 | 4 | 74 |
-| **Total** | **990** | **4** | **0** | **0** | **119** | **53** | **1166** |
+| **Total** | **990** | **4** | **5** | **0** | **119** | **53** | **1171** |
 
 ## Differences from the text
 
@@ -1185,6 +1185,11 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | PAY-124 | `lib/payroll/end-of-contract.ts:23` `legalDismissalIndemnity` | Dismissal for unfitness of occupational origin (092): special indemnity of twice the legal one and compensatory indemnity equal to the notice indemnity, on the average of the last three months | C. trav. art. L1226-14, L1226-16, R1234-2 | calls | `unfitnessDismissalIndemnities`, `unfitnessReferenceSalary` |  |
 | PAY-125 | `lib/payroll/end-of-contract.ts:22` `compensatoryLeave` | Pay maintained during the leave: the month's pay in proportion of the leave days to the days of the employee's schedule | C. trav. art. L3141-24, II | calls | `paidLeaveMaintainedPay` |  |
 | PAY-126 | `lib/payroll/mobility.ts:9` `computePayslip` | Highest rate of the versement mobilité an authority may vote, by population | CGCT art. L2333-67 | calls | `mobilityPaymentMaxRate` |  |
+| PAY-127 | `lib/payroll/compute-payslip.ts:1079` `computePayslip` | List of the collective agreements held (IDCC, name, dates covered by each clause) to tell whether the employee's agreement can be checked | C. trav. art. L2261-2 (not cited) | api-unused | `collectiveAgreements` | compute-payslip.ts compares the pay with the SMIC only and notes that the agreement minima are not held (LAW-MISSING); @kledg/law now holds IDCC 1486, 1979 and 2216 (PAY-COLLECTIVE-AGREEMENT) |
+| PAY-128 | `lib/payroll/compute-payslip.ts:1079` `computePayslip` | Minimum wage of the collective agreement for the employee's classification (IDCC 1486 ETAM and IC coefficients, IDCC 1979 niveau and échelon, IDCC 2216 niveau), with the SMIC of the day and the higher of the two | C. trav. art. L2261-2, L2253-1, R2263-3; IDCC 1486, 1979, 2216 salary agreements (KALI) (not cited) | api-unused | `agreementMinimumWage` | compute-payslip.ts compares the pay with the SMIC only and notes that the agreement minima are not held (LAW-MISSING); @kledg/law now holds IDCC 1486, 1979 and 2216 (PAY-COLLECTIVE-AGREEMENT) |
+| PAY-129 | `lib/payroll/compute-payslip.ts:1079` `computePayslip` | Notice period of the collective agreement on dismissal or resignation (IDCC 1486: ETAM 1 or 2 months, IC 3 months) | IDCC 1486, CCN 1987 art. 15, CCN 2021 art. 4.2 (not cited) | api-unused | `agreementNoticePeriod` | compute-payslip.ts compares the pay with the SMIC only and notes that the agreement minima are not held (LAW-MISSING); @kledg/law now holds IDCC 1486, 1979 and 2216 (PAY-COLLECTIVE-AGREEMENT) |
+| PAY-130 | `lib/payroll/compute-payslip.ts:1079` `computePayslip` | Conventional dismissal indemnity compared with the legal one, the higher applying (IDCC 1486) | IDCC 1486, CCN 1987 art. 18 and 19, CCN 2021 art. 4.5; C. trav. art. L1234-9, R1234-2, R1234-4 (not cited) | api-unused | `agreementDismissalIndemnity` | compute-payslip.ts compares the pay with the SMIC only and notes that the agreement minima are not held (LAW-MISSING); @kledg/law now holds IDCC 1486, 1979 and 2216 (PAY-COLLECTIVE-AGREEMENT) |
+| PAY-131 | `lib/payroll/compute-payslip.ts:1079` `computePayslip` | Yearly pay floor of the IDCC 1486 working-time arrangements: réalisation de missions (115 % of the minimum and the plafond de la sécurité sociale), forfait annuel en jours (120 %, 122 % at position 2.3) | IDCC 1486, accord du 22 juin 1999, chap. II, art. 3 and 4.4 (not cited) | api-unused | `agreementWorkingTimePayFloor` | compute-payslip.ts compares the pay with the SMIC only and notes that the agreement minima are not held (LAW-MISSING); @kledg/law now holds IDCC 1486, 1979 and 2216 (PAY-COLLECTIVE-AGREEMENT) |
 
 ## Other
 
