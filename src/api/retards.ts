@@ -2,15 +2,16 @@
  * What a company risks when it filed or paid late, and how it puts things
  * right: the intérêt de retard and its reductions (CGI 1727; LPF L62), the
  * surcharges for late filing, inaccuracy and late payment (CGI 1728, 1729,
- * 1731), the taxation d'office and its formal notice (LPF L66, L67, L68), the
+ * 1731, and 1731 B for the CFE), the taxation d'office and its formal notice (LPF L66, L67, L68), the
  * reassessment limits (LPF L169, L174, L176, L180, L186), remission and
- * transaction (LPF L247, L251), the réclamation deadline (LPF R*196-1), the
+ * transaction (LPF L247, L251), the réclamation deadline (LPF R*196-1, and
+ * R*196-2 for the local direct taxes), the
  * droit à l'erreur (CRPA L123-1), the director held liable (LPF L267), the
  * thresholds of tax fraud as information (CGI 1741), and, for social
  * contributions, the late surcharge (CSS R243-16, R243-18), its remission
  * (CSS R243-20) and the DSN late penalty (CSS R243-12).
  *
- * Roll taxes (CFE, taxe foncière) keep rollTaxLatePayment (CGI 1730); other
+ * The taxe foncière keeps rollTaxLatePayment (CGI 1730); other
  * fines stay where they are: lateDocumentFine (CGI 1729 B),
  * missingStatementFine, fecFine, communicationRefusalFine, vatFormalityFine,
  * accountsFilingSanction. The approval deadline of the accounts is
@@ -28,6 +29,7 @@ import * as C1727 from '../generated/Cgi_1727.js'
 import * as C1728 from '../generated/Cgi_1728.js'
 import * as C1729 from '../generated/Cgi_1729.js'
 import * as C1731 from '../generated/Cgi_1731.js'
+import * as C1731B from '../generated/Cgi_1731_b.js'
 import * as C1741 from '../generated/Cgi_1741.js'
 import * as L62 from '../generated/Lpf_l62.js'
 import * as L66 from '../generated/Lpf_l66.js'
@@ -42,6 +44,7 @@ import * as L247 from '../generated/Lpf_l247.js'
 import * as L251 from '../generated/Lpf_l251.js'
 import * as L267 from '../generated/Lpf_l267.js'
 import * as R1961 from '../generated/Lpf_r_196_1.js'
+import * as R1962 from '../generated/Lpf_r_196_2.js'
 import * as L1231 from '../generated/Relations_entre_le_public_et_l_administration_l123_1.js'
 import * as R24312 from '../generated/Securite_sociale_r243_12.js'
 import * as R24316 from '../generated/Securite_sociale_r243_16.js'
@@ -336,17 +339,43 @@ const C1731_SOURCES: Versions<C1731.Texte> = {
  * VAT, CVAE, the taxes on company vehicles ('tvs', 'vehicle-taxes'), the
  * taxe sur les salaires ('payroll-tax') and the other self-assessed taxes
  * ('other'); 'withholding' is the prélèvement à la source of CGI 1671
- * (1731, 4, from 2019). 'cfe' is a roll tax: rollTaxLatePayment (CGI 1730).
+ * (1731, 4, from 2019). 'cfe' takes the 5 % of 1731, 1 as CGI 1731 B says
+ * (roll sums, instalments).
  */
 export type RecoveredTax = 'is' | 'vat' | 'cvae' | 'cfe' | 'tvs' | 'payroll-tax' | 'vehicle-taxes' | 'withholding' | 'other'
+
+/** The sums of CFE in question, as CGI 1731 B names them (besides `rollCollectionDate` for the sums of a roll). */
+export type CfeLateInstalment =
+  /** 2°: an instalment (acompte) not paid, due since this day. */
+  | { dueSince: string }
+  /**
+   * 3°: the instalment the company dispensed itself from paying, when the
+   * payments made prove short by more than a tenth after the roll; none
+   * when the difference comes from a law in force after the declaration of
+   * CGI 1679 quinquies was filed.
+   */
+  | { waived: true; paymentsShortByMoreThanTenth: boolean; lawAfterReductionNotice?: boolean }
+
+const C1731B_SOURCES: Versions<C1731B.Texte> = {
+  Cgi1731b2011_01_01: [art('CGI, art. 1731 B', 'LEGIARTI000023376534')],
+}
 
 /**
  * Surcharge of 5 % of CGI 1731 on the sums paid after their due date (not
  * when a late return comes with the payment of all its duties, 1731, 2: that
  * case is CGI 1728); with `underpaidInstalments`, the 5 % on the instalments
  * the company reduced when they prove short by more than a tenth (1731, 3,
- * until 31 December 2029). Not applicable for 'cfe', a roll tax
- * (rollTaxLatePayment).
+ * until 31 December 2029).
+ *
+ * For 'cfe', CGI 1731 B (since 2011): the 5 % of 1731, 1 on the sums of a
+ * roll not paid within 45 days of `rollCollectionDate` (not before
+ * 15 September for the tax of the current year; not on sums already
+ * surcharged as an instalment), on an `instalment` not paid by the 15th of
+ * the month after it became due, and on the instalment waived when the
+ * payments prove short by more than a tenth. `dueDate` is not read for the
+ * CFE: the article fixes the last day, returned as `lastDayWithoutSurcharge`;
+ * without `rollCollectionDate` or `instalment` there is no rule to apply.
+ * The surcharge is reckoned on `paidOn`, or `asOf` when the sums are unpaid.
  */
 export function latePaymentSurcharge(input: {
   asOf: string
@@ -358,10 +387,19 @@ export function latePaymentSurcharge(input: {
   lateReturnWithFullPayment?: boolean
   /** 1731, 3: instalments reduced by the company, short by more than a tenth. */
   underpaidInstalments?: boolean
-}): Dated<{ ratePercent: number; surchargeCents: number }> {
+  /** CFE, sums of a roll (1731 B, 1°): day the roll was put into collection. */
+  rollCollectionDate?: string
+  /** CFE, roll: the tax of the year the roll was put into collection; default true. */
+  currentYearTax?: boolean
+  /** CFE, roll: the sums were already surcharged as an unpaid instalment (1731 B, 2°); default false. */
+  alreadySurchargedAsInstalment?: boolean
+  /** CFE: the sums are an instalment (1731 B, 2° and 3°). */
+  instalment?: CfeLateInstalment
+}): Dated<{ ratePercent: number; surchargeCents: number; lastDayWithoutSurcharge: string | null }> {
   const asOf = day(input.asOf)
+  if (input.tax === 'cfe') return cfeLatePaymentSurcharge(input)
   const { texte } = C1731.texteApplicable({ dateAppreciationIn: asOf })
-  if (texte.tag === 'AucunTexte' || input.tax === 'cfe') return { applicable: false, asOf: input.asOf }
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const versement = input.underpaidInstalments
     ? C1731.Versement.AcomptesMinores(null)
     : input.tax === 'withholding'
@@ -376,7 +414,46 @@ export function latePaymentSurcharge(input: {
     depotTardifAvecPaiementIntegralIn: input.lateReturnWithFullPayment ?? false,
     inexactsDePlusDuDixiemeIn: input.underpaidInstalments ?? false,
   })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: C1731_SOURCES[texte.tag], ratePercent: percentOf(r.taux), surchargeCents: cents(r.majoration) }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: C1731_SOURCES[texte.tag],
+    ratePercent: percentOf(r.taux),
+    surchargeCents: cents(r.majoration),
+    lastDayWithoutSurcharge: input.underpaidInstalments ? null : input.dueDate,
+  }
+}
+
+function cfeLatePaymentSurcharge(input: Parameters<typeof latePaymentSurcharge>[0]): Dated<{ ratePercent: number; surchargeCents: number; lastDayWithoutSurcharge: string | null }> {
+  const on = day(input.paidOn ?? input.asOf)
+  const { texte } = C1731B.texteApplicable({ dateAppreciationIn: on })
+  const inst = input.instalment
+  if (texte.tag === 'AucunTexte' || (inst === undefined && input.rollCollectionDate === undefined)) return { applicable: false, asOf: input.asOf }
+  const r = C1731B.majorationCfe({
+    dateAppreciationIn: on,
+    casIn: inst === undefined
+      ? C1731B.CasCfe.SommesDuRole(null)
+      : 'waived' in inst
+        ? C1731B.CasCfe.AcompteDispense(null)
+        : C1731B.CasCfe.AcompteNonVerse(null),
+    dateDeDepartIn: day(inst === undefined ? (input.rollCollectionDate as string) : 'waived' in inst ? (input.paidOn ?? input.asOf) : inst.dueSince),
+    impotDeLAnneeEnCoursIn: input.currentYearTax ?? true,
+    montantIn: nonNegative(input.unpaidCents, 'unpaidCents'),
+    dejaMajoreesAu2In: input.alreadySurchargedAsInstalment ?? false,
+    inexactsDePlusDuDixiemeIn: inst !== undefined && 'waived' in inst ? inst.paymentsShortByMoreThanTenth : false,
+    differenceDueAUneLoiPosterieureIn: inst !== undefined && 'waived' in inst ? (inst.lawAfterReductionNotice ?? false) : false,
+  })
+  const { texte: t1731 } = C1731.texteApplicable({ dateAppreciationIn: on })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...C1731B_SOURCES[texte.tag], ...(t1731.tag === 'AucunTexte' ? [] : C1731_SOURCES[t1731.tag])],
+    ratePercent: percentOf(r.taux),
+    surchargeCents: cents(r.majoration),
+    lastDayWithoutSurcharge: inst !== undefined && 'waived' in inst ? null : iso(r.dernierJourSansMajoration),
+  }
 }
 
 // Taxation d'office (LPF L66, L67, L68)
@@ -720,18 +797,45 @@ const CLAIM_START: Record<ClaimStart, R1961.Point> = {
   'wrong-assessment': R1961.Point.CotisationATort(null),
 }
 
+const R1962_SOURCES: Versions<R1962.Texte> = {
+  Lpfr1962_2013_07_21: [art('LPF, art. R*196-2 (version 2013-2023)', 'LEGIARTI000027734501')],
+  Lpfr1962_2023_03_10: [art('LPF, art. R*196-2 (version 2023-2026)', 'LEGIARTI000047280419')],
+  Lpfr1962_2026_07_30: [art('LPF, art. R*196-2', 'LEGIARTI000054553347')],
+}
+
+const LOCAL_CLAIM_START: Record<ClaimStart, R1962.Point | null> = {
+  assessment: R1962.Point.MiseEnRecouvrement(null),
+  event: R1962.Point.Evenement(null),
+  'new-notice': R1962.Point.NouvelAvis(null),
+  'wrong-assessment': R1962.Point.CotisationATort(null),
+  payment: R1962.Point.Versement(null),
+  withholding: null,
+}
+
 /**
- * Last day to file a réclamation against a tax other than the local direct
- * taxes (CFE: `localDirectTax`, another article): 31 December of the second
- * year after the starting point (a, b, c); of the year after it for the
- * cases of the second paragraph (until 29 July 2026). `lastDay` is null
- * when the article gives no deadline for the case.
+ * Last day to file a réclamation. Other than the local direct taxes
+ * (R*196-1): 31 December of the second year after the starting point (a,
+ * b, c); of the year after it for the cases of the second paragraph (until
+ * 29 July 2026). Local direct taxes and their annexed taxes, the CFE among
+ * them (`localDirectTax`, R*196-2): 31 December of the year after the roll
+ * or avis de mise en recouvrement ('assessment', since 10 March 2023 also a
+ * titre de perception), the event, the new notice correcting a dispatch
+ * error and the year the company learnt of a tax charged wrongly or twice
+ * (these two until 29 July 2026), or the payment of a tax paid without roll.
+ * `lastDay` is null when the article gives no deadline for the case.
  */
 export function claimDeadline(input: { asOf: string; kind: ClaimStart; eventDate: string; localDirectTax?: boolean }): Dated<{ lastDay: string | null }> {
   const asOf = day(input.asOf)
+  if (input.localDirectTax) {
+    const { texte } = R1962.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const point = LOCAL_CLAIM_START[input.kind]
+    const r = point === null ? null : R1962.delai({ dateAppreciationIn: asOf, pointDeDepartIn: point, datePointDeDepartIn: day(input.eventDate) })
+    return { applicable: true, asOf: input.asOf, version: texte.tag, sources: R1962_SOURCES[texte.tag], lastDay: r !== null && r.concerne ? iso(r.dernierJour) : null }
+  }
   const { texte } = R1961.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  const r = R1961.delai({ dateAppreciationIn: asOf, pointDeDepartIn: CLAIM_START[input.kind], datePointDeDepartIn: day(input.eventDate), impotDirectLocalIn: input.localDirectTax ?? false })
+  const r = R1961.delai({ dateAppreciationIn: asOf, pointDeDepartIn: CLAIM_START[input.kind], datePointDeDepartIn: day(input.eventDate), impotDirectLocalIn: false })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: R1961_SOURCES[texte.tag], lastDay: r.concerne ? iso(r.dernierJour) : null }
 }
 
