@@ -1,0 +1,126 @@
+> Module Reglement_chomage_2019_49
+
+## Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage, article 49
+
+_Annexes ; Annexe A ; RÈGLEMENT D'ASSURANCE CHÔMAGE ; Titre VII : LES CONTRIBUTIONS ; Sous-titre II Ressources ; Chapitre Ier : Contributions générales ; Section 1 : Assiette_
+
+Source : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038829574
+
+**What this article computes.** Assiette donne la limite de l'assiette des
+contributions d'assurance chômage fixée par l'article 49 du règlement
+d'assurance chômage annexé au décret n° 2019-797 du 26 juillet 2019 : les
+rémunérations brutes entrant dans l'assiette des cotisations de sécurité
+sociale, dans la limite de quatre fois le plafond de l'article L. 241-3 du
+code de la sécurité sociale, pour les périodes d'emploi courant à compter du
+1er novembre 2019 (article 5 du décret). Les rémunérations et le plafond sont
+des entrées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Reglementchomage2019_2019_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Assiette:
+  entrée date_appréciation contenu date
+  # Rémunérations brutes entrant dans l'assiette des cotisations de sécurité
+  # sociale (articles L. 242-1 à L. 242-4-4).
+  entrée rémunérations contenu argent
+  # Plafond de l'article L. 241-3 du code de la sécurité sociale pour la
+  # période.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat multiple_plafond contenu entier
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-07-29|
+  conséquence égal à Reglementchomage2019_2019_07_29
+```
+
+### Version à compter du 2019-07-29 | LEGIARTI000038869344
+
+Les contributions des employeurs et, le cas échéant, des salariés mentionnés
+aux 2° et 3° de l'article L. 5422-9 du code du travail, sont assises sur les
+rémunérations brutes, soit, sauf cas particuliers définis par une annexe, sur
+l'ensemble des rémunérations, converties le cas échéant en euros sur la base
+du taux officiel du change lors de leur perception, entrant dans l'assiette
+des cotisations de sécurité sociale prévue aux articles L. 242-1 à L. 242-4-4
+du code de la sécurité sociale.
+
+Les rémunérations mentionnées au premier alinéa sont comprises dans l'assiette
+des contributions dans la limite d'un plafond fixé à quatre fois le plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale.
+
+### Règles
+
+```catala
+champ d'application Assiette:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Article 5 du décret : l'annexe A entre en vigueur le 1er novembre 2019.
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et date_appréciation >= |2019-11-01|
+  # « dans la limite d'un plafond fixé à quatre fois le plafond mentionné à
+  # l'article L. 241-3 du code de la sécurité sociale »
+  définition multiple_plafond égal à 4
+  définition assiette égal à
+    si non applicable ou rémunérations <= 0 € alors 0 €
+    sinon (si rémunérations > plafond * 4,0 alors plafond * 4,0
+           sinon rémunérations)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Assiette
+
+champ d'application TestAvant:
+  définition r égal à résultat de Assiette avec {
+    -- date_appréciation: |2019-10-31|
+    -- rémunérations: 3 000 €
+    -- plafond: 3 377 € }
+  assertion non r.applicable
+  assertion r.assiette = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssiette:
+  résultat sous_plafond contenu Assiette
+  résultat au_dessus contenu Assiette
+  résultat au_delà_de_2_puissance_31 contenu Assiette
+
+champ d'application TestAssiette:
+  définition sous_plafond égal à résultat de Assiette avec {
+    -- date_appréciation: |2019-11-01|
+    -- rémunérations: 3 000 €
+    -- plafond: 3 377 € }
+  définition au_dessus égal à résultat de Assiette avec {
+    -- date_appréciation: |2024-06-30|
+    -- rémunérations: 20 000 €
+    -- plafond: 3 864 € }
+  définition au_delà_de_2_puissance_31 égal à résultat de Assiette avec {
+    -- date_appréciation: |2024-06-30|
+    -- rémunérations: 50 000 000 €
+    -- plafond: 30 000 000 € }
+  assertion sous_plafond.assiette = 3 000 €
+  assertion au_dessus.assiette = 15 456 €
+  assertion au_delà_de_2_puissance_31.assiette = 50 000 000 €
+```
