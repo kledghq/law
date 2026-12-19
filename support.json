@@ -66,22 +66,20 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 139,
      "counts": {
-      "calls": 120,
+      "calls": 121,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "IS-180"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -350,9 +348,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -361,10 +359,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -391,9 +386,9 @@
      "tagged": true,
      "rules": 117,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -403,9 +398,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -789,9 +782,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -800,10 +793,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -830,9 +820,9 @@
      "tagged": true,
      "rules": 117,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -842,9 +832,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -1233,9 +1221,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1244,10 +1232,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1274,9 +1259,9 @@
      "tagged": true,
      "rules": 118,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1287,9 +1272,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -1677,9 +1660,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1688,10 +1671,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1718,9 +1698,9 @@
      "tagged": true,
      "rules": 118,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1731,9 +1711,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -2530,9 +2508,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2541,10 +2519,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2571,9 +2546,9 @@
      "tagged": true,
      "rules": 117,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2583,9 +2558,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -2974,9 +2947,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2985,10 +2958,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3015,9 +2985,9 @@
      "tagged": true,
      "rules": 118,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3028,9 +2998,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -3418,9 +3386,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3429,10 +3397,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3459,9 +3424,9 @@
      "tagged": true,
      "rules": 117,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3471,9 +3436,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -4251,9 +4214,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -4262,10 +4225,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4292,9 +4252,9 @@
      "tagged": true,
      "rules": 114,
      "counts": {
-      "calls": 97,
+      "calls": 99,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -4305,9 +4265,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
@@ -5473,9 +5431,9 @@
      "tagged": true,
      "rules": 165,
      "counts": {
-      "calls": 144,
+      "calls": 146,
       "partial": 1,
-      "api-unused": 2,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -5484,10 +5442,7 @@
       "partial": [
        "IS-162"
       ],
-      "api-unused": [
-       "IS-180",
-       "IS-181"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5514,9 +5469,9 @@
      "tagged": true,
      "rules": 118,
      "counts": {
-      "calls": 99,
+      "calls": 101,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5527,9 +5482,7 @@
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-006",
-       "FRM-124",
-       "FRM-125"
+       "FRM-006"
       ],
       "missing": []
      }
