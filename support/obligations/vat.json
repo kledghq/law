@@ -211,14 +211,13 @@
       "issue": "eu-and-imports",
       "frequency": "each return of the period of the import",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/vat-returns/classify.ts",
+          "lib/vat-returns/imports.ts",
           "lib/vat-returns/compute.ts",
-          "lib/vat-returns/forms.ts",
-          "lib/deadlines/engine.ts"
+          "lib/vat-returns/classify.ts"
         ],
-        "note": "importVatOptionPeriod and importVatCollection called in lib/vat-returns/imports.ts and load-vat-return.service.ts, warning 'import-vat' when import VAT is booked but was due at customs; setting for a pre-2022 authorisation. Missing: importVatOptionEligibility (Kledg holds none of its conditions), lines I3/I6 by hand, imports without a base not identified, CA12 split by hand."
+        "note": "importVatOptionEligibility from the conditions entered in the deadline settings, importVatOptionPeriod and importVatCollection; lines I3/I6 from the books, imports without a base flagged by a check and put on the normal rate, the CA12 split. The CA12 has no import line in the law package (imports go on the rate lines, LAW-MISSING)."
       },
       "law": [
         "importVatCollection",
@@ -366,14 +365,10 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/vat-deduction/rules.ts",
-          "lib/vat-deduction/fixed-asset-regularisation.ts",
-          "lib/vat-deduction/prepare-regularisation.service.ts",
-          "lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts",
-          "lib/fixed-assets/record-disposal.service.ts",
-          "lib/vat-returns/classify.ts"
+          "lib/vat-returns/compute.ts",
+          "lib/fixed-assets"
         ],
-        "note": "All regularisation functions called; yearly coefficient regularisation deadline tva-coefficient (24 April) for companies deducting at a coefficient. Missing: 2027 sector transfers and deemed supplies, goods other than fixed assets."
+        "note": "Fixed assets through deductionCoefficient, annualVatRegularisation, globalVatRegularisation, residualTaxOnExit (sector transfers and deemed supplies included); vatRepaymentDeadline gives the date for paying back VAT on vanished or untaxed stocks and services (CA3 line 15, CA12 line 18). Missing: the amount for goods other than fixed assets (CGI ann. II 207 IV 2 and VI, CIBS L223-38 from 2027), LAW-MISSING."
       },
       "law": [
         "deductionCoefficient",
@@ -479,13 +474,11 @@
       "frequency": "each VAT return of the period of the operation",
       "penalty": "5 % of the deductible VAT not declared (CGI art. 1788 A, 4); the full VAT plus 1727 interest and 1729 surcharges when it is not deductible",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/invoices/reverse-charge.ts",
-          "lib/invoices/posting-plan.ts",
-          "lib/vat-returns/classify.ts"
+          "lib/invoices/reverse-charge.ts"
         ],
-        "note": "vatLiablePerson (with CIBS L215-5) called in the VAT citations, invoice template and reverse-charge.ts. Missing: a reverse-charge kind on purchase invoices for goods located in France sold by a foreign supplier (art. 283-1, 2nd paragraph); account 44576 only through manual entries.",
+        "note": "vatLiablePerson and vatDueRule: a reverse-charge kind on purchases for goods located in France sold by a seller not established there (CGI 283-1, 2nd paragraph), VAT self-assessed on 44576 and carried to CA3 line B4, beside the services and intra-EU cases.",
         "evidence": "CA3 lines A3, B2, 17, B4 from ca3OperationLine (lib/vat-returns/compute.ts); EU customer rule via serviceCustomerTreatedAsTaxable (lib/invoices/reverse-charge.ts); warning on EU purchases without VAT nor reverse charge with the 1788 A, 4 fine. Missing: vatLiablePerson for CIBS L215-5 from 2027."
       },
       "law": [
@@ -542,13 +535,12 @@
       "frequency": "once, within thirty days of the cessation",
       "penalty": "10 % to 80 % for late filing (CGI art. 1728), interest (CGI art. 1727)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/deadlines/rules.ts",
-          "lib/fixed-assets/record-disposal.service.ts",
-          "components/features/companies/company-informations-schemas.ts"
+          "lib/fixed-assets/business-transfers.service.ts",
+          "lib/deadlines/engine.ts"
         ],
-        "note": "vatCessation: deadline tva-cessation (30 days, 60 at the simplified regime) from the end of VAT activity or the liquidation; vatBusinessTransfer at disposal: a transfer of a universality exempts the regularisation. Missing: the transfer is not stored on the disposal, regularisations on movable goods and stocks (257) not written."
+        "note": "vatCessation gives the tva-cessation deadline (30 days, 60 at the simplified regime); a transfer of a universality is stored on the disposal (migration 20270323090000) and vatBusinessTransfer then exempts the regularisation and says the buyer continues. The regularisation of stocks and other goods on cessation is VAT-REGULARISATION's (LAW-MISSING)."
       },
       "law": [
         "vatCessation",
@@ -603,9 +595,12 @@
       "frequency": "continuous",
       "penalty": "750 € for registers not kept or shown, 15 € per omission (CGI art. 1788 A in its version from 2027)",
       "kledg": {
-        "status": "partial",
-        "where": [],
-        "note": "Not in Kledg.",
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/eu-goods-register.ts",
+          "lib/vat-returns/checks.ts"
+        ],
+        "note": "euGoodsRegister and vatFormalityFine: a register of goods moved with another member State (EuGoodsMovement, with row level security), a card on the VAT return page with the fines, a check counting the period's movements, MCP get_eu_goods_register and manage_eu_goods_register.",
         "evidence": "euGoodsRegister check lists the registers due and the fine (lib/vat-returns/checks.ts). Kledg holds no goods movements without a sale, so it cannot keep them."
       },
       "law": [
@@ -657,9 +652,12 @@
       "frequency": "each year, by 30 September of the following year",
       "penalty": "none; the right lapses",
       "kledg": {
-        "status": "partial",
-        "where": [],
-        "note": "Not in Kledg: foreign VAT is booked as a cost.",
+        "status": "supported",
+        "where": [
+          "lib/invoices/foreign-vat.ts",
+          "lib/vat-returns/eu-vat-refund.service.ts"
+        ],
+        "note": "A purchase can carry another member State's VAT: it is booked to 4671 instead of a cost, and euVatRefundClaim gives per State the minimum, the 30 September deadline and the copies to join; MCP get_eu_vat_refund. Nothing is filed. The account 4671 is Kledg's choice (the PCG names none).",
         "evidence": "EU supplier VAT not reverse charged summed per year: deadline tva-remboursement-ue (30 September, minimum shown) and a warning that it is not deductible in France (lib/deadlines, lib/vat-returns/checks.ts). Kledg does not move it out of 44566."
       },
       "law": [
