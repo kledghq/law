@@ -2,13 +2,13 @@
 
 [Code du travail](../../README.md) › [Partie réglementaire](../README.md)
 
-2300 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2300 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Livre III : Equipements de travail et moyens de protection](livre_3/README.md): 312 articles
 - [Livre IV : Prévention de certains risques d'exposition](livre_4/README.md): 581 articles
-- [Livre Ier : Dispositions générales](livre_1/README.md): 179 articles
+- [Livre Ier : Dispositions générales](livre_1/README.md): 179 articles, 1 in Catala
 - [Livre VI : Institutions et organismes de prévention](livre_6/README.md): 369 articles
 - [Livre VII : Contrôle](livre_7/README.md): 120 articles
 - [Livre II : Dispositions applicables aux lieux de travail](livre_2/README.md): 298 articles

@@ -1,0 +1,119 @@
+> Module Travail_d1226_2
+
+## Code du travail, article D1226-2
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 1 : Absences pour maladie ou accident_
+
+**Allongement des durées d'indemnisation par l'ancienneté.** Durées donne la
+durée de chacune des deux périodes d'indemnisation de l'article D. 1226-1
+(trente jours à 90 %, trente jours aux deux tiers) : augmentée de dix jours
+par période entière de cinq ans d'ancienneté au-delà de l'année requise par
+l'article L. 1226-1, sans dépasser quatre-vingt-dix jours. Lectures
+retenues : l'ancienneté est une entrée en années entières au premier jour de
+l'absence (article D. 1226-8) ; sous une année, aucune durée. Rédaction du
+20 juillet 2008 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild12262_2008_07_20
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Durées:
+  entrée date_appréciation contenu date
+  # Ancienneté en années entières au premier jour de l'absence.
+  entrée années_ancienneté contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat durée_période contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-07-20|
+  conséquence égal à Travaild12262_2008_07_20
+```
+
+### Version à compter du 2008-07-20 | LEGIARTI000019225871
+
+Les durées d'indemnisation sont augmentées de dix jours par période entière de
+cinq ans d'ancienneté en plus de la durée d'une année requise à l'article L.
+1226-1, sans que chacune d'elle puisse dépasser quatre-vingt-dix jours.
+
+### Règles
+
+```catala
+champ d'application Durées:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « augmentées de dix jours par période entière de cinq ans d'ancienneté
+  # en plus de la durée d'une année requise [...] sans que chacune d'elle
+  # puisse dépasser quatre-vingt-dix jours »
+  définition durée_période égal à
+    si non applicable ou années_ancienneté < 1 alors 0
+    sinon Entier.min de 90,
+      (30 + 10 * (entier de ((décimal de (années_ancienneté - 1)) / 5,0)))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-07-19| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDurées:
+  résultat zéro contenu Durées
+  résultat un contenu Durées
+  résultat cinq contenu Durées
+  résultat six contenu Durées
+  résultat trente_et_un contenu Durées
+  résultat quarante contenu Durées
+  résultat avant contenu Durées
+
+champ d'application TestDurées:
+  définition zéro égal à résultat de Durées avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 0 }
+  assertion zéro.durée_période = 0
+  définition un égal à résultat de Durées avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 1 }
+  assertion un.durée_période = 30
+  définition cinq égal à résultat de Durées avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 5 }
+  assertion cinq.durée_période = 30
+  définition six égal à résultat de Durées avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 6 }
+  assertion six.durée_période = 40
+  définition trente_et_un égal à résultat de Durées avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 31 }
+  assertion trente_et_un.durée_période = 90
+  définition quarante égal à résultat de Durées avec {
+    -- date_appréciation: |2026-01-01| -- années_ancienneté: 40 }
+  assertion quarante.durée_période = 90
+  définition avant égal à résultat de Durées avec {
+    -- date_appréciation: |2008-07-19| -- années_ancienneté: 6 }
+  assertion non avant.applicable
+  assertion avant.durée_période = 0
+```

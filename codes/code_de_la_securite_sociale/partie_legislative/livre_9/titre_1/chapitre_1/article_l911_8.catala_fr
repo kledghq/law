@@ -1,0 +1,206 @@
+> Module Securite_sociale_l911_8
+
+## Code de la sécurité sociale, article L911-8
+
+_Partie législative ; Livre IX : Dispositions relatives à la protection sociale complémentaire et supplémentaire des salariés et non salariés et aux institutions à caractère paritaire ; Titre I : Dispositions générales relatives à la protection sociale complémentaire des salariés ; Chapitre 1 : Détermination des garanties complémentaires des salariés_
+
+**Maintien gratuit de la couverture complémentaire après la fin du contrat
+de travail (portabilité).** Portabilité dit si l'ancien salarié garde à titre
+gratuit les garanties collectives (frais de santé, prévoyance) et pour
+combien de mois au plus : cessation du contrat non consécutive à une faute
+lourde, ouvrant droit à l'assurance chômage, droits ouverts chez le dernier
+employeur (2°) ; maintien à compter de la cessation pendant la période
+d'indemnisation du chômage, dans la limite de la durée du dernier contrat
+(ou des derniers contrats consécutifs chez le même employeur), appréciée en
+mois arrondis au nombre supérieur, sans excéder douze mois (1°).
+
+Lectures retenues : la date d'appréciation est le dernier jour du contrat ;
+la durée du contrat va de son premier à son dernier jour inclus, un mois
+entamé comptant pour un mois ; la fin du maintien au plus tard est le
+dernier jour du contrat plus ce nombre de mois (au dernier jour du mois
+quand le quantième manque) ; la période d'indemnisation du chômage, qui peut
+l'abréger, n'est pas connue à la cessation et n'est pas calculée ici. Les
+conditions des 3° à 6° (garanties maintenues, plafond des indemnités,
+justificatifs, mention au certificat de travail) ne sont pas calculées.
+Rédaction du 17 juin 2013 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel9118_2013_06_17
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Portabilité:
+  # Dernier jour du contrat de travail.
+  entrée date_appréciation contenu date
+  # Premier jour du dernier contrat, ou des derniers contrats consécutifs
+  # chez le même employeur.
+  entrée début_contrats contenu date
+  entrée faute_lourde contenu booléen
+  entrée droit_assurance_chômage contenu booléen
+  entrée droits_ouverts_chez_dernier_employeur contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat bénéficie contenu booléen
+  résultat durée_contrats_mois contenu entier
+  résultat mois_maintien contenu entier
+  résultat fin_maintien_au_plus_tard contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2013-06-17|
+  conséquence égal à Securitesocialel9118_2013_06_17
+```
+
+### Version à compter du 2013-06-17 | LEGIARTI000027549338
+
+Les salariés garantis collectivement, dans les conditions prévues à l'article
+L. 911-1, contre le risque décès, les risques portant atteinte à l'intégrité
+physique de la personne ou liés à la maternité ou les risques d'incapacité de
+travail ou d'invalidité bénéficient du maintien à titre gratuit de cette
+couverture en cas de cessation du contrat de travail, non consécutive à une
+faute lourde, ouvrant droit à prise en charge par le régime d'assurance
+chômage, selon les conditions suivantes :
+
+1° Le maintien des garanties est applicable à compter de la date de cessation
+du contrat de travail et pendant une durée égale à la période d'indemnisation
+du chômage, dans la limite de la durée du dernier contrat de travail ou, le
+cas échéant, des derniers contrats de travail lorsqu'ils sont consécutifs chez
+le même employeur. Cette durée est appréciée en mois, le cas échéant arrondie
+au nombre supérieur, sans pouvoir excéder douze mois ;
+
+2° Le bénéfice du maintien des garanties est subordonné à la condition que les
+droits à remboursements complémentaires aient été ouverts chez le dernier
+employeur ;
+
+3° Les garanties maintenues au bénéfice de l'ancien salarié sont celles en
+vigueur dans l'entreprise ;
+
+4° Le maintien des garanties ne peut conduire l'ancien salarié à percevoir des
+indemnités d'un montant supérieur à celui des allocations chômage qu'il aurait
+perçues au titre de la même période ;
+
+5° L'ancien salarié justifie auprès de son organisme assureur, à l'ouverture
+et au cours de la période de maintien des garanties, des conditions prévues au
+présent article ;
+
+6° L'employeur signale le maintien de ces garanties dans le certificat de
+travail et informe l'organisme assureur de la cessation du contrat de travail
+mentionnée au premier alinéa.
+
+Le présent article est applicable dans les mêmes conditions aux ayants droit
+du salarié qui bénéficient effectivement des garanties mentionnées au premier
+alinéa à la date de la cessation du contrat de travail.
+
+### Règles
+
+```catala
+champ d'application Portabilité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « en cas de cessation du contrat de travail, non consécutive à une faute
+  # lourde, ouvrant droit à prise en charge par le régime d'assurance
+  # chômage » ; 2° : « que les droits à remboursements complémentaires aient
+  # été ouverts chez le dernier employeur ».
+  définition bénéficie égal à
+    applicable et non faute_lourde et droit_assurance_chômage
+    et droits_ouverts_chez_dernier_employeur
+
+  # « Cette durée est appréciée en mois, le cas échéant arrondie au nombre
+  # supérieur »
+  définition durée_contrats_mois égal à
+    soit fin_exclue égal à date_appréciation + 1 jour dans
+    soit n égal à
+      (Date.accès_année de fin_exclue - Date.accès_année de début_contrats) * 12
+      + Date.accès_mois de fin_exclue - Date.accès_mois de début_contrats
+    dans
+    si n > 0 et Date.ajout_arrondi_inférieur de début_contrats, ((n - 1) * 1 mois) >= fin_exclue
+    alors n - 1
+    sinon si Date.ajout_arrondi_inférieur de début_contrats, (n * 1 mois) >= fin_exclue
+    alors n
+    sinon n + 1
+
+  # « sans pouvoir excéder douze mois »
+  définition mois_maintien égal à
+    si bénéficie alors Entier.min de durée_contrats_mois, 12 sinon 0
+
+  définition fin_maintien_au_plus_tard égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, (mois_maintien * 1 mois)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-06-16| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPortabilité:
+  résultat trois_mois contenu Portabilité
+  résultat entamé contenu Portabilité
+  résultat long contenu Portabilité
+  résultat faute contenu Portabilité
+  résultat fin_février contenu Portabilité
+  résultat avant contenu Portabilité
+
+champ d'application TestPortabilité:
+  définition trois_mois égal à résultat de Portabilité avec {
+    -- date_appréciation: |2026-03-31| -- début_contrats: |2026-01-01|
+    -- faute_lourde: faux -- droit_assurance_chômage: vrai
+    -- droits_ouverts_chez_dernier_employeur: vrai }
+  assertion trois_mois.durée_contrats_mois = 3
+  assertion trois_mois.mois_maintien = 3
+  assertion trois_mois.fin_maintien_au_plus_tard = |2026-06-30|
+  définition entamé égal à résultat de Portabilité avec {
+    -- date_appréciation: |2026-03-20| -- début_contrats: |2026-01-15|
+    -- faute_lourde: faux -- droit_assurance_chômage: vrai
+    -- droits_ouverts_chez_dernier_employeur: vrai }
+  assertion entamé.durée_contrats_mois = 3
+  assertion entamé.fin_maintien_au_plus_tard = |2026-06-20|
+  définition long égal à résultat de Portabilité avec {
+    -- date_appréciation: |2026-03-20| -- début_contrats: |2019-09-02|
+    -- faute_lourde: faux -- droit_assurance_chômage: vrai
+    -- droits_ouverts_chez_dernier_employeur: vrai }
+  assertion long.mois_maintien = 12
+  assertion long.fin_maintien_au_plus_tard = |2027-03-20|
+  définition faute égal à résultat de Portabilité avec {
+    -- date_appréciation: |2026-03-20| -- début_contrats: |2019-09-02|
+    -- faute_lourde: vrai -- droit_assurance_chômage: vrai
+    -- droits_ouverts_chez_dernier_employeur: vrai }
+  assertion non faute.bénéficie
+  assertion faute.mois_maintien = 0
+  définition fin_février égal à résultat de Portabilité avec {
+    -- date_appréciation: |2026-02-28| -- début_contrats: |2026-01-31|
+    -- faute_lourde: faux -- droit_assurance_chômage: vrai
+    -- droits_ouverts_chez_dernier_employeur: vrai }
+  assertion fin_février.durée_contrats_mois = 2
+  définition avant égal à résultat de Portabilité avec {
+    -- date_appréciation: |2013-06-16| -- début_contrats: |2012-01-01|
+    -- faute_lourde: faux -- droit_assurance_chômage: vrai
+    -- droits_ouverts_chez_dernier_employeur: vrai }
+  assertion non avant.applicable
+  assertion non avant.bénéficie
+```

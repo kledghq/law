@@ -11,10 +11,10 @@ social, selon sa nature, l'effectif de l'employeur et son obligation de mettre
 en place la participation : contributions patronales de prévoyance
 complémentaire (pas de forfait pour les employeurs de moins de onze
 salariés) ; participation, intéressement et versements à un plan d'épargne
-(pas de forfait dans les entreprises non soumises à l'obligation de
-participation de l'article L. 3322-2 du code du travail) ; intéressement
-(pas de forfait non plus de cinquante à moins de deux cent cinquante
-salariés) ; indemnité de rupture conventionnelle (soumise jusqu'au 31 août
+(depuis le 1er janvier 2019, pas de forfait dans les entreprises non
+soumises à l'obligation de participation de l'article L. 3322-2 du code du
+travail ; avant, soumis) ; intéressement (depuis 2019, pas de forfait non
+plus de cinquante à moins de deux cent cinquante salariés) ; indemnité de rupture conventionnelle (soumise jusqu'au 31 août
 2023 pour sa part exclue de la contribution sociale généralisée, plus
 ensuite) ; autres sommes du premier alinéa et des alinéas « également
 soumises » (soumises).
@@ -23,11 +23,18 @@ Les exclusions des 1°, 3° et 4° (attributions d'actions, indemnités d'un pla
 de sauvegarde de l'emploi, chèques-vacances) se règlent en ne classant pas ces
 sommes ici : la nature AutreSomme suppose qu'elles sont écartées. L'effectif
 et l'obligation de participation sont des entrées (article L. 130-1 pour
-l'effectif). Le taux est à l'article L. 137-16.
+l'effectif). Le taux est à l'article L. 137-16. Le maintien pendant trois ans
+de l'exonération de la prévoyance pour les employeurs qui atteignent onze
+salariés au titre de 2016, 2017 ou 2018 n'est pas écrit : l'appelant donne
+alors un effectif inférieur à onze. Rédactions en vigueur depuis le 1er
+janvier 2016 ; avant, aucune règle.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Securitesocialel13715_2016_01_01
+  -- Securitesocialel13715_2018_09_01
+  -- Securitesocialel13715_2018_12_24
   -- Securitesocialel13715_2019_01_01
   -- Securitesocialel13715_2020_01_01
   -- Securitesocialel13715_2022_01_01
@@ -62,6 +69,7 @@ déclaration champ d'application AssujettissementForfaitSocial:
   # (article L. 3322-2 du code du travail).
   entrée obligation_participation contenu booléen
   interne texte contenu Texte
+  interne avant_2019 contenu booléen
   # Une rédaction de l'article est en vigueur à la date d'appréciation.
   résultat applicable contenu booléen
   résultat assujetti contenu booléen
@@ -80,11 +88,26 @@ déclaration champ d'application SeuilEffectif:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
+  étiquette version_2016_01
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Securitesocialel13715_2016_01_01
+
+  étiquette version_2018_09
+  exception version_2016_01
+  définition texte sous condition date_appréciation >= |2018-09-01|
+  conséquence égal à Securitesocialel13715_2018_09_01
+
+  étiquette version_2018_12
+  exception version_2018_09
+  définition texte sous condition date_appréciation >= |2018-12-24|
+  conséquence égal à Securitesocialel13715_2018_12_24
+
   étiquette version_1
-  exception avant_kledg
+  exception version_2018_12
   définition texte sous condition date_appréciation >= |2019-01-01|
   conséquence égal à Securitesocialel13715_2019_01_01
 
@@ -103,6 +126,158 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2023-09-01|
   conséquence égal à Securitesocialel13715_2023_09_01
 ```
+
+### Version du 2016-01-01 au 2018-09-01 | LEGIARTI000031843575
+
+Les rémunérations ou gains assujettis à la contribution mentionnée à l'article
+L. 136-1 et exclus de l'assiette des cotisations de sécurité sociale définie
+au premier alinéa de l'article L. 242-1 du présent code et au deuxième alinéa
+de l'article L. 741-10 du code rural et de la pêche maritime sont soumis à une
+contribution à la charge de l'employeur, à l'exception :
+
+1° De ceux assujettis à la contribution prévue à l'article L. 137-13 du
+présent code et de ceux exonérés en application du quatrième alinéa du I du
+même article ;
+
+2° (Abrogé)
+
+3° Des indemnités de licenciement, de mise à la retraite ainsi que de départ
+volontaire versées dans le cadre d'un plan de sauvegarde de l'emploi qui sont
+exclues de l'assiette des cotisations de sécurité sociale en application du
+douzième alinéa de l'article L. 242-1 du présent code ;
+
+4° De l'avantage prévu à l'article L. 411-9 du code du tourisme.
+
+Sont également soumises à cette contribution les sommes entrant dans
+l'assiette définie au premier alinéa du présent article versées aux personnes
+mentionnées à l'article L. 3312-3 du code du travail.
+
+Sont également soumises à cette contribution les rémunérations visées aux
+articles L. 225-44 et L. 225-85 du code de commerce perçues par les
+administrateurs et membres des conseils de surveillance de sociétés anonymes
+et des sociétés d'exercice libéral à forme anonyme.
+
+Sont également soumises à cette contribution les sommes correspondant à la
+prise en charge par l'employeur de la part salariale des cotisations ou
+contributions destinées au financement des régimes de retraite complémentaire
+mentionnée au cinquième alinéa de l'article L. 242-1.
+
+Sont également soumises à cette contribution les indemnités versées à
+l'occasion de la rupture conventionnelle mentionnée aux articles L. 1237-11 à
+L. 1237-15 du code du travail, pour leur part exclue de l'assiette de la
+contribution mentionnée à l'article L. 136-1 du présent code en application du
+5° du II de l'article L. 136-2.
+
+Par dérogation au premier alinéa, ne sont pas assujettis à cette contribution
+les employeurs de moins de onze salariés au titre des contributions versées au
+bénéfice des salariés, anciens salariés et de leurs ayants droit pour le
+financement de prestations complémentaires de prévoyance.
+
+L'exonération prévue à l'avant-dernier alinéa continue de s'appliquer pendant
+trois ans aux employeurs qui atteignent ou dépassent au titre des années 2016,
+2017 ou 2018 l'effectif de onze salariés.
+
+### Version du 2018-09-01 au 2018-12-24 | LEGIARTI000037074849
+
+Les revenus d'activité assujettis à la contribution mentionnée à l'article L.
+136-1 et exclus de l'assiette des cotisations de sécurité sociale définie au
+premier alinéa de l'article L. 242-1 du présent code et au deuxième alinéa de
+l'article L. 741-10 du code rural et de la pêche maritime sont soumis à une
+contribution à la charge de l'employeur, à l'exception :
+
+1° De ceux assujettis à la contribution prévue à l'article L. 137-13 du
+présent code et de ceux exonérés en application du quatrième alinéa du I du
+même article ;
+
+2° (Abrogé)
+
+3° Des indemnités de licenciement, de mise à la retraite ainsi que de départ
+volontaire versées dans le cadre d'un plan de sauvegarde de l'emploi qui sont
+exclues de l'assiette des cotisations de sécurité sociale en application du
+douzième alinéa de l'article L. 242-1 du présent code ;
+
+4° De l'avantage prévu à l'article L. 411-9 du code du tourisme.
+
+Sont également soumises à cette contribution les sommes entrant dans
+l'assiette définie au premier alinéa du présent article versées aux personnes
+mentionnées à l'article L. 3312-3 du code du travail.
+
+Sont également soumises à cette contribution les rémunérations visées aux
+articles L. 225-44 et L. 225-85 du code de commerce perçues par les
+administrateurs et membres des conseils de surveillance de sociétés anonymes
+et des sociétés d'exercice libéral à forme anonyme.
+
+Sont également soumises à cette contribution les sommes correspondant à la
+prise en charge par l'employeur de la part salariale des cotisations ou
+contributions destinées au financement des régimes de retraite complémentaire
+mentionnée au b du 2° du III de l'article L. 136-1-1.
+
+Sont également soumises à cette contribution les indemnités versées à
+l'occasion de la rupture conventionnelle mentionnée aux articles L. 1237-11 à
+L. 1237-15 du code du travail, pour leur part exclue de l'assiette de la
+contribution mentionnée à l'article L. 136-1 du présent code en application du
+a du 5° du III de l'article L. 136-1-1.
+
+Par dérogation au premier alinéa, ne sont pas assujettis à cette contribution
+les employeurs de moins de onze salariés au titre des contributions versées au
+bénéfice des salariés, anciens salariés et de leurs ayants droit pour le
+financement de prestations complémentaires de prévoyance.
+
+L'exonération prévue à l'avant-dernier alinéa continue de s'appliquer pendant
+trois ans aux employeurs qui atteignent ou dépassent au titre des années
+2016,2017 ou 2018 l'effectif de onze salariés.
+
+### Version du 2018-12-24 au 2019-01-01 | LEGIARTI000038037421
+
+Les revenus d'activité assujettis à la contribution mentionnée à l'article L.
+136-1 et exclus de l'assiette des cotisations de sécurité sociale définie au
+premier alinéa de l'article L. 242-1 du présent code et au deuxième alinéa de
+l'article L. 741-10 du code rural et de la pêche maritime sont soumis à une
+contribution à la charge de l'employeur, à l'exception :
+
+1° De ceux assujettis à la contribution prévue à l'article L. 137-13 du
+présent code et de ceux exonérés en application du quatrième alinéa du I du
+même article ;
+
+2° (Abrogé)
+
+3° Des indemnités de licenciement, de mise à la retraite ainsi que de départ
+volontaire versées dans le cadre d'un plan de sauvegarde de l'emploi et des
+indemnités mentionnées au 7° de l'article L. 1237-18-2 du code du travail et
+aux 5° et 7° de l'article L. 1237-19-1 du même code qui sont exclues de
+l'assiette des cotisations de sécurité sociale en application du douzième
+alinéa de l'article L. 242-1 du présent code ;
+
+4° De l'avantage prévu à l'article L. 411-9 du code du tourisme.
+
+Sont également soumises à cette contribution les sommes entrant dans
+l'assiette définie au premier alinéa du présent article versées aux personnes
+mentionnées à l'article L. 3312-3 du code du travail.
+
+Sont également soumises à cette contribution les rémunérations visées aux
+articles L. 225-44 et L. 225-85 du code de commerce perçues par les
+administrateurs et membres des conseils de surveillance de sociétés anonymes
+et des sociétés d'exercice libéral à forme anonyme.
+
+Sont également soumises à cette contribution les sommes correspondant à la
+prise en charge par l'employeur de la part salariale des cotisations ou
+contributions destinées au financement des régimes de retraite complémentaire
+mentionnée au b du 2° du III de l'article L. 136-1-1.
+
+Sont également soumises à cette contribution les indemnités versées à
+l'occasion de la rupture conventionnelle mentionnée aux articles L. 1237-11 à
+L. 1237-15 du code du travail, pour leur part exclue de l'assiette de la
+contribution mentionnée à l'article L. 136-1 du présent code en application du
+a du 5° du III de l'article L. 136-1-1.
+
+Par dérogation au premier alinéa, ne sont pas assujettis à cette contribution
+les employeurs de moins de onze salariés au titre des contributions versées au
+bénéfice des salariés, anciens salariés et de leurs ayants droit pour le
+financement de prestations complémentaires de prévoyance.
+
+L'exonération prévue à l'avant-dernier alinéa continue de s'appliquer pendant
+trois ans aux employeurs qui atteignent ou dépassent au titre des années
+2016,2017 ou 2018 l'effectif de onze salariés.
 
 ### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037947840
 
@@ -368,19 +543,26 @@ champ d'application AssujettissementForfaitSocial:
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
 
+  définition avant_2019 égal à
+    texte sous forme Securitesocialel13715_2016_01_01
+    ou texte sous forme Securitesocialel13715_2018_09_01
+    ou texte sous forme Securitesocialel13715_2018_12_24
+
   définition assujetti égal à
     applicable et
     (selon nature sous forme
      # Employeurs de moins de onze salariés : pas de forfait sur la
      # prévoyance complémentaire.
      -- PrévoyanceComplémentaire: effectif >= 11
-     # Entreprises non soumises à l'obligation de participation.
-     -- Participation: obligation_participation
+     # Entreprises non soumises à l'obligation de participation (dérogation
+     # en vigueur depuis le 1er janvier 2019 ; avant, premier alinéa).
+     -- Participation: avant_2019 ou obligation_participation
      # Même dérogation, et entreprises d'au moins cinquante et de moins de
      # deux cent cinquante salariés.
      -- Intéressement:
-       obligation_participation et non (effectif >= 50 et effectif < 250)
-     -- VersementPlanÉpargne: obligation_participation
+       avant_2019 ou
+       (obligation_participation et non (effectif >= 50 et effectif < 250))
+     -- VersementPlanÉpargne: avant_2019 ou obligation_participation
      # Alinéa abrogé le 1er septembre 2023.
      -- RuptureConventionnelle: non (texte sous forme Securitesocialel13715_2023_09_01)
      -- AutreSomme: vrai)
@@ -406,7 +588,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2018-12-31| }).texte
+      { -- date_appréciation: |2015-12-31| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -525,7 +707,7 @@ déclaration champ d'application TestSeuilEffectif:
 
 champ d'application TestSeuilEffectif:
   définition avant égal à résultat de SeuilEffectif avec {
-    -- date_appréciation: |2018-12-31| }
+    -- date_appréciation: |2015-12-31| }
   définition premier_jour égal à résultat de SeuilEffectif avec {
     -- date_appréciation: |2019-01-01| }
   définition fin_2026 égal à résultat de SeuilEffectif avec {
@@ -534,4 +716,46 @@ champ d'application TestSeuilEffectif:
   assertion premier_jour.applicable
   assertion premier_jour.seuil = 11
   assertion fin_2026.seuil = 11
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2019:
+  résultat participation_2018 contenu AssujettissementForfaitSocial
+  résultat intéressement_2018 contenu AssujettissementForfaitSocial
+  résultat versement_2016 contenu AssujettissementForfaitSocial
+  résultat prévoyance_2018 contenu AssujettissementForfaitSocial
+  résultat participation_2019 contenu AssujettissementForfaitSocial
+  résultat versions contenu Texte
+
+champ d'application TestAvant2019:
+  définition participation_2018 égal à
+    résultat de AssujettissementForfaitSocial avec {
+      -- date_appréciation: |2018-12-31| -- nature: Participation
+      -- effectif: 30 -- obligation_participation: faux }
+  définition intéressement_2018 égal à
+    résultat de AssujettissementForfaitSocial avec {
+      -- date_appréciation: |2018-09-01| -- nature: Intéressement
+      -- effectif: 100 -- obligation_participation: vrai }
+  définition versement_2016 égal à
+    résultat de AssujettissementForfaitSocial avec {
+      -- date_appréciation: |2016-01-01| -- nature: VersementPlanÉpargne
+      -- effectif: 5 -- obligation_participation: faux }
+  définition prévoyance_2018 égal à
+    résultat de AssujettissementForfaitSocial avec {
+      -- date_appréciation: |2018-06-30| -- nature: PrévoyanceComplémentaire
+      -- effectif: 10 -- obligation_participation: faux }
+  définition participation_2019 égal à
+    résultat de AssujettissementForfaitSocial avec {
+      -- date_appréciation: |2019-01-01| -- nature: Participation
+      -- effectif: 30 -- obligation_participation: faux }
+  définition versions égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-24| }).texte
+  assertion participation_2018.assujetti
+  assertion intéressement_2018.assujetti
+  assertion versement_2016.assujetti
+  assertion non prévoyance_2018.assujetti
+  assertion non participation_2019.assujetti
+  assertion versions sous forme Securitesocialel13715_2018_12_24
 ```

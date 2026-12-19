@@ -534,7 +534,10 @@
         "where": [],
         "note": "Not in Kledg (no payroll)."
       },
-      "law": [],
+      "law": [
+        "disabledEmploymentObligation",
+        "disabledEmploymentContribution"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
@@ -560,7 +563,10 @@
         "where": [],
         "note": "Not in Kledg; account 691 is placed on the statements but the special reserve is not computed. Supporting it would take the formula of C. trav. art. L3324-1 on the tax result and equity."
       },
-      "law": [],
+      "law": [
+        "participationRequired",
+        "participationReserve"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
@@ -618,7 +624,12 @@
         "where": [],
         "note": "Not in Kledg; the remuneration simulator leaves out the mutuelle. An accounting app can only check that a contribution is booked each month. Also required: the act setting up the cover (unilateral decision given in writing to each employee, agreement or referendum, CSS art. L911-1), the membership waivers the employee may choose (CSS art. R242-1-6), and the free continuation of cover after the contract ends (portabilité, CSS art. L911-8), at least as good as the collective agreement requires."
       },
-      "law": [],
+      "law": [
+        "healthCoverEmployerShare",
+        "healthCoverPortability",
+        "healthCoverWaiver",
+        "healthCoverDispense"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
@@ -974,13 +985,16 @@
         "headcount-50"
       ],
       "issue": "headcount-thresholds",
-      "frequency": "each year: investment by 31 December; failing that, bordereau 2485-SD filed and paid by the May deadline of the returns",
+      "frequency": "each year: investment by 31 December of the year after the pay; failing that, bordereau 2485-SD filed and the 2 % paid by 30 April of the second year after the pay (CCH L313-4)",
       "kledg": {
         "status": "missing",
         "where": [],
         "note": "Kledg computes the headcount thresholds (employerThresholds) for the payslip but neither the PEEC base nor the 2485-SD."
       },
-      "law": [],
+      "law": [
+        "constructionEffort",
+        "constructionEffortContribution"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
@@ -1159,7 +1173,10 @@
         "where": [],
         "note": "Kledg records no nationality or work permit and does not fill the 3310-A."
       },
-      "law": [],
+      "law": [
+        "foreignWorkerTax",
+        "foreignWorkerTaxFiling"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
@@ -1186,7 +1203,9 @@
         "where": [],
         "note": "Kledg records no exposure and the DSN export writes none."
       },
-      "law": [],
+      "law": [
+        "riskExposure"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
@@ -1212,7 +1231,9 @@
         "where": [],
         "note": "Kledg computes no contribution to a caisse de congés payés and records no collective agreement effect on leave."
       },
-      "law": [],
+      "law": [
+        "paidLeaveFundMembership"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
     {
@@ -1239,7 +1260,10 @@
         "where": [],
         "note": "Kledg records no grant of shares or options."
       },
-      "law": [],
+      "law": [
+        "equityGrantContribution",
+        "equityGainContribution"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
@@ -1684,7 +1708,9 @@
         "where": [],
         "note": "Kledg's law package has conventionalTerminationFloor for the indemnity but the contribution is not computed on the payslip or the DSN."
       },
-      "law": []
+      "law": [
+        "terminationContribution"
+      ]
     },
     {
       "id": "PAY-DISMISSAL-PROCEDURE",
@@ -1800,7 +1826,10 @@
         "where": [],
         "note": "Not in Kledg (no sickness absence or IJSS subrogation in the payslip; the event DSN for sick leave is handled in PAY-DSN by another session)."
       },
-      "law": [],
+      "law": [
+        "sickPayEntitlement",
+        "sickPay"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
@@ -1828,7 +1857,10 @@
         "where": [],
         "note": "Not in Kledg's payslip (no transport reimbursement line)."
       },
-      "law": [],
+      "law": [
+        "transportPassRefund",
+        "transportRefundSchedule"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
@@ -1886,7 +1918,9 @@
         "where": [],
         "note": "Kledg computes the payslip of an apprentice (compute-payslip.ts) but does not track the contract filing."
       },
-      "law": [],
+      "law": [
+        "apprenticeContractFilingDeadline"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
@@ -1941,7 +1975,9 @@
         "where": [],
         "note": "Kledg has the tax profit and turnover (corporate tax module) so it could test the 1 % condition over three exercices and warn."
       },
-      "law": [],
+      "law": [
+        "valueSharingRequired"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {

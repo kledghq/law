@@ -1,0 +1,180 @@
+> Module Travail_d5212_22
+
+## Code du travail, article D5212-22
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 2 : Modalités de mise en œuvre de l'obligation ; Sous-section 3 : Mise en œuvre par le versement d'une contribution annuelle_
+
+**Déduction pour contrats passés avec le secteur adapté et protégé.**
+DéductionContrats donne la déduction de la contribution annuelle au titre
+des contrats de fournitures, de sous-traitance ou de prestations de services
+avec des entreprises adaptées, des établissements ou services d'aide par le
+travail, des travailleurs indépendants handicapés (et, depuis 2021, des
+entreprises de portage salarial pour un salarié porté bénéficiaire) : 30 %
+du prix hors taxes diminué des coûts des matières premières, produits,
+matériaux, sous-traitance, consommations intermédiaires et frais de vente,
+dans la limite de 50 % de la contribution de l'article D. 5212-20, ou de 75
+% quand l'employeur emploie au moins la moitié du taux de l'article L.
+5212-2. Lectures retenues : le prix net des coûts, la part de
+l'employeur dans un groupement d'achats et la proportion de bénéficiaires
+employés sont des entrées ; la déduction est au centime le plus proche.
+Rédactions en vigueur depuis le 1er janvier 2020 ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild521222_2020_01_01
+  -- Travaild521222_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéductionContrats:
+  entrée date_appréciation contenu date
+  # Prix hors taxes des contrats diminué des coûts déduits (part de
+  # l'employeur dans un groupement d'achats).
+  entrée prix_net_des_coûts contenu argent
+  # Contribution calculée selon l'article D. 5212-20.
+  entrée contribution_avant_déductions contenu argent
+  # L'employeur emploie au moins 50 % du taux de l'article L. 5212-2.
+  entrée au_moins_moitié_du_taux contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déduction_avant_limite contenu argent
+  résultat limite contenu argent
+  résultat déduction contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaild521222_2020_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Travaild521222_2021_01_01
+```
+
+### Version du 2020-01-01 au 2021-01-01 | LEGIARTI000038562458
+
+Le montant de la déduction mentionnée à l'article L. 5212-10-1 résultant de la
+conclusion de contrats de fournitures, de sous-traitance ou de prestations de
+services avec des entreprises adaptées, des établissements ou services d'aide
+par le travail ou avec des travailleurs indépendants handicapés est calculé en
+appliquant un taux de 30 % au prix hors taxes des fournitures, travaux ou
+prestations figurant au contrat, duquel sont déduits les coûts des matières
+premières, des produits, des matériaux, de la sous-traitance, des
+consommations intermédiaires et des frais de vente et de commercialisation.
+
+Lorsqu'il emploie moins de 50 % du taux mentionné à l'article L. 5212-2 de
+travailleurs handicapés bénéficiaires de l'obligation d'emploi dans ses
+effectifs, l'employeur peut soustraire du montant de sa contribution la
+déduction mentionnée à l'alinéa précédent dans la limite de 50 % du montant de
+la contribution calculé conformément aux dispositions de l'article D. 5212-20.
+Cette limite est portée à 75 % lorsqu'il emploie au moins 50 % du taux
+mentionné à l'article L. 5212-2 de bénéficiaires de l'obligation d'emploi dans
+ses effectifs.
+
+En cas de contrats conclus par un groupement d'achats, le montant de la
+déduction est réparti entre les différents employeurs membres du groupement
+d'achat à due proportion de leurs dépenses respectives.
+
+### Version à compter du 2021-01-01 | LEGIARTI000042502709
+
+Le montant de la déduction mentionnée à l'article L. 5212-10-1 résultant de la
+conclusion de contrats de fournitures, de sous-traitance ou de prestations de
+services avec des entreprises adaptées, des établissements ou services d'aide
+par le travail, des travailleurs indépendants handicapés ou avec les
+entreprises de portage salarial lorsque le salarié porté est reconnu
+bénéficiaire de l'obligation d'emploi prévue à l'article L. 5212-13 est
+calculé en appliquant un taux de 30 % au prix hors taxes des fournitures,
+travaux ou prestations figurant au contrat, duquel sont déduits les coûts des
+matières premières, des produits, des matériaux, de la sous-traitance, des
+consommations intermédiaires et des frais de vente et de commercialisation.
+
+Lorsqu'il emploie moins de 50 % du taux mentionné à l'article L. 5212-2 de
+travailleurs handicapés bénéficiaires de l'obligation d'emploi dans ses
+effectifs, l'employeur peut soustraire du montant de sa contribution la
+déduction mentionnée à l'alinéa précédent dans la limite de 50 % du montant de
+la contribution calculé conformément aux dispositions de l'article D. 5212-20.
+Cette limite est portée à 75 % lorsqu'il emploie au moins 50 % du taux
+mentionné à l'article L. 5212-2 de bénéficiaires de l'obligation d'emploi dans
+ses effectifs.
+
+En cas de contrats conclus par un groupement d'achats, le montant de la
+déduction est réparti entre les différents employeurs membres du groupement
+d'achat à due proportion de leurs dépenses respectives.
+
+### Règles
+
+```catala
+champ d'application DéductionContrats:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « en appliquant un taux de 30 % au prix hors taxes [...] duquel sont
+  # déduits les coûts »
+  définition déduction_avant_limite égal à
+    si applicable alors prix_net_des_coûts * 30% sinon 0 €
+
+  # « dans la limite de 50 % du montant de la contribution [...] Cette
+  # limite est portée à 75 % lorsqu'il emploie au moins 50 % du taux »
+  définition limite égal à
+    si non applicable alors 0 €
+    sinon si au_moins_moitié_du_taux alors contribution_avant_déductions * 75%
+    sinon contribution_avant_déductions * 50%
+
+  définition déduction égal à Argent.min de déduction_avant_limite, limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéduction:
+  résultat sous_limite contenu DéductionContrats
+  résultat limite_50 contenu DéductionContrats
+  résultat limite_75 contenu DéductionContrats
+  résultat avant contenu DéductionContrats
+
+champ d'application TestDéduction:
+  définition sous_limite égal à résultat de DéductionContrats avec {
+    -- date_appréciation: |2026-12-31| -- prix_net_des_coûts: 10 000 €
+    -- contribution_avant_déductions: 20 000 € -- au_moins_moitié_du_taux: faux }
+  assertion sous_limite.déduction = 3 000 €
+  définition limite_50 égal à résultat de DéductionContrats avec {
+    -- date_appréciation: |2020-01-01| -- prix_net_des_coûts: 50 000 €
+    -- contribution_avant_déductions: 20 000 € -- au_moins_moitié_du_taux: faux }
+  assertion limite_50.déduction = 10 000 €
+  définition limite_75 égal à résultat de DéductionContrats avec {
+    -- date_appréciation: |2021-01-01| -- prix_net_des_coûts: 60 000 €
+    -- contribution_avant_déductions: 20 000 € -- au_moins_moitié_du_taux: vrai }
+  assertion limite_75.déduction = 15 000 €
+  définition avant égal à résultat de DéductionContrats avec {
+    -- date_appréciation: |2019-12-31| -- prix_net_des_coûts: 10 000 €
+    -- contribution_avant_déductions: 20 000 € -- au_moins_moitié_du_taux: faux }
+  assertion non avant.applicable
+  assertion avant.déduction = 0 €
+```

@@ -1,0 +1,104 @@
+> Module Travail_d5212_24
+
+## Code du travail, article D5212-24
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 2 : Modalités de mise en œuvre de l'obligation ; Sous-section 3 : Mise en œuvre par le versement d'une contribution annuelle_
+
+**Déduction au titre des emplois exigeant des conditions d'aptitude
+particulières.** DéductionEmplois donne la déduction de la contribution
+annuelle du dernier alinéa de l'article L. 5212-9 : l'effectif occupant des
+emplois des catégories de l'article D. 5212-25, calculé selon l'article L.
+5212-1, multiplié par 17 fois le salaire horaire minimum de croissance brut.
+Lectures retenues : cet effectif et le salaire horaire minimum (celui du 31
+décembre de l'année, comme à l'article D. 5212-20) sont des entrées ; la
+déduction est au centime le plus proche. Rédaction du 1er janvier 2021 seule
+tenue (avant, l'article fixait un coefficient de minoration de l'ancien
+régime, non écrit) ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild521224_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéductionEmplois:
+  entrée date_appréciation contenu date
+  entrée effectif_emplois_aptitude contenu décimal
+  entrée smic_horaire contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déduction contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Travaild521224_2021_01_01
+```
+
+### Version à compter du 2021-01-01 | LEGIARTI000042502703
+
+Le montant de la déduction du montant de la contribution annuelle mentionnée
+au dernier alinéa de l'article L. 5212-9 est égal au produit de l'effectif,
+défini selon les modalités fixées à l'article L. 5212-1, de l'entreprise
+occupant un ou plusieurs emplois qui relèvent des catégories exigeant des
+conditions d'aptitude particulières mentionnés à l'article D. 5212-25, par 17
+fois le salaire horaire minimum de croissance brut.
+
+### Règles
+
+```catala
+champ d'application DéductionEmplois:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « est égal au produit de l'effectif [...] par 17 fois le salaire horaire
+  # minimum de croissance brut »
+  définition déduction égal à
+    si applicable alors smic_horaire * (effectif_emplois_aptitude * 17,0)
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéduction:
+  résultat deux contenu DéductionEmplois
+  résultat avant contenu DéductionEmplois
+
+champ d'application TestDéduction:
+  définition deux égal à résultat de DéductionEmplois avec {
+    -- date_appréciation: |2026-12-31| -- effectif_emplois_aptitude: 2,5
+    -- smic_horaire: 12,02 € }
+  assertion deux.déduction = 510,85 €
+  définition avant égal à résultat de DéductionEmplois avec {
+    -- date_appréciation: |2020-12-31| -- effectif_emplois_aptitude: 2,5
+    -- smic_horaire: 10,25 € }
+  assertion non avant.applicable
+  assertion avant.déduction = 0 €
+```

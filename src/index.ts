@@ -135,6 +135,19 @@
  *   674, 675, 719, 722 bis, 726, 810, 811, 812, 814 C, 816, 1584, 1595,
  *   1595 bis, 1705, 1712; VAT on a sale or cessation, CGI 286, 287, 4,
  *   257 bis, CIBS L211-107 and L211-108.
+ * - terminationContribution, equityGrantContribution, equityGainContribution,
+ *   healthCoverPortability, healthCoverWaiver, healthCoverDispense,
+ *   transportPassRefund, transportRefundSchedule, sickPayEntitlement,
+ *   sickPay, disabledEmploymentObligation, disabledEmploymentContribution,
+ *   participationRequired, participationReserve, valueSharingRequired,
+ *   constructionEffort, constructionEffortContribution, foreignWorkerTax,
+ *   foreignWorkerTaxFiling, riskExposure, paidLeaveFundMembership,
+ *   apprenticeContractFilingDeadline (paie-obligations.ts): CSS L137-12,
+ *   L137-13, L137-14, L911-8, R242-1-6, D911-2; C. trav. R3261-1, R3261-4,
+ *   R3261-9, L1226-1, D1226-1 to D1226-5, L5212-1, L5212-2, D5212-2,
+ *   D5212-3, D5212-20 to D5212-24, L3322-2, L3324-1, D4163-2, D3141-12,
+ *   D6224-1; loi n° 2023-1107 art. 5; CCH L313-1, L313-4, L313-5; CESEDA
+ *   L436-10, D436-1, D436-2.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -162,6 +175,7 @@ export * from './api/paie-reductions.js'
 export * from './api/paie-cotisations.js'
 export * from './api/paie-avantages.js'
 export * from './api/paie-dsn.js'
+export * from './api/paie-obligations.js'
 export * from './api/impots-locaux.js'
 export * from './api/taxes-diverses.js'
 export * from './api/is-resultat.js'

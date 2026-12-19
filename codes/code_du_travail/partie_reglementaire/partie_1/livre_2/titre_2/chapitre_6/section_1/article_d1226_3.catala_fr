@@ -1,0 +1,116 @@
+> Module Travail_d1226_3
+
+## Code du travail, article D1226-3
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 1 : Absences pour maladie ou accident_
+
+**Point de départ de l'indemnisation : délai de carence de sept jours.**
+Carence donne le nombre de jours d'absence non indemnisés au début de chaque
+arrêt : aucun après un accident du travail ou une maladie professionnelle
+(hors accident de trajet), sept dans tous les autres cas (« le délai
+d'indemnisation court au-delà de sept jours d'absence »). Lecture retenue :
+les jours sont des jours calendaires d'absence. Rédaction du 20 juillet 2008
+seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild12263_2008_07_20
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération OrigineArrêt:
+  -- AccidentDuTravailOuMaladieProfessionnelle
+  -- AccidentDeTrajet
+  -- AutreCause
+
+déclaration champ d'application Carence:
+  entrée date_appréciation contenu date
+  entrée origine contenu OrigineArrêt
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat jours_carence contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-07-20|
+  conséquence égal à Travaild12263_2008_07_20
+```
+
+### Version à compter du 2008-07-20 | LEGIARTI000019225874
+
+Lors de chaque arrêt de travail, les durées d'indemnisation courent à compter
+du premier jour d'absence si celle-ci est consécutive à un accident du travail
+ou à une maladie professionnelle, à l'exclusion des accidents de trajet.
+
+Toutefois, dans tous les autres cas, le délai d'indemnisation court au-delà de
+sept jours d'absence.
+
+### Règles
+
+```catala
+champ d'application Carence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition jours_carence égal à
+    si non applicable alors 0
+    sinon selon origine sous forme
+    # « à compter du premier jour d'absence si celle-ci est consécutive à un
+    # accident du travail ou à une maladie professionnelle, à l'exclusion
+    # des accidents de trajet »
+    -- AccidentDuTravailOuMaladieProfessionnelle: 0
+    # « dans tous les autres cas, le délai d'indemnisation court au-delà de
+    # sept jours d'absence »
+    -- AccidentDeTrajet: 7
+    -- AutreCause: 7
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-07-19| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCarence:
+  résultat at contenu Carence
+  résultat trajet contenu Carence
+  résultat maladie contenu Carence
+  résultat avant contenu Carence
+
+champ d'application TestCarence:
+  définition at égal à résultat de Carence avec {
+    -- date_appréciation: |2026-01-01| -- origine: AccidentDuTravailOuMaladieProfessionnelle }
+  assertion at.jours_carence = 0
+  définition trajet égal à résultat de Carence avec {
+    -- date_appréciation: |2026-01-01| -- origine: AccidentDeTrajet }
+  assertion trajet.jours_carence = 7
+  définition maladie égal à résultat de Carence avec {
+    -- date_appréciation: |2008-07-20| -- origine: AutreCause }
+  assertion maladie.jours_carence = 7
+  définition avant égal à résultat de Carence avec {
+    -- date_appréciation: |2008-07-19| -- origine: AutreCause }
+  assertion non avant.applicable
+```

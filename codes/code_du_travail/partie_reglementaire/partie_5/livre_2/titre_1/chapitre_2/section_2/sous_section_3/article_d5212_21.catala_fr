@@ -1,0 +1,142 @@
+> Module Travail_d5212_21
+
+## Code du travail, article D5212-21
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 2 : Modalités de mise en œuvre de l'obligation ; Sous-section 3 : Mise en œuvre par le versement d'une contribution annuelle_
+
+**Montant majoré à 1 500 fois le SMIC horaire faute d'action pendant plus de
+trois ans.** MontantMajoré dit si le montant par bénéficiaire manquant du 2°
+de l'article D. 5212-20 est porté à 1 500 fois le salaire horaire minimum de
+croissance, quel que soit l'effectif : employeur qui, pendant une période
+supérieure à trois ans, n'a employé aucun bénéficiaire de l'obligation
+d'emploi, n'a conclu aucun contrat de fournitures, de sous-traitance ou de
+services de l'article L. 5212-10-1 (d'un montant, net des coûts déduits,
+supérieur sur quatre ans à 600 fois le SMIC horaire brut, second alinéa) et
+n'a conclu aucun accord de l'article L. 5212-8. Lectures retenues : les trois
+conditions se cumulent (lecture de l'article L. 5212-10, second alinéa) ;
+elles et le montant des contrats sur quatre ans sont des entrées.
+Rédaction du 1er janvier 2020 seule tenue ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild521221_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantMajoré:
+  entrée date_appréciation contenu date
+  # Pendant une période supérieure à trois ans :
+  entrée aucun_bénéficiaire_employé contenu booléen
+  entrée aucun_accord_l5212_8 contenu booléen
+  # Montant des contrats de l'article L. 5212-10-1 sur quatre ans, prix hors
+  # taxes payé diminué des coûts déduits.
+  entrée contrats_quatre_ans contenu argent
+  entrée smic_horaire contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat contrats_suffisants contenu booléen
+  résultat majoré contenu booléen
+  résultat multiple_smic contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaild521221_2020_01_01
+```
+
+### Version à compter du 2020-01-01 | LEGIARTI000038562462
+
+Pour les employeurs n'ayant employé aucun travailleur handicapé bénéficiaire
+de l'obligation d'emploi ou n'ayant pas conclu de contrats de fournitures, de
+sous-traitance ou de services dans les conditions prévues à l'article L.
+5212-10-1 ou n'ayant pas conclu d'accord mentionné à l'article L. 5212-8
+pendant une période supérieure à trois ans, le montant mentionné au 2° de
+l'article D. 5212-20 est fixé à 1 500 fois le salaire horaire minimum de
+croissance, quel que soit le nombre de salariés employés.
+
+Le montant du prix hors taxes payé des contrats de fournitures, de
+sous-traitance ou de services mentionnés à l'article L. 5212-10-1, duquel sont
+déduits les coûts des matières premières, des produits, des matériaux, de la
+sous-traitance, des consommations intermédiaires et des frais de vente et de
+commercialisation, doit être supérieur, sur quatre ans, à 600 fois le salaire
+horaire minimum de croissance brut.
+
+### Règles
+
+```catala
+champ d'application MontantMajoré:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Second alinéa : « doit être supérieur, sur quatre ans, à 600 fois le
+  # salaire horaire minimum de croissance brut ».
+  définition contrats_suffisants égal à
+    contrats_quatre_ans > smic_horaire * 600,0
+
+  définition majoré égal à
+    applicable et aucun_bénéficiaire_employé et aucun_accord_l5212_8
+    et non contrats_suffisants
+
+  # « est fixé à 1 500 fois le salaire horaire minimum de croissance, quel
+  # que soit le nombre de salariés employés »
+  définition multiple_smic égal à si majoré alors 1500,0 sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoré:
+  résultat rien contenu MontantMajoré
+  résultat contrats contenu MontantMajoré
+  résultat contrats_limite contenu MontantMajoré
+  résultat avant contenu MontantMajoré
+
+champ d'application TestMajoré:
+  définition rien égal à résultat de MontantMajoré avec {
+    -- date_appréciation: |2026-12-31| -- aucun_bénéficiaire_employé: vrai
+    -- aucun_accord_l5212_8: vrai -- contrats_quatre_ans: 0 €
+    -- smic_horaire: 12,02 € }
+  assertion rien.majoré
+  assertion rien.multiple_smic = 1500,0
+  définition contrats égal à résultat de MontantMajoré avec {
+    -- date_appréciation: |2026-12-31| -- aucun_bénéficiaire_employé: vrai
+    -- aucun_accord_l5212_8: vrai -- contrats_quatre_ans: 7 212,01 €
+    -- smic_horaire: 12,02 € }
+  assertion non contrats.majoré
+  définition contrats_limite égal à résultat de MontantMajoré avec {
+    -- date_appréciation: |2026-12-31| -- aucun_bénéficiaire_employé: vrai
+    -- aucun_accord_l5212_8: vrai -- contrats_quatre_ans: 7 212 €
+    -- smic_horaire: 12,02 € }
+  assertion contrats_limite.majoré
+  définition avant égal à résultat de MontantMajoré avec {
+    -- date_appréciation: |2019-12-31| -- aucun_bénéficiaire_employé: vrai
+    -- aucun_accord_l5212_8: vrai -- contrats_quatre_ans: 0 €
+    -- smic_horaire: 10,03 € }
+  assertion non avant.majoré
+```

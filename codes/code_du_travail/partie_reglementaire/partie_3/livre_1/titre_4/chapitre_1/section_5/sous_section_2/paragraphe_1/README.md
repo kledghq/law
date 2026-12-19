@@ -2,11 +2,11 @@
 
 [Code du travail](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../../../../README.md) › [Livre Ier : Durée du travail, repos et congés](../../../../../README.md) › [Titre IV : Congés payés et autres congés](../../../../README.md) › [Chapitre Ier : Congés payés](../../../README.md) › [Section 5 : Caisses de congés payés](../../README.md) › [Sous-section 2 : Dispositions particulières aux professions du bâtiment et des travaux publics](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article D3141-12](article_d3141_12.md)
+- [Article D3141-12](article_d3141_12.catala_fr): in Catala, module Travail_d3141_12
 - [Article D3141-13](article_d3141_13.md)
 - [Article D3141-14](article_d3141_14.md)
 - [Article D3141-15](article_d3141_15.md)

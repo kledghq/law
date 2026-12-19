@@ -1,0 +1,355 @@
+> Module Securite_sociale_r242_1_6
+
+## Code de la sécurité sociale, article R242-1-6
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés ; Sous-section 1 : Dispositions générales._
+
+**Dispenses d'adhésion que l'acte instituant la couverture collective peut
+prévoir sans lui ôter son caractère obligatoire.** DispenseAdhésion dit si la
+dispense d'adhésion d'un salarié, à son choix, est l'une de celles
+qu'énonce l'article, l'acte juridique la prévoyant : salarié embauché avant
+la mise en place par décision unilatérale, si l'acte le prévoit (1°) ; et,
+l'acte quel qu'il soit le prévoyant (2°) : contrat à durée déterminée ou de
+mission d'au moins douze mois avec une couverture individuelle justifiée par
+écrit (a) ; contrat à durée déterminée ou de mission de moins de douze mois
+(b) ; temps partiel ou apprenti dont la cotisation atteindrait au moins 10 %
+de la rémunération brute (c) ; bénéficiaire de la complémentaire santé
+solidaire ou, jusqu'au 31 octobre 2019, de l'aide à l'acquisition d'une
+complémentaire santé, tant qu'il en bénéficie (d) ; assurance individuelle à
+la mise en place ou à l'embauche, jusqu'à son échéance (e) ; couverture
+collective conforme à un dispositif fixé par arrêté, justifiée chaque année
+(f).
+
+Lectures retenues : que l'acte prévoie le cas, les justificatifs et la
+situation du salarié sont des entrées ; le seuil de 10 % compare la
+cotisation salariale et la rémunération brute de la même période ;
+l'information préalable du salarié et la demande écrite (avant-dernier
+alinéa) ne sont pas vérifiées ici. Les dispenses de plein droit sont à
+l'article D. 911-2. Rédactions en vigueur depuis le 11 juillet 2014 ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer24216_2014_07_11
+  -- Securitesocialer24216_2019_11_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CasDispense:
+  # 1° : salarié embauché avant la mise en place par décision unilatérale.
+  -- EmbaucheAvantDécisionUnilatérale
+  # 2°, a : contrat à durée déterminée ou de mission d'au moins douze mois.
+  -- ContratCourtDouzeMoisOuPlus
+  # 2°, b : contrat à durée déterminée ou de mission de moins de douze mois.
+  -- ContratCourtMoinsDeDouzeMois
+  # 2°, c : temps partiel ou apprenti.
+  -- TempsPartielOuApprenti
+  # 2°, d : complémentaire santé solidaire.
+  -- ComplémentaireSantéSolidaire
+  # 2°, d, jusqu'au 31 octobre 2019 : aide à l'acquisition d'une
+  # complémentaire santé.
+  -- AideAcquisitionComplémentaire
+  # 2°, e : assurance individuelle de frais de santé.
+  -- AssuranceIndividuelle
+  # 2°, f : autre couverture collective conforme à un arrêté.
+  -- AutreCouvertureCollective
+
+déclaration champ d'application DispenseAdhésion:
+  entrée date_appréciation contenu date
+  entrée cas contenu CasDispense
+  # L'acte qui met en place les garanties prévoit ce cas de dispense.
+  entrée acte_prévoit_le_cas contenu booléen
+  # Les garanties ont été mises en place par décision unilatérale (1°).
+  entrée décision_unilatérale contenu booléen
+  # Durée du contrat à durée déterminée ou de mission, en mois.
+  entrée durée_contrat_mois contenu entier
+  # Le justificatif propre au cas est produit : couverture individuelle
+  # (a), justificatif annuel (f).
+  entrée justificatif_produit contenu booléen
+  # c : cotisation salariale et rémunération brute de la même période.
+  entrée cotisation_salariale contenu argent
+  entrée rémunération_brute contenu argent
+  # d et e : la couverture, l'aide ou le contrat individuel court encore.
+  entrée couverture_en_cours contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dispense_admise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-07-11|
+  conséquence égal à Securitesocialer24216_2014_07_11
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-11-01|
+  conséquence égal à Securitesocialer24216_2019_11_01
+```
+
+### Version du 2014-07-11 au 2019-11-01 | LEGIARTI000029217401
+
+Les garanties mentionnées à l'article R. 242-1-1 sont mises en place à titre
+obligatoire au profit des salariés sous réserve des facultés de dispense
+d'adhésion, au choix du salarié, prévues dans l'acte juridique et énoncées
+ci-dessous :
+
+1° Lorsque les garanties ont été mises en place par une décision unilatérale
+et que le dispositif prévoit que les salariés embauchés avant la mise en place
+des garanties peuvent en être dispensés ;
+
+2° Lorsque les garanties ont été mises en place dans les conditions fixées à
+l'article L. 911-1 et que l'acte qui met en place ces garanties prévoit,
+quelle que soit leur date d'embauche, les cas de dispense :
+
+a) Des salariés et apprentis bénéficiaires d'un contrat à durée déterminée ou
+d'un contrat de mission d'une durée au moins égale à douze mois à condition de
+justifier par écrit en produisant tous documents d'une couverture individuelle
+souscrite par ailleurs pour le même type de garanties ;
+
+b) Des salariés et apprentis bénéficiaires d'un contrat à durée déterminée ou
+d'un contrat de mission d'une durée inférieure à douze mois, même s'ils ne
+bénéficient pas d'une couverture individuelle souscrite par ailleurs ;
+
+c) Des salariés à temps partiel et apprentis dont l'adhésion au système de
+garanties les conduirait à s'acquitter d'une cotisation au moins égale à 10 %
+de leur rémunération brute ;
+
+d) Des salariés bénéficiaires d'une couverture complémentaire en application
+de l'article L. 861-3 ou d'une aide à l'acquisition d'une complémentaire santé
+en application de l'article L. 863-1. La dispense ne peut alors jouer que
+jusqu'à la date à laquelle les salariés cessent de bénéficier de cette
+couverture ou de cette aide ;
+
+e) Des salariés couverts par une assurance individuelle de frais de santé au
+moment de la mise en place des garanties ou de l'embauche si elle est
+postérieure. La dispense ne peut alors jouer que jusqu'à échéance du contrat
+individuel ;
+
+f) Des salariés qui bénéficient par ailleurs, y compris en tant qu'ayants
+droit, d'une couverture collective relevant d'un dispositif de prévoyance
+complémentaire conforme à un de ceux fixés par arrêté du ministre chargé de la
+sécurité sociale, à condition de le justifier chaque année.
+
+Dans tous les cas, l'employeur doit être en mesure de produire la demande de
+dispense des salariés concernés. Cette demande comporte la mention selon
+laquelle le salarié a été préalablement informé par l'employeur des
+conséquences de son choix.
+
+La mise en œuvre des cas de dispense prévus par le présent article s'entend
+sans préjudice de l'application aux salariés concernés qui le souhaitent, des
+dispositions de l'article 11 de la loi n° 89-1009 du 31 décembre 1989 faisant
+obstacle à ce que les salariés employés par l'entreprise lors de la mise en
+place par voie de décision unilatérale de l'employeur d'un système de
+garanties collectif couvrant les risques que ces dispositions mentionnent
+soient contraints de cotiser contre leur gré à ce système.
+
+### Version à compter du 2019-11-01 | LEGIARTI000038701542
+
+Les garanties mentionnées à l'article R. 242-1-1 sont mises en place à titre
+obligatoire au profit des salariés sous réserve des facultés de dispense
+d'adhésion, au choix du salarié, prévues dans l'acte juridique et énoncées
+ci-dessous :
+
+1° Lorsque les garanties ont été mises en place par une décision unilatérale
+et que le dispositif prévoit que les salariés embauchés avant la mise en place
+des garanties peuvent en être dispensés ;
+
+2° Lorsque les garanties ont été mises en place dans les conditions fixées à
+l'article L. 911-1 et que l'acte qui met en place ces garanties prévoit,
+quelle que soit leur date d'embauche, les cas de dispense :
+
+a) Des salariés et apprentis bénéficiaires d'un contrat à durée déterminée ou
+d'un contrat de mission d'une durée au moins égale à douze mois à condition de
+justifier par écrit en produisant tous documents d'une couverture individuelle
+souscrite par ailleurs pour le même type de garanties ;
+
+b) Des salariés et apprentis bénéficiaires d'un contrat à durée déterminée ou
+d'un contrat de mission d'une durée inférieure à douze mois, même s'ils ne
+bénéficient pas d'une couverture individuelle souscrite par ailleurs ;
+
+c) Des salariés à temps partiel et apprentis dont l'adhésion au système de
+garanties les conduirait à s'acquitter d'une cotisation au moins égale à 10 %
+de leur rémunération brute ;
+
+d) Des salariés bénéficiaires d'une couverture complémentaire en application
+de l'article L. 861-3 . La dispense ne peut alors jouer que jusqu'à la date à
+laquelle les salariés cessent de bénéficier de cette couverture ou de cette
+aide ;
+
+e) Des salariés couverts par une assurance individuelle de frais de santé au
+moment de la mise en place des garanties ou de l'embauche si elle est
+postérieure. La dispense ne peut alors jouer que jusqu'à échéance du contrat
+individuel ;
+
+f) Des salariés qui bénéficient par ailleurs, y compris en tant qu'ayants
+droit, d'une couverture collective relevant d'un dispositif de prévoyance
+complémentaire conforme à un de ceux fixés par arrêté du ministre chargé de la
+sécurité sociale, à condition de le justifier chaque année.
+
+Dans tous les cas, l'employeur doit être en mesure de produire la demande de
+dispense des salariés concernés. Cette demande comporte la mention selon
+laquelle le salarié a été préalablement informé par l'employeur des
+conséquences de son choix.
+
+La mise en œuvre des cas de dispense prévus par le présent article s'entend
+sans préjudice de l'application aux salariés concernés qui le souhaitent, des
+dispositions de l'article 11 de la loi n° 89-1009 du 31 décembre 1989 faisant
+obstacle à ce que les salariés employés par l'entreprise lors de la mise en
+place par voie de décision unilatérale de l'employeur d'un système de
+garanties collectif couvrant les risques que ces dispositions mentionnent
+soient contraints de cotiser contre leur gré à ce système.
+
+### Règles
+
+```catala
+champ d'application DispenseAdhésion:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition dispense_admise égal à
+    applicable et acte_prévoit_le_cas et
+    (selon cas sous forme
+     # 1° « Lorsque les garanties ont été mises en place par une décision
+     # unilatérale »
+     -- EmbaucheAvantDécisionUnilatérale: décision_unilatérale
+     # a) « d'une durée au moins égale à douze mois à condition de justifier
+     # par écrit [...] d'une couverture individuelle »
+     -- ContratCourtDouzeMoisOuPlus:
+       durée_contrat_mois >= 12 et justificatif_produit
+     # b) « d'une durée inférieure à douze mois »
+     -- ContratCourtMoinsDeDouzeMois: durée_contrat_mois < 12
+     # c) « une cotisation au moins égale à 10 % de leur rémunération brute »
+     -- TempsPartielOuApprenti:
+       cotisation_salariale >= rémunération_brute * 10%
+     -- ComplémentaireSantéSolidaire: couverture_en_cours
+     # Aide de l'article L. 863-1 retirée le 1er novembre 2019.
+     -- AideAcquisitionComplémentaire:
+       couverture_en_cours
+       et non (texte sous forme Securitesocialer24216_2019_11_01)
+     -- AssuranceIndividuelle: couverture_en_cours
+     # f) « à condition de le justifier chaque année »
+     -- AutreCouvertureCollective: justificatif_produit)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-07-10| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDispense:
+  résultat embauche_due contenu DispenseAdhésion
+  résultat embauche_accord contenu DispenseAdhésion
+  résultat cdd_12 contenu DispenseAdhésion
+  résultat cdd_12_sans contenu DispenseAdhésion
+  résultat cdd_11 contenu DispenseAdhésion
+  résultat partiel_10 contenu DispenseAdhésion
+  résultat partiel_9 contenu DispenseAdhésion
+  résultat acs_2019 contenu DispenseAdhésion
+  résultat acs_2019_11 contenu DispenseAdhésion
+  résultat non_prévu contenu DispenseAdhésion
+  résultat avant contenu DispenseAdhésion
+
+champ d'application TestDispense:
+  définition embauche_due égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: EmbaucheAvantDécisionUnilatérale
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: vrai
+    -- durée_contrat_mois: 0 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion embauche_due.dispense_admise
+  définition embauche_accord égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: EmbaucheAvantDécisionUnilatérale
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 0 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion non embauche_accord.dispense_admise
+  définition cdd_12 égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: ContratCourtDouzeMoisOuPlus
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 12 -- justificatif_produit: vrai
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion cdd_12.dispense_admise
+  définition cdd_12_sans égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: ContratCourtDouzeMoisOuPlus
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 12 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion non cdd_12_sans.dispense_admise
+  définition cdd_11 égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: ContratCourtMoinsDeDouzeMois
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 11 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion cdd_11.dispense_admise
+  définition partiel_10 égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: TempsPartielOuApprenti
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 0 -- justificatif_produit: faux
+    -- cotisation_salariale: 60 € -- rémunération_brute: 600 €
+    -- couverture_en_cours: faux }
+  assertion partiel_10.dispense_admise
+  définition partiel_9 égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: TempsPartielOuApprenti
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 0 -- justificatif_produit: faux
+    -- cotisation_salariale: 59,99 € -- rémunération_brute: 600 €
+    -- couverture_en_cours: faux }
+  assertion non partiel_9.dispense_admise
+  définition acs_2019 égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2019-10-31| -- cas: AideAcquisitionComplémentaire
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 0 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: vrai }
+  assertion acs_2019.dispense_admise
+  définition acs_2019_11 égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2019-11-01| -- cas: AideAcquisitionComplémentaire
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 0 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: vrai }
+  assertion non acs_2019_11.dispense_admise
+  définition non_prévu égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2026-01-01| -- cas: ContratCourtMoinsDeDouzeMois
+    -- acte_prévoit_le_cas: faux -- décision_unilatérale: faux
+    -- durée_contrat_mois: 3 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion non non_prévu.dispense_admise
+  définition avant égal à résultat de DispenseAdhésion avec {
+    -- date_appréciation: |2014-07-10| -- cas: ContratCourtMoinsDeDouzeMois
+    -- acte_prévoit_le_cas: vrai -- décision_unilatérale: faux
+    -- durée_contrat_mois: 3 -- justificatif_produit: faux
+    -- cotisation_salariale: 0 € -- rémunération_brute: 0 €
+    -- couverture_en_cours: faux }
+  assertion non avant.applicable
+  assertion non avant.dispense_admise
+```

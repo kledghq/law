@@ -1,0 +1,191 @@
+> Module Travail_d1226_1
+> Usage de Travail_d1226_3
+> Usage de Travail_d1226_4
+
+## Code du travail, article D1226-1
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 1 : Absences pour maladie ou accident_
+
+**Montant garanti par l'indemnité complémentaire : 90 % puis deux tiers de
+la rémunération.** Indemnité donne, pour un arrêt, les jours indemnisés à
+90 % de la rémunération brute que le salarié aurait perçue s'il avait
+continué à travailler, puis aux deux tiers, et le montant ainsi garanti :
+après la carence de l'article D. 1226-3, sur les durées de l'article D.
+1226-2 restant après les indemnisations des douze mois antérieurs (article
+D. 1226-4). Les allocations de la sécurité sociale et de la prévoyance à
+déduire sont à l'article D. 1226-5.
+
+Lectures retenues : la rémunération journalière que le salarié aurait
+perçue est une entrée, et les jours sont des jours calendaires de l'arrêt ;
+chaque part est au centime le plus proche. Le droit à l'indemnité est à
+l'article L. 1226-1. Rédaction du 1er mai 2008 seule tenue ; avant, aucune
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild12261_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Indemnité:
+  # Premier jour de l'absence.
+  entrée date_appréciation contenu date
+  entrée origine contenu Travail_d1226_3.OrigineArrêt
+  # Jours calendaires de l'arrêt.
+  entrée jours_absence contenu entier
+  entrée années_ancienneté contenu entier
+  entrée jours_déjà_à_90 contenu entier
+  entrée jours_déjà_aux_deux_tiers contenu entier
+  # Rémunération brute journalière que le salarié aurait perçue.
+  entrée rémunération_journalière contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat jours_carence contenu entier
+  résultat jours_à_90 contenu entier
+  résultat jours_aux_deux_tiers contenu entier
+  résultat garantie contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild12261_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018537770
+
+L'indemnité complémentaire prévue à l'article L. 1226-1 est calculée selon les
+modalités suivantes :
+
+1° Pendant les trente premiers jours,90 % de la rémunération brute que le
+salarié aurait perçue s'il avait continué à travailler ;
+
+2° Pendant les trente jours suivants, deux tiers de cette même rémunération.
+
+### Règles
+
+```catala
+champ d'application Indemnité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition jours_carence égal à
+    (résultat de Travail_d1226_3.Carence avec {
+      -- date_appréciation: date_appréciation -- origine: origine }).jours_carence
+
+  définition jours_à_90 égal à
+    soit restant égal à résultat de Travail_d1226_4.DuréesRestantes avec {
+      -- date_appréciation: date_appréciation
+      -- années_ancienneté: années_ancienneté
+      -- jours_déjà_à_90: jours_déjà_à_90
+      -- jours_déjà_aux_deux_tiers: jours_déjà_aux_deux_tiers } dans
+    si non applicable alors 0
+    sinon Entier.min de restant.restant_à_90,
+      (Entier.max de 0, (jours_absence - jours_carence))
+
+  définition jours_aux_deux_tiers égal à
+    soit restant égal à résultat de Travail_d1226_4.DuréesRestantes avec {
+      -- date_appréciation: date_appréciation
+      -- années_ancienneté: années_ancienneté
+      -- jours_déjà_à_90: jours_déjà_à_90
+      -- jours_déjà_aux_deux_tiers: jours_déjà_aux_deux_tiers } dans
+    si non applicable alors 0
+    sinon Entier.min de restant.restant_aux_deux_tiers,
+      (Entier.max de 0, (jours_absence - jours_carence - jours_à_90))
+
+  # 1° « Pendant les trente premiers jours, 90 % de la rémunération brute
+  # que le salarié aurait perçue s'il avait continué à travailler » ; 2°
+  # « Pendant les trente jours suivants, deux tiers de cette même
+  # rémunération ».
+  définition garantie égal à
+    rémunération_journalière * (décimal de jours_à_90) * 90%
+    + rémunération_journalière * (décimal de jours_aux_deux_tiers) * (2,0 / 3,0)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIndemnité:
+  résultat court contenu Indemnité
+  résultat long contenu Indemnité
+  résultat at contenu Indemnité
+  résultat après_cumul contenu Indemnité
+  résultat avant contenu Indemnité
+  résultat grand contenu Indemnité
+
+champ d'application TestIndemnité:
+  # Dix jours d'arrêt maladie : sept de carence, trois à 90 %.
+  définition court égal à résultat de Indemnité avec {
+    -- date_appréciation: |2026-02-02| -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 10 -- années_ancienneté: 2
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 100 € }
+  assertion court.jours_carence = 7
+  assertion court.jours_à_90 = 3
+  assertion court.garantie = 270 €
+  # Cent jours, ancienneté de onze ans : périodes de cinquante jours ; sept
+  # de carence, cinquante à 90 %, quarante-trois aux deux tiers.
+  définition long égal à résultat de Indemnité avec {
+    -- date_appréciation: |2026-02-02| -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 100 -- années_ancienneté: 11
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 100 € }
+  assertion long.jours_à_90 = 50
+  assertion long.jours_aux_deux_tiers = 43
+  assertion long.garantie = 7 366,67 €
+  définition at égal à résultat de Indemnité avec {
+    -- date_appréciation: |2026-02-02|
+    -- origine: Travail_d1226_3.OrigineArrêt.AccidentDuTravailOuMaladieProfessionnelle
+    -- jours_absence: 10 -- années_ancienneté: 2
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 100 € }
+  assertion at.jours_à_90 = 10
+  assertion at.garantie = 900 €
+  définition après_cumul égal à résultat de Indemnité avec {
+    -- date_appréciation: |2026-02-02| -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 30 -- années_ancienneté: 2
+    -- jours_déjà_à_90: 25 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 90 € }
+  assertion après_cumul.jours_à_90 = 5
+  assertion après_cumul.jours_aux_deux_tiers = 18
+  assertion après_cumul.garantie = 1 485 €
+  définition avant égal à résultat de Indemnité avec {
+    -- date_appréciation: |2008-04-30| -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 30 -- années_ancienneté: 2
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 90 € }
+  assertion non avant.applicable
+  assertion avant.garantie = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Indemnité avec {
+    -- date_appréciation: |2026-02-02| -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 37 -- années_ancienneté: 2
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 1 000 000 € }
+  assertion grand.garantie = 27 000 000 €
+```

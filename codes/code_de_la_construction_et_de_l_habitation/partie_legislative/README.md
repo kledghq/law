@@ -2,11 +2,11 @@
 
 [Code de la construction et de l'habitation](../README.md)
 
-1370 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1370 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement](livre_3/README.md): 238 articles
+- [Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement](livre_3/README.md): 238 articles, 3 in Catala
 - [Livre Ier : Dispositions générales.](livre_1/README.md): 277 articles
 - [Livre II : Statut des constructeurs.](livre_2/README.md): 259 articles
 - [Livre IV : Habitations à loyer modéré.](livre_4/README.md): 291 articles

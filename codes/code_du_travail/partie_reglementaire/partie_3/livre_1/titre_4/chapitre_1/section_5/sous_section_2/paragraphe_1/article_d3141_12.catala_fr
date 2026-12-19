@@ -1,0 +1,144 @@
+> Module Travail_d3141_12
+
+## Code du travail, article D3141-12
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 5 : Caisses de congés payés ; Sous-section 2 : Dispositions particulières aux professions du bâtiment et des travaux publics ; Paragraphe 1 : Règles d'affiliation_
+
+**Caisses de congés payés du bâtiment et des travaux publics.** Caisse dit si
+le service des congés de l'entreprise doit être assuré par une caisse de
+congés payés : entreprise exerçant une ou plusieurs activités du champ des
+conventions collectives nationales étendues du bâtiment et des travaux
+publics ; sauf si elle applique, au titre de son activité principale (celle
+où elle emploie le plus de salariés), une autre convention collective
+nationale et qu'un accord de l'article D. 3141-15 a été conclu entre la
+caisse de surcompensation et les organisations d'employeurs de cette
+branche, auquel cas l'entreprise peut assurer elle-même le service des
+congés. Lectures retenues : le champ des conventions, l'activité principale
+et l'accord sont des entrées ; les autres secteurs dotés de caisses
+(articles D. 3141-13 et suivants) ne sont pas écrits. Rédaction du 3 mai
+2009 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild314112_2009_05_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Caisse:
+  entrée date_appréciation contenu date
+  # Une ou plusieurs activités dans le champ des conventions collectives
+  # nationales étendues du bâtiment et des travaux publics.
+  entrée activité_btp contenu booléen
+  # L'activité principale (où l'entreprise emploie le plus de salariés)
+  # relève d'une autre convention collective nationale.
+  entrée activité_principale_autre_convention contenu booléen
+  # Accord conclu selon l'article D. 3141-15 pour cette branche.
+  entrée accord_d3141_15 contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat affiliation_obligatoire contenu booléen
+  résultat service_par_l_entreprise_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-05-03|
+  conséquence égal à Travaild314112_2009_05_03
+```
+
+### Version à compter du 2009-05-03 | LEGIARTI000020572124
+
+Dans les entreprises exerçant une ou plusieurs activités entrant dans le champ
+d'application des conventions collectives nationales étendues du bâtiment et
+des travaux publics, le service des congés est assuré, sur la base de
+celles-ci, par des caisses constituées à cet effet.
+
+Toutefois, lorsque l'entreprise applique, au titre de son activité principale,
+une convention collective nationale autre que celles mentionnées à l'alinéa
+précédent et sous réserve d'un accord conclu, conformément à l'article D.
+3141-15, entre la caisse de surcompensation mentionnée à l'article D. 3141-22
+et l'organisation ou les organisations d'employeurs représentatives de la
+branche professionnelle concernée, le service des congés peut être assuré par
+l'entreprise.
+
+Pour l'application du présent article, l'activité principale s'entend comme
+celle dans laquelle l'entreprise emploie le plus grand nombre de salariés.
+
+### Règles
+
+```catala
+champ d'application Caisse:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Deuxième alinéa : « le service des congés peut être assuré par
+  # l'entreprise ».
+  définition service_par_l_entreprise_possible égal à
+    applicable et activité_btp
+    et activité_principale_autre_convention et accord_d3141_15
+
+  # Premier alinéa : « le service des congés est assuré, sur la base de
+  # celles-ci, par des caisses constituées à cet effet ».
+  définition affiliation_obligatoire égal à
+    applicable et activité_btp et non service_par_l_entreprise_possible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-05-02| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaisse:
+  résultat btp contenu Caisse
+  résultat autre_sans_accord contenu Caisse
+  résultat autre_avec_accord contenu Caisse
+  résultat hors_btp contenu Caisse
+  résultat avant contenu Caisse
+
+champ d'application TestCaisse:
+  définition btp égal à résultat de Caisse avec {
+    -- date_appréciation: |2026-01-01| -- activité_btp: vrai
+    -- activité_principale_autre_convention: faux -- accord_d3141_15: faux }
+  assertion btp.affiliation_obligatoire
+  définition autre_sans_accord égal à résultat de Caisse avec {
+    -- date_appréciation: |2026-01-01| -- activité_btp: vrai
+    -- activité_principale_autre_convention: vrai -- accord_d3141_15: faux }
+  assertion autre_sans_accord.affiliation_obligatoire
+  définition autre_avec_accord égal à résultat de Caisse avec {
+    -- date_appréciation: |2026-01-01| -- activité_btp: vrai
+    -- activité_principale_autre_convention: vrai -- accord_d3141_15: vrai }
+  assertion non autre_avec_accord.affiliation_obligatoire
+  assertion autre_avec_accord.service_par_l_entreprise_possible
+  définition hors_btp égal à résultat de Caisse avec {
+    -- date_appréciation: |2026-01-01| -- activité_btp: faux
+    -- activité_principale_autre_convention: faux -- accord_d3141_15: faux }
+  assertion non hors_btp.affiliation_obligatoire
+  définition avant égal à résultat de Caisse avec {
+    -- date_appréciation: |2009-05-02| -- activité_btp: vrai
+    -- activité_principale_autre_convention: faux -- accord_d3141_15: faux }
+  assertion non avant.applicable
+  assertion non avant.affiliation_obligatoire
+```

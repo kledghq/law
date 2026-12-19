@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../README.md)
 
-1655 articles, 24 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1655 articles, 25 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -14,4 +14,4 @@
 - [Livre 6 : Régimes des travailleurs non-salariés](livre_6/README.md): 136 articles, 9 in Catala
 - [Livre VII : Régimes divers - Dispositions diverses](livre_7/README.md): 261 articles
 - [Livre 8 : Allocations aux personnes âgées - Allocation aux adultes handicapés - Allocation de logement sociale - Aides à l'emploi pour la garde des jeunes enfants - Protection complémentaire en matière de santé](livre_8/README.md): 61 articles
-- [Livre IX : Dispositions relatives à la protection sociale complémentaire des salariés et aux institutions à caractère paritaire](livre_9/README.md): 32 articles
+- [Livre IX : Dispositions relatives à la protection sociale complémentaire des salariés et aux institutions à caractère paritaire](livre_9/README.md): 32 articles, 1 in Catala

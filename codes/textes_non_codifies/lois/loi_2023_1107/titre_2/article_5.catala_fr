@@ -1,0 +1,258 @@
+> Module Loi_2023_1107_5
+
+## LOI n° 2023-1107 du 29 novembre 2023 portant transposition de l'accord national interprofessionnel relatif au partage de la valeur au sein de l'entreprise, article 5
+
+_Titre II : FACILITER LA GÉNÉRALISATION DES DISPOSITIFS DE PARTAGE DE LA VALEUR_
+
+**Partage de la valeur dans les entreprises d'au moins onze salariés
+bénéficiaires trois exercices de suite (expérimentation).** Obligation dit si
+l'entreprise doit, au titre d'un exercice, mettre en place la participation
+ou l'intéressement, abonder un plan d'épargne salariale ou verser la prime de
+partage de la valeur : entreprise d'au moins onze salariés, non tenue à la
+participation (articles L. 3322-1 à L. 3322-5 du code du travail), ayant
+réalisé pendant les trois exercices consécutifs précédents un bénéfice net
+fiscal (1° de l'article L. 3324-1) au moins égal à 1 % du chiffre d'affaires
+(I) ; pour les exercices ouverts après le 31 décembre 2024 (IV), pendant cinq
+ans à compter de la promulgation de la loi, le 29 novembre 2023 ; sauf si un
+des dispositifs s'applique déjà au titre de l'exercice (II) et hors
+entreprises individuelles et sociétés anonymes à participation ouvrière du
+III.
+
+Lectures retenues : la date d'appréciation est le premier jour de l'exercice
+considéré ; « pendant une durée de cinq ans à compter de la promulgation »
+vise les exercices ouverts jusqu'au 28 novembre 2028 inclus ; l'effectif
+(sans méthode dans l'article), la non-obligation de participation, les
+bénéfices nets fiscaux et chiffres d'affaires des trois exercices
+précédents, l'existence d'un dispositif et l'exclusion du III sont des
+entrées ; le rapport de 1 % est apprécié exercice par exercice. Rédaction du
+1er décembre 2023 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi202311075_2023_12_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Obligation:
+  # Premier jour de l'exercice considéré.
+  entrée date_appréciation contenu date
+  entrée effectif contenu décimal
+  # Tenue de mettre en place la participation (articles L. 3322-1 à L.
+  # 3322-5 du code du travail).
+  entrée tenue_à_la_participation contenu booléen
+  # Bénéfices nets fiscaux (1° de l'article L. 3324-1) et chiffres
+  # d'affaires des trois exercices précédents.
+  entrée bénéfices_trois_exercices contenu liste de argent
+  entrée chiffres_affaires_trois_exercices contenu liste de argent
+  # Un dispositif des 1° à 3° du I s'applique au titre de l'exercice (II).
+  entrée dispositif_en_place contenu booléen
+  # Entreprise individuelle ou société anonyme à participation ouvrière du
+  # III.
+  entrée exclue contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat période_expérimentale contenu booléen
+  résultat condition_bénéfice contenu booléen
+  résultat concernée contenu booléen
+  résultat obligation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-12-01|
+  conséquence égal à Loi202311075_2023_12_01
+```
+
+### Version à compter du 2023-12-01 | LEGIARTI000048485538
+
+I. - A titre expérimental et pendant une durée de cinq ans à compter de la
+promulgation de la présente loi, les entreprises d'au moins onze salariés qui
+ont réalisé pendant trois exercices consécutifs un bénéfice net fiscal, au
+sens du 1° de l'article L. 3324-1 du code du travail, au moins égal à 1 % du
+chiffre d'affaires et qui ne sont pas tenues de mettre en place un régime de
+participation en application des articles L. 3322-1 à L. 3322-5 du même code
+doivent, au titre de l'exercice suivant :
+
+1° Soit mettre en place un régime de participation, dans les conditions
+prévues aux articles L. 3322-9 ou L. 3323-6 dudit code ou au I de l'article 4
+de la présente loi, ou un régime d'intéressement, dans les conditions prévues
+aux articles L. 3312-5 ou L. 3312-8 du code du travail ;
+
+2° Soit abonder un plan d'épargne salariale prévu aux articles L. 3332-1, L.
+3333-2, L. 3334-2 ou L. 3334-4 du même code ou aux articles L. 224-13 ou L.
+224-16 du code monétaire et financier, selon les modalités prévues aux
+articles L. 3332-11 et L. 3334-6 du code du travail et à l'article L. 224-20
+du code monétaire et financier ;
+
+3° Soit verser la prime de partage de la valeur prévue à l'article 1er de la
+loi n° 2022-1158 du 16 août 2022 portant mesures d'urgence pour la protection
+du pouvoir d'achat.
+
+II. - Sont réputées satisfaire à l'obligation prévue au I du présent article
+les entreprises dans lesquelles l'un des dispositifs mentionnés aux 1° à 3° du
+même I est mis en œuvre et s'applique au titre de l'exercice considéré.
+
+III. - Ne sont pas soumises à l'obligation prévue au I :
+
+1° Les entreprises individuelles créées sur le fondement de l'article L.
+526-5-1 du code de commerce, dans sa rédaction antérieure à la loi n° 2022-172
+du 14 février 2022 en faveur de l'activité professionnelle indépendante, ou de
+l'article L. 526-22 du code de commerce ;
+
+2° Les entreprises qui relèvent du statut des sociétés anonymes à
+participation ouvrière prévu aux articles L. 225-258 à L. 225-270 du même
+code, qui versent un dividende à leurs salariés au titre de l'exercice écoulé
+et dont le taux d'intérêt sur la somme versée aux porteurs d'actions de
+capital en application du troisième alinéa de l'article L. 225-261 dudit code
+est égal à 0 %.
+
+IV. - L'obligation de mettre en place l'un des dispositifs mentionnés aux 1° à
+3° du I du présent article s'applique aux exercices ouverts après le 31
+décembre 2024. Les trois exercices précédents sont pris en compte pour
+l'appréciation du respect de la condition relative à la réalisation du
+bénéfice net fiscal.
+
+V. - Le Gouvernement remet au Parlement, au plus tard six mois avant le terme
+de l'expérimentation, un rapport d'évaluation de l'expérimentation prévue au
+présent article comprenant une présentation des dispositifs mis en place par
+les entreprises.
+
+Un suivi annuel de l'application du présent article est transmis aux
+organisations syndicales et patronales représentatives au niveau national et
+interprofessionnel.
+
+### Règles
+
+```catala
+champ d'application Obligation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # IV « s'applique aux exercices ouverts après le 31 décembre 2024 » ; I « A
+  # titre expérimental et pendant une durée de cinq ans à compter de la
+  # promulgation de la présente loi » (29 novembre 2023).
+  définition période_expérimentale égal à
+    applicable et date_appréciation > |2024-12-31|
+    et date_appréciation < |2028-11-29|
+
+  # I « pendant trois exercices consécutifs un bénéfice net fiscal [...] au
+  # moins égal à 1 % du chiffre d'affaires »
+  définition condition_bénéfice égal à
+    soit rapports égal à
+      transforme chaque couple parmi
+        (bénéfices_trois_exercices, chiffres_affaires_trois_exercices)
+      en (couple.1 >= couple.2 * 1% et couple.1 > 0 €)
+    dans
+    nombre de bénéfices_trois_exercices = 3
+    et nombre de chiffres_affaires_trois_exercices = 3
+    et (pour tout r parmi rapports on a r)
+
+  # I « les entreprises d'au moins onze salariés [...] qui ne sont pas tenues
+  # de mettre en place un régime de participation » ; III exclusions.
+  définition concernée égal à
+    période_expérimentale et effectif >= 11,0 et non tenue_à_la_participation
+    et condition_bénéfice et non exclue
+
+  # II « Sont réputées satisfaire à l'obligation [...] les entreprises dans
+  # lesquelles l'un des dispositifs [...] est mis en œuvre »
+  définition obligation égal à concernée et non dispositif_en_place
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-11-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestObligation:
+  résultat concernée_2025 contenu Obligation
+  résultat ouvert_fin_2024 contenu Obligation
+  résultat un_exercice_faible contenu Obligation
+  résultat dix_salariés contenu Obligation
+  résultat déjà_intéressement contenu Obligation
+  résultat participation contenu Obligation
+  résultat fin_expérimentation contenu Obligation
+  résultat avant contenu Obligation
+
+champ d'application TestObligation:
+  définition concernée_2025 égal à résultat de Obligation avec {
+    -- date_appréciation: |2025-01-01| -- effectif: 11,0
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion concernée_2025.obligation
+  définition ouvert_fin_2024 égal à résultat de Obligation avec {
+    -- date_appréciation: |2024-12-31| -- effectif: 11,0
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion non ouvert_fin_2024.obligation
+  définition un_exercice_faible égal à résultat de Obligation avec {
+    -- date_appréciation: |2026-01-01| -- effectif: 30,0
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [9 999,99 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion non un_exercice_faible.condition_bénéfice
+  assertion non un_exercice_faible.obligation
+  définition dix_salariés égal à résultat de Obligation avec {
+    -- date_appréciation: |2026-01-01| -- effectif: 10,99
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion non dix_salariés.obligation
+  définition déjà_intéressement égal à résultat de Obligation avec {
+    -- date_appréciation: |2026-01-01| -- effectif: 30,0
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: vrai -- exclue: faux }
+  assertion déjà_intéressement.concernée
+  assertion non déjà_intéressement.obligation
+  définition participation égal à résultat de Obligation avec {
+    -- date_appréciation: |2026-01-01| -- effectif: 60,0
+    -- tenue_à_la_participation: vrai
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion non participation.obligation
+  définition fin_expérimentation égal à résultat de Obligation avec {
+    -- date_appréciation: |2028-11-29| -- effectif: 30,0
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion non fin_expérimentation.obligation
+  définition avant égal à résultat de Obligation avec {
+    -- date_appréciation: |2023-11-30| -- effectif: 30,0
+    -- tenue_à_la_participation: faux
+    -- bénéfices_trois_exercices: [10 000 €; 20 000 €; 30 000 €]
+    -- chiffres_affaires_trois_exercices: [1 000 000 €; 1 000 000 €; 1 000 000 €]
+    -- dispositif_en_place: faux -- exclue: faux }
+  assertion non avant.applicable
+```
