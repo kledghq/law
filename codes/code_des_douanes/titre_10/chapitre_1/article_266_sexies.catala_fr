@@ -1,0 +1,2455 @@
+> Module Douanes_266_sexies
+
+## Code des douanes, article 266 sexies
+
+_Titre X : Taxes diverses perçues par la douane ; Chapitre Ier : Taxes intérieures._
+
+**Taxe générale sur les activités polluantes : redevables.** Le champ
+Redevable dit si une personne doit la taxe pour une composante (I) :
+réception de déchets dans une installation autorisée de stockage ou de
+traitement thermique (1, a), transfert de déchets vers un autre État (1, b),
+réception de déchets radioactifs métalliques (1, c, rédaction du 1er mars
+2025), émissions dans l'atmosphère d'une installation classée au-delà des
+seuils fixés par décret (2), lubrifiants (4, jusqu'à la rédaction du 31
+décembre 2020), lessives et produits assouplissants (5), matériaux
+d'extraction (6). Les déchets sortent de la taxe le 1er mars 2026 (taxes du
+code des impositions sur les biens et services) ; l'article passe au code
+général des impôts (article 299) le 31 mars 2026. Rédactions tenues du 1er
+janvier 2018 au 31 mars 2026 ; avant et après, AucunTexte.
+
+Lectures retenues. Les seuils d'assujettissement des émissions sont fixés
+par décret en Conseil d'État, que les données locales ne tiennent pas :
+l'appelant dit si l'installation les dépasse. Une installation exclusivement
+utilisée pour les déchets que l'exploitant produit n'est pas taxée (1 de la
+rédaction de 2018, II, 1 quaterdecies ensuite). Reste à l'appréciation : les
+autres exemptions du II (valorisation matière, amiante, catastrophe
+naturelle, co-incinération, combustibles solides de récupération, résidus,
+recyclage, export...).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Douanes266sexies_2018_01_01
+  -- Douanes266sexies_2019_01_01
+  -- Douanes266sexies_2019_03_06
+  -- Douanes266sexies_2020_01_01
+  -- Douanes266sexies_2020_12_31
+  -- Douanes266sexies_2022_01_01
+  -- Douanes266sexies_2023_01_01
+  -- Douanes266sexies_2023_12_31
+  -- Douanes266sexies_2025_02_16
+  -- Douanes266sexies_2025_03_01
+  -- Douanes266sexies_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Composante:
+  -- RéceptionDéchets
+  -- TransfertDéchets
+  -- DéchetsRadioactifsMétalliques
+  -- Émissions
+  -- Lubrifiants
+  -- Lessives
+  -- MatériauxExtraction
+
+déclaration champ d'application Redevable:
+  # Jour du fait générateur.
+  entrée date_appréciation contenu date
+  entrée composante contenu Composante
+  # La personne exerce l'activité de la composante (exploite l'installation
+  # autorisée, transfère, livre ou utilise pour la première fois...).
+  entrée activité contenu booléen
+  # Émissions : l'installation dépasse les seuils du décret en Conseil d'État.
+  entrée au_delà_des_seuils contenu booléen
+  # Déchets : installation exclusivement utilisée pour les déchets que
+  # l'exploitant produit.
+  entrée déchets_propres contenu booléen
+  interne texte contenu Texte
+  # La rédaction applicable prévoit la composante.
+  résultat composante_prévue contenu booléen
+  résultat redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Douanes266sexies_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Douanes266sexies_2019_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-03-06|
+  conséquence égal à Douanes266sexies_2019_03_06
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Douanes266sexies_2020_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Douanes266sexies_2020_12_31
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Douanes266sexies_2022_01_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Douanes266sexies_2023_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Douanes266sexies_2023_12_31
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Douanes266sexies_2025_02_16
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Douanes266sexies_2025_03_01
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Douanes266sexies_2026_03_01
+
+  exception version_11
+  définition texte sous condition date_appréciation >= |2026-03-31|
+  conséquence égal à AucunTexte
+```
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition composante_prévue égal à
+    si texte sous forme AucunTexte alors faux
+    sinon selon composante sous forme
+    # 1 : déchets, abrogé par la rédaction du 1er mars 2026.
+    -- RéceptionDéchets: non (texte sous forme Douanes266sexies_2026_03_01)
+    -- TransfertDéchets: non (texte sous forme Douanes266sexies_2026_03_01)
+    # 1, c : rédaction du 1er mars 2025.
+    -- DéchetsRadioactifsMétalliques: texte sous forme Douanes266sexies_2025_03_01
+    # 4 : lubrifiants, « (Abrogé) » depuis la rédaction du 31 décembre 2020.
+    -- Lubrifiants:
+      texte sous forme Douanes266sexies_2018_01_01
+      ou texte sous forme Douanes266sexies_2019_01_01
+      ou texte sous forme Douanes266sexies_2019_03_06
+      ou texte sous forme Douanes266sexies_2020_01_01
+    -- n'importe quel: vrai
+
+  définition redevable égal à
+    composante_prévue et activité
+    et (selon composante sous forme
+        # 2 : « dépassent certains seuils fixés par décret en Conseil d'Etat ».
+        -- Émissions: au_delà_des_seuils
+        # « non exclusivement utilisée pour les déchets que l'exploitant
+        # produit » (2018) ; II, 1 quaterdecies ensuite.
+        -- RéceptionDéchets: non déchets_propres
+        -- DéchetsRadioactifsMétalliques: non déchets_propres
+        -- n'importe quel: vrai)
+```
+
+### Version du 2018-01-01 au 2019-01-01 | LEGIARTI000036426724
+
+I. - Il est institué une taxe générale sur les activités polluantes qui est
+due par les personnes physiques ou morales suivantes :
+
+1. Tout exploitant d'une installation soumise à autorisation, en application
+du titre Ier du livre V du code de l'environnement, au titre d'une rubrique de
+la nomenclature des installations classées relative :
+
+a) Au stockage ou au traitement thermique de déchets non dangereux ;
+
+b) Ou au stockage ou au traitement thermique de déchets dangereux,
+
+et non exclusivement utilisée pour les déchets que l'exploitant produit, ou
+toute personne qui transfère ou fait transférer des déchets vers un autre Etat
+en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois sur le marché intérieur ou utilise pour la première fois
+des lubrifiants susceptibles de produire des huiles usagées ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes, autres que celles mentionnées au
+a, produisant des huiles usagées dont le rejet dans le milieu naturel est
+interdit ;
+
+c) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes à usage perdu, autres que celles
+mentionnées aux a et b, correspondant aux catégories suivantes (Europalub/
+CPL) : huiles pour moteur deux-temps (1C/ D. dt), graisses utilisées en
+système ouvert (3A1/ J1 et 3A2/ J2), huiles pour scies à chaînes (6B/ B2),
+huiles de démoulage/ décoffrage (6C/ K. 4a) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois sur le marché intérieur ou utilise pour la première fois des
+préparations pour lessives, y compris des préparations auxiliaires de lavage,
+ou des produits adoucissants ou assouplissants pour le linge relevant
+respectivement des rubriques 34022090,34029090 et 38091010 à 38099100 du tarif
+douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois sur le marché intérieur des matériaux d'extraction de
+toutes origines se présentant naturellement sous la forme de grains ou obtenus
+à partir de roches concassées ou fractionnées, dont la plus grande dimension
+est inférieure ou égale à 125 millimètres et dont les caractéristiques et
+usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+pour la première fois des matériaux mentionnés au a ;
+
+7. Alinéa abrogé ;
+
+8. (Abrogé) ;
+
+9. Alinéa abrogé ;
+
+10. (Abrogé)
+
+II. - La taxe ne s'applique pas :
+
+1. Aux installations de traitement thermique de déchets dangereux
+exclusivement affectées à la valorisation comme matière par incorporation des
+déchets dans un processus de production ou tout autre procédé aboutissant à la
+vente de matériaux ;
+
+1 bis. Aux transferts de déchets vers un autre Etat lorsqu'ils sont destinés à
+y faire l'objet d'une valorisation comme matière ;
+
+1 ter. Aux installations de stockage des déchets autorisées, au titre du titre
+Ier du livre V du code de l'environnement, à recevoir des déchets d'amiante
+liés à des matériaux de construction inertes ayant conservé leur intégrité
+(amiante-ciment) relevant du code 17 06 05 de la liste des déchets, pour la
+quantité de déchets d'amiante-ciment reçus ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets non dangereux générés par une
+catastrophe naturelle, dont l'état est constaté par arrêté, entre la date de
+début de sinistre et jusqu'à deux cent quarante jours après la fin du
+sinistre. Les quantités non taxables font l'objet d'une comptabilité matière
+séparée ;
+
+1 sexies. Aux installations de co-incinération de déchets non dangereux pour
+les déchets non dangereux qu'elles réceptionnent ;
+
+1 septies. Aux installations de production de chaleur ou d'électricité à
+partir de déchets non dangereux préparés sous forme de combustibles solides de
+récupération, mentionnées au 9° du I de l'article L. 541-1 du code de
+l'environnement ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux lubrifiants, aux préparations pour lessives, y compris les préparations
+auxiliaires de lavage, aux produits adoucissants ou assouplissants pour le
+linge, aux matériaux d'extraction, mentionnés respectivement au a du 4 et aux
+5, et 6 du I du présent article lorsque la première livraison après
+fabrication nationale consiste en une expédition directe à destination d'un
+Etat membre de la Communauté européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III. - Sont exonérées de la taxe mentionnée au I :
+
+1. Les réceptions de matériaux ou déchets inertes. Sont considérés comme
+déchets inertes les déchets qui ne se décomposent pas, ne brûlent pas et ne
+produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine.
+
+2. Les quantités de déchets de produits mentionnés au second alinéa du 3 de
+l'article 265, utilisées comme combustible dans les phases de démarrage ou de
+maintien de la température d'une installation de traitement thermique de
+déchets dangereux, lorsque cette utilisation est mentionnée dans l'arrêté
+préfectoral d'autorisation de l'installation.
+
+### Version du 2019-01-01 au 2019-03-06 | LEGIARTI000037986355
+
+I. - Il est institué une taxe générale sur les activités polluantes qui est
+due par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois sur le marché intérieur ou utilise pour la première fois
+des lubrifiants susceptibles de produire des huiles usagées ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes, autres que celles mentionnées au
+a, produisant des huiles usagées dont le rejet dans le milieu naturel est
+interdit ;
+
+c) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes à usage perdu, autres que celles
+mentionnées aux a et b, correspondant aux catégories suivantes (Europalub/
+CPL) : huiles pour moteur deux-temps (1C/ D. dt), graisses utilisées en
+système ouvert (3A1/ J1 et 3A2/ J2), huiles pour scies à chaînes (6B/ B2),
+huiles de démoulage/ décoffrage (6C/ K. 4a) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois sur le marché intérieur ou utilise pour la première fois des
+préparations pour lessives, y compris des préparations auxiliaires de lavage,
+ou des produits adoucissants ou assouplissants pour le linge relevant
+respectivement des rubriques 34022090,34029090 et 38091010 à 38099100 du tarif
+douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois sur le marché intérieur des matériaux d'extraction de
+toutes origines se présentant naturellement sous la forme de grains ou obtenus
+à partir de roches concassées ou fractionnées, dont la plus grande dimension
+est inférieure ou égale à 125 millimètres et dont les caractéristiques et
+usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+pour la première fois des matériaux mentionnés au a ;
+
+7. Alinéa abrogé ;
+
+8. (Abrogé) ;
+
+9. Alinéa abrogé ;
+
+10. (Abrogé)
+
+II. - La taxe ne s'applique pas :
+
+1. Aux installations de traitement thermique de déchets dangereux
+exclusivement affectées à la valorisation comme matière par incorporation des
+déchets dans un processus de production ou tout autre procédé aboutissant à la
+vente de matériaux ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets non dangereux générés par une
+catastrophe naturelle, dont l'état est constaté par arrêté, entre la date de
+début de sinistre et jusqu'à deux cent quarante jours après la fin du
+sinistre. Les quantités non taxables font l'objet d'une comptabilité matière
+séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets non dangereux préparés, dans une installation
+autorisée prévue à cet effet, sous forme de combustibles solides de
+récupération, associés ou non à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de l'une
+des taxes intérieures de consommation prévues respectivement aux articles
+265,266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance d'une installation de
+stockage où ces déchets ont été préalablement réceptionnés et qui :
+
+a) Soit n'est plus exploitée depuis le 1er janvier 1999 ;
+
+b) Soit a fait l'objet d'une autorisation pour le stockage de déchets, mais
+n'est plus exploitée à la date de transfert des déchets ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux lubrifiants, aux préparations pour lessives, y compris les préparations
+auxiliaires de lavage, aux produits adoucissants ou assouplissants pour le
+linge, aux matériaux d'extraction, mentionnés respectivement au a du 4 et aux
+5, et 6 du I du présent article lorsque la première livraison après
+fabrication nationale consiste en une expédition directe à destination d'un
+Etat membre de la Communauté européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III. - (Abrogé).
+
+IV. - Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets et aux traitements associés, à l'origine géographique
+des déchets, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2019-03-06 au 2020-01-01 | LEGIARTI000038211055
+
+I.-Il est institué une taxe générale sur les activités polluantes qui est due
+par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois sur le marché intérieur ou utilise pour la première fois
+des lubrifiants susceptibles de produire des huiles usagées ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes, autres que celles mentionnées au
+a, produisant des huiles usagées dont le rejet dans le milieu naturel est
+interdit ;
+
+c) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes à usage perdu, autres que celles
+mentionnées aux a et b, correspondant aux catégories suivantes (Europalub/
+CPL) : huiles pour moteur deux-temps (1C/ D. dt), graisses utilisées en
+système ouvert (3A1/ J1 et 3A2/ J2), huiles pour scies à chaînes (6B/ B2),
+huiles de démoulage/ décoffrage (6C/ K. 4a) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois sur le marché intérieur ou utilise pour la première fois des
+préparations pour lessives, y compris des préparations auxiliaires de lavage,
+ou des produits adoucissants ou assouplissants pour le linge relevant
+respectivement des rubriques 34022090,34029090 et 38091010 à 38099100 du tarif
+douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois sur le marché intérieur des matériaux d'extraction de
+toutes origines se présentant naturellement sous la forme de grains ou obtenus
+à partir de roches concassées ou fractionnées, dont la plus grande dimension
+est inférieure ou égale à 125 millimètres et dont les caractéristiques et
+usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+pour la première fois des matériaux mentionnés au a ;
+
+7. Alinéa abrogé ;
+
+8. (Abrogé) ;
+
+9. Alinéa abrogé ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. Aux installations de traitement thermique de déchets dangereux
+exclusivement affectées à la valorisation comme matière par incorporation des
+déchets dans un processus de production ou tout autre procédé aboutissant à la
+vente de matériaux ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets non dangereux générés par une
+catastrophe naturelle, dont l'état est constaté par arrêté, entre la date de
+début de sinistre et jusqu'à deux cent quarante jours après la fin du
+sinistre. Les quantités non taxables font l'objet d'une comptabilité matière
+séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets non dangereux préparés, dans une installation
+autorisée prévue à cet effet, sous forme de combustibles solides de
+récupération, associés ou non à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265, 266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance d'une installation de
+stockage où ces déchets ont été préalablement réceptionnés et qui :
+
+a) Soit n'est plus exploitée depuis le 1er janvier 1999 ;
+
+b) Soit a fait l'objet d'une autorisation pour le stockage de déchets, mais
+n'est plus exploitée à la date de transfert des déchets ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux lubrifiants, aux préparations pour lessives, y compris les préparations
+auxiliaires de lavage, aux produits adoucissants ou assouplissants pour le
+linge, aux matériaux d'extraction, mentionnés respectivement au a du 4 et aux
+5, et 6 du I du présent article lorsque la première livraison après
+fabrication nationale consiste en une expédition directe à destination d'un
+Etat membre de la Communauté européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III.-(Abrogé).
+
+IV.-Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets et aux traitements associés, à l'origine géographique
+des déchets, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2020-01-01 au 2020-12-31 | LEGIARTI000041469025
+
+I.-Il est institué une taxe générale sur les activités polluantes qui est due
+par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton, ou y utilise
+pour la première fois des lubrifiants susceptibles de produire des huiles
+usagées ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes, autres que celles mentionnées au
+a, produisant des huiles usagées dont le rejet dans le milieu naturel est
+interdit ;
+
+c) Toute personne qui, pour les besoins de son activité économique, utilise
+des huiles et des préparations lubrifiantes à usage perdu, autres que celles
+mentionnées aux a et b, correspondant aux catégories suivantes (Europalub/
+CPL) : huiles pour moteur deux-temps (1C/ D. dt), graisses utilisées en
+système ouvert (3A1/ J1 et 3A2/ J2), huiles pour scies à chaînes (6B/ B2),
+huiles de démoulage/ décoffrage (6C/ K. 4a) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. Alinéa abrogé ;
+
+8. (Abrogé) ;
+
+9. Alinéa abrogé ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets préparés, dans une installation autorisée prévue à
+cet effet, sous forme de combustibles solides de récupération, associés ou non
+à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265,266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance d'une installation de
+stockage où ces déchets ont été préalablement réceptionnés et qui :
+
+a) Soit n'est plus exploitée depuis le 1er janvier 1999 ;
+
+b) Soit a fait l'objet d'une autorisation pour le stockage de déchets, mais
+n'est plus exploitée à la date de transfert des déchets ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux lubrifiants, aux préparations pour lessives, y compris les préparations
+auxiliaires de lavage, aux produits adoucissants ou assouplissants pour le
+linge, aux matériaux d'extraction, mentionnés respectivement au a du 4 et aux
+5, et 6 du I du présent article lorsque la première livraison après
+fabrication nationale consiste en une expédition directe à destination d'un
+Etat membre de la Communauté européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III.-(Abrogé).
+
+IV.-Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets et aux traitements associés, à l'origine géographique
+des déchets, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2020-12-31 au 2022-01-01 | LEGIARTI000042910917
+
+I.-Il est institué une taxe générale sur les activités polluantes qui est due
+par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé)
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. Alinéa abrogé ;
+
+8. (Abrogé) ;
+
+9. Alinéa abrogé ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets préparés, dans une installation autorisée prévue à
+cet effet, sous forme de combustibles solides de récupération, associés ou non
+à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265,266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance d'une installation de
+stockage où ces déchets ont été préalablement réceptionnés et qui :
+
+a) Soit n'est plus exploitée depuis le 1er janvier 1999 ;
+
+b) Soit a fait l'objet d'une autorisation pour le stockage de déchets, mais
+n'est plus exploitée à la date de transfert des déchets ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III.-(Abrogé).
+
+IV.-Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets et aux traitements associés, à l'origine géographique
+des déchets, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000041599261
+
+I. - Il est institué une taxe générale sur les activités polluantes qui est
+due par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. (Abrogé) ;
+
+8. (Abrogé) ;
+
+9. (Abrogé) ;
+
+10. (Abrogé)
+
+II. - La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets préparés, dans une installation autorisée prévue à
+cet effet, sous forme de combustibles solides de récupération, associés ou non
+à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265,266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance d'une installation de
+stockage où ces déchets ont été préalablement réceptionnés et qui :
+
+a) Soit n'est plus exploitée depuis le 1er janvier 1999 ;
+
+b) Soit a fait l'objet d'une autorisation pour le stockage de déchets, mais
+n'est plus exploitée à la date de transfert des déchets ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III. - (Abrogé).
+
+IV. - Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets et aux traitements associés, à l'origine géographique
+des déchets, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2023-01-01 au 2023-12-31 | LEGIARTI000046869416
+
+I. - Il est institué une taxe générale sur les activités polluantes qui est
+due par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. (Abrogé) ;
+
+8. (Abrogé) ;
+
+9. (Abrogé) ;
+
+10. (Abrogé)
+
+II. - La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets préparés, dans une installation autorisée prévue à
+cet effet, sous forme de combustibles solides de récupération, associés ou non
+à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265,266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance d'une installation de
+stockage où ces déchets ont été préalablement réceptionnés et qui :
+
+a) Soit n'est plus exploitée depuis le 1er janvier 1999 ;
+
+b) Soit a fait l'objet d'une autorisation pour le stockage de déchets, mais
+n'est plus exploitée à la date de transfert des déchets ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+1 septdecies. A la réception, dans une installation de stockage, de déchets
+dangereux de résidus issus du traitement de déchets, lorsque les conditions
+suivantes sont cumulativement remplies :
+
+a) L'installation de stockage des résidus et celle de traitement des déchets
+dont ils sont issus sont situées sur une même emprise foncière ;
+
+b) Les déchets traités relèvent des catégories suivantes listées à l'annexe de
+la décision 2000/532/ CE de la Commission du 3 mai 2000 remplaçant la décision
+94/3/ CE établissant une liste de déchets en application de l'article 1er,
+point a, de la directive 75/442/ CEE du Conseil relative aux déchets et la
+décision 94/904/ CE du Conseil établissant une liste de déchets dangereux en
+application de l'article 1er, paragraphe 4, de la directive 91/689/ CEE du
+Conseil relative aux déchets dangereux :
+
+-les boues de forage et les autres déchets de forage, à l'exception de ceux
+réalisés à l'eau douce ;
+
+-les terres, y compris les déblais provenant de sites contaminés, les cailloux
+et les boues de dragage ;
+
+-les déchets de dessablage provenant d'installations de traitement des eaux
+usées ;
+
+-les minéraux, par exemple le sable ou les cailloux, constituant des déchets
+provenant du traitement mécanique des déchets, par exemple du tri, du broyage,
+du compactage ou de la granulation ;
+
+-les boues provenant de la décontamination des sols ;
+
+-les terres et les pierres constituant des déchets des jardins et des parcs ;
+
+c) L'installation de traitement des déchets répond aux caractéristiques
+suivantes :
+
+-ses émissions de substance dans l'atmosphère sont inférieures aux seuils
+prévus au 2 du I du présent article ;
+
+-à l'issue de l'opération de traitement, le quotient entre, au numérateur, la
+masse de l'ensemble des produits ayant fait l'objet au cours de l'année civile
+d'une valorisation matière au sens de l'article L. 541-1-1 du code de
+l'environnement et, au dénominateur, la masse de l'ensemble des déchets
+réceptionnés par l'installation de traitement durant la même période, telles
+que constatées par l'inspection des installations classées compétente, est au
+moins égal à 70 % ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III. - (Abrogé).
+
+IV. - Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets et aux traitements associés, à l'origine géographique
+des déchets, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2023-12-31 au 2025-02-16 | LEGIARTI000048847421
+
+I.-Il est institué une taxe générale sur les activités polluantes qui est due
+par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+c) Toute personne réceptionnant des déchets radioactifs métalliques et
+exploitant une installation de stockage de ces déchets soumise à autorisation
+en application du titre Ier du livre V du code de l'environnement.
+
+Pour l'application du présent article et des articles 266 septies à 266
+undecies du présent code :
+
+-les déchets s'entendent des déchets définis au deuxième alinéa de l'article
+L. 541-1-1 du code de l'environnement, à l'exception des déchets radioactifs
+métalliques ;
+
+-les déchets radioactifs métalliques s'entendent des déchets définis au
+cinquième alinéa de l'article L. 542-1-1 du même code qui sont de nature
+métallique et qui sont susceptibles de contenir des substances radioactives
+autres que celles d'origine naturelle ou des substances radioactives d'origine
+naturelle dont l'activité en radionucléides naturels des chaînes de l'uranium
+et du thorium est supérieure à 20 becquerels par gramme ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. (Abrogé) ;
+
+8. (Abrogé) ;
+
+9. (Abrogé) ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ou
+d'électricité, de déchets préparés, dans une installation autorisée prévue à
+cet effet, sous forme de combustibles solides de récupération, associés ou non
+à un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265, 266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance :
+
+a) D'une installation de stockage qui n'est plus exploitée depuis le 1er
+janvier 1999 et qui ne relève pas du c du présent 1 quindecies ;
+
+b) D'une installation de stockage autorisée où les déchets transférés ont été
+préalablement réceptionnés, dont l'exploitation a cessé entre le 1er janvier
+1999 et la date de ce transfert et qui ne relève pas du même c ;
+
+c) D'un dépôt de déchets situé à moins de 100 mètres du trait de côte dans une
+zone soumise à érosion ou dans une zone de submersion marine potentielle. Un
+arrêté du ministre chargé de l'environnement constate les dépôts qui satisfont
+ces conditions ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+1 septdecies. A la réception, dans une installation de stockage de déchets
+dangereux, de résidus issus du traitement de déchets, lorsque les conditions
+suivantes sont cumulativement remplies :
+
+a) L'installation de stockage des résidus et celle de traitement des déchets
+dont ils sont issus sont situées sur une même emprise foncière ;
+
+b) Les déchets traités relèvent des catégories suivantes listées à l'annexe de
+la décision 2000/532/ CE de la Commission du 3 mai 2000 remplaçant la décision
+94/3/ CE établissant une liste de déchets en application de l'article 1er,
+point a, de la directive 75/442/ CEE du Conseil relative aux déchets et la
+décision 94/904/ CE du Conseil établissant une liste de déchets dangereux en
+application de l'article 1er, paragraphe 4, de la directive 91/689/ CEE du
+Conseil relative aux déchets dangereux :
+
+-les boues de forage et les autres déchets de forage, à l'exception de ceux
+réalisés à l'eau douce ;
+
+-les terres, y compris les déblais provenant de sites contaminés, les cailloux
+et les boues de dragage ;
+
+-les déchets de dessablage provenant d'installations de traitement des eaux
+usées ;
+
+-les minéraux, par exemple le sable ou les cailloux, constituant des déchets
+provenant du traitement mécanique des déchets, par exemple du tri, du broyage,
+du compactage ou de la granulation ;
+
+-les boues provenant de la décontamination des sols ;
+
+-les terres et les pierres constituant des déchets des jardins et des parcs ;
+
+c) L'installation de traitement des déchets répond aux caractéristiques
+suivantes :
+
+-ses émissions de substance dans l'atmosphère sont inférieures aux seuils
+prévus au 2 du I du présent article ;
+
+-à l'issue de l'opération de traitement, le quotient entre, au numérateur, la
+masse de l'ensemble des produits ayant fait l'objet au cours de l'année civile
+d'une valorisation matière au sens de l'article L. 541-1-1 du code de
+l'environnement et, au dénominateur, la masse de l'ensemble des déchets
+réceptionnés par l'installation de traitement durant la même période, telles
+que constatées par l'inspection des installations classées compétente, est au
+moins égal à 70 % ;
+
+1 octodecies. A la réception, dans une installation de stockage autorisée en
+application du titre Ier du livre V du code de l'environnement, de déchets
+radioactifs métalliques issus d'une valorisation de matière radioactive au
+sens du troisième alinéa de l'article L. 542-1-1 du même code ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III.-(Abrogé).
+
+IV.-Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets ou déchets radioactifs métalliques et aux traitements
+associés, à l'origine géographique des déchets ou déchets radioactifs
+métalliques, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2025-02-16 au 2025-03-01 | LEGIARTI000051217856
+
+I.-Il est institué une taxe générale sur les activités polluantes qui est due
+par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+c) Toute personne réceptionnant des déchets radioactifs métalliques et
+exploitant une installation de stockage de ces déchets soumise à autorisation
+en application du titre Ier du livre V du code de l'environnement.
+
+Pour l'application du présent article et des articles 266 septies à 266
+undecies du présent code :
+
+-les déchets s'entendent des déchets définis au deuxième alinéa de l'article
+L. 541-1-1 du code de l'environnement, à l'exception des déchets radioactifs
+métalliques ;
+
+-les déchets radioactifs métalliques s'entendent des déchets définis au
+cinquième alinéa de l'article L. 542-1-1 du même code qui sont de nature
+métallique et qui sont susceptibles de contenir des substances radioactives
+autres que celles d'origine naturelle ou des substances radioactives d'origine
+naturelle dont l'activité en radionucléides naturels des chaînes de l'uranium
+et du thorium est supérieure à 20 becquerels par gramme ;
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. (Abrogé) ;
+
+8. (Abrogé) ;
+
+9. (Abrogé) ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ,
+d'électricité ou de gaz bas-carbone au sens de l'article L. 447-1 du code de
+l'énergie, de déchets préparés, dans une installation autorisée prévue à cet
+effet, sous forme de combustibles solides de récupération, associés ou non à
+un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265, 266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance :
+
+a) D'une installation de stockage qui n'est plus exploitée depuis le 1er
+janvier 1999 et qui ne relève pas du c du présent 1 quindecies ;
+
+b) D'une installation de stockage autorisée où les déchets transférés ont été
+préalablement réceptionnés, dont l'exploitation a cessé entre le 1er janvier
+1999 et la date de ce transfert et qui ne relève pas du même c ;
+
+c) D'un dépôt de déchets situé à moins de 100 mètres du trait de côte dans une
+zone soumise à érosion ou dans une zone de submersion marine potentielle. Un
+arrêté du ministre chargé de l'environnement constate les dépôts qui satisfont
+ces conditions ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+1 septdecies. A la réception, dans une installation de stockage de déchets
+dangereux, de résidus issus du traitement de déchets, lorsque les conditions
+suivantes sont cumulativement remplies :
+
+a) L'installation de stockage des résidus et celle de traitement des déchets
+dont ils sont issus sont situées sur une même emprise foncière ;
+
+b) Les déchets traités relèvent des catégories suivantes listées à l'annexe de
+la décision 2000/532/ CE de la Commission du 3 mai 2000 remplaçant la décision
+94/3/ CE établissant une liste de déchets en application de l'article 1er,
+point a, de la directive 75/442/ CEE du Conseil relative aux déchets et la
+décision 94/904/ CE du Conseil établissant une liste de déchets dangereux en
+application de l'article 1er, paragraphe 4, de la directive 91/689/ CEE du
+Conseil relative aux déchets dangereux :
+
+-les boues de forage et les autres déchets de forage, à l'exception de ceux
+réalisés à l'eau douce ;
+
+-les terres, y compris les déblais provenant de sites contaminés, les cailloux
+et les boues de dragage ;
+
+-les déchets de dessablage provenant d'installations de traitement des eaux
+usées ;
+
+-les minéraux, par exemple le sable ou les cailloux, constituant des déchets
+provenant du traitement mécanique des déchets, par exemple du tri, du broyage,
+du compactage ou de la granulation ;
+
+-les boues provenant de la décontamination des sols ;
+
+-les terres et les pierres constituant des déchets des jardins et des parcs ;
+
+c) L'installation de traitement des déchets répond aux caractéristiques
+suivantes :
+
+-ses émissions de substance dans l'atmosphère sont inférieures aux seuils
+prévus au 2 du I du présent article ;
+
+-à l'issue de l'opération de traitement, le quotient entre, au numérateur, la
+masse de l'ensemble des produits ayant fait l'objet au cours de l'année civile
+d'une valorisation matière au sens de l'article L. 541-1-1 du code de
+l'environnement et, au dénominateur, la masse de l'ensemble des déchets
+réceptionnés par l'installation de traitement durant la même période, telles
+que constatées par l'inspection des installations classées compétente, est au
+moins égal à 70 % ;
+
+1 octodecies. A la réception, dans une installation de stockage autorisée en
+application du titre Ier du livre V du code de l'environnement, de déchets
+radioactifs métalliques issus d'une valorisation de matière radioactive au
+sens du troisième alinéa de l'article L. 542-1-1 du même code ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III.-(Abrogé).
+
+IV.-Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets ou déchets radioactifs métalliques et aux traitements
+associés, à l'origine géographique des déchets ou déchets radioactifs
+métalliques, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2025-03-01 au 2026-03-01 | LEGIARTI000051251616
+
+I.-Il est institué une taxe générale sur les activités polluantes qui est due
+par les personnes physiques ou morales suivantes :
+
+1. a) Toute personne réceptionnant des déchets, dangereux ou non dangereux, et
+exploitant une installation soumise à autorisation, en application du titre
+Ier du livre V du code de l'environnement, au titre d'une rubrique de la
+nomenclature des installations classées relative au stockage ou au traitement
+thermique de ces déchets ;
+
+b) Toute personne qui transfère ou fait transférer des déchets vers un autre
+Etat en application du règlement (CE) n° 1013/2006 du Parlement européen et du
+Conseil du 14 juin 2006 concernant les transferts de déchets ;
+
+c) Toute personne réceptionnant des déchets ou des déchets radioactifs
+métalliques et exploitant une installation soumise à autorisation, en
+application du titre Ier du livre V du code de l'environnement, au titre d'une
+rubrique de la nomenclature des installations classées relative au stockage de
+déchets pouvant contenir des substances radioactives autres que celles
+d'origine naturelle ou des substances radioactives d'origine naturelle dont
+l'activité en radionucléides naturels des chaînes de l'uranium et du thorium
+est supérieure à 20 becquerels par gramme.
+
+Pour l'application du présent article et des articles 266 septies à 266
+undecies du présent code :
+
+-les déchets s'entendent des déchets définis au deuxième alinéa de l'article
+L. 541-1-1 du code de l'environnement, à l'exception des déchets radioactifs
+métalliques ;
+
+-les déchets radioactifs métalliques s'entendent des déchets définis au
+cinquième alinéa de l'article L. 542-1-1 du même code qui sont de nature
+métallique.
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. (Abrogé) ;
+
+8. (Abrogé) ;
+
+9. (Abrogé) ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. Aux réceptions de déchets et aux transferts de déchets vers un autre
+Etat lorsqu'ils sont destinés à y faire l'objet d'une valorisation comme
+matière ;
+
+1 ter. Aux réceptions de déchets de matériaux de construction et d'isolation
+contenant de l'amiante et aux déchets d'équipement de protection individuelle
+et de moyens de protection collective pollués par des fibres d'amiante ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. Aux réceptions de déchets générés par une catastrophe naturelle,
+dont l'état est constaté par arrêté, entre la date de début de sinistre et
+jusqu'à deux cent quarante jours après la fin du sinistre. Les quantités non
+taxables font l'objet d'une comptabilité matière séparée ;
+
+1 sexies. Aux réceptions de déchets non dangereux par les installations de
+co-incinération ;
+
+1 septies. Aux réceptions, aux fins de la production de chaleur ,
+d'électricité ou de gaz bas-carbone au sens de l'article L. 447-1 du code de
+l'énergie, de déchets préparés, dans une installation autorisée prévue à cet
+effet, sous forme de combustibles solides de récupération, associés ou non à
+un autre combustible ;
+
+1 octies. Aux réceptions de résidus issus du traitement de déchets dont la
+réception a relevé du champ de la taxe lorsque l'une des deux conditions
+suivantes est remplie :
+
+a) Ces résidus constituent des déchets dangereux et les déchets dont ils sont
+issus ont fait l'objet d'un traitement thermique ;
+
+b) Ces résidus constituent des déchets non dangereux qu'il n'est pas possible
+techniquement de valoriser. Un décret précise les éléments caractérisant cette
+impossibilité technique ;
+
+1 nonies. Aux réceptions de déchets relevant du champ d'application de la taxe
+intérieure de consommation sur les produits énergétiques prévue respectivement
+aux articles 265, 266 quater, 266 quinquies et 266 quinquies B ;
+
+1 decies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, d'hydrocarbures faisant l'objet d'un traitement thermique sans faire
+l'objet d'une combustion en vue de leur valorisation ;
+
+1 undecies. Aux réceptions de déchets qui ne se décomposent pas, ne brûlent
+pas et ne produisent aucune autre réaction physique ou chimique, ne sont pas
+biodégradables et ne détériorent pas d'autres matières avec lesquelles ils
+entrent en contact, d'une manière susceptible d'entraîner une pollution de
+l'environnement ou de nuire à la santé humaine ;
+
+1 duodecies. Aux réceptions de déchets dont la valorisation matière est
+interdite ou dont l'élimination est prescrite. La liste des déchets concernés
+est précisée par arrêté conjoint des ministres chargés du budget et de
+l'environnement ;
+
+1 terdecies. Aux réceptions de déchets en provenance d'un dépôt non autorisé
+de déchets abandonnés dont les producteurs ne peuvent être identifiés et que
+la collectivité territoriale chargée de la collecte et du traitement des
+déchets des ménages n'a pas la capacité technique de prendre en charge.
+L'impossibilité d'identifier les producteurs et l'incapacité technique de
+prise en charge des déchets sont constatées, dans des conditions précisées par
+décret, par arrêté préfectoral, pour une durée ne pouvant excéder trois mois,
+le cas échéant, renouvelable une fois ;
+
+1 quaterdecies. Aux installations exclusivement utilisées pour les déchets que
+l'exploitant produit ;
+
+1 quindecies. Aux réceptions de déchets en provenance :
+
+a) D'une installation de stockage qui n'est plus exploitée depuis le 1er
+janvier 1999 et qui ne relève pas du c du présent 1 quindecies ;
+
+b) D'une installation de stockage autorisée où les déchets transférés ont été
+préalablement réceptionnés, dont l'exploitation a cessé entre le 1er janvier
+1999 et la date de ce transfert et qui ne relève pas du même c ;
+
+c) D'un dépôt de déchets situé à moins de 100 mètres du trait de côte dans une
+zone soumise à érosion ou dans une zone de submersion marine potentielle. Un
+arrêté du ministre chargé de l'environnement constate les dépôts qui satisfont
+ces conditions ;
+
+1 sexdecies. Aux réceptions, autres que celles relevant du 1 nonies du présent
+II, de déchets en vue de les transformer, par traitement thermique, en
+combustibles qui sont destinés soit à cesser d'être des déchets au sens de
+l'article L. 541-4-3 du code de l'environnement, soit à être utilisés dans une
+installation autorisée de co-incinération ;
+
+1 septdecies. A la réception, dans une installation de stockage de déchets
+dangereux, de résidus issus du traitement de déchets, lorsque les conditions
+suivantes sont cumulativement remplies :
+
+a) L'installation de stockage des résidus et celle de traitement des déchets
+dont ils sont issus sont situées sur une même emprise foncière ;
+
+b) Les déchets traités relèvent des catégories suivantes listées à l'annexe de
+la décision 2000/532/ CE de la Commission du 3 mai 2000 remplaçant la décision
+94/3/ CE établissant une liste de déchets en application de l'article 1er,
+point a, de la directive 75/442/ CEE du Conseil relative aux déchets et la
+décision 94/904/ CE du Conseil établissant une liste de déchets dangereux en
+application de l'article 1er, paragraphe 4, de la directive 91/689/ CEE du
+Conseil relative aux déchets dangereux :
+
+-les boues de forage et les autres déchets de forage, à l'exception de ceux
+réalisés à l'eau douce ;
+
+-les terres, y compris les déblais provenant de sites contaminés, les cailloux
+et les boues de dragage ;
+
+-les déchets de dessablage provenant d'installations de traitement des eaux
+usées ;
+
+-les minéraux, par exemple le sable ou les cailloux, constituant des déchets
+provenant du traitement mécanique des déchets, par exemple du tri, du broyage,
+du compactage ou de la granulation ;
+
+-les boues provenant de la décontamination des sols ;
+
+-les terres et les pierres constituant des déchets des jardins et des parcs ;
+
+c) L'installation de traitement des déchets répond aux caractéristiques
+suivantes :
+
+-ses émissions de substance dans l'atmosphère sont inférieures aux seuils
+prévus au 2 du I du présent article ;
+
+-à l'issue de l'opération de traitement, le quotient entre, au numérateur, la
+masse de l'ensemble des produits ayant fait l'objet au cours de l'année civile
+d'une valorisation matière au sens de l'article L. 541-1-1 du code de
+l'environnement et, au dénominateur, la masse de l'ensemble des déchets
+réceptionnés par l'installation de traitement durant la même période, telles
+que constatées par l'inspection des installations classées compétente, est au
+moins égal à 70 % ;
+
+1 octodecies. A la réception, dans une installation de stockage autorisée en
+application du titre Ier du livre V du code de l'environnement, de déchets
+radioactifs métalliques issus d'une valorisation de matière radioactive au
+sens du troisième alinéa de l'article L. 542-1-1 du même code ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III.-(Abrogé).
+
+IV.-Le II s'applique aux réceptions réalisées dans les seules installations
+autorisées en application du titre Ier du livre V du code de l'environnement,
+dans le respect des prescriptions de cette autorisation relatives aux
+catégories de déchets ou déchets radioactifs métalliques et aux traitements
+associés, à l'origine géographique des déchets ou déchets radioactifs
+métalliques, à la période d'exploitation de l'installation ou à ses limites de
+capacités, annuelles ou totales.
+
+Le même II s'applique également à l'exception du 1 quaterdecies, dans les
+mêmes conditions, aux transferts de déchets hors de France en vue de leur
+réception par une installation régie, dans l'Etat dans laquelle elle se situe,
+par une réglementation d'effet équivalent à cette autorisation.
+
+### Version du 2026-03-01 au 2026-03-31 | LEGIARTI000053562996
+
+I. - Il est institué une taxe générale sur les activités polluantes qui est
+due par les personnes physiques ou morales suivantes :
+
+1. (Abrogé).
+
+2. Tout exploitant d'une installation soumise à autorisation ou enregistrement
+au titre du livre V (titre Ier) du code de l'environnement dont la puissance
+thermique maximale lorsqu'il s'agit d'installations de combustion, la capacité
+lorsqu'il s'agit d'installations de traitement thermique d'ordures ménagères,
+ou le poids des substances mentionnées au 2 de l'article 266 septies émises en
+une année lorsque l'installation n'entre pas dans les catégories précédentes,
+dépassent certains seuils fixés par décret en Conseil d'Etat ;
+
+3. (alinéa abrogé à compter du 1er janvier 2005) ;
+
+4. (Abrogé) ;
+
+5. Toute personne qui, pour les besoins de son activité économique, livre pour
+la première fois en France, en dehors des collectivités régies par l'article
+74 de la Constitution, de la Nouvelle-Calédonie, des Terres australes et
+antarctiques françaises et de l'île de Clipperton, ou y utilise pour la
+première fois des préparations pour lessives, y compris des préparations
+auxiliaires de lavage, ou des produits adoucissants ou assouplissants pour le
+linge relevant respectivement des rubriques 34022090,34029090 et 38091010 à
+38099100 du tarif douanier ;
+
+6. a) Toute personne qui, pour les besoins de son activité économique, livre
+pour la première fois en France, en dehors des collectivités régies par
+l'article 74 de la Constitution, de la Nouvelle-Calédonie, des Terres
+australes et antarctiques françaises et de l'île de Clipperton des matériaux
+d'extraction de toutes origines se présentant naturellement sous la forme de
+grains ou obtenus à partir de roches concassées ou fractionnées, dont la plus
+grande dimension est inférieure ou égale à 125 millimètres et dont les
+caractéristiques et usages sont fixés par décret ;
+
+b) Toute personne qui, pour les besoins de son activité économique, utilise
+sur le territoire mentionné au a pour la première fois des matériaux
+mentionnés au même a ;
+
+7. (Abrogé) ;
+
+8. (Abrogé) ;
+
+9. (Abrogé) ;
+
+10. (Abrogé)
+
+II.-La taxe ne s'applique pas :
+
+1. (Abrogé) ;
+
+1 bis. (Abrogé) ;
+
+1 ter. (Abrogé) ;
+
+1 quater. (Abrogé) ;
+
+1 quinquies. (Abrogé) ;
+
+1 sexies. (Abrogé) ;
+
+1 septies. (Abrogé) ;
+
+1 octies. (Abrogé) ;
+
+1 nonies. (Abrogé) ;
+
+1 decies. (Abrogé) ;
+
+1 undecies. (Abrogé) ;
+
+1 duodecies. (Abrogé) ;
+
+1 terdecies. (Abrogé) ;
+
+1 quaterdecies. (Abrogé) ;
+
+1 quindecies. (Abrogé) ;
+
+1 sexdecies. (Abrogé) ;
+
+1 septdecies. (Abrogé) ;
+
+1 octodecies. (Abrogé) ;
+
+2. Aux installations d'injection d'effluents industriels autorisées en
+application de l'article 84 de la loi n° 2003-699 du 30 juillet 2003 relative
+à la prévention des risques technologiques et naturels et à la réparation des
+dommages ;
+
+3. Aux produits mentionnés au 6 du I du présent article issus d'une opération
+de recyclage ou qui présentent une teneur sur produit sec d'au moins 97 %
+d'oxyde de silicium ;
+
+4. Aux préparations pour lessives, y compris les préparations auxiliaires de
+lavage, aux produits adoucissants ou assouplissants pour le linge, aux
+matériaux d'extraction, mentionnés respectivement aux 5, et 6 du I du présent
+article lorsque la première livraison après fabrication nationale consiste en
+une expédition directe à destination d'un Etat membre de la Communauté
+européenne ou en une exportation ;
+
+5. (Abrogé) ;
+
+6. Aux lubrifiants biodégradables, non écotoxiques et d'origine renouvelable
+respectant les critères définis pour le label écologique communautaire des
+lubrifiants dans la décision n° 2005/360/ CE de la Commission européenne du 26
+avril 2005 établissant les critères écologiques et les exigences associées en
+matière d'évaluation et de vérification pour l'attribution du label écologique
+communautaire aux lubrifiants ;
+
+7. (Abrogé).
+
+III. - (Abrogé).
+
+IV. - (Abrogé).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevables:
+  résultat déchets_2018 contenu Redevable
+  résultat propres contenu Redevable
+  résultat déchets_fév_2026 contenu Redevable
+  résultat déchets_mars_2026 contenu Redevable
+  résultat émissions_sous_seuil contenu Redevable
+  résultat émissions contenu Redevable
+  résultat lubrifiants_2020 contenu Redevable
+  résultat lubrifiants_2021 contenu Redevable
+  résultat radioactifs_2024 contenu Redevable
+  résultat radioactifs_2025 contenu Redevable
+  résultat lessives_mars_2026 contenu Redevable
+  résultat après contenu Texte
+
+champ d'application TestRedevables:
+  définition déchets_2018 égal à résultat de Redevable avec
+    { -- date_appréciation: |2018-01-01| -- composante: RéceptionDéchets
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion déchets_2018.redevable
+  définition propres égal à résultat de Redevable avec
+    { -- date_appréciation: |2022-01-01| -- composante: RéceptionDéchets
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: vrai }
+  assertion non propres.redevable
+  définition déchets_fév_2026 égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-02-28| -- composante: TransfertDéchets
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion déchets_fév_2026.redevable
+  définition déchets_mars_2026 égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-03-01| -- composante: RéceptionDéchets
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion non déchets_mars_2026.composante_prévue
+  définition émissions_sous_seuil égal à résultat de Redevable avec
+    { -- date_appréciation: |2024-01-01| -- composante: Émissions
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion non émissions_sous_seuil.redevable
+  définition émissions égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-03-30| -- composante: Émissions
+      -- activité: vrai -- au_delà_des_seuils: vrai -- déchets_propres: faux }
+  assertion émissions.redevable
+  définition lubrifiants_2020 égal à résultat de Redevable avec
+    { -- date_appréciation: |2020-12-30| -- composante: Lubrifiants
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion lubrifiants_2020.redevable
+  définition lubrifiants_2021 égal à résultat de Redevable avec
+    { -- date_appréciation: |2020-12-31| -- composante: Lubrifiants
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion non lubrifiants_2021.redevable
+  définition radioactifs_2024 égal à résultat de Redevable avec
+    { -- date_appréciation: |2025-02-28| -- composante: DéchetsRadioactifsMétalliques
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion non radioactifs_2024.composante_prévue
+  définition radioactifs_2025 égal à résultat de Redevable avec
+    { -- date_appréciation: |2025-03-01| -- composante: DéchetsRadioactifsMétalliques
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion radioactifs_2025.redevable
+  définition lessives_mars_2026 égal à résultat de Redevable avec
+    { -- date_appréciation: |2026-03-01| -- composante: Lessives
+      -- activité: vrai -- au_delà_des_seuils: faux -- déchets_propres: faux }
+  assertion lessives_mars_2026.redevable
+  définition après égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-03-31| }).texte
+  assertion après sous forme AucunTexte
+```
