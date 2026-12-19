@@ -970,3 +970,40 @@ champ d'application TestAgircArrco:
     (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.PrevoyanceDecesCadresEmployeurSousPlafond
       avec { -- date_appréciation: |2026-06-30| }).valeur
 ```
+
+> Usage de Agirc_arrco_apec
+
+### Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année
+
+Sur cinq millions d'euros à un plafond d'un million, la cotisation Apec (0,036
+% employeur, 0,024 % salarié, dans la limite de quatre plafonds) est celle des
+barèmes d'OpenFisca, de 2021 (première circulaire tenue) à 2026.
+
+```catala
+#[test]
+déclaration champ d'application TestApec:
+  résultat a2021 contenu Agirc_arrco_apec.Cotisation
+  résultat a2026 contenu Agirc_arrco_apec.Cotisation
+
+champ d'application TestApec:
+  définition a2021 égal à résultat de Agirc_arrco_apec.Cotisation avec {
+    -- date_appréciation: |2021-06-30|
+    -- rémunération: 5 000 000 €
+    -- plafond: 1 000 000 € }
+  définition a2026 égal à résultat de Agirc_arrco_apec.Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 5 000 000 €
+    -- plafond: 1 000 000 € }
+  assertion a2021.assiette * a2021.taux_employeur =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.ApecEmployeurApec
+      avec { -- date_appréciation: |2021-06-30| -- assiette: 5 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant
+  assertion a2026.assiette * a2026.taux_employeur =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.ApecEmployeurApec
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 5 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant
+  assertion a2026.assiette * a2026.taux_salarié =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.ApecSalarieApec
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 5 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant
+```

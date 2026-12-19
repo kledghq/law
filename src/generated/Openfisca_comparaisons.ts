@@ -66,486 +66,500 @@ import * as agircArrco37 from "./Agirc_arrco_37.js"
 import * as agircArrco38 from "./Agirc_arrco_38.js"
 import * as agircArrcoCirculaireFiche4 from "./Agirc_arrco_circulaire_fiche_4.js"
 import * as prevoyanceCadres1er from "./Prevoyance_cadres_1er.js"
+import * as agircArrcoApec from "./Agirc_arrco_apec.js"
 
-const $P0 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 36, 10, 36, 19, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P1 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 37, 10, 37, 17, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P2 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 44, 12, 44, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P3 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 30, 12, 30, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P4 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P5 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P6 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 35, 12, 35, 32, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P7 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 36, 12, 36, 28, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P8 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 37, 12, 37, 28, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P9 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 38, 12, 38, 31, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P10 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 39, 12, 39, 30, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P11 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 40, 12, 40, 26, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
-const $P12 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 30, 12, 30, 22, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P13 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P14 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P15 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 35, 12, 35, 32, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P16 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 36, 12, 36, 28, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P17 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 37, 12, 37, 28, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P18 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 38, 12, 38, 31, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P19 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 39, 12, 39, 30, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P20 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 40, 12, 40, 26, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
-const $P21 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P22 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P23 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 36, 12, 36, 22, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P24 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 37, 12, 37, 27, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P25 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 38, 12, 38, 32, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P26 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 39, 12, 39, 28, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P27 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 40, 12, 40, 28, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P28 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 41, 12, 41, 31, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P29 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 42, 12, 42, 30, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P30 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 43, 12, 43, 26, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
-const $P31 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P32 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P33 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 36, 12, 36, 22, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P34 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 37, 12, 37, 27, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P35 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 38, 12, 38, 32, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P36 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 39, 12, 39, 28, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P37 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 40, 12, 40, 28, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P38 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 41, 12, 41, 31, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P39 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 42, 12, 42, 30, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P40 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 43, 12, 43, 26, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
-const $P41 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 31, 12, 31, 22, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P42 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 33, 12, 33, 22, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P43 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 35, 12, 35, 22, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P44 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 36, 12, 36, 27, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P45 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 37, 12, 37, 32, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P46 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 38, 12, 38, 28, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P47 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 39, 12, 39, 28, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P48 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 40, 12, 40, 31, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P49 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 41, 12, 41, 30, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P50 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 42, 12, 42, 26, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
-const $P51 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 29, 12, 29, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
-const $P52 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 31, 12, 31, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
-const $P53 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 33, 12, 33, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
-const $P54 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 34, 12, 34, 28, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
-const $P55 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 35, 12, 35, 30, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
-const $P56 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 30, 12, 30, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P57 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 32, 12, 32, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P58 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 34, 12, 34, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P59 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 35, 12, 35, 26, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P60 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 36, 12, 36, 31, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P61 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 37, 12, 37, 28, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P62 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 38, 12, 38, 32, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P63 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 39, 12, 39, 27, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
-const $P64 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 29, 12, 29, 22, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
-const $P65 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 31, 12, 31, 22, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
-const $P66 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 33, 12, 33, 22, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
-const $P67 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 34, 12, 34, 28, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
-const $P68 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 35, 12, 35, 30, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 70, 12, 70, 22, ["Code général des impôts, article 154 quinquies"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 71, 12, 71, 30, ["Code général des impôts, article 154 quinquies"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 72, 12, 72, 34, ["Code général des impôts, article 154 quinquies"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 73, 12, 73, 35, ["Code général des impôts, article 154 quinquies"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 74, 12, 74, 39, ["Code général des impôts, article 154 quinquies"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 212, 12, 212, 23, ["Code général des impôts, article 219"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 213, 12, 213, 23, ["Code général des impôts, article 219"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 214, 12, 214, 39, ["Code général des impôts, article 219"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 215, 12, 215, 36, ["Code général des impôts, article 219"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 216, 12, 216, 28, ["Code général des impôts, article 219"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 217, 12, 217, 39, ["Code général des impôts, article 219"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 218, 12, 218, 34, ["Code général des impôts, article 219"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 219, 12, 219, 31, ["Code général des impôts, article 219"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 220, 12, 220, 28, ["Code général des impôts, article 219"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 221, 12, 221, 28, ["Code général des impôts, article 219"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 222, 12, 222, 29, ["Code général des impôts, article 219"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 223, 12, 223, 29, ["Code général des impôts, article 219"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 224, 12, 224, 17, ["Code général des impôts, article 219"])
-const $P87 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 47, 12, 47, 22, ["Code de la construction et de l'habitation, article L813-5"])
-const $P88 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 49, 12, 49, 26, ["Code de la construction et de l'habitation, article L813-5"])
-const $P89 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 21, ["Code de la construction et de l'habitation, article L813-5"])
-const $P90 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 52, 12, 52, 16, ["Code de la construction et de l'habitation, article L813-5"])
-const $P91 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 20, ["Code de la construction et de l'habitation, article L813-5"])
-const $P92 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 54, 12, 54, 24, ["Code de la construction et de l'habitation, article L813-5"])
-const $P93 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 32, 12, 32, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P94 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P95 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P96 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 37, 12, 37, 32, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P97 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 38, 12, 38, 28, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P98 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 39, 12, 39, 28, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P99 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 40, 12, 40, 31, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P100 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 41, 12, 41, 30, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P101 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 42, 12, 42, 26, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
-const $P102 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 30, 12, 30, 22, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P103 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 32, 12, 32, 22, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P104 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 34, 12, 34, 22, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P105 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 35, 12, 35, 32, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P106 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 36, 12, 36, 28, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P107 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 37, 12, 37, 28, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P108 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 38, 12, 38, 31, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P109 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 39, 12, 39, 30, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P110 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 40, 12, 40, 26, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
-const $P111 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 32, 12, 32, 22, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P112 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P113 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P114 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 37, 12, 37, 32, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P115 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 38, 12, 38, 28, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P116 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 39, 12, 39, 28, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P117 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 40, 12, 40, 31, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P118 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 41, 12, 41, 30, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P119 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 42, 12, 42, 26, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
-const $P120 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P121 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P122 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 38, 12, 38, 22, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P123 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 39, 12, 39, 32, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P124 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 40, 12, 40, 28, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P125 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 41, 12, 41, 28, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P126 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 42, 12, 42, 31, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P127 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 43, 12, 43, 30, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P128 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 44, 12, 44, 26, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
-const $P129 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 32, 12, 32, 22, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P130 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 34, 12, 34, 22, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P131 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 36, 12, 36, 22, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P132 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 37, 12, 37, 27, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P133 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 38, 12, 38, 32, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P134 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 39, 12, 39, 28, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P135 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 40, 12, 40, 28, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P136 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 41, 12, 41, 31, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P137 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 42, 12, 42, 30, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P138 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 43, 12, 43, 26, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
-const $P139 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 37, 12, 37, 22, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
-const $P140 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 38, 12, 38, 16, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
-const $P141 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 39, 12, 39, 24, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
-const $P142 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 35, 12, 35, 22, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
-const $P143 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 36, 12, 36, 16, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
-const $P144 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 37, 12, 37, 20, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
-const $P145 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 38, 12, 38, 19, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
-const $P146 = R.pos("accords/decret_2019_797_assurance_chomage/annexes/annexe_a/reglement_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2/sous_section_1/article_50_1.catala_fr", 36, 12, 36, 22, ["Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage, article 50-1"])
-const $P147 = R.pos("accords/decret_2019_797_assurance_chomage/annexes/annexe_a/reglement_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2/sous_section_1/article_50_1.catala_fr", 37, 12, 37, 26, ["Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage, article 50-1"])
-const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_3/article_d241_3_1.catala_fr", 37, 12, 37, 22, ["Code de la sécurité sociale, article D241-3-1"])
-const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_3/article_d241_3_1.catala_fr", 38, 12, 38, 16, ["Code de la sécurité sociale, article D241-3-1"])
-const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_3/article_d241_3_1.catala_fr", 39, 12, 39, 22, ["Code de la sécurité sociale, article D241-3-1"])
-const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 40, 12, 40, 22, ["Code de la sécurité sociale, article D242-3"])
-const $P152 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 41, 12, 41, 26, ["Code de la sécurité sociale, article D242-3"])
-const $P153 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 42, 12, 42, 24, ["Code de la sécurité sociale, article D242-3"])
-const $P154 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 43, 12, 43, 32, ["Code de la sécurité sociale, article D242-3"])
-const $P155 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 44, 12, 44, 30, ["Code de la sécurité sociale, article D242-3"])
-const $P156 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 42, 12, 42, 22, ["Code de la sécurité sociale, article D242-4"])
-const $P157 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 43, 12, 43, 35, ["Code de la sécurité sociale, article D242-4"])
-const $P158 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 44, 12, 44, 33, ["Code de la sécurité sociale, article D242-4"])
-const $P159 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 45, 12, 45, 37, ["Code de la sécurité sociale, article D242-4"])
-const $P160 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 46, 12, 46, 35, ["Code de la sécurité sociale, article D242-4"])
-const $P161 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 47, 12, 47, 42, ["Code de la sécurité sociale, article D242-4"])
-const $P162 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 48, 12, 48, 40, ["Code de la sécurité sociale, article D242-4"])
-const $P163 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 49, 12, 49, 44, ["Code de la sécurité sociale, article D242-4"])
-const $P164 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 50, 12, 50, 42, ["Code de la sécurité sociale, article D242-4"])
-const $P165 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 45, 12, 45, 22, ["Code de la sécurité sociale, article D242-19"])
-const $P166 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 46, 12, 46, 26, ["Code de la sécurité sociale, article D242-19"])
-const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 47, 12, 47, 31, ["Code de la sécurité sociale, article D242-19"])
-const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 48, 12, 48, 28, ["Code de la sécurité sociale, article D242-19"])
-const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 49, 12, 49, 32, ["Code de la sécurité sociale, article D242-19"])
-const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 50, 12, 50, 27, ["Code de la sécurité sociale, article D242-19"])
-const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 87, 12, 87, 22, ["Code de la sécurité sociale, article L136-2"])
-const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 89, 12, 89, 24, ["Code de la sécurité sociale, article L136-2"])
-const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 90, 12, 90, 21, ["Code de la sécurité sociale, article L136-2"])
-const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 91, 12, 91, 20, ["Code de la sécurité sociale, article L136-2"])
-const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr", 94, 12, 94, 22, ["Code de la sécurité sociale, article L136-8"])
-const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr", 95, 12, 95, 16, ["Code de la sécurité sociale, article L136-8"])
-const $P177 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr", 96, 12, 96, 24, ["Code de la sécurité sociale, article L136-8"])
-const $P178 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr", 32, 12, 32, 22, ["Code de la sécurité sociale, article L137-40"])
-const $P179 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr", 33, 12, 33, 16, ["Code de la sécurité sociale, article L137-40"])
-const $P180 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr", 34, 12, 34, 24, ["Code de la sécurité sociale, article L137-40"])
-const $P181 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 35, 12, 35, 22, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
-const $P182 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 36, 12, 36, 26, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
-const $P183 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 39, 12, 39, 44, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
-const $P184 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 40, 12, 40, 24, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
-const $P185 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 43, 12, 43, 28, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
-const $P186 = R.pos("accords/convention_2024_11_15_assurance_chomage/reglement_general_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2_bis/sous_section_1/article_50_1.catala_fr", 36, 12, 36, 22, ["Convention du 15 novembre 2024 relative à l'assurance chômage, article 50-1"])
-const $P187 = R.pos("accords/convention_2024_11_15_assurance_chomage/reglement_general_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2_bis/sous_section_1/article_50_1.catala_fr", 37, 12, 37, 26, ["Convention du 15 novembre 2024 relative à l'assurance chômage, article 50-1"])
-const $P188 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 39, 12, 39, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P189 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 40, 12, 40, 23, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P190 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 41, 12, 41, 23, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P191 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 42, 12, 42, 29, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P192 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 43, 12, 43, 36, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P193 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 46, 23, 53, 4, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P194 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 55, 5, 56, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P195 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 58, 5, 59, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P196 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 61, 5, 62, 63, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P197 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 64, 5, 65, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P198 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 66, 3, 66, 54, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P199 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 67, 3, 67, 66, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P200 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 68, 3, 68, 80, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P201 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 72, 12, 72, 17, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P202 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 73, 12, 73, 29, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P203 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 78, 5, 85, 30, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P204 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 87, 5, 88, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P205 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 102, 12, 102, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P206 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 105, 23, 106, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P207 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 110, 12, 110, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P208 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 113, 23, 114, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P209 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 118, 12, 118, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P210 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 121, 23, 122, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P211 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 123, 3, 123, 20, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P212 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 124, 3, 124, 46, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P213 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 137, 12, 137, 15, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
-const $P214 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 138, 12, 138, 19, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
-const $P215 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 142, 5, 143, 53, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
-const $P216 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 145, 5, 149, 52, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
-const $P217 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 150, 3, 150, 26, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
-const $P218 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 151, 3, 151, 31, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
-const $P219 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 170, 12, 170, 13, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P220 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 171, 12, 171, 28, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P221 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 172, 12, 172, 29, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P222 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 175, 23, 181, 4, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P223 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 183, 5, 184, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P224 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 186, 5, 187, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P225 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 188, 3, 188, 49, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P226 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 192, 12, 192, 13, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P227 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 193, 12, 193, 28, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P228 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 199, 5, 203, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P229 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 205, 5, 236, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P230 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 249, 12, 249, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P231 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 250, 12, 250, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P232 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 251, 12, 251, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P233 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 252, 12, 252, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P234 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 253, 12, 253, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P235 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 254, 12, 254, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P236 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 257, 27, 258, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P237 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 259, 27, 260, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P238 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 261, 27, 262, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P239 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 263, 27, 264, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P240 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 265, 27, 266, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P241 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 267, 27, 268, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P242 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 269, 3, 269, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P243 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 270, 3, 270, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P244 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 271, 3, 271, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P245 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 272, 3, 272, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P246 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 273, 3, 273, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P247 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 274, 3, 274, 42, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P248 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 275, 3, 275, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P249 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 279, 12, 279, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P250 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 280, 12, 280, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P251 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 281, 12, 281, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P252 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 284, 27, 285, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P253 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 286, 27, 287, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P254 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 288, 27, 289, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P255 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 290, 3, 290, 35, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P256 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 291, 3, 291, 35, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P257 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 292, 3, 292, 35, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P258 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 296, 12, 296, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P259 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 297, 12, 297, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P260 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 299, 12, 299, 21, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P261 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 301, 12, 301, 24, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P262 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 302, 12, 302, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P263 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 303, 12, 303, 22, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P264 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 304, 12, 304, 16, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P265 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 306, 12, 306, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P266 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 308, 12, 308, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P267 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 313, 5, 318, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P268 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 320, 5, 324, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P269 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 326, 5, 329, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P270 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 333, 5, 338, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P271 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 340, 5, 344, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P272 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 346, 5, 351, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P273 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 353, 5, 356, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P274 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 358, 5, 364, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P275 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 366, 5, 372, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P276 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 373, 3, 376, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P277 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 377, 3, 384, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P278 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 385, 3, 392, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P279 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 393, 3, 398, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P280 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 399, 3, 401, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P281 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 402, 3, 404, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P282 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 405, 3, 407, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P283 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 408, 3, 410, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P284 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 411, 3, 418, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P285 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 419, 3, 426, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P286 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 430, 12, 430, 24, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P287 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 431, 12, 431, 22, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P288 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 432, 12, 432, 20, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P289 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 433, 12, 433, 22, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P290 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 434, 12, 434, 26, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P291 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 435, 12, 435, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P292 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 436, 12, 436, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P293 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 440, 5, 444, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P294 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 446, 5, 451, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P295 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 453, 5, 458, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P296 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 460, 5, 465, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P297 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 467, 5, 469, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P298 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 471, 5, 479, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P299 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 481, 5, 489, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P300 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 490, 3, 493, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P301 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 494, 3, 497, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P302 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 498, 3, 501, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P303 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 502, 3, 505, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P304 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 506, 3, 506, 34, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P305 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 507, 3, 507, 20, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P306 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 508, 3, 508, 16, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
-const $P307 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 533, 12, 533, 19, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P308 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 534, 12, 534, 18, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P309 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 535, 12, 535, 29, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P310 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 536, 12, 536, 28, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P311 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 537, 12, 537, 20, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P312 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 538, 12, 538, 29, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P313 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 542, 5, 546, 23, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P314 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 548, 5, 552, 23, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P315 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 556, 5, 566, 67, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P316 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 568, 5, 578, 67, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P317 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 580, 5, 585, 16, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P318 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 587, 5, 588, 63, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P319 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 592, 12, 592, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P320 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 593, 12, 593, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P321 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 594, 12, 594, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P322 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 595, 12, 595, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P323 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 596, 12, 596, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P324 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 597, 12, 597, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P325 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 598, 12, 598, 23, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P326 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 599, 12, 599, 21, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P327 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 600, 12, 600, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P328 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 601, 12, 601, 21, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P329 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 604, 27, 605, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P330 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 606, 3, 606, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P331 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 607, 3, 607, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P332 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 608, 3, 608, 53, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P333 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 609, 27, 610, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P334 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 611, 3, 611, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P335 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 612, 3, 612, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P336 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 613, 27, 614, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P337 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 615, 3, 615, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P338 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 616, 3, 616, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P339 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 617, 27, 618, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P340 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 619, 3, 619, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P341 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 620, 3, 620, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P342 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 621, 27, 622, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P343 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 623, 3, 623, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P344 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 624, 3, 624, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P345 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 625, 27, 626, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P346 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 627, 3, 627, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P347 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 628, 3, 628, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P348 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 629, 33, 630, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P349 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 631, 3, 631, 64, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P350 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 632, 3, 632, 62, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P351 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 633, 31, 634, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P352 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 635, 3, 635, 60, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P353 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 636, 3, 636, 58, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P354 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 637, 3, 637, 61, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P355 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 638, 27, 639, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P356 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 640, 3, 640, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P357 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 641, 3, 641, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P358 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 642, 3, 642, 53, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P359 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 645, 5, 646, 58, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P360 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 647, 3, 647, 29, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P361 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 651, 12, 651, 13, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P362 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 654, 23, 655, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P363 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 656, 3, 656, 63, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P364 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 657, 3, 657, 61, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
-const $P365 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 685, 12, 685, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P366 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 686, 12, 686, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P367 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 687, 12, 687, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P368 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 688, 12, 688, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P369 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 689, 12, 689, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P370 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 690, 12, 690, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P371 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 691, 12, 691, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P372 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 692, 12, 692, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P373 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 693, 12, 693, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P374 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 694, 12, 694, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P375 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 695, 12, 695, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P376 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 696, 12, 696, 21, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P377 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 697, 12, 697, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P378 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 698, 12, 698, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P379 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 701, 27, 702, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P380 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 703, 27, 704, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P381 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 705, 27, 706, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P382 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 707, 27, 708, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P383 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 710, 5, 711, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P384 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 713, 5, 714, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P385 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 716, 5, 717, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P386 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 718, 27, 719, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P387 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 721, 5, 722, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P388 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 724, 5, 725, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P389 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 727, 5, 728, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P390 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 730, 5, 731, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P391 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 733, 5, 734, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P392 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 735, 27, 739, 4, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P393 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 740, 3, 741, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P394 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 742, 3, 743, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P395 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 744, 3, 745, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P396 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 746, 3, 747, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P397 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 748, 3, 749, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P398 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 750, 3, 751, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P399 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 752, 3, 753, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P400 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 754, 3, 755, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P401 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 756, 3, 757, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P402 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 758, 3, 759, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P403 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 760, 3, 761, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P404 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 762, 3, 763, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P405 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 766, 3, 767, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P406 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 768, 3, 769, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P407 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 770, 3, 771, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P408 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 772, 3, 773, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P409 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 774, 3, 775, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P410 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 776, 3, 777, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P411 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 778, 3, 779, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P412 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 780, 3, 781, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P413 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 782, 3, 783, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P414 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 784, 3, 785, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P415 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 786, 3, 787, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P416 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 788, 3, 789, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P417 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 790, 3, 791, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P418 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 800, 12, 800, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P419 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 801, 12, 801, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P420 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 802, 12, 802, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P421 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 805, 27, 806, 43, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P422 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 807, 27, 808, 43, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P423 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 809, 27, 810, 43, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P424 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 811, 3, 811, 61, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P425 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 812, 3, 812, 61, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P426 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 813, 3, 813, 61, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
-const $P427 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 845, 12, 845, 16, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P428 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 849, 5, 852, 79, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P429 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 856, 12, 856, 16, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P430 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 860, 5, 863, 79, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P431 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 867, 12, 867, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P432 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 868, 12, 868, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P433 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 869, 12, 869, 23, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P434 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 870, 12, 870, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P435 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 871, 12, 871, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P436 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 874, 27, 875, 43, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P437 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 876, 27, 877, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P438 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 879, 5, 880, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P439 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 881, 27, 882, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P440 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 883, 27, 884, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P441 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 885, 3, 886, 72, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P442 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 887, 3, 887, 103, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P443 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 888, 3, 888, 109, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P444 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 889, 3, 889, 103, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P445 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 890, 3, 890, 103, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P446 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 891, 3, 892, 115, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P447 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 893, 3, 894, 115, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P448 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 896, 3, 897, 58, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P449 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 898, 3, 898, 85, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P450 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 899, 3, 900, 58, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P451 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 901, 3, 901, 85, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
-const $P452 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 920, 12, 920, 17, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P453 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 921, 12, 921, 17, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P454 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 922, 12, 922, 22, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P455 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 926, 5, 927, 48, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P456 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 929, 5, 930, 48, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P457 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 931, 32, 934, 30, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P458 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 935, 3, 937, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P459 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 935, 41, 937, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P460 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 938, 3, 940, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P461 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 938, 41, 940, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P462 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 941, 3, 943, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P463 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 941, 39, 943, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P464 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 945, 3, 948, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P465 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 946, 5, 948, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P466 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 949, 3, 952, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P467 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 950, 5, 952, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P468 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 953, 3, 955, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P469 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 953, 45, 955, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P470 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 956, 3, 958, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P471 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 956, 43, 958, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P472 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 959, 3, 962, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P473 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 960, 5, 962, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P474 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 963, 3, 965, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P475 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 963, 41, 965, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P476 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 966, 3, 968, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P477 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 966, 39, 968, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
-const $P478 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 969, 3, 971, 58, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P0 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 40, 12, 40, 22, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
+const $P1 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 41, 12, 41, 16, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
+const $P2 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 42, 12, 42, 26, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
+const $P3 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 43, 12, 43, 24, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
+const $P4 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 44, 12, 44, 28, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
+const $P5 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 45, 12, 45, 20, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
+const $P6 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 36, 10, 36, 19, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P7 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 37, 10, 37, 17, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P8 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 44, 12, 44, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P9 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 30, 12, 30, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P10 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P11 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P12 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 35, 12, 35, 32, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P13 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 36, 12, 36, 28, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P14 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 37, 12, 37, 28, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P15 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 38, 12, 38, 31, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P16 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 39, 12, 39, 30, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P17 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 40, 12, 40, 26, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
+const $P18 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 30, 12, 30, 22, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P19 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P20 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P21 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 35, 12, 35, 32, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P22 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 36, 12, 36, 28, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P23 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 37, 12, 37, 28, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P24 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 38, 12, 38, 31, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P25 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 39, 12, 39, 30, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P26 = R.pos("codes/textes_non_codifies/arretes/arrete_2006_11_15_616003/article_1.catala_fr", 40, 12, 40, 26, ["Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, article 1"])
+const $P27 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P28 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P29 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 36, 12, 36, 22, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P30 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 37, 12, 37, 27, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P31 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 38, 12, 38, 32, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P32 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 39, 12, 39, 28, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P33 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 40, 12, 40, 28, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P34 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 41, 12, 41, 31, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P35 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 42, 12, 42, 30, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P36 = R.pos("codes/textes_non_codifies/arretes/arrete_2007_10_30_651144/article_1.catala_fr", 43, 12, 43, 26, ["Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008., article 1"])
+const $P37 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P38 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P39 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 36, 12, 36, 22, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P40 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 37, 12, 37, 27, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P41 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 38, 12, 38, 32, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P42 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 39, 12, 39, 28, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P43 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 40, 12, 40, 28, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P44 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 41, 12, 41, 31, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P45 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 42, 12, 42, 30, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P46 = R.pos("codes/textes_non_codifies/arretes/arrete_2009_11_18_334833/article_1.catala_fr", 43, 12, 43, 26, ["Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, article 1"])
+const $P47 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 31, 12, 31, 22, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P48 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 33, 12, 33, 22, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P49 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 35, 12, 35, 22, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P50 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 36, 12, 36, 27, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P51 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 37, 12, 37, 32, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P52 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 38, 12, 38, 28, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P53 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 39, 12, 39, 28, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P54 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 40, 12, 40, 31, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P55 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 41, 12, 41, 30, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P56 = R.pos("codes/textes_non_codifies/arretes/arrete_2010_11_26_140577/article_1.catala_fr", 42, 12, 42, 26, ["Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, article 1"])
+const $P57 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 29, 12, 29, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
+const $P58 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 31, 12, 31, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
+const $P59 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 33, 12, 33, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
+const $P60 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 34, 12, 34, 28, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
+const $P61 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_1.catala_fr", 35, 12, 35, 30, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 1"])
+const $P62 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 30, 12, 30, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P63 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 32, 12, 32, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P64 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 34, 12, 34, 22, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P65 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 35, 12, 35, 26, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P66 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 36, 12, 36, 31, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P67 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 37, 12, 37, 28, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P68 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 38, 12, 38, 32, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P69 = R.pos("codes/textes_non_codifies/arretes/arrete_2011_12_30_060928/article_2.catala_fr", 39, 12, 39, 27, ["Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, article 2"])
+const $P70 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 29, 12, 29, 22, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
+const $P71 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 31, 12, 31, 22, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
+const $P72 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 33, 12, 33, 22, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
+const $P73 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 34, 12, 34, 28, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
+const $P74 = R.pos("codes/textes_non_codifies/arretes/arrete_2012_12_12_805244/article_1.catala_fr", 35, 12, 35, 30, ["Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, article 1"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 70, 12, 70, 22, ["Code général des impôts, article 154 quinquies"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 71, 12, 71, 30, ["Code général des impôts, article 154 quinquies"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 72, 12, 72, 34, ["Code général des impôts, article 154 quinquies"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 73, 12, 73, 35, ["Code général des impôts, article 154 quinquies"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 74, 12, 74, 39, ["Code général des impôts, article 154 quinquies"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 212, 12, 212, 23, ["Code général des impôts, article 219"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 213, 12, 213, 23, ["Code général des impôts, article 219"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 214, 12, 214, 39, ["Code général des impôts, article 219"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 215, 12, 215, 36, ["Code général des impôts, article 219"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 216, 12, 216, 28, ["Code général des impôts, article 219"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 217, 12, 217, 39, ["Code général des impôts, article 219"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 218, 12, 218, 34, ["Code général des impôts, article 219"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 219, 12, 219, 31, ["Code général des impôts, article 219"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 220, 12, 220, 28, ["Code général des impôts, article 219"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 221, 12, 221, 28, ["Code général des impôts, article 219"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 222, 12, 222, 29, ["Code général des impôts, article 219"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 223, 12, 223, 29, ["Code général des impôts, article 219"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 224, 12, 224, 17, ["Code général des impôts, article 219"])
+const $P93 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 47, 12, 47, 22, ["Code de la construction et de l'habitation, article L813-5"])
+const $P94 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 49, 12, 49, 26, ["Code de la construction et de l'habitation, article L813-5"])
+const $P95 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 21, ["Code de la construction et de l'habitation, article L813-5"])
+const $P96 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 52, 12, 52, 16, ["Code de la construction et de l'habitation, article L813-5"])
+const $P97 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 20, ["Code de la construction et de l'habitation, article L813-5"])
+const $P98 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 54, 12, 54, 24, ["Code de la construction et de l'habitation, article L813-5"])
+const $P99 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 32, 12, 32, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P100 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P101 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P102 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 37, 12, 37, 32, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P103 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 38, 12, 38, 28, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P104 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 39, 12, 39, 28, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P105 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 40, 12, 40, 31, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P106 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 41, 12, 41, 30, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P107 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 42, 12, 42, 26, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
+const $P108 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 30, 12, 30, 22, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P109 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 32, 12, 32, 22, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P110 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 34, 12, 34, 22, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P111 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 35, 12, 35, 32, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P112 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 36, 12, 36, 28, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P113 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 37, 12, 37, 28, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P114 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 38, 12, 38, 31, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P115 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 39, 12, 39, 30, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P116 = R.pos("codes/textes_non_codifies/decrets/decret_2002_1374/article_2.catala_fr", 40, 12, 40, 26, ["Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003, article 2"])
+const $P117 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 32, 12, 32, 22, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P118 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P119 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P120 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 37, 12, 37, 32, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P121 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 38, 12, 38, 28, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P122 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 39, 12, 39, 28, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P123 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 40, 12, 40, 31, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P124 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 41, 12, 41, 30, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P125 = R.pos("codes/textes_non_codifies/decrets/decret_2003_1159/article_1.catala_fr", 42, 12, 42, 26, ["Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, article 1"])
+const $P126 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P127 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P128 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 38, 12, 38, 22, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P129 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 39, 12, 39, 32, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P130 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 40, 12, 40, 28, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P131 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 41, 12, 41, 28, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P132 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 42, 12, 42, 31, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P133 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 43, 12, 43, 30, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P134 = R.pos("codes/textes_non_codifies/decrets/decret_2004_1292/article_1.catala_fr", 44, 12, 44, 26, ["Décret n°2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005., article 1"])
+const $P135 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 32, 12, 32, 22, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P136 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 34, 12, 34, 22, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P137 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 36, 12, 36, 22, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P138 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 37, 12, 37, 27, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P139 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 38, 12, 38, 32, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P140 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 39, 12, 39, 28, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P141 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 40, 12, 40, 28, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P142 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 41, 12, 41, 31, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P143 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 42, 12, 42, 30, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P144 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1394/article_1.catala_fr", 43, 12, 43, 26, ["Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, article 1"])
+const $P145 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 37, 12, 37, 22, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
+const $P146 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 38, 12, 38, 16, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
+const $P147 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_96_50/chapitre_2/article_19.catala_fr", 39, 12, 39, 24, ["Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19"])
+const $P148 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 35, 12, 35, 22, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
+const $P149 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 36, 12, 36, 16, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
+const $P150 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 37, 12, 37, 20, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
+const $P151 = R.pos("accords/ani_2017_11_17_prevoyance_cadres/article_1er.catala_fr", 38, 12, 38, 19, ["Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"])
+const $P152 = R.pos("accords/decret_2019_797_assurance_chomage/annexes/annexe_a/reglement_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2/sous_section_1/article_50_1.catala_fr", 36, 12, 36, 22, ["Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage, article 50-1"])
+const $P153 = R.pos("accords/decret_2019_797_assurance_chomage/annexes/annexe_a/reglement_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2/sous_section_1/article_50_1.catala_fr", 37, 12, 37, 26, ["Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage, article 50-1"])
+const $P154 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_3/article_d241_3_1.catala_fr", 37, 12, 37, 22, ["Code de la sécurité sociale, article D241-3-1"])
+const $P155 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_3/article_d241_3_1.catala_fr", 38, 12, 38, 16, ["Code de la sécurité sociale, article D241-3-1"])
+const $P156 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_3/article_d241_3_1.catala_fr", 39, 12, 39, 22, ["Code de la sécurité sociale, article D241-3-1"])
+const $P157 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 40, 12, 40, 22, ["Code de la sécurité sociale, article D242-3"])
+const $P158 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 41, 12, 41, 26, ["Code de la sécurité sociale, article D242-3"])
+const $P159 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 42, 12, 42, 24, ["Code de la sécurité sociale, article D242-3"])
+const $P160 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 43, 12, 43, 32, ["Code de la sécurité sociale, article D242-3"])
+const $P161 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_1/article_d242_3.catala_fr", 44, 12, 44, 30, ["Code de la sécurité sociale, article D242-3"])
+const $P162 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 42, 12, 42, 22, ["Code de la sécurité sociale, article D242-4"])
+const $P163 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 43, 12, 43, 35, ["Code de la sécurité sociale, article D242-4"])
+const $P164 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 44, 12, 44, 33, ["Code de la sécurité sociale, article D242-4"])
+const $P165 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 45, 12, 45, 37, ["Code de la sécurité sociale, article D242-4"])
+const $P166 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 46, 12, 46, 35, ["Code de la sécurité sociale, article D242-4"])
+const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 47, 12, 47, 42, ["Code de la sécurité sociale, article D242-4"])
+const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 48, 12, 48, 40, ["Code de la sécurité sociale, article D242-4"])
+const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 49, 12, 49, 44, ["Code de la sécurité sociale, article D242-4"])
+const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 50, 12, 50, 42, ["Code de la sécurité sociale, article D242-4"])
+const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 45, 12, 45, 22, ["Code de la sécurité sociale, article D242-19"])
+const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 46, 12, 46, 26, ["Code de la sécurité sociale, article D242-19"])
+const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 47, 12, 47, 31, ["Code de la sécurité sociale, article D242-19"])
+const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 48, 12, 48, 28, ["Code de la sécurité sociale, article D242-19"])
+const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 49, 12, 49, 32, ["Code de la sécurité sociale, article D242-19"])
+const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 50, 12, 50, 27, ["Code de la sécurité sociale, article D242-19"])
+const $P177 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 87, 12, 87, 22, ["Code de la sécurité sociale, article L136-2"])
+const $P178 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 89, 12, 89, 24, ["Code de la sécurité sociale, article L136-2"])
+const $P179 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 90, 12, 90, 21, ["Code de la sécurité sociale, article L136-2"])
+const $P180 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 91, 12, 91, 20, ["Code de la sécurité sociale, article L136-2"])
+const $P181 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr", 94, 12, 94, 22, ["Code de la sécurité sociale, article L136-8"])
+const $P182 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr", 95, 12, 95, 16, ["Code de la sécurité sociale, article L136-8"])
+const $P183 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr", 96, 12, 96, 24, ["Code de la sécurité sociale, article L136-8"])
+const $P184 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr", 32, 12, 32, 22, ["Code de la sécurité sociale, article L137-40"])
+const $P185 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr", 33, 12, 33, 16, ["Code de la sécurité sociale, article L137-40"])
+const $P186 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr", 34, 12, 34, 24, ["Code de la sécurité sociale, article L137-40"])
+const $P187 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 35, 12, 35, 22, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
+const $P188 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 36, 12, 36, 26, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
+const $P189 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 39, 12, 39, 44, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
+const $P190 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 40, 12, 40, 24, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
+const $P191 = R.pos("accords/convention_2017_04_14_assurance_chomage/article_4.catala_fr", 43, 12, 43, 28, ["Convention du 14 avril 2017 relative à l'assurance chômage, article 4"])
+const $P192 = R.pos("accords/convention_2024_11_15_assurance_chomage/reglement_general_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2_bis/sous_section_1/article_50_1.catala_fr", 36, 12, 36, 22, ["Convention du 15 novembre 2024 relative à l'assurance chômage, article 50-1"])
+const $P193 = R.pos("accords/convention_2024_11_15_assurance_chomage/reglement_general_d_assurance_chomage/titre_7/sous_titre_ii_ressources/chapitre_1/section_2_bis/sous_section_1/article_50_1.catala_fr", 37, 12, 37, 26, ["Convention du 15 novembre 2024 relative à l'assurance chômage, article 50-1"])
+const $P194 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 39, 12, 39, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P195 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 40, 12, 40, 23, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P196 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 41, 12, 41, 23, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P197 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 42, 12, 42, 29, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P198 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 43, 12, 43, 36, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P199 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 46, 23, 53, 4, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P200 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 55, 5, 56, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P201 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 58, 5, 59, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P202 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 61, 5, 62, 63, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P203 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 64, 5, 65, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P204 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 66, 3, 66, 54, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P205 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 67, 3, 67, 66, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P206 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 68, 3, 68, 80, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P207 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 72, 12, 72, 17, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P208 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 73, 12, 73, 29, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P209 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 78, 5, 85, 30, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P210 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 87, 5, 88, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P211 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 102, 12, 102, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P212 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 105, 23, 106, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P213 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 110, 12, 110, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P214 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 113, 23, 114, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P215 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 118, 12, 118, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P216 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 121, 23, 122, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P217 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 123, 3, 123, 20, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P218 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 124, 3, 124, 46, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P219 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 137, 12, 137, 15, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
+const $P220 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 138, 12, 138, 19, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
+const $P221 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 142, 5, 143, 53, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
+const $P222 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 145, 5, 149, 52, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
+const $P223 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 150, 3, 150, 26, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
+const $P224 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 151, 3, 151, 31, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
+const $P225 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 170, 12, 170, 13, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P226 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 171, 12, 171, 28, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P227 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 172, 12, 172, 29, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P228 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 175, 23, 181, 4, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P229 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 183, 5, 184, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P230 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 186, 5, 187, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P231 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 188, 3, 188, 49, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P232 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 192, 12, 192, 13, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P233 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 193, 12, 193, 28, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P234 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 199, 5, 203, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P235 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 205, 5, 236, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P236 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 249, 12, 249, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P237 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 250, 12, 250, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P238 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 251, 12, 251, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P239 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 252, 12, 252, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P240 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 253, 12, 253, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P241 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 254, 12, 254, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P242 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 257, 27, 258, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P243 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 259, 27, 260, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P244 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 261, 27, 262, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P245 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 263, 27, 264, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P246 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 265, 27, 266, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P247 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 267, 27, 268, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P248 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 269, 3, 269, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P249 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 270, 3, 270, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P250 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 271, 3, 271, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P251 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 272, 3, 272, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P252 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 273, 3, 273, 61, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P253 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 274, 3, 274, 42, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P254 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 275, 3, 275, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P255 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 279, 12, 279, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P256 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 280, 12, 280, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P257 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 281, 12, 281, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P258 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 284, 27, 285, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P259 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 286, 27, 287, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P260 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 288, 27, 289, 43, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P261 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 290, 3, 290, 35, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P262 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 291, 3, 291, 35, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P263 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 292, 3, 292, 35, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P264 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 296, 12, 296, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P265 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 297, 12, 297, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P266 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 299, 12, 299, 21, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P267 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 301, 12, 301, 24, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P268 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 302, 12, 302, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P269 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 303, 12, 303, 22, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P270 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 304, 12, 304, 16, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P271 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 306, 12, 306, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P272 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 308, 12, 308, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P273 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 313, 5, 318, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P274 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 320, 5, 324, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P275 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 326, 5, 329, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P276 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 333, 5, 338, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P277 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 340, 5, 344, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P278 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 346, 5, 351, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P279 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 353, 5, 356, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P280 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 358, 5, 364, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P281 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 366, 5, 372, 6, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P282 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 373, 3, 376, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P283 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 377, 3, 384, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P284 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 385, 3, 392, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P285 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 393, 3, 398, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P286 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 399, 3, 401, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P287 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 402, 3, 404, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P288 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 405, 3, 407, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P289 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 408, 3, 410, 53, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P290 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 411, 3, 418, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P291 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 419, 3, 426, 17, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P292 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 430, 12, 430, 24, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P293 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 431, 12, 431, 22, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P294 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 432, 12, 432, 20, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P295 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 433, 12, 433, 22, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P296 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 434, 12, 434, 26, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P297 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 435, 12, 435, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P298 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 436, 12, 436, 15, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P299 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 440, 5, 444, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P300 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 446, 5, 451, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P301 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 453, 5, 458, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P302 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 460, 5, 465, 12, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P303 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 467, 5, 469, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P304 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 471, 5, 479, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P305 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 481, 5, 489, 19, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P306 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 490, 3, 493, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P307 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 494, 3, 497, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P308 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 498, 3, 501, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P309 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 502, 3, 505, 58, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P310 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 506, 3, 506, 34, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P311 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 507, 3, 507, 20, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P312 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 508, 3, 508, 16, ["Paie : cotisations du régime général", "Comparaisons avec OpenFisca"])
+const $P313 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 533, 12, 533, 19, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P314 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 534, 12, 534, 18, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P315 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 535, 12, 535, 29, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P316 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 536, 12, 536, 28, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P317 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 537, 12, 537, 20, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P318 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 538, 12, 538, 29, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P319 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 542, 5, 546, 23, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P320 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 548, 5, 552, 23, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P321 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 556, 5, 566, 67, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P322 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 568, 5, 578, 67, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P323 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 580, 5, 585, 16, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P324 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 587, 5, 588, 63, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P325 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 592, 12, 592, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P326 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 593, 12, 593, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P327 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 594, 12, 594, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P328 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 595, 12, 595, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P329 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 596, 12, 596, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P330 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 597, 12, 597, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P331 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 598, 12, 598, 23, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P332 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 599, 12, 599, 21, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P333 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 600, 12, 600, 17, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P334 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 601, 12, 601, 21, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P335 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 604, 27, 605, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P336 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 606, 3, 606, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P337 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 607, 3, 607, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P338 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 608, 3, 608, 53, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P339 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 609, 27, 610, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P340 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 611, 3, 611, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P341 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 612, 3, 612, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P342 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 613, 27, 614, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P343 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 615, 3, 615, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P344 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 616, 3, 616, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P345 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 617, 27, 618, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P346 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 619, 3, 619, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P347 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 620, 3, 620, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P348 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 621, 27, 622, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P349 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 623, 3, 623, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P350 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 624, 3, 624, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P351 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 625, 27, 626, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P352 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 627, 3, 627, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P353 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 628, 3, 628, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P354 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 629, 33, 630, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P355 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 631, 3, 631, 64, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P356 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 632, 3, 632, 62, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P357 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 633, 31, 634, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P358 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 635, 3, 635, 60, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P359 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 636, 3, 636, 58, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P360 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 637, 3, 637, 61, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P361 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 638, 27, 639, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P362 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 640, 3, 640, 52, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P363 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 641, 3, 641, 50, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P364 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 642, 3, 642, 53, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P365 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 645, 5, 646, 58, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P366 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 647, 3, 647, 29, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P367 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 651, 12, 651, 13, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P368 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 654, 23, 655, 43, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P369 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 656, 3, 656, 63, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P370 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 657, 3, 657, 61, ["Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7", "Comparaisons avec OpenFisca"])
+const $P371 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 685, 12, 685, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P372 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 686, 12, 686, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P373 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 687, 12, 687, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P374 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 688, 12, 688, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P375 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 689, 12, 689, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P376 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 690, 12, 690, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P377 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 691, 12, 691, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P378 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 692, 12, 692, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P379 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 693, 12, 693, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P380 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 694, 12, 694, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P381 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 695, 12, 695, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P382 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 696, 12, 696, 21, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P383 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 697, 12, 697, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P384 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 698, 12, 698, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P385 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 701, 27, 702, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P386 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 703, 27, 704, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P387 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 705, 27, 706, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P388 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 707, 27, 708, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P389 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 710, 5, 711, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P390 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 713, 5, 714, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P391 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 716, 5, 717, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P392 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 718, 27, 719, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P393 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 721, 5, 722, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P394 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 724, 5, 725, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P395 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 727, 5, 728, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P396 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 730, 5, 731, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P397 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 733, 5, 734, 48, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P398 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 735, 27, 739, 4, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P399 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 740, 3, 741, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P400 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 742, 3, 743, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P401 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 744, 3, 745, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P402 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 746, 3, 747, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P403 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 748, 3, 749, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P404 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 750, 3, 751, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P405 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 752, 3, 753, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P406 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 754, 3, 755, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P407 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 756, 3, 757, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P408 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 758, 3, 759, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P409 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 760, 3, 761, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P410 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 762, 3, 763, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P411 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 766, 3, 767, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P412 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 768, 3, 769, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P413 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 770, 3, 771, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P414 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 772, 3, 773, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P415 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 774, 3, 775, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P416 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 776, 3, 777, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P417 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 778, 3, 779, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P418 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 780, 3, 781, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P419 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 782, 3, 783, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P420 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 784, 3, 785, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P421 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 786, 3, 787, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P422 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 788, 3, 789, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P423 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 790, 3, 791, 56, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P424 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 800, 12, 800, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P425 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 801, 12, 801, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P426 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 802, 12, 802, 17, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P427 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 805, 27, 806, 43, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P428 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 807, 27, 808, 43, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P429 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 809, 27, 810, 43, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P430 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 811, 3, 811, 61, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P431 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 812, 3, 812, 61, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P432 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 813, 3, 813, 61, ["Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels", "Comparaisons avec OpenFisca"])
+const $P433 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 845, 12, 845, 16, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P434 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 849, 5, 852, 79, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P435 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 856, 12, 856, 16, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P436 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 860, 5, 863, 79, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P437 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 867, 12, 867, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P438 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 868, 12, 868, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P439 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 869, 12, 869, 23, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P440 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 870, 12, 870, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P441 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 871, 12, 871, 17, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P442 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 874, 27, 875, 43, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P443 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 876, 27, 877, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P444 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 879, 5, 880, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P445 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 881, 27, 882, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P446 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 883, 27, 884, 48, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P447 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 885, 3, 886, 72, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P448 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 887, 3, 887, 103, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P449 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 888, 3, 888, 109, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P450 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 889, 3, 889, 103, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P451 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 890, 3, 890, 103, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P452 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 891, 3, 892, 115, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P453 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 893, 3, 894, 115, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P454 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 896, 3, 897, 58, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P455 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 898, 3, 898, 85, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P456 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 899, 3, 900, 58, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P457 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 901, 3, 901, 85, ["Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS", "Comparaisons avec OpenFisca"])
+const $P458 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 920, 12, 920, 17, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P459 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 921, 12, 921, 17, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P460 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 922, 12, 922, 22, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P461 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 926, 5, 927, 48, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P462 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 929, 5, 930, 48, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P463 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 931, 32, 934, 30, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P464 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 935, 3, 937, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P465 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 935, 41, 937, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P466 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 938, 3, 940, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P467 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 938, 41, 940, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P468 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 941, 3, 943, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P469 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 941, 39, 943, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P470 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 945, 3, 948, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P471 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 946, 5, 948, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P472 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 949, 3, 952, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P473 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 950, 5, 952, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P474 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 953, 3, 955, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P475 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 953, 45, 955, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P476 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 956, 3, 958, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P477 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 956, 43, 958, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P478 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 959, 3, 962, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P479 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 960, 5, 962, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P480 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 963, 3, 965, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P481 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 963, 41, 965, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P482 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 966, 3, 968, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P483 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 966, 39, 968, 79, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P484 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 969, 3, 971, 58, ["Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017", "Comparaisons avec OpenFisca"])
+const $P485 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 985, 12, 985, 17, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
+const $P486 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 986, 12, 986, 17, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
+const $P487 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 989, 27, 992, 30, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
+const $P488 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 993, 27, 996, 30, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
+const $P489 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 997, 3, 1000, 65, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
+const $P490 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 1001, 3, 1004, 65, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
+const $P491 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 1005, 3, 1008, 65, ["Cotisation Apec : circulaires Agirc-Arrco des paramètres de l'année", "Comparaisons avec OpenFisca"])
 
 export interface ComparaisonImpotSocietes {
   readonly r: cgi219.ImpotSurLesSocietes;
@@ -696,6 +710,11 @@ export interface TestAgircArrco {
   readonly prevoyance: prevoyanceCadres1er.Cotisation;
 }
 
+export interface TestApec {
+  readonly a2021: agircArrcoApec.Cotisation;
+  readonly a2026: agircArrcoApec.Cotisation;
+}
+
 export interface TestImpotSocietes2023In {
 }
 
@@ -738,6 +757,9 @@ export interface TestChomageEtAgsIn {
 export interface TestAgircArrcoIn {
 }
 
+export interface TestApecIn {
+}
+
 export interface ComparaisonImpotSocietesIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -766,7 +788,7 @@ export interface TauxAgsOpenfiscaIn {
   readonly dIn: R.CDate;
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491];
 
 export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: ComparaisonImpotSocietesIn): ComparaisonImpotSocietes {
   let dateAppreciation!: R.CDate;
@@ -794,9 +816,9 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
   dateAppreciation = comparaisonImpotSocietesIn.dateAppreciationIn;
   result = cgi219.impotSurLesSocietes({ dateAppreciationIn: dateAppreciation, beneficeImposableIn: BigInt(10000000), chiffreAffairesIn: BigInt(200000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
   result1 = { tauxNormal: result.tauxNormal, tauxReduit: result.tauxReduit, plafondBeneficeDouzeMois: result.plafondBeneficeDouzeMois, plafondChiffreAffaires: result.plafondChiffreAffaires, beneficeArrondi: result.beneficeArrondi, chiffreAffairesDouzeMois: result.chiffreAffairesDouzeMois, tauxReduitApplicable: result.tauxReduitApplicable, plafondTauxReduit: result.plafondTauxReduit, baseTauxReduit: result.baseTauxReduit, baseTauxNormal: result.baseTauxNormal, impotTauxReduit: result.impotTauxReduit, impotTauxNormal: result.impotTauxNormal, impot: result.impot };
-  r__1 = R.present([result1, loc[193]] as const);
+  r__1 = R.present([result1, loc[199]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[188]);
+    R.error("NoValue", loc[194]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -804,9 +826,9 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
   }
   result__1 = openfiscaTaxationSocietes.impotSocieteTauxNormal({ dateAppreciationIn: dateAppreciation });
   result1__1 = { valeur: result__1.valeur };
-  tauxNormal__1 = R.present([result1__1.valeur, loc[194]] as const);
+  tauxNormal__1 = R.present([result1__1.valeur, loc[200]] as const);
   if (tauxNormal__1.tag === "Absent") {
-    R.error("NoValue", loc[189]);
+    R.error("NoValue", loc[195]);
   }
   else if (tauxNormal__1.tag === "Present") {
     arg = tauxNormal__1.value;
@@ -814,9 +836,9 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
   }
   result__2 = openfiscaTaxationSocietes.impotSocieteTauxReduit({ dateAppreciationIn: dateAppreciation });
   result1__2 = { valeur: result__2.valeur };
-  tauxReduit__1 = R.present([result1__2.valeur, loc[195]] as const);
+  tauxReduit__1 = R.present([result1__2.valeur, loc[201]] as const);
   if (tauxReduit__1.tag === "Absent") {
-    R.error("NoValue", loc[190]);
+    R.error("NoValue", loc[196]);
   }
   else if (tauxReduit__1.tag === "Present") {
     arg = tauxReduit__1.value;
@@ -824,9 +846,9 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
   }
   result__3 = openfiscaTaxationSocietes.impotSocieteSeuilSuperieurBeneficesTauxReduit({ dateAppreciationIn: dateAppreciation });
   result1__3 = { valeur: result__3.valeur };
-  seuilTauxReduit__1 = R.present([result1__3.valeur, loc[196]] as const);
+  seuilTauxReduit__1 = R.present([result1__3.valeur, loc[202]] as const);
   if (seuilTauxReduit__1.tag === "Absent") {
-    R.error("NoValue", loc[191]);
+    R.error("NoValue", loc[197]);
   }
   else if (seuilTauxReduit__1.tag === "Present") {
     arg = seuilTauxReduit__1.value;
@@ -834,9 +856,9 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
   }
   result__4 = openfiscaTaxationSocietes.impotSocietePlafondCaTauxReduit({ dateAppreciationIn: dateAppreciation });
   result1__4 = { valeur: result__4.valeur };
-  plafondChiffreAffaires1 = R.present([result1__4.valeur, loc[197]] as const);
+  plafondChiffreAffaires1 = R.present([result1__4.valeur, loc[203]] as const);
   if (plafondChiffreAffaires1.tag === "Absent") {
-    R.error("NoValue", loc[192]);
+    R.error("NoValue", loc[198]);
   }
   else if (plafondChiffreAffaires1.tag === "Present") {
     arg = plafondChiffreAffaires1.value;
@@ -845,19 +867,19 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
   if ((!(r.plafondTauxReduit === seuilTauxReduit))) {
     seuilTauxReduit;
     r;
-    R.error("AssertionFailed", loc[198]);
+    R.error("AssertionFailed", loc[204]);
   }
   if ((!(r.impotTauxReduit === R.multMonRat(seuilTauxReduit, tauxReduit)))) {
     seuilTauxReduit;
     tauxReduit;
     r;
-    R.error("AssertionFailed", loc[199]);
+    R.error("AssertionFailed", loc[205]);
   }
   if ((!(r.impotTauxNormal === R.multMonRat((BigInt(10000000) - seuilTauxReduit), tauxNormal)))) {
     seuilTauxReduit;
     tauxNormal;
     r;
-    R.error("AssertionFailed", loc[200]);
+    R.error("AssertionFailed", loc[206]);
   }
   return { r: r, tauxNormal: tauxNormal, tauxReduit: tauxReduit, seuilTauxReduit: seuilTauxReduit, plafondChiffreAffaires: plafondChiffreAffaires__1 };
 }
@@ -876,9 +898,9 @@ export function plafondChiffreAffaires(plafondChiffreAffairesIn: PlafondChiffreA
   dateAppreciation = plafondChiffreAffairesIn.dateAppreciationIn;
   result = cgi219.impotSurLesSocietes({ dateAppreciationIn: dateAppreciation, beneficeImposableIn: BigInt(10000000), chiffreAffairesIn: BigInt(900000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
   result1 = { tauxNormal: result.tauxNormal, tauxReduit: result.tauxReduit, plafondBeneficeDouzeMois: result.plafondBeneficeDouzeMois, plafondChiffreAffaires: result.plafondChiffreAffaires, beneficeArrondi: result.beneficeArrondi, chiffreAffairesDouzeMois: result.chiffreAffairesDouzeMois, tauxReduitApplicable: result.tauxReduitApplicable, plafondTauxReduit: result.plafondTauxReduit, baseTauxReduit: result.baseTauxReduit, baseTauxNormal: result.baseTauxNormal, impotTauxReduit: result.impotTauxReduit, impotTauxNormal: result.impotTauxNormal, impot: result.impot };
-  kledg__1 = R.present([result1.tauxReduitApplicable, loc[203]] as const);
+  kledg__1 = R.present([result1.tauxReduitApplicable, loc[209]] as const);
   if (kledg__1.tag === "Absent") {
-    R.error("NoValue", loc[201]);
+    R.error("NoValue", loc[207]);
   }
   else if (kledg__1.tag === "Present") {
     arg = kledg__1.value;
@@ -886,9 +908,9 @@ export function plafondChiffreAffaires(plafondChiffreAffairesIn: PlafondChiffreA
   }
   result__1 = openfiscaTaxationSocietes.impotSocietePlafondCaTauxReduit({ dateAppreciationIn: dateAppreciation });
   result1__1 = { valeur: result__1.valeur };
-  plafondOpenfisca__1 = R.present([result1__1.valeur, loc[204]] as const);
+  plafondOpenfisca__1 = R.present([result1__1.valeur, loc[210]] as const);
   if (plafondOpenfisca__1.tag === "Absent") {
-    R.error("NoValue", loc[202]);
+    R.error("NoValue", loc[208]);
   }
   else if (plafondOpenfisca__1.tag === "Present") {
     arg = plafondOpenfisca__1.value;
@@ -905,9 +927,9 @@ export function testImpotSocietes2023(testImpotSocietes2023In: TestImpotSocietes
   let arg!: readonly [ComparaisonImpotSocietes, R.SourcePosition];
   result = comparaisonImpotSocietes({ dateAppreciationIn: R.date(2023, 12, 31) });
   result1 = { r: result.r, tauxNormal: result.tauxNormal, tauxReduit: result.tauxReduit, seuilTauxReduit: result.seuilTauxReduit, plafondChiffreAffaires: result.plafondChiffreAffaires };
-  c__1 = R.present([result1, loc[206]] as const);
+  c__1 = R.present([result1, loc[212]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[205]);
+    R.error("NoValue", loc[211]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -924,9 +946,9 @@ export function testImpotSocietes2026(testImpotSocietes2026In: TestImpotSocietes
   let arg!: readonly [ComparaisonImpotSocietes, R.SourcePosition];
   result = comparaisonImpotSocietes({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { r: result.r, tauxNormal: result.tauxNormal, tauxReduit: result.tauxReduit, seuilTauxReduit: result.seuilTauxReduit, plafondChiffreAffaires: result.plafondChiffreAffaires };
-  c__1 = R.present([result1, loc[208]] as const);
+  c__1 = R.present([result1, loc[214]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[207]);
+    R.error("NoValue", loc[213]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -943,9 +965,9 @@ export function testPlafondChiffreAffaires2026(testPlafondChiffreAffaires2026In:
   let arg!: readonly [PlafondChiffreAffaires, R.SourcePosition];
   result = plafondChiffreAffaires({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { kledg: result.kledg, plafondOpenfisca: result.plafondOpenfisca };
-  p__1 = R.present([result1, loc[210]] as const);
+  p__1 = R.present([result1, loc[216]] as const);
   if (p__1.tag === "Absent") {
-    R.error("NoValue", loc[209]);
+    R.error("NoValue", loc[215]);
   }
   else if (p__1.tag === "Present") {
     arg = p__1.value;
@@ -953,11 +975,11 @@ export function testPlafondChiffreAffaires2026(testPlafondChiffreAffaires2026In:
   }
   if ((!p.kledg)) {
     p;
-    R.error("AssertionFailed", loc[211]);
+    R.error("AssertionFailed", loc[217]);
   }
   if ((!(p.plafondOpenfisca === BigInt(763000000)))) {
     p;
-    R.error("AssertionFailed", loc[212]);
+    R.error("AssertionFailed", loc[218]);
   }
   return { p: p };
 }
@@ -974,9 +996,9 @@ export function testVieillessePlafonnee2026(testVieillessePlafonnee2026In: TestV
   let montant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   result = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2026, 1, 31) });
   result1 = { valeur: result.valeur };
-  pss__1 = R.present([result1.valeur, loc[215]] as const);
+  pss__1 = R.present([result1.valeur, loc[221]] as const);
   if (pss__1.tag === "Absent") {
-    R.error("NoValue", loc[213]);
+    R.error("NoValue", loc[219]);
   }
   else if (pss__1.tag === "Present") {
     arg = pss__1.value;
@@ -984,9 +1006,9 @@ export function testVieillessePlafonnee2026(testVieillessePlafonnee2026In: TestV
   }
   result__1 = openfiscaPsCotisationsSecuriteSocialeRegimeGeneral.cnavSalarieVieillessePlafonnee({ dateAppreciationIn: R.date(2026, 1, 31), assietteIn: R.multMonRat(pss, R.Decimal.of("2")), plafondSecuriteSocialeIn: pss });
   result1__1 = { montant: result__1.montant };
-  montant__1 = R.present([result1__1.montant, loc[216]] as const);
+  montant__1 = R.present([result1__1.montant, loc[222]] as const);
   if (montant__1.tag === "Absent") {
-    R.error("NoValue", loc[214]);
+    R.error("NoValue", loc[220]);
   }
   else if (montant__1.tag === "Present") {
     arg = montant__1.value;
@@ -994,11 +1016,11 @@ export function testVieillessePlafonnee2026(testVieillessePlafonnee2026In: TestV
   }
   if ((!(pss === BigInt(400500)))) {
     pss;
-    R.error("AssertionFailed", loc[217]);
+    R.error("AssertionFailed", loc[223]);
   }
   if ((!(montant === BigInt(27635)))) {
     montant;
-    R.error("AssertionFailed", loc[218]);
+    R.error("AssertionFailed", loc[224]);
   }
   return { pss: pss, montant: montant };
 }
@@ -1025,9 +1047,9 @@ export function comparaisonPlafond(comparaisonPlafondIn: ComparaisonPlafondIn): 
   result2 = { valeur: result1.valeur };
   result = securiteSocialeD242_19.valeursPlafond({ dateAppreciationIn: dateAppreciation, valeurMensuelleIn: result2.valeur, heuresAnnuellesIn: BigInt(1607) });
   result1__1 = { applicable: result.applicable, valeurHoraire: result.valeurHoraire, valeurHebdomadaire: result.valeurHebdomadaire, valeurQuinzaine: result.valeurQuinzaine, valeurTrimestrielle: result.valeurTrimestrielle, valeurAnnuelle: result.valeurAnnuelle };
-  r__1 = R.present([result1__1, loc[222]] as const);
+  r__1 = R.present([result1__1, loc[228]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[219]);
+    R.error("NoValue", loc[225]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1035,9 +1057,9 @@ export function comparaisonPlafond(comparaisonPlafondIn: ComparaisonPlafondIn): 
   }
   result__1 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: dateAppreciation });
   result1__2 = { valeur: result__1.valeur };
-  annuelOpenfisca__1 = R.present([result1__2.valeur, loc[223]] as const);
+  annuelOpenfisca__1 = R.present([result1__2.valeur, loc[229]] as const);
   if (annuelOpenfisca__1.tag === "Absent") {
-    R.error("NoValue", loc[220]);
+    R.error("NoValue", loc[226]);
   }
   else if (annuelOpenfisca__1.tag === "Present") {
     arg = annuelOpenfisca__1.value;
@@ -1045,9 +1067,9 @@ export function comparaisonPlafond(comparaisonPlafondIn: ComparaisonPlafondIn): 
   }
   result__2 = openfiscaPsPss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: dateAppreciation });
   result1__3 = { valeur: result__2.valeur };
-  horaireOpenfisca__1 = R.present([result1__3.valeur, loc[224]] as const);
+  horaireOpenfisca__1 = R.present([result1__3.valeur, loc[230]] as const);
   if (horaireOpenfisca__1.tag === "Absent") {
-    R.error("NoValue", loc[221]);
+    R.error("NoValue", loc[227]);
   }
   else if (horaireOpenfisca__1.tag === "Present") {
     arg = horaireOpenfisca__1.value;
@@ -1056,7 +1078,7 @@ export function comparaisonPlafond(comparaisonPlafondIn: ComparaisonPlafondIn): 
   if ((!(r.valeurAnnuelle === annuelOpenfisca))) {
     annuelOpenfisca;
     r;
-    R.error("AssertionFailed", loc[225]);
+    R.error("AssertionFailed", loc[231]);
   }
   return { r: r, annuelOpenfisca: annuelOpenfisca, horaireOpenfisca: horaireOpenfisca };
 }
@@ -1081,9 +1103,9 @@ export function comparaisonVieillesse(comparaisonVieillesseIn: ComparaisonVieill
   dateAppreciation = comparaisonVieillesseIn.dateAppreciationIn;
   result = securiteSocialeD242_4.cotisationsVieillesse({ dateAppreciationIn: dateAppreciation, assiettePlafonneeIn: BigInt(200000), assietteTotaleIn: BigInt(200000) });
   result1 = { applicable: result.applicable, tauxPlafonneEmployeur: result.tauxPlafonneEmployeur, tauxPlafonneSalarie: result.tauxPlafonneSalarie, tauxDeplafonneEmployeur: result.tauxDeplafonneEmployeur, tauxDeplafonneSalarie: result.tauxDeplafonneSalarie, cotisationPlafonneeEmployeur: result.cotisationPlafonneeEmployeur, cotisationPlafonneeSalarie: result.cotisationPlafonneeSalarie, cotisationDeplafonneeEmployeur: result.cotisationDeplafonneeEmployeur, cotisationDeplafonneeSalarie: result.cotisationDeplafonneeSalarie };
-  r__1 = R.present([result1, loc[228]] as const);
+  r__1 = R.present([result1, loc[234]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[226]);
+    R.error("NoValue", loc[232]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1097,9 +1119,9 @@ export function comparaisonVieillesse(comparaisonVieillesseIn: ComparaisonVieill
   result1__3 = { montant: result__3.montant };
   result__4 = openfiscaPsCotisationsSecuriteSocialeRegimeGeneral.cnavSalarieVieillesseDeplafonnee({ dateAppreciationIn: dateAppreciation, assietteIn: BigInt(200000), plafondSecuriteSocialeIn: BigInt(400000) });
   result1__4 = { montant: result__4.montant };
-  egalAOpenfisca__1 = R.present([((r.cotisationPlafonneeEmployeur === result1__1.montant) && ((r.cotisationPlafonneeSalarie === result1__2.montant) && ((r.cotisationDeplafonneeEmployeur === result1__3.montant) && (r.cotisationDeplafonneeSalarie === result1__4.montant)))), loc[229]] as const);
+  egalAOpenfisca__1 = R.present([((r.cotisationPlafonneeEmployeur === result1__1.montant) && ((r.cotisationPlafonneeSalarie === result1__2.montant) && ((r.cotisationDeplafonneeEmployeur === result1__3.montant) && (r.cotisationDeplafonneeSalarie === result1__4.montant)))), loc[235]] as const);
   if (egalAOpenfisca__1.tag === "Absent") {
-    R.error("NoValue", loc[227]);
+    R.error("NoValue", loc[233]);
   }
   else if (egalAOpenfisca__1.tag === "Present") {
     arg = egalAOpenfisca__1.value;
@@ -1136,9 +1158,9 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   let c2026__1!: R.Option<readonly [ComparaisonPlafond, R.SourcePosition]>;
   result = comparaisonPlafond({ dateAppreciationIn: R.date(2019, 6, 30) });
   result1 = { r: result.r, annuelOpenfisca: result.annuelOpenfisca, horaireOpenfisca: result.horaireOpenfisca };
-  c2019__1 = R.present([result1, loc[236]] as const);
+  c2019__1 = R.present([result1, loc[242]] as const);
   if (c2019__1.tag === "Absent") {
-    R.error("NoValue", loc[230]);
+    R.error("NoValue", loc[236]);
   }
   else if (c2019__1.tag === "Present") {
     arg = c2019__1.value;
@@ -1146,9 +1168,9 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   }
   result__1 = comparaisonPlafond({ dateAppreciationIn: R.date(2020, 6, 30) });
   result1__1 = { r: result__1.r, annuelOpenfisca: result__1.annuelOpenfisca, horaireOpenfisca: result__1.horaireOpenfisca };
-  c2020__1 = R.present([result1__1, loc[237]] as const);
+  c2020__1 = R.present([result1__1, loc[243]] as const);
   if (c2020__1.tag === "Absent") {
-    R.error("NoValue", loc[231]);
+    R.error("NoValue", loc[237]);
   }
   else if (c2020__1.tag === "Present") {
     arg = c2020__1.value;
@@ -1156,9 +1178,9 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   }
   result__2 = comparaisonPlafond({ dateAppreciationIn: R.date(2023, 6, 30) });
   result1__2 = { r: result__2.r, annuelOpenfisca: result__2.annuelOpenfisca, horaireOpenfisca: result__2.horaireOpenfisca };
-  c2023__1 = R.present([result1__2, loc[238]] as const);
+  c2023__1 = R.present([result1__2, loc[244]] as const);
   if (c2023__1.tag === "Absent") {
-    R.error("NoValue", loc[232]);
+    R.error("NoValue", loc[238]);
   }
   else if (c2023__1.tag === "Present") {
     arg = c2023__1.value;
@@ -1166,9 +1188,9 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   }
   result__3 = comparaisonPlafond({ dateAppreciationIn: R.date(2024, 6, 30) });
   result1__3 = { r: result__3.r, annuelOpenfisca: result__3.annuelOpenfisca, horaireOpenfisca: result__3.horaireOpenfisca };
-  c2024__1 = R.present([result1__3, loc[239]] as const);
+  c2024__1 = R.present([result1__3, loc[245]] as const);
   if (c2024__1.tag === "Absent") {
-    R.error("NoValue", loc[233]);
+    R.error("NoValue", loc[239]);
   }
   else if (c2024__1.tag === "Present") {
     arg = c2024__1.value;
@@ -1176,9 +1198,9 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   }
   result__4 = comparaisonPlafond({ dateAppreciationIn: R.date(2025, 6, 30) });
   result1__4 = { r: result__4.r, annuelOpenfisca: result__4.annuelOpenfisca, horaireOpenfisca: result__4.horaireOpenfisca };
-  c2025__1 = R.present([result1__4, loc[240]] as const);
+  c2025__1 = R.present([result1__4, loc[246]] as const);
   if (c2025__1.tag === "Absent") {
-    R.error("NoValue", loc[234]);
+    R.error("NoValue", loc[240]);
   }
   else if (c2025__1.tag === "Present") {
     arg = c2025__1.value;
@@ -1186,9 +1208,9 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   }
   result__5 = comparaisonPlafond({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__5 = { r: result__5.r, annuelOpenfisca: result__5.annuelOpenfisca, horaireOpenfisca: result__5.horaireOpenfisca };
-  c2026__1 = R.present([result1__5, loc[241]] as const);
+  c2026__1 = R.present([result1__5, loc[247]] as const);
   if (c2026__1.tag === "Absent") {
-    R.error("NoValue", loc[235]);
+    R.error("NoValue", loc[241]);
   }
   else if (c2026__1.tag === "Present") {
     arg = c2026__1.value;
@@ -1196,31 +1218,31 @@ export function testPaiePlafond(testPaiePlafondIn: TestPaiePlafondIn): TestPaieP
   }
   if ((!(c2019.r.valeurHoraire === c2019.horaireOpenfisca))) {
     c2019;
-    R.error("AssertionFailed", loc[242]);
+    R.error("AssertionFailed", loc[248]);
   }
   if ((!(c2020.r.valeurHoraire === c2020.horaireOpenfisca))) {
     c2020;
-    R.error("AssertionFailed", loc[243]);
+    R.error("AssertionFailed", loc[249]);
   }
   if ((!(c2023.r.valeurHoraire === c2023.horaireOpenfisca))) {
     c2023;
-    R.error("AssertionFailed", loc[244]);
+    R.error("AssertionFailed", loc[250]);
   }
   if ((!(c2024.r.valeurHoraire === c2024.horaireOpenfisca))) {
     c2024;
-    R.error("AssertionFailed", loc[245]);
+    R.error("AssertionFailed", loc[251]);
   }
   if ((!(c2025.r.valeurHoraire === c2025.horaireOpenfisca))) {
     c2025;
-    R.error("AssertionFailed", loc[246]);
+    R.error("AssertionFailed", loc[252]);
   }
   if ((!(c2026.r.valeurHoraire === BigInt(3000)))) {
     c2026;
-    R.error("AssertionFailed", loc[247]);
+    R.error("AssertionFailed", loc[253]);
   }
   if ((!(c2026.horaireOpenfisca === BigInt(2900)))) {
     c2026;
-    R.error("AssertionFailed", loc[248]);
+    R.error("AssertionFailed", loc[254]);
   }
   return { c2019: c2019, c2020: c2020, c2023: c2023, c2024: c2024, c2025: c2025, c2026: c2026 };
 }
@@ -1241,9 +1263,9 @@ export function testPaieVieillesse(testPaieVieillesseIn: TestPaieVieillesseIn): 
   let c2026__1!: R.Option<readonly [ComparaisonVieillesse, R.SourcePosition]>;
   result = comparaisonVieillesse({ dateAppreciationIn: R.date(2019, 6, 30) });
   result1 = { r: result.r, egalAOpenfisca: result.egalAOpenfisca };
-  c2019__1 = R.present([result1, loc[252]] as const);
+  c2019__1 = R.present([result1, loc[258]] as const);
   if (c2019__1.tag === "Absent") {
-    R.error("NoValue", loc[249]);
+    R.error("NoValue", loc[255]);
   }
   else if (c2019__1.tag === "Present") {
     arg = c2019__1.value;
@@ -1251,9 +1273,9 @@ export function testPaieVieillesse(testPaieVieillesseIn: TestPaieVieillesseIn): 
   }
   result__1 = comparaisonVieillesse({ dateAppreciationIn: R.date(2024, 6, 30) });
   result1__1 = { r: result__1.r, egalAOpenfisca: result__1.egalAOpenfisca };
-  c2024__1 = R.present([result1__1, loc[253]] as const);
+  c2024__1 = R.present([result1__1, loc[259]] as const);
   if (c2024__1.tag === "Absent") {
-    R.error("NoValue", loc[250]);
+    R.error("NoValue", loc[256]);
   }
   else if (c2024__1.tag === "Present") {
     arg = c2024__1.value;
@@ -1261,9 +1283,9 @@ export function testPaieVieillesse(testPaieVieillesseIn: TestPaieVieillesseIn): 
   }
   result__2 = comparaisonVieillesse({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__2 = { r: result__2.r, egalAOpenfisca: result__2.egalAOpenfisca };
-  c2026__1 = R.present([result1__2, loc[254]] as const);
+  c2026__1 = R.present([result1__2, loc[260]] as const);
   if (c2026__1.tag === "Absent") {
-    R.error("NoValue", loc[251]);
+    R.error("NoValue", loc[257]);
   }
   else if (c2026__1.tag === "Present") {
     arg = c2026__1.value;
@@ -1271,15 +1293,15 @@ export function testPaieVieillesse(testPaieVieillesseIn: TestPaieVieillesseIn): 
   }
   if ((!c2019.egalAOpenfisca)) {
     c2019;
-    R.error("AssertionFailed", loc[255]);
+    R.error("AssertionFailed", loc[261]);
   }
   if ((!c2024.egalAOpenfisca)) {
     c2024;
-    R.error("AssertionFailed", loc[256]);
+    R.error("AssertionFailed", loc[262]);
   }
   if ((!c2026.egalAOpenfisca)) {
     c2026;
-    R.error("AssertionFailed", loc[257]);
+    R.error("AssertionFailed", loc[263]);
   }
   return { c2019: c2019, c2024: c2024, c2026: c2026 };
 }
@@ -1344,9 +1366,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   let result1__18!: openfiscaPsAutresTaxesParticipationsAssisesSalaires.FnalContributionPlusDe50Salaries;
   result = securiteSocialeD242_3.cotisationMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(200000), salarieArticleL131_9In: false, reductionTauxEmployeurIn: R.Decimal.of("0") });
   result1 = { applicable: result.applicable, tauxEmployeur: result.tauxEmployeur, tauxSalarie: result.tauxSalarie, cotisationEmployeur: result.cotisationEmployeur, cotisationSalarie: result.cotisationSalarie };
-  maladie__1 = R.present([result1, loc[267]] as const);
+  maladie__1 = R.present([result1, loc[273]] as const);
   if (maladie__1.tag === "Absent") {
-    R.error("NoValue", loc[258]);
+    R.error("NoValue", loc[264]);
   }
   else if (maladie__1.tag === "Present") {
     arg = maladie__1.value;
@@ -1354,9 +1376,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__1 = securiteSocialeD241_3_1.cotisationAllocationsFamiliales({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(200000), reductionTauxIn: R.Decimal.of("0") });
   result1__1 = { applicable: result__1.applicable, taux: result__1.taux, cotisation: result__1.cotisation };
-  famille__1 = R.present([result1__1, loc[268]] as const);
+  famille__1 = R.present([result1__1, loc[274]] as const);
   if (famille__1.tag === "Absent") {
-    R.error("NoValue", loc[259]);
+    R.error("NoValue", loc[265]);
   }
   else if (famille__1.tag === "Present") {
     arg = famille__1.value;
@@ -1364,9 +1386,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__2 = securiteSocialeL137_40.contributionSolidariteAutonomie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(200000) });
   result1__2 = { applicable: result__2.applicable, taux: result__2.taux, contribution: result__2.contribution };
-  autonomie__1 = R.present([result1__2, loc[269]] as const);
+  autonomie__1 = R.present([result1__2, loc[275]] as const);
   if (autonomie__1.tag === "Absent") {
-    R.error("NoValue", loc[260]);
+    R.error("NoValue", loc[266]);
   }
   else if (autonomie__1.tag === "Present") {
     arg = autonomie__1.value;
@@ -1374,9 +1396,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__3 = securiteSocialeL136_2.assietteCsg({ dateAppreciationIn: R.date(2026, 6, 30), revenusAvecReductionIn: BigInt(2000000), revenusSansReductionIn: BigInt(0), plafondIn: BigInt(400500) });
   result1__3 = { applicable: result__3.applicable, partReduite: result__3.partReduite, reduction: result__3.reduction, assiette: result__3.assiette };
-  assietteCsg__1 = R.present([result1__3, loc[270]] as const);
+  assietteCsg__1 = R.present([result1__3, loc[276]] as const);
   if (assietteCsg__1.tag === "Absent") {
-    R.error("NoValue", loc[261]);
+    R.error("NoValue", loc[267]);
   }
   else if (assietteCsg__1.tag === "Present") {
     arg = assietteCsg__1.value;
@@ -1384,9 +1406,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__4 = securiteSocialeL136_8.contributionSocialeGeneralisee({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("RevenusActivite", R.UNIT, 0), assietteIn: BigInt(200000) });
   result1__4 = { applicable: result__4.applicable, taux: result__4.taux, contribution: result__4.contribution };
-  csg__1 = R.present([result1__4, loc[271]] as const);
+  csg__1 = R.present([result1__4, loc[277]] as const);
   if (csg__1.tag === "Absent") {
-    R.error("NoValue", loc[262]);
+    R.error("NoValue", loc[268]);
   }
   else if (csg__1.tag === "Present") {
     arg = csg__1.value;
@@ -1394,9 +1416,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__5 = cgi154Quinquies.csgDeductible({ dateAppreciationIn: R.date(2026, 6, 30), revenuDeRemplacementIn: false, tauxContributionIn: R.Decimal.of("23/250"), assietteIn: BigInt(200000) });
   result1__5 = { applicable: result__5.applicable, pointsDeductibles: result__5.pointsDeductibles, pointsNonDeductibles: result__5.pointsNonDeductibles, contributionDeductible: result__5.contributionDeductible, contributionNonDeductible: result__5.contributionNonDeductible };
-  deductible__1 = R.present([result1__5, loc[272]] as const);
+  deductible__1 = R.present([result1__5, loc[278]] as const);
   if (deductible__1.tag === "Absent") {
-    R.error("NoValue", loc[263]);
+    R.error("NoValue", loc[269]);
   }
   else if (deductible__1.tag === "Present") {
     arg = deductible__1.value;
@@ -1404,9 +1426,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__6 = ordonnance96_50_19.contributionRemboursementDetteSociale({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(200000) });
   result1__6 = { applicable: result__6.applicable, taux: result__6.taux, contribution: result__6.contribution };
-  crds__1 = R.present([result1__6, loc[273]] as const);
+  crds__1 = R.present([result1__6, loc[279]] as const);
   if (crds__1.tag === "Absent") {
-    R.error("NoValue", loc[264]);
+    R.error("NoValue", loc[270]);
   }
   else if (crds__1.tag === "Present") {
     arg = crds__1.value;
@@ -1414,9 +1436,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__7 = constructionEtDeLHabitationL813_5.contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("49"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400000), assietteTotaleIn: BigInt(500000) });
   result1__7 = { applicable: result__7.applicable, seuilEffectif: result__7.seuilEffectif, plafonnee: result__7.plafonnee, taux: result__7.taux, assiette: result__7.assiette, contribution: result__7.contribution };
-  fnal49__1 = R.present([result1__7, loc[274]] as const);
+  fnal49__1 = R.present([result1__7, loc[280]] as const);
   if (fnal49__1.tag === "Absent") {
-    R.error("NoValue", loc[265]);
+    R.error("NoValue", loc[271]);
   }
   else if (fnal49__1.tag === "Present") {
     arg = fnal49__1.value;
@@ -1424,9 +1446,9 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   }
   result__8 = constructionEtDeLHabitationL813_5.contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("50"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400000), assietteTotaleIn: BigInt(500000) });
   result1__8 = { applicable: result__8.applicable, seuilEffectif: result__8.seuilEffectif, plafonnee: result__8.plafonnee, taux: result__8.taux, assiette: result__8.assiette, contribution: result__8.contribution };
-  fnal50__1 = R.present([result1__8, loc[275]] as const);
+  fnal50__1 = R.present([result1__8, loc[281]] as const);
   if (fnal50__1.tag === "Absent") {
-    R.error("NoValue", loc[266]);
+    R.error("NoValue", loc[272]);
   }
   else if (fnal50__1.tag === "Present") {
     arg = fnal50__1.value;
@@ -1436,61 +1458,61 @@ export function testPaieTaux2026(testPaieTaux2026In: TestPaieTaux2026In): TestPa
   result1__9 = { valeur: result__9.valeur };
   if ((!(R.compareRat(maladie.tauxEmployeur, result1__9.valeur) === 0))) {
     maladie;
-    R.error("AssertionFailed", loc[276]);
+    R.error("AssertionFailed", loc[282]);
   }
   result__10 = openfiscaPsCotisationsSecuriteSocialeRegimeGeneral.familleEmployeurFamille({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(200000), plafondSecuriteSocialeIn: BigInt(400500) });
   result1__10 = { montant: result__10.montant };
   if ((!(famille.cotisation === result1__10.montant))) {
     famille;
-    R.error("AssertionFailed", loc[277]);
+    R.error("AssertionFailed", loc[283]);
   }
   result__11 = openfiscaPsCotisationsSecuriteSocialeRegimeGeneral.csaEmployeurCsa({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(200000), plafondSecuriteSocialeIn: BigInt(400500) });
   result1__11 = { montant: result__11.montant };
   if ((!(autonomie.contribution === result1__11.montant))) {
     autonomie;
-    R.error("AssertionFailed", loc[278]);
+    R.error("AssertionFailed", loc[284]);
   }
   result__12 = openfiscaPsContributionsSociales.csgActiviteAbattement({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(2000000), plafondSecuriteSocialeIn: BigInt(400500) });
   result1__12 = { montant: result__12.montant };
   if ((!(assietteCsg.reduction === result1__12.montant))) {
     assietteCsg;
-    R.error("AssertionFailed", loc[279]);
+    R.error("AssertionFailed", loc[285]);
   }
   result__13 = openfiscaPsContributionsSociales.csgActiviteTauxGlobal({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__13 = { valeur: result__13.valeur };
   if ((!(R.compareRat(csg.taux, result1__13.valeur) === 0))) {
     csg;
-    R.error("AssertionFailed", loc[280]);
+    R.error("AssertionFailed", loc[286]);
   }
   result__14 = openfiscaPsContributionsSociales.csgActiviteDeductible({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__14 = { valeur: result__14.valeur };
   if ((!(R.compareRat(deductible.pointsDeductibles, result1__14.valeur) === 0))) {
     deductible;
-    R.error("AssertionFailed", loc[281]);
+    R.error("AssertionFailed", loc[287]);
   }
   result__15 = openfiscaPsContributionsSociales.csgActiviteImposable({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__15 = { valeur: result__15.valeur };
   if ((!(R.compareRat(deductible.pointsNonDeductibles, result1__15.valeur) === 0))) {
     deductible;
-    R.error("AssertionFailed", loc[282]);
+    R.error("AssertionFailed", loc[288]);
   }
   result__16 = openfiscaPsContributionsSociales.crds({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__16 = { valeur: result__16.valeur };
   if ((!(R.compareRat(crds.taux, result1__16.valeur) === 0))) {
     crds;
-    R.error("AssertionFailed", loc[283]);
+    R.error("AssertionFailed", loc[289]);
   }
   result__17 = openfiscaPsAutresTaxesParticipationsAssisesSalaires.fnalContributionMoinsDe50Salaries({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(500000), plafondSecuriteSocialeIn: BigInt(400000) });
   result1__17 = { montant: result__17.montant };
   if ((!(fnal49.contribution === result1__17.montant))) {
     fnal49;
-    R.error("AssertionFailed", loc[284]);
+    R.error("AssertionFailed", loc[290]);
   }
   result__18 = openfiscaPsAutresTaxesParticipationsAssisesSalaires.fnalContributionPlusDe50Salaries({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(500000), plafondSecuriteSocialeIn: BigInt(400000) });
   result1__18 = { montant: result__18.montant };
   if ((!(fnal50.contribution === result1__18.montant))) {
     fnal50;
-    R.error("AssertionFailed", loc[285]);
+    R.error("AssertionFailed", loc[291]);
   }
   return { maladie: maladie, famille: famille, autonomie: autonomie, assietteCsg: assietteCsg, csg: csg, deductible: deductible, crds: crds, fnal49: fnal49, fnal50: fnal50 };
 }
@@ -1535,9 +1557,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   let result1__10!: openfiscaPsContributionsAssisesSpecifiquementAccessoiresSalaire.ForfaitSocialTauxReduit3;
   result = securiteSocialeL137_16.forfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("DroitCommun", R.UNIT, 0), assietteIn: BigInt(100000) });
   result1 = { applicable: result.applicable, taux: result.taux, contribution: result.contribution };
-  droitCommun__1 = R.present([result1.taux, loc[293]] as const);
+  droitCommun__1 = R.present([result1.taux, loc[299]] as const);
   if (droitCommun__1.tag === "Absent") {
-    R.error("NoValue", loc[286]);
+    R.error("NoValue", loc[292]);
   }
   else if (droitCommun__1.tag === "Present") {
     arg = droitCommun__1.value;
@@ -1545,9 +1567,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   }
   result__1 = securiteSocialeL137_16.forfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("PrevoyanceComplementaire", R.UNIT, 1), assietteIn: BigInt(100000) });
   result1__1 = { applicable: result__1.applicable, taux: result__1.taux, contribution: result__1.contribution };
-  prevoyance__1 = R.present([result1__1.taux, loc[294]] as const);
+  prevoyance__1 = R.present([result1__1.taux, loc[300]] as const);
   if (prevoyance__1.tag === "Absent") {
-    R.error("NoValue", loc[287]);
+    R.error("NoValue", loc[293]);
   }
   else if (prevoyance__1.tag === "Present") {
     arg = prevoyance__1.value;
@@ -1555,9 +1577,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   }
   result__2 = securiteSocialeL137_16.forfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("EpargneRetraiteTitresPme", R.UNIT, 5), assietteIn: BigInt(100000) });
   result1__2 = { applicable: result__2.applicable, taux: result__2.taux, contribution: result__2.contribution };
-  retraite__1 = R.present([result1__2.taux, loc[295]] as const);
+  retraite__1 = R.present([result1__2.taux, loc[301]] as const);
   if (retraite__1.tag === "Absent") {
-    R.error("NoValue", loc[288]);
+    R.error("NoValue", loc[294]);
   }
   else if (retraite__1.tag === "Present") {
     arg = retraite__1.value;
@@ -1565,9 +1587,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   }
   result__3 = securiteSocialeL137_16.forfaitSocial({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("AbondementTitresEntreprise", R.UNIT, 3), assietteIn: BigInt(100000) });
   result1__3 = { applicable: result__3.applicable, taux: result__3.taux, contribution: result__3.contribution };
-  abondement__1 = R.present([result1__3.taux, loc[296]] as const);
+  abondement__1 = R.present([result1__3.taux, loc[302]] as const);
   if (abondement__1.tag === "Absent") {
-    R.error("NoValue", loc[289]);
+    R.error("NoValue", loc[295]);
   }
   else if (abondement__1.tag === "Present") {
     arg = abondement__1.value;
@@ -1575,9 +1597,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   }
   result__4 = openfiscaPsAutresTaxesParticipationsAssisesSalaires.versementTransportSeuilEffectif({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__4 = { valeur: result__4.valeur };
-  seuilMobilite__1 = R.present([result1__4.valeur, loc[297]] as const);
+  seuilMobilite__1 = R.present([result1__4.valeur, loc[303]] as const);
   if (seuilMobilite__1.tag === "Absent") {
-    R.error("NoValue", loc[290]);
+    R.error("NoValue", loc[296]);
   }
   else if (seuilMobilite__1.tag === "Present") {
     arg = seuilMobilite__1.value;
@@ -1585,9 +1607,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   }
   result__5 = generalDesCollectivitesTerritorialesL2333_64.assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("10"), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1__5 = { applicable: result__5.applicable, exonere: result__5.exonere, assujetti: result__5.assujetti, fractionDue: result__5.fractionDue };
-  e10__1 = R.present([result1__5.assujetti, loc[298]] as const);
+  e10__1 = R.present([result1__5.assujetti, loc[304]] as const);
   if (e10__1.tag === "Absent") {
-    R.error("NoValue", loc[291]);
+    R.error("NoValue", loc[297]);
   }
   else if (e10__1.tag === "Present") {
     arg = e10__1.value;
@@ -1595,9 +1617,9 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   }
   result__6 = generalDesCollectivitesTerritorialesL2333_64.assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("11"), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1__6 = { applicable: result__6.applicable, exonere: result__6.exonere, assujetti: result__6.assujetti, fractionDue: result__6.fractionDue };
-  e11__1 = R.present([result1__6.assujetti, loc[299]] as const);
+  e11__1 = R.present([result1__6.assujetti, loc[305]] as const);
   if (e11__1.tag === "Absent") {
-    R.error("NoValue", loc[292]);
+    R.error("NoValue", loc[298]);
   }
   else if (e11__1.tag === "Present") {
     arg = e11__1.value;
@@ -1607,37 +1629,37 @@ export function testPaieForfaitSocialEtMobilite(testPaieForfaitSocialEtMobiliteI
   result1__7 = { valeur: result__7.valeur };
   if ((!(R.compareRat(droitCommun, result1__7.valeur) === 0))) {
     droitCommun;
-    R.error("AssertionFailed", loc[300]);
+    R.error("AssertionFailed", loc[306]);
   }
   result__8 = openfiscaPsContributionsAssisesSpecifiquementAccessoiresSalaire.forfaitSocialTauxReduit1({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__8 = { valeur: result__8.valeur };
   if ((!(R.compareRat(prevoyance, result1__8.valeur) === 0))) {
     prevoyance;
-    R.error("AssertionFailed", loc[301]);
+    R.error("AssertionFailed", loc[307]);
   }
   result__9 = openfiscaPsContributionsAssisesSpecifiquementAccessoiresSalaire.forfaitSocialTauxReduit2({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__9 = { valeur: result__9.valeur };
   if ((!(R.compareRat(retraite, result1__9.valeur) === 0))) {
     retraite;
-    R.error("AssertionFailed", loc[302]);
+    R.error("AssertionFailed", loc[308]);
   }
   result__10 = openfiscaPsContributionsAssisesSpecifiquementAccessoiresSalaire.forfaitSocialTauxReduit3({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__10 = { valeur: result__10.valeur };
   if ((!(R.compareRat(abondement, result1__10.valeur) === 0))) {
     abondement;
-    R.error("AssertionFailed", loc[303]);
+    R.error("AssertionFailed", loc[309]);
   }
   if ((!(R.compareRat(seuilMobilite, R.Decimal.of("11")) === 0))) {
     seuilMobilite;
-    R.error("AssertionFailed", loc[304]);
+    R.error("AssertionFailed", loc[310]);
   }
   if ((!(!e10))) {
     e10;
-    R.error("AssertionFailed", loc[305]);
+    R.error("AssertionFailed", loc[311]);
   }
   if ((!e11)) {
     e11;
-    R.error("AssertionFailed", loc[306]);
+    R.error("AssertionFailed", loc[312]);
   }
   return { droitCommun: droitCommun, prevoyance: prevoyance, retraite: retraite, abondement: abondement, seuilMobilite: seuilMobilite, e10: e10, e11: e11 };
 }
@@ -1670,9 +1692,9 @@ export function comparaisonReductionGenerale(comparaisonReductionGeneraleIn: Com
   dateAppreciation = comparaisonReductionGeneraleIn.dateAppreciationIn;
   result = securiteSocialeD241_7.valeurMaximale({ dateAppreciationIn: dateAppreciation, fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent });
   result1 = { tMin: result.tMin, tDelta: result.tDelta, valeurMaximale: result.valeurMaximale };
-  premier__1 = R.present([result1.valeurMaximale, loc[313]] as const);
+  premier__1 = R.present([result1.valeurMaximale, loc[319]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[307]);
+    R.error("NoValue", loc[313]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
@@ -1680,9 +1702,9 @@ export function comparaisonReductionGenerale(comparaisonReductionGeneraleIn: Com
   }
   result__1 = securiteSocialeD241_7.valeurMaximale({ dateAppreciationIn: dateAppreciation, fnalIn: R.inj("FnalSecond", R.UNIT, 1), sommeTauxEffectifsIn: R.absent });
   result1__1 = { tMin: result__1.tMin, tDelta: result__1.tDelta, valeurMaximale: result__1.valeurMaximale };
-  second__1 = R.present([result1__1.valeurMaximale, loc[314]] as const);
+  second__1 = R.present([result1__1.valeurMaximale, loc[320]] as const);
   if (second__1.tag === "Absent") {
-    R.error("NoValue", loc[308]);
+    R.error("NoValue", loc[314]);
   }
   else if (second__1.tag === "Present") {
     arg = second__1.value;
@@ -1705,9 +1727,9 @@ export function comparaisonReductionGenerale(comparaisonReductionGeneraleIn: Com
         premierOpenfisca__1 = R.addRat(result1__2.valeur, result1__3.valeur);
      }
   }
-  premierOpenfisca__2 = R.present([premierOpenfisca__1, loc[315]] as const);
+  premierOpenfisca__2 = R.present([premierOpenfisca__1, loc[321]] as const);
   if (premierOpenfisca__2.tag === "Absent") {
-    R.error("NoValue", loc[309]);
+    R.error("NoValue", loc[315]);
   }
   else if (premierOpenfisca__2.tag === "Present") {
     arg = premierOpenfisca__2.value;
@@ -1730,9 +1752,9 @@ export function comparaisonReductionGenerale(comparaisonReductionGeneraleIn: Com
         secondOpenfisca__1 = R.addRat(result1__2.valeur, result1__3.valeur);
      }
   }
-  secondOpenfisca__2 = R.present([secondOpenfisca__1, loc[316]] as const);
+  secondOpenfisca__2 = R.present([secondOpenfisca__1, loc[322]] as const);
   if (secondOpenfisca__2.tag === "Absent") {
-    R.error("NoValue", loc[310]);
+    R.error("NoValue", loc[316]);
   }
   else if (secondOpenfisca__2.tag === "Present") {
     arg = secondOpenfisca__2.value;
@@ -1740,9 +1762,9 @@ export function comparaisonReductionGenerale(comparaisonReductionGeneraleIn: Com
   }
   result__2 = securiteSocialeL241_13.reduction({ dateAppreciationIn: dateAppreciation, remunerationIn: BigInt(0), salaireMinimumIn: BigInt(0), coefficientIn: R.Decimal.of("0") });
   result1__2 = { multiple: result__2.multiple, plafond: result__2.plafond, eligible: result__2.eligible, montant: result__2.montant };
-  multiple__1 = R.present([result1__2.multiple, loc[317]] as const);
+  multiple__1 = R.present([result1__2.multiple, loc[323]] as const);
   if (multiple__1.tag === "Absent") {
-    R.error("NoValue", loc[311]);
+    R.error("NoValue", loc[317]);
   }
   else if (multiple__1.tag === "Present") {
     arg = multiple__1.value;
@@ -1750,9 +1772,9 @@ export function comparaisonReductionGenerale(comparaisonReductionGeneraleIn: Com
   }
   result__3 = openfiscaPsReductionsCotisationsSociales.allegementGeneralEnsembleDesEntreprisesPlafond({ dateAppreciationIn: dateAppreciation });
   result1__3 = { valeur: result__3.valeur };
-  plafondOpenfisca__1 = R.present([result1__3.valeur, loc[318]] as const);
+  plafondOpenfisca__1 = R.present([result1__3.valeur, loc[324]] as const);
   if (plafondOpenfisca__1.tag === "Absent") {
-    R.error("NoValue", loc[312]);
+    R.error("NoValue", loc[318]);
   }
   else if (plafondOpenfisca__1.tag === "Present") {
     arg = plafondOpenfisca__1.value;
@@ -1805,9 +1827,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   let puissance__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   result = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2019, 10, 1) });
   result1 = { premier: result.premier, second: result.second, premierOpenfisca: result.premierOpenfisca, secondOpenfisca: result.secondOpenfisca, multiple: result.multiple, plafondOpenfisca: result.plafondOpenfisca };
-  c2019__1 = R.present([result1, loc[329]] as const);
+  c2019__1 = R.present([result1, loc[335]] as const);
   if (c2019__1.tag === "Absent") {
-    R.error("NoValue", loc[319]);
+    R.error("NoValue", loc[325]);
   }
   else if (c2019__1.tag === "Present") {
     arg = c2019__1.value;
@@ -1815,9 +1837,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__1 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2020, 12, 31) });
   result1__1 = { premier: result__1.premier, second: result__1.second, premierOpenfisca: result__1.premierOpenfisca, secondOpenfisca: result__1.secondOpenfisca, multiple: result__1.multiple, plafondOpenfisca: result__1.plafondOpenfisca };
-  c2020__1 = R.present([result1__1, loc[333]] as const);
+  c2020__1 = R.present([result1__1, loc[339]] as const);
   if (c2020__1.tag === "Absent") {
-    R.error("NoValue", loc[320]);
+    R.error("NoValue", loc[326]);
   }
   else if (c2020__1.tag === "Present") {
     arg = c2020__1.value;
@@ -1825,9 +1847,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__2 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2021, 1, 1) });
   result1__2 = { premier: result__2.premier, second: result__2.second, premierOpenfisca: result__2.premierOpenfisca, secondOpenfisca: result__2.secondOpenfisca, multiple: result__2.multiple, plafondOpenfisca: result__2.plafondOpenfisca };
-  c2021__1 = R.present([result1__2, loc[336]] as const);
+  c2021__1 = R.present([result1__2, loc[342]] as const);
   if (c2021__1.tag === "Absent") {
-    R.error("NoValue", loc[321]);
+    R.error("NoValue", loc[327]);
   }
   else if (c2021__1.tag === "Present") {
     arg = c2021__1.value;
@@ -1835,9 +1857,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__3 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2022, 6, 30) });
   result1__3 = { premier: result__3.premier, second: result__3.second, premierOpenfisca: result__3.premierOpenfisca, secondOpenfisca: result__3.secondOpenfisca, multiple: result__3.multiple, plafondOpenfisca: result__3.plafondOpenfisca };
-  c2022__1 = R.present([result1__3, loc[339]] as const);
+  c2022__1 = R.present([result1__3, loc[345]] as const);
   if (c2022__1.tag === "Absent") {
-    R.error("NoValue", loc[322]);
+    R.error("NoValue", loc[328]);
   }
   else if (c2022__1.tag === "Present") {
     arg = c2022__1.value;
@@ -1845,9 +1867,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__4 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2023, 12, 31) });
   result1__4 = { premier: result__4.premier, second: result__4.second, premierOpenfisca: result__4.premierOpenfisca, secondOpenfisca: result__4.secondOpenfisca, multiple: result__4.multiple, plafondOpenfisca: result__4.plafondOpenfisca };
-  c2023__1 = R.present([result1__4, loc[342]] as const);
+  c2023__1 = R.present([result1__4, loc[348]] as const);
   if (c2023__1.tag === "Absent") {
-    R.error("NoValue", loc[323]);
+    R.error("NoValue", loc[329]);
   }
   else if (c2023__1.tag === "Present") {
     arg = c2023__1.value;
@@ -1855,9 +1877,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__5 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2024, 1, 1) });
   result1__5 = { premier: result__5.premier, second: result__5.second, premierOpenfisca: result__5.premierOpenfisca, secondOpenfisca: result__5.secondOpenfisca, multiple: result__5.multiple, plafondOpenfisca: result__5.plafondOpenfisca };
-  c2024__1 = R.present([result1__5, loc[345]] as const);
+  c2024__1 = R.present([result1__5, loc[351]] as const);
   if (c2024__1.tag === "Absent") {
-    R.error("NoValue", loc[324]);
+    R.error("NoValue", loc[330]);
   }
   else if (c2024__1.tag === "Present") {
     arg = c2024__1.value;
@@ -1865,9 +1887,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__6 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2025, 4, 30) });
   result1__6 = { premier: result__6.premier, second: result__6.second, premierOpenfisca: result__6.premierOpenfisca, secondOpenfisca: result__6.secondOpenfisca, multiple: result__6.multiple, plafondOpenfisca: result__6.plafondOpenfisca };
-  c2025Avril__1 = R.present([result1__6, loc[348]] as const);
+  c2025Avril__1 = R.present([result1__6, loc[354]] as const);
   if (c2025Avril__1.tag === "Absent") {
-    R.error("NoValue", loc[325]);
+    R.error("NoValue", loc[331]);
   }
   else if (c2025Avril__1.tag === "Present") {
     arg = c2025Avril__1.value;
@@ -1875,9 +1897,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__7 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2025, 5, 1) });
   result1__7 = { premier: result__7.premier, second: result__7.second, premierOpenfisca: result__7.premierOpenfisca, secondOpenfisca: result__7.secondOpenfisca, multiple: result__7.multiple, plafondOpenfisca: result__7.plafondOpenfisca };
-  c2025Mai__1 = R.present([result1__7, loc[351]] as const);
+  c2025Mai__1 = R.present([result1__7, loc[357]] as const);
   if (c2025Mai__1.tag === "Absent") {
-    R.error("NoValue", loc[326]);
+    R.error("NoValue", loc[332]);
   }
   else if (c2025Mai__1.tag === "Present") {
     arg = c2025Mai__1.value;
@@ -1885,9 +1907,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__8 = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2026, 12, 12) });
   result1__8 = { premier: result__8.premier, second: result__8.second, premierOpenfisca: result__8.premierOpenfisca, secondOpenfisca: result__8.secondOpenfisca, multiple: result__8.multiple, plafondOpenfisca: result__8.plafondOpenfisca };
-  c2026__1 = R.present([result1__8, loc[355]] as const);
+  c2026__1 = R.present([result1__8, loc[361]] as const);
   if (c2026__1.tag === "Absent") {
-    R.error("NoValue", loc[327]);
+    R.error("NoValue", loc[333]);
   }
   else if (c2026__1.tag === "Present") {
     arg = c2026__1.value;
@@ -1895,9 +1917,9 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   result__9 = openfiscaPsReductionsCotisationsSociales.allegementGeneralEnsembleDesEntreprisesPuissance({ dateAppreciationIn: R.date(2026, 12, 12) });
   result1__9 = { valeur: result__9.valeur };
-  puissance__1 = R.present([result1__9.valeur, loc[359]] as const);
+  puissance__1 = R.present([result1__9.valeur, loc[365]] as const);
   if (puissance__1.tag === "Absent") {
-    R.error("NoValue", loc[328]);
+    R.error("NoValue", loc[334]);
   }
   else if (puissance__1.tag === "Present") {
     arg = puissance__1.value;
@@ -1905,91 +1927,91 @@ export function testReductionGenerale(testReductionGeneraleIn: TestReductionGene
   }
   if ((!(R.compareRat(c2019.premier, c2019.premierOpenfisca) === 0))) {
     c2019;
-    R.error("AssertionFailed", loc[330]);
+    R.error("AssertionFailed", loc[336]);
   }
   if ((!(R.compareRat(c2019.second, c2019.secondOpenfisca) === 0))) {
     c2019;
-    R.error("AssertionFailed", loc[331]);
+    R.error("AssertionFailed", loc[337]);
   }
   if ((!(R.compareRat(c2019.multiple, c2019.plafondOpenfisca) === 0))) {
     c2019;
-    R.error("AssertionFailed", loc[332]);
+    R.error("AssertionFailed", loc[338]);
   }
   if ((!(R.compareRat(c2020.premier, c2020.premierOpenfisca) === 0))) {
     c2020;
-    R.error("AssertionFailed", loc[334]);
+    R.error("AssertionFailed", loc[340]);
   }
   if ((!(R.compareRat(c2020.second, c2020.secondOpenfisca) === 0))) {
     c2020;
-    R.error("AssertionFailed", loc[335]);
+    R.error("AssertionFailed", loc[341]);
   }
   if ((!(R.compareRat(c2021.premier, c2021.premierOpenfisca) === 0))) {
     c2021;
-    R.error("AssertionFailed", loc[337]);
+    R.error("AssertionFailed", loc[343]);
   }
   if ((!(R.compareRat(c2021.second, c2021.secondOpenfisca) === 0))) {
     c2021;
-    R.error("AssertionFailed", loc[338]);
+    R.error("AssertionFailed", loc[344]);
   }
   if ((!(R.compareRat(c2022.premier, c2022.premierOpenfisca) === 0))) {
     c2022;
-    R.error("AssertionFailed", loc[340]);
+    R.error("AssertionFailed", loc[346]);
   }
   if ((!(R.compareRat(c2022.second, c2022.secondOpenfisca) === 0))) {
     c2022;
-    R.error("AssertionFailed", loc[341]);
+    R.error("AssertionFailed", loc[347]);
   }
   if ((!(R.compareRat(c2023.premier, c2023.premierOpenfisca) === 0))) {
     c2023;
-    R.error("AssertionFailed", loc[343]);
+    R.error("AssertionFailed", loc[349]);
   }
   if ((!(R.compareRat(c2023.second, c2023.secondOpenfisca) === 0))) {
     c2023;
-    R.error("AssertionFailed", loc[344]);
+    R.error("AssertionFailed", loc[350]);
   }
   if ((!(R.compareRat(c2024.premier, c2024.premierOpenfisca) === 0))) {
     c2024;
-    R.error("AssertionFailed", loc[346]);
+    R.error("AssertionFailed", loc[352]);
   }
   if ((!(R.compareRat(c2024.second, c2024.secondOpenfisca) === 0))) {
     c2024;
-    R.error("AssertionFailed", loc[347]);
+    R.error("AssertionFailed", loc[353]);
   }
   if ((!(R.compareRat(c2025Avril.premier, c2025Avril.premierOpenfisca) === 0))) {
     c2025Avril;
-    R.error("AssertionFailed", loc[349]);
+    R.error("AssertionFailed", loc[355]);
   }
   if ((!(R.compareRat(c2025Avril.second, c2025Avril.secondOpenfisca) === 0))) {
     c2025Avril;
-    R.error("AssertionFailed", loc[350]);
+    R.error("AssertionFailed", loc[356]);
   }
   if ((!(R.compareRat(c2025Mai.premier, c2025Mai.premierOpenfisca) === 0))) {
     c2025Mai;
-    R.error("AssertionFailed", loc[352]);
+    R.error("AssertionFailed", loc[358]);
   }
   if ((!(R.compareRat(c2025Mai.second, c2025Mai.secondOpenfisca) === 0))) {
     c2025Mai;
-    R.error("AssertionFailed", loc[353]);
+    R.error("AssertionFailed", loc[359]);
   }
   if ((!(R.compareRat(c2025Mai.multiple, c2025Mai.plafondOpenfisca) === 0))) {
     c2025Mai;
-    R.error("AssertionFailed", loc[354]);
+    R.error("AssertionFailed", loc[360]);
   }
   if ((!(R.compareRat(c2026.premier, c2026.premierOpenfisca) === 0))) {
     c2026;
-    R.error("AssertionFailed", loc[356]);
+    R.error("AssertionFailed", loc[362]);
   }
   if ((!(R.compareRat(c2026.second, c2026.secondOpenfisca) === 0))) {
     c2026;
-    R.error("AssertionFailed", loc[357]);
+    R.error("AssertionFailed", loc[363]);
   }
   if ((!(R.compareRat(c2026.multiple, c2026.plafondOpenfisca) === 0))) {
     c2026;
-    R.error("AssertionFailed", loc[358]);
+    R.error("AssertionFailed", loc[364]);
   }
   if ((!(R.compareRat(puissance, R.Decimal.of("7/4")) === 0))) {
     puissance;
-    R.error("AssertionFailed", loc[360]);
+    R.error("AssertionFailed", loc[366]);
   }
   return { c2019: c2019, c2020: c2020, c2021: c2021, c2022: c2022, c2023: c2023, c2024: c2024, c2025Avril: c2025Avril, c2025Mai: c2025Mai, c2026: c2026, puissance: puissance };
 }
@@ -2002,9 +2024,9 @@ export function testReductionGenerale2019(testReductionGenerale2019In: TestReduc
   let arg!: readonly [ComparaisonReductionGenerale, R.SourcePosition];
   result = comparaisonReductionGenerale({ dateAppreciationIn: R.date(2019, 9, 30) });
   result1 = { premier: result.premier, second: result.second, premierOpenfisca: result.premierOpenfisca, secondOpenfisca: result.secondOpenfisca, multiple: result.multiple, plafondOpenfisca: result.plafondOpenfisca };
-  c__1 = R.present([result1, loc[362]] as const);
+  c__1 = R.present([result1, loc[368]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[361]);
+    R.error("NoValue", loc[367]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -2012,11 +2034,11 @@ export function testReductionGenerale2019(testReductionGenerale2019In: TestReduc
   }
   if ((!((R.compareRat(c.premier, R.Decimal.of("2809/10000")) === 0) && (R.compareRat(c.premierOpenfisca, R.Decimal.of("1607/5000")) === 0)))) {
     c;
-    R.error("AssertionFailed", loc[363]);
+    R.error("AssertionFailed", loc[369]);
   }
   if ((!((R.compareRat(c.second, R.Decimal.of("2849/10000")) === 0) && (R.compareRat(c.secondOpenfisca, R.Decimal.of("1627/5000")) === 0)))) {
     c;
-    R.error("AssertionFailed", loc[364]);
+    R.error("AssertionFailed", loc[370]);
   }
   return { c: c };
 }
@@ -2131,9 +2153,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   let result1__38!: openfiscaPsPss.PlafondSecuriteSocialeHoraire;
   result = decret2001_1069_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2002, 6, 30) });
   result1 = { applicable: result.applicable, dateEffet: result.dateEffet, enVigueur: result.enVigueur, valeurTrimestrielle: result.valeurTrimestrielle, valeurMensuelle: result.valeurMensuelle, valeurQuinzaine: result.valeurQuinzaine, valeurHebdomadaire: result.valeurHebdomadaire, valeurJournaliere: result.valeurJournaliere, valeurHoraire: result.valeurHoraire };
-  p2002__1 = R.present([result1, loc[379]] as const);
+  p2002__1 = R.present([result1, loc[385]] as const);
   if (p2002__1.tag === "Absent") {
-    R.error("NoValue", loc[365]);
+    R.error("NoValue", loc[371]);
   }
   else if (p2002__1.tag === "Present") {
     arg = p2002__1.value;
@@ -2141,9 +2163,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__1 = decret2002_1374_2.plafondSecuriteSociale({ dateAppreciationIn: R.date(2003, 6, 30) });
   result1__1 = { applicable: result__1.applicable, dateEffet: result__1.dateEffet, enVigueur: result__1.enVigueur, valeurTrimestrielle: result__1.valeurTrimestrielle, valeurMensuelle: result__1.valeurMensuelle, valeurQuinzaine: result__1.valeurQuinzaine, valeurHebdomadaire: result__1.valeurHebdomadaire, valeurJournaliere: result__1.valeurJournaliere, valeurHoraire: result__1.valeurHoraire };
-  p2003__1 = R.present([result1__1, loc[380]] as const);
+  p2003__1 = R.present([result1__1, loc[386]] as const);
   if (p2003__1.tag === "Absent") {
-    R.error("NoValue", loc[366]);
+    R.error("NoValue", loc[372]);
   }
   else if (p2003__1.tag === "Present") {
     arg = p2003__1.value;
@@ -2151,9 +2173,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__2 = decret2003_1159_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2004, 6, 30) });
   result1__2 = { applicable: result__2.applicable, dateEffet: result__2.dateEffet, enVigueur: result__2.enVigueur, valeurTrimestrielle: result__2.valeurTrimestrielle, valeurMensuelle: result__2.valeurMensuelle, valeurQuinzaine: result__2.valeurQuinzaine, valeurHebdomadaire: result__2.valeurHebdomadaire, valeurJournaliere: result__2.valeurJournaliere, valeurHoraire: result__2.valeurHoraire };
-  p2004__1 = R.present([result1__2, loc[381]] as const);
+  p2004__1 = R.present([result1__2, loc[387]] as const);
   if (p2004__1.tag === "Absent") {
-    R.error("NoValue", loc[367]);
+    R.error("NoValue", loc[373]);
   }
   else if (p2004__1.tag === "Present") {
     arg = p2004__1.value;
@@ -2161,9 +2183,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__3 = decret2004_1292_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2005, 6, 30) });
   result1__3 = { applicable: result__3.applicable, dateEffet: result__3.dateEffet, enVigueur: result__3.enVigueur, valeurTrimestrielle: result__3.valeurTrimestrielle, valeurMensuelle: result__3.valeurMensuelle, valeurQuinzaine: result__3.valeurQuinzaine, valeurHebdomadaire: result__3.valeurHebdomadaire, valeurJournaliere: result__3.valeurJournaliere, valeurHoraire: result__3.valeurHoraire };
-  p2005__1 = R.present([result1__3, loc[382]] as const);
+  p2005__1 = R.present([result1__3, loc[388]] as const);
   if (p2005__1.tag === "Absent") {
-    R.error("NoValue", loc[368]);
+    R.error("NoValue", loc[374]);
   }
   else if (p2005__1.tag === "Present") {
     arg = p2005__1.value;
@@ -2171,9 +2193,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__4 = arrete2005_12_02_636240_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2006, 6, 30) });
   result1__4 = { applicable: result__4.applicable, dateEffet: result__4.dateEffet, enVigueur: result__4.enVigueur, valeurTrimestrielle: result__4.valeurTrimestrielle, valeurMensuelle: result__4.valeurMensuelle, valeurQuinzaine: result__4.valeurQuinzaine, valeurHebdomadaire: result__4.valeurHebdomadaire, valeurJournaliere: result__4.valeurJournaliere, valeurHoraire: result__4.valeurHoraire };
-  p2006__1 = R.present([result1__4, loc[383]] as const);
+  p2006__1 = R.present([result1__4, loc[389]] as const);
   if (p2006__1.tag === "Absent") {
-    R.error("NoValue", loc[369]);
+    R.error("NoValue", loc[375]);
   }
   else if (p2006__1.tag === "Present") {
     arg = p2006__1.value;
@@ -2181,9 +2203,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__5 = arrete2006_11_15_616003_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2007, 6, 30) });
   result1__5 = { applicable: result__5.applicable, dateEffet: result__5.dateEffet, enVigueur: result__5.enVigueur, valeurTrimestrielle: result__5.valeurTrimestrielle, valeurMensuelle: result__5.valeurMensuelle, valeurQuinzaine: result__5.valeurQuinzaine, valeurHebdomadaire: result__5.valeurHebdomadaire, valeurJournaliere: result__5.valeurJournaliere, valeurHoraire: result__5.valeurHoraire };
-  p2007__1 = R.present([result1__5, loc[384]] as const);
+  p2007__1 = R.present([result1__5, loc[390]] as const);
   if (p2007__1.tag === "Absent") {
-    R.error("NoValue", loc[370]);
+    R.error("NoValue", loc[376]);
   }
   else if (p2007__1.tag === "Present") {
     arg = p2007__1.value;
@@ -2191,9 +2213,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__6 = arrete2007_10_30_651144_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2008, 6, 30) });
   result1__6 = { applicable: result__6.applicable, dateEffet: result__6.dateEffet, enVigueur: result__6.enVigueur, valeurAnnuelle: result__6.valeurAnnuelle, valeurTrimestrielle: result__6.valeurTrimestrielle, valeurMensuelle: result__6.valeurMensuelle, valeurQuinzaine: result__6.valeurQuinzaine, valeurHebdomadaire: result__6.valeurHebdomadaire, valeurJournaliere: result__6.valeurJournaliere, valeurHoraire: result__6.valeurHoraire };
-  p2008__1 = R.present([result1__6, loc[385]] as const);
+  p2008__1 = R.present([result1__6, loc[391]] as const);
   if (p2008__1.tag === "Absent") {
-    R.error("NoValue", loc[371]);
+    R.error("NoValue", loc[377]);
   }
   else if (p2008__1.tag === "Present") {
     arg = p2008__1.value;
@@ -2201,9 +2223,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__7 = decret2008_1394_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2009, 6, 30) });
   result1__7 = { applicable: result__7.applicable, dateEffet: result__7.dateEffet, enVigueur: result__7.enVigueur, valeurAnnuelle: result__7.valeurAnnuelle, valeurTrimestrielle: result__7.valeurTrimestrielle, valeurMensuelle: result__7.valeurMensuelle, valeurQuinzaine: result__7.valeurQuinzaine, valeurHebdomadaire: result__7.valeurHebdomadaire, valeurJournaliere: result__7.valeurJournaliere, valeurHoraire: result__7.valeurHoraire };
-  p2009__1 = R.present([result1__7, loc[386]] as const);
+  p2009__1 = R.present([result1__7, loc[392]] as const);
   if (p2009__1.tag === "Absent") {
-    R.error("NoValue", loc[372]);
+    R.error("NoValue", loc[378]);
   }
   else if (p2009__1.tag === "Present") {
     arg = p2009__1.value;
@@ -2211,9 +2233,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__8 = arrete2009_11_18_334833_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2010, 6, 30) });
   result1__8 = { applicable: result__8.applicable, dateEffet: result__8.dateEffet, enVigueur: result__8.enVigueur, valeurAnnuelle: result__8.valeurAnnuelle, valeurTrimestrielle: result__8.valeurTrimestrielle, valeurMensuelle: result__8.valeurMensuelle, valeurQuinzaine: result__8.valeurQuinzaine, valeurHebdomadaire: result__8.valeurHebdomadaire, valeurJournaliere: result__8.valeurJournaliere, valeurHoraire: result__8.valeurHoraire };
-  p2010__1 = R.present([result1__8, loc[387]] as const);
+  p2010__1 = R.present([result1__8, loc[393]] as const);
   if (p2010__1.tag === "Absent") {
-    R.error("NoValue", loc[373]);
+    R.error("NoValue", loc[379]);
   }
   else if (p2010__1.tag === "Present") {
     arg = p2010__1.value;
@@ -2221,9 +2243,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__9 = arrete2010_11_26_140577_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2011, 6, 30) });
   result1__9 = { applicable: result__9.applicable, dateEffet: result__9.dateEffet, enVigueur: result__9.enVigueur, valeurAnnuelle: result__9.valeurAnnuelle, valeurTrimestrielle: result__9.valeurTrimestrielle, valeurMensuelle: result__9.valeurMensuelle, valeurQuinzaine: result__9.valeurQuinzaine, valeurHebdomadaire: result__9.valeurHebdomadaire, valeurJournaliere: result__9.valeurJournaliere, valeurHoraire: result__9.valeurHoraire };
-  p2011__1 = R.present([result1__9, loc[388]] as const);
+  p2011__1 = R.present([result1__9, loc[394]] as const);
   if (p2011__1.tag === "Absent") {
-    R.error("NoValue", loc[374]);
+    R.error("NoValue", loc[380]);
   }
   else if (p2011__1.tag === "Present") {
     arg = p2011__1.value;
@@ -2231,9 +2253,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__10 = arrete2011_12_30_060928_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2012, 6, 30) });
   result1__10 = { applicable: result__10.applicable, dateEffet: result__10.dateEffet, enVigueur: result__10.enVigueur, valeurMensuelle: result__10.valeurMensuelle, valeurJournaliere: result__10.valeurJournaliere };
-  p2012__1 = R.present([result1__10, loc[389]] as const);
+  p2012__1 = R.present([result1__10, loc[395]] as const);
   if (p2012__1.tag === "Absent") {
-    R.error("NoValue", loc[375]);
+    R.error("NoValue", loc[381]);
   }
   else if (p2012__1.tag === "Present") {
     arg = p2012__1.value;
@@ -2241,9 +2263,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__11 = arrete2011_12_30_060928_2.plafondSecuriteSociale({ dateAppreciationIn: R.date(2012, 6, 30) });
   result1__11 = { applicable: result__11.applicable, dateEffet: result__11.dateEffet, enVigueur: result__11.enVigueur, valeurHoraire: result__11.valeurHoraire, valeurHebdomadaire: result__11.valeurHebdomadaire, valeurQuinzaine: result__11.valeurQuinzaine, valeurTrimestrielle: result__11.valeurTrimestrielle, valeurAnnuelle: result__11.valeurAnnuelle };
-  p2012Bis__1 = R.present([result1__11, loc[390]] as const);
+  p2012Bis__1 = R.present([result1__11, loc[396]] as const);
   if (p2012Bis__1.tag === "Absent") {
-    R.error("NoValue", loc[376]);
+    R.error("NoValue", loc[382]);
   }
   else if (p2012Bis__1.tag === "Present") {
     arg = p2012Bis__1.value;
@@ -2251,9 +2273,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__12 = arrete2012_12_12_805244_1.plafondSecuriteSociale({ dateAppreciationIn: R.date(2013, 6, 30) });
   result1__12 = { applicable: result__12.applicable, dateEffet: result__12.dateEffet, enVigueur: result__12.enVigueur, valeurMensuelle: result__12.valeurMensuelle, valeurJournaliere: result__12.valeurJournaliere };
-  p2013__1 = R.present([result1__12, loc[391]] as const);
+  p2013__1 = R.present([result1__12, loc[397]] as const);
   if (p2013__1.tag === "Absent") {
-    R.error("NoValue", loc[377]);
+    R.error("NoValue", loc[383]);
   }
   else if (p2013__1.tag === "Present") {
     arg = p2013__1.value;
@@ -2261,9 +2283,9 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   }
   result__13 = securiteSocialeD242_19.valeursPlafond({ dateAppreciationIn: R.date(2013, 6, 30), valeurMensuelleIn: p2013.valeurMensuelle, heuresAnnuellesIn: BigInt(1607) });
   result1__13 = { applicable: result__13.applicable, valeurHoraire: result__13.valeurHoraire, valeurHebdomadaire: result__13.valeurHebdomadaire, valeurQuinzaine: result__13.valeurQuinzaine, valeurTrimestrielle: result__13.valeurTrimestrielle, valeurAnnuelle: result__13.valeurAnnuelle };
-  v2013__1 = R.present([result1__13, loc[392]] as const);
+  v2013__1 = R.present([result1__13, loc[398]] as const);
   if (v2013__1.tag === "Absent") {
-    R.error("NoValue", loc[378]);
+    R.error("NoValue", loc[384]);
   }
   else if (v2013__1.tag === "Present") {
     arg = v2013__1.value;
@@ -2273,151 +2295,151 @@ export function testPlafondAvant2014(testPlafondAvant2014In: TestPlafondAvant201
   result1__14 = { valeur: result__14.valeur };
   if ((!(p2002.valeurMensuelle === result1__14.valeur))) {
     p2002;
-    R.error("AssertionFailed", loc[393]);
+    R.error("AssertionFailed", loc[399]);
   }
   result__15 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2003, 6, 30) });
   result1__15 = { valeur: result__15.valeur };
   if ((!(p2003.valeurMensuelle === result1__15.valeur))) {
     p2003;
-    R.error("AssertionFailed", loc[394]);
+    R.error("AssertionFailed", loc[400]);
   }
   result__16 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2004, 6, 30) });
   result1__16 = { valeur: result__16.valeur };
   if ((!(p2004.valeurMensuelle === result1__16.valeur))) {
     p2004;
-    R.error("AssertionFailed", loc[395]);
+    R.error("AssertionFailed", loc[401]);
   }
   result__17 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2005, 6, 30) });
   result1__17 = { valeur: result__17.valeur };
   if ((!(p2005.valeurMensuelle === result1__17.valeur))) {
     p2005;
-    R.error("AssertionFailed", loc[396]);
+    R.error("AssertionFailed", loc[402]);
   }
   result__18 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2006, 6, 30) });
   result1__18 = { valeur: result__18.valeur };
   if ((!(p2006.valeurMensuelle === result1__18.valeur))) {
     p2006;
-    R.error("AssertionFailed", loc[397]);
+    R.error("AssertionFailed", loc[403]);
   }
   result__19 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2007, 6, 30) });
   result1__19 = { valeur: result__19.valeur };
   if ((!(p2007.valeurMensuelle === result1__19.valeur))) {
     p2007;
-    R.error("AssertionFailed", loc[398]);
+    R.error("AssertionFailed", loc[404]);
   }
   result__20 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2008, 6, 30) });
   result1__20 = { valeur: result__20.valeur };
   if ((!(p2008.valeurMensuelle === result1__20.valeur))) {
     p2008;
-    R.error("AssertionFailed", loc[399]);
+    R.error("AssertionFailed", loc[405]);
   }
   result__21 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2009, 6, 30) });
   result1__21 = { valeur: result__21.valeur };
   if ((!(p2009.valeurMensuelle === result1__21.valeur))) {
     p2009;
-    R.error("AssertionFailed", loc[400]);
+    R.error("AssertionFailed", loc[406]);
   }
   result__22 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2010, 6, 30) });
   result1__22 = { valeur: result__22.valeur };
   if ((!(p2010.valeurMensuelle === result1__22.valeur))) {
     p2010;
-    R.error("AssertionFailed", loc[401]);
+    R.error("AssertionFailed", loc[407]);
   }
   result__23 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2011, 6, 30) });
   result1__23 = { valeur: result__23.valeur };
   if ((!(p2011.valeurMensuelle === result1__23.valeur))) {
     p2011;
-    R.error("AssertionFailed", loc[402]);
+    R.error("AssertionFailed", loc[408]);
   }
   result__24 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2012, 6, 30) });
   result1__24 = { valeur: result__24.valeur };
   if ((!(p2012.valeurMensuelle === result1__24.valeur))) {
     p2012;
-    R.error("AssertionFailed", loc[403]);
+    R.error("AssertionFailed", loc[409]);
   }
   result__25 = openfiscaPsPss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: R.date(2013, 6, 30) });
   result1__25 = { valeur: result__25.valeur };
   if ((!(p2013.valeurMensuelle === result1__25.valeur))) {
     p2013;
-    R.error("AssertionFailed", loc[404]);
+    R.error("AssertionFailed", loc[410]);
   }
   result__26 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2002, 6, 30) });
   result1__26 = { valeur: result__26.valeur };
   if ((!(R.multMonRat(p2002.valeurMensuelle, R.Decimal.of("12")) === result1__26.valeur))) {
     p2002;
-    R.error("AssertionFailed", loc[405]);
+    R.error("AssertionFailed", loc[411]);
   }
   result__27 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2007, 6, 30) });
   result1__27 = { valeur: result__27.valeur };
   if ((!(R.multMonRat(p2007.valeurMensuelle, R.Decimal.of("12")) === result1__27.valeur))) {
     p2007;
-    R.error("AssertionFailed", loc[406]);
+    R.error("AssertionFailed", loc[412]);
   }
   result__28 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2008, 6, 30) });
   result1__28 = { valeur: result__28.valeur };
   if ((!(p2008.valeurAnnuelle === result1__28.valeur))) {
     p2008;
-    R.error("AssertionFailed", loc[407]);
+    R.error("AssertionFailed", loc[413]);
   }
   result__29 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2009, 6, 30) });
   result1__29 = { valeur: result__29.valeur };
   if ((!(p2009.valeurAnnuelle === result1__29.valeur))) {
     p2009;
-    R.error("AssertionFailed", loc[408]);
+    R.error("AssertionFailed", loc[414]);
   }
   result__30 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2010, 6, 30) });
   result1__30 = { valeur: result__30.valeur };
   if ((!(p2010.valeurAnnuelle === result1__30.valeur))) {
     p2010;
-    R.error("AssertionFailed", loc[409]);
+    R.error("AssertionFailed", loc[415]);
   }
   result__31 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2011, 6, 30) });
   result1__31 = { valeur: result__31.valeur };
   if ((!(p2011.valeurAnnuelle === result1__31.valeur))) {
     p2011;
-    R.error("AssertionFailed", loc[410]);
+    R.error("AssertionFailed", loc[416]);
   }
   result__32 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2012, 6, 30) });
   result1__32 = { valeur: result__32.valeur };
   if ((!(p2012Bis.valeurAnnuelle === result1__32.valeur))) {
     p2012Bis;
-    R.error("AssertionFailed", loc[411]);
+    R.error("AssertionFailed", loc[417]);
   }
   result__33 = openfiscaPsPss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: R.date(2013, 6, 30) });
   result1__33 = { valeur: result__33.valeur };
   if ((!(v2013.valeurAnnuelle === result1__33.valeur))) {
     v2013;
-    R.error("AssertionFailed", loc[412]);
+    R.error("AssertionFailed", loc[418]);
   }
   result__34 = openfiscaPsPss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: R.date(2009, 6, 30) });
   result1__34 = { valeur: result__34.valeur };
   if ((!(p2009.valeurHoraire === result1__34.valeur))) {
     p2009;
-    R.error("AssertionFailed", loc[413]);
+    R.error("AssertionFailed", loc[419]);
   }
   result__35 = openfiscaPsPss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: R.date(2010, 6, 30) });
   result1__35 = { valeur: result__35.valeur };
   if ((!(p2010.valeurHoraire === result1__35.valeur))) {
     p2010;
-    R.error("AssertionFailed", loc[414]);
+    R.error("AssertionFailed", loc[420]);
   }
   result__36 = openfiscaPsPss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: R.date(2011, 6, 30) });
   result1__36 = { valeur: result__36.valeur };
   if ((!(p2011.valeurHoraire === result1__36.valeur))) {
     p2011;
-    R.error("AssertionFailed", loc[415]);
+    R.error("AssertionFailed", loc[421]);
   }
   result__37 = openfiscaPsPss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: R.date(2012, 6, 30) });
   result1__37 = { valeur: result__37.valeur };
   if ((!(p2012Bis.valeurHoraire === result1__37.valeur))) {
     p2012Bis;
-    R.error("AssertionFailed", loc[416]);
+    R.error("AssertionFailed", loc[422]);
   }
   result__38 = openfiscaPsPss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: R.date(2013, 6, 30) });
   result1__38 = { valeur: result__38.valeur };
   if ((!(v2013.valeurHoraire === result1__38.valeur))) {
     v2013;
-    R.error("AssertionFailed", loc[417]);
+    R.error("AssertionFailed", loc[423]);
   }
   return { p2002: p2002, p2003: p2003, p2004: p2004, p2005: p2005, p2006: p2006, p2007: p2007, p2008: p2008, p2009: p2009, p2010: p2010, p2011: p2011, p2012: p2012, p2012Bis: p2012Bis, p2013: p2013, v2013: v2013 };
 }
@@ -2438,9 +2460,9 @@ export function testPlafondHoraire2014a2016(testPlafondHoraire2014a2016In: TestP
   let c2016__1!: R.Option<readonly [ComparaisonPlafond, R.SourcePosition]>;
   result = comparaisonPlafond({ dateAppreciationIn: R.date(2014, 6, 30) });
   result1 = { r: result.r, annuelOpenfisca: result.annuelOpenfisca, horaireOpenfisca: result.horaireOpenfisca };
-  c2014__1 = R.present([result1, loc[421]] as const);
+  c2014__1 = R.present([result1, loc[427]] as const);
   if (c2014__1.tag === "Absent") {
-    R.error("NoValue", loc[418]);
+    R.error("NoValue", loc[424]);
   }
   else if (c2014__1.tag === "Present") {
     arg = c2014__1.value;
@@ -2448,9 +2470,9 @@ export function testPlafondHoraire2014a2016(testPlafondHoraire2014a2016In: TestP
   }
   result__1 = comparaisonPlafond({ dateAppreciationIn: R.date(2015, 6, 30) });
   result1__1 = { r: result__1.r, annuelOpenfisca: result__1.annuelOpenfisca, horaireOpenfisca: result__1.horaireOpenfisca };
-  c2015__1 = R.present([result1__1, loc[422]] as const);
+  c2015__1 = R.present([result1__1, loc[428]] as const);
   if (c2015__1.tag === "Absent") {
-    R.error("NoValue", loc[419]);
+    R.error("NoValue", loc[425]);
   }
   else if (c2015__1.tag === "Present") {
     arg = c2015__1.value;
@@ -2458,9 +2480,9 @@ export function testPlafondHoraire2014a2016(testPlafondHoraire2014a2016In: TestP
   }
   result__2 = comparaisonPlafond({ dateAppreciationIn: R.date(2016, 6, 30) });
   result1__2 = { r: result__2.r, annuelOpenfisca: result__2.annuelOpenfisca, horaireOpenfisca: result__2.horaireOpenfisca };
-  c2016__1 = R.present([result1__2, loc[423]] as const);
+  c2016__1 = R.present([result1__2, loc[429]] as const);
   if (c2016__1.tag === "Absent") {
-    R.error("NoValue", loc[420]);
+    R.error("NoValue", loc[426]);
   }
   else if (c2016__1.tag === "Present") {
     arg = c2016__1.value;
@@ -2468,15 +2490,15 @@ export function testPlafondHoraire2014a2016(testPlafondHoraire2014a2016In: TestP
   }
   if ((!(c2014.r.valeurHoraire === c2014.horaireOpenfisca))) {
     c2014;
-    R.error("AssertionFailed", loc[424]);
+    R.error("AssertionFailed", loc[430]);
   }
   if ((!(c2015.r.valeurHoraire === c2015.horaireOpenfisca))) {
     c2015;
-    R.error("AssertionFailed", loc[425]);
+    R.error("AssertionFailed", loc[431]);
   }
   if ((!(c2016.r.valeurHoraire === c2016.horaireOpenfisca))) {
     c2016;
-    R.error("AssertionFailed", loc[426]);
+    R.error("AssertionFailed", loc[432]);
   }
   return { c2014: c2014, c2015: c2015, c2016: c2016 };
 }
@@ -2491,9 +2513,9 @@ export function tauxChomageOpenfisca(tauxChomageOpenfiscaIn: TauxChomageOpenfisc
   d = tauxChomageOpenfiscaIn.dIn;
   result = openfiscaPsCotisationsRegimeAssuranceChomage.chomageEmployeurChomage({ dateAppreciationIn: d, assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
   result1 = { montant: result.montant };
-  taux__1 = R.present([R.divMonMon(loc[428], result1.montant, BigInt(100000000)), loc[428]] as const);
+  taux__1 = R.present([R.divMonMon(loc[434], result1.montant, BigInt(100000000)), loc[434]] as const);
   if (taux__1.tag === "Absent") {
-    R.error("NoValue", loc[427]);
+    R.error("NoValue", loc[433]);
   }
   else if (taux__1.tag === "Present") {
     arg = taux__1.value;
@@ -2512,9 +2534,9 @@ export function tauxAgsOpenfisca(tauxAgsOpenfiscaIn: TauxAgsOpenfiscaIn): TauxAg
   d = tauxAgsOpenfiscaIn.dIn;
   result = openfiscaPsCotisationsRegimeAssuranceChomage.agsEmployeurAgs({ dateAppreciationIn: d, assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
   result1 = { montant: result.montant };
-  taux__1 = R.present([R.divMonMon(loc[430], result1.montant, BigInt(100000000)), loc[430]] as const);
+  taux__1 = R.present([R.divMonMon(loc[436], result1.montant, BigInt(100000000)), loc[436]] as const);
   if (taux__1.tag === "Absent") {
-    R.error("NoValue", loc[429]);
+    R.error("NoValue", loc[435]);
   }
   else if (taux__1.tag === "Present") {
     arg = taux__1.value;
@@ -2573,9 +2595,9 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   let result1__17!: TauxAgsOpenfisca;
   result = unedic2017_4.contributions({ dateAppreciationIn: R.date(2019, 6, 30) });
   result1 = { applicable: result.applicable, tauxEmployeur: result.tauxEmployeur, tauxContributionExceptionnelle: result.tauxContributionExceptionnelle, tauxSalarie: result.tauxSalarie, multiplePlafond: result.multiplePlafond };
-  c2019__1 = R.present([result1, loc[436]] as const);
+  c2019__1 = R.present([result1, loc[442]] as const);
   if (c2019__1.tag === "Absent") {
-    R.error("NoValue", loc[431]);
+    R.error("NoValue", loc[437]);
   }
   else if (c2019__1.tag === "Present") {
     arg = c2019__1.value;
@@ -2583,9 +2605,9 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   }
   result__1 = reglementChomage2019_50_1.tauxContribution({ dateAppreciationIn: R.date(2020, 6, 30) });
   result1__1 = { applicable: result__1.applicable, tauxEmployeur: result__1.tauxEmployeur };
-  c2020__1 = R.present([result1__1, loc[437]] as const);
+  c2020__1 = R.present([result1__1, loc[443]] as const);
   if (c2020__1.tag === "Absent") {
-    R.error("NoValue", loc[432]);
+    R.error("NoValue", loc[438]);
   }
   else if (c2020__1.tag === "Present") {
     arg = c2020__1.value;
@@ -2593,9 +2615,9 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   }
   result__2 = reglementChomage2019_50_1.tauxContribution({ dateAppreciationIn: R.date(2025, 4, 30) });
   result1__2 = { applicable: result__2.applicable, tauxEmployeur: result__2.tauxEmployeur };
-  c2025Avril__1 = R.present([result1__2, loc[438]] as const);
+  c2025Avril__1 = R.present([result1__2, loc[444]] as const);
   if (c2025Avril__1.tag === "Absent") {
-    R.error("NoValue", loc[433]);
+    R.error("NoValue", loc[439]);
   }
   else if (c2025Avril__1.tag === "Present") {
     arg = c2025Avril__1.value;
@@ -2603,9 +2625,9 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   }
   result__3 = unedic2024Reglement50_1.tauxContribution({ dateAppreciationIn: R.date(2025, 6, 30) });
   result1__3 = { applicable: result__3.applicable, tauxEmployeur: result__3.tauxEmployeur };
-  c2025__1 = R.present([result1__3, loc[439]] as const);
+  c2025__1 = R.present([result1__3, loc[445]] as const);
   if (c2025__1.tag === "Absent") {
-    R.error("NoValue", loc[434]);
+    R.error("NoValue", loc[440]);
   }
   else if (c2025__1.tag === "Present") {
     arg = c2025__1.value;
@@ -2613,9 +2635,9 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   }
   result__4 = unedic2024Reglement50_1.tauxContribution({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__4 = { applicable: result__4.applicable, tauxEmployeur: result__4.tauxEmployeur };
-  c2026__1 = R.present([result1__4, loc[440]] as const);
+  c2026__1 = R.present([result1__4, loc[446]] as const);
   if (c2026__1.tag === "Absent") {
-    R.error("NoValue", loc[435]);
+    R.error("NoValue", loc[441]);
   }
   else if (c2026__1.tag === "Present") {
     arg = c2026__1.value;
@@ -2626,35 +2648,35 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   if ((!(R.compareRat(R.addRat(c2019.tauxEmployeur, c2019.tauxContributionExceptionnelle), result1__5.taux) === 0))) {
     c2019;
     tauxChomageOpenfisca;
-    R.error("AssertionFailed", loc[441]);
+    R.error("AssertionFailed", loc[447]);
   }
   result__6 = tauxChomageOpenfisca({ dIn: R.date(2020, 6, 30) });
   result1__6 = { taux: result__6.taux };
   if ((!(R.compareRat(c2020.tauxEmployeur, result1__6.taux) === 0))) {
     c2020;
     tauxChomageOpenfisca;
-    R.error("AssertionFailed", loc[442]);
+    R.error("AssertionFailed", loc[448]);
   }
   result__7 = tauxChomageOpenfisca({ dIn: R.date(2025, 4, 30) });
   result1__7 = { taux: result__7.taux };
   if ((!(R.compareRat(c2025Avril.tauxEmployeur, result1__7.taux) === 0))) {
     c2025Avril;
     tauxChomageOpenfisca;
-    R.error("AssertionFailed", loc[443]);
+    R.error("AssertionFailed", loc[449]);
   }
   result__8 = tauxChomageOpenfisca({ dIn: R.date(2025, 6, 30) });
   result1__8 = { taux: result__8.taux };
   if ((!(R.compareRat(c2025.tauxEmployeur, result1__8.taux) === 0))) {
     c2025;
     tauxChomageOpenfisca;
-    R.error("AssertionFailed", loc[444]);
+    R.error("AssertionFailed", loc[450]);
   }
   result__9 = tauxChomageOpenfisca({ dIn: R.date(2026, 6, 30) });
   result1__9 = { taux: result__9.taux };
   if ((!(R.compareRat(c2026.tauxEmployeur, result1__9.taux) === 0))) {
     c2026;
     tauxChomageOpenfisca;
-    R.error("AssertionFailed", loc[445]);
+    R.error("AssertionFailed", loc[451]);
   }
   result__10 = agsTaux.tauxCotisation({ dateAppreciationIn: R.date(2018, 6, 30) });
   result1__10 = { applicable: result__10.applicable, taux: result__10.taux };
@@ -2662,7 +2684,7 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   result1__11 = { taux: result__11.taux };
   if ((!(R.compareRat(result1__10.taux, result1__11.taux) === 0))) {
     tauxAgsOpenfisca;
-    R.error("AssertionFailed", loc[446]);
+    R.error("AssertionFailed", loc[452]);
   }
   result__12 = agsTaux.tauxCotisation({ dateAppreciationIn: R.date(2024, 3, 31) });
   result1__12 = { applicable: result__12.applicable, taux: result__12.taux };
@@ -2670,29 +2692,29 @@ export function testChomageEtAgs(testChomageEtAgsIn: TestChomageEtAgsIn): TestCh
   result1__13 = { taux: result__13.taux };
   if ((!(R.compareRat(result1__12.taux, result1__13.taux) === 0))) {
     tauxAgsOpenfisca;
-    R.error("AssertionFailed", loc[447]);
+    R.error("AssertionFailed", loc[453]);
   }
   result__14 = agsTaux.tauxCotisation({ dateAppreciationIn: R.date(2024, 7, 1) });
   result1__14 = { applicable: result__14.applicable, taux: result__14.taux };
   if ((!(R.compareRat(result1__14.taux, R.Decimal.of("1/400")) === 0))) {
-    R.error("AssertionFailed", loc[448]);
+    R.error("AssertionFailed", loc[454]);
   }
   result__15 = tauxAgsOpenfisca({ dIn: R.date(2024, 7, 1) });
   result1__15 = { taux: result__15.taux };
   if ((!(R.compareRat(result1__15.taux, R.Decimal.of("1/500")) === 0))) {
     tauxAgsOpenfisca;
-    R.error("AssertionFailed", loc[449]);
+    R.error("AssertionFailed", loc[455]);
   }
   result__16 = agsTaux.tauxCotisation({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__16 = { applicable: result__16.applicable, taux: result__16.taux };
   if ((!(R.compareRat(result1__16.taux, R.Decimal.of("1/400")) === 0))) {
-    R.error("AssertionFailed", loc[450]);
+    R.error("AssertionFailed", loc[456]);
   }
   result__17 = tauxAgsOpenfisca({ dIn: R.date(2026, 6, 30) });
   result1__17 = { taux: result__17.taux };
   if ((!(R.compareRat(result1__17.taux, R.Decimal.of("1/500")) === 0))) {
     tauxAgsOpenfisca;
-    R.error("AssertionFailed", loc[451]);
+    R.error("AssertionFailed", loc[457]);
   }
   return { c2019: c2019, c2020: c2020, c2025Avril: c2025Avril, c2025: c2025, c2026: c2026 };
 }
@@ -2735,9 +2757,9 @@ export function testAgircArrco(testAgircArrcoIn: TestAgircArrcoIn): TestAgircArr
   let result1__13!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.PrevoyanceDecesCadresEmployeurSousPlafond;
   result = agircArrcoCirculaireFiche4.tauxRepartis({ dateAppreciationIn: R.date(2019, 6, 30) });
   result1 = { applicable: result.applicable, tranche1: result.tranche1, tranche2: result.tranche2, cegTranche1: result.cegTranche1, cegTranche2: result.cegTranche2, cet: result.cet };
-  r2019__1 = R.present([result1, loc[455]] as const);
+  r2019__1 = R.present([result1, loc[461]] as const);
   if (r2019__1.tag === "Absent") {
-    R.error("NoValue", loc[452]);
+    R.error("NoValue", loc[458]);
   }
   else if (r2019__1.tag === "Present") {
     arg = r2019__1.value;
@@ -2745,9 +2767,9 @@ export function testAgircArrco(testAgircArrcoIn: TestAgircArrcoIn): TestAgircArr
   }
   result__1 = agircArrcoCirculaireFiche4.tauxRepartis({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__1 = { applicable: result__1.applicable, tranche1: result__1.tranche1, tranche2: result__1.tranche2, cegTranche1: result__1.cegTranche1, cegTranche2: result__1.cegTranche2, cet: result__1.cet };
-  r2026__1 = R.present([result1__1, loc[456]] as const);
+  r2026__1 = R.present([result1__1, loc[462]] as const);
   if (r2026__1.tag === "Absent") {
-    R.error("NoValue", loc[453]);
+    R.error("NoValue", loc[459]);
   }
   else if (r2026__1.tag === "Present") {
     arg = r2026__1.value;
@@ -2755,9 +2777,9 @@ export function testAgircArrco(testAgircArrcoIn: TestAgircArrcoIn): TestAgircArr
   }
   result__2 = prevoyanceCadres1er.cotisation({ dateAppreciationIn: R.date(2026, 6, 30), remunerationIn: BigInt(100000000), plafondIn: BigInt(100000000) });
   result1__2 = { applicable: result__2.applicable, taux: result__2.taux, assiette: result__2.assiette, montant: result__2.montant };
-  prevoyance__1 = R.present([result1__2, loc[457]] as const);
+  prevoyance__1 = R.present([result1__2, loc[463]] as const);
   if (prevoyance__1.tag === "Absent") {
-    R.error("NoValue", loc[454]);
+    R.error("NoValue", loc[460]);
   }
   else if (prevoyance__1.tag === "Present") {
     arg = prevoyance__1.value;
@@ -2765,71 +2787,128 @@ export function testAgircArrco(testAgircArrcoIn: TestAgircArrcoIn): TestAgircArr
   }
   result__3 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoEmployeurAgircArrco({ dateAppreciationIn: R.date(2019, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
   result1__3 = { montant: result__3.montant };
-  if ((!(R.compareRat(r2019.tranche1.employeur, R.divMonMon(loc[459], result1__3.montant, BigInt(100000000))) === 0))) {
+  if ((!(R.compareRat(r2019.tranche1.employeur, R.divMonMon(loc[465], result1__3.montant, BigInt(100000000))) === 0))) {
     r2019;
-    R.error("AssertionFailed", loc[458]);
+    R.error("AssertionFailed", loc[464]);
   }
   result__4 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoEmployeurAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
   result1__4 = { montant: result__4.montant };
-  if ((!(R.compareRat(r2026.tranche1.employeur, R.divMonMon(loc[461], result1__4.montant, BigInt(100000000))) === 0))) {
-    r2026;
-    R.error("AssertionFailed", loc[460]);
-  }
-  result__5 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoSalarieAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__5 = { montant: result__5.montant };
-  if ((!(R.compareRat(r2026.tranche1.salarie, R.divMonMon(loc[463], result1__5.montant, BigInt(100000000))) === 0))) {
-    r2026;
-    R.error("AssertionFailed", loc[462]);
-  }
-  result__6 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoEmployeurAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__6 = { montant: result__6.montant };
-  if ((!(R.compareRat(R.addRat(R.mulRat(r2026.tranche2.employeur, R.Decimal.of("7")), r2026.tranche1.employeur), R.divMonMon(loc[465], result1__6.montant, BigInt(100000000))) === 0))) {
-    r2026;
-    R.error("AssertionFailed", loc[464]);
-  }
-  result__7 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoSalarieAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__7 = { montant: result__7.montant };
-  if ((!(R.compareRat(R.addRat(R.mulRat(r2026.tranche2.salarie, R.Decimal.of("7")), r2026.tranche1.salarie), R.divMonMon(loc[467], result1__7.montant, BigInt(100000000))) === 0))) {
+  if ((!(R.compareRat(r2026.tranche1.employeur, R.divMonMon(loc[467], result1__4.montant, BigInt(100000000))) === 0))) {
     r2026;
     R.error("AssertionFailed", loc[466]);
   }
-  result__8 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cegEmployeurCeg({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__8 = { montant: result__8.montant };
-  if ((!(R.compareRat(r2026.cegTranche1.employeur, R.divMonMon(loc[469], result1__8.montant, BigInt(100000000))) === 0))) {
+  result__5 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoSalarieAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__5 = { montant: result__5.montant };
+  if ((!(R.compareRat(r2026.tranche1.salarie, R.divMonMon(loc[469], result1__5.montant, BigInt(100000000))) === 0))) {
     r2026;
     R.error("AssertionFailed", loc[468]);
   }
-  result__9 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cegSalarieCeg({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__9 = { montant: result__9.montant };
-  if ((!(R.compareRat(r2026.cegTranche1.salarie, R.divMonMon(loc[471], result1__9.montant, BigInt(100000000))) === 0))) {
+  result__6 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoEmployeurAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__6 = { montant: result__6.montant };
+  if ((!(R.compareRat(R.addRat(R.mulRat(r2026.tranche2.employeur, R.Decimal.of("7")), r2026.tranche1.employeur), R.divMonMon(loc[471], result1__6.montant, BigInt(100000000))) === 0))) {
     r2026;
     R.error("AssertionFailed", loc[470]);
   }
-  result__10 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cegEmployeurCeg({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__10 = { montant: result__10.montant };
-  if ((!(R.compareRat(R.addRat(R.mulRat(r2026.cegTranche2.employeur, R.Decimal.of("7")), r2026.cegTranche1.employeur), R.divMonMon(loc[473], result1__10.montant, BigInt(100000000))) === 0))) {
+  result__7 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.agircArrcoSalarieAgircArrco({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__7 = { montant: result__7.montant };
+  if ((!(R.compareRat(R.addRat(R.mulRat(r2026.tranche2.salarie, R.Decimal.of("7")), r2026.tranche1.salarie), R.divMonMon(loc[473], result1__7.montant, BigInt(100000000))) === 0))) {
     r2026;
     R.error("AssertionFailed", loc[472]);
   }
-  result__11 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cet2019EmployeurCet2019({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__11 = { montant: result__11.montant };
-  if ((!(R.compareRat(R.mulRat(r2026.cet.employeur, R.Decimal.of("8")), R.divMonMon(loc[475], result1__11.montant, BigInt(100000000))) === 0))) {
+  result__8 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cegEmployeurCeg({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__8 = { montant: result__8.montant };
+  if ((!(R.compareRat(r2026.cegTranche1.employeur, R.divMonMon(loc[475], result1__8.montant, BigInt(100000000))) === 0))) {
     r2026;
     R.error("AssertionFailed", loc[474]);
   }
-  result__12 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cet2019SalarieCet2019({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
-  result1__12 = { montant: result__12.montant };
-  if ((!(R.compareRat(R.mulRat(r2026.cet.salarie, R.Decimal.of("8")), R.divMonMon(loc[477], result1__12.montant, BigInt(100000000))) === 0))) {
+  result__9 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cegSalarieCeg({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(100000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__9 = { montant: result__9.montant };
+  if ((!(R.compareRat(r2026.cegTranche1.salarie, R.divMonMon(loc[477], result1__9.montant, BigInt(100000000))) === 0))) {
     r2026;
     R.error("AssertionFailed", loc[476]);
+  }
+  result__10 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cegEmployeurCeg({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__10 = { montant: result__10.montant };
+  if ((!(R.compareRat(R.addRat(R.mulRat(r2026.cegTranche2.employeur, R.Decimal.of("7")), r2026.cegTranche1.employeur), R.divMonMon(loc[479], result1__10.montant, BigInt(100000000))) === 0))) {
+    r2026;
+    R.error("AssertionFailed", loc[478]);
+  }
+  result__11 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cet2019EmployeurCet2019({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__11 = { montant: result__11.montant };
+  if ((!(R.compareRat(R.mulRat(r2026.cet.employeur, R.Decimal.of("8")), R.divMonMon(loc[481], result1__11.montant, BigInt(100000000))) === 0))) {
+    r2026;
+    R.error("AssertionFailed", loc[480]);
+  }
+  result__12 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.cet2019SalarieCet2019({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(800000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__12 = { montant: result__12.montant };
+  if ((!(R.compareRat(R.mulRat(r2026.cet.salarie, R.Decimal.of("8")), R.divMonMon(loc[483], result1__12.montant, BigInt(100000000))) === 0))) {
+    r2026;
+    R.error("AssertionFailed", loc[482]);
   }
   result__13 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.prevoyanceDecesCadresEmployeurSousPlafond({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1__13 = { valeur: result__13.valeur };
   if ((!(R.compareRat(prevoyance.taux, result1__13.valeur) === 0))) {
     prevoyance;
-    R.error("AssertionFailed", loc[478]);
+    R.error("AssertionFailed", loc[484]);
   }
   return { r2019: r2019, r2026: r2026, prevoyance: prevoyance };
+}
+
+export function testApec(testApecIn: TestApecIn): TestApec {
+  let a2021!: agircArrcoApec.Cotisation;
+  let result!: agircArrcoApec.Cotisation;
+  let result1!: agircArrcoApec.Cotisation;
+  let a2021__1!: R.Option<readonly [agircArrcoApec.Cotisation, R.SourcePosition]>;
+  let arg!: readonly [agircArrcoApec.Cotisation, R.SourcePosition];
+  let a2026!: agircArrcoApec.Cotisation;
+  let result__1!: agircArrcoApec.Cotisation;
+  let result1__1!: agircArrcoApec.Cotisation;
+  let a2026__1!: R.Option<readonly [agircArrcoApec.Cotisation, R.SourcePosition]>;
+  let result__2!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.ApecEmployeurApec;
+  let result1__2!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.ApecEmployeurApec;
+  let result__3!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.ApecEmployeurApec;
+  let result1__3!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.ApecEmployeurApec;
+  let result__4!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.ApecSalarieApec;
+  let result1__4!: openfiscaPsRegimesComplementairesRetraiteSecteurPrive.ApecSalarieApec;
+  result = agircArrcoApec.cotisation({ dateAppreciationIn: R.date(2021, 6, 30), remunerationIn: BigInt(500000000), plafondIn: BigInt(100000000) });
+  result1 = { applicable: result.applicable, taux: result.taux, tauxEmployeur: result.tauxEmployeur, tauxSalarie: result.tauxSalarie, multiplePlafond: result.multiplePlafond, assiette: result.assiette };
+  a2021__1 = R.present([result1, loc[487]] as const);
+  if (a2021__1.tag === "Absent") {
+    R.error("NoValue", loc[485]);
+  }
+  else if (a2021__1.tag === "Present") {
+    arg = a2021__1.value;
+    a2021 = arg[0];
+  }
+  result__1 = agircArrcoApec.cotisation({ dateAppreciationIn: R.date(2026, 6, 30), remunerationIn: BigInt(500000000), plafondIn: BigInt(100000000) });
+  result1__1 = { applicable: result__1.applicable, taux: result__1.taux, tauxEmployeur: result__1.tauxEmployeur, tauxSalarie: result__1.tauxSalarie, multiplePlafond: result__1.multiplePlafond, assiette: result__1.assiette };
+  a2026__1 = R.present([result1__1, loc[488]] as const);
+  if (a2026__1.tag === "Absent") {
+    R.error("NoValue", loc[486]);
+  }
+  else if (a2026__1.tag === "Present") {
+    arg = a2026__1.value;
+    a2026 = arg[0];
+  }
+  result__2 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.apecEmployeurApec({ dateAppreciationIn: R.date(2021, 6, 30), assietteIn: BigInt(500000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__2 = { montant: result__2.montant };
+  if ((!(R.multMonRat(a2021.assiette, a2021.tauxEmployeur) === result1__2.montant))) {
+    a2021;
+    R.error("AssertionFailed", loc[489]);
+  }
+  result__3 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.apecEmployeurApec({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(500000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__3 = { montant: result__3.montant };
+  if ((!(R.multMonRat(a2026.assiette, a2026.tauxEmployeur) === result1__3.montant))) {
+    a2026;
+    R.error("AssertionFailed", loc[490]);
+  }
+  result__4 = openfiscaPsRegimesComplementairesRetraiteSecteurPrive.apecSalarieApec({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(500000000), plafondSecuriteSocialeIn: BigInt(100000000) });
+  result1__4 = { montant: result__4.montant };
+  if ((!(R.multMonRat(a2026.assiette, a2026.tauxSalarie) === result1__4.montant))) {
+    a2026;
+    R.error("AssertionFailed", loc[491]);
+  }
+  return { a2021: a2021, a2026: a2026 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -2840,71 +2919,71 @@ export const __tests: Record<string, () => unknown> = {
     testImpotSocietes20231 = testImpotSocietes2023({  });
     if ((!(R.compareRat(testImpotSocietes20231.c.r.tauxNormal, R.Decimal.of("1/4")) === 0))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[74], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[80], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testImpotSocietes20231.c.r.tauxReduit, R.Decimal.of("3/20")) === 0))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[75], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[81], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.plafondBeneficeDouzeMois === BigInt(4250000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[76], "Automatic test for plafond_bénéfice_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[82], "Automatic test for plafond_bénéfice_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.plafondChiffreAffaires === BigInt(1000000000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[77], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[83], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.beneficeArrondi === BigInt(10000000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[78], "Automatic test for bénéfice_arrondi: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[84], "Automatic test for bénéfice_arrondi: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.chiffreAffairesDouzeMois === BigInt(200000000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[79], "Automatic test for chiffre_affaires_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[85], "Automatic test for chiffre_affaires_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.tauxReduitApplicable === true))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[80], "Automatic test for taux_réduit_applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[86], "Automatic test for taux_réduit_applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.plafondTauxReduit === BigInt(4250000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[81], "Automatic test for plafond_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[87], "Automatic test for plafond_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.baseTauxReduit === BigInt(4250000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[82], "Automatic test for base_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[88], "Automatic test for base_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.baseTauxNormal === BigInt(5750000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[83], "Automatic test for base_taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[89], "Automatic test for base_taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.impotTauxReduit === BigInt(637500)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[84], "Automatic test for impôt_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[90], "Automatic test for impôt_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.impotTauxNormal === BigInt(1437500)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[85], "Automatic test for impôt_taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[91], "Automatic test for impôt_taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.r.impot === BigInt(2075000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[86], "Automatic test for impôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[92], "Automatic test for impôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testImpotSocietes20231.c.tauxNormal, R.Decimal.of("1/4")) === 0))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[189], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[195], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testImpotSocietes20231.c.tauxReduit, R.Decimal.of("3/20")) === 0))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[190], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[196], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.seuilTauxReduit === BigInt(4250000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[191], "Automatic test for seuil_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[197], "Automatic test for seuil_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20231.c.plafondChiffreAffaires === BigInt(763000000)))) {
       testImpotSocietes20231;
-      R.error("AssertionFailed", loc[192], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[198], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
     }
     testImpotSocietes2023Test = testImpotSocietes20231;
     return testImpotSocietes2023Test;
@@ -2915,71 +2994,71 @@ export const __tests: Record<string, () => unknown> = {
     testImpotSocietes20261 = testImpotSocietes2026({  });
     if ((!(R.compareRat(testImpotSocietes20261.c.r.tauxNormal, R.Decimal.of("1/4")) === 0))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[74], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[80], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testImpotSocietes20261.c.r.tauxReduit, R.Decimal.of("3/20")) === 0))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[75], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[81], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.plafondBeneficeDouzeMois === BigInt(4250000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[76], "Automatic test for plafond_bénéfice_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[82], "Automatic test for plafond_bénéfice_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.plafondChiffreAffaires === BigInt(1000000000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[77], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[83], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.beneficeArrondi === BigInt(10000000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[78], "Automatic test for bénéfice_arrondi: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[84], "Automatic test for bénéfice_arrondi: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.chiffreAffairesDouzeMois === BigInt(200000000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[79], "Automatic test for chiffre_affaires_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[85], "Automatic test for chiffre_affaires_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.tauxReduitApplicable === true))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[80], "Automatic test for taux_réduit_applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[86], "Automatic test for taux_réduit_applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.plafondTauxReduit === BigInt(4250000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[81], "Automatic test for plafond_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[87], "Automatic test for plafond_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.baseTauxReduit === BigInt(4250000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[82], "Automatic test for base_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[88], "Automatic test for base_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.baseTauxNormal === BigInt(5750000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[83], "Automatic test for base_taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[89], "Automatic test for base_taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.impotTauxReduit === BigInt(637500)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[84], "Automatic test for impôt_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[90], "Automatic test for impôt_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.impotTauxNormal === BigInt(1437500)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[85], "Automatic test for impôt_taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[91], "Automatic test for impôt_taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.r.impot === BigInt(2075000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[86], "Automatic test for impôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[92], "Automatic test for impôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testImpotSocietes20261.c.tauxNormal, R.Decimal.of("1/4")) === 0))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[189], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[195], "Automatic test for taux_normal: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testImpotSocietes20261.c.tauxReduit, R.Decimal.of("3/20")) === 0))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[190], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[196], "Automatic test for taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.seuilTauxReduit === BigInt(4250000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[191], "Automatic test for seuil_taux_réduit: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[197], "Automatic test for seuil_taux_réduit: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpotSocietes20261.c.plafondChiffreAffaires === BigInt(763000000)))) {
       testImpotSocietes20261;
-      R.error("AssertionFailed", loc[192], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[198], "Automatic test for plafond_chiffre_affaires: inconsistency between interpreter and runtime detected");
     }
     testImpotSocietes2026Test = testImpotSocietes20261;
     return testImpotSocietes2026Test;
@@ -2990,11 +3069,11 @@ export const __tests: Record<string, () => unknown> = {
     testPlafondChiffreAffaires20261 = testPlafondChiffreAffaires2026({  });
     if ((!(testPlafondChiffreAffaires20261.p.kledg === true))) {
       testPlafondChiffreAffaires20261;
-      R.error("AssertionFailed", loc[201], "Automatic test for kledg: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[207], "Automatic test for kledg: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondChiffreAffaires20261.p.plafondOpenfisca === BigInt(763000000)))) {
       testPlafondChiffreAffaires20261;
-      R.error("AssertionFailed", loc[202], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[208], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     testPlafondChiffreAffaires2026Test = testPlafondChiffreAffaires20261;
     return testPlafondChiffreAffaires2026Test;
@@ -3005,11 +3084,11 @@ export const __tests: Record<string, () => unknown> = {
     testVieillessePlafonnee20261 = testVieillessePlafonnee2026({  });
     if ((!(testVieillessePlafonnee20261.pss === BigInt(400500)))) {
       testVieillessePlafonnee20261;
-      R.error("AssertionFailed", loc[213], "Automatic test for pss: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[219], "Automatic test for pss: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVieillessePlafonnee20261.montant === BigInt(27635)))) {
       testVieillessePlafonnee20261;
-      R.error("AssertionFailed", loc[214], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[220], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     testVieillessePlafonnee2026Test = testVieillessePlafonnee20261;
     return testVieillessePlafonnee2026Test;
@@ -3020,195 +3099,195 @@ export const __tests: Record<string, () => unknown> = {
     testPaiePlafond1 = testPaiePlafond({  });
     if ((!(testPaiePlafond1.c2019.r.applicable === true))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.r.valeurHoraire === BigInt(2500)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.r.valeurHebdomadaire === BigInt(77900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.r.valeurQuinzaine === BigInt(168900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.r.valeurTrimestrielle === BigInt(1013100)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.r.valeurAnnuelle === BigInt(4052400)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.annuelOpenfisca === BigInt(4052400)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2019.horaireOpenfisca === BigInt(2500)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.r.applicable === true))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.r.valeurHoraire === BigInt(2600)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.r.valeurHebdomadaire === BigInt(79100)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.r.valeurQuinzaine === BigInt(171400)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.r.valeurTrimestrielle === BigInt(1028400)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.r.valeurAnnuelle === BigInt(4113600)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.annuelOpenfisca === BigInt(4113600)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2020.horaireOpenfisca === BigInt(2600)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.r.applicable === true))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.r.valeurHoraire === BigInt(2700)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.r.valeurHebdomadaire === BigInt(84600)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.r.valeurQuinzaine === BigInt(183300)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.r.valeurTrimestrielle === BigInt(1099800)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.r.valeurAnnuelle === BigInt(4399200)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.annuelOpenfisca === BigInt(4399200)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2023.horaireOpenfisca === BigInt(2700)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.r.applicable === true))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.r.valeurHoraire === BigInt(2900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.r.valeurHebdomadaire === BigInt(89200)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.r.valeurQuinzaine === BigInt(193200)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.r.valeurTrimestrielle === BigInt(1159200)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.r.valeurAnnuelle === BigInt(4636800)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.annuelOpenfisca === BigInt(4636800)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2024.horaireOpenfisca === BigInt(2900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.r.applicable === true))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.r.valeurHoraire === BigInt(2900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.r.valeurHebdomadaire === BigInt(90600)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.r.valeurQuinzaine === BigInt(196300)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.r.valeurTrimestrielle === BigInt(1177500)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.r.valeurAnnuelle === BigInt(4710000)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.annuelOpenfisca === BigInt(4710000)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2025.horaireOpenfisca === BigInt(2900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.r.applicable === true))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.r.valeurHoraire === BigInt(3000)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.r.valeurHebdomadaire === BigInt(92400)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.r.valeurQuinzaine === BigInt(200300)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.r.valeurTrimestrielle === BigInt(1201500)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.r.valeurAnnuelle === BigInt(4806000)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.annuelOpenfisca === BigInt(4806000)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiePlafond1.c2026.horaireOpenfisca === BigInt(2900)))) {
       testPaiePlafond1;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     testPaiePlafondTest = testPaiePlafond1;
     return testPaiePlafondTest;
@@ -3219,123 +3298,123 @@ export const __tests: Record<string, () => unknown> = {
     testPaieVieillesse1 = testPaieVieillesse({  });
     if ((!(testPaieVieillesse1.c2019.r.applicable === true))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[156], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[162], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2019.r.tauxPlafonneEmployeur, R.Decimal.of("171/2000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[157], "Automatic test for taux_plafonné_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[163], "Automatic test for taux_plafonné_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2019.r.tauxPlafonneSalarie, R.Decimal.of("69/1000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[158], "Automatic test for taux_plafonné_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[164], "Automatic test for taux_plafonné_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2019.r.tauxDeplafonneEmployeur, R.Decimal.of("19/1000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[159], "Automatic test for taux_déplafonné_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[165], "Automatic test for taux_déplafonné_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2019.r.tauxDeplafonneSalarie, R.Decimal.of("1/250")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[160], "Automatic test for taux_déplafonné_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[166], "Automatic test for taux_déplafonné_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2019.r.cotisationPlafonneeEmployeur === BigInt(17100)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[161], "Automatic test for cotisation_plafonnée_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[167], "Automatic test for cotisation_plafonnée_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2019.r.cotisationPlafonneeSalarie === BigInt(13800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[162], "Automatic test for cotisation_plafonnée_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[168], "Automatic test for cotisation_plafonnée_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2019.r.cotisationDeplafonneeEmployeur === BigInt(3800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[163], "Automatic test for cotisation_déplafonnée_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[169], "Automatic test for cotisation_déplafonnée_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2019.r.cotisationDeplafonneeSalarie === BigInt(800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[164], "Automatic test for cotisation_déplafonnée_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[170], "Automatic test for cotisation_déplafonnée_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2019.egalAOpenfisca === true))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[227], "Automatic test for égal_à_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[233], "Automatic test for égal_à_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2024.r.applicable === true))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[156], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[162], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2024.r.tauxPlafonneEmployeur, R.Decimal.of("171/2000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[157], "Automatic test for taux_plafonné_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[163], "Automatic test for taux_plafonné_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2024.r.tauxPlafonneSalarie, R.Decimal.of("69/1000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[158], "Automatic test for taux_plafonné_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[164], "Automatic test for taux_plafonné_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2024.r.tauxDeplafonneEmployeur, R.Decimal.of("101/5000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[159], "Automatic test for taux_déplafonné_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[165], "Automatic test for taux_déplafonné_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2024.r.tauxDeplafonneSalarie, R.Decimal.of("1/250")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[160], "Automatic test for taux_déplafonné_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[166], "Automatic test for taux_déplafonné_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2024.r.cotisationPlafonneeEmployeur === BigInt(17100)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[161], "Automatic test for cotisation_plafonnée_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[167], "Automatic test for cotisation_plafonnée_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2024.r.cotisationPlafonneeSalarie === BigInt(13800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[162], "Automatic test for cotisation_plafonnée_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[168], "Automatic test for cotisation_plafonnée_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2024.r.cotisationDeplafonneeEmployeur === BigInt(4040)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[163], "Automatic test for cotisation_déplafonnée_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[169], "Automatic test for cotisation_déplafonnée_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2024.r.cotisationDeplafonneeSalarie === BigInt(800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[164], "Automatic test for cotisation_déplafonnée_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[170], "Automatic test for cotisation_déplafonnée_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2024.egalAOpenfisca === true))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[227], "Automatic test for égal_à_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[233], "Automatic test for égal_à_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2026.r.applicable === true))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[156], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[162], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2026.r.tauxPlafonneEmployeur, R.Decimal.of("171/2000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[157], "Automatic test for taux_plafonné_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[163], "Automatic test for taux_plafonné_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2026.r.tauxPlafonneSalarie, R.Decimal.of("69/1000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[158], "Automatic test for taux_plafonné_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[164], "Automatic test for taux_plafonné_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2026.r.tauxDeplafonneEmployeur, R.Decimal.of("211/10000")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[159], "Automatic test for taux_déplafonné_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[165], "Automatic test for taux_déplafonné_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieVieillesse1.c2026.r.tauxDeplafonneSalarie, R.Decimal.of("1/250")) === 0))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[160], "Automatic test for taux_déplafonné_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[166], "Automatic test for taux_déplafonné_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2026.r.cotisationPlafonneeEmployeur === BigInt(17100)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[161], "Automatic test for cotisation_plafonnée_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[167], "Automatic test for cotisation_plafonnée_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2026.r.cotisationPlafonneeSalarie === BigInt(13800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[162], "Automatic test for cotisation_plafonnée_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[168], "Automatic test for cotisation_plafonnée_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2026.r.cotisationDeplafonneeEmployeur === BigInt(4220)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[163], "Automatic test for cotisation_déplafonnée_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[169], "Automatic test for cotisation_déplafonnée_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2026.r.cotisationDeplafonneeSalarie === BigInt(800)))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[164], "Automatic test for cotisation_déplafonnée_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[170], "Automatic test for cotisation_déplafonnée_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieVieillesse1.c2026.egalAOpenfisca === true))) {
       testPaieVieillesse1;
-      R.error("AssertionFailed", loc[227], "Automatic test for égal_à_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[233], "Automatic test for égal_à_openfisca: inconsistency between interpreter and runtime detected");
     }
     testPaieVieillesseTest = testPaieVieillesse1;
     return testPaieVieillesseTest;
@@ -3346,155 +3425,155 @@ export const __tests: Record<string, () => unknown> = {
     testPaieTaux20261 = testPaieTaux2026({  });
     if ((!(testPaieTaux20261.maladie.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[151], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[157], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.maladie.tauxEmployeur, R.Decimal.of("13/100")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[152], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[158], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.maladie.tauxSalarie, R.Decimal.of("0")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[153], "Automatic test for taux_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[159], "Automatic test for taux_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.maladie.cotisationEmployeur === BigInt(26000)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[154], "Automatic test for cotisation_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[160], "Automatic test for cotisation_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.maladie.cotisationSalarie === BigInt(0)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[155], "Automatic test for cotisation_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[161], "Automatic test for cotisation_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.famille.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[148], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[154], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.famille.taux, R.Decimal.of("21/400")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[149], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[155], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.famille.cotisation === BigInt(10500)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[150], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[156], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.autonomie.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[178], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[184], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.autonomie.taux, R.Decimal.of("3/1000")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[179], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[185], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.autonomie.contribution === BigInt(600)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[180], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[186], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.assietteCsg.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[177], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.assietteCsg.partReduite === BigInt(1602000)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[172], "Automatic test for part_réduite: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[178], "Automatic test for part_réduite: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.assietteCsg.reduction === BigInt(28035)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[173], "Automatic test for réduction: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[179], "Automatic test for réduction: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.assietteCsg.assiette === BigInt(1971965)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[174], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[180], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.csg.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[175], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[181], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.csg.taux, R.Decimal.of("23/250")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[176], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[182], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.csg.contribution === BigInt(18400)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[177], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[183], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.deductible.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[69], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.deductible.pointsDeductibles, R.Decimal.of("17/250")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[70], "Automatic test for points_déductibles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for points_déductibles: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.deductible.pointsNonDeductibles, R.Decimal.of("3/125")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[71], "Automatic test for points_non_déductibles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for points_non_déductibles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.deductible.contributionDeductible === BigInt(13600)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[72], "Automatic test for contribution_déductible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for contribution_déductible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.deductible.contributionNonDeductible === BigInt(4800)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[73], "Automatic test for contribution_non_déductible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[79], "Automatic test for contribution_non_déductible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.crds.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[139], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[145], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.crds.taux, R.Decimal.of("1/200")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[140], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[146], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.crds.contribution === BigInt(1000)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[141], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[147], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal49.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[87], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[93], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal49.seuilEffectif === BigInt(50)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[88], "Automatic test for seuil_effectif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[94], "Automatic test for seuil_effectif: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal49.plafonnee === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[89], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[95], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.fnal49.taux, R.Decimal.of("1/1000")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[90], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[96], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal49.assiette === BigInt(400000)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[91], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[97], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal49.contribution === BigInt(400)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[92], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[98], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal50.applicable === true))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[87], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[93], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal50.seuilEffectif === BigInt(50)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[88], "Automatic test for seuil_effectif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[94], "Automatic test for seuil_effectif: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal50.plafonnee === false))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[89], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[95], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieTaux20261.fnal50.taux, R.Decimal.of("1/200")) === 0))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[90], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[96], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal50.assiette === BigInt(500000)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[91], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[97], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieTaux20261.fnal50.contribution === BigInt(2500)))) {
       testPaieTaux20261;
-      R.error("AssertionFailed", loc[92], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[98], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     testPaieTaux2026Test = testPaieTaux20261;
     return testPaieTaux2026Test;
@@ -3505,31 +3584,31 @@ export const __tests: Record<string, () => unknown> = {
     testPaieForfaitSocialEtMobilite1 = testPaieForfaitSocialEtMobilite({  });
     if ((!(R.compareRat(testPaieForfaitSocialEtMobilite1.droitCommun, R.Decimal.of("1/5")) === 0))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[286], "Automatic test for droit_commun: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[292], "Automatic test for droit_commun: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieForfaitSocialEtMobilite1.prevoyance, R.Decimal.of("2/25")) === 0))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[287], "Automatic test for prévoyance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[293], "Automatic test for prévoyance: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieForfaitSocialEtMobilite1.retraite, R.Decimal.of("4/25")) === 0))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[288], "Automatic test for retraite: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[294], "Automatic test for retraite: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieForfaitSocialEtMobilite1.abondement, R.Decimal.of("1/10")) === 0))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[289], "Automatic test for abondement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[295], "Automatic test for abondement: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPaieForfaitSocialEtMobilite1.seuilMobilite, R.Decimal.of("11")) === 0))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[290], "Automatic test for seuil_mobilité: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[296], "Automatic test for seuil_mobilité: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieForfaitSocialEtMobilite1.e10 === false))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[291], "Automatic test for e10: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[297], "Automatic test for e10: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaieForfaitSocialEtMobilite1.e11 === true))) {
       testPaieForfaitSocialEtMobilite1;
-      R.error("AssertionFailed", loc[292], "Automatic test for e11: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[298], "Automatic test for e11: inconsistency between interpreter and runtime detected");
     }
     testPaieForfaitSocialEtMobiliteTest = testPaieForfaitSocialEtMobilite1;
     return testPaieForfaitSocialEtMobiliteTest;
@@ -3540,223 +3619,223 @@ export const __tests: Record<string, () => unknown> = {
     testReductionGenerale1 = testReductionGenerale({  });
     if ((!(R.compareRat(testReductionGenerale1.c2019.premier, R.Decimal.of("1607/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2019.second, R.Decimal.of("1627/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2019.premierOpenfisca, R.Decimal.of("1607/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2019.secondOpenfisca, R.Decimal.of("1627/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2019.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2019.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2020.premier, R.Decimal.of("641/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2020.second, R.Decimal.of("649/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2020.premierOpenfisca, R.Decimal.of("641/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2020.secondOpenfisca, R.Decimal.of("649/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2020.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2020.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2021.premier, R.Decimal.of("1603/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2021.second, R.Decimal.of("1623/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2021.premierOpenfisca, R.Decimal.of("1603/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2021.secondOpenfisca, R.Decimal.of("1623/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2021.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2021.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2022.premier, R.Decimal.of("639/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2022.second, R.Decimal.of("647/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2022.premierOpenfisca, R.Decimal.of("639/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2022.secondOpenfisca, R.Decimal.of("647/2000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2022.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2022.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2023.premier, R.Decimal.of("3191/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2023.second, R.Decimal.of("3231/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2023.premierOpenfisca, R.Decimal.of("3191/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2023.secondOpenfisca, R.Decimal.of("3231/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2023.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2023.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2024.premier, R.Decimal.of("1597/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2024.second, R.Decimal.of("1617/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2024.premierOpenfisca, R.Decimal.of("1597/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2024.secondOpenfisca, R.Decimal.of("1617/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2024.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2024.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Avril.premier, R.Decimal.of("1597/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Avril.second, R.Decimal.of("1617/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Avril.premierOpenfisca, R.Decimal.of("1597/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Avril.secondOpenfisca, R.Decimal.of("1617/5000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Avril.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Avril.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Mai.premier, R.Decimal.of("3193/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Mai.second, R.Decimal.of("3233/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Mai.premierOpenfisca, R.Decimal.of("3193/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Mai.secondOpenfisca, R.Decimal.of("3233/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Mai.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2025Mai.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2026.premier, R.Decimal.of("3981/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2026.second, R.Decimal.of("4021/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2026.premierOpenfisca, R.Decimal.of("3981/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2026.secondOpenfisca, R.Decimal.of("4021/10000")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2026.multiple, R.Decimal.of("3")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.c2026.plafondOpenfisca, R.Decimal.of("3")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale1.puissance, R.Decimal.of("7/4")) === 0))) {
       testReductionGenerale1;
-      R.error("AssertionFailed", loc[328], "Automatic test for puissance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[334], "Automatic test for puissance: inconsistency between interpreter and runtime detected");
     }
     testReductionGeneraleTest = testReductionGenerale1;
     return testReductionGeneraleTest;
@@ -3767,27 +3846,27 @@ export const __tests: Record<string, () => unknown> = {
     testReductionGenerale20191 = testReductionGenerale2019({  });
     if ((!(R.compareRat(testReductionGenerale20191.c.premier, R.Decimal.of("2809/10000")) === 0))) {
       testReductionGenerale20191;
-      R.error("AssertionFailed", loc[307], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[313], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale20191.c.second, R.Decimal.of("2849/10000")) === 0))) {
       testReductionGenerale20191;
-      R.error("AssertionFailed", loc[308], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[314], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale20191.c.premierOpenfisca, R.Decimal.of("1607/5000")) === 0))) {
       testReductionGenerale20191;
-      R.error("AssertionFailed", loc[309], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[315], "Automatic test for premier_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale20191.c.secondOpenfisca, R.Decimal.of("1627/5000")) === 0))) {
       testReductionGenerale20191;
-      R.error("AssertionFailed", loc[310], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[316], "Automatic test for second_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale20191.c.multiple, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale20191;
-      R.error("AssertionFailed", loc[311], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[317], "Automatic test for multiple: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testReductionGenerale20191.c.plafondOpenfisca, R.Decimal.of("8/5")) === 0))) {
       testReductionGenerale20191;
-      R.error("AssertionFailed", loc[312], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[318], "Automatic test for plafond_openfisca: inconsistency between interpreter and runtime detected");
     }
     testReductionGenerale2019Test = testReductionGenerale20191;
     return testReductionGenerale2019Test;
@@ -3798,475 +3877,475 @@ export const __tests: Record<string, () => unknown> = {
     testPlafondAvant20141 = testPlafondAvant2014({  });
     if ((!(testPlafondAvant20141.p2002.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[93], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[99], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2002.dateEffet, R.date(2002, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[94], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[100], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[95], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[101], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.valeurTrimestrielle === BigInt(705600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[96], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[102], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.valeurMensuelle === BigInt(235200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[97], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[103], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.valeurQuinzaine === BigInt(117600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[98], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[104], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.valeurHebdomadaire === BigInt(54300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[99], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[105], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.valeurJournaliere === BigInt(10900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[100], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[106], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2002.valeurHoraire === BigInt(1400)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[101], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[107], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[102], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[108], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2003.dateEffet, R.date(2003, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[103], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[109], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[104], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[110], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.valeurTrimestrielle === BigInt(729600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[105], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[111], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.valeurMensuelle === BigInt(243200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[106], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[112], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.valeurQuinzaine === BigInt(121600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[107], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[113], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.valeurHebdomadaire === BigInt(56100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[108], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[114], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.valeurJournaliere === BigInt(11200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[109], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[115], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2003.valeurHoraire === BigInt(1400)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[110], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[116], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[111], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[117], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2004.dateEffet, R.date(2004, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[112], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[118], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[113], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[119], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.valeurTrimestrielle === BigInt(742800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[114], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[120], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.valeurMensuelle === BigInt(247600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[115], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.valeurQuinzaine === BigInt(123800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[116], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.valeurHebdomadaire === BigInt(57100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[117], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[123], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.valeurJournaliere === BigInt(11400)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[118], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[124], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2004.valeurHoraire === BigInt(1500)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[119], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[125], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[120], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[126], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2005.dateEffet, R.date(2005, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[121], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[127], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[122], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[128], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.valeurTrimestrielle === BigInt(754800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[123], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[129], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.valeurMensuelle === BigInt(251600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[124], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[130], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.valeurQuinzaine === BigInt(125800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[125], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[131], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.valeurHebdomadaire === BigInt(58100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[126], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[132], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.valeurJournaliere === BigInt(11600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[127], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[133], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2005.valeurHoraire === BigInt(1500)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[128], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[134], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2006.dateEffet, R.date(2006, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[4], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[5], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.valeurTrimestrielle === BigInt(776700)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[6], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.valeurMensuelle === BigInt(258900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[7], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.valeurQuinzaine === BigInt(129500)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.valeurHebdomadaire === BigInt(59700)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[9], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.valeurJournaliere === BigInt(14300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[10], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2006.valeurHoraire === BigInt(1900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[11], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2007.dateEffet, R.date(2007, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[14], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.valeurTrimestrielle === BigInt(804600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[15], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.valeurMensuelle === BigInt(268200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[16], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.valeurQuinzaine === BigInt(134100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[17], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.valeurHebdomadaire === BigInt(61900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[18], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.valeurJournaliere === BigInt(14800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[19], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2007.valeurHoraire === BigInt(2000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[20], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[21], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2008.dateEffet, R.date(2008, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[22], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[23], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurAnnuelle === BigInt(3327600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[24], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurTrimestrielle === BigInt(831900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[25], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurMensuelle === BigInt(277300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[26], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurQuinzaine === BigInt(138700)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[27], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurHebdomadaire === BigInt(64000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[28], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurJournaliere === BigInt(15300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[29], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2008.valeurHoraire === BigInt(2100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[30], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[129], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[135], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2009.dateEffet, R.date(2009, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[130], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[136], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[131], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[137], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurAnnuelle === BigInt(3430800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[132], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[138], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurTrimestrielle === BigInt(857700)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[133], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[139], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurMensuelle === BigInt(285900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[134], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[140], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurQuinzaine === BigInt(143000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[135], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[141], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurHebdomadaire === BigInt(66000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[136], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[142], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurJournaliere === BigInt(15700)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[137], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[143], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2009.valeurHoraire === BigInt(2100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[138], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[144], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[31], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2010.dateEffet, R.date(2010, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[32], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[33], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurAnnuelle === BigInt(3462000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[34], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurTrimestrielle === BigInt(865500)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[35], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurMensuelle === BigInt(288500)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[36], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[42], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurQuinzaine === BigInt(144300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[37], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurHebdomadaire === BigInt(66600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[38], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurJournaliere === BigInt(15900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[39], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[45], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2010.valeurHoraire === BigInt(2200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[40], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[41], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2011.dateEffet, R.date(2011, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[42], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[43], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[49], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurAnnuelle === BigInt(3535200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[44], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurTrimestrielle === BigInt(883800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[45], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurMensuelle === BigInt(294600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[46], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurQuinzaine === BigInt(147300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[47], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurHebdomadaire === BigInt(68000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[48], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurJournaliere === BigInt(16200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[49], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2011.valeurHoraire === BigInt(2200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[50], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[56], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[51], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[57], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2012.dateEffet, R.date(2012, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[52], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[58], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[53], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[59], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012.valeurMensuelle === BigInt(303100)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[54], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[60], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012.valeurJournaliere === BigInt(16700)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[55], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[61], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[56], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[62], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2012Bis.dateEffet, R.date(2012, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[57], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[58], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.valeurHoraire === BigInt(2300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[59], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.valeurHebdomadaire === BigInt(69900)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[60], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.valeurQuinzaine === BigInt(151600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[61], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.valeurTrimestrielle === BigInt(909300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[62], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2012Bis.valeurAnnuelle === BigInt(3637200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[63], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[69], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2013.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[64], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[70], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testPlafondAvant20141.p2013.dateEffet, R.date(2013, 1, 1)) === 0))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[65], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for date_effet: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2013.enVigueur === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[66], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2013.valeurMensuelle === BigInt(308600)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[67], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.p2013.valeurJournaliere === BigInt(17000)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[68], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.v2013.applicable === true))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.v2013.valeurHoraire === BigInt(2300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.v2013.valeurHebdomadaire === BigInt(71200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.v2013.valeurQuinzaine === BigInt(154300)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.v2013.valeurTrimestrielle === BigInt(925800)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondAvant20141.v2013.valeurAnnuelle === BigInt(3703200)))) {
       testPlafondAvant20141;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     testPlafondAvant2014Test = testPlafondAvant20141;
     return testPlafondAvant2014Test;
@@ -4277,99 +4356,99 @@ export const __tests: Record<string, () => unknown> = {
     testPlafondHoraire2014a20161 = testPlafondHoraire2014a2016({  });
     if ((!(testPlafondHoraire2014a20161.c2014.r.applicable === true))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.r.valeurHoraire === BigInt(2300)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.r.valeurHebdomadaire === BigInt(72200)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.r.valeurQuinzaine === BigInt(156500)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.r.valeurTrimestrielle === BigInt(938700)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.r.valeurAnnuelle === BigInt(3754800)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.annuelOpenfisca === BigInt(3754800)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2014.horaireOpenfisca === BigInt(2300)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.r.applicable === true))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.r.valeurHoraire === BigInt(2400)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.r.valeurHebdomadaire === BigInt(73200)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.r.valeurQuinzaine === BigInt(158500)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.r.valeurTrimestrielle === BigInt(951000)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.r.valeurAnnuelle === BigInt(3804000)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.annuelOpenfisca === BigInt(3804000)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2015.horaireOpenfisca === BigInt(2400)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.r.applicable === true))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[165], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[171], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.r.valeurHoraire === BigInt(2400)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[166], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[172], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.r.valeurHebdomadaire === BigInt(74300)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[167], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[173], "Automatic test for valeur_hebdomadaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.r.valeurQuinzaine === BigInt(160900)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[168], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[174], "Automatic test for valeur_quinzaine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.r.valeurTrimestrielle === BigInt(965400)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[169], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[175], "Automatic test for valeur_trimestrielle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.r.valeurAnnuelle === BigInt(3861600)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[170], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[176], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.annuelOpenfisca === BigInt(3861600)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[220], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[226], "Automatic test for annuel_openfisca: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondHoraire2014a20161.c2016.horaireOpenfisca === BigInt(2400)))) {
       testPlafondHoraire2014a20161;
-      R.error("AssertionFailed", loc[221], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[227], "Automatic test for horaire_openfisca: inconsistency between interpreter and runtime detected");
     }
     testPlafondHoraire2014a2016Test = testPlafondHoraire2014a20161;
     return testPlafondHoraire2014a2016Test;
@@ -4380,55 +4459,55 @@ export const __tests: Record<string, () => unknown> = {
     testChomageEtAgs1 = testChomageEtAgs({  });
     if ((!(testChomageEtAgs1.c2019.applicable === true))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[181], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[187], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2019.tauxEmployeur, R.Decimal.of("1/25")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[182], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[188], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2019.tauxContributionExceptionnelle, R.Decimal.of("1/2000")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[183], "Automatic test for taux_contribution_exceptionnelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[189], "Automatic test for taux_contribution_exceptionnelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2019.tauxSalarie, R.Decimal.of("3/125")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[184], "Automatic test for taux_salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[190], "Automatic test for taux_salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testChomageEtAgs1.c2019.multiplePlafond === BigInt(4)))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[185], "Automatic test for multiple_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[191], "Automatic test for multiple_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testChomageEtAgs1.c2020.applicable === true))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[146], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[152], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2020.tauxEmployeur, R.Decimal.of("81/2000")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[147], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[153], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testChomageEtAgs1.c2025Avril.applicable === true))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[146], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[152], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2025Avril.tauxEmployeur, R.Decimal.of("81/2000")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[147], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[153], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testChomageEtAgs1.c2025.applicable === true))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[186], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[192], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2025.tauxEmployeur, R.Decimal.of("1/25")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[187], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[193], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(testChomageEtAgs1.c2026.applicable === true))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[186], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[192], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testChomageEtAgs1.c2026.tauxEmployeur, R.Decimal.of("1/25")) === 0))) {
       testChomageEtAgs1;
-      R.error("AssertionFailed", loc[187], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[193], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
     }
     testChomageEtAgsTest = testChomageEtAgs1;
     return testChomageEtAgsTest;
@@ -4439,110 +4518,165 @@ export const __tests: Record<string, () => unknown> = {
     testAgircArrco1 = testAgircArrco({  });
     if ((!(testAgircArrco1.r2019.applicable === true))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.tranche1.employeur, R.Decimal.of("59/1250")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.tranche1.salarie, R.Decimal.of("63/2000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.tranche2.employeur, R.Decimal.of("259/2000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.tranche2.salarie, R.Decimal.of("54/625")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.cegTranche1.employeur, R.Decimal.of("129/10000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.cegTranche1.salarie, R.Decimal.of("43/5000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.cegTranche2.employeur, R.Decimal.of("81/5000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.cegTranche2.salarie, R.Decimal.of("27/2500")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.cet.employeur, R.Decimal.of("21/10000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2019.cet.salarie, R.Decimal.of("7/5000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAgircArrco1.r2026.applicable === true))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.tranche1.employeur, R.Decimal.of("59/1250")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.tranche1.salarie, R.Decimal.of("63/2000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.tranche2.employeur, R.Decimal.of("259/2000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.tranche2.salarie, R.Decimal.of("54/625")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.cegTranche1.employeur, R.Decimal.of("129/10000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.cegTranche1.salarie, R.Decimal.of("43/5000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.cegTranche2.employeur, R.Decimal.of("81/5000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.cegTranche2.salarie, R.Decimal.of("27/2500")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.cet.employeur, R.Decimal.of("21/10000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[0], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.r2026.cet.salarie, R.Decimal.of("7/5000")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[1], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAgircArrco1.prevoyance.applicable === true))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[142], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[148], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAgircArrco1.prevoyance.taux, R.Decimal.of("3/200")) === 0))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[143], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[149], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAgircArrco1.prevoyance.assiette === BigInt(100000000)))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[144], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[150], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAgircArrco1.prevoyance.montant === BigInt(1500000)))) {
       testAgircArrco1;
-      R.error("AssertionFailed", loc[145], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[151], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     testAgircArrcoTest = testAgircArrco1;
     return testAgircArrcoTest;
+  },
+  "TestApec": () => {
+    let testApec1!: TestApec;
+    let testApecTest!: TestApec;
+    testApec1 = testApec({  });
+    if ((!(testApec1.a2021.applicable === true))) {
+      testApec1;
+      R.error("AssertionFailed", loc[0], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testApec1.a2021.taux, R.Decimal.of("3/5000")) === 0))) {
+      testApec1;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testApec1.a2021.tauxEmployeur, R.Decimal.of("9/25000")) === 0))) {
+      testApec1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testApec1.a2021.tauxSalarie, R.Decimal.of("3/12500")) === 0))) {
+      testApec1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testApec1.a2021.multiplePlafond === BigInt(4)))) {
+      testApec1;
+      R.error("AssertionFailed", loc[4], "Automatic test for multiple_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testApec1.a2021.assiette === BigInt(400000000)))) {
+      testApec1;
+      R.error("AssertionFailed", loc[5], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testApec1.a2026.applicable === true))) {
+      testApec1;
+      R.error("AssertionFailed", loc[0], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testApec1.a2026.taux, R.Decimal.of("3/5000")) === 0))) {
+      testApec1;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testApec1.a2026.tauxEmployeur, R.Decimal.of("9/25000")) === 0))) {
+      testApec1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testApec1.a2026.tauxSalarie, R.Decimal.of("3/12500")) === 0))) {
+      testApec1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testApec1.a2026.multiplePlafond === BigInt(4)))) {
+      testApec1;
+      R.error("AssertionFailed", loc[4], "Automatic test for multiple_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testApec1.a2026.assiette === BigInt(400000000)))) {
+      testApec1;
+      R.error("AssertionFailed", loc[5], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    testApecTest = testApec1;
+    return testApecTest;
   },
 }
 
