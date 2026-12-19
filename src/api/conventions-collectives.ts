@@ -110,7 +110,7 @@ const AGREEMENTS: readonly CollectiveAgreement[] = [
 
 /** The collective agreements held, with their name and the dates each clause covers. */
 export function collectiveAgreements(): CollectiveAgreement[] {
-  return AGREEMENTS.map((a) => structuredClone(a))
+  return AGREEMENTS.map((a) => JSON.parse(JSON.stringify(a)) as CollectiveAgreement)
 }
 
 function agreement(idcc: number): CollectiveAgreement | undefined {
