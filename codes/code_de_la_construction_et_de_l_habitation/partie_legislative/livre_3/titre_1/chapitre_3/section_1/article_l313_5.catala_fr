@@ -1,0 +1,96 @@
+> Module Construction_et_de_l_habitation_l313_5
+
+## Code de la construction et de l'habitation, article L313-5
+
+_Partie législative ; Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement ; Titre Ier : Mesures tendant à favoriser la construction d'habitations. ; Chapitre III : Participation des employeurs à l'effort de construction. ; Section 1 : Participation des employeurs à l'effort de construction._
+
+**Année de référence et délai d'investissement de la participation à
+l'effort de construction.** Calendrier donne, pour les rémunérations d'une
+année civile, le dernier jour pour réaliser les investissements de l'article
+L. 313-1 (et éviter la cotisation de l'article L. 313-4) : le 31 décembre de
+l'année suivant celle du versement des rémunérations. Lecture retenue : la
+date d'appréciation est un jour de l'année de versement des rémunérations.
+Rédaction du 3 juillet 1998 seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Constructionetdelhabitationl3135_1998_07_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Calendrier:
+  # Un jour de l'année civile du versement des rémunérations.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite_investissement contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1998-07-03|
+  conséquence égal à Constructionetdelhabitationl3135_1998_07_03
+```
+
+### Version à compter du 1998-07-03 | LEGIARTI000006824844
+
+Les investissements à effectuer par les employeurs dans la construction de
+logements en application de l'article L. 313-1, ainsi que la cotisation prévue
+à l'article L. 313-4, sont calculés sur le montant des rémunérations versées
+au cours de l'année civile écoulée. Le délai d'un an, prévu par ces mêmes
+articles pour la réalisation des investissements, expire au 31 décembre de
+l'année suivant celle du versement des rémunérations.
+
+### Règles
+
+```catala
+champ d'application Calendrier:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « Le délai d'un an [...] expire au 31 décembre de l'année suivant celle
+  # du versement des rémunérations. »
+  définition date_limite_investissement égal à
+    Date.dernier_jour_de_l_année de date_appréciation + 1 an
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1998-07-02| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCalendrier:
+  résultat r2025 contenu Calendrier
+  résultat avant contenu Calendrier
+
+champ d'application TestCalendrier:
+  définition r2025 égal à résultat de Calendrier avec {
+    -- date_appréciation: |2025-03-15| }
+  assertion r2025.date_limite_investissement = |2026-12-31|
+  définition avant égal à résultat de Calendrier avec {
+    -- date_appréciation: |1998-07-02| }
+  assertion non avant.applicable
+```
