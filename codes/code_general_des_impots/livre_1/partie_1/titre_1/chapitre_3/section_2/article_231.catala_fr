@@ -126,6 +126,31 @@ déclaration champ d'application RapportAdmis:
   résultat échelonnement contenu booléen
   # Part du total des rémunérations retenue comme base.
   résultat part_des_rémunérations contenu décimal
+
+# Doctrine (BOI-TPS-TS-20-30, § 190 et § 200) : secteurs distincts.
+déclaration structure Secteur:
+  # Rémunérations du personnel affecté spécialement au secteur.
+  donnée rémunérations contenu argent
+  donnée recettes_totales contenu argent
+  donnée recettes_sans_droit_à_déduction contenu argent
+
+déclaration structure AssietteDuSecteur:
+  donnée rapport contenu décimal
+  donnée assiette contenu argent
+
+déclaration champ d'application AssietteParSecteurs:
+  entrée date_appréciation contenu date
+  entrée secteurs contenu liste de Secteur
+  # Rémunérations du personnel affecté concurremment à plusieurs secteurs.
+  entrée rémunérations_communes contenu argent
+  # Recettes de l'entreprise dans son ensemble.
+  entrée recettes_totales contenu argent
+  entrée recettes_sans_droit_à_déduction contenu argent
+  résultat applicable contenu booléen
+  résultat rapport_général contenu décimal
+  résultat par_secteur contenu liste de AssietteDuSecteur
+  résultat assiette_commune contenu argent
+  résultat assiette contenu argent
 ```
 
 ### Texte applicable
@@ -1954,6 +1979,74 @@ champ d'application RapportAdmis:
     sinon rapport_tronqué
 ```
 
+### Doctrine administrative : BOI-TPS-TS-20-30, § 190 et § 200
+
+Même publication (bofip/tps/ts/boi_tps_ts_20_30.md), I, B, 1, qui reprend
+deux décisions du Conseil d'État du 28 juillet 1999 (n° 164100 et
+n° 144542) :
+
+**190** [...] lorsque les activités d’une entreprise sont, pour l’exercice
+de ses droits à déduction de la TVA, réparties en plusieurs secteurs
+distincts, les dispositions de l’article 231 du CGI doivent recevoir
+application à l’intérieur de chacun de ces secteurs, en sorte que l’assiette
+de la taxe sur les salaires soit, pour chacun d’eux, déterminée en appliquant
+au montant des rémunérations versées au personnel qui lui est spécialement
+affecté, le rapport qui lui est propre entre le chiffre d’affaires qui n’a
+pas été passible de la TVA et le chiffre d’affaires total ; seule la taxe sur
+les salaires afférente aux rémunérations des personnels qui seraient
+concurremment affectés à plusieurs secteurs doit être établie en appliquant à
+ces rémunérations le rapport existant, pour l’entreprise dans son ensemble,
+entre le chiffre d’affaires qui n’a pas été passible de la TVA et le chiffre
+d’affaires total [...].
+
+**200** [...] En l’absence de secteurs distincts ou d’affectation de
+personnels de manière permanente et exclusive à un secteur, il y a lieu de
+calculer la taxe en appliquant à l’ensemble des rémunérations le rapport
+d’assujettissement général.
+
+Lectures retenues. Le champ AssietteParSecteurs applique cette règle : le
+rapport de chaque secteur se calcule comme celui de l'article (champ
+Assujettissement, sur les recettes du secteur), l'assiette du secteur est le
+produit des rémunérations de son personnel par ce rapport, et les
+rémunérations du personnel commun sont multipliées par le rapport général.
+Une activité hors du champ de la TVA est un secteur (§ 200, première
+phrase) : ses recettes sont toutes sans droit à déduction. Le secteur
+financier admis du § 210 se donne de la même façon. La troncature et le
+tableau du § 220 (RapportAdmis) ne sont pas appliqués ici : l'appelant les
+applique à chaque rapport s'il les retient. Que l'employeur soit redevable
+reste décidé par Assujettissement sur ses recettes d'ensemble. Le champ
+répond à compter du 5 février 2025, comme RapportAdmis.
+
+```catala
+champ d'application AssietteParSecteurs:
+  définition applicable égal à date_appréciation >= |2025-02-05|
+  définition rapport_général égal à
+    (résultat de Assujettissement avec {
+      -- date_appréciation: date_appréciation
+      -- recettes_totales: recettes_totales
+      -- recettes_sans_droit_à_déduction: recettes_sans_droit_à_déduction
+      -- dans_limites_franchise: faux
+    }).rapport
+  définition par_secteur égal à
+    transforme chaque s parmi secteurs en
+      (soit rapport égal à
+        (résultat de Assujettissement avec {
+          -- date_appréciation: date_appréciation
+          -- recettes_totales: s.recettes_totales
+          -- recettes_sans_droit_à_déduction: s.recettes_sans_droit_à_déduction
+          -- dans_limites_franchise: faux
+        }).rapport
+       dans
+       AssietteDuSecteur {
+         -- rapport: rapport
+         -- assiette: s.rémunérations * rapport
+       })
+  définition assiette_commune égal à rémunérations_communes * rapport_général
+  définition assiette égal à
+    assiette_commune
+    + somme argent de (transforme chaque a parmi par_secteur en a.assiette)
+```
+
 ### Tests
 
 ```catala
@@ -2177,4 +2270,36 @@ champ d'application TestRapportAdmis:
   assertion r137.échelonnement et r137.part_des_rémunérations = 0,06
   assertion non r20.échelonnement et r20.part_des_rémunérations = 0,20
   assertion non avant.applicable et avant.part_des_rémunérations = 0,137
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSecteursDistincts:
+  résultat r contenu AssietteParSecteurs
+
+champ d'application TestSecteursDistincts:
+  # Un secteur imposé à la TVA (rapport nul), un secteur financier (rapport
+  # 1) et du personnel commun : rapport général 1 000 000 / 10 000 000.
+  définition r égal à résultat de AssietteParSecteurs avec {
+    -- date_appréciation: |2026-06-30|
+    -- secteurs: [
+         Secteur {
+           -- rémunérations: 30 000 000 €
+           -- recettes_totales: 9 000 000 €
+           -- recettes_sans_droit_à_déduction: 0 €
+         };
+         Secteur {
+           -- rémunérations: 25 000 000 €
+           -- recettes_totales: 1 000 000 €
+           -- recettes_sans_droit_à_déduction: 1 000 000 €
+         }
+       ]
+    -- rémunérations_communes: 40 000 000 €
+    -- recettes_totales: 10 000 000 €
+    -- recettes_sans_droit_à_déduction: 1 000 000 €
+  }
+  assertion r.applicable
+  assertion r.rapport_général = 0,1
+  assertion r.assiette_commune = 4 000 000 €
+  assertion r.assiette = 29 000 000 €
 ```
