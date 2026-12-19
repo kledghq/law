@@ -2,7 +2,8 @@
  * Payroll: contributions of the régime général on a payslip. Ceiling of the
  * period (CSS art. R242-2, D242-17, D242-19), maladie, vieillesse,
  * allocations familiales, CSA, FNAL, AT/MP pricing mode, CSG and CRDS,
- * forfait social, versement mobilité, severance pay.
+ * forfait social, versement mobilité, severance pay (contributions, and the
+ * CSG and CRDS base of CSS art. L136-1-1, III, 5°).
  *
  * Amounts are integer cents, rates are basis points (1 bp = 0,01 %). The
  * values set by yearly arrêtés (monthly ceiling, SMIC) and by the employer's
@@ -33,6 +34,7 @@ import * as Fnal from '../generated/Construction_et_de_l_habitation_l813_5.js'
 import * as MobilityLiability from '../generated/General_des_collectivites_territoriales_l2333_64.js'
 import * as Mobility from '../generated/General_des_collectivites_territoriales_l2333_67.js'
 import * as Severance from '../generated/Securite_sociale_l242_1.js'
+import * as SeveranceCsg from '../generated/Securite_sociale_l136_1_1.js'
 import * as Rounding from '../generated/Securite_sociale_l133_10.js'
 
 type Versions<T extends { tag: string }> = Record<Exclude<T['tag'], 'AucunTexte'>, string>
@@ -591,6 +593,65 @@ export function severancePayBase(input: { asOf: string; severanceCents: number; 
       plafondAnnuelIn: money(input.yearlyCeilingCents, 'yearlyCeilingCents'),
     })
     return { fullySubject: r.integralementAssujetties, excludedCents: cents(r.partExclue), subjectCents: cents(r.partAssujettie) }
+  })
+}
+
+// CSG and CRDS on severance pay (CSS art. L136-1-1, III, 5°)
+
+export interface SeveranceCsgBaseInput {
+  /** Day of the payment. */
+  asOf: string
+  /** Indemnities paid on the termination of the employment contract. */
+  severanceCents: number
+  /** Amount of the indemnity set by the collective agreement, the branch agreement or the law. */
+  legalOrConventionalCents: number
+  /** Part of those indemnities that is not taxable income (CGI art. 80 duodecies). */
+  nonTaxableCents: number
+  /** Indemnities of forced departure of a corporate officer, and their part not taxable. */
+  officerTerminationCents?: number
+  officerNonTaxableCents?: number
+  /** Yearly ceiling of the social security (PASS) of the year of the payment. */
+  yearlyCeilingCents: number
+}
+
+const SEVERANCE_CSG_IDS: Versions<SeveranceCsg.Texte> = {
+  Securitesocialel13611_2024_12_01: 'LEGIARTI000046454956',
+  Securitesocialel13611_2025_02_16: 'LEGIARTI000051218225',
+  Securitesocialel13611_2025_03_01: 'LEGIARTI000051284754',
+  Securitesocialel13611_2025_12_31: 'LEGIARTI000053282440',
+  Securitesocialel13611_2026_10_22: 'LEGIARTI000055004433',
+}
+
+/**
+ * The part of severance pay outside the base of the CSG (and of the CRDS,
+ * which shares it): the indemnities are excluded within the legal or
+ * conventional amount and the part excluded from contributions (CSS art.
+ * L242-1, II, 7°); a corporate officer's indemnity within its part not
+ * taxable and the rest of 2 PASS. Nothing is excluded above 10 PASS, or 5
+ * PASS for the whole when an officer's indemnity is paid (CSS art. L136-1-1,
+ * III, 5°).
+ */
+export function severanceCsgBase(input: SeveranceCsgBaseInput): Dated<{ fullySubject: boolean; wholeSumSubject: boolean; excludedSeveranceCents: number; excludedOfficerCents: number; excludedCents: number; subjectCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = SeveranceCsg.texteApplicable({ dateAppreciationIn: asOf })
+  return dated(input.asOf, texte, 'CSS, art. L136-1-1, III, 5°', SEVERANCE_CSG_IDS, () => {
+    const r = SeveranceCsg.indemnitesRupture({
+      dateAppreciationIn: asOf,
+      indemnitesRuptureIn: money(input.severanceCents, 'severanceCents'),
+      montantLegalOuConventionnelIn: money(input.legalOrConventionalCents, 'legalOrConventionalCents'),
+      partNonImposableRuptureIn: money(input.nonTaxableCents, 'nonTaxableCents'),
+      indemnitesCessationFonctionsIn: money(input.officerTerminationCents ?? 0, 'officerTerminationCents'),
+      partNonImposableCessationIn: money(input.officerNonTaxableCents ?? 0, 'officerNonTaxableCents'),
+      plafondAnnuelIn: money(input.yearlyCeilingCents, 'yearlyCeilingCents'),
+    })
+    return {
+      fullySubject: r.ruptureIntegralementAssujetties,
+      wholeSumSubject: r.masseIntegralementAssujettie,
+      excludedSeveranceCents: cents(r.partExclueRupture),
+      excludedOfficerCents: cents(r.partExclueCessation),
+      excludedCents: cents(r.partExclue),
+      subjectCents: cents(r.partAssujettie),
+    }
   })
 }
 
