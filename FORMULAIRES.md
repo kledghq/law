@@ -6,7 +6,7 @@ Catala of the part computes or describes them. Written by
 stale. The rule (what counts as a box, when it is covered) is in
 [formulaires/README.md](formulaires/README.md#coverage).
 
-Total: 3926 of 3926 boxes (100 %).
+Total: 4025 of 4064 boxes (99 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
@@ -29,6 +29,7 @@ Total: 3926 of 3926 boxes (100 %).
 | [2065-SD](formulaires/dgfip/2065_sd/2026/README.md) | 2026 | 2 of 2 | 0 | 0 | – |
 | [2065-SD](formulaires/dgfip/2065_sd/2025/README.md) | 2025 | 2 of 2 | 0 | 0 | – |
 | [2067-SD](formulaires/dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 14 | 100 |
+| [2069-A-SD](formulaires/dgfip/2069_a_sd/2026/README.md) | 2026 | 1 of 1 | 138 | 99 | 71 |
 | [2069-RCI-SD](formulaires/dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
 | [2502-SD](formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
 | [2502-SD](formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
@@ -214,6 +215,11 @@ Total: 3926 of 3926 boxes (100 %).
   - in Catala: flotte de vélos, mécénat, consentis à des organismes dont le siège est situé au sein de l'Union européenne, versés aux fédérations ou unions d'organismes, compétitivité et l'emploi, dont montant préfinancé, rémunérations versées n'excédant pas 2,5 SMIC, rémunérations éligibles à la majoration, quote-part de crédit d'impôt résultant de la participation, collectivités d'outre-mer et en Nouvelle-Calédonie, logement locatif intermédiaire, rachat du capital d'une société par ses salariés, production déléguée, production d'œuvres audiovisuelles, production exécutive, spectacles vivants, représentations théâtrales, rénovation énergétique des bâtiments à usage tertiaire, haute valeur environnementale, industrie verte, prêt avance mutation, carburants d'aviation durables, valeurs mobilières, investissement en Corse, crédit d'impôt recherche, dépenses exposées dans des exploitations situées dans les DOM, recherche collaborative, prêt à taux zéro mobilité, crédit d'impôt famille, agriculture biologique, œuvres phonographiques, métiers d'art, jeux vidéo, œuvres musicales, Éco-PTZ, prêt à taux zéro renforcé, remplacement temporaire de l'exploitant agricole, outre-mer dans le secteur productif, outre-mer dans le secteur du logement social
 - [annexe, cadre III](formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr) (in Catala): 9 of 9 boxes
   - in Catala: nom du bénéficiaire, adresse du bénéficiaire, identification du bénéficiaire, montant des dons, date de versement, nom de l'intermédiaire, adresse de l'intermédiaire, identification de l'intermédiaire, valeur de la contrepartie
+### 2069-A-SD 2026
+
+- [cadres I à VIII](formulaires/dgfip/2069_a_sd/2026/article_credits.catala_fr) (in Catala): 99 of 138 boxes
+  - in Catala: 1, 2, 3a, 3b, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15a, 15b, 16a, 16b, 17, 18, 19, 20, 21, 22, 23a, 23b, 24, 25, 26a, 26b, 27, 28, 29, 30, 31, 32, 33a, 33b, 34a, 34b, 35a, 35b, 36, 37, 38a, 38b, 39a, 39b, 40, 41, 42a, 43, 44, 45a, 45b, 46a, 46b, 47a, 50, 60, 64a, 64b, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76a, 76b, 76c, 76d, 77, 78, 79a, 79b, 80a, 80b, 81, 82a, 82b, 83, 84, 85, 86, 87, 88, 89, 90, 91a, 91b, 91c, 91d
+  - not: CX, DX, DX1, DX2, AZ, BZ, KZ, DZ, CZ, EZ, FZ, IZ, GZ, 42b, 47b, 48, 49, 51, 52, 53a, 53b, 54a, 54b, 55, 56, 57, 58, 59, 61, 62, 63a, 63b, 79c, 92a, 92b, 92c, 92d, 93, 94
 ### 3310-CA3-SD 2025
 
 - [arrondis](formulaires/dgfip/3310_ca3_sd/2025/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes

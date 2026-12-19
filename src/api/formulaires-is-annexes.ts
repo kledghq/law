@@ -1,7 +1,8 @@
 /**
  * Corporate tax forms filed beside the return: the relevé de frais généraux
  * 2067-SD, the claim refund request 2573-SD and the reductions and credits
- * 2069-RCI-SD with its annexe III (patronage). Every printed box, per
+ * 2069-RCI-SD with its annexe III (patronage), and the research credits
+ * 2069-A-SD. Every printed box, per
  * millésime, from the Catala of formulaires/dgfip/. Inputs in cents, as
  * Kledg's books hold them; outputs in whole euros, as the forms take them.
  */
@@ -13,6 +14,7 @@ import * as F2067 from '../generated/Releve2067_2026_releve.js'
 import * as F2573 from '../generated/Remb2573_2026_demande.js'
 import * as F2069 from '../generated/Rci2069_2026_credits.js'
 import * as F2069Annexe from '../generated/Rci2069_2026_mecenat.js'
+import * as F2069A from '../generated/Cir2069a_2026_credits.js'
 
 const PDF = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 const src = (label: string, path: string): LawSource => ({ label, url: `${PDF}${path}` })
@@ -482,4 +484,87 @@ export function form2069RciLines(input: Form2069RciInput): ForMillesime<Form2069
     annexTotalDonations: euros(annex.totalDesDons),
     annexTotalConsideration: euros(annex.totalDesContreparties),
   }
+}
+
+// --- 2069-A-SD --------------------------------------------------------------------
+
+/**
+ * Lines of the 2069-A-SD that the declarant fills, by their number on the
+ * form; `1_to_14_02`, `3a_to_14_02`, `3b_to_14_02` and `4_to_14_02` are the
+ * part of lines 1, 3a, 3b and 4 incurred from 1 January to 14 February 2025,
+ * for the two periods of line 6.
+ */
+export type Form2069AInputLine =
+  | '1' | '1_to_14_02' | '2' | '3a' | '3a_to_14_02' | '3b' | '3b_to_14_02' | '4' | '4_to_14_02' | '5'
+  | '8' | '9' | '10' | '11' | '12' | '13' | '15a' | '15b' | '16a' | '16b'
+  | '23a' | '23b' | '24' | '25' | '26b' | '27' | '28' | '30' | '31' | '32' | '33b'
+  | '37' | '41' | '43' | '65' | '66' | '67' | '68' | '69' | '72' | '73' | '74' | '75'
+  | '76b' | '76c' | '76d' | '78' | '81' | '82a' | '82b' | '84' | '85' | '87' | '89'
+
+/** Lines the form computes, in whole euros. `12_retained`, `13_retained` and `28_retained` are lines 12, 13 and 28 within their 60 000 € limit. */
+export type Form2069AComputedLine =
+  | '6' | '7' | '12_retained' | '13_retained' | '14' | '17' | '18' | '19' | '20' | '21' | '22' | '26a'
+  | '28_retained' | '29' | '33a' | '34a' | '34b' | '35a' | '35b' | '36' | '38a' | '38b' | '39a' | '39b'
+  | '40' | '42a' | '42b' | '44' | '45a' | '45b' | '46a' | '46b'
+  | '70' | '71' | '76a' | '77' | '79a' | '79b' | '79c' | '80a' | '80b' | '83' | '86' | '88' | '90'
+
+export interface Form2069A {
+  /** Lines 34a and 86 above 100 000 000 €: cadre III, B applies, its lines are left to the declarant and lines 35a to 46b, 80a and 80b are 0. */
+  frameIIIB: boolean
+  lines: Record<Form2069AComputedLine, number>
+}
+
+const F2069A_SOURCES: Record<number, LawSource[]> = {
+  2026: [
+    src('Formulaire 2069-A-SD (cerfa n° 11081*28)', '2069-a-sd/2026/2069-a-sd_5266.pdf'),
+    src('Notice 2069-A-NOT-SD (n° 50489#28)', '2069-a-sd/2026/2069-a-sd_5270.pdf'),
+  ],
+}
+
+const F2069A_INPUTS: Record<Form2069AInputLine, string> = {
+  '1': 'ligne1In', '1_to_14_02': 'ligne1JusquAu14FevrierIn', '2': 'ligne2In', '3a': 'ligne3aIn', '3a_to_14_02': 'ligne3aJusquAu14FevrierIn',
+  '3b': 'ligne3bIn', '3b_to_14_02': 'ligne3bJusquAu14FevrierIn', '4': 'ligne4In', '4_to_14_02': 'ligne4JusquAu14FevrierIn', '5': 'ligne5In',
+  '8': 'ligne8In', '9': 'ligne9In', '10': 'ligne10In', '11': 'ligne11In', '12': 'ligne12In', '13': 'ligne13In',
+  '15a': 'ligne15aIn', '15b': 'ligne15bIn', '16a': 'ligne16aIn', '16b': 'ligne16bIn',
+  '23a': 'ligne23aIn', '23b': 'ligne23bIn', '24': 'ligne24In', '25': 'ligne25In', '26b': 'ligne26bIn', '27': 'ligne27In', '28': 'ligne28In',
+  '30': 'ligne30In', '31': 'ligne31In', '32': 'ligne32In', '33b': 'ligne33bIn', '37': 'ligne37In', '41': 'ligne41In', '43': 'ligne43In',
+  '65': 'ligne65In', '66': 'ligne66In', '67': 'ligne67In', '68': 'ligne68In', '69': 'ligne69In',
+  '72': 'ligne72In', '73': 'ligne73In', '74': 'ligne74In', '75': 'ligne75In', '76b': 'ligne76bIn', '76c': 'ligne76cIn', '76d': 'ligne76dIn',
+  '78': 'ligne78In', '81': 'ligne81In', '82a': 'ligne82aIn', '82b': 'ligne82bIn', '84': 'ligne84In', '85': 'ligne85In', '87': 'ligne87In', '89': 'ligne89In',
+}
+
+const F2069A_OUTPUTS: Record<Form2069AComputedLine, keyof F2069A.CreditsRecherche> = {
+  '6': 'ligne6', '7': 'ligne7', '12_retained': 'ligne12Retenue', '13_retained': 'ligne13Retenue', '14': 'ligne14', '17': 'ligne17', '18': 'ligne18',
+  '19': 'ligne19', '20': 'ligne20', '21': 'ligne21', '22': 'ligne22', '26a': 'ligne26a', '28_retained': 'ligne28Retenue', '29': 'ligne29',
+  '33a': 'ligne33a', '34a': 'ligne34a', '34b': 'ligne34b', '35a': 'ligne35a', '35b': 'ligne35b', '36': 'ligne36', '38a': 'ligne38a', '38b': 'ligne38b',
+  '39a': 'ligne39a', '39b': 'ligne39b', '40': 'ligne40', '42a': 'ligne42a', '42b': 'ligne42b', '44': 'ligne44', '45a': 'ligne45a', '45b': 'ligne45b',
+  '46a': 'ligne46a', '46b': 'ligne46b', '70': 'ligne70', '71': 'ligne71', '76a': 'ligne76a', '77': 'ligne77', '79a': 'ligne79a', '79b': 'ligne79b',
+  '79c': 'ligne79c', '80a': 'ligne80a', '80b': 'ligne80b', '83': 'ligne83', '86': 'ligne86', '88': 'ligne88', '90': 'ligne90',
+}
+
+/**
+ * Crédits d'impôt pour dépenses de recherche 2069-A-SD (millésime 2026,
+ * expenses of 2025): the lines the form computes from the lines the
+ * declarant fills (cents in, whole euros out, each amount rounded to the
+ * nearest euro as the notice says): research (cadre I), collection (II),
+ * the credit under 100 M€ (III, A), innovation (IV) and collaborative
+ * research (V). Cadre III, B, the first page boxes, the shares received
+ * from partnerships (VI), their allocation (VII) and the mobilisation of
+ * the claim are left to the declarant.
+ */
+export function form2069ALines(input: { millesime: number; linesCents: Partial<Record<Form2069AInputLine, number>> }): ForMillesime<Form2069A> {
+  const sources = F2069A_SOURCES[input.millesime]
+  if (!sources) return { available: false, millesime: input.millesime }
+  const args: Record<string, R.Money> = {}
+  for (const [line, key] of Object.entries(F2069A_INPUTS) as [Form2069AInputLine, string][]) {
+    const c = input.linesCents[line] ?? 0
+    if (c < 0) throw new RangeError(`linesCents.${line} must not be negative, got ${c}`)
+    args[key] = money(c, `linesCents.${line}`)
+  }
+  const r = F2069A.creditsRecherche(args as unknown as Parameters<typeof F2069A.creditsRecherche>[0])
+  const lines = {} as Record<Form2069AComputedLine, number>
+  for (const [line, key] of Object.entries(F2069A_OUTPUTS) as [Form2069AComputedLine, keyof F2069A.CreditsRecherche][]) {
+    lines[line] = euros(r[key] as R.Money)
+  }
+  return { available: true, millesime: input.millesime, sources, frameIIIB: r.cadreIiiB, lines }
 }
