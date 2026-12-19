@@ -61,7 +61,8 @@ déclaration champ d'application ImpôtBarème:
   entrée imposition_commune contenu booléen
   interne texte contenu Texte
   interne limite_1 contenu argent
-  interne limite_2 contenu argent
+  # Limite supérieure de la deuxième tranche, par part (lue par l'article 197 A).
+  résultat limite_2 contenu argent
   interne limite_3 contenu argent
   interne limite_4 contenu argent
   interne taux_1 contenu décimal

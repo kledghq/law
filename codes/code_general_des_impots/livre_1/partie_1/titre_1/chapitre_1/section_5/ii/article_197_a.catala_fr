@@ -1,0 +1,250 @@
+> Module Cgi_197_a
+
+> Usage de Cgi_197
+
+## Code général des impôts, article 197 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu_
+
+**Ce que l'article calcule.** Le champ ImpôtMinimum donne l'impôt minimum
+d'une personne qui n'a pas son domicile fiscal en France et perçoit des
+revenus de source française (a) : 20 % de la fraction du revenu net
+imposable inférieure ou égale à la limite supérieure de la deuxième tranche
+du barème (article 197, module Cgi_197), 30 % au-delà (14,4 % et 20 % pour
+les revenus ayant leur source dans les départements d'outre-mer), ou le
+taux de l'impôt français sur l'ensemble de ses revenus quand le
+contribuable justifie qu'il est inférieur ; l'impôt dû, qui ne peut être
+inférieur à ce minimum ; et ce qui reste dû après imputation des retenues
+à la source de l'article 182 A (V de cet article).
+
+Lectures retenues. La date d'appréciation est le jour où l'impôt est
+calculé, comme pour l'article 197 : la limite de la deuxième tranche est
+celle de la rédaction de l'article 197 en vigueur ce jour-là ; avant la
+première rédaction de l'article 197 tenue (31 décembre 2018), aucune règle.
+L'impôt calculé selon le barème (1 et 2 du I de l'article 197) est une
+entrée (champ ImpôtBarème de l'article 197) ; la limite, écrite par part,
+est prise une fois (l'impôt minimum ne connaît pas de quotient familial).
+Le minimum est arrondi au centime. Une retenue supérieure à l'impôt laisse
+un excédent : l'article ne dit pas s'il est restitué. Non écrits ici : la
+déduction des pensions alimentaires du b pour le calcul du taux mondial,
+que l'appelant fait. Avant le 1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi197a_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ImpôtMinimum:
+  # Jour du calcul de l'impôt.
+  entrée date_appréciation contenu date
+  # Revenu net imposable de source française.
+  entrée revenu_net_imposable contenu argent
+  # Les revenus ont leur source dans les départements d'outre-mer.
+  entrée outre_mer contenu booléen
+  # Le contribuable justifie que le taux de l'impôt français sur l'ensemble
+  # de ses revenus serait inférieur au minimum, et ce taux.
+  entrée taux_mondial_justifié contenu booléen
+  entrée taux_mondial contenu décimal
+  # Impôt calculé selon les 1 et 2 du I de l'article 197.
+  entrée impôt_barème contenu argent
+  # Retenues à la source de l'article 182 A de l'année.
+  entrée retenues contenu argent
+  interne texte contenu Texte
+  interne limite contenu argent
+  interne taux_bas contenu décimal
+  interne taux_haut contenu décimal
+  interne minimum_légal contenu argent
+  résultat applicable contenu booléen
+  résultat impôt_minimum contenu argent
+  résultat impôt contenu argent
+  résultat reste_dû contenu argent
+  résultat excédent_de_retenue contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi197a_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000037985917
+
+Les règles du 1 et du 2 du I de l'article 197 sont applicables pour le calcul
+de l'impôt sur le revenu dû par les personnes qui, n'ayant pas leur domicile
+fiscal en France :
+
+a. Perçoivent des revenus de source française ; l'impôt ne peut, en ce cas,
+être inférieur à un montant calculé en appliquant un taux de 20 % à la
+fraction du revenu net imposable inférieure ou égale à la limite supérieure de
+la deuxième tranche du barème de l'impôt sur le revenu et un taux de 30 % à la
+fraction supérieure à cette limite ; ces taux de 20 % et 30 % sont ramenés
+respectivement à 14,4 % et 20 % pour les revenus ayant leur source dans les
+départements d'outre-mer ; toutefois, lorsque le contribuable justifie que le
+taux de l'impôt français sur l'ensemble de ses revenus de source française ou
+étrangère serait inférieur à ces minima, ce taux est applicable à ses revenus
+de source française. Dans ce cas, les contribuables qui ont leur domicile
+fiscal dans un Etat membre de l'Union européenne ou dans un Etat avec lequel
+la France a signé une convention d'assistance administrative de lutte contre
+la fraude et l'évasion fiscales ou une convention d'assistance mutuelle en
+matière de recouvrement d'impôt peuvent, dans l'attente de pouvoir produire
+les pièces justificatives, annexer à leur déclaration de revenu une
+déclaration sur l'honneur de l'exactitude des informations fournies ;
+
+b. Par dérogation à l'article 164 A, pour le calcul du taux de l'impôt
+français sur l'ensemble des revenus mondiaux prévu au a du présent article,
+les pensions alimentaires prévues au 2° du II de l'article 156 sont admises en
+déduction sous les mêmes conditions et limites, lorsque ces pensions sont
+imposables entre les mains de leur bénéficiaire en France et que leur prise en
+compte n'est pas de nature à minorer l'impôt dû par le contribuable dans son
+Etat de résidence.
+
+```catala
+champ d'application ImpôtMinimum:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « la limite supérieure de la deuxième tranche du barème de l'impôt sur
+  # le revenu ».
+  définition limite égal à
+    (résultat de Cgi_197.ImpôtBarème avec {
+      -- date_appréciation: date_appréciation
+      -- revenu_imposable: 0 €
+      -- nombre_parts: 1,0
+      -- imposition_commune: faux }).limite_2
+
+  définition applicable égal à
+    texte sous forme Cgi197a_2018_01_01 et limite > 0 €
+
+  # « un taux de 20 % [...] et un taux de 30 % [...] ; ces taux de 20 % et
+  # 30 % sont ramenés respectivement à 14,4 % et 20 % pour les revenus ayant
+  # leur source dans les départements d'outre-mer ».
+  définition taux_bas égal à si outre_mer alors 14,4 % sinon 20 %
+  définition taux_haut égal à si outre_mer alors 20 % sinon 30 %
+
+  définition minimum_légal égal à
+    (si revenu_net_imposable <= limite alors revenu_net_imposable
+     sinon limite) * taux_bas
+    + (si revenu_net_imposable <= limite alors 0 €
+       sinon (revenu_net_imposable - limite) * taux_haut)
+
+  # « toutefois, lorsque le contribuable justifie que le taux de l'impôt
+  # français sur l'ensemble de ses revenus de source française ou étrangère
+  # serait inférieur à ces minima, ce taux est applicable à ses revenus de
+  # source française ».
+  définition impôt_minimum égal à
+    si non applicable alors 0 €
+    sinon si taux_mondial_justifié
+         et revenu_net_imposable * taux_mondial < minimum_légal
+    alors revenu_net_imposable * taux_mondial
+    sinon minimum_légal
+
+  # « l'impôt ne peut, en ce cas, être inférieur à » ce montant.
+  définition impôt égal à
+    si non applicable alors 0 €
+    sinon si impôt_barème > impôt_minimum alors impôt_barème
+    sinon impôt_minimum
+
+  # Article 182 A, V : « La retenue s'impute sur le montant de l'impôt ».
+  définition reste_dû égal à
+    si impôt > retenues alors impôt - retenues sinon 0 €
+  définition excédent_de_retenue égal à
+    si applicable et retenues > impôt alors retenues - impôt sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat avant_197 contenu ImpôtMinimum
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  # Le 30 décembre 2018 : article 197 A en vigueur, aucune rédaction de
+  # l'article 197 tenue.
+  définition avant_197 égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2018-12-30| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 0 € -- retenues: 0 € }
+  assertion texte sous forme AucunTexte
+  assertion non avant_197.applicable et avant_197.impôt = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMinimum:
+  résultat r2026 contenu ImpôtMinimum
+  résultat veille contenu ImpôtMinimum
+  résultat bas contenu ImpôtMinimum
+  résultat bareme contenu ImpôtMinimum
+  résultat dom contenu ImpôtMinimum
+  résultat mondial contenu ImpôtMinimum
+  résultat mondial_haut contenu ImpôtMinimum
+  résultat grand contenu ImpôtMinimum
+
+champ d'application TestMinimum:
+  # Limite de la deuxième tranche : 29 579 € (rédaction du 21 février 2026).
+  définition r2026 égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 7 000 € -- retenues: 4 000 € }
+  # La veille, la limite de la rédaction de 2025 : 29 315 €.
+  définition veille égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-02-20| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 7 000 € -- retenues: 0 € }
+  définition bas égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 29 579 €
+    -- outre_mer: faux -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 0 € -- retenues: 7 000 € }
+  définition bareme égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 20 000 € -- retenues: 0 € }
+  définition dom égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: vrai -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 0 € -- retenues: 0 € }
+  définition mondial égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: vrai -- taux_mondial: 10 %
+    -- impôt_barème: 0 € -- retenues: 0 € }
+  # Un taux mondial supérieur aux minima ne s'applique pas.
+  définition mondial_haut égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 50 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: vrai -- taux_mondial: 40 %
+    -- impôt_barème: 0 € -- retenues: 0 € }
+  définition grand égal à résultat de ImpôtMinimum avec {
+    -- date_appréciation: |2026-05-01| -- revenu_net_imposable: 30 000 000 €
+    -- outre_mer: faux -- taux_mondial_justifié: faux -- taux_mondial: 0,0
+    -- impôt_barème: 0 € -- retenues: 0 € }
+  # 29 579 × 20 % + 20 421 × 30 % = 5 915,80 + 6 126,30.
+  assertion r2026.applicable et r2026.impôt_minimum = 12 042,10 €
+  assertion r2026.impôt = 12 042,10 € et r2026.reste_dû = 8 042,10 €
+  # 29 315 × 20 % + 20 685 × 30 % = 5 863 + 6 205,50.
+  assertion veille.impôt_minimum = 12 068,50 €
+  assertion bas.impôt_minimum = 5 915,80 € et bas.reste_dû = 0 €
+  assertion bas.excédent_de_retenue = 1 084,20 €
+  assertion bareme.impôt = 20 000 €
+  # 29 579 × 14,4 % + 20 421 × 20 % = 4 259,376 + 4 084,20.
+  assertion dom.impôt_minimum = 8 343,58 €
+  assertion mondial.impôt_minimum = 5 000 €
+  assertion mondial_haut.impôt_minimum = 12 042,10 €
+  # 5 915,80 + 29 970 421 × 30 %.
+  assertion grand.impôt_minimum = 8 997 042,10 €
+```
