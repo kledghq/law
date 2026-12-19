@@ -21,8 +21,14 @@ mensuelle, est versé au salarié qui le demande. Lecture retenue pour « une
 fois par mois » : deux paiements successifs de la rémunération ne sont pas
 séparés de plus d'un mois (le paiement est conforme s'il a lieu au plus tard
 le même quantième du mois qui suit le paiement précédent, ramené au dernier
-jour d'un mois plus court) ; le texte ne fixe pas de jour de paiement.
-L'acompte est la moitié de la rémunération mensuelle, arrondie au centime.
+jour d'un mois plus court) ; le texte ne fixe pas de jour de paiement. Un
+paiement précédent fait le dernier jour d'un mois admet le dernier jour du
+mois suivant : payer chaque mois à son dernier jour (30 avril, puis 31 mai)
+est un paiement une fois par mois.
+L'acompte est la moitié de la rémunération mensuelle, arrondie au centime,
+dû au salarié qui le demande ; « pour une quinzaine » dit ce qu'il paie
+(la première quinzaine du mois), le texte ne fixe ni le jour de la demande
+ni celui du versement, qui restent hors du champ.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; le produit est
 calculé sur 35 × 52 / 12 exact, puis arrondi au centime le plus proche, ce
@@ -115,8 +121,14 @@ champ d'application PaiementMensuel:
   définition s_applique sous condition texte sous forme Travaill32421_2008_05_01
   conséquence égal à non salarié_exclu
   # Alinéa 3, première phrase : « une fois par mois ».
+  # Lecture retenue : un mois après le dernier jour d'un mois est le dernier
+  # jour du mois suivant (30 avril, puis 31 mai).
   définition dernier_jour_admis égal à
-    Date.ajout_arrondi_inférieur de date_paiement_précédent, 1 mois
+    si date_paiement_précédent
+       = Date.dernier_jour_du_mois de date_paiement_précédent
+    alors Date.dernier_jour_du_mois de
+      (Date.premier_jour_du_mois de date_paiement_précédent + 1 mois)
+    sinon Date.ajout_arrondi_inférieur de date_paiement_précédent, 1 mois
   définition conforme égal à
     non s_applique ou date_paiement <= dernier_jour_admis
   # Alinéa 3, seconde phrase : l'acompte d'une quinzaine, à la demande.
@@ -216,6 +228,58 @@ champ d'application TestPaiementMensuel:
   assertion en_retard.acompte = 0 €
   assertion fin_de_mois.dernier_jour_admis = |2026-02-28|
   assertion non fin_de_mois.conforme
+
+#[test]
+déclaration champ d'application TestDernierJourDuMois:
+  résultat avril_mai contenu PaiementMensuel
+  résultat février_mars contenu PaiementMensuel
+  résultat trop_tard contenu PaiementMensuel
+  résultat veille contenu PaiementMensuel
+
+champ d'application TestDernierJourDuMois:
+  # 30 avril, puis 31 mai : chaque mois à son dernier jour.
+  définition avril_mai égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-05-31|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 30 000 000 €
+    -- acompte_demandé: faux
+    -- date_paiement_précédent: |2026-04-30|
+    -- date_paiement: |2026-05-31|
+  }
+  # 28 février 2026, puis 31 mars.
+  définition février_mars égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-03-31|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 2 000 €
+    -- acompte_demandé: faux
+    -- date_paiement_précédent: |2026-02-28|
+    -- date_paiement: |2026-03-31|
+  }
+  # 30 avril, puis 1er juin : plus d'un mois.
+  définition trop_tard égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-06-01|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 2 000 €
+    -- acompte_demandé: faux
+    -- date_paiement_précédent: |2026-04-30|
+    -- date_paiement: |2026-06-01|
+  }
+  # 29 avril (pas le dernier jour) : au plus tard le 29 mai.
+  définition veille égal à résultat de PaiementMensuel avec {
+    -- date_appréciation: |2026-05-31|
+    -- salarié_exclu: faux
+    -- rémunération_mensuelle: 2 000 €
+    -- acompte_demandé: faux
+    -- date_paiement_précédent: |2026-04-29|
+    -- date_paiement: |2026-05-31|
+  }
+  assertion avril_mai.dernier_jour_admis = |2026-05-31|
+  assertion avril_mai.conforme
+  assertion février_mars.dernier_jour_admis = |2026-03-31|
+  assertion février_mars.conforme
+  assertion non trop_tard.conforme
+  assertion veille.dernier_jour_admis = |2026-05-29|
+  assertion non veille.conforme
 
 #[test]
 déclaration champ d'application TestSalariéExclu:

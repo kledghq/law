@@ -22,7 +22,13 @@ de l'article 1586 quater », dégrèvement du II de cet article compris
 celui des articles 1586 quinquies (corrigé pour une année pleine) et 1586
 sexies. Le minimum s'applique même quand la cotisation calculée est nulle.
 La franchise de 2024 porte sur ce même montant annuel ; une cotisation de 63 €
-exactement n'est pas due. Reste à l'appréciation : l'arrondi à l'euro de
+exactement n'est pas due. Le texte ne dit rien de l'entreprise dont la valeur
+ajoutée est intégralement exonérée ; la notice de la déclaration n° 1329-DEF
+(millésime 2025, n° 51516#16, cadre I1) dit que jusqu'à l'imposition 2023 la
+CVAE « des entreprises dont le chiffre d'affaires excédait 500 000 € et dont
+la valeur ajoutée n'était pas intégralement exonérée » ne pouvait être
+inférieure au minimum : lecture retenue, pas de minimum quand la valeur
+ajoutée est intégralement exonérée (entrée valeur_ajoutée_intégralement_exonérée). Reste à l'appréciation : l'arrondi à l'euro de
 l'article 1724 et la taxe additionnelle pour frais de chambres (article
 1600, module Cgi_1600), assise sur la cotisation de l'article 1586 quater.
 
@@ -46,6 +52,9 @@ déclaration champ d'application CotisationDue:
   entrée chiffre_affaires contenu argent
   # Cotisation après application de l'article 1586 quater.
   entrée cotisation contenu argent
+  # La valeur ajoutée est intégralement exonérée (lecture de la notice de la
+  # déclaration n° 1329-DEF, cadre I1) : pas de cotisation minimum.
+  entrée valeur_ajoutée_intégralement_exonérée contenu booléen
   interne texte contenu Texte
   # Paramètres de la rédaction applicable, donnés en résultat pour que l'API
   # les expose : la cotisation minimum prévue (0 € sans minimum) et le
@@ -108,6 +117,7 @@ champ d'application CotisationDue:
   définition seuil_franchise égal à 0 €
   définition montant_minimum égal à
     si minimum_prévu > 0 € et chiffre_affaires > seuil_chiffre_affaires_minimum
+       et non valeur_ajoutée_intégralement_exonérée
     alors minimum_prévu sinon 0 €
   définition franchise égal à franchise_prévue et cotisation <= seuil_franchise
 ```
@@ -221,6 +231,7 @@ champ d'application TestMinimum:
     -- date_appréciation: |2020-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion an_2020.montant_minimum = 250 €
   assertion an_2020.minimum_appliqué
@@ -231,12 +242,14 @@ champ d'application TestMinimum:
     -- date_appréciation: |2021-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion an_2021.cotisation_due = 125 €
   définition an_2022 égal à résultat de CotisationDue avec {
     -- date_appréciation: |2022-12-31|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion an_2022.cotisation_due = 125 €
   # 2023 : 63 €.
@@ -244,6 +257,7 @@ champ d'application TestMinimum:
     -- date_appréciation: |2023-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion an_2023.cotisation_due = 63 €
   # Chiffre d'affaires de 500 000 € exactement : il n'excède pas, pas de
@@ -252,6 +266,7 @@ champ d'application TestMinimum:
     -- date_appréciation: |2020-01-01|
     -- chiffre_affaires: 500 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion seuil.montant_minimum = 0 €
   assertion seuil.cotisation_due = 40 €
@@ -260,6 +275,7 @@ champ d'application TestMinimum:
     -- date_appréciation: |2020-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 250,01 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion non au_dessus.minimum_appliqué
   assertion au_dessus.cotisation_due = 250,01 €
@@ -268,6 +284,7 @@ champ d'application TestMinimum:
     -- date_appréciation: |2014-01-01|
     -- chiffre_affaires: 1 000 000 €
     -- cotisation: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion nulle.cotisation_due = 250 €
   # Au-delà de 2^31 centimes.
@@ -275,6 +292,7 @@ champ d'application TestMinimum:
     -- date_appréciation: |2022-01-01|
     -- chiffre_affaires: 85 899 345,92 €
     -- cotisation: 21 474 836,48 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion grand.cotisation_due = 21 474 836,48 €
 ```
@@ -294,6 +312,7 @@ champ d'application TestFranchise:
     -- date_appréciation: |2023-12-31|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion fin_2023.cotisation_due = 63 €
   # 2024 : franchise, 63 € n'excède pas 63 € : rien n'est dû.
@@ -301,6 +320,7 @@ champ d'application TestFranchise:
     -- date_appréciation: |2024-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 63 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion égale.franchise
   assertion égale.montant_minimum = 0 €
@@ -309,6 +329,7 @@ champ d'application TestFranchise:
     -- date_appréciation: |2024-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 63,01 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion non au_dessus.franchise
   assertion au_dessus.cotisation_due = 63,01 €
@@ -316,6 +337,7 @@ champ d'application TestFranchise:
     -- date_appréciation: |2029-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion an_2029.cotisation_due = 0 €
   # Abrogé au 1er janvier 2030 : ni minimum ni franchise.
@@ -323,6 +345,7 @@ champ d'application TestFranchise:
     -- date_appréciation: |2030-01-01|
     -- chiffre_affaires: 600 000 €
     -- cotisation: 40 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion an_2030.cotisation_due = 40 €
 ```
@@ -339,11 +362,13 @@ champ d'application TestParamètres:
     -- date_appréciation: |2023-01-01|
     -- chiffre_affaires: 0 €
     -- cotisation: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   définition franchise_2024 égal à résultat de CotisationDue avec {
     -- date_appréciation: |2024-01-01|
     -- chiffre_affaires: 0 €
     -- cotisation: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
   }
   assertion minimum_2023.minimum_prévu = 63 €
   assertion minimum_2023.seuil_chiffre_affaires_minimum = 500 000 €
@@ -352,4 +377,41 @@ champ d'application TestParamètres:
   assertion franchise_2024.minimum_prévu = 0 €
   assertion franchise_2024.franchise_prévue
   assertion franchise_2024.seuil_franchise = 63 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurAjoutéeExonérée:
+  résultat an_2023 contenu CotisationDue
+  résultat an_2014 contenu CotisationDue
+  résultat an_2024 contenu CotisationDue
+
+champ d'application TestValeurAjoutéeExonérée:
+  # Valeur ajoutée intégralement exonérée : pas de minimum, la cotisation
+  # nulle reste nulle.
+  définition an_2023 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2023-01-01|
+    -- chiffre_affaires: 21 474 836,48 €
+    -- cotisation: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: vrai
+  }
+  assertion an_2023.montant_minimum = 0 €
+  assertion non an_2023.minimum_appliqué
+  assertion an_2023.cotisation_due = 0 €
+  définition an_2014 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2014-01-01|
+    -- chiffre_affaires: 1 000 000 €
+    -- cotisation: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: vrai
+  }
+  assertion an_2014.cotisation_due = 0 €
+  # Depuis 2024, la franchise joue de même.
+  définition an_2024 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2024-01-01|
+    -- chiffre_affaires: 1 000 000 €
+    -- cotisation: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: vrai
+  }
+  assertion an_2024.franchise
+  assertion an_2024.cotisation_due = 0 €
 ```

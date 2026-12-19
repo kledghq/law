@@ -185,7 +185,9 @@
  *   CASH_REGISTER_ATTESTATION_MODEL (logiciels-de-caisse.ts): CGI 286, I,
  *   3° bis and II, 2; CIBS L216-40; CGI 1770 duodecies; BOI-LETTRE-000242.
  * - cvaeSettlement (impots-locaux.ts): the CVAE settlement of any year from
- *   2018; cvae1329DefBoxes, cvae1329AcBoxes (formulaires-tva-is.ts);
+ *   2018, rounded as the 1329-DEF; cvaeSecondInstalmentAdjustment
+ *   (impots-locaux.ts): CGI 1679 septies, the second instalment adjusted;
+ *   cvae1329DefBoxes, cvae1329AcBoxes (formulaires-tva-is.ts);
  *   trainingReportFrameE, trainingReportFrameF, trainingReportFrameG
  *   (formulaires.ts): BPF cadres E to G.
  * - salaryPaymentMethod, salaryCashLimit, salaryCashAdvances,

@@ -951,6 +951,36 @@ champ d'application LigneDImputation:
     imputation sous forme ExcédentDuPrécédentExercice
 ```
 
+### Ligne B09
+
+Le champ d'application LigneB09 porte le chiffre d'affaires de la ligne B09
+(« réalisé au cours de l’exercice ou de la période d’imposition, ramené le cas
+échéant à douze mois »), arrondi à l'euro le plus proche, et dit s'il remplit
+la condition de la contribution exceptionnelle sur les entreprises de
+transport maritime : « dont le chiffre d’affaires est supérieur à 1 milliard
+d’euros » (strictement). Pour un groupe, chaque entreprise remplit la
+condition individuellement : le chiffre d'affaires est celui de l'entreprise.
+Ramener le chiffre d'affaires à douze mois et écarter les opérations de
+fusion, de scission, d'apport ou de transfert d'actifs restent au déclarant.
+
+```catala-metadata
+déclaration champ d'application LigneB09:
+  # Chiffre d'affaires de l'exercice, ramené à douze mois par le déclarant.
+  entrée chiffre_d_affaires contenu argent
+  résultat b09 contenu argent
+  # Seuil de la condition, donné en résultat pour que l'API l'expose.
+  résultat seuil_b09 contenu argent
+  résultat condition_remplie contenu booléen
+```
+
+```catala
+champ d'application LigneB09:
+  définition b09 égal à arrondi de chiffre_d_affaires
+  # « dont le chiffre d’affaires est supérieur à 1 milliard d’euros »
+  définition seuil_b09 égal à 1 000 000 000 €
+  définition condition_remplie égal à b09 > seuil_b09
+```
+
 ### Cases du relevé
 
 Le champ d'application CasesDuRelevé donne les cases du recto du relevé que
@@ -1220,4 +1250,23 @@ champ d'application TestCasesDuRelevé:
   assertion sans_estimation.ligne_03 = 25 000 000 €
   assertion non sans_estimation.case_04
   assertion sans_estimation.ligne_36 = 117 600 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneB09:
+  résultat au_seuil contenu LigneB09
+  résultat au_dessus contenu LigneB09
+
+champ d'application TestLigneB09:
+  # 1 milliard d'euros exactement : la condition n'est pas remplie.
+  définition au_seuil égal à résultat de LigneB09 avec {
+    -- chiffre_d_affaires: 1 000 000 000,40 € }
+  assertion au_seuil.b09 = 1 000 000 000 €
+  assertion non au_seuil.condition_remplie
+  définition au_dessus égal à résultat de LigneB09 avec {
+    -- chiffre_d_affaires: 1 000 000 000,50 € }
+  assertion au_dessus.b09 = 1 000 000 001 €
+  assertion au_dessus.condition_remplie
+  assertion au_dessus.seuil_b09 = 1 000 000 000 €
 ```

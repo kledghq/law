@@ -11,8 +11,12 @@ actions confiées par l'organisme à un autre ; F-3, l'objectif général (a,
 ses lignes « dont » par niveau, b à f) et le total (3) ; F-4, les cinq
 principales spécialités (par code de l'annexe), la ligne « Autres
 spécialités » qui cumule le reste et le total (4). Il dit si les totaux (1),
-(3) et (4) sont égaux, comme la notice l'exige, et si les lignes « dont »
-n'excèdent pas la ligne a. Le classement de chaque stagiaire et le choix du
+(3) et (4) sont égaux, comme la notice l'exige, si les lignes « dont »
+n'excèdent pas la ligne a, et si la ligne (2) n'excède pas le total (1) :
+le cadre F-2 est intitulé « DONT ACTIVITÉ SOUS-TRAITÉE DE L’ORGANISME » et
+les actions confiées à un autre organisme sont comptées dans les cadres F-1,
+F-3 et F-4 (« qu’elles aient été réalisées directement par votre organisme ou
+confiées à un autre organisme »). Le classement de chaque stagiaire et le choix du
 code de spécialité (matière dominante, code le plus précis) restent au
 déclarant ; les actions confiées à l'organisme par un autre vont au cadre G.
 
@@ -67,6 +71,8 @@ déclaration champ d'application CadreF:
   résultat totaux_égaux contenu booléen
   # Les lignes « dont » n'excèdent pas la ligne a.
   résultat dont_inclus_dans_a contenu booléen
+  # F-2 « dont » : la ligne (2) n'excède pas le total (1).
+  résultat ligne_2_incluse_dans_total_1 contenu booléen
 ```
 
 ### Formulaire
@@ -367,6 +373,10 @@ champ d'application CadreF:
   définition ligne_2 égal à Ligne {
     -- stagiaires: activité_sous_traitée.stagiaires
     -- heures: arrondi de activité_sous_traitée.heures }
+  # « F - 2. DONT ACTIVITÉ SOUS-TRAITÉE DE L’ORGANISME »
+  définition ligne_2_incluse_dans_total_1 égal à
+    ligne_2.stagiaires <= total_1.stagiaires
+    et ligne_2.heures <= total_1.heures
   définition f3 égal à
     transforme chaque l parmi
       [rncp; dont_niveau_6_à_8; dont_niveau_5; dont_niveau_4; dont_niveau_3;
@@ -500,4 +510,34 @@ champ d'application TestCadreF:
   assertion r.autres_spécialités.heures = 10,0
   assertion r.total_4.stagiaires = 15 et r.total_4.heures = 900,0
   assertion r.totaux_égaux
+  assertion r.ligne_2_incluse_dans_total_1
+
+#[test]
+déclaration champ d'application TestLigne2AuDelàDuTotal:
+  résultat r contenu CadreF
+
+champ d'application TestLigne2AuDelàDuTotal:
+  # Trois stagiaires confiés à un autre organisme, deux au total (1).
+  définition r égal à résultat de CadreF avec {
+    -- salariés_d_employeurs_privés: Ligne { -- stagiaires: 2 -- heures: 14,0 }
+    -- apprentis: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- personnes_en_recherche_d_emploi: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- particuliers_à_leurs_frais: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- autres_stagiaires: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- activité_sous_traitée: Ligne { -- stagiaires: 3 -- heures: 14,0 }
+    -- rncp: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_6_à_8: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_5: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_4: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_3: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_niveau_2: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- dont_cqp_sans_niveau: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- répertoire_spécifique: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- cqp_non_enregistré: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- autres_formations: Ligne { -- stagiaires: 2 -- heures: 14,0 }
+    -- bilans_de_compétences: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- validation_des_acquis: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- spécialités: [Spécialité { -- code: 326 -- stagiaires: 2 -- heures: 14,0 }] }
+  assertion r.totaux_égaux
+  assertion non r.ligne_2_incluse_dans_total_1
 ```

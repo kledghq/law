@@ -979,6 +979,8 @@ export interface IsInstalment2571Input {
   exceptionalContributionCents?: number
   /** B10: base of the contribution of shipping companies. */
   shippingBaseCents?: number
+  /** B09: turnover of the exercice of a shipping company (tonnage tax, CGI art. 209-0 B), brought to twelve months by the caller. */
+  shippingTurnoverCents?: number
   /** C02: capital gain of article 208 C. */
   siicGainCents?: number
   /** Box 04 (CGI art. 1668 modulation): the corporate tax estimated for the year; with `isInstalmentsAlreadyPaidCents`, the instalments paid before this one. */
@@ -1003,6 +1005,10 @@ export interface IsInstalment2571 {
   lineB03: number
   lineB05: number
   lineB08: number
+  /** B09: the shipping company's turnover, whole euros; null when `shippingTurnoverCents` is not given. */
+  lineB09: number | null
+  /** B09 above 1 milliard € (« supérieur à 1 milliard d’euros »): the contribution of shipping companies is due; null without B09. */
+  shippingTurnoverConditionMet: boolean | null
   lineB10: number
   lineB11: number
   lineC01: number
@@ -1011,7 +1017,7 @@ export interface IsInstalment2571 {
   boxes: { '01': number; '03': number; '04': boolean; '07': number; '08': number; '09': boolean; '35': number; '36': number }
 }
 
-/** Relevé d'acompte 2571-SD: the calculation aid of page 2 (A01 to C03) with the rates of the notice. */
+/** Relevé d'acompte 2571-SD: the calculation aid of page 2 (A01 to C03) with the rates of the notice; B09 and its condition when `shippingTurnoverCents` is given (B10 is computed on the base given whatever B09). */
 export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsInstalment2571> {
   const sources = sourcesOf('acompte2571', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
@@ -1038,6 +1044,7 @@ export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsI
     contributionSocialeEstimeeIn: opt(input.estimatedSocialContributionCents, 'estimatedSocialContributionCents'),
     acomptesDeContributionSocialeDejaVersesIn: m0(input.socialContributionInstalmentsAlreadyPaidCents, 'socialContributionInstalmentsAlreadyPaidCents'),
   })
+  const b09 = input.shippingTurnoverCents === undefined ? null : mod.ligneB09({ chiffreDAffairesIn: money(input.shippingTurnoverCents, 'shippingTurnoverCents') })
   return {
     available: true,
     millesime: input.millesime,
@@ -1054,6 +1061,8 @@ export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsI
     lineB03: euros(r.b03),
     lineB05: euros(r.b05),
     lineB08: euros(r.b08),
+    lineB09: b09 === null ? null : euros(b09.b09),
+    shippingTurnoverConditionMet: b09 === null ? null : b09.conditionRemplie,
     lineB10: euros(r.b10),
     lineB11: euros(r.b11),
     lineC01: euros(r.c01),
@@ -1205,6 +1214,8 @@ export interface IsInstalment2571Rates {
   exceptionalSharePercent: number
   /** B10: rate of the exceptional contribution of shipping companies (12 %). */
   shippingRatePercent: number
+  /** B09: turnover above which the contribution of shipping companies is due (1 milliard €, strictly above). */
+  shippingTurnoverThresholdCents: number
 }
 
 /** The rates the notice of the relevé d'acompte 2571-SD gives for each line, for the form of `millesime`. */
@@ -1221,6 +1232,7 @@ export function isInstalment2571Rates(input: { millesime: number }): ForMillesim
     normalRatePercent: percentOf(r.tauxA01), reducedRatePercent: percentOf(r.tauxA02), patentRatePercent: percentOf(r.tauxA03),
     rentalRatePercent: percentOf(r.tauxB01), rentalExemptUpToCents: cents(r.dispenseB01),
     socialContributionRatePercent: percentOf(r.tauxB03), exceptionalSharePercent: percentOf(r.tauxB08), shippingRatePercent: percentOf(r.tauxB10),
+    shippingTurnoverThresholdCents: cents((input.millesime === 2025 ? Acompte2571_2025 : Acompte2571).ligneB09({ chiffreDAffairesIn: 0n }).seuilB09),
   }
 }
 
