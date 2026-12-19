@@ -6,6 +6,7 @@ Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié (CA12 / CA1
 - [Notice (n° 51306#18)](https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5424.pdf)
 
 - [Les arrondis fiscaux](article_arrondis.catala_fr): in Catala, module Ca12_2026_arrondis
+- [Entreprises réalisant des importations](article_importations.catala_fr): in Catala, module Ca12_2026_importations
 - [TVA brute](article_cadre_i.catala_fr): in Catala, module Ca12_2026_cadre_i
 - [TVA déductible](article_cadre_ii.catala_fr): in Catala, module Ca12_2026_cadre_ii
 - [TVA nette](article_cadre_iii.catala_fr): in Catala, module Ca12_2026_cadre_iii
