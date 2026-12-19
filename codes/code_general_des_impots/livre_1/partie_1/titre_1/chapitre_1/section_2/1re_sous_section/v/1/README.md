@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../README.md) › [Section II : Revenus imposables](../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../README.md) › [V : Traitements, salaires, pensions et rentes viagères](../README.md)
 
-23 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+23 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -10,7 +10,7 @@
 - [Article 80](article_80.md)
 - [Article 80 bis](article_80_bis.md)
 - [Article 80 decies](article_80_decies.md)
-- [Article 80 duodecies](article_80_duodecies.md)
+- [Article 80 duodecies](article_80_duodecies.catala_fr): in Catala, module Cgi_80_duodecies
 - [Article 80 nonies](article_80_nonies.md)
 - [Article 80 octies](article_80_octies.md)
 - [Article 80 quater](article_80_quater.md)

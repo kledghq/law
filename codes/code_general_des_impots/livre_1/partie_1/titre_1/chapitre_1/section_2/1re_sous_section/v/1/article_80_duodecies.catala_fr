@@ -1,0 +1,542 @@
+> Module Cgi_80_duodecies
+
+## Code général des impôts, article 80 duodecies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; V : Traitements, salaires, pensions et rentes viagères ; 1 : Définition des revenus imposables_
+
+**Part non imposable des indemnités de rupture.** Le champ
+PartNonImposable donne la fraction d'une indemnité versée à l'occasion de la
+rupture du contrat de travail, ou de la cessation forcée des fonctions d'un
+mandataire social, qui ne constitue pas une rémunération imposable :
+
+- l'indemnité entière pour les indemnités du 1° (licenciement sans cause
+  réelle et sérieuse, irrégulier ou nul, et autres articles cités) et du 2°
+  (plan de sauvegarde de l'emploi) ;
+- pour une indemnité de licenciement hors plan de sauvegarde (3°), de mise à
+  la retraite (4°) ou de rupture conventionnelle d'un salarié qui n'est pas
+  en droit de bénéficier d'une pension de retraite d'un régime légalement
+  obligatoire (6°), la plus élevée des deux fractions des a et b : deux fois
+  la rémunération annuelle brute de l'année civile précédant la rupture, ou
+  50 % de l'indemnité si ce seuil est supérieur, dans la limite de six fois
+  (cinq fois pour la mise à la retraite) le plafond annuel de l'article
+  L. 241-3 du code de la sécurité sociale en vigueur à la date du
+  versement ; ou le montant de l'indemnité prévue par la convention
+  collective, l'accord ou la loi ;
+- pour la cessation forcée des fonctions d'un mandataire social (2), la
+  fraction qui n'excède pas trois fois ce plafond ;
+- rien pour les autres indemnités (rupture conventionnelle d'un salarié en
+  droit de bénéficier d'une pension, autres départs).
+
+Les deux rédactions tenues (depuis le 1er janvier 2023 et depuis le 16
+février 2025, qui ajoute l'article L. 1235-16 au 1°) se calculent de même.
+Avant le 1er janvier 2023, aucun texte n'est tenu.
+
+Lectures retenues : « Soit [...] a) Soit [...] b) » donne la plus élevée des
+deux fractions, sans excéder l'indemnité ; la nature de l'indemnité, le
+montant conventionnel ou légal et le plafond annuel en vigueur à la date du
+versement sont des entrées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi80duodecies_2023_01_01
+  -- Cgi80duodecies_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération NatureIndemnité:
+  # 1° : indemnités des articles L. 1235-1 et suivants du code du travail
+  # cités.
+  -- IndemnitéDuPremier
+  # 2° : licenciement ou départ volontaire dans le cadre d'un plan de
+  # sauvegarde de l'emploi.
+  -- PlanDeSauvegardeDeLEmploi
+  # 3° : licenciement hors plan de sauvegarde de l'emploi.
+  -- Licenciement
+  # 4° : mise à la retraite.
+  -- MiseÀLaRetraite
+  # 6° : rupture conventionnelle (article L. 1237-13 du code du travail).
+  -- RuptureConventionnelle
+  # 2 : cessation forcée des fonctions d'un mandataire social, dirigeant ou
+  # personne de l'article 80 ter.
+  -- CessationForcéeDesFonctions
+  # Toute autre indemnité de rupture, imposable (1, premier alinéa).
+  -- AutreIndemnité
+
+déclaration champ d'application PartNonImposable:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureIndemnité
+  entrée indemnité contenu argent
+  # Rémunération annuelle brute de l'année civile précédant la rupture.
+  entrée rémunération_annuelle_brute contenu argent
+  # Indemnité prévue par la convention collective, l'accord ou la loi (b).
+  entrée montant_conventionnel_ou_légal contenu argent
+  # Plafond annuel de l'article L. 241-3 du code de la sécurité sociale en
+  # vigueur à la date du versement.
+  entrée plafond_annuel contenu argent
+  # 6° : le salarié est en droit de bénéficier d'une pension de retraite
+  # d'un régime légalement obligatoire.
+  entrée droit_à_pension contenu booléen
+  interne texte contenu Texte
+  interne limite_a contenu argent
+  interne fraction_a contenu argent
+  interne fraction contenu argent
+  résultat applicable contenu booléen
+  résultat part_non_imposable contenu argent
+  résultat part_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi80duodecies_2023_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi80duodecies_2025_02_16
+```
+
+### Version du 2023-01-01 au 2025-02-16 | LEGIARTI000046874418
+
+1. Toute indemnité versée à l'occasion de la rupture du contrat de travail
+constitue une rémunération imposable, sous réserve des dispositions suivantes.
+
+Ne constituent pas une rémunération imposable :
+
+1° Les indemnités mentionnées aux articles L. 1235-1, L. 1235-2, L. 1235-3, L.
+1235-3-1, L. 1235-11 à L. 1235-13, au 7° de l'article L. 1237-18-2 et au 5° de
+l'article L. 1237-19-1 du code du travail ainsi que celles versées dans le
+cadre des mesures prévues au 7° du même article L. 1237-19-1 ;
+
+2° Les indemnités de licenciement ou de départ volontaire versées dans le
+cadre d'un plan de sauvegarde de l'emploi au sens des articles L. 1233-32 et
+L. 1233-61 à L. 1233-64 du code du travail ;
+
+3° La fraction des indemnités de licenciement versées en dehors du cadre d'un
+plan de sauvegarde de l'emploi au sens des articles L. 1233-32 et L. 1233-61 à
+L. 1233-64 du code du travail, qui n'excède pas :
+
+a) Soit deux fois le montant de la rémunération annuelle brute perçue par le
+salarié au cours de l'année civile précédant la rupture de son contrat de
+travail, ou 50 % du montant de l'indemnité si ce seuil est supérieur, dans la
+limite de six fois le plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale en vigueur à la date du versement des indemnités ;
+
+b) Soit le montant de l'indemnité de licenciement prévue par la convention
+collective de branche, par l'accord professionnel ou interprofessionnel ou, à
+défaut, par la loi ;
+
+4° La fraction des indemnités de mise à la retraite qui n'excède pas :
+
+a) Soit deux fois le montant de la rémunération annuelle brute perçue par le
+salarié au cours de l'année civile précédant la rupture de son contrat de
+travail, ou 50 % du montant de l'indemnité si ce seuil est supérieur, dans la
+limite de cinq fois le plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale en vigueur à la date du versement des indemnités ;
+
+b) Soit le montant de l'indemnité de mise à la retraite prévue par la
+convention collective de branche, par l'accord professionnel ou
+interprofessionnel ou, à défaut, par la loi ;
+
+5° (Abrogé)
+
+6° La fraction des indemnités prévues à l'article L. 1237-13 du code du
+travail versées à l'occasion de la rupture conventionnelle du contrat de
+travail d'un salarié, ainsi que la fraction des indemnités prévues aux
+articles 3 et 7-2 de l'annexe à l'article 33 du Statut du personnel
+administratif des chambres de commerce et d'industrie et les indemnités
+spécifiques de rupture conventionnelle versées en application de l'article 39
+bis du statut du personnel administratif des chambres de métiers et de
+l'artisanat et de son annexe XXVIII, versées à l'occasion de la cessation d'un
+commun accord de la relation de travail d'un agent, lorsqu'ils ne sont pas en
+droit de bénéficier d'une pension de retraite d'un régime légalement
+obligatoire, qui n'excède pas :
+
+a) Soit deux fois le montant de la rémunération annuelle brute perçue par le
+salarié au cours de l'année civile précédant la rupture de son contrat de
+travail, ou 50 % du montant de l'indemnité si ce seuil est supérieur, dans la
+limite de six fois le plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale en vigueur à la date de versement des indemnités ;
+
+b) Soit le montant de l'indemnité de licenciement prévue par la convention
+collective de branche, par l'accord professionnel ou interprofessionnel, par
+le Statut du personnel administratif des chambres de commerce et d'industrie,
+par le statut du personnel administratif des chambres de métiers et de
+l'artisanat ou, à défaut, par la loi.
+
+Le présent 6° est applicable aux indemnités spécifiques de rupture
+conventionnelle versées en application du I de l’article 72 de la loi n°
+2019-828 du 6 août 2019 de transformation de la fonction publique et de
+l’article L. 552-1 du code général de la fonction publique.
+
+2. Constitue également une rémunération imposable toute indemnité versée, à
+l'occasion de la cessation de leurs fonctions, aux mandataires sociaux,
+dirigeants et personnes visés à l'article 80 ter. Toutefois, en cas de
+cessation forcée des fonctions, notamment de révocation, seule la fraction des
+indemnités qui excède trois fois le plafond mentionné à l'article L. 241-3 du
+code de la sécurité sociale est imposable.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051200373
+
+1. Toute indemnité versée à l'occasion de la rupture du contrat de travail
+constitue une rémunération imposable, sous réserve des dispositions suivantes.
+
+Ne constituent pas une rémunération imposable :
+
+1° Les indemnités mentionnées aux articles L. 1235-1, L. 1235-2, L. 1235-3, L.
+1235-3-1, L. 1235-11 à L. 1235-13, L. 1235-16, au 7° de l'article L. 1237-18-2
+et au 5° de l'article L. 1237-19-1 du code du travail ainsi que celles versées
+dans le cadre des mesures prévues au 7° du même article L. 1237-19-1 ;
+
+2° Les indemnités de licenciement ou de départ volontaire versées dans le
+cadre d'un plan de sauvegarde de l'emploi au sens des articles L. 1233-32 et
+L. 1233-61 à L. 1233-64 du code du travail ;
+
+3° La fraction des indemnités de licenciement versées en dehors du cadre d'un
+plan de sauvegarde de l'emploi au sens des articles L. 1233-32 et L. 1233-61 à
+L. 1233-64 du code du travail, qui n'excède pas :
+
+a) Soit deux fois le montant de la rémunération annuelle brute perçue par le
+salarié au cours de l'année civile précédant la rupture de son contrat de
+travail, ou 50 % du montant de l'indemnité si ce seuil est supérieur, dans la
+limite de six fois le plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale en vigueur à la date du versement des indemnités ;
+
+b) Soit le montant de l'indemnité de licenciement prévue par la convention
+collective de branche, par l'accord professionnel ou interprofessionnel ou, à
+défaut, par la loi ;
+
+4° La fraction des indemnités de mise à la retraite qui n'excède pas :
+
+a) Soit deux fois le montant de la rémunération annuelle brute perçue par le
+salarié au cours de l'année civile précédant la rupture de son contrat de
+travail, ou 50 % du montant de l'indemnité si ce seuil est supérieur, dans la
+limite de cinq fois le plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale en vigueur à la date du versement des indemnités ;
+
+b) Soit le montant de l'indemnité de mise à la retraite prévue par la
+convention collective de branche, par l'accord professionnel ou
+interprofessionnel ou, à défaut, par la loi ;
+
+5° (Abrogé)
+
+6° La fraction des indemnités prévues à l'article L. 1237-13 du code du
+travail versées à l'occasion de la rupture conventionnelle du contrat de
+travail d'un salarié, ainsi que la fraction des indemnités prévues aux
+articles 3 et 7-2 de l'annexe à l'article 33 du Statut du personnel
+administratif des chambres de commerce et d'industrie et les indemnités
+spécifiques de rupture conventionnelle versées en application de l'article 39
+bis du statut du personnel administratif des chambres de métiers et de
+l'artisanat et de son annexe XXVIII, versées à l'occasion de la cessation d'un
+commun accord de la relation de travail d'un agent, lorsqu'ils ne sont pas en
+droit de bénéficier d'une pension de retraite d'un régime légalement
+obligatoire, qui n'excède pas :
+
+a) Soit deux fois le montant de la rémunération annuelle brute perçue par le
+salarié au cours de l'année civile précédant la rupture de son contrat de
+travail, ou 50 % du montant de l'indemnité si ce seuil est supérieur, dans la
+limite de six fois le plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale en vigueur à la date de versement des indemnités ;
+
+b) Soit le montant de l'indemnité de licenciement prévue par la convention
+collective de branche, par l'accord professionnel ou interprofessionnel, par
+le Statut du personnel administratif des chambres de commerce et d'industrie,
+par le statut du personnel administratif des chambres de métiers et de
+l'artisanat ou, à défaut, par la loi.
+
+Le présent 6° est applicable aux indemnités spécifiques de rupture
+conventionnelle versées en application du I de l’article 72 de la loi n°
+2019-828 du 6 août 2019 de transformation de la fonction publique et de
+l’article L. 552-1 du code général de la fonction publique.
+
+2. Constitue également une rémunération imposable toute indemnité versée, à
+l'occasion de la cessation de leurs fonctions, aux mandataires sociaux,
+dirigeants et personnes visés à l'article 80 ter. Toutefois, en cas de
+cessation forcée des fonctions, notamment de révocation, seule la fraction des
+indemnités qui excède trois fois le plafond mentionné à l'article L. 241-3 du
+code de la sécurité sociale est imposable.
+
+### Règles
+
+```catala
+champ d'application PartNonImposable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # a) « dans la limite de six fois le plafond » (3° et 6°), « de cinq fois »
+  # (4°).
+  définition limite_a égal à
+    si nature sous forme MiseÀLaRetraite alors plafond_annuel * 5,0
+    sinon plafond_annuel * 6,0
+  # a) « deux fois le montant de la rémunération annuelle brute [...] ou 50 %
+  # du montant de l'indemnité si ce seuil est supérieur ».
+  définition fraction_a égal à
+    soit seuil égal à
+      (si rémunération_annuelle_brute * 2,0 > indemnité * 50 %
+       alors rémunération_annuelle_brute * 2,0 sinon indemnité * 50 %) dans
+    si seuil > limite_a alors limite_a sinon seuil
+  définition fraction égal à
+    selon nature sous forme
+    -- IndemnitéDuPremier: indemnité
+    -- PlanDeSauvegardeDeLEmploi: indemnité
+    -- Licenciement:
+      si fraction_a > montant_conventionnel_ou_légal alors fraction_a
+      sinon montant_conventionnel_ou_légal
+    -- MiseÀLaRetraite:
+      si fraction_a > montant_conventionnel_ou_légal alors fraction_a
+      sinon montant_conventionnel_ou_légal
+    -- RuptureConventionnelle:
+      si droit_à_pension alors 0 €
+      sinon (si fraction_a > montant_conventionnel_ou_légal alors fraction_a
+             sinon montant_conventionnel_ou_légal)
+    # 2 : « seule la fraction des indemnités qui excède trois fois le
+    # plafond [...] est imposable ».
+    -- CessationForcéeDesFonctions: plafond_annuel * 3,0
+    -- AutreIndemnité: 0 €
+  définition part_non_imposable égal à
+    si non applicable ou indemnité <= 0 € alors 0 €
+    sinon (si fraction > indemnité alors indemnité
+           sinon (si fraction < 0 € alors 0 € sinon fraction))
+  définition part_imposable égal à indemnité - part_non_imposable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLicenciementDeuxFoisLaRémunération:
+  résultat r contenu PartNonImposable
+
+champ d'application TestLicenciementDeuxFoisLaRémunération:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: Licenciement
+    -- indemnité: 60 000 €
+    -- rémunération_annuelle_brute: 40 000 €
+    -- montant_conventionnel_ou_légal: 10 000 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.applicable
+  assertion r.part_non_imposable = 60 000 €
+  assertion r.part_imposable = 0 €
+
+#[test]
+déclaration champ d'application TestLicenciementLimite:
+  résultat r contenu PartNonImposable
+
+champ d'application TestLicenciementLimite:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: Licenciement
+    -- indemnité: 400 000 €
+    -- rémunération_annuelle_brute: 100 000 €
+    -- montant_conventionnel_ou_légal: 50 000 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  # 50 % de l'indemnité (200 000 €), dans la limite de 6 × 48 060 €.
+  assertion r.part_non_imposable = 200 000 €
+
+#[test]
+déclaration champ d'application TestPlafondSixFois:
+  résultat r contenu PartNonImposable
+
+champ d'application TestPlafondSixFois:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: Licenciement
+    -- indemnité: 30 000 000 €
+    -- rémunération_annuelle_brute: 200 000 €
+    -- montant_conventionnel_ou_légal: 100 000 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  # Au-delà de 2^31 centimes : 6 × 48 060 € = 288 360 €.
+  assertion r.part_non_imposable = 288 360 €
+  assertion r.part_imposable = 29 711 640 €
+
+#[test]
+déclaration champ d'application TestConventionnelSupérieur:
+  résultat r contenu PartNonImposable
+
+champ d'application TestConventionnelSupérieur:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: Licenciement
+    -- indemnité: 400 000 €
+    -- rémunération_annuelle_brute: 10 000 €
+    -- montant_conventionnel_ou_légal: 350 000 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.part_non_imposable = 350 000 €
+
+#[test]
+déclaration champ d'application TestMiseÀLaRetraite:
+  résultat r contenu PartNonImposable
+
+champ d'application TestMiseÀLaRetraite:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: MiseÀLaRetraite
+    -- indemnité: 1 000 000 €
+    -- rémunération_annuelle_brute: 400 000 €
+    -- montant_conventionnel_ou_légal: 0 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.part_non_imposable = 240 300 €
+
+#[test]
+déclaration champ d'application TestRuptureConventionnelleAvecPension:
+  résultat r contenu PartNonImposable
+
+champ d'application TestRuptureConventionnelleAvecPension:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: RuptureConventionnelle
+    -- indemnité: 50 000 €
+    -- rémunération_annuelle_brute: 40 000 €
+    -- montant_conventionnel_ou_légal: 10 000 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: vrai
+  }
+  assertion r.part_non_imposable = 0 €
+  assertion r.part_imposable = 50 000 €
+
+#[test]
+déclaration champ d'application TestRuptureConventionnelle:
+  résultat r contenu PartNonImposable
+
+champ d'application TestRuptureConventionnelle:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: RuptureConventionnelle
+    -- indemnité: 50 000 €
+    -- rémunération_annuelle_brute: 20 000 €
+    -- montant_conventionnel_ou_légal: 10 000 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.part_non_imposable = 40 000 €
+
+#[test]
+déclaration champ d'application TestMandataire:
+  résultat r contenu PartNonImposable
+
+champ d'application TestMandataire:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: CessationForcéeDesFonctions
+    -- indemnité: 200 000 €
+    -- rémunération_annuelle_brute: 0 €
+    -- montant_conventionnel_ou_légal: 0 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.part_non_imposable = 144 180 €
+
+#[test]
+déclaration champ d'application TestPlanDeSauvegarde:
+  résultat r contenu PartNonImposable
+
+champ d'application TestPlanDeSauvegarde:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: PlanDeSauvegardeDeLEmploi
+    -- indemnité: 500 000 €
+    -- rémunération_annuelle_brute: 0 €
+    -- montant_conventionnel_ou_légal: 0 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.part_non_imposable = 500 000 €
+
+#[test]
+déclaration champ d'application TestAutre:
+  résultat r contenu PartNonImposable
+
+champ d'application TestAutre:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: AutreIndemnité
+    -- indemnité: 5 000 €
+    -- rémunération_annuelle_brute: 0 €
+    -- montant_conventionnel_ou_légal: 0 €
+    -- plafond_annuel: 48 060 €
+    -- droit_à_pension: faux
+  }
+  assertion r.part_non_imposable = 0 €
+
+#[test]
+déclaration champ d'application TestAvantPremièreVersion:
+  résultat r contenu PartNonImposable
+
+champ d'application TestAvantPremièreVersion:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2022-12-31|
+    -- nature: Licenciement
+    -- indemnité: 60 000 €
+    -- rémunération_annuelle_brute: 40 000 €
+    -- montant_conventionnel_ou_légal: 10 000 €
+    -- plafond_annuel: 41 136 €
+    -- droit_à_pension: faux
+  }
+  assertion non r.applicable
+  assertion r.part_non_imposable = 0 €
+
+#[test]
+déclaration champ d'application TestPremièreVersion:
+  résultat r contenu PartNonImposable
+
+champ d'application TestPremièreVersion:
+  définition r égal à résultat de PartNonImposable avec {
+    -- date_appréciation: |2023-01-01|
+    -- nature: Licenciement
+    -- indemnité: 60 000 €
+    -- rémunération_annuelle_brute: 40 000 €
+    -- montant_conventionnel_ou_légal: 10 000 €
+    -- plafond_annuel: 43 992 €
+    -- droit_à_pension: faux
+  }
+  assertion r.applicable
+  assertion r.part_non_imposable = 60 000 €
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat texte_veille contenu Texte
+  résultat texte_jour contenu Texte
+
+champ d'application TestVersions:
+  définition texte_veille égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2025-02-15| }).texte
+  définition texte_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2025-02-16| }).texte
+  assertion texte_veille sous forme Cgi80duodecies_2023_01_01
+  assertion texte_jour sous forme Cgi80duodecies_2025_02_16
+```
