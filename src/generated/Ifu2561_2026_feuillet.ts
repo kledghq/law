@@ -18,192 +18,209 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 62, 11, 62, 15, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P1 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 63, 12, 63, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P2 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 64, 12, 64, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P3 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 65, 12, 65, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P4 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 66, 12, 66, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P5 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 67, 12, 67, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P6 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 68, 12, 68, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P7 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 74, 5, 76, 25, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P8 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 75, 43, 75, 60, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P9 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 81, 24, 81, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P10 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 82, 24, 82, 74, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P11 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 83, 24, 83, 75, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P12 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 87, 5, 88, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P13 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 92, 5, 95, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P14 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 94, 9, 94, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P15 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 97, 5, 100, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P16 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 99, 9, 99, 61, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P17 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 320, 11, 320, 24, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P18 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 321, 11, 321, 32, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P19 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 322, 11, 322, 18, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P20 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 323, 12, 323, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P21 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 324, 12, 324, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P22 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 325, 12, 325, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P23 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 326, 12, 326, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P24 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 327, 12, 327, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P25 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 328, 12, 328, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P26 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 329, 12, 329, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P27 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 330, 12, 330, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P28 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 331, 12, 331, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P29 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 332, 12, 332, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P30 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 333, 12, 333, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P31 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 334, 12, 334, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P32 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 335, 12, 335, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P33 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 336, 12, 336, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P34 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 337, 12, 337, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P35 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 338, 12, 338, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P36 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 339, 12, 339, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P37 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 340, 12, 340, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P38 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 341, 12, 341, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P39 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 342, 12, 342, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P40 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 343, 12, 343, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P41 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 344, 12, 344, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P42 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 345, 12, 345, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P43 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 346, 12, 346, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P44 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 347, 12, 347, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P45 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 348, 12, 348, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P46 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 349, 12, 349, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P47 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 350, 12, 350, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P48 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 351, 12, 351, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P49 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 352, 12, 352, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P50 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 353, 12, 353, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P51 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 354, 12, 354, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P52 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 355, 12, 355, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P53 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 356, 12, 356, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P54 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 357, 12, 357, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P55 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 358, 12, 358, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P56 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 359, 12, 359, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P57 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 360, 12, 360, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P58 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 361, 12, 361, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P59 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 362, 12, 362, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P60 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 363, 12, 363, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P61 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 364, 12, 364, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P62 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 365, 12, 365, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P63 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 366, 12, 366, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P64 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 367, 12, 367, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P65 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 368, 12, 368, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P66 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 369, 12, 369, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P67 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 370, 12, 370, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P68 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 371, 12, 371, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P69 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 372, 12, 372, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P70 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 373, 12, 373, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P71 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 374, 12, 374, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P72 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 375, 12, 375, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P73 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 376, 12, 376, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P74 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 377, 12, 377, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P75 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 378, 12, 378, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P76 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 383, 27, 384, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P77 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 386, 5, 387, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P78 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 387, 42, 387, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P79 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 390, 5, 397, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P80 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 391, 16, 391, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P81 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 392, 16, 392, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P82 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 393, 16, 393, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P83 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 394, 16, 394, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P84 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 395, 16, 395, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P85 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 396, 16, 396, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P86 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 400, 5, 400, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P87 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 401, 29, 401, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P88 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 402, 29, 402, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P89 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 403, 29, 403, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P90 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 404, 29, 404, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P91 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 405, 29, 405, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P92 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 406, 29, 406, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P93 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 407, 29, 407, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P94 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 408, 29, 408, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P95 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 409, 29, 409, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P96 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 410, 29, 410, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P97 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 411, 29, 411, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P98 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 412, 29, 412, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P99 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 413, 29, 413, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P100 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 414, 29, 414, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P101 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 415, 29, 415, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P102 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 416, 29, 416, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P103 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 417, 29, 417, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P104 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 418, 29, 418, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P105 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 419, 29, 419, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P106 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 420, 29, 420, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P107 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 421, 29, 421, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P108 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 422, 29, 422, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P109 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 423, 29, 423, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P110 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 424, 29, 424, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P111 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 425, 29, 425, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P112 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 426, 29, 426, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P113 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 427, 29, 427, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P114 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 428, 29, 428, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P115 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 429, 29, 429, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P116 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 430, 29, 430, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P117 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 431, 29, 431, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P118 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 432, 29, 432, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P119 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 433, 29, 433, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P120 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 434, 29, 434, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P121 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 435, 29, 435, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P122 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 436, 29, 436, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P123 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 437, 29, 437, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P124 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 438, 29, 438, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P125 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 439, 29, 439, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P126 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 440, 29, 440, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P127 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 441, 29, 441, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P128 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 442, 29, 442, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P129 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 443, 29, 443, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P130 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 444, 29, 444, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P131 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 445, 29, 445, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P132 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 447, 29, 447, 68, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P133 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 448, 29, 448, 45, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P134 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 449, 29, 449, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P135 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 455, 5, 460, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P136 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 459, 10, 459, 67, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P137 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 464, 5, 466, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P138 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 464, 8, 464, 37, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P139 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 467, 29, 467, 49, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P140 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 468, 29, 468, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P141 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 469, 29, 469, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P142 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 470, 29, 470, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P143 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 471, 29, 471, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P144 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 472, 29, 472, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P145 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 478, 12, 478, 13, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P146 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 479, 12, 479, 17, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P147 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 480, 12, 480, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P148 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 485, 23, 500, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P149 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 501, 3, 501, 76, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P150 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 502, 3, 502, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P151 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 503, 3, 503, 56, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P152 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 504, 3, 504, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P153 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 504, 13, 504, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P154 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 504, 30, 504, 47, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P155 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 504, 51, 504, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P156 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 505, 3, 505, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P157 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 505, 13, 505, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P158 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 506, 27, 513, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P159 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 514, 3, 514, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P160 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 514, 13, 514, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P161 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 514, 34, 514, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P162 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 515, 3, 515, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P163 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 515, 13, 515, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P164 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 516, 29, 526, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P165 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 528, 3, 528, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P166 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 529, 3, 529, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P167 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 529, 13, 529, 40, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P168 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 529, 44, 529, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P169 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 530, 3, 530, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P170 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 530, 32, 530, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P171 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1318, 12, 1318, 13, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P172 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1323, 23, 1329, 49, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P173 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1330, 3, 1330, 57, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P174 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1332, 3, 1332, 25, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P175 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1333, 3, 1333, 41, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P176 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1337, 12, 1337, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P177 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1338, 12, 1338, 18, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P178 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1339, 12, 1339, 16, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P179 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1342, 30, 1345, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P180 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1346, 28, 1349, 65, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P181 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1350, 26, 1353, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P182 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1354, 3, 1354, 76, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P183 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1355, 3, 1355, 74, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P184 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1356, 3, 1356, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P185 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1357, 3, 1357, 35, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P0 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 71, 11, 71, 15, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P1 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 72, 12, 72, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P2 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 73, 12, 73, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P3 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 74, 12, 74, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P4 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 75, 12, 75, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P5 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 76, 12, 76, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P6 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 77, 12, 77, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P7 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 87, 12, 87, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P8 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 88, 12, 88, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P9 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 94, 5, 96, 25, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P10 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 95, 43, 95, 60, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P11 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 101, 24, 101, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P12 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 102, 24, 102, 74, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P13 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 103, 24, 103, 75, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P14 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 107, 5, 108, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P15 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 112, 5, 115, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P16 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 114, 9, 114, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P17 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 117, 5, 120, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P18 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 119, 9, 119, 61, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P19 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 128, 5, 129, 63, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P20 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 131, 5, 132, 58, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P21 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 354, 11, 354, 24, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P22 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 355, 11, 355, 32, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P23 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 356, 11, 356, 18, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P24 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 357, 12, 357, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P25 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 358, 12, 358, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P26 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 359, 12, 359, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P27 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 360, 12, 360, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P28 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 361, 12, 361, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P29 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 362, 12, 362, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P30 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 363, 12, 363, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P31 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 364, 12, 364, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P32 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 365, 12, 365, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P33 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 366, 12, 366, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P34 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 367, 12, 367, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P35 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 368, 12, 368, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P36 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 369, 12, 369, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P37 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 370, 12, 370, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P38 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 371, 12, 371, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P39 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 372, 12, 372, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P40 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 373, 12, 373, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P41 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 374, 12, 374, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P42 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 375, 12, 375, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P43 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 376, 12, 376, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P44 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 377, 12, 377, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P45 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 378, 12, 378, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P46 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 379, 12, 379, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P47 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 380, 12, 380, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P48 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 381, 12, 381, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P49 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 382, 12, 382, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P50 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 383, 12, 383, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P51 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 384, 12, 384, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P52 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 385, 12, 385, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P53 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 386, 12, 386, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P54 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 387, 12, 387, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P55 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 388, 12, 388, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P56 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 389, 12, 389, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P57 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 390, 12, 390, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P58 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 391, 12, 391, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P59 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 392, 12, 392, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P60 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 393, 12, 393, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P61 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 394, 12, 394, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P62 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 395, 12, 395, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P63 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 396, 12, 396, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P64 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 397, 12, 397, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P65 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 398, 12, 398, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P66 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 399, 12, 399, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P67 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 400, 12, 400, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P68 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 401, 12, 401, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P69 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 402, 12, 402, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P70 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 403, 12, 403, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P71 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 404, 12, 404, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P72 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 405, 12, 405, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P73 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 406, 12, 406, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P74 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 407, 12, 407, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P75 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 408, 12, 408, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P76 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 409, 12, 409, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P77 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 410, 12, 410, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P78 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 411, 12, 411, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P79 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 412, 12, 412, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P80 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 417, 27, 418, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P81 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 419, 40, 420, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P82 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 422, 5, 423, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P83 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 423, 42, 423, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P84 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 426, 5, 435, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P85 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 427, 16, 427, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P86 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 428, 16, 428, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P87 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 429, 16, 429, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P88 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 430, 16, 430, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P89 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 431, 16, 431, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P90 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 432, 16, 432, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P91 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 433, 16, 433, 34, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P92 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 434, 16, 434, 34, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P93 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 438, 5, 438, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P94 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 439, 29, 439, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P95 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 440, 29, 440, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P96 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 441, 29, 441, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P97 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 442, 29, 442, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P98 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 443, 29, 443, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P99 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 444, 29, 444, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P100 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 445, 29, 445, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P101 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 446, 29, 446, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P102 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 447, 29, 447, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P103 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 448, 29, 448, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P104 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 449, 29, 449, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P105 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 450, 29, 450, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P106 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 451, 29, 451, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P107 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 452, 29, 452, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P108 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 453, 29, 453, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P109 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 454, 29, 454, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P110 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 455, 29, 455, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P111 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 456, 29, 456, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P112 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 457, 29, 457, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P113 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 458, 29, 458, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P114 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 459, 29, 459, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P115 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 460, 29, 460, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P116 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 461, 29, 461, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P117 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 462, 29, 462, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P118 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 463, 29, 463, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P119 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 464, 29, 464, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P120 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 465, 29, 465, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P121 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 466, 29, 466, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P122 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 467, 29, 467, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P123 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 468, 29, 468, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P124 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 469, 29, 469, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P125 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 470, 29, 470, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P126 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 471, 29, 471, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P127 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 472, 29, 472, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P128 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 473, 29, 473, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P129 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 474, 29, 474, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P130 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 475, 29, 475, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P131 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 476, 29, 476, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P132 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 477, 29, 477, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P133 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 478, 29, 478, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P134 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 479, 29, 479, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P135 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 480, 29, 480, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P136 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 481, 29, 481, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P137 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 482, 29, 482, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P138 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 483, 29, 483, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P139 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 485, 29, 485, 68, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P140 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 486, 29, 486, 45, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P141 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 487, 29, 487, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P142 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 493, 5, 498, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P143 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 497, 10, 497, 67, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P144 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 502, 5, 504, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P145 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 502, 8, 502, 37, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P146 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 505, 29, 505, 49, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P147 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 506, 29, 506, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P148 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 507, 29, 507, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P149 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 508, 29, 508, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P150 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 509, 29, 509, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P151 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 510, 29, 510, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P152 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 516, 12, 516, 13, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P153 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 517, 12, 517, 17, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P154 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 518, 12, 518, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P155 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 523, 23, 539, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P156 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 540, 3, 540, 76, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P157 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 541, 3, 541, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P158 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 542, 3, 542, 56, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P159 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 3, 543, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P160 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 13, 543, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P161 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 30, 543, 47, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P162 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 51, 543, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P163 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 544, 3, 544, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P164 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 544, 13, 544, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P165 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 545, 27, 553, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P166 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 554, 3, 554, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P167 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 554, 13, 554, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P168 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 554, 34, 554, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P169 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 555, 3, 555, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P170 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 555, 13, 555, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P171 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 556, 29, 567, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P172 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 569, 3, 569, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P173 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 570, 3, 570, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P174 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 570, 13, 570, 40, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P175 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 570, 44, 570, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P176 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 571, 3, 571, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P177 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 571, 32, 571, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P178 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1359, 12, 1359, 13, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P179 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1364, 23, 1370, 49, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P180 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1371, 3, 1371, 57, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P181 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1373, 3, 1373, 25, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P182 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1374, 3, 1374, 41, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P183 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1378, 12, 1378, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P184 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1379, 12, 1379, 18, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P185 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1380, 12, 1380, 16, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P186 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1383, 30, 1386, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P187 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1387, 28, 1390, 65, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P188 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1391, 26, 1394, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P189 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1395, 3, 1395, 76, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P190 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1396, 3, 1396, 74, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P191 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1397, 3, 1397, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P192 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1398, 3, 1398, 35, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P193 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1404, 12, 1404, 19, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P194 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1405, 12, 1405, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P195 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1406, 12, 1406, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P196 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1412, 29, 1414, 55, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P197 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1415, 3, 1415, 52, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P198 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1418, 30, 1421, 77, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P199 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1422, 3, 1422, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P200 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1423, 30, 1433, 66, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P201 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1434, 3, 1434, 64, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P202 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1435, 3, 1435, 61, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
 
 export type NatureDuRevenu =
   | R.Enum<"RevenusDistribuesEligibles", R.Unit>
@@ -465,6 +482,16 @@ export interface ZonesDuBeneficiaire {
   readonly bx: R.Money;
 }
 
+export interface PaiementAUnNonResident {
+  readonly montantBrut: R.Money;
+  readonly retenue: R.Money;
+}
+
+export interface ZonesDuNonResident {
+  readonly bn: R.Money;
+  readonly bp: R.Money;
+}
+
 export interface MontantDeZone {
   readonly zone: ZoneDeMontant;
   readonly montant: R.Money;
@@ -545,12 +572,23 @@ export interface TestDispenseRuyterGros {
   readonly gros: ZonesDuBeneficiaire;
 }
 
+export interface TestNonResident {
+  readonly exemple: ZonesDuNonResident;
+  readonly dispense: ZonesDuNonResident;
+  readonly feuillet: Feuillet;
+}
+
 export interface ZonesDuBeneficiaireIn {
   readonly paiementsIn: readonly (Paiement)[];
 }
 
+export interface ZonesDuNonResidentIn {
+  readonly paiementsIn: readonly (PaiementAUnNonResident)[];
+}
+
 export interface FeuilletIn {
   readonly paiementsIn: readonly (Paiement)[];
+  readonly paiementsNonResidentsIn: readonly (PaiementAUnNonResident)[];
   readonly montantsIn: readonly (MontantDeZone)[];
   readonly pourCompteDeTiersIn: boolean;
   readonly beneficiaireIn: Beneficiaire;
@@ -574,7 +612,10 @@ export interface TestSasuIn {
 export interface TestDispenseRuyterGrosIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185];
+export interface TestNonResidentIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202];
 
 export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn): ZonesDuBeneficiaire {
   let paiements!: readonly (Paiement)[];
@@ -607,9 +648,9 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
                        return p.montantBrut;
            };
            brut__2 = (p__1: Paiement): boolean => {
-                       return R.eq(loc[8], p__1.nature, nature);
+                       return R.eq(loc[10], p__1.nature, nature);
            };
-           brut__3 = R.present([moneyFr.somme(R.map(brut__1, R.filter(brut__2, paiements))), loc[7]] as const);
+           brut__3 = R.present([moneyFr.somme(R.map(brut__1, R.filter(brut__2, paiements))), loc[9]] as const);
            if (brut__3.tag === "Absent") {
              R.error("NoValue", loc[0]);
            }
@@ -618,7 +659,7 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
              return arg[0];
            }
   };
-  ay__1 = R.present([R.roundMoney(brut(R.inj("RevenusDistribuesEligibles", R.UNIT, 0))), loc[9]] as const);
+  ay__1 = R.present([R.roundMoney(brut(R.inj("RevenusDistribuesEligibles", R.UNIT, 0))), loc[11]] as const);
   if (ay__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -626,7 +667,7 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
     arg = ay__1.value;
     ay = arg[0];
   }
-  az__1 = R.present([R.roundMoney(brut(R.inj("RevenusDistribuesNonEligibles", R.UNIT, 1))), loc[10]] as const);
+  az__1 = R.present([R.roundMoney(brut(R.inj("RevenusDistribuesNonEligibles", R.UNIT, 1))), loc[12]] as const);
   if (az__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -634,7 +675,7 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
     arg = az__1.value;
     az = arg[0];
   }
-  ar__1 = R.present([R.roundMoney(brut(R.inj("ProduitsDePlacementARevenuFixe", R.UNIT, 2))), loc[11]] as const);
+  ar__1 = R.present([R.roundMoney(brut(R.inj("ProduitsDePlacementARevenuFixe", R.UNIT, 2))), loc[13]] as const);
   if (ar__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -645,7 +686,7 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
   ad__1 = (p__2: Paiement): R.Money => {
             return p__2.prelevement;
   };
-  ad__2 = R.present([R.roundMoney(moneyFr.somme(R.map(ad__1, paiements))), loc[12]] as const);
+  ad__2 = R.present([R.roundMoney(moneyFr.somme(R.map(ad__1, paiements))), loc[14]] as const);
   if (ad__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -657,9 +698,9 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
             return p__3.montantBrut;
   };
   dq__2 = (p__4: Paiement): boolean => {
-            return R.eq(loc[14], p__4.prelevementsSociaux, R.inj("Appliques", R.UNIT, 0));
+            return R.eq(loc[16], p__4.prelevementsSociaux, R.inj("Appliques", R.UNIT, 0));
   };
-  dq__3 = R.present([R.roundMoney(moneyFr.somme(R.map(dq__1, R.filter(dq__2, paiements)))), loc[13]] as const);
+  dq__3 = R.present([R.roundMoney(moneyFr.somme(R.map(dq__1, R.filter(dq__2, paiements)))), loc[15]] as const);
   if (dq__3.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -671,9 +712,9 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
             return p__5.montantBrut;
   };
   bx__2 = (p__6: Paiement): boolean => {
-            return R.eq(loc[16], p__6.prelevementsSociaux, R.inj("SeulPrelevementDeSolidarite", R.UNIT, 1));
+            return R.eq(loc[18], p__6.prelevementsSociaux, R.inj("SeulPrelevementDeSolidarite", R.UNIT, 1));
   };
-  bx__3 = R.present([R.roundMoney(moneyFr.somme(R.map(bx__1, R.filter(bx__2, paiements)))), loc[15]] as const);
+  bx__3 = R.present([R.roundMoney(moneyFr.somme(R.map(bx__1, R.filter(bx__2, paiements)))), loc[17]] as const);
   if (bx__3.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -684,8 +725,44 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
   return { ay: ay, az: az, ar: ar, ad: ad, dq: dq, bx: bx };
 }
 
+export function zonesDuNonResident(zonesDuNonResidentIn: ZonesDuNonResidentIn): ZonesDuNonResident {
+  let paiements!: readonly (PaiementAUnNonResident)[];
+  let bn!: R.Money;
+  let bn__1!: ((a0: PaiementAUnNonResident) => R.Money);
+  let bn__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: readonly [R.Money, R.SourcePosition];
+  let bp!: R.Money;
+  let bp__1!: ((a0: PaiementAUnNonResident) => R.Money);
+  let bp__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  paiements = zonesDuNonResidentIn.paiementsIn;
+  bn__1 = (p: PaiementAUnNonResident): R.Money => {
+            return p.montantBrut;
+  };
+  bn__2 = R.present([R.roundMoney(moneyFr.somme(R.map(bn__1, paiements))), loc[19]] as const);
+  if (bn__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (bn__2.tag === "Present") {
+    arg = bn__2.value;
+    bn = arg[0];
+  }
+  bp__1 = (p__1: PaiementAUnNonResident): R.Money => {
+            return p__1.retenue;
+  };
+  bp__2 = R.present([R.roundMoney(moneyFr.somme(R.map(bp__1, paiements))), loc[20]] as const);
+  if (bp__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (bp__2.tag === "Present") {
+    arg = bp__2.value;
+    bp = arg[0];
+  }
+  return { bn: bn, bp: bp };
+}
+
 export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   let paiements!: readonly (Paiement)[];
+  let paiementsNonResidents!: readonly (PaiementAUnNonResident)[];
   let montants!: readonly (MontantDeZone)[];
   let pourCompteDeTiers!: boolean;
   let beneficiaire!: Beneficiaire;
@@ -701,6 +778,9 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   let zones!: R.Option<readonly [ZonesDuBeneficiaire, R.SourcePosition]>;
   let result!: ZonesDuBeneficiaire;
   let result1!: ZonesDuBeneficiaire;
+  let zonesNonResident!: R.Option<readonly [ZonesDuNonResident, R.SourcePosition]>;
+  let result__1!: ZonesDuNonResident;
+  let result1__1!: ZonesDuNonResident;
   let montantPorte!: ((a0: ZoneDeMontant) => R.Money);
   let montantDesPaiements!: ((a0: ZoneDeMontant) => R.Money);
   let montant!: ((a0: ZoneDeMontant) => R.Money);
@@ -821,6 +901,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   let zoneCy!: boolean;
   let zoneCy__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   paiements = feuilletIn.paiementsIn;
+  paiementsNonResidents = feuilletIn.paiementsNonResidentsIn;
   montants = feuilletIn.montantsIn;
   pourCompteDeTiers = feuilletIn.pourCompteDeTiersIn;
   beneficiaire = feuilletIn.beneficiaireIn;
@@ -835,7 +916,10 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   exerciceDecale = feuilletIn.exerciceDecaleIn;
   result = zonesDuBeneficiaire({ paiementsIn: paiements });
   result1 = { ay: result.ay, az: result.az, ar: result.ar, ad: result.ad, dq: result.dq, bx: result.bx };
-  zones = R.present([result1, loc[76]] as const);
+  zones = R.present([result1, loc[80]] as const);
+  result__1 = zonesDuNonResident({ paiementsIn: paiementsNonResidents });
+  result1__1 = { bn: result__1.bn, bp: result__1.bp };
+  zonesNonResident = R.present([result1__1, loc[81]] as const);
   montantPorte = (zone: ZoneDeMontant): R.Money => {
                    let montantPorte__1!: ((a0: MontantDeZone) => R.Money);
                    let montantPorte__2!: ((a0: MontantDeZone) => boolean);
@@ -845,11 +929,11 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                                        return m.montant;
                    };
                    montantPorte__2 = (m__1: MontantDeZone): boolean => {
-                                       return R.eq(loc[78], m__1.zone, zone);
+                                       return R.eq(loc[83], m__1.zone, zone);
                    };
-                   montantPorte__3 = R.present([moneyFr.somme(R.map(montantPorte__1, R.filter(montantPorte__2, montants))), loc[77]] as const);
+                   montantPorte__3 = R.present([moneyFr.somme(R.map(montantPorte__1, R.filter(montantPorte__2, montants))), loc[82]] as const);
                    if (montantPorte__3.tag === "Absent") {
-                     R.error("NoValue", loc[17]);
+                     R.error("NoValue", loc[21]);
                    }
                    else if (montantPorte__3.tag === "Present") {
                      arg = montantPorte__3.value;
@@ -858,7 +942,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   };
   montantDesPaiements = (zone__1: ZoneDeMontant): R.Money => {
                           let montantDesPaiements__1!: R.Money;
-                          let montantDesPaiements1!: ZonesDuBeneficiaire;
+                          let montantDesPaiements1!: any;
                           let arg!: any;
                           let montantDesPaiements__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
                           if (zone__1.tag === "ZoneAW") {
@@ -866,7 +950,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           }
                           else if (zone__1.tag === "ZoneAZ") {
                             if (zones.tag === "Absent") {
-                              R.error("NoValue", loc[81]);
+                              R.error("NoValue", loc[86]);
                             }
                             else if (zones.tag === "Present") {
                               arg = zones.value;
@@ -882,7 +966,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           }
                           else if (zone__1.tag === "ZoneAY") {
                             if (zones.tag === "Absent") {
-                              R.error("NoValue", loc[80]);
+                              R.error("NoValue", loc[85]);
                             }
                             else if (zones.tag === "Present") {
                               arg = zones.value;
@@ -897,10 +981,24 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                             montantDesPaiements__1 = BigInt(0);
                           }
                           else if (zone__1.tag === "ZoneBN") {
-                            montantDesPaiements__1 = BigInt(0);
+                            if (zonesNonResident.tag === "Absent") {
+                              R.error("NoValue", loc[91]);
+                            }
+                            else if (zonesNonResident.tag === "Present") {
+                              arg = zonesNonResident.value;
+                              montantDesPaiements1 = arg[0];
+                            }
+                            montantDesPaiements__1 = montantDesPaiements1.bn;
                           }
                           else if (zone__1.tag === "ZoneBP") {
-                            montantDesPaiements__1 = BigInt(0);
+                            if (zonesNonResident.tag === "Absent") {
+                              R.error("NoValue", loc[92]);
+                            }
+                            else if (zonesNonResident.tag === "Present") {
+                              arg = zonesNonResident.value;
+                              montantDesPaiements1 = arg[0];
+                            }
+                            montantDesPaiements__1 = montantDesPaiements1.bp;
                           }
                           else if (zone__1.tag === "ZoneBV") {
                             montantDesPaiements__1 = BigInt(0);
@@ -910,7 +1008,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           }
                           else if (zone__1.tag === "ZoneDQ") {
                             if (zones.tag === "Absent") {
-                              R.error("NoValue", loc[84]);
+                              R.error("NoValue", loc[89]);
                             }
                             else if (zones.tag === "Present") {
                               arg = zones.value;
@@ -923,7 +1021,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           }
                           else if (zone__1.tag === "ZoneBX") {
                             if (zones.tag === "Absent") {
-                              R.error("NoValue", loc[85]);
+                              R.error("NoValue", loc[90]);
                             }
                             else if (zones.tag === "Present") {
                               arg = zones.value;
@@ -966,7 +1064,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           }
                           else if (zone__1.tag === "ZoneAR") {
                             if (zones.tag === "Absent") {
-                              R.error("NoValue", loc[82]);
+                              R.error("NoValue", loc[87]);
                             }
                             else if (zones.tag === "Present") {
                               arg = zones.value;
@@ -1027,7 +1125,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           }
                           else if (zone__1.tag === "ZoneAD") {
                             if (zones.tag === "Absent") {
-                              R.error("NoValue", loc[83]);
+                              R.error("NoValue", loc[88]);
                             }
                             else if (zones.tag === "Present") {
                               arg = zones.value;
@@ -1038,9 +1136,9 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                           else if (zone__1.tag === "ZoneKF") {
                             montantDesPaiements__1 = BigInt(0);
                           }
-                          montantDesPaiements__2 = R.present([montantDesPaiements__1, loc[79]] as const);
+                          montantDesPaiements__2 = R.present([montantDesPaiements__1, loc[84]] as const);
                           if (montantDesPaiements__2.tag === "Absent") {
-                            R.error("NoValue", loc[18]);
+                            R.error("NoValue", loc[22]);
                           }
                           else if (montantDesPaiements__2.tag === "Present") {
                             arg = montantDesPaiements__2.value;
@@ -1050,370 +1148,370 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   montant = (zone__2: ZoneDeMontant): R.Money => {
               let montant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
               let arg!: readonly [R.Money, R.SourcePosition];
-              montant__1 = R.present([(montantDesPaiements(zone__2) + R.roundMoney(montantPorte(zone__2))), loc[86]] as const);
+              montant__1 = R.present([(montantDesPaiements(zone__2) + R.roundMoney(montantPorte(zone__2))), loc[93]] as const);
               if (montant__1.tag === "Absent") {
-                R.error("NoValue", loc[19]);
+                R.error("NoValue", loc[23]);
               }
               else if (montant__1.tag === "Present") {
                 arg = montant__1.value;
                 return arg[0];
               }
   };
-  zoneAw__1 = R.present([montant(R.inj("ZoneAW", R.UNIT, 0)), loc[87]] as const);
+  zoneAw__1 = R.present([montant(R.inj("ZoneAW", R.UNIT, 0)), loc[94]] as const);
   if (zoneAw__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[24]);
   }
   else if (zoneAw__1.tag === "Present") {
     arg = zoneAw__1.value;
     zoneAw = arg[0];
   }
-  zoneAz__1 = R.present([montant(R.inj("ZoneAZ", R.UNIT, 1)), loc[88]] as const);
+  zoneAz__1 = R.present([montant(R.inj("ZoneAZ", R.UNIT, 1)), loc[95]] as const);
   if (zoneAz__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[25]);
   }
   else if (zoneAz__1.tag === "Present") {
     arg = zoneAz__1.value;
     zoneAz = arg[0];
   }
-  zoneBa__1 = R.present([montant(R.inj("ZoneBA", R.UNIT, 2)), loc[89]] as const);
+  zoneBa__1 = R.present([montant(R.inj("ZoneBA", R.UNIT, 2)), loc[96]] as const);
   if (zoneBa__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[26]);
   }
   else if (zoneBa__1.tag === "Present") {
     arg = zoneBa__1.value;
     zoneBa = arg[0];
   }
-  zoneBw__1 = R.present([montant(R.inj("ZoneBW", R.UNIT, 3)), loc[90]] as const);
+  zoneBw__1 = R.present([montant(R.inj("ZoneBW", R.UNIT, 3)), loc[97]] as const);
   if (zoneBw__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[27]);
   }
   else if (zoneBw__1.tag === "Present") {
     arg = zoneBw__1.value;
     zoneBw = arg[0];
   }
-  zoneAy__1 = R.present([montant(R.inj("ZoneAY", R.UNIT, 4)), loc[91]] as const);
+  zoneAy__1 = R.present([montant(R.inj("ZoneAY", R.UNIT, 4)), loc[98]] as const);
   if (zoneAy__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[28]);
   }
   else if (zoneAy__1.tag === "Present") {
     arg = zoneAy__1.value;
     zoneAy = arg[0];
   }
-  zoneBj__1 = R.present([montant(R.inj("ZoneBJ", R.UNIT, 5)), loc[92]] as const);
+  zoneBj__1 = R.present([montant(R.inj("ZoneBJ", R.UNIT, 5)), loc[99]] as const);
   if (zoneBj__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[29]);
   }
   else if (zoneBj__1.tag === "Present") {
     arg = zoneBj__1.value;
     zoneBj = arg[0];
   }
-  zoneBb__1 = R.present([montant(R.inj("ZoneBB", R.UNIT, 6)), loc[93]] as const);
+  zoneBb__1 = R.present([montant(R.inj("ZoneBB", R.UNIT, 6)), loc[100]] as const);
   if (zoneBb__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[30]);
   }
   else if (zoneBb__1.tag === "Present") {
     arg = zoneBb__1.value;
     zoneBb = arg[0];
   }
-  zoneBn__1 = R.present([montant(R.inj("ZoneBN", R.UNIT, 7)), loc[94]] as const);
+  zoneBn__1 = R.present([montant(R.inj("ZoneBN", R.UNIT, 7)), loc[101]] as const);
   if (zoneBn__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[31]);
   }
   else if (zoneBn__1.tag === "Present") {
     arg = zoneBn__1.value;
     zoneBn = arg[0];
   }
-  zoneBp__1 = R.present([montant(R.inj("ZoneBP", R.UNIT, 8)), loc[95]] as const);
+  zoneBp__1 = R.present([montant(R.inj("ZoneBP", R.UNIT, 8)), loc[102]] as const);
   if (zoneBp__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[32]);
   }
   else if (zoneBp__1.tag === "Present") {
     arg = zoneBp__1.value;
     zoneBp = arg[0];
   }
-  zoneBv__1 = R.present([montant(R.inj("ZoneBV", R.UNIT, 9)), loc[96]] as const);
+  zoneBv__1 = R.present([montant(R.inj("ZoneBV", R.UNIT, 9)), loc[103]] as const);
   if (zoneBv__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[33]);
   }
   else if (zoneBv__1.tag === "Present") {
     arg = zoneBv__1.value;
     zoneBv = arg[0];
   }
-  zoneBs__1 = R.present([montant(R.inj("ZoneBS", R.UNIT, 10)), loc[97]] as const);
+  zoneBs__1 = R.present([montant(R.inj("ZoneBS", R.UNIT, 10)), loc[104]] as const);
   if (zoneBs__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[34]);
   }
   else if (zoneBs__1.tag === "Present") {
     arg = zoneBs__1.value;
     zoneBs = arg[0];
   }
-  zoneDq__1 = R.present([montant(R.inj("ZoneDQ", R.UNIT, 11)), loc[98]] as const);
+  zoneDq__1 = R.present([montant(R.inj("ZoneDQ", R.UNIT, 11)), loc[105]] as const);
   if (zoneDq__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[35]);
   }
   else if (zoneDq__1.tag === "Present") {
     arg = zoneDq__1.value;
     zoneDq = arg[0];
   }
-  zoneBu__1 = R.present([montant(R.inj("ZoneBU", R.UNIT, 12)), loc[99]] as const);
+  zoneBu__1 = R.present([montant(R.inj("ZoneBU", R.UNIT, 12)), loc[106]] as const);
   if (zoneBu__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[36]);
   }
   else if (zoneBu__1.tag === "Present") {
     arg = zoneBu__1.value;
     zoneBu = arg[0];
   }
-  zoneBx__1 = R.present([montant(R.inj("ZoneBX", R.UNIT, 13)), loc[100]] as const);
+  zoneBx__1 = R.present([montant(R.inj("ZoneBX", R.UNIT, 13)), loc[107]] as const);
   if (zoneBx__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[37]);
   }
   else if (zoneBx__1.tag === "Present") {
     arg = zoneBx__1.value;
     zoneBx = arg[0];
   }
-  zoneBz__1 = R.present([montant(R.inj("ZoneBZ", R.UNIT, 14)), loc[101]] as const);
+  zoneBz__1 = R.present([montant(R.inj("ZoneBZ", R.UNIT, 14)), loc[108]] as const);
   if (zoneBz__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[38]);
   }
   else if (zoneBz__1.tag === "Present") {
     arg = zoneBz__1.value;
     zoneBz = arg[0];
   }
-  zoneAv__1 = R.present([montant(R.inj("ZoneAV", R.UNIT, 15)), loc[102]] as const);
+  zoneAv__1 = R.present([montant(R.inj("ZoneAV", R.UNIT, 15)), loc[109]] as const);
   if (zoneAv__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[39]);
   }
   else if (zoneAv__1.tag === "Present") {
     arg = zoneAv__1.value;
     zoneAv = arg[0];
   }
-  zoneAx__1 = R.present([montant(R.inj("ZoneAX", R.UNIT, 16)), loc[103]] as const);
+  zoneAx__1 = R.present([montant(R.inj("ZoneAX", R.UNIT, 16)), loc[110]] as const);
   if (zoneAx__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[40]);
   }
   else if (zoneAx__1.tag === "Present") {
     arg = zoneAx__1.value;
     zoneAx = arg[0];
   }
-  zoneAt__1 = R.present([montant(R.inj("ZoneAT", R.UNIT, 17)), loc[104]] as const);
+  zoneAt__1 = R.present([montant(R.inj("ZoneAT", R.UNIT, 17)), loc[111]] as const);
   if (zoneAt__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[41]);
   }
   else if (zoneAt__1.tag === "Present") {
     arg = zoneAt__1.value;
     zoneAt = arg[0];
   }
-  zoneAp__1 = R.present([montant(R.inj("ZoneAP", R.UNIT, 18)), loc[105]] as const);
+  zoneAp__1 = R.present([montant(R.inj("ZoneAP", R.UNIT, 18)), loc[112]] as const);
   if (zoneAp__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[42]);
   }
   else if (zoneAp__1.tag === "Present") {
     arg = zoneAp__1.value;
     zoneAp = arg[0];
   }
-  zoneBg__1 = R.present([montant(R.inj("ZoneBG", R.UNIT, 19)), loc[106]] as const);
+  zoneBg__1 = R.present([montant(R.inj("ZoneBG", R.UNIT, 19)), loc[113]] as const);
   if (zoneBg__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[43]);
   }
   else if (zoneBg__1.tag === "Present") {
     arg = zoneBg__1.value;
     zoneBg = arg[0];
   }
-  zoneAm__1 = R.present([montant(R.inj("ZoneAM", R.UNIT, 20)), loc[107]] as const);
+  zoneAm__1 = R.present([montant(R.inj("ZoneAM", R.UNIT, 20)), loc[114]] as const);
   if (zoneAm__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[44]);
   }
   else if (zoneAm__1.tag === "Present") {
     arg = zoneAm__1.value;
     zoneAm = arg[0];
   }
-  zoneAl__1 = R.present([montant(R.inj("ZoneAL", R.UNIT, 21)), loc[108]] as const);
+  zoneAl__1 = R.present([montant(R.inj("ZoneAL", R.UNIT, 21)), loc[115]] as const);
   if (zoneAl__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[45]);
   }
   else if (zoneAl__1.tag === "Present") {
     arg = zoneAl__1.value;
     zoneAl = arg[0];
   }
-  zoneKb__1 = R.present([montant(R.inj("ZoneKB", R.UNIT, 22)), loc[109]] as const);
+  zoneKb__1 = R.present([montant(R.inj("ZoneKB", R.UNIT, 22)), loc[116]] as const);
   if (zoneKb__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[46]);
   }
   else if (zoneKb__1.tag === "Present") {
     arg = zoneKb__1.value;
     zoneKb = arg[0];
   }
-  zoneKc__1 = R.present([montant(R.inj("ZoneKC", R.UNIT, 23)), loc[110]] as const);
+  zoneKc__1 = R.present([montant(R.inj("ZoneKC", R.UNIT, 23)), loc[117]] as const);
   if (zoneKc__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[47]);
   }
   else if (zoneKc__1.tag === "Present") {
     arg = zoneKc__1.value;
     zoneKc = arg[0];
   }
-  zoneKa__1 = R.present([montant(R.inj("ZoneKA", R.UNIT, 24)), loc[111]] as const);
+  zoneKa__1 = R.present([montant(R.inj("ZoneKA", R.UNIT, 24)), loc[118]] as const);
   if (zoneKa__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[48]);
   }
   else if (zoneKa__1.tag === "Present") {
     arg = zoneKa__1.value;
     zoneKa = arg[0];
   }
-  zoneAr__1 = R.present([montant(R.inj("ZoneAR", R.UNIT, 25)), loc[112]] as const);
+  zoneAr__1 = R.present([montant(R.inj("ZoneAR", R.UNIT, 25)), loc[119]] as const);
   if (zoneAr__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[49]);
   }
   else if (zoneAr__1.tag === "Present") {
     arg = zoneAr__1.value;
     zoneAr = arg[0];
   }
-  zoneAs__1 = R.present([montant(R.inj("ZoneAS", R.UNIT, 26)), loc[113]] as const);
+  zoneAs__1 = R.present([montant(R.inj("ZoneAS", R.UNIT, 26)), loc[120]] as const);
   if (zoneAs__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[50]);
   }
   else if (zoneAs__1.tag === "Present") {
     arg = zoneAs__1.value;
     zoneAs = arg[0];
   }
-  zoneKr__1 = R.present([montant(R.inj("ZoneKR", R.UNIT, 27)), loc[114]] as const);
+  zoneKr__1 = R.present([montant(R.inj("ZoneKR", R.UNIT, 27)), loc[121]] as const);
   if (zoneKr__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[51]);
   }
   else if (zoneKr__1.tag === "Present") {
     arg = zoneKr__1.value;
     zoneKr = arg[0];
   }
-  zoneKs__1 = R.present([montant(R.inj("ZoneKS", R.UNIT, 28)), loc[115]] as const);
+  zoneKs__1 = R.present([montant(R.inj("ZoneKS", R.UNIT, 28)), loc[122]] as const);
   if (zoneKs__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[52]);
   }
   else if (zoneKs__1.tag === "Present") {
     arg = zoneKs__1.value;
     zoneKs = arg[0];
   }
-  zoneAn__1 = R.present([montant(R.inj("ZoneAN", R.UNIT, 29)), loc[116]] as const);
+  zoneAn__1 = R.present([montant(R.inj("ZoneAN", R.UNIT, 29)), loc[123]] as const);
   if (zoneAn__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[53]);
   }
   else if (zoneAn__1.tag === "Present") {
     arg = zoneAn__1.value;
     zoneAn = arg[0];
   }
-  zoneAk__1 = R.present([montant(R.inj("ZoneAK", R.UNIT, 30)), loc[117]] as const);
+  zoneAk__1 = R.present([montant(R.inj("ZoneAK", R.UNIT, 30)), loc[124]] as const);
   if (zoneAk__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[54]);
   }
   else if (zoneAk__1.tag === "Present") {
     arg = zoneAk__1.value;
     zoneAk = arg[0];
   }
-  zoneBc__1 = R.present([montant(R.inj("ZoneBC", R.UNIT, 31)), loc[118]] as const);
+  zoneBc__1 = R.present([montant(R.inj("ZoneBC", R.UNIT, 31)), loc[125]] as const);
   if (zoneBc__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[55]);
   }
   else if (zoneBc__1.tag === "Present") {
     arg = zoneBc__1.value;
     zoneBc = arg[0];
   }
-  zoneBq__1 = R.present([montant(R.inj("ZoneBQ", R.UNIT, 32)), loc[119]] as const);
+  zoneBq__1 = R.present([montant(R.inj("ZoneBQ", R.UNIT, 32)), loc[126]] as const);
   if (zoneBq__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[56]);
   }
   else if (zoneBq__1.tag === "Present") {
     arg = zoneBq__1.value;
     zoneBq = arg[0];
   }
-  zoneBt__1 = R.present([montant(R.inj("ZoneBT", R.UNIT, 33)), loc[120]] as const);
+  zoneBt__1 = R.present([montant(R.inj("ZoneBT", R.UNIT, 33)), loc[127]] as const);
   if (zoneBt__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[57]);
   }
   else if (zoneBt__1.tag === "Present") {
     arg = zoneBt__1.value;
     zoneBt = arg[0];
   }
-  zoneBi__1 = R.present([montant(R.inj("ZoneBI", R.UNIT, 34)), loc[121]] as const);
+  zoneBi__1 = R.present([montant(R.inj("ZoneBI", R.UNIT, 34)), loc[128]] as const);
   if (zoneBi__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[58]);
   }
   else if (zoneBi__1.tag === "Present") {
     arg = zoneBi__1.value;
     zoneBi = arg[0];
   }
-  zoneBh__1 = R.present([montant(R.inj("ZoneBH", R.UNIT, 35)), loc[122]] as const);
+  zoneBh__1 = R.present([montant(R.inj("ZoneBH", R.UNIT, 35)), loc[129]] as const);
   if (zoneBh__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[59]);
   }
   else if (zoneBh__1.tag === "Present") {
     arg = zoneBh__1.value;
     zoneBh = arg[0];
   }
-  zoneBm__1 = R.present([montant(R.inj("ZoneBM", R.UNIT, 36)), loc[123]] as const);
+  zoneBm__1 = R.present([montant(R.inj("ZoneBM", R.UNIT, 36)), loc[130]] as const);
   if (zoneBm__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[60]);
   }
   else if (zoneBm__1.tag === "Present") {
     arg = zoneBm__1.value;
     zoneBm = arg[0];
   }
-  zoneCv__1 = R.present([montant(R.inj("ZoneCV", R.UNIT, 37)), loc[124]] as const);
+  zoneCv__1 = R.present([montant(R.inj("ZoneCV", R.UNIT, 37)), loc[131]] as const);
   if (zoneCv__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[61]);
   }
   else if (zoneCv__1.tag === "Present") {
     arg = zoneCv__1.value;
     zoneCv = arg[0];
   }
-  zoneCx__1 = R.present([montant(R.inj("ZoneCX", R.UNIT, 38)), loc[125]] as const);
+  zoneCx__1 = R.present([montant(R.inj("ZoneCX", R.UNIT, 38)), loc[132]] as const);
   if (zoneCx__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[62]);
   }
   else if (zoneCx__1.tag === "Present") {
     arg = zoneCx__1.value;
     zoneCx = arg[0];
   }
-  zoneJa__1 = R.present([montant(R.inj("ZoneJA", R.UNIT, 39)), loc[126]] as const);
+  zoneJa__1 = R.present([montant(R.inj("ZoneJA", R.UNIT, 39)), loc[133]] as const);
   if (zoneJa__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[63]);
   }
   else if (zoneJa__1.tag === "Present") {
     arg = zoneJa__1.value;
     zoneJa = arg[0];
   }
-  zoneJb__1 = R.present([montant(R.inj("ZoneJB", R.UNIT, 40)), loc[127]] as const);
+  zoneJb__1 = R.present([montant(R.inj("ZoneJB", R.UNIT, 40)), loc[134]] as const);
   if (zoneJb__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[64]);
   }
   else if (zoneJb__1.tag === "Present") {
     arg = zoneJb__1.value;
     zoneJb = arg[0];
   }
-  zoneAj__1 = R.present([montant(R.inj("ZoneAJ", R.UNIT, 41)), loc[128]] as const);
+  zoneAj__1 = R.present([montant(R.inj("ZoneAJ", R.UNIT, 41)), loc[135]] as const);
   if (zoneAj__1.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[65]);
   }
   else if (zoneAj__1.tag === "Present") {
     arg = zoneAj__1.value;
     zoneAj = arg[0];
   }
-  zoneAa__1 = R.present([montant(R.inj("ZoneAA", R.UNIT, 42)), loc[129]] as const);
+  zoneAa__1 = R.present([montant(R.inj("ZoneAA", R.UNIT, 42)), loc[136]] as const);
   if (zoneAa__1.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[66]);
   }
   else if (zoneAa__1.tag === "Present") {
     arg = zoneAa__1.value;
     zoneAa = arg[0];
   }
-  zoneAd__1 = R.present([montant(R.inj("ZoneAD", R.UNIT, 43)), loc[130]] as const);
+  zoneAd__1 = R.present([montant(R.inj("ZoneAD", R.UNIT, 43)), loc[137]] as const);
   if (zoneAd__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[67]);
   }
   else if (zoneAd__1.tag === "Present") {
     arg = zoneAd__1.value;
     zoneAd = arg[0];
   }
-  zoneKf__1 = R.present([montant(R.inj("ZoneKF", R.UNIT, 44)), loc[131]] as const);
+  zoneKf__1 = R.present([montant(R.inj("ZoneKF", R.UNIT, 44)), loc[138]] as const);
   if (zoneKf__1.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[68]);
   }
   else if (zoneKf__1.tag === "Present") {
     arg = zoneKf__1.value;
@@ -1424,25 +1522,25 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   } else {
      zoneAb__1 = R.inj("B", R.UNIT, 0);
   }
-  zoneAb__2 = R.present([zoneAb__1, loc[132]] as const);
+  zoneAb__2 = R.present([zoneAb__1, loc[139]] as const);
   if (zoneAb__2.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[69]);
   }
   else if (zoneAb__2.tag === "Present") {
     arg = zoneAb__2.value;
     zoneAb = arg[0];
   }
-  zoneAh__1 = R.present([natureDuCompte, loc[133]] as const);
+  zoneAh__1 = R.present([natureDuCompte, loc[140]] as const);
   if (zoneAh__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[70]);
   }
   else if (zoneAh__1.tag === "Present") {
     arg = zoneAh__1.value;
     zoneAh = arg[0];
   }
-  zoneBr__1 = R.present([typeDeCompte, loc[134]] as const);
+  zoneBr__1 = R.present([typeDeCompte, loc[141]] as const);
   if (zoneBr__1.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[71]);
   }
   else if (zoneBr__1.tag === "Present") {
     arg = zoneBr__1.value;
@@ -1452,7 +1550,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
     zoneAo__1 = R.inj("Case1", R.UNIT, 1);
   }
   else if (beneficiaire.tag === "PersonnePhysiqueFemme") {
-    if (R.eq(loc[136], typeDeCompte, R.inj("CompteJointEntreEpouxOuPartenairesDePacs", R.UNIT, 2))) {
+    if (R.eq(loc[143], typeDeCompte, R.inj("CompteJointEntreEpouxOuPartenairesDePacs", R.UNIT, 2))) {
       zoneAo__1 = R.inj("Case1", R.UNIT, 1);
     } else {
        zoneAo__1 = R.inj("Case2", R.UNIT, 2);
@@ -1461,15 +1559,15 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   else if (beneficiaire.tag === "PersonneMorale") {
     zoneAo__1 = R.inj("AucunCode", R.UNIT, 0);
   }
-  zoneAo__2 = R.present([zoneAo__1, loc[135]] as const);
+  zoneAo__2 = R.present([zoneAo__1, loc[142]] as const);
   if (zoneAo__2.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[72]);
   }
   else if (zoneAo__2.tag === "Present") {
     arg = zoneAo__2.value;
     zoneAo = arg[0];
   }
-  if (R.eq(loc[138], beneficiaire, R.inj("PersonneMorale", R.UNIT, 2))) {
+  if (R.eq(loc[145], beneficiaire, R.inj("PersonneMorale", R.UNIT, 2))) {
     zoneAf__1 = R.inj("SansObjet", R.UNIT, 0);
   } else {
      if (neALEtranger) {
@@ -1478,57 +1576,57 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
         zoneAf__1 = R.inj("CodeDuDepartement", R.UNIT, 1);
      }
   }
-  zoneAf__2 = R.present([zoneAf__1, loc[137]] as const);
+  zoneAf__2 = R.present([zoneAf__1, loc[144]] as const);
   if (zoneAf__2.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[73]);
   }
   else if (zoneAf__2.tag === "Present") {
     arg = zoneAf__2.value;
     zoneAf = arg[0];
   }
-  zoneAq__1 = R.present([periodeDeReference, loc[139]] as const);
+  zoneAq__1 = R.present([periodeDeReference, loc[146]] as const);
   if (zoneAq__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[74]);
   }
   else if (zoneAq__1.tag === "Present") {
     arg = zoneAq__1.value;
     zoneAq = arg[0];
   }
-  zoneAc__1 = R.present([dateDeNaissance, loc[140]] as const);
+  zoneAc__1 = R.present([dateDeNaissance, loc[147]] as const);
   if (zoneAc__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[75]);
   }
   else if (zoneAc__1.tag === "Present") {
     arg = zoneAc__1.value;
     zoneAc = arg[0];
   }
-  zoneBe__1 = R.present([dateDOuvertureDuPlan, loc[141]] as const);
+  zoneBe__1 = R.present([dateDOuvertureDuPlan, loc[148]] as const);
   if (zoneBe__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[76]);
   }
   else if (zoneBe__1.tag === "Present") {
     arg = zoneBe__1.value;
     zoneBe = arg[0];
   }
-  zoneBf__1 = R.present([dateDuPremierRetrait, loc[142]] as const);
+  zoneBf__1 = R.present([dateDuPremierRetrait, loc[149]] as const);
   if (zoneBf__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[77]);
   }
   else if (zoneBf__1.tag === "Present") {
     arg = zoneBf__1.value;
     zoneBf = arg[0];
   }
-  zoneBl__1 = R.present([dateDOuvertureDuPep, loc[143]] as const);
+  zoneBl__1 = R.present([dateDOuvertureDuPep, loc[150]] as const);
   if (zoneBl__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[78]);
   }
   else if (zoneBl__1.tag === "Present") {
     arg = zoneBl__1.value;
     zoneBl = arg[0];
   }
-  zoneCy__1 = R.present([exerciceDecale, loc[144]] as const);
+  zoneCy__1 = R.present([exerciceDecale, loc[151]] as const);
   if (zoneCy__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[79]);
   }
   else if (zoneCy__1.tag === "Present") {
     arg = zoneCy__1.value;
@@ -1551,31 +1649,31 @@ export function testFeuillet(testFeuilletIn: TestFeuilletIn): TestFeuillet {
   let result__2!: Feuillet;
   let result1__2!: Feuillet;
   let societe__1!: R.Option<readonly [Feuillet, R.SourcePosition]>;
-  result = feuillet({ paiementsIn: [{ nature: R.inj("RevenusDistribuesEligibles", R.UNIT, 0), montantBrut: BigInt(100040), prelevement: BigInt(12805), prelevementsSociaux: R.inj("Appliques", R.UNIT, 0) }], montantsIn: [{ zone: R.inj("ZoneBW", R.UNIT, 3), montant: BigInt(9950) }, { zone: R.inj("ZoneKF", R.UNIT, 44), montant: BigInt(1049) }, { zone: R.inj("ZoneAY", R.UNIT, 4), montant: BigInt(10000) }, { zone: R.inj("ZoneAN", R.UNIT, 29), montant: BigInt(3000000000) }], pourCompteDeTiersIn: false, beneficiaireIn: R.inj("PersonnePhysiqueFemme", R.UNIT, 1), neALEtrangerIn: true, natureDuCompteIn: R.inj("CompteBancaire", R.UNIT, 1), typeDeCompteIn: R.inj("CompteSimple", R.UNIT, 1), periodeDeReferenceIn: R.absent, dateDeNaissanceIn: R.present(R.date(1980, 2, 29)), dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: false });
+  result = feuillet({ paiementsIn: [{ nature: R.inj("RevenusDistribuesEligibles", R.UNIT, 0), montantBrut: BigInt(100040), prelevement: BigInt(12805), prelevementsSociaux: R.inj("Appliques", R.UNIT, 0) }], paiementsNonResidentsIn: [], montantsIn: [{ zone: R.inj("ZoneBW", R.UNIT, 3), montant: BigInt(9950) }, { zone: R.inj("ZoneKF", R.UNIT, 44), montant: BigInt(1049) }, { zone: R.inj("ZoneAY", R.UNIT, 4), montant: BigInt(10000) }, { zone: R.inj("ZoneAN", R.UNIT, 29), montant: BigInt(3000000000) }], pourCompteDeTiersIn: false, beneficiaireIn: R.inj("PersonnePhysiqueFemme", R.UNIT, 1), neALEtrangerIn: true, natureDuCompteIn: R.inj("CompteBancaire", R.UNIT, 1), typeDeCompteIn: R.inj("CompteSimple", R.UNIT, 1), periodeDeReferenceIn: R.absent, dateDeNaissanceIn: R.present(R.date(1980, 2, 29)), dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: false });
   result1 = { zoneAw: result.zoneAw, zoneAz: result.zoneAz, zoneBa: result.zoneBa, zoneBw: result.zoneBw, zoneAy: result.zoneAy, zoneBj: result.zoneBj, zoneBb: result.zoneBb, zoneBn: result.zoneBn, zoneBp: result.zoneBp, zoneBv: result.zoneBv, zoneBs: result.zoneBs, zoneDq: result.zoneDq, zoneBu: result.zoneBu, zoneBx: result.zoneBx, zoneBz: result.zoneBz, zoneAv: result.zoneAv, zoneAx: result.zoneAx, zoneAt: result.zoneAt, zoneAp: result.zoneAp, zoneBg: result.zoneBg, zoneAm: result.zoneAm, zoneAl: result.zoneAl, zoneKb: result.zoneKb, zoneKc: result.zoneKc, zoneKa: result.zoneKa, zoneAr: result.zoneAr, zoneAs: result.zoneAs, zoneKr: result.zoneKr, zoneKs: result.zoneKs, zoneAn: result.zoneAn, zoneAk: result.zoneAk, zoneBc: result.zoneBc, zoneBq: result.zoneBq, zoneBt: result.zoneBt, zoneBi: result.zoneBi, zoneBh: result.zoneBh, zoneBm: result.zoneBm, zoneCv: result.zoneCv, zoneCx: result.zoneCx, zoneJa: result.zoneJa, zoneJb: result.zoneJb, zoneAj: result.zoneAj, zoneAa: result.zoneAa, zoneAd: result.zoneAd, zoneKf: result.zoneKf, zoneAb: result.zoneAb, zoneAh: result.zoneAh, zoneBr: result.zoneBr, zoneAo: result.zoneAo, zoneAf: result.zoneAf, zoneAq: result.zoneAq, zoneAc: result.zoneAc, zoneBe: result.zoneBe, zoneBf: result.zoneBf, zoneBl: result.zoneBl, zoneCy: result.zoneCy };
-  r__1 = R.present([result1, loc[148]] as const);
+  r__1 = R.present([result1, loc[155]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[145]);
+    R.error("NoValue", loc[152]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  result__1 = feuillet({ paiementsIn: [], montantsIn: [], pourCompteDeTiersIn: true, beneficiaireIn: R.inj("PersonnePhysiqueFemme", R.UNIT, 1), neALEtrangerIn: false, natureDuCompteIn: R.inj("NonIndiquee", R.UNIT, 0), typeDeCompteIn: R.inj("CompteJointEntreEpouxOuPartenairesDePacs", R.UNIT, 2), periodeDeReferenceIn: R.absent, dateDeNaissanceIn: R.absent, dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: false });
+  result__1 = feuillet({ paiementsIn: [], paiementsNonResidentsIn: [], montantsIn: [], pourCompteDeTiersIn: true, beneficiaireIn: R.inj("PersonnePhysiqueFemme", R.UNIT, 1), neALEtrangerIn: false, natureDuCompteIn: R.inj("NonIndiquee", R.UNIT, 0), typeDeCompteIn: R.inj("CompteJointEntreEpouxOuPartenairesDePacs", R.UNIT, 2), periodeDeReferenceIn: R.absent, dateDeNaissanceIn: R.absent, dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: false });
   result1__1 = { zoneAw: result__1.zoneAw, zoneAz: result__1.zoneAz, zoneBa: result__1.zoneBa, zoneBw: result__1.zoneBw, zoneAy: result__1.zoneAy, zoneBj: result__1.zoneBj, zoneBb: result__1.zoneBb, zoneBn: result__1.zoneBn, zoneBp: result__1.zoneBp, zoneBv: result__1.zoneBv, zoneBs: result__1.zoneBs, zoneDq: result__1.zoneDq, zoneBu: result__1.zoneBu, zoneBx: result__1.zoneBx, zoneBz: result__1.zoneBz, zoneAv: result__1.zoneAv, zoneAx: result__1.zoneAx, zoneAt: result__1.zoneAt, zoneAp: result__1.zoneAp, zoneBg: result__1.zoneBg, zoneAm: result__1.zoneAm, zoneAl: result__1.zoneAl, zoneKb: result__1.zoneKb, zoneKc: result__1.zoneKc, zoneKa: result__1.zoneKa, zoneAr: result__1.zoneAr, zoneAs: result__1.zoneAs, zoneKr: result__1.zoneKr, zoneKs: result__1.zoneKs, zoneAn: result__1.zoneAn, zoneAk: result__1.zoneAk, zoneBc: result__1.zoneBc, zoneBq: result__1.zoneBq, zoneBt: result__1.zoneBt, zoneBi: result__1.zoneBi, zoneBh: result__1.zoneBh, zoneBm: result__1.zoneBm, zoneCv: result__1.zoneCv, zoneCx: result__1.zoneCx, zoneJa: result__1.zoneJa, zoneJb: result__1.zoneJb, zoneAj: result__1.zoneAj, zoneAa: result__1.zoneAa, zoneAd: result__1.zoneAd, zoneKf: result__1.zoneKf, zoneAb: result__1.zoneAb, zoneAh: result__1.zoneAh, zoneBr: result__1.zoneBr, zoneAo: result__1.zoneAo, zoneAf: result__1.zoneAf, zoneAq: result__1.zoneAq, zoneAc: result__1.zoneAc, zoneBe: result__1.zoneBe, zoneBf: result__1.zoneBf, zoneBl: result__1.zoneBl, zoneCy: result__1.zoneCy };
-  joint__1 = R.present([result1__1, loc[158]] as const);
+  joint__1 = R.present([result1__1, loc[165]] as const);
   if (joint__1.tag === "Absent") {
-    R.error("NoValue", loc[146]);
+    R.error("NoValue", loc[153]);
   }
   else if (joint__1.tag === "Present") {
     arg = joint__1.value;
     joint = arg[0];
   }
-  result__2 = feuillet({ paiementsIn: [], montantsIn: [{ zone: R.inj("ZoneBN", R.UNIT, 7), montant: BigInt(10000) }, { zone: R.inj("ZoneBP", R.UNIT, 8), montant: BigInt(1280) }], pourCompteDeTiersIn: false, beneficiaireIn: R.inj("PersonneMorale", R.UNIT, 2), neALEtrangerIn: false, natureDuCompteIn: R.inj("NonIndiquee", R.UNIT, 0), typeDeCompteIn: R.inj("NonIndique", R.UNIT, 0), periodeDeReferenceIn: R.present(R.date(2026, 6, 30)), dateDeNaissanceIn: R.absent, dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: true });
+  result__2 = feuillet({ paiementsIn: [], paiementsNonResidentsIn: [], montantsIn: [{ zone: R.inj("ZoneBN", R.UNIT, 7), montant: BigInt(10000) }, { zone: R.inj("ZoneBP", R.UNIT, 8), montant: BigInt(1280) }], pourCompteDeTiersIn: false, beneficiaireIn: R.inj("PersonneMorale", R.UNIT, 2), neALEtrangerIn: false, natureDuCompteIn: R.inj("NonIndiquee", R.UNIT, 0), typeDeCompteIn: R.inj("NonIndique", R.UNIT, 0), periodeDeReferenceIn: R.present(R.date(2026, 6, 30)), dateDeNaissanceIn: R.absent, dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: true });
   result1__2 = { zoneAw: result__2.zoneAw, zoneAz: result__2.zoneAz, zoneBa: result__2.zoneBa, zoneBw: result__2.zoneBw, zoneAy: result__2.zoneAy, zoneBj: result__2.zoneBj, zoneBb: result__2.zoneBb, zoneBn: result__2.zoneBn, zoneBp: result__2.zoneBp, zoneBv: result__2.zoneBv, zoneBs: result__2.zoneBs, zoneDq: result__2.zoneDq, zoneBu: result__2.zoneBu, zoneBx: result__2.zoneBx, zoneBz: result__2.zoneBz, zoneAv: result__2.zoneAv, zoneAx: result__2.zoneAx, zoneAt: result__2.zoneAt, zoneAp: result__2.zoneAp, zoneBg: result__2.zoneBg, zoneAm: result__2.zoneAm, zoneAl: result__2.zoneAl, zoneKb: result__2.zoneKb, zoneKc: result__2.zoneKc, zoneKa: result__2.zoneKa, zoneAr: result__2.zoneAr, zoneAs: result__2.zoneAs, zoneKr: result__2.zoneKr, zoneKs: result__2.zoneKs, zoneAn: result__2.zoneAn, zoneAk: result__2.zoneAk, zoneBc: result__2.zoneBc, zoneBq: result__2.zoneBq, zoneBt: result__2.zoneBt, zoneBi: result__2.zoneBi, zoneBh: result__2.zoneBh, zoneBm: result__2.zoneBm, zoneCv: result__2.zoneCv, zoneCx: result__2.zoneCx, zoneJa: result__2.zoneJa, zoneJb: result__2.zoneJb, zoneAj: result__2.zoneAj, zoneAa: result__2.zoneAa, zoneAd: result__2.zoneAd, zoneKf: result__2.zoneKf, zoneAb: result__2.zoneAb, zoneAh: result__2.zoneAh, zoneBr: result__2.zoneBr, zoneAo: result__2.zoneAo, zoneAf: result__2.zoneAf, zoneAq: result__2.zoneAq, zoneAc: result__2.zoneAc, zoneBe: result__2.zoneBe, zoneBf: result__2.zoneBf, zoneBl: result__2.zoneBl, zoneCy: result__2.zoneCy };
-  societe__1 = R.present([result1__2, loc[164]] as const);
+  societe__1 = R.present([result1__2, loc[171]] as const);
   if (societe__1.tag === "Absent") {
-    R.error("NoValue", loc[147]);
+    R.error("NoValue", loc[154]);
   }
   else if (societe__1.tag === "Present") {
     arg = societe__1.value;
@@ -1583,43 +1681,43 @@ export function testFeuillet(testFeuilletIn: TestFeuilletIn): TestFeuillet {
   }
   if ((!((r.zoneAy === BigInt(110000)) && ((r.zoneAd === BigInt(12800)) && (r.zoneDq === BigInt(100000)))))) {
     r;
-    R.error("AssertionFailed", loc[149]);
+    R.error("AssertionFailed", loc[156]);
   }
   if ((!((r.zoneBw === BigInt(10000)) && ((r.zoneKf === BigInt(1000)) && (r.zoneBx === BigInt(0)))))) {
     r;
-    R.error("AssertionFailed", loc[150]);
+    R.error("AssertionFailed", loc[157]);
   }
   if ((!((r.zoneAn === BigInt(3000000000)) && (r.zoneAw === BigInt(0))))) {
     r;
-    R.error("AssertionFailed", loc[151]);
+    R.error("AssertionFailed", loc[158]);
   }
-  if ((!(R.eq(loc[153], r.zoneAb, R.inj("B", R.UNIT, 0)) && (R.eq(loc[154], r.zoneAo, R.inj("Case2", R.UNIT, 2)) && R.eq(loc[155], r.zoneAf, R.inj("Code99", R.UNIT, 2)))))) {
+  if ((!(R.eq(loc[160], r.zoneAb, R.inj("B", R.UNIT, 0)) && (R.eq(loc[161], r.zoneAo, R.inj("Case2", R.UNIT, 2)) && R.eq(loc[162], r.zoneAf, R.inj("Code99", R.UNIT, 2)))))) {
     r;
-    R.error("AssertionFailed", loc[152]);
-  }
-  if ((!(R.eq(loc[157], r.zoneAc, R.present(R.date(1980, 2, 29))) && (!r.zoneCy)))) {
-    r;
-    R.error("AssertionFailed", loc[156]);
-  }
-  if ((!(R.eq(loc[160], joint.zoneAb, R.inj("T", R.UNIT, 1)) && R.eq(loc[161], joint.zoneAo, R.inj("Case1", R.UNIT, 1))))) {
-    joint;
     R.error("AssertionFailed", loc[159]);
   }
-  if ((!R.eq(loc[163], joint.zoneAf, R.inj("CodeDuDepartement", R.UNIT, 1)))) {
+  if ((!(R.eq(loc[164], r.zoneAc, R.present(R.date(1980, 2, 29))) && (!r.zoneCy)))) {
+    r;
+    R.error("AssertionFailed", loc[163]);
+  }
+  if ((!(R.eq(loc[167], joint.zoneAb, R.inj("T", R.UNIT, 1)) && R.eq(loc[168], joint.zoneAo, R.inj("Case1", R.UNIT, 1))))) {
     joint;
-    R.error("AssertionFailed", loc[162]);
+    R.error("AssertionFailed", loc[166]);
+  }
+  if ((!R.eq(loc[170], joint.zoneAf, R.inj("CodeDuDepartement", R.UNIT, 1)))) {
+    joint;
+    R.error("AssertionFailed", loc[169]);
   }
   if ((!((societe.zoneBn === BigInt(10000)) && (societe.zoneBp === BigInt(1300))))) {
     societe;
-    R.error("AssertionFailed", loc[165]);
+    R.error("AssertionFailed", loc[172]);
   }
-  if ((!(R.eq(loc[167], societe.zoneAo, R.inj("AucunCode", R.UNIT, 0)) && R.eq(loc[168], societe.zoneAf, R.inj("SansObjet", R.UNIT, 0))))) {
+  if ((!(R.eq(loc[174], societe.zoneAo, R.inj("AucunCode", R.UNIT, 0)) && R.eq(loc[175], societe.zoneAf, R.inj("SansObjet", R.UNIT, 0))))) {
     societe;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[173]);
   }
-  if ((!(societe.zoneCy && R.eq(loc[170], societe.zoneAq, R.present(R.date(2026, 6, 30)))))) {
+  if ((!(societe.zoneCy && R.eq(loc[177], societe.zoneAq, R.present(R.date(2026, 6, 30)))))) {
     societe;
-    R.error("AssertionFailed", loc[169]);
+    R.error("AssertionFailed", loc[176]);
   }
   return { r: r, joint: joint, societe: societe };
 }
@@ -1632,9 +1730,9 @@ export function testSasu(testSasuIn: TestSasuIn): TestSasu {
   let arg!: readonly [ZonesDuBeneficiaire, R.SourcePosition];
   result = zonesDuBeneficiaire({ paiementsIn: [{ nature: R.inj("RevenusDistribuesEligibles", R.UNIT, 0), montantBrut: BigInt(10000), prelevement: BigInt(1280), prelevementsSociaux: R.inj("Appliques", R.UNIT, 0) }, { nature: R.inj("ProduitsDePlacementARevenuFixe", R.UNIT, 2), montantBrut: BigInt(100049), prelevement: BigInt(12806), prelevementsSociaux: R.inj("Appliques", R.UNIT, 0) }] });
   result1 = { ay: result.ay, az: result.az, ar: result.ar, ad: result.ad, dq: result.dq, bx: result.bx };
-  r__1 = R.present([result1, loc[172]] as const);
+  r__1 = R.present([result1, loc[179]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[171]);
+    R.error("NoValue", loc[178]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1642,15 +1740,15 @@ export function testSasu(testSasuIn: TestSasuIn): TestSasu {
   }
   if ((!((r.ay === BigInt(10000)) && ((r.az === BigInt(0)) && (r.ar === BigInt(100000)))))) {
     r;
-    R.error("AssertionFailed", loc[173]);
+    R.error("AssertionFailed", loc[180]);
   }
   if ((!(r.ad === BigInt(14100)))) {
     r;
-    R.error("AssertionFailed", loc[174]);
+    R.error("AssertionFailed", loc[181]);
   }
   if ((!((r.dq === BigInt(110000)) && (r.bx === BigInt(0))))) {
     r;
-    R.error("AssertionFailed", loc[175]);
+    R.error("AssertionFailed", loc[182]);
   }
   return { r: r };
 }
@@ -1671,9 +1769,9 @@ export function testDispenseRuyterGros(testDispenseRuyterGrosIn: TestDispenseRuy
   let gros__1!: R.Option<readonly [ZonesDuBeneficiaire, R.SourcePosition]>;
   result = zonesDuBeneficiaire({ paiementsIn: [{ nature: R.inj("RevenusDistribuesNonEligibles", R.UNIT, 1), montantBrut: BigInt(50050), prelevement: BigInt(0), prelevementsSociaux: R.inj("Appliques", R.UNIT, 0) }] });
   result1 = { ay: result.ay, az: result.az, ar: result.ar, ad: result.ad, dq: result.dq, bx: result.bx };
-  dispense__1 = R.present([result1, loc[179]] as const);
+  dispense__1 = R.present([result1, loc[186]] as const);
   if (dispense__1.tag === "Absent") {
-    R.error("NoValue", loc[176]);
+    R.error("NoValue", loc[183]);
   }
   else if (dispense__1.tag === "Present") {
     arg = dispense__1.value;
@@ -1681,9 +1779,9 @@ export function testDispenseRuyterGros(testDispenseRuyterGrosIn: TestDispenseRuy
   }
   result__1 = zonesDuBeneficiaire({ paiementsIn: [{ nature: R.inj("RevenusDistribuesEligibles", R.UNIT, 0), montantBrut: BigInt(200000), prelevement: BigInt(25600), prelevementsSociaux: R.inj("SeulPrelevementDeSolidarite", R.UNIT, 1) }] });
   result1__1 = { ay: result__1.ay, az: result__1.az, ar: result__1.ar, ad: result__1.ad, dq: result__1.dq, bx: result__1.bx };
-  ruyter__1 = R.present([result1__1, loc[180]] as const);
+  ruyter__1 = R.present([result1__1, loc[187]] as const);
   if (ruyter__1.tag === "Absent") {
-    R.error("NoValue", loc[177]);
+    R.error("NoValue", loc[184]);
   }
   else if (ruyter__1.tag === "Present") {
     arg = ruyter__1.value;
@@ -1691,9 +1789,9 @@ export function testDispenseRuyterGros(testDispenseRuyterGrosIn: TestDispenseRuy
   }
   result__2 = zonesDuBeneficiaire({ paiementsIn: [{ nature: R.inj("RevenusDistribuesEligibles", R.UNIT, 0), montantBrut: BigInt(3000000000), prelevement: BigInt(384000000), prelevementsSociaux: R.inj("Appliques", R.UNIT, 0) }] });
   result1__2 = { ay: result__2.ay, az: result__2.az, ar: result__2.ar, ad: result__2.ad, dq: result__2.dq, bx: result__2.bx };
-  gros__1 = R.present([result1__2, loc[181]] as const);
+  gros__1 = R.present([result1__2, loc[188]] as const);
   if (gros__1.tag === "Absent") {
-    R.error("NoValue", loc[178]);
+    R.error("NoValue", loc[185]);
   }
   else if (gros__1.tag === "Present") {
     arg = gros__1.value;
@@ -1701,21 +1799,84 @@ export function testDispenseRuyterGros(testDispenseRuyterGrosIn: TestDispenseRuy
   }
   if ((!((dispense.az === BigInt(50100)) && ((dispense.ad === BigInt(0)) && (dispense.dq === BigInt(50100)))))) {
     dispense;
-    R.error("AssertionFailed", loc[182]);
+    R.error("AssertionFailed", loc[189]);
   }
   if ((!((ruyter.ay === BigInt(200000)) && ((ruyter.dq === BigInt(0)) && (ruyter.bx === BigInt(200000)))))) {
     ruyter;
-    R.error("AssertionFailed", loc[183]);
+    R.error("AssertionFailed", loc[190]);
   }
   if ((!((gros.ay === BigInt(3000000000)) && (gros.ad === BigInt(384000000))))) {
     gros;
-    R.error("AssertionFailed", loc[184]);
+    R.error("AssertionFailed", loc[191]);
   }
   if ((!(gros.dq === BigInt(3000000000)))) {
     gros;
-    R.error("AssertionFailed", loc[185]);
+    R.error("AssertionFailed", loc[192]);
   }
   return { dispense: dispense, ruyter: ruyter, gros: gros };
+}
+
+export function testNonResident(testNonResidentIn: TestNonResidentIn): TestNonResident {
+  let exemple!: ZonesDuNonResident;
+  let result!: ZonesDuNonResident;
+  let result1!: ZonesDuNonResident;
+  let exemple__1!: R.Option<readonly [ZonesDuNonResident, R.SourcePosition]>;
+  let arg!: any;
+  let dispense!: ZonesDuNonResident;
+  let result__1!: ZonesDuNonResident;
+  let result1__1!: ZonesDuNonResident;
+  let dispense__1!: R.Option<readonly [ZonesDuNonResident, R.SourcePosition]>;
+  let feuillet1!: Feuillet;
+  let result__2!: Feuillet;
+  let result1__2!: Feuillet;
+  let feuillet1__1!: R.Option<readonly [Feuillet, R.SourcePosition]>;
+  result = zonesDuNonResident({ paiementsIn: [{ montantBrut: BigInt(10000), retenue: BigInt(1280) }] });
+  result1 = { bn: result.bn, bp: result.bp };
+  exemple__1 = R.present([result1, loc[196]] as const);
+  if (exemple__1.tag === "Absent") {
+    R.error("NoValue", loc[193]);
+  }
+  else if (exemple__1.tag === "Present") {
+    arg = exemple__1.value;
+    exemple = arg[0];
+  }
+  result__1 = zonesDuNonResident({ paiementsIn: [{ montantBrut: BigInt(3000000040), retenue: BigInt(0) }, { montantBrut: BigInt(20), retenue: BigInt(0) }] });
+  result1__1 = { bn: result__1.bn, bp: result__1.bp };
+  dispense__1 = R.present([result1__1, loc[198]] as const);
+  if (dispense__1.tag === "Absent") {
+    R.error("NoValue", loc[194]);
+  }
+  else if (dispense__1.tag === "Present") {
+    arg = dispense__1.value;
+    dispense = arg[0];
+  }
+  result__2 = feuillet({ paiementsIn: [], paiementsNonResidentsIn: [{ montantBrut: BigInt(10000), retenue: BigInt(1280) }], montantsIn: [{ zone: R.inj("ZoneBN", R.UNIT, 7), montant: BigInt(5000) }], pourCompteDeTiersIn: false, beneficiaireIn: R.inj("PersonneMorale", R.UNIT, 2), neALEtrangerIn: false, natureDuCompteIn: R.inj("NonIndiquee", R.UNIT, 0), typeDeCompteIn: R.inj("NonIndique", R.UNIT, 0), periodeDeReferenceIn: R.absent, dateDeNaissanceIn: R.absent, dateDOuvertureDuPlanIn: R.absent, dateDuPremierRetraitIn: R.absent, dateDOuvertureDuPepIn: R.absent, exerciceDecaleIn: false });
+  result1__2 = { zoneAw: result__2.zoneAw, zoneAz: result__2.zoneAz, zoneBa: result__2.zoneBa, zoneBw: result__2.zoneBw, zoneAy: result__2.zoneAy, zoneBj: result__2.zoneBj, zoneBb: result__2.zoneBb, zoneBn: result__2.zoneBn, zoneBp: result__2.zoneBp, zoneBv: result__2.zoneBv, zoneBs: result__2.zoneBs, zoneDq: result__2.zoneDq, zoneBu: result__2.zoneBu, zoneBx: result__2.zoneBx, zoneBz: result__2.zoneBz, zoneAv: result__2.zoneAv, zoneAx: result__2.zoneAx, zoneAt: result__2.zoneAt, zoneAp: result__2.zoneAp, zoneBg: result__2.zoneBg, zoneAm: result__2.zoneAm, zoneAl: result__2.zoneAl, zoneKb: result__2.zoneKb, zoneKc: result__2.zoneKc, zoneKa: result__2.zoneKa, zoneAr: result__2.zoneAr, zoneAs: result__2.zoneAs, zoneKr: result__2.zoneKr, zoneKs: result__2.zoneKs, zoneAn: result__2.zoneAn, zoneAk: result__2.zoneAk, zoneBc: result__2.zoneBc, zoneBq: result__2.zoneBq, zoneBt: result__2.zoneBt, zoneBi: result__2.zoneBi, zoneBh: result__2.zoneBh, zoneBm: result__2.zoneBm, zoneCv: result__2.zoneCv, zoneCx: result__2.zoneCx, zoneJa: result__2.zoneJa, zoneJb: result__2.zoneJb, zoneAj: result__2.zoneAj, zoneAa: result__2.zoneAa, zoneAd: result__2.zoneAd, zoneKf: result__2.zoneKf, zoneAb: result__2.zoneAb, zoneAh: result__2.zoneAh, zoneBr: result__2.zoneBr, zoneAo: result__2.zoneAo, zoneAf: result__2.zoneAf, zoneAq: result__2.zoneAq, zoneAc: result__2.zoneAc, zoneBe: result__2.zoneBe, zoneBf: result__2.zoneBf, zoneBl: result__2.zoneBl, zoneCy: result__2.zoneCy };
+  feuillet1__1 = R.present([result1__2, loc[200]] as const);
+  if (feuillet1__1.tag === "Absent") {
+    R.error("NoValue", loc[195]);
+  }
+  else if (feuillet1__1.tag === "Present") {
+    arg = feuillet1__1.value;
+    feuillet1 = arg[0];
+  }
+  if ((!((exemple.bn === BigInt(10000)) && (exemple.bp === BigInt(1300))))) {
+    exemple;
+    R.error("AssertionFailed", loc[197]);
+  }
+  if ((!((dispense.bn === BigInt(3000000100)) && (dispense.bp === BigInt(0))))) {
+    dispense;
+    R.error("AssertionFailed", loc[199]);
+  }
+  if ((!((feuillet1.zoneBn === BigInt(15000)) && (feuillet1.zoneBp === BigInt(1300))))) {
+    feuillet1;
+    R.error("AssertionFailed", loc[201]);
+  }
+  if ((!((feuillet1.zoneAy === BigInt(0)) && (feuillet1.zoneDq === BigInt(0))))) {
+    feuillet1;
+    R.error("AssertionFailed", loc[202]);
+  }
+  return { exemple: exemple, dispense: dispense, feuillet: feuillet1 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1726,675 +1887,675 @@ export const __tests: Record<string, () => unknown> = {
     testFeuillet1 = testFeuillet({  });
     if ((!(testFeuillet1.r.zoneAw === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[20], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAz === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[21], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[22], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBw === BigInt(10000)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[23], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAy === BigInt(110000)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[24], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBj === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[25], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[26], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBn === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[27], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBp === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[28], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[29], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[30], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneDq === BigInt(100000)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[31], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBu === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[32], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[33], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBz === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[34], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[35], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[36], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAt === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[37], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAp === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[38], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[42], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBg === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[39], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAm === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[40], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAl === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[41], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[45], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneKb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[42], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneKc === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[43], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneKa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[44], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAr === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[45], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[46], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneKr === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[47], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneKs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[48], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAn === BigInt(3000000000)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[49], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAk === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[50], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBc === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[51], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBq === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[52], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[56], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBt === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[53], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[57], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBi === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[54], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[58], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBh === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[55], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[59], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneBm === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[56], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[60], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneCv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[57], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[61], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneCx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[58], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[62], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneJa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[59], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneJb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[60], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAj === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[61], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[62], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneAd === BigInt(12800)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[63], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneKf === BigInt(1000)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[64], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[65], testFeuillet1.r.zoneAb, R.inj("B", R.UNIT, 0)))) {
+    if ((!R.eq(loc[69], testFeuillet1.r.zoneAb, R.inj("B", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[65], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[69], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[66], testFeuillet1.r.zoneAh, R.inj("CompteBancaire", R.UNIT, 1)))) {
+    if ((!R.eq(loc[70], testFeuillet1.r.zoneAh, R.inj("CompteBancaire", R.UNIT, 1)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[66], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[70], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[67], testFeuillet1.r.zoneBr, R.inj("CompteSimple", R.UNIT, 1)))) {
+    if ((!R.eq(loc[71], testFeuillet1.r.zoneBr, R.inj("CompteSimple", R.UNIT, 1)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[67], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[68], testFeuillet1.r.zoneAo, R.inj("Case2", R.UNIT, 2)))) {
+    if ((!R.eq(loc[72], testFeuillet1.r.zoneAo, R.inj("Case2", R.UNIT, 2)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[68], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[69], testFeuillet1.r.zoneAf, R.inj("Code99", R.UNIT, 2)))) {
+    if ((!R.eq(loc[73], testFeuillet1.r.zoneAf, R.inj("Code99", R.UNIT, 2)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[69], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[70], testFeuillet1.r.zoneAq, R.absent))) {
+    if ((!R.eq(loc[74], testFeuillet1.r.zoneAq, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[70], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[71], testFeuillet1.r.zoneAc, R.present(R.date(1980, 2, 29))))) {
+    if ((!R.eq(loc[75], testFeuillet1.r.zoneAc, R.present(R.date(1980, 2, 29))))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[71], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[72], testFeuillet1.r.zoneBe, R.absent))) {
+    if ((!R.eq(loc[76], testFeuillet1.r.zoneBe, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[72], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[73], testFeuillet1.r.zoneBf, R.absent))) {
+    if ((!R.eq(loc[77], testFeuillet1.r.zoneBf, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[73], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[74], testFeuillet1.r.zoneBl, R.absent))) {
+    if ((!R.eq(loc[78], testFeuillet1.r.zoneBl, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[74], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.r.zoneCy === false))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[75], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[79], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAw === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[20], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAz === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[21], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[22], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBw === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[23], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAy === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[24], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBj === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[25], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[26], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBn === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[27], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBp === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[28], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[29], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[30], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneDq === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[31], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBu === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[32], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[33], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBz === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[34], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[35], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[36], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAt === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[37], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAp === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[38], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[42], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBg === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[39], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAm === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[40], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAl === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[41], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[45], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneKb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[42], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneKc === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[43], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneKa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[44], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAr === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[45], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[46], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneKr === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[47], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneKs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[48], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAn === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[49], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAk === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[50], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBc === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[51], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBq === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[52], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[56], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBt === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[53], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[57], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBi === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[54], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[58], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBh === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[55], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[59], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneBm === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[56], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[60], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneCv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[57], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[61], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneCx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[58], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[62], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneJa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[59], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneJb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[60], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAj === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[61], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[62], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneAd === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[63], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneKf === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[64], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[65], testFeuillet1.joint.zoneAb, R.inj("T", R.UNIT, 1)))) {
+    if ((!R.eq(loc[69], testFeuillet1.joint.zoneAb, R.inj("T", R.UNIT, 1)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[65], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[69], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[66], testFeuillet1.joint.zoneAh, R.inj("NonIndiquee", R.UNIT, 0)))) {
+    if ((!R.eq(loc[70], testFeuillet1.joint.zoneAh, R.inj("NonIndiquee", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[66], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[70], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[67], testFeuillet1.joint.zoneBr, R.inj("CompteJointEntreEpouxOuPartenairesDePacs", R.UNIT, 2)))) {
+    if ((!R.eq(loc[71], testFeuillet1.joint.zoneBr, R.inj("CompteJointEntreEpouxOuPartenairesDePacs", R.UNIT, 2)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[67], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[68], testFeuillet1.joint.zoneAo, R.inj("Case1", R.UNIT, 1)))) {
+    if ((!R.eq(loc[72], testFeuillet1.joint.zoneAo, R.inj("Case1", R.UNIT, 1)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[68], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[69], testFeuillet1.joint.zoneAf, R.inj("CodeDuDepartement", R.UNIT, 1)))) {
+    if ((!R.eq(loc[73], testFeuillet1.joint.zoneAf, R.inj("CodeDuDepartement", R.UNIT, 1)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[69], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[70], testFeuillet1.joint.zoneAq, R.absent))) {
+    if ((!R.eq(loc[74], testFeuillet1.joint.zoneAq, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[70], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[71], testFeuillet1.joint.zoneAc, R.absent))) {
+    if ((!R.eq(loc[75], testFeuillet1.joint.zoneAc, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[71], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[72], testFeuillet1.joint.zoneBe, R.absent))) {
+    if ((!R.eq(loc[76], testFeuillet1.joint.zoneBe, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[72], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[73], testFeuillet1.joint.zoneBf, R.absent))) {
+    if ((!R.eq(loc[77], testFeuillet1.joint.zoneBf, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[73], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[74], testFeuillet1.joint.zoneBl, R.absent))) {
+    if ((!R.eq(loc[78], testFeuillet1.joint.zoneBl, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[74], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.joint.zoneCy === false))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[75], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[79], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAw === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[20], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAz === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[21], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[22], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBw === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[23], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAy === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[24], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBj === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[25], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[26], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBn === BigInt(10000)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[27], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBp === BigInt(1300)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[28], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[29], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[30], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneDq === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[31], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBu === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[32], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[33], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBz === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[34], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[35], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[36], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAt === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[37], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAp === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[38], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[42], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBg === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[39], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAm === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[40], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAl === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[41], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[45], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneKb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[42], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneKc === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[43], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneKa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[44], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAr === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[45], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[46], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneKr === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[47], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneKs === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[48], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAn === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[49], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAk === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[50], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBc === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[51], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBq === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[52], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[56], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBt === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[53], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[57], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBi === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[54], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[58], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBh === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[55], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[59], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneBm === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[56], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[60], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneCv === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[57], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[61], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneCx === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[58], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[62], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneJa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[59], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneJb === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[60], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAj === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[61], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAa === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[62], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneAd === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[63], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneKf === BigInt(0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[64], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[65], testFeuillet1.societe.zoneAb, R.inj("B", R.UNIT, 0)))) {
+    if ((!R.eq(loc[69], testFeuillet1.societe.zoneAb, R.inj("B", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[65], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[69], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[66], testFeuillet1.societe.zoneAh, R.inj("NonIndiquee", R.UNIT, 0)))) {
+    if ((!R.eq(loc[70], testFeuillet1.societe.zoneAh, R.inj("NonIndiquee", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[66], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[70], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[67], testFeuillet1.societe.zoneBr, R.inj("NonIndique", R.UNIT, 0)))) {
+    if ((!R.eq(loc[71], testFeuillet1.societe.zoneBr, R.inj("NonIndique", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[67], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[68], testFeuillet1.societe.zoneAo, R.inj("AucunCode", R.UNIT, 0)))) {
+    if ((!R.eq(loc[72], testFeuillet1.societe.zoneAo, R.inj("AucunCode", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[68], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[69], testFeuillet1.societe.zoneAf, R.inj("SansObjet", R.UNIT, 0)))) {
+    if ((!R.eq(loc[73], testFeuillet1.societe.zoneAf, R.inj("SansObjet", R.UNIT, 0)))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[69], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[70], testFeuillet1.societe.zoneAq, R.present(R.date(2026, 6, 30))))) {
+    if ((!R.eq(loc[74], testFeuillet1.societe.zoneAq, R.present(R.date(2026, 6, 30))))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[70], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[71], testFeuillet1.societe.zoneAc, R.absent))) {
+    if ((!R.eq(loc[75], testFeuillet1.societe.zoneAc, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[71], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[72], testFeuillet1.societe.zoneBe, R.absent))) {
+    if ((!R.eq(loc[76], testFeuillet1.societe.zoneBe, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[72], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[73], testFeuillet1.societe.zoneBf, R.absent))) {
+    if ((!R.eq(loc[77], testFeuillet1.societe.zoneBf, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[73], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[74], testFeuillet1.societe.zoneBl, R.absent))) {
+    if ((!R.eq(loc[78], testFeuillet1.societe.zoneBl, R.absent))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[74], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFeuillet1.societe.zoneCy === true))) {
       testFeuillet1;
-      R.error("AssertionFailed", loc[75], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[79], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
     }
     testFeuilletTest = testFeuillet1;
     return testFeuilletTest;
@@ -2508,6 +2669,253 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDispenseRuyterGrosTest = testDispenseRuyterGros1;
     return testDispenseRuyterGrosTest;
+  },
+  "TestNonRésident": () => {
+    let testNonResident1!: TestNonResident;
+    let testNonResidentTest!: TestNonResident;
+    testNonResident1 = testNonResident({  });
+    if ((!(testNonResident1.exemple.bn === BigInt(10000)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bn: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.exemple.bp === BigInt(1300)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[8], "Automatic test for bp: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.dispense.bn === BigInt(3000000100)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bn: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.dispense.bp === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[8], "Automatic test for bp: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAw === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[24], "Automatic test for zone_aw: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAz === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[25], "Automatic test for zone_az: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBa === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[26], "Automatic test for zone_ba: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBw === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[27], "Automatic test for zone_bw: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAy === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[28], "Automatic test for zone_ay: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBj === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[29], "Automatic test for zone_bj: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBb === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[30], "Automatic test for zone_bb: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBn === BigInt(15000)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[31], "Automatic test for zone_bn: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBp === BigInt(1300)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[32], "Automatic test for zone_bp: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBv === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[33], "Automatic test for zone_bv: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBs === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[34], "Automatic test for zone_bs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneDq === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[35], "Automatic test for zone_dq: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBu === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[36], "Automatic test for zone_bu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBx === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[37], "Automatic test for zone_bx: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBz === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[38], "Automatic test for zone_bz: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAv === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[39], "Automatic test for zone_av: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAx === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[40], "Automatic test for zone_ax: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAt === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[41], "Automatic test for zone_at: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAp === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[42], "Automatic test for zone_ap: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBg === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[43], "Automatic test for zone_bg: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAm === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[44], "Automatic test for zone_am: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAl === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[45], "Automatic test for zone_al: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneKb === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[46], "Automatic test for zone_kb: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneKc === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[47], "Automatic test for zone_kc: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneKa === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_ka: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAr === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_ar: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAs === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[50], "Automatic test for zone_as: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneKr === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_kr: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneKs === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_ks: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAn === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[53], "Automatic test for zone_an: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAk === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_ak: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBc === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[55], "Automatic test for zone_bc: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBq === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[56], "Automatic test for zone_bq: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBt === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[57], "Automatic test for zone_bt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBi === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[58], "Automatic test for zone_bi: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBh === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[59], "Automatic test for zone_bh: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneBm === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[60], "Automatic test for zone_bm: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneCv === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[61], "Automatic test for zone_cv: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneCx === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[62], "Automatic test for zone_cx: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneJa === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[63], "Automatic test for zone_ja: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneJb === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[64], "Automatic test for zone_jb: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAj === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[65], "Automatic test for zone_aj: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAa === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[66], "Automatic test for zone_aa: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneAd === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[67], "Automatic test for zone_ad: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneKf === BigInt(0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[68], "Automatic test for zone_kf: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[69], testNonResident1.feuillet.zoneAb, R.inj("B", R.UNIT, 0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[69], "Automatic test for zone_ab: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[70], testNonResident1.feuillet.zoneAh, R.inj("NonIndiquee", R.UNIT, 0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[70], "Automatic test for zone_ah: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[71], testNonResident1.feuillet.zoneBr, R.inj("NonIndique", R.UNIT, 0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[71], "Automatic test for zone_br: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[72], testNonResident1.feuillet.zoneAo, R.inj("AucunCode", R.UNIT, 0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[72], "Automatic test for zone_ao: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[73], testNonResident1.feuillet.zoneAf, R.inj("SansObjet", R.UNIT, 0)))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[73], "Automatic test for zone_af: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[74], testNonResident1.feuillet.zoneAq, R.absent))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[74], "Automatic test for zone_aq: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[75], testNonResident1.feuillet.zoneAc, R.absent))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[75], "Automatic test for zone_ac: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[76], testNonResident1.feuillet.zoneBe, R.absent))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[76], "Automatic test for zone_be: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[77], testNonResident1.feuillet.zoneBf, R.absent))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[77], "Automatic test for zone_bf: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[78], testNonResident1.feuillet.zoneBl, R.absent))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[78], "Automatic test for zone_bl: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNonResident1.feuillet.zoneCy === false))) {
+      testNonResident1;
+      R.error("AssertionFailed", loc[79], "Automatic test for zone_cy: inconsistency between interpreter and runtime detected");
+    }
+    testNonResidentTest = testNonResident1;
+    return testNonResidentTest;
   },
 }
 

@@ -1,0 +1,140 @@
+> Module Cibs_l180_1
+
+## Code des impositions sur les biens et services, article L180-1
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VIII : CONTRÔLE, RECOUVREMENT ET CONTENTIEUX_
+
+**Règles de contrôle, d'établissement d'office, de recouvrement, de
+sanctions et de contentieux des impositions du code.** Le champ
+RèglesApplicables dit de quelle catégorie d'impositions une imposition régie
+par le code des impositions sur les biens et services suit les dispositions
+du livre II du code général des impôts et du livre des procédures fiscales,
+en plus de celles qui lui sont propres : les taxes sur le chiffre d'affaires
+jusqu'au 31 décembre 2026, les taxes sur les biens et services à compter du
+1er janvier 2027. Ainsi les taxes sur l'affectation des véhicules à des fins
+économiques relèvent de la taxation d'office (livre des procédures fiscales,
+article L. 66, 3°) et du délai de reprise (article L. 176) de ces taxes.
+Lecture retenue : aucune disposition propre ne les en écarte, ce que
+l'appelant dit quand il le sait. Rédactions en vigueur depuis le 1er
+janvier 2022 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1801_2022_01_01
+  -- Cibsl1801_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Catégorie:
+  -- AucuneCatégorie
+  -- TaxesSurLeChiffreDAffaires
+  -- TaxesSurLesBiensEtServices
+
+déclaration champ d'application RèglesApplicables:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Catégorie d'impositions dont les dispositions s'appliquent aussi.
+  résultat catégorie contenu Catégorie
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl1801_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl1801_2027_01_01
+```
+
+### Version du 2022-01-01 au 2027-01-01 | LEGIARTI000044604039
+
+Les règles relatives aux pouvoirs des personnes chargées du contrôle, aux
+procédures de contrôle, aux procédures d'établissement de l'impôt en cas de
+méconnaissance par le redevable de ses obligations, au recouvrement autre que
+le paiement spontané par le redevable, aux sanctions et au contentieux sont
+déterminées par les dispositions du livre II du code général des impôts et du
+livre des procédures fiscales qui sont propres à l'imposition concernée et par
+celles qui sont applicables aux taxes sur le chiffre d'affaires.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053150405
+
+Les règles relatives au contrôle, y compris les obligations facilitant le
+contrôle auxquelles sont tenues les redevables et autres personnes soumises
+aux obligations fiscales, aux procédures d'établissement de l'impôt en cas de
+méconnaissance par le redevable de ses obligations, au recouvrement autre que
+le paiement spontané par le redevable, aux sanctions et au contentieux de
+l'impôt, y compris les réclamations, sont déterminées par les dispositions du
+livre II du code général des impôts et du livre des procédures fiscales qui
+sont propres à l'imposition concernée et par celles qui sont applicables aux
+taxes sur les biens et services.
+
+### Règles
+
+```catala
+champ d'application RèglesApplicables:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Jusqu'en 2026 : « et par celles qui sont applicables aux taxes sur le
+  # chiffre d'affaires » ; à compter de 2027 : « et par celles qui sont
+  # applicables aux taxes sur les biens et services ».
+  définition catégorie égal à
+    selon texte sous forme
+    -- AucunTexte: AucuneCatégorie
+    -- Cibsl1801_2022_01_01: TaxesSurLeChiffreDAffaires
+    -- Cibsl1801_2027_01_01: TaxesSurLesBiensEtServices
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRègles:
+  résultat r_2021 contenu RèglesApplicables
+  résultat r_2022 contenu RèglesApplicables
+  résultat r_2026 contenu RèglesApplicables
+  résultat r_2027 contenu RèglesApplicables
+
+champ d'application TestRègles:
+  définition r_2021 égal à résultat de RèglesApplicables avec {
+    -- date_appréciation: |2021-12-31| }
+  assertion non r_2021.applicable et r_2021.catégorie = AucuneCatégorie
+  définition r_2022 égal à résultat de RèglesApplicables avec {
+    -- date_appréciation: |2022-01-01| }
+  assertion r_2022.catégorie = TaxesSurLeChiffreDAffaires
+  définition r_2026 égal à résultat de RèglesApplicables avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion r_2026.catégorie = TaxesSurLeChiffreDAffaires
+  définition r_2027 égal à résultat de RèglesApplicables avec {
+    -- date_appréciation: |2027-01-01| }
+  assertion r_2027.applicable et r_2027.catégorie = TaxesSurLesBiensEtServices
+```

@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../README.md) › [Partie législative](../../README.md) › [Première partie : Partie législative](../README.md)
 
-410 articles, 17 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+410 articles, 18 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -16,4 +16,4 @@
 - [Chapitre II : Le droit de communication](chapitre_2/README.md): 59 articles
 - [Chapitre II bis : Obligation et délais de conservation des documents](chapitre_2_bis/README.md): 5 articles, 3 in Catala
 - [Chapitre III : Le secret professionnel en matière fiscale](chapitre_3/README.md): 144 articles
-- [Chapitre IV : Les délais de prescription](chapitre_4/README.md): 38 articles, 5 in Catala
+- [Chapitre IV : Les délais de prescription](chapitre_4/README.md): 38 articles, 6 in Catala

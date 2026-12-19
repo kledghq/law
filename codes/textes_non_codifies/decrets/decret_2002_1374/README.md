@@ -1,0 +1,9 @@
+# Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1](article_1.md)
+- [Article 2](article_2.md)
+- [Article 3](article_3.md)

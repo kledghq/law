@@ -12,21 +12,21 @@ overstates what the profile needs.
 
 | Profile | Status | accounting | company-law | corporate-tax | fec | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SASU at IS, simple | target | 🟡 197/200 | ✅ 92/92 | ✅ 137/137 | ✅ 67/67 | 🟡 104/105 | ✅ 48/48 | ✅ 40/40 | ✅ 70/70 | ✅ 201/201 |
-| SASU at IS | next | 🟡 197/200 | ✅ 95/95 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 101/112 | 🔴 216/217 |
-| SAS at IS | next | 🟡 197/200 | ✅ 95/95 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 101/112 | 🔴 216/217 |
-| SARL at IS | next | 🟡 197/200 | 🟡 92/95 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 115/126 | 🔴 216/217 |
-| EURL at IS (option, or a legal-person associé) | next | 🟡 197/200 | ✅ 79/79 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 115/126 | 🔴 216/217 |
-| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | 🟡 195/198 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🔴 89/93 | ✅ 48/48 | 🟡 35/36 | 🟡 112/123 | 🔴 211/212 |
-| SA at IS | later | 🟡 197/200 | 🟡 88/89 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 101/112 | 🔴 216/217 |
-| SELARL at IS | later | 🟡 197/200 | 🟡 92/95 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 115/126 | 🔴 216/217 |
-| SELAS at IS | later | 🟡 197/200 | ✅ 95/95 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 101/112 | 🔴 216/217 |
-| SCI at IR | later | 🟡 195/198 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | ✅ 48/48 | 🟡 35/36 | 🟡 112/123 | 🔴 211/212 |
-| SCI at IS (option) | later | 🟡 197/200 | 🟡 50/51 | 🟡 160/162 | ✅ 67/67 | 🔴 105/110 | 🟡 64/67 | 🟡 64/68 | 🟡 115/126 | 🔴 216/217 |
-| SNC at IR | later | 🟡 195/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | ✅ 48/48 | 🟡 35/36 | 🟡 112/123 | 🔴 211/212 |
-| SCS at IR | later | 🟡 195/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | ✅ 48/48 | 🟡 35/36 | 🟡 112/123 | 🔴 211/212 |
-| SCA at IS | later | 🟡 197/200 | 🟡 88/89 | 🟡 160/162 | ✅ 67/67 | 🔴 109/114 | 🟡 64/67 | 🟡 64/68 | 🟡 115/126 | 🔴 216/217 |
-| Individual entrepreneur at IR | later | 🟡 195/198 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | ✅ 49/49 | 🟡 35/36 | 🟡 112/123 | 🔴 211/212 |
+| SASU at IS, simple | target | 🟡 197/200 | ✅ 92/92 | 🟡 137/138 | ✅ 67/67 | 🟡 104/105 | 🟡 48/49 | 🟡 41/44 | ✅ 70/70 | ✅ 201/201 |
+| SASU at IS | next | 🟡 197/200 | ✅ 95/95 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 101/112 | 🟡 216/217 |
+| SAS at IS | next | 🟡 197/200 | ✅ 95/95 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 101/112 | 🟡 216/217 |
+| SARL at IS | next | 🟡 197/200 | 🟡 92/95 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 115/126 | 🟡 216/217 |
+| EURL at IS (option, or a legal-person associé) | next | 🟡 197/200 | ✅ 79/79 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 115/126 | 🟡 216/217 |
+| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | 🟡 195/198 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🔴 89/93 | 🟡 48/49 | 🟡 35/36 | 🟡 112/123 | 🟡 211/212 |
+| SA at IS | later | 🟡 197/200 | 🟡 88/89 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 101/112 | 🟡 216/217 |
+| SELARL at IS | later | 🟡 197/200 | 🟡 92/95 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 115/126 | 🟡 216/217 |
+| SELAS at IS | later | 🟡 197/200 | ✅ 95/95 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 101/112 | 🟡 216/217 |
+| SCI at IR | later | 🟡 195/198 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | 🟡 48/49 | 🟡 35/36 | 🟡 112/123 | 🟡 211/212 |
+| SCI at IS (option) | later | 🟡 197/200 | 🟡 50/51 | 🟡 160/163 | ✅ 67/67 | 🔴 105/111 | 🟡 64/68 | 🟡 65/72 | 🟡 115/126 | 🟡 216/217 |
+| SNC at IR | later | 🟡 195/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | 🟡 48/49 | 🟡 35/36 | 🟡 112/123 | 🟡 211/212 |
+| SCS at IR | later | 🟡 195/198 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | 🟡 48/49 | 🟡 35/36 | 🟡 112/123 | 🟡 211/212 |
+| SCA at IS | later | 🟡 197/200 | 🟡 88/89 | 🟡 160/163 | ✅ 67/67 | 🔴 109/115 | 🟡 64/68 | 🟡 65/72 | 🟡 115/126 | 🟡 216/217 |
+| Individual entrepreneur at IR | later | 🟡 195/198 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🔴 85/89 | 🟡 49/50 | 🟡 35/36 | 🟡 112/123 | 🟡 211/212 |
 
 ## Obligations by profile
 
@@ -3403,140 +3403,148 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SASU at IS, simple
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
+- corporate-tax: api-unused: IS-179
 - forms: partial: FRM-114
+- local-taxes: api-unused: LOC-075
+- other: partial: OTH-072; api-unused: OTH-070, OTH-071
 
 ### SASU at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SAS at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SARL at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### EURL at IS (option, or a legal-person associé)
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### EURL at IR (sole natural-person associé, CGI 8, 4°)
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - forms: partial: FRM-009, FRM-048, FRM-114; missing: FRM-006
+- local-taxes: api-unused: LOC-075
 - other: api-unused: OTH-065
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SA at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SELARL at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SELAS at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SCI at IR
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - company-law: partial: CO-058
 - forms: partial: FRM-009, FRM-048, FRM-114; missing: FRM-006
+- local-taxes: api-unused: LOC-075
 - other: api-unused: OTH-065
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SCI at IS (option)
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SNC at IR
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - forms: partial: FRM-009, FRM-048, FRM-114; missing: FRM-006
+- local-taxes: api-unused: LOC-075
 - other: api-unused: OTH-065
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SCS at IR
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - forms: partial: FRM-009, FRM-048, FRM-114; missing: FRM-006
+- local-taxes: api-unused: LOC-075
 - other: api-unused: OTH-065
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### SCA at IS
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008, IS-162
-- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007; missing: FRM-006
-- local-taxes: api-unused: LOC-072, LOC-073, LOC-074
-- other: api-unused: OTH-065, OTH-067, OTH-068, OTH-069
+- corporate-tax: partial: IS-008, IS-162; api-unused: IS-179
+- forms: partial: FRM-009, FRM-048, FRM-114; api-unused: FRM-007, FRM-122; missing: FRM-006
+- local-taxes: api-unused: LOC-072, LOC-073, LOC-074, LOC-075
+- other: partial: OTH-072; api-unused: OTH-065, OTH-067, OTH-068, OTH-069, OTH-070, OTH-071
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186
 
 ### Individual entrepreneur at IR
 
 - accounting: api-unused: ACC-200, ACC-201, ACC-202
 - forms: partial: FRM-009, FRM-048, FRM-114; missing: FRM-006
+- local-taxes: api-unused: LOC-075
 - other: api-unused: OTH-065
 - payroll: api-unused: PAY-116, PAY-117, PAY-118, PAY-119, PAY-120, PAY-121, PAY-122, PAY-123, PAY-124, PAY-125, PAY-126
-- vat: missing: VAT-186
+- vat: api-unused: VAT-186

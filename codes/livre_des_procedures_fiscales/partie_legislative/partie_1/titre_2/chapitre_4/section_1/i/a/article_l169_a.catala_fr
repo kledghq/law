@@ -1,0 +1,247 @@
+> Module Lpf_l169_a
+
+> Usage de Lpf_l169
+
+## Livre des procédures fiscales, article L169 A
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre IV : Les délais de prescription ; Section I : Impôts directs et taxes assimilées ; I : Impôts directs d'État ; A : Dispositions générales_
+
+**Délai de reprise des prélèvements, de la taxe sur les salaires et de la
+retenue à la source de l'article 119 bis.** Le champ DroitDeReprise donne le
+dernier jour où l'administration peut exercer son droit de reprise sur une
+imposition que l'article rattache à l'article L. 169 : les prélèvements des
+articles 117 quater et 125 A du code général des impôts (2°), la taxe sur
+les salaires (6°) et les prélèvements et taxes qui tiennent lieu de l'impôt
+sur le revenu ou de l'impôt sur les sociétés (7°) prennent le délai du
+premier alinéa de l'article L. 169, la fin de la troisième année qui suit
+celle au titre de laquelle l'imposition est due ; la retenue à la source de
+l'article 119 bis prend aussi celui des deuxième (activité occulte : dixième
+année) et, depuis le 16 février 2025, troisième alinéas (fausse
+domiciliation à l'étranger d'une personne physique, sans objet pour une
+société). Le module Lpf_l169 donne ces délais.
+
+Lectures retenues : pour une retenue ou un prélèvement, l'année au titre de
+laquelle l'imposition est due est celle où les sommes devaient être versées
+au Trésor ; l'activité occulte n'allonge pas le délai des 2°, 6° et 7°,
+auxquels seul le premier alinéa est rendu applicable. Qu'un prélèvement
+tienne lieu de l'impôt sur le revenu ou de l'impôt sur les sociétés (7°) est
+donné en entrée. Le 8° (cotisation minimale de taxe professionnelle,
+supprimée en 2010) n'est pas écrit. Rédactions en vigueur depuis le 1er
+janvier 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl169a_2018_01_01
+  -- Lpfl169a_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Imposition:
+  # 2° : prélèvements des articles 117 quater et 125 A du code général des
+  # impôts.
+  -- Prélèvements117QuaterEt125A
+  # 6° : taxe sur les salaires.
+  -- TaxeSurLesSalaires
+  # 7° : prélèvements et taxes qui tiennent lieu de l'impôt sur le revenu ou
+  # de l'impôt sur les sociétés.
+  -- PrélèvementTenantLieu
+  # Dernier alinéa : retenue à la source de l'article 119 bis.
+  -- RetenueÀLaSource119Bis
+
+déclaration champ d'application DroitDeReprise:
+  entrée date_appréciation contenu date
+  entrée imposition contenu Imposition
+  # Année au titre de laquelle l'imposition est due.
+  entrée année_imposition contenu entier
+  # Activité occulte au sens du deuxième alinéa de l'article L. 169.
+  entrée activité_occulte contenu booléen
+  interne texte contenu Texte
+  interne reprise contenu Lpf_l169.DroitDeReprise
+  résultat concerné contenu booléen
+  résultat années contenu entier
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Lpfl169a_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Lpfl169a_2025_02_16
+```
+
+### Version du 2018-01-01 au 2025-02-16 | LEGIARTI000036432384
+
+Le délai de reprise prévu au premier alinéa de l'article L. 169 s'applique
+également :
+
+1° (abrogé)
+
+2° Aux prélèvements prévus aux articles 117 quater et 125 A du code général
+des impôts ;
+
+3° (abrogé).
+
+4° (abrogé).
+
+5° (Disposition devenue sans objet : loi n° 88-1149 du 23 décembre 1988, art.
+23) ;
+
+6° A la taxe sur les salaires ;
+
+7° A tous prélèvements et taxes qui tiennent lieu de l'impôt sur le revenu ou
+de l'impôt sur les sociétés ;
+
+8° A la cotisation minimale de taxe professionnelle prévue au II de l'article
+1647 E du code général des impôts dans sa rédaction en vigueur au 31 décembre
+2009.
+
+Les délais de reprise prévus aux deux premiers alinéas de l'article L. 169 du
+présent livre s'appliquent également à la retenue à la source prévue à
+l'article 119 bis du code général des impôts.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051215935
+
+Le délai de reprise prévu au premier alinéa de l'article L. 169 s'applique
+également :
+
+1° (abrogé)
+
+2° Aux prélèvements prévus aux articles 117 quater et 125 A du code général
+des impôts ;
+
+3° (abrogé).
+
+4° (abrogé).
+
+5° (Disposition devenue sans objet : loi n° 88-1149 du 23 décembre 1988, art.
+23) ;
+
+6° A la taxe sur les salaires ;
+
+7° A tous prélèvements et taxes qui tiennent lieu de l'impôt sur le revenu ou
+de l'impôt sur les sociétés ;
+
+8° A la cotisation minimale de taxe professionnelle prévue au II de l'article
+1647 E du code général des impôts dans sa rédaction en vigueur au 31 décembre
+2009.
+
+Les délais de reprise prévus aux trois premiers alinéas de l'article L. 169 du
+présent livre s'appliquent également à la retenue à la source prévue à
+l'article 119 bis du code général des impôts.
+
+### Règles
+
+```catala
+champ d'application DroitDeReprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à non (texte sous forme AucunTexte)
+
+  # « Le délai de reprise prévu au premier alinéa de l'article L. 169
+  # s'applique également » aux 2°, 6° et 7° ; « Les délais de reprise prévus
+  # aux deux premiers alinéas [trois premiers alinéas depuis le 16 février
+  # 2025] de l'article L. 169 [...] s'appliquent également à la retenue à la
+  # source prévue à l'article 119 bis ».
+  définition reprise égal à
+    résultat de Lpf_l169.DroitDeReprise avec {
+      -- date_appréciation: date_appréciation
+      -- année_imposition: année_imposition
+      -- activité_occulte:
+        activité_occulte et imposition = RetenueÀLaSource119Bis }
+
+  définition années égal à si concerné alors reprise.années sinon 0
+
+  définition dernier_jour égal à reprise.dernier_jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestReprise:
+  résultat pfnl contenu DroitDeReprise
+  résultat salaires contenu DroitDeReprise
+  résultat salaires_occulte contenu DroitDeReprise
+  résultat retenue contenu DroitDeReprise
+  résultat retenue_occulte contenu DroitDeReprise
+  résultat tenant_lieu contenu DroitDeReprise
+  résultat r_2017 contenu DroitDeReprise
+
+champ d'application TestReprise:
+  # Prélèvement de l'article 117 quater dû en 2025 : fin 2028.
+  définition pfnl égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: Prélèvements117QuaterEt125A
+    -- année_imposition: 2025 -- activité_occulte: faux }
+  assertion pfnl.concerné et pfnl.dernier_jour = |2028-12-31|
+  définition salaires égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2025-02-15| -- imposition: TaxeSurLesSalaires
+    -- année_imposition: 2022 -- activité_occulte: faux }
+  assertion salaires.dernier_jour = |2025-12-31|
+  # Seul le premier alinéa de l'article L. 169 vaut pour le 6°.
+  définition salaires_occulte égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2025-02-16| -- imposition: TaxeSurLesSalaires
+    -- année_imposition: 2022 -- activité_occulte: vrai }
+  assertion salaires_occulte.années = 3
+  définition retenue égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2018-01-01| -- imposition: RetenueÀLaSource119Bis
+    -- année_imposition: 2017 -- activité_occulte: faux }
+  assertion retenue.dernier_jour = |2020-12-31|
+  # La retenue de l'article 119 bis prend le délai du deuxième alinéa.
+  définition retenue_occulte égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: RetenueÀLaSource119Bis
+    -- année_imposition: 2024 -- activité_occulte: vrai }
+  assertion retenue_occulte.années = 10
+  assertion retenue_occulte.dernier_jour = |2034-12-31|
+  définition tenant_lieu égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: PrélèvementTenantLieu
+    -- année_imposition: 2026 -- activité_occulte: faux }
+  assertion tenant_lieu.dernier_jour = |2029-12-31|
+  définition r_2017 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2017-12-31| -- imposition: TaxeSurLesSalaires
+    -- année_imposition: 2016 -- activité_occulte: faux }
+  assertion non r_2017.concerné et r_2017.années = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-15| }).texte
+  assertion veille_0 sous forme Lpfl169a_2018_01_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte
+  assertion jour_0 sous forme Lpfl169a_2025_02_16
+```

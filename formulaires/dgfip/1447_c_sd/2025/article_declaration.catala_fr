@@ -18,6 +18,17 @@ que le formulaire et sa notice font calculer ou vérifier :
   semaines, qui ouvre la correction de base de l'article 1478, V du CGI ;
 - AmendeOmissions : l'amende de 15 € par omission ou inexactitude, entre
   60 € et 10 000 € (CGI, art. 1729 B, 2).
+- SalariésDeLAnnée : le nombre de salariés employés au cours de l'année
+  civile 2025 des cadres B1 (renvoi 2) et B2 (renvoi 6) : les salariés
+  employés toute l'année à temps plein comptent chacun pour un, les autres
+  (temps partiel, saisonniers, embauchés ou débauchés en cours d'année,
+  intermittents) pour le nombre total de mois, journées ou heures qu'ils ont
+  effectués divisé par la durée moyenne annuelle de travail dans
+  l'entreprise. Lectures retenues : le renvoi 2 du cadre B1 retient les
+  travailleurs à temps incomplet « en proportion de leur temps de travail »
+  sans dire comment, il est lu comme le renvoi 6 ; le nombre n'est pas
+  arrondi (la case a une partie décimale) ; sans durée moyenne positive, les
+  autres salariés ne comptent pas.
 
 Les surfaces, les biens passibles de taxe foncière et les demandes
 d'exonération sont laissés au déclarant.
@@ -71,6 +82,17 @@ déclaration champ d'application ActivitéSaisonnière:
 déclaration champ d'application AmendeOmissions:
   entrée omissions_ou_inexactitudes contenu entier
   résultat amende contenu argent
+
+déclaration champ d'application SalariésDeLAnnée:
+  # Salariés employés à temps plein pendant toute l'année civile.
+  entrée salariés_à_temps_plein_toute_l_année contenu entier
+  # Mois, journées ou heures de travail effectués dans l'année par les
+  # autres salariés (temps partiel, saisonniers, embauchés ou débauchés en
+  # cours d'année, intermittents).
+  entrée travail_des_autres_salariés contenu décimal
+  # Durée moyenne annuelle de travail dans l'entreprise, dans la même unité.
+  entrée durée_moyenne_annuelle_de_travail contenu décimal
+  résultat salariés contenu décimal
 ```
 
 ### Formulaire
@@ -1312,6 +1334,20 @@ champ d'application AmendeOmissions:
     sinon (si 15 € * décimal de omissions_ou_inexactitudes < 60 € alors 60 €
            sinon (si 15 € * décimal de omissions_ou_inexactitudes > 10 000 € alors 10 000 €
                   sinon 15 € * décimal de omissions_ou_inexactitudes))
+
+champ d'application SalariésDeLAnnée:
+  # Renvoi 6 : « Le nombre de salariés à retenir est le nombre total de
+  # salariés de l'établissement [...] employés au cours de l'année civile » ;
+  # « Les salariés à temps partiel ou saisonniers, les salariés embauchés ou
+  # débauchés au cours de l'année civile [...], les salariés employés de
+  # manière intermittente sont retenus à concurrence de leur durée de travail
+  # effective durant cette période. Leur nombre est déterminé en divisant le
+  # nombre total de mois, journées ou heures de travail effectués par ce
+  # personnel par la durée moyenne annuelle de travail dans l'entreprise. »
+  définition salariés égal à
+    décimal de salariés_à_temps_plein_toute_l_année
+    + (si durée_moyenne_annuelle_de_travail <= 0,0 alors 0,0
+       sinon travail_des_autres_salariés / durée_moyenne_annuelle_de_travail)
 ```
 
 ### Cases de la déclaration
@@ -1719,4 +1755,31 @@ champ d'application TestCasesDeLaDéclaration:
   assertion non incohérent.cadre_b2_dû
   assertion non incohérent.biens_cohérents
   assertion non incohérent.exonération_valide
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSalariés:
+  résultat r contenu SalariésDeLAnnée
+  résultat sans_durée contenu SalariésDeLAnnée
+  résultat aucun contenu SalariésDeLAnnée
+
+champ d'application TestSalariés:
+  # Deux salariés toute l'année ; un mi-temps toute l'année (803,5 heures)
+  # et un embauché en octobre (401,75 heures), pour 1 607 heures par an.
+  définition r égal à résultat de SalariésDeLAnnée avec {
+    -- salariés_à_temps_plein_toute_l_année: 2
+    -- travail_des_autres_salariés: 1205,25
+    -- durée_moyenne_annuelle_de_travail: 1607,0 }
+  assertion r.salariés = 2,75
+  définition sans_durée égal à résultat de SalariésDeLAnnée avec {
+    -- salariés_à_temps_plein_toute_l_année: 1
+    -- travail_des_autres_salariés: 6,0
+    -- durée_moyenne_annuelle_de_travail: 0,0 }
+  assertion sans_durée.salariés = 1,0
+  définition aucun égal à résultat de SalariésDeLAnnée avec {
+    -- salariés_à_temps_plein_toute_l_année: 0
+    -- travail_des_autres_salariés: 0,0
+    -- durée_moyenne_annuelle_de_travail: 12,0 }
+  assertion aucun.salariés = 0,0
 ```

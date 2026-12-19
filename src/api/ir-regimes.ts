@@ -829,10 +829,12 @@ export interface UndeclaredSumsFineInput {
   madeGoodWithinYear: boolean
   /** Regularisation of the second paragraph of I, 1 accepted. */
   regularisationAccepted?: boolean
+  /** The omission is distributed income wrongly declared as not eligible to the 40 % allowance (I, 2: fine capped at 750 € per return). Default false. */
+  wronglyDeclaredIneligible?: boolean
 }
 
-/** Fine for sums not declared under CGI art. 240 (and 242 ter, 242 ter B): 50 %, waived for a first breach made good within the year. */
-export function undeclaredSumsFine(input: UndeclaredSumsFineInput): Dated<{ rateBp: number; waived: boolean; fineCents: number }> {
+/** Fine for sums not declared under CGI art. 240 (and 242 ter, 242 ter B; the DAS2 and the IFU): 50 %, waived for a first breach made good within the year; capped at 750 € per return when distributed income was wrongly declared as not eligible to the 40 % allowance (I, 2). */
+export function undeclaredSumsFine(input: UndeclaredSumsFineInput): Dated<{ rateBp: number; waived: boolean; fineCents: number; capCents: number | null }> {
   const asOf = day(input.asOf)
   const { texte } = Fine.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
@@ -843,7 +845,28 @@ export function undeclaredSumsFine(input: UndeclaredSumsFineInput): Dated<{ rate
     omissionRepareeDansLAnneeIn: input.madeGoodWithinYear,
     regularisationAdmiseIn: input.regularisationAccepted ?? false,
   })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])], rateBp: basisPoints(r.taux), waived: r.amendeEcartee, fineCents: cents(r.amende) }
+  const sources = [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])]
+  if (!input.wronglyDeclaredIneligible) return { applicable: true, asOf: input.asOf, version: texte.tag, sources, rateBp: basisPoints(r.taux), waived: r.amendeEcartee, fineCents: cents(r.amende), capCents: null }
+  const c = Fine.plafondAbattement({ dateAppreciationIn: asOf, amendeDu1In: r.amende, declaresATortNonEligiblesIn: true })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [...sources, art('CGI, art. 1736, I, 2', FINE_IDS[texte.tag])], rateBp: basisPoints(r.taux), waived: r.amendeEcartee, fineCents: cents(c.amende), capCents: cents(c.plafond) }
+}
+
+/** Annual fine of an organisation whose documents wrongly lead to not treating as interest the income of transfers, buybacks or redemptions of its units or shares (CGI art. 1736, I, 3: 25 000 €). */
+export function interestQualificationFine(input: { asOf: string; erroneousInformation: boolean }): Dated<{ fineCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fine.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fine.amendeQualificationDesInterets({ dateAppreciationIn: asOf, informationsErroneesIn: input.erroneousInformation })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 3', FINE_IDS[texte.tag])], fineCents: cents(r.amende) }
+}
+
+/** Fine for sums of CGI art. 242 ter B not individualised and for an insufficient return (CGI art. 1736, I, 4): 150 € per item omitted or wrong, 500 € at most per return; none for breaches made on the information supplied to the paying institution. */
+export function individualisationFine(input: { asOf: string; items: number; onInformationSupplied?: boolean }): Dated<{ perItemCents: number; capCents: number; fineCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fine.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fine.amendeIndividualisation({ dateAppreciationIn: asOf, informationsOmisesOuErroneesIn: whole(input.items, 'items'), surLaBaseDesInformationsFourniesIn: input.onInformationSupplied ?? false })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 4', FINE_IDS[texte.tag])], perItemCents: cents(r.montantParInformation), capCents: cents(r.plafond), fineCents: cents(r.amende) }
 }
 
 /** Rate of the fine for sums not declared under CGI art. 240 (art. 1736, I, 1: 50 %). Applying it is undeclaredSumsFine. */

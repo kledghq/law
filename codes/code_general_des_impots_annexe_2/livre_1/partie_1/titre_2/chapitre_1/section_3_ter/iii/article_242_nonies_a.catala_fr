@@ -54,6 +54,23 @@ cette date d'effet n'est pas calculée ici (article 3 du décret, champ
 DatesDApplication). Le libellé de la mention du 11° bis est celui que cite
 l'article.
 
+**Référence de l'exonération (12°) d'une opération à zéro.** Le champ
+RéférenceDeLExonération dit, pour une livraison intracommunautaire
+exonérée, une exportation exonérée ou une prestation de services située
+hors de France, si la facture doit porter la référence d'une exonération
+et laquelle : la disposition du code général des impôts (I de l'article 262
+ter, I de l'article 262) jusqu'au 31 décembre 2026, et l'article de la
+directive 2006/112/CE qui y correspond (articles 138 et 146), que le 12°
+admet aussi. Lectures retenues : à compter du 1er janvier 2027 ces
+articles du code général des impôts sont abrogés et les exonérations sont
+celles des 1° et 2° de l'article L. 213-12 du code des impositions sur les
+biens et services, dont la référence est une « autre mention indiquant que
+l'opération bénéficie d'une mesure d'exonération » ; une prestation de
+services située hors de France n'est pas exonérée mais hors du champ de la
+taxe française : le 12° ne la vise pas (la mention « Autoliquidation » du
+13° vaut quand le preneur est redevable). La rédaction du 12° est la même
+depuis 2013 ; le champ ne répond qu'à compter du 26 avril 2013.
+
 **Mention « Autoliquidation » (13°).** Le champ MentionAutoliquidation dit
 si la facture porte la mention « Autoliquidation » : l'acquéreur ou le
 preneur est redevable de la taxe (fait donné en entrée, article 283 du code
@@ -176,6 +193,39 @@ déclaration champ d'application MentionsAjoutées:
   résultat applicable contenu booléen
   résultat nature contenu NatureDesOpérations
   résultat mentions contenu liste de MentionAjoutée
+
+# 12° : opérations imposées à zéro dont la facture peut devoir citer une
+# exonération.
+déclaration énumération OpérationÀZéro:
+  -- LivraisonIntracommunautaireExonérée
+  -- ExportationExonérée
+  -- PrestationSituéeHorsDeFrance
+
+déclaration énumération Disposition:
+  -- AucuneDisposition
+  # Code général des impôts, article 262 ter, I.
+  -- Cgi262TerI
+  # Code général des impôts, article 262, I.
+  -- Cgi262I
+  # Code des impositions sur les biens et services, article L. 213-12, 1°.
+  -- CibsL213_12_1
+  # Code des impositions sur les biens et services, article L. 213-12, 2°.
+  -- CibsL213_12_2
+
+déclaration énumération ArticleDeLaDirective:
+  -- AucunArticle
+  -- Article138
+  -- Article146
+
+déclaration champ d'application RéférenceDeLExonération:
+  # Date d'émission de la facture.
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationÀZéro
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat référence_due contenu booléen
+  résultat disposition contenu Disposition
+  résultat article_de_la_directive contenu ArticleDeLaDirective
 
 # Doctrine : BOI-TVA-DECLA-30-20-20-20, § 130 à 150.
 déclaration champ d'application ToléranceRestauration:
@@ -590,6 +640,43 @@ champ d'application MentionsDeLaFacture:
     applicable et existe l parmi lignes tel que l.exonérée
 ```
 
+### Référence de l'exonération d'une opération à zéro (12°)
+
+```catala
+champ d'application RéférenceDeLExonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 12° : « En cas d'exonération, la référence à la disposition pertinente du
+  # code général des impôts ou à la disposition correspondante de la
+  # directive 2006/112/ CE [...] ou à toute autre mention indiquant que
+  # l'opération bénéficie d'une mesure d'exonération ».
+  définition référence_due égal à
+    applicable et opération != PrestationSituéeHorsDeFrance
+  # Le I de l'article 262 ter et le I de l'article 262 du code général des
+  # impôts sont en vigueur jusqu'au 31 décembre 2026 ; l'article L. 213-12
+  # du code des impositions sur les biens et services à compter du 1er
+  # janvier 2027.
+  définition disposition égal à
+    si non référence_due alors AucuneDisposition
+    sinon si date_appréciation >= |2027-01-01| alors
+      (selon opération sous forme
+       -- LivraisonIntracommunautaireExonérée: CibsL213_12_1
+       -- n'importe quel: CibsL213_12_2)
+    sinon
+      (selon opération sous forme
+       -- LivraisonIntracommunautaireExonérée: Cgi262TerI
+       -- n'importe quel: Cgi262I)
+  # Directive 2006/112/CE : article 138 (livraisons intracommunautaires),
+  # article 146 (exportations).
+  définition article_de_la_directive égal à
+    si non référence_due alors AucunArticle
+    sinon selon opération sous forme
+      -- LivraisonIntracommunautaireExonérée: Article138
+      -- n'importe quel: Article146
+```
+
 ### Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)
 
 ```catala
@@ -886,4 +973,41 @@ champ d'application TestAutoliquidation:
   assertion fournisseur.applicable
   assertion non avant.applicable
   assertion non avant.mention_autoliquidation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéférenceDeLExonération:
+  résultat livraison_2026 contenu RéférenceDeLExonération
+  résultat livraison_2027 contenu RéférenceDeLExonération
+  résultat export_2026 contenu RéférenceDeLExonération
+  résultat export_2027 contenu RéférenceDeLExonération
+  résultat hors_de_france contenu RéférenceDeLExonération
+  résultat avant contenu RéférenceDeLExonération
+
+champ d'application TestRéférenceDeLExonération:
+  définition livraison_2026 égal à résultat de RéférenceDeLExonération avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: LivraisonIntracommunautaireExonérée }
+  assertion livraison_2026.référence_due
+  assertion livraison_2026.disposition = Cgi262TerI
+  assertion livraison_2026.article_de_la_directive = Article138
+  définition livraison_2027 égal à résultat de RéférenceDeLExonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: LivraisonIntracommunautaireExonérée }
+  assertion livraison_2027.disposition = CibsL213_12_1
+  définition export_2026 égal à résultat de RéférenceDeLExonération avec {
+    -- date_appréciation: |2026-12-31| -- opération: ExportationExonérée }
+  assertion export_2026.disposition = Cgi262I
+  assertion export_2026.article_de_la_directive = Article146
+  définition export_2027 égal à résultat de RéférenceDeLExonération avec {
+    -- date_appréciation: |2027-01-01| -- opération: ExportationExonérée }
+  assertion export_2027.disposition = CibsL213_12_2
+  définition hors_de_france égal à résultat de RéférenceDeLExonération avec {
+    -- date_appréciation: |2026-06-01| -- opération: PrestationSituéeHorsDeFrance }
+  assertion non hors_de_france.référence_due
+  assertion hors_de_france.disposition = AucuneDisposition
+  définition avant égal à résultat de RéférenceDeLExonération avec {
+    -- date_appréciation: |2013-04-25| -- opération: ExportationExonérée }
+  assertion non avant.applicable et non avant.référence_due
 ```

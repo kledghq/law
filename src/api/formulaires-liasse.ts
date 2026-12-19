@@ -2437,9 +2437,11 @@ export type LiasseAdjustment =
   | 'otherDeduction'
   /** Profits of an entity established in a privileged tax country (CGI art. 209 B), added back. */
   | 'controlledForeignCompanyProfit'
+  /** Sumptuary expenses of CGI art. 39-4 (hunting, fishing, residences, pleasure boats), added back. */
+  | 'sumptuaryExpenses'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, L7, WD, WE, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
+  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, L7, WD, WE, WF, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
   line: string
   /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG), 2A (2058-A, the cost share netted in XA) or M8 (2058-A, under WQ); null when none. */
   dont: string | null
@@ -2464,7 +2466,11 @@ export interface LiasseAdjustmentLine {
  * Any other add-back or deduction: 330 / WQ and 350 / XG. The profits of
  * article 209 B of the CGI: L7 on the 2058-A (« Résultats bénéficiaires
  * visés à l'article 209 B du CGI », part of K7); on the 2033-B, which names
- * no line for them, 330 (reading).
+ * no line for them, 330 (reading). The sumptuary expenses of article 39-4
+ * of the CGI: WF on the 2058-A (« Autres charges et dépenses somptuaires
+ * (art. 39-4 du CGI) »); on the 2033-B, 330, whose notice lists the charges
+ * of hunting, fishing, residences and pleasure boats among the « Divers à
+ * réintégrer ».
  */
 export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
   if (input.regime === 'simplified') {
@@ -2490,6 +2496,7 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         otherAddBack: m.Retraitement.ReintegrationDiverse(null),
         otherDeduction: m.Retraitement.DeductionDiverse(null),
         controlledForeignCompanyProfit: m.Retraitement.BeneficesArticle209B(null),
+        sumptuaryExpenses: m.Retraitement.DepensesSomptuaires(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -2517,6 +2524,7 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       otherAddBack: m.Retraitement.ReintegrationDiverse(null),
       otherDeduction: m.Retraitement.DeductionDiverse(null),
       controlledForeignCompanyProfit: m.Retraitement.BeneficesArticle209B(null),
+      sumptuaryExpenses: m.Retraitement.DepensesSomptuaires(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
     return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : r.dontM8 ? 'M8' : null, addBack: r.reintegration }

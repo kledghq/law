@@ -7,7 +7,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, iso, money, type LawSource } from './common.js'
-import { percentOf } from './decimals.js'
+import { decimalOf, percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
 import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
@@ -1900,6 +1900,27 @@ export function cfeDeclaration1447(input: CfeDeclaration1447Input): ForMillesime
     ...(input.form === 'C' && input.cadres1447C ? { cadres1447C: cfe1447CCadres(input.millesime, input.cadres1447C) } : {}),
     ...(input.form === 'M' && input.cadres1447M ? { cadres1447M: cfe1447MCadres(input.millesime, input.cadres1447M) } : {}),
   }
+}
+
+/**
+ * Employees of the establishment over the calendar year for the 1447-C-SD
+ * (cadre B1, note 2; cadre B2, note 6): those employed full time all year
+ * count one each; the others (part time, seasonal, hired or leaving during
+ * the year, intermittent) count the months, days or hours they worked
+ * divided by the average annual working time in the company, in the same
+ * unit (0 when that average is not positive). Not rounded: the box takes
+ * decimals (pass the result, at two decimals, as `employees`).
+ */
+export function cfe1447EmployeeCount(input: { millesime: number; fullYearFullTime: number; otherWork: number; averageAnnualDuration: number }): ForMillesime<{ employees: number }> {
+  const sources = sourcesOf('cfe1447c', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const mod = input.millesime === 2025 ? Cfe1447c_2025 : Cfe1447c
+  const r = mod.salariesDeLAnnee({
+    salariesATempsPleinTouteLAnneeIn: whole(input.fullYearFullTime, 'fullYearFullTime'),
+    travailDesAutresSalariesIn: decimal(input.otherWork, 'otherWork'),
+    dureeMoyenneAnnuelleDeTravailIn: decimal(input.averageAnnualDuration, 'averageAnnualDuration'),
+  })
+  return { available: true, millesime: input.millesime, sources, employees: decimalOf(r.salaries) }
 }
 
 // --- 2502-SD ------------------------------------------------------------------

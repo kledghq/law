@@ -57,7 +57,10 @@
         "dividendAbatementEligibility",
         "dividendWithholding",
         "interestWithholding",
-        "dividendFlatTax"
+        "dividendFlatTax",
+        "undeclaredSumsFine",
+        "individualisationFine",
+        "interestQualificationFine"
       ]
     },
     {
@@ -91,7 +94,8 @@
         "form2777DueDate",
         "dividendFlatTax",
         "solidarityLevy",
-        "csgRate"
+        "csgRate",
+        "reassessmentLimit"
       ]
     },
     {
@@ -120,7 +124,8 @@
       "law": [
         "nonResidentDividendWithholding",
         "nonResidentWithholdingRate",
-        "form2494"
+        "form2494",
+        "reassessmentLimit"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
@@ -204,7 +209,8 @@
         "eInvoicingReferenceFiscalYear",
         "invoiceNumbering",
         "invoiceVatTotals",
-        "reformMentions"
+        "reformMentions",
+        "exemptionReference"
       ]
     },
     {
@@ -273,7 +279,9 @@
         "vehicleE85Allowance",
         "touristVehicleTaxLine",
         "companyBorneVehicleShare",
-        "companyBorneVehicleMinoration"
+        "companyBorneVehicleMinoration",
+        "reassessmentLimit",
+        "officialAssessment"
       ]
     },
     {

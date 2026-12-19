@@ -405,7 +405,8 @@
         "payrollTaxFilingExemption",
         "payrollTaxRegularisation",
         "payrollTaxExemption",
-        "payrollTaxSectorBase"
+        "payrollTaxSectorBase",
+        "reassessmentLimit"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
