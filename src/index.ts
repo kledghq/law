@@ -119,9 +119,16 @@
  *   (formulaires-das2.ts): form DAS2-T-SD 2025 and 2026 and its remarks;
  *   apprenticeshipTax gives the rates of C. trav. L6241-2 (paie-autres.ts).
  * - nonResidentFeeWithholding, nonResidentArtistWithholding,
- *   nonResidentWithholdingPayment, nonResidentDividendWithholding
+ *   nonResidentWithholdingPayment, nonResidentDividendWithholding,
+ *   nonResidentSalaryWithholding, nonResidentMinimumTax,
+ *   nonResidentEquityWithholding, equityGainStatement
  *   (retenues-non-residents.ts): withholdings on payments to non-residents,
- *   CGI 182 B, 182 A bis, 1671 A, 119 bis (2) with 187.
+ *   CGI 182 B, 182 A bis, 182 A, 182 A ter, 197 A, 1671 A, 119 bis (2) with
+ *   187; statements of equity gains, CGI ann. III 38 septdecies, 41 V bis.
+ * - transferPricingReturn, transferPricingDocumentation,
+ *   transferPricingDocumentationFine, controlledForeignCompany,
+ *   overseasInvestmentDeclaration (is-complements.ts): CGI 223 quinquies B,
+ *   LPF L13 AA, L13 AB, CGI 1735 ter, 209 B, ann. II 102 Z, 242 sexies.
  * - shareTransferDuty, corporateActRegistration, businessPurchaseDuty,
  *   registrationDutyPayer, vatCessation, vatBusinessTransfer
  *   (enregistrement.ts): registration duties, CGI 635, 638, 638 A, 639,

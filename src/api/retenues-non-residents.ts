@@ -5,7 +5,13 @@
  * their payment and return n° 2494-SD and the 8 € monthly threshold (CGI
  * art. 1671 A); and the withholding on dividends and other distributed
  * income paid to a non-resident (CGI art. 119 bis, 2, at the rate of CGI
- * art. 187), returned on the 2777-SD (form2777DueDate, revenus-capitaux.ts).
+ * art. 187), returned on the 2777-SD (form2777DueDate, revenus-capitaux.ts);
+ * the withholding on salaries, pensions and annuities paid to a person not
+ * tax-resident in France (CGI art. 182 A) and the minimum tax it is set off
+ * against (CGI art. 197 A); the withholding on the gains of stock options,
+ * free shares and BSPCE of a non-resident (CGI art. 182 A ter), and the
+ * individual statements of those gains due by 1 March to every beneficiary
+ * (CGI ann. III art. 38 septdecies and 41 V bis).
  *
  * A tax treaty may reduce or set aside these withholdings: the caller
  * applies it (the treaty rate is not in Catala). The payer owes the
@@ -22,6 +28,11 @@ import * as Cgi182ABis from '../generated/Cgi_182_a_bis.js'
 import * as Cgi1671A from '../generated/Cgi_1671_a.js'
 import * as Cgi119Bis from '../generated/Cgi_119_bis.js'
 import * as Cgi187 from '../generated/Cgi_187.js'
+import * as Cgi182A from '../generated/Cgi_182_a.js'
+import * as Cgi182ATer from '../generated/Cgi_182_a_ter.js'
+import * as Cgi197A from '../generated/Cgi_197_a.js'
+import * as Ann38Septdecies from '../generated/Cgian3_38_septdecies.js'
+import * as Ann41VBis from '../generated/Cgian3_41_v_bis.js'
 
 const unit: R.Unit = null
 
@@ -30,6 +41,8 @@ type Held<T extends { tag: string }> = Exclude<T['tag'], 'AucunTexte'>
 const CGI_182_B_IDS: Record<Held<Cgi182B.Texte>, string> = { Cgi182b2022_05_07: 'LEGIARTI000045765660' }
 const CGI_182_A_BIS_IDS: Record<Held<Cgi182ABis.Texte>, string> = { Cgi182abis2020_12_31: 'LEGIARTI000042907688' }
 const CGI_1671_A_IDS: Record<Held<Cgi1671A.Texte>, string> = {
+  Cgi1671a2016_01_01: 'LEGIARTI000030752181',
+  Cgi1671a2020_12_31: 'LEGIARTI000042907704',
   Cgi1671a2022_01_01: 'LEGIARTI000044981619',
   Cgi1671a2026_02_21: 'LEGIARTI000053546848',
 }
@@ -59,6 +72,11 @@ export interface NonResidentWithholdingPaymentInput {
    * beneficiary, this one included, cents. Default 0.
    */
   monthWithholdingCents?: number
+  /**
+   * The withholding is that of CGI art. 182 B (fees, royalties, services):
+   * until 2020-12-30 the 8 € threshold did not cover it. Default false.
+   */
+  feeWithholding?: boolean
 }
 
 export interface NonResidentWithholdingPayment {
@@ -79,14 +97,19 @@ export interface NonResidentWithholdingPayment {
  * When and how the withholdings of CGI art. 182 A bis and 182 B are paid and
  * returned (CGI art. 1671 A): by the 15th of the month after the calendar
  * quarter of the payment, with the return n° 2494-SD; none when the month's
- * withholding for one beneficiary does not exceed 8 €. Rule held from
- * 2022-01-01.
+ * withholding for one beneficiary does not exceed 8 € (until 2020-12-30,
+ * for the withholdings of 182 A, 182 A bis and 182 A ter only). Rule held
+ * from 2018-01-01.
  */
 export function nonResidentWithholdingPayment(input: NonResidentWithholdingPaymentInput): Dated<NonResidentWithholdingPayment> {
   const asOf = day(input.asOf)
   const tag = Cgi1671A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
   if (tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  const r = Cgi1671A.versement({ dateAppreciationIn: asOf, retenuesDuMoisIn: money(input.monthWithholdingCents ?? 0, 'monthWithholdingCents') })
+  const r = Cgi1671A.versement({
+    dateAppreciationIn: asOf,
+    retenuesDuMoisIn: money(input.monthWithholdingCents ?? 0, 'monthWithholdingCents'),
+    retenueDeLArticle182BIn: input.feeWithholding ?? false,
+  })
   return {
     applicable: true,
     asOf: input.asOf,
@@ -176,9 +199,9 @@ export interface NonResidentWithholding {
   withholdingCents: number
   /** At 75 %: final (« libératoire ») and not refundable. */
   final: boolean
-  /** Withheld and paid: false out of scope, and when the month's withholding for the beneficiary does not exceed 8 € (1671 A, from 2022-01-01). */
+  /** Withheld and paid: false out of scope, and when the month's withholding for the beneficiary does not exceed 8 € (1671 A; until 2020-12-30 not for the 182 B withholding). */
   withheld: boolean
-  /** Last day to pay it and file the 2494-SD, null when nothing is withheld or before 2022-01-01 (1671 A not held). */
+  /** Last day to pay it and file the 2494-SD, null when nothing is withheld. */
   dueDate: string | null
   /** From 2026-02-21, paid by transfer to the Treasury account. */
   byTransfer: boolean
@@ -189,9 +212,10 @@ function withPayment(
   inScope: boolean,
   withholding: R.Money,
   otherCents: number | undefined,
+  feeWithholding = false,
 ): { payment: Dated<NonResidentWithholdingPayment>; withheld: boolean } {
   const month = cents(withholding) + (otherCents ?? 0)
-  const payment = nonResidentWithholdingPayment({ asOf, monthWithholdingCents: month })
+  const payment = nonResidentWithholdingPayment({ asOf, monthWithholdingCents: month, feeWithholding })
   return { payment, withheld: inScope && (!payment.applicable || payment.withheld) }
 }
 
@@ -234,7 +258,7 @@ export function nonResidentFeeWithholding(input: NonResidentFeeWithholdingInput)
   })
   const tag = Cgi182B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
   if (tag === 'AucunTexte' || !r.applicable) return { applicable: false, asOf: input.asOf }
-  const { payment, withheld } = withPayment(input.asOf, r.dansLeChamp, r.retenue, input.otherMonthWithholdingCents)
+  const { payment, withheld } = withPayment(input.asOf, r.dansLeChamp, r.retenue, input.otherMonthWithholdingCents, true)
   const sources: LawSource[] = [art('CGI, art. 182 B', CGI_182_B_IDS[tag])]
   if (payment.applicable) sources.push(...payment.sources)
   return {
@@ -260,7 +284,7 @@ export function nonResidentFeeWithholding(input: NonResidentFeeWithholdingInput)
  * amount less a 10 % allowance, 75 % (final) for sums other than salaries
  * in a non-cooperative State or territory unless the payer proves
  * otherwise; with its due date and the 8 € threshold of CGI art. 1671 A.
- * Rule held from 2020-12-31 (1671 A from 2022-01-01: no due date before).
+ * Rule held from 2020-12-31.
  */
 export function nonResidentArtistWithholding(input: NonResidentArtistWithholdingInput): Dated<NonResidentWithholding> {
   const asOf = day(input.asOf)
@@ -373,5 +397,384 @@ export function nonResidentDividendWithholding(input: NonResidentDividendWithhol
     inScope: r.dansLeChamp,
     ratePercent: percent(r.taux),
     withholdingCents: cents(r.retenue),
+  }
+}
+// --- Salaries, pensions and annuities (CGI art. 182 A, 197 A) ----------------
+
+const CGI_182_A_IDS: Record<Held<Cgi182A.Texte>, string> = {
+  Cgi182a2009_01_01: 'LEGIARTI000020051576',
+  Cgi182a2020_12_31: 'LEGIARTI000043506309',
+  Cgi182a2022_05_07: 'LEGIARTI000045764721',
+  Cgi182a2023_06_03: 'LEGIARTI000047622537',
+  Cgi182a2024_06_02: 'LEGIARTI000049641820',
+  Cgi182a2025_06_19: 'LEGIARTI000051765171',
+  Cgi182a2026_02_21: 'LEGIARTI000053543850',
+  Cgi182a2026_07_01: 'LEGIARTI000054373628',
+}
+const CGI_197_A_IDS: Record<Held<Cgi197A.Texte>, string> = { Cgi197a2018_01_01: 'LEGIARTI000037985917' }
+
+/** The period a payment of salary relates to (182 A, III). */
+export type SalaryPeriod = 'year' | 'quarter' | 'month' | 'week' | 'day'
+
+export interface NonResidentSalaryWithholdingInput {
+  /** Day of the payment. */
+  asOf: string
+  /** Net amount of the sums paid (182 A, II: after the deductions for professional expenses and social contributions), cents. */
+  netCents: number
+  /** Period the payment relates to. Default 'month'. */
+  period?: SalaryPeriod
+  /** Number of such periods the payment relates to. Default 1. */
+  periods?: number
+  /** The beneficiary is not tax-resident in France (CGI art. 4 B). Default true. */
+  nonResident?: boolean
+  /** Salaries, pensions or annuities of French source. Default true. */
+  frenchSource?: boolean
+  /** Salaries within CGI art. 182 A bis (artists): withheld there instead. Default false. */
+  artistSalary?: boolean
+  /** Part of an employee share gain taxed under CGI art. 163 bis H, IV (out of scope from 2026-02-21). Default false. */
+  gain163BisH?: boolean
+  /** Sums sourced in an overseas département (8 % and 14.4 %). Default false. */
+  overseas?: boolean
+  /** Other withholdings of the month for the same beneficiary, cents, for the 8 € threshold of 1671 A. Default 0. */
+  otherMonthWithholdingCents?: number
+}
+
+export interface NonResidentSalaryWithholding {
+  inScope: boolean
+  /** Limits of the tariff for the period of the payment, cents: 0 % up to the first, 12 % (8 %) up to the second, 20 % (14.4 %) above. */
+  lowerLimitCents: number
+  upperLimitCents: number
+  withholdingCents: number
+  /** Withheld and paid: false out of scope or when the month's withholding for the beneficiary does not exceed 8 €. */
+  withheld: boolean
+  /** Last day to pay it and file the 2494-SD (15th of the month after the quarter), null when nothing is withheld. */
+  dueDate: string | null
+  byTransfer: boolean
+}
+
+/**
+ * The withholding of CGI art. 182 A on salaries, pensions and annuities of
+ * French source paid to a person not tax-resident in France (a président or
+ * an employee living abroad): the yearly tariff of 182 A, III (0 %, 12 %,
+ * 20 %; 8 % and 14.4 % overseas), its limits those of the year of the
+ * payment, divided by 4, 12, 52 or 312 for a quarter, a month, a week or a
+ * day; with its due date and the 8 € threshold of CGI art. 1671 A. Rule
+ * held from 2018-01-01 to 2026 (the limits of 2027 are not written yet:
+ * `applicable: false`).
+ */
+export function nonResidentSalaryWithholding(input: NonResidentSalaryWithholdingInput): Dated<NonResidentSalaryWithholding> {
+  const asOf = day(input.asOf)
+  const periods = {
+    year: Cgi182A.Periode.Annee,
+    quarter: Cgi182A.Periode.Trimestre,
+    month: Cgi182A.Periode.Mois,
+    week: Cgi182A.Periode.Semaine,
+    day: Cgi182A.Periode.Journee,
+  }
+  const n = input.periods ?? 1
+  if (!Number.isSafeInteger(n) || n < 1) throw new RangeError(`periods must be a whole number, 1 or more, got ${n}`)
+  const tag = Cgi182A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  if (tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cgi182A.retenue({
+    dateAppreciationIn: asOf,
+    baseIn: money(input.netCents, 'netCents'),
+    periodeIn: periods[input.period ?? 'month'](unit),
+    nombreDePeriodesIn: BigInt(n),
+    sommesDeSourceFrancaiseIn: input.frenchSource ?? true,
+    beneficiaireNonDomicilieIn: input.nonResident ?? true,
+    salairesDeLArticle182ABisIn: input.artistSalary ?? false,
+    gainDuIvDeLArticle163BisHIn: input.gain163BisH ?? false,
+    outreMerIn: input.overseas ?? false,
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const { payment, withheld } = withPayment(input.asOf, r.dansLeChamp, r.retenue, input.otherMonthWithholdingCents)
+  const sources: LawSource[] = [art('CGI, art. 182 A', CGI_182_A_IDS[tag])]
+  if (payment.applicable) sources.push(...payment.sources)
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: tag,
+    sources,
+    inScope: r.dansLeChamp,
+    lowerLimitCents: cents(r.limiteBasse),
+    upperLimitCents: cents(r.limiteHaute),
+    withholdingCents: cents(r.retenue),
+    withheld,
+    dueDate: withheld && payment.applicable ? payment.dueDate : null,
+    byTransfer: payment.applicable && payment.byTransfer,
+  }
+}
+
+export interface NonResidentMinimumTaxInput {
+  /** Day the tax is computed. */
+  asOf: string
+  /** Net taxable income of French source, cents. */
+  netTaxableIncomeCents: number
+  /** Tax at the scale of CGI art. 197, I, 1 and 2 (incomeTaxByScale), cents. */
+  scaleTaxCents: number
+  /** Withholdings of CGI art. 182 A of the year, cents. Default 0. */
+  withholdingsCents?: number
+  /** Income sourced in an overseas département (14.4 % and 20 %). Default false. */
+  overseas?: boolean
+  /** The taxpayer shows that the French tax rate on their worldwide income is lower: that rate, in percent. */
+  worldwideRatePercent?: number
+}
+
+export interface NonResidentMinimumTax {
+  /** 20 % of the income up to the upper limit of the second bracket of 197, 30 % above (or the worldwide rate shown), cents. */
+  minimumTaxCents: number
+  /** The higher of the scale tax and the minimum, cents. */
+  taxCents: number
+  /** Tax left after the 182 A withholdings, cents. */
+  dueCents: number
+  /** Withholdings above the tax, cents (the article does not say they are refunded). */
+  excessWithholdingCents: number
+}
+
+/**
+ * The minimum income tax of a person not tax-resident in France (CGI art.
+ * 197 A, a) and the set-off of the 182 A withholdings (182 A, V). Rule held
+ * from 2018-12-31 (the first version of CGI art. 197 held here).
+ */
+export function nonResidentMinimumTax(input: NonResidentMinimumTaxInput): Dated<NonResidentMinimumTax> {
+  const asOf = day(input.asOf)
+  const tag = Cgi197A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  if (tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const rate = input.worldwideRatePercent
+  if (rate !== undefined && (!Number.isFinite(rate) || rate < 0)) throw new RangeError(`worldwideRatePercent must be 0 or more, got ${rate}`)
+  const r = Cgi197A.impotMinimum({
+    dateAppreciationIn: asOf,
+    revenuNetImposableIn: money(input.netTaxableIncomeCents, 'netTaxableIncomeCents'),
+    outreMerIn: input.overseas ?? false,
+    tauxMondialJustifieIn: rate !== undefined,
+    tauxMondialIn: new R.Decimal(BigInt(Math.round((rate ?? 0) * 10_000)), 1_000_000n),
+    impotBaremeIn: money(input.scaleTaxCents, 'scaleTaxCents'),
+    retenuesIn: money(input.withholdingsCents ?? 0, 'withholdingsCents'),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: tag,
+    sources: [art('CGI, art. 197 A', CGI_197_A_IDS[tag]), art('CGI, art. 182 A, V', CGI_182_A_IDS[Cgi182A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag as Held<Cgi182A.Texte>])],
+    minimumTaxCents: cents(r.impotMinimum),
+    taxCents: cents(r.impot),
+    dueCents: cents(r.resteDu),
+    excessWithholdingCents: cents(r.excedentDeRetenue),
+  }
+}
+
+// --- Stock options, free shares and BSPCE (CGI art. 182 A ter) ---------------
+
+const CGI_182_A_TER_IDS: Record<Held<Cgi182ATer.Texte>, string> = {
+  Cgi182ater2018_01_01: 'LEGIARTI000036427452',
+  Cgi182ater2018_12_01: 'LEGIARTI000037526799',
+  Cgi182ater2021_01_01: 'LEGIARTI000042340433',
+  Cgi182ater2025_02_16: 'LEGIARTI000051217999',
+}
+
+/**
+ * The gain, as CGI art. 182 A ter, I sorts it:
+ * - `optionOrFreeShareGain`: the gain of art. 80 bis, I (options) or 80
+ *   quaterdecies, I (free shares), at the sale of the shares;
+ * - `exerciseDiscount`: the discount of art. 80 bis, II, at the exercise of
+ *   the options;
+ * - `preferentialAllotment`: shares allotted on preferential terms outside
+ *   the code de commerce schemes, at subscription or acquisition;
+ * - `bspce`: the gain of BSPCE (art. 163 bis G), at the sale of the shares;
+ * - `other`: no withholding.
+ */
+export type EquityGainKind = 'optionOrFreeShareGain' | 'exerciseDiscount' | 'preferentialAllotment' | 'bspce' | 'other'
+
+export interface NonResidentEquityWithholdingInput {
+  /** Day of the event that makes the withholding due: the sale, the exercise, the subscription. */
+  asOf: string
+  kind: EquityGainKind
+  /** Gain of the BSPCE, or net amount of the other gains (182 A ter, II), cents. */
+  amountCents: number
+  /** Earlier gains of the year at the 182 A tariff with the same payer, cents. Default 0. */
+  earlierGainsOfYearCents?: number
+  /** The beneficiary is not tax-resident in France. Default true. */
+  nonResident?: boolean
+  /** The gain is of French source. Default true. */
+  frenchSource?: boolean
+  /** BSPCE: the beneficiary has worked in the company for at least three years at the sale (12.8 %, else 30 %). Default true. */
+  threeYearsInCompany?: boolean
+  /** BSPCE: option for the salary regime (from 2025-02-16): the 182 A tariff. Default false. */
+  salaryOption?: boolean
+  /** Gains sourced in an overseas département. Default false. */
+  overseas?: boolean
+  territory?: NonResidentTerritory
+  /** The payer proves the gains are real and not mainly located there (from 2018-12-01). Default false. */
+  payerProof?: boolean
+  /** Other withholdings of the month for the same beneficiary, cents, for the 8 € threshold of 1671 A. Default 0. */
+  otherMonthWithholdingCents?: number
+}
+
+export interface NonResidentEquityWithholding {
+  inScope: boolean
+  /** At the 182 A tariff (ratePercent 0) rather than a flat rate. */
+  atTariff: boolean
+  ratePercent: number
+  withholdingCents: number
+  /** Final (« libératoire »). */
+  final: boolean
+  /** At 75 %: not refundable. */
+  nonRefundable: boolean
+  withheld: boolean
+  /** Last day to pay it and file the return, null when nothing is withheld. */
+  dueDate: string | null
+  byTransfer: boolean
+  /** The return the administration set for this withholding. */
+  form: '2494-BIS-SD'
+}
+
+/**
+ * The withholding of CGI art. 182 A ter on the gains of stock options,
+ * free shares and BSPCE of a beneficiary not tax-resident in France: BSPCE
+ * at 12.8 % (30 % under three years in the company), final; the other gains
+ * at the yearly tariff of 182 A on the year's total with the payer, less the
+ * withholding on earlier gains; 75 % in a non-cooperative State; with its
+ * due date and the 8 € threshold of CGI art. 1671 A. Rule held from
+ * 2018-01-01.
+ */
+export function nonResidentEquityWithholding(input: NonResidentEquityWithholdingInput): Dated<NonResidentEquityWithholding> {
+  const asOf = day(input.asOf)
+  const kinds = {
+    optionOrFreeShareGain: Cgi182ATer.Avantage.AvantageALaCession,
+    exerciseDiscount: Cgi182ATer.Avantage.DifferenceALaLevee,
+    preferentialAllotment: Cgi182ATer.Avantage.AttributionPreferentielle,
+    bspce: Cgi182ATer.Avantage.GainDeBspce,
+    other: Cgi182ATer.Avantage.AutreSomme,
+  }
+  const territories = {
+    cooperative: Cgi182ATer.Territoire.Cooperatif,
+    nonCooperative2bis2: Cgi182ATer.Territoire.NonCooperatifDu2DuDeuxBis,
+    nonCooperative: Cgi182ATer.Territoire.NonCooperatif,
+  }
+  const tag = Cgi182ATer.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  if (tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cgi182ATer.retenue({
+    dateAppreciationIn: asOf,
+    avantageIn: kinds[input.kind](unit),
+    deSourceFrancaiseIn: input.frenchSource ?? true,
+    beneficiaireNonDomicilieIn: input.nonResident ?? true,
+    montantIn: money(input.amountCents, 'amountCents'),
+    gainsAnterieursDeLAnneeIn: money(input.earlierGainsOfYearCents ?? 0, 'earlierGainsOfYearCents'),
+    activiteDepuisTroisAnsIn: input.threeYearsInCompany ?? true,
+    optionTraitementsEtSalairesIn: input.salaryOption ?? false,
+    outreMerIn: input.overseas ?? false,
+    territoireIn: territories[input.territory ?? 'cooperative'](unit),
+    preuveDuDebiteurIn: input.payerProof ?? false,
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const { payment, withheld } = withPayment(input.asOf, r.dansLeChamp, r.retenue, input.otherMonthWithholdingCents)
+  const sources: LawSource[] = [art('CGI, art. 182 A ter', CGI_182_A_TER_IDS[tag])]
+  if (payment.applicable) sources.push(...payment.sources)
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: tag,
+    sources,
+    inScope: r.dansLeChamp,
+    atTariff: r.auTarif,
+    ratePercent: percent(r.taux),
+    withholdingCents: cents(r.retenue),
+    final: r.liberatoire,
+    nonRefundable: r.nonRemboursable,
+    withheld,
+    dueDate: withheld && payment.applicable ? payment.dueDate : null,
+    byTransfer: payment.applicable && payment.byTransfer,
+    form: '2494-BIS-SD',
+  }
+}
+
+// --- Individual statements of equity gains (CGI ann. III art. 38 septdecies, 41 V bis)
+
+const ANN_38_SEPTDECIES_IDS: Record<Held<Ann38Septdecies.Texte>, string> = { Cgian338septdecies2015_08_06: 'LEGIARTI000030975344' }
+const ANN_41_V_BIS_IDS: Record<Held<Ann41VBis.Texte>, string> = { Cgian341vbis2015_08_06: 'LEGIARTI000030975293' }
+
+/** `stockOptions` (art. 80 bis), `freeShares` (art. 80 quaterdecies), `bspce` (art. 163 bis G). */
+export type EquityStatementKind = 'stockOptions' | 'freeShares' | 'bspce'
+
+export interface EquityGainStatementInput {
+  /** Day of the exercise of the options or BSPCE, or of the final acquisition of the free shares. */
+  asOf: string
+  kind: EquityStatementKind
+  /** Options and free shares: day they were granted (the statement covers grants from 2012-09-28). */
+  grantDate?: string
+  /** The information is sent in the déclaration sociale nominative (CGI art. 87): no duplicate to the tax office. Default true. */
+  inDsn?: boolean
+  /** The shares are on a securities account kept by another institution, which owes the 182 A ter withholding. Default false. */
+  accountKeptElsewhere?: boolean
+  /** Day the shares are sold, if known. */
+  saleDate?: string
+}
+
+export interface EquityGainStatement {
+  /** An individual statement is due to the beneficiary. */
+  statementDue: boolean
+  /** 1 March of the next year. */
+  dueDate: string
+  /** A duplicate goes to the tax office by the same day. */
+  duplicateToTaxOffice: boolean
+  /** A copy goes to the account keeper. */
+  copyToAccountKeeper: boolean
+  /** By 1 March or at the sale if earlier; null when no copy is due. */
+  copyDueDate: string | null
+}
+
+/**
+ * The individual statement the company gives each beneficiary of stock
+ * options, free shares or BSPCE by 1 March of the year after the exercise or
+ * the final acquisition (CGI ann. III art. 38 septdecies, I; 41 V bis, for
+ * the BSPCE), its duplicate to the tax office when the DSN does not carry the
+ * information, and its copy to the institution keeping the securities
+ * account. Rule held from 2018-01-01.
+ */
+export function equityGainStatement(input: EquityGainStatementInput): Dated<EquityGainStatement> {
+  const asOf = day(input.asOf)
+  const transmitted = input.inDsn ?? true
+  const elsewhere = input.accountKeptElsewhere ?? false
+  const sale = day(input.saleDate ?? '9999-12-31')
+  if (input.kind === 'bspce') {
+    const tag = Ann41VBis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+    if (tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const r = Ann41VBis.etatIndividuel({
+      dateAppreciationIn: asOf,
+      transmisDansLaDeclaration87In: transmitted,
+      compteTenuParUnAutreEtablissementIn: elsewhere,
+      dateCessionIn: sale,
+    })
+    return {
+      applicable: true, asOf: input.asOf, version: tag,
+      sources: [art('CGI, ann. III, art. 41 V bis', ANN_41_V_BIS_IDS[tag])],
+      statementDue: r.etatADelivrer,
+      dueDate: iso(r.dateLimite),
+      duplicateToTaxOffice: r.duplicataAuServiceDesImpots,
+      copyToAccountKeeper: r.copieAuTeneurDeCompte,
+      copyDueDate: r.copieAuTeneurDeCompte ? iso(r.dateLimiteCopie) : null,
+    }
+  }
+  const tag = Ann38Septdecies.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  if (tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (input.grantDate === undefined) throw new RangeError('grantDate is required for stock options and free shares')
+  const r = Ann38Septdecies.etatIndividuel({
+    dateAppreciationIn: asOf,
+    objetIn: (input.kind === 'stockOptions' ? Ann38Septdecies.Objet.OptionsSurTitres : Ann38Septdecies.Objet.ActionsGratuites)(unit),
+    dateAttributionIn: day(input.grantDate),
+    transmisDansLaDeclaration87In: transmitted,
+    compteTenuParUnAutreEtablissementIn: elsewhere,
+    dateCessionIn: sale,
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true, asOf: input.asOf, version: tag,
+    sources: [art('CGI, ann. III, art. 38 septdecies', ANN_38_SEPTDECIES_IDS[tag])],
+    statementDue: r.etatADelivrer,
+    dueDate: iso(r.dateLimite),
+    duplicateToTaxOffice: r.duplicataAuServiceDesImpots,
+    copyToAccountKeeper: r.copieAuTeneurDeCompte,
+    copyDueDate: r.copieAuTeneurDeCompte ? iso(r.dateLimiteCopie) : null,
   }
 }

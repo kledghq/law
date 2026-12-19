@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import {
+  equityGainStatement,
   nonResidentArtistWithholding,
   nonResidentDividendWithholding,
+  nonResidentEquityWithholding,
   nonResidentFeeWithholding,
+  nonResidentMinimumTax,
+  nonResidentSalaryWithholding,
   nonResidentWithholdingPayment,
 } from '../src/index.js'
 
@@ -14,8 +18,8 @@ function applied<T>(r: Dated<T>): Applicable & T {
 const TWO_POW_31 = 2 ** 31
 
 describe('nonResidentWithholdingPayment (CGI art. 1671 A)', () => {
-  it('has no rule before 2022', () => {
-    expect(nonResidentWithholdingPayment({ asOf: '2021-12-31' })).toEqual({ applicable: false, asOf: '2021-12-31' })
+  it('has no rule before 2018', () => {
+    expect(nonResidentWithholdingPayment({ asOf: '2017-12-31' })).toEqual({ applicable: false, asOf: '2017-12-31' })
   })
   it('is due on the 15th of the month after the calendar quarter of the payment', () => {
     const r = applied(nonResidentWithholdingPayment({ asOf: '2022-01-01', monthWithholdingCents: 10_000 }))
@@ -86,10 +90,10 @@ describe('nonResidentArtistWithholding (CGI art. 182 A bis)', () => {
   it('has no rule before 2020-12-31', () => {
     expect(nonResidentArtistWithholding({ asOf: '2020-12-30', grossCents: 100_000 })).toEqual({ applicable: false, asOf: '2020-12-30' })
   })
-  it('withholds 15 % after a 10 % allowance; no due date before 1671 A is held (2022)', () => {
+  it('withholds 15 % after a 10 % allowance, due by the 15th after the quarter', () => {
     const r = applied(nonResidentArtistWithholding({ asOf: '2020-12-31', grossCents: 100_000 }))
-    expect(r).toMatchObject({ inScope: true, basisCents: 90_000, ratePercent: 15, withholdingCents: 13_500, withheld: true, dueDate: null, version: 'Cgi182abis2020_12_31' })
-    expect(r.sources.map((s) => s.label)).toEqual(['CGI, art. 182 A bis'])
+    expect(r).toMatchObject({ inScope: true, basisCents: 90_000, ratePercent: 15, withholdingCents: 13_500, withheld: true, dueDate: '2021-01-15', version: 'Cgi182abis2020_12_31' })
+    expect(r.sources.map((s) => s.label)).toEqual(['CGI, art. 182 A bis', 'CGI, art. 1671 A'])
     const s = applied(nonResidentArtistWithholding({ asOf: '2026-05-02', grossCents: 100_000, salary: true }))
     expect(s).toMatchObject({ withholdingCents: 13_500, dueDate: '2026-07-15', byTransfer: true })
     expect(s.sources.map((x) => x.label)).toEqual(['CGI, art. 182 A bis', 'CGI, art. 1671 A'])
@@ -140,5 +144,96 @@ describe('nonResidentDividendWithholding (CGI art. 119 bis, 2 and 187)', () => {
   })
   it('computes amounts above 2^31 cents', () => {
     expect(applied(nonResidentDividendWithholding({ ...pp, grossCents: 5_000_000_003, asOf: '2026-06-15' })).withholdingCents).toBe(640_000_000)
+  })
+})
+
+describe('nonResidentWithholdingPayment, versions before 2022 (CGI art. 1671 A)', () => {
+  it('is held from 2018 and covers 182 B under 8 € only from 2020-12-31', () => {
+    const r = applied(nonResidentWithholdingPayment({ asOf: '2018-01-01', monthWithholdingCents: 500 }))
+    expect(r).toMatchObject({ withheld: false, version: 'Cgi1671a2016_01_01', dueDate: '2018-04-15' })
+    expect(r.sources[0].url).toContain('LEGIARTI000030752181')
+    expect(applied(nonResidentWithholdingPayment({ asOf: '2020-12-30', monthWithholdingCents: 500, feeWithholding: true })).withheld).toBe(true)
+    const v2020 = applied(nonResidentWithholdingPayment({ asOf: '2020-12-31', monthWithholdingCents: 500, feeWithholding: true }))
+    expect(v2020).toMatchObject({ withheld: false, version: 'Cgi1671a2020_12_31' })
+    expect(v2020.sources[0].url).toContain('LEGIARTI000042907704')
+  })
+})
+
+describe('nonResidentSalaryWithholding (CGI art. 182 A)', () => {
+  it('has no rule before 2018 nor for 2027 (limits not written yet)', () => {
+    expect(nonResidentSalaryWithholding({ asOf: '2017-12-31', netCents: 500_000 })).toEqual({ applicable: false, asOf: '2017-12-31' })
+    expect(nonResidentSalaryWithholding({ asOf: '2027-01-01', netCents: 500_000 }).applicable).toBe(false)
+  })
+  it('applies the monthly tariff of the year of payment, with the 1671 A due date', () => {
+    const r = applied(nonResidentSalaryWithholding({ asOf: '2026-03-31', netCents: 500_000 }))
+    expect(r).toMatchObject({ inScope: true, lowerLimitCents: 144_000, upperLimitCents: 417_600, withholdingCents: 49_312, withheld: true, dueDate: '2026-04-15' })
+    expect(r.sources.map((s) => s.label)).toEqual(['CGI, art. 182 A', 'CGI, art. 1671 A'])
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2026-03-31', netCents: 500_000, overseas: true })).withholdingCents).toBe(33_754)
+  })
+  it('divides the limits by the period (BOFiP examples of 2019)', () => {
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2019-04-15', netCents: 382_500, period: 'quarter' }))).toMatchObject({ lowerLimitCents: 371_000, withholdingCents: 1_380 })
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2019-02-28', netCents: 49_500, period: 'day', periods: 10 }))).toMatchObject({ lowerLimitCents: 48_000, withholdingCents: 180, withheld: false, dueDate: null })
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2019-02-08', netCents: 33_300, period: 'week' })).withholdingCents).toBe(576)
+  })
+  it('leaves out residents, artists and, from 2026-02-21, the 163 bis H gain', () => {
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2026-03-31', netCents: 500_000, nonResident: false })).inScope).toBe(false)
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2026-03-31', netCents: 500_000, artistSalary: true })).inScope).toBe(false)
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2026-02-20', netCents: 500_000, gain163BisH: true })).inScope).toBe(true)
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2026-02-21', netCents: 500_000, gain163BisH: true })).inScope).toBe(false)
+  })
+  it('handles amounts above 2^31 cents', () => {
+    expect(applied(nonResidentSalaryWithholding({ asOf: '2026-12-31', netCents: 3_000_000_000, period: 'year' })).withholdingCents).toBe(599_391_804)
+    expect(TWO_POW_31).toBeLessThan(3_000_000_000)
+  })
+})
+
+describe('nonResidentMinimumTax (CGI art. 197 A)', () => {
+  it('has no rule before 2018-12-31', () => {
+    expect(nonResidentMinimumTax({ asOf: '2018-12-30', netTaxableIncomeCents: 5_000_000, scaleTaxCents: 0 }).applicable).toBe(false)
+  })
+  it('takes 20 % up to the second bracket, 30 % above, less the withholdings', () => {
+    const r = applied(nonResidentMinimumTax({ asOf: '2026-05-01', netTaxableIncomeCents: 5_000_000, scaleTaxCents: 700_000, withholdingsCents: 400_000 }))
+    expect(r).toMatchObject({ minimumTaxCents: 1_204_210, taxCents: 1_204_210, dueCents: 804_210, excessWithholdingCents: 0 })
+    expect(applied(nonResidentMinimumTax({ asOf: '2026-02-20', netTaxableIncomeCents: 5_000_000, scaleTaxCents: 700_000 })).minimumTaxCents).toBe(1_206_850)
+    expect(applied(nonResidentMinimumTax({ asOf: '2026-05-01', netTaxableIncomeCents: 5_000_000, scaleTaxCents: 2_000_000 })).taxCents).toBe(2_000_000)
+    expect(applied(nonResidentMinimumTax({ asOf: '2026-05-01', netTaxableIncomeCents: 5_000_000, scaleTaxCents: 0, worldwideRatePercent: 10 })).minimumTaxCents).toBe(500_000)
+  })
+})
+
+describe('nonResidentEquityWithholding (CGI art. 182 A ter)', () => {
+  it('has no rule before 2018', () => {
+    expect(nonResidentEquityWithholding({ asOf: '2017-12-31', kind: 'bspce', amountCents: 1_000_000 }).applicable).toBe(false)
+  })
+  it('withholds BSPCE gains at 12.8 % or 30 %, final', () => {
+    const r = applied(nonResidentEquityWithholding({ asOf: '2018-01-01', kind: 'bspce', amountCents: 1_000_000 }))
+    expect(r).toMatchObject({ ratePercent: 12.8, withholdingCents: 128_000, final: true, form: '2494-BIS-SD', version: 'Cgi182ater2018_01_01' })
+    expect(applied(nonResidentEquityWithholding({ asOf: '2024-06-30', kind: 'bspce', amountCents: 1_000_000, threeYearsInCompany: false })).withholdingCents).toBe(300_000)
+    expect(applied(nonResidentEquityWithholding({ asOf: '2025-02-16', kind: 'bspce', amountCents: 2_000_000, salaryOption: true }))).toMatchObject({ atTariff: true, withholdingCents: 34_536, final: false })
+  })
+  it('applies the 182 A tariff to the year total with the payer', () => {
+    expect(applied(nonResidentEquityWithholding({ asOf: '2026-03-31', kind: 'exerciseDiscount', amountCents: 2_000_000 }))).toMatchObject({ atTariff: true, withholdingCents: 32_700, dueDate: '2026-04-15' })
+    expect(applied(nonResidentEquityWithholding({ asOf: '2026-09-30', kind: 'optionOrFreeShareGain', amountCents: 2_000_000, earlierGainsOfYearCents: 4_000_000 })).withholdingCents).toBe(319_104)
+  })
+  it('takes 75 % in a non-cooperative State, unless the payer proves otherwise from 2018-12-01', () => {
+    expect(applied(nonResidentEquityWithholding({ asOf: '2018-11-30', kind: 'optionOrFreeShareGain', amountCents: 1_000_000, territory: 'nonCooperative2bis2', payerProof: true }))).toMatchObject({ ratePercent: 75, nonRefundable: true })
+    expect(applied(nonResidentEquityWithholding({ asOf: '2018-12-01', kind: 'optionOrFreeShareGain', amountCents: 1_000_000, territory: 'nonCooperative', payerProof: true })).atTariff).toBe(true)
+    expect(applied(nonResidentEquityWithholding({ asOf: '2026-01-15', kind: 'preferentialAllotment', amountCents: 1_000_000, territory: 'nonCooperative' })).withholdingCents).toBe(750_000)
+  })
+  it('handles amounts above 2^31 cents', () => {
+    expect(applied(nonResidentEquityWithholding({ asOf: '2026-01-15', kind: 'bspce', amountCents: 3_000_000_000 })).withholdingCents).toBe(384_000_000)
+  })
+})
+
+describe('equityGainStatement (CGI ann. III art. 38 septdecies, 41 V bis)', () => {
+  it('has no rule before 2018', () => {
+    expect(equityGainStatement({ asOf: '2017-12-31', kind: 'bspce' }).applicable).toBe(false)
+    expect(equityGainStatement({ asOf: '2017-12-31', kind: 'freeShares', grantDate: '2016-01-01' }).applicable).toBe(false)
+  })
+  it('is due to the beneficiary by 1 March of the next year', () => {
+    const r = applied(equityGainStatement({ asOf: '2026-06-15', kind: 'stockOptions', grantDate: '2020-01-10' }))
+    expect(r).toMatchObject({ statementDue: true, dueDate: '2027-03-01', duplicateToTaxOffice: false, copyToAccountKeeper: false, copyDueDate: null })
+    expect(r.sources[0].label).toBe('CGI, ann. III, art. 38 septdecies')
+    const b = applied(equityGainStatement({ asOf: '2026-06-15', kind: 'bspce', inDsn: false, accountKeptElsewhere: true, saleDate: '2026-11-02' }))
+    expect(b).toMatchObject({ statementDue: true, dueDate: '2027-03-01', duplicateToTaxOffice: true, copyToAccountKeeper: true, copyDueDate: '2026-11-02' })
   })
 })

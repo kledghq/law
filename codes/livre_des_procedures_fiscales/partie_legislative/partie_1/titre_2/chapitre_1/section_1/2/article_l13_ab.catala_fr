@@ -1,0 +1,139 @@
+> Module Lpf_l13_ab
+
+> Usage de Lpf_l13_aa
+
+## Livre des procédures fiscales, article L13 AB
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section I : Dispositions générales ; 2° : Dispositions relatives aux vérifications des comptabilités_
+
+**Ce que l'article calcule.** Le champ DocumentationComplémentaire dit si la
+documentation de l'article L13 AA (module Lpf_l13_aa) comprend, pour chaque
+entreprise bénéficiaire des transferts, la documentation complémentaire
+exigée quand des transactions sont réalisées avec des entreprises associées
+établies ou constituées dans un État ou territoire non coopératif (article
+238-0 A du code général des impôts) : l'ensemble des documents exigés des
+sociétés passibles de l'impôt sur les sociétés, y compris le bilan et le
+compte de résultat établis selon le IV de l'article 209 B.
+
+Lectures retenues. « La documentation mentionnée à l'article L. 13 AA
+comprend également » : la documentation complémentaire n'est due que par
+une personne tenue à la documentation de l'article L13 AA (la doctrine
+parle d'une obligation « renforcée », BOI-BIC-BASE-80-10-40, § 70). La date
+d'appréciation est celle de l'article L13 AA (premier jour de l'exercice) ;
+la mise en demeure et son délai de trente jours sont ceux du III de cet
+article (second alinéa). Avant le 1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl13ab_2010_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DocumentationComplémentaire:
+  entrée date_appréciation contenu date
+  # La personne morale doit la documentation de l'article L13 AA.
+  entrée documentation_l13_aa_due contenu booléen
+  # Transactions avec des entreprises associées établies ou constituées dans
+  # un État ou territoire non coopératif.
+  entrée transactions_avec_un_état_non_coopératif contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat documentation_complémentaire_due contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Tenu à compter du 1er janvier 2018.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Lpfl13ab_2010_05_01
+```
+
+### Version à compter du 2010-05-01 | LEGIARTI000022177772
+
+Lorsque des transactions de toute nature sont réalisées avec une ou plusieurs
+entreprises associées établies ou constituées dans un Etat ou territoire non
+coopératif au sens de l'article 238-0 A du code général des impôts, la
+documentation mentionnée à l'article L. 13 AA comprend également, pour chaque
+entreprise bénéficiaire des transferts, une documentation complémentaire
+comprenant l'ensemble des documents qui sont exigés des sociétés passibles de
+l'impôt sur les sociétés, y compris le bilan et le compte de résultat établis
+dans les conditions prévues par le IV de l'article 209 B du code général des
+impôts.
+
+Le III de l'article L. 13 AA s'applique à cette documentation complémentaire.
+
+```catala
+champ d'application DocumentationComplémentaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Lpfl13ab_2010_05_01
+
+  # « Lorsque des transactions de toute nature sont réalisées avec une ou
+  # plusieurs entreprises associées établies ou constituées dans un Etat ou
+  # territoire non coopératif [...], la documentation mentionnée à l'article
+  # L. 13 AA comprend également [...] une documentation complémentaire ».
+  définition documentation_complémentaire_due égal à
+    applicable et documentation_l13_aa_due
+    et transactions_avec_un_état_non_coopératif
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComplémentaire:
+  résultat avec_etnc contenu DocumentationComplémentaire
+  résultat sans_etnc contenu DocumentationComplémentaire
+  résultat petite contenu DocumentationComplémentaire
+  résultat avant contenu DocumentationComplémentaire
+  résultat l13aa contenu Lpf_l13_aa.Documentation
+
+champ d'application TestComplémentaire:
+  définition l13aa égal à résultat de Lpf_l13_aa.Documentation avec {
+    -- date_appréciation: |2024-01-01| -- chiffre_affaires_ht: 200 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-01-01| }
+  définition avec_etnc égal à résultat de DocumentationComplémentaire avec {
+    -- date_appréciation: |2024-01-01|
+    -- documentation_l13_aa_due: l13aa.documentation_due
+    -- transactions_avec_un_état_non_coopératif: vrai }
+  définition sans_etnc égal à résultat de DocumentationComplémentaire avec {
+    -- date_appréciation: |2024-01-01| -- documentation_l13_aa_due: vrai
+    -- transactions_avec_un_état_non_coopératif: faux }
+  définition petite égal à résultat de DocumentationComplémentaire avec {
+    -- date_appréciation: |2018-01-01| -- documentation_l13_aa_due: faux
+    -- transactions_avec_un_état_non_coopératif: vrai }
+  définition avant égal à résultat de DocumentationComplémentaire avec {
+    -- date_appréciation: |2017-12-31| -- documentation_l13_aa_due: vrai
+    -- transactions_avec_un_état_non_coopératif: vrai }
+  assertion avec_etnc.documentation_complémentaire_due
+  assertion non sans_etnc.documentation_complémentaire_due
+  assertion non petite.documentation_complémentaire_due
+  assertion non avant.applicable et non avant.documentation_complémentaire_due
+```

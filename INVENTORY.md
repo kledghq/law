@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1050 rules: 851 call `@kledg/law`.**
+**1057 rules: 851 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 148 | 0 | 0 | 0 | 32 | 18 | 198 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 54 | 0 | 0 | 0 | 8 | 5 | 67 |
 | [VAT](#vat) | 174 | 1 | 0 | 1 | 25 | 11 | 212 |
-| [Corporate tax](#corporate-tax) | 127 | 8 | 1 | 0 | 18 | 3 | 157 |
+| [Corporate tax](#corporate-tax) | 127 | 8 | 5 | 0 | 18 | 3 | 161 |
 | [Local taxes](#local-taxes) | 47 | 1 | 0 | 0 | 5 | 1 | 54 |
 | [Forms](#forms) | 93 | 4 | 0 | 2 | 10 | 4 | 113 |
 | [Company law](#company-law) | 105 | 3 | 1 | 0 | 5 | 3 | 117 |
-| [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 2 | 0 | 5 | 3 | 84 |
+| [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 5 | 0 | 5 | 3 | 87 |
 | [Other](#other) | 29 | 0 | 5 | 0 | 10 | 4 | 48 |
-| **Total** | **851** | **17** | **9** | **3** | **118** | **52** | **1050** |
+| **Total** | **851** | **17** | **16** | **3** | **118** | **52** | **1057** |
 
 ## Differences from the text
 
@@ -707,6 +707,10 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-167 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Change of real activity: added activity or activity given up changing by more than 50 % the turnover, or both the headcount and the gross fixed assets | CGI art. 221, 5, b | partial | `activityChange` | Kledg does not know if an activity was added or given up: tests both and warns |
 | IS-168 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Statement of the gains in deferral filed with each return under a deferral regime, and register of deferred gains on non-depreciable assets kept until the end of the third year after the last asset left | CGI art. 54 septies, I and II | calls | `deferredGainsStatements` | triggers on merger/contribution gains of 2059-B cadre B or transferred deficits |
 | IS-169 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Fine of 5 % of the sums omitted from the documents of CGI art. 1763, I (1 % for really deductible sums of a, b, c; none for a first offence repaired by 31 December of the next year) | CGI art. 1763, I (versions of 2022, 2025-02-16 and 2026-02-21) | calls | `missingStatementFine` | no penalty warning |
+| IS-170 | `lib/management-fees/compute.ts:122` `computeManagementFees` | Return 2257-SD on the transfer pricing policy: due from 50 M€ of turnover or gross assets, or held by or holding such an entity, or in a tax group with one (filed by the parent), within six months of the result return | CGI art. 223 quinquies B (not cited) | api-unused | `transferPricingReturn` | management fees are billed intra-group but Kledg holds neither group turnover nor the 2257 |
+| IS-171 | `lib/management-fees/compute.ts:122` `computeManagementFees` | Transfer pricing documentation (master file, local file) from 400 M€, 150 M€ for exercices opened from 2024, produced within thirty days of a formal notice; extra file for associated entities in a non-cooperative State; fine of up to 0,5 % of the transactions or 5 % of the reassessments, at least 10 000 € then 50 000 € | LPF art. L13 AA; LPF art. L13 AB; CGI art. 1735 ter (not cited) | api-unused | `transferPricingDocumentation`, `transferPricingDocumentationFine` | outside the size of Kledg's companies |
+| IS-172 | `lib/corporate-tax/compute.ts:225` `computeCorporateTax (subtotal K7)` | CFC rule: profits of a branch abroad or of an entity more than 50 % (5 %) held under a privileged tax regime taxed in France in the share held, deemed received the first day of the month after its closing, local tax and treaty withholdings set off, unless EU without artificial arrangement or main purpose shown; full or reduced statement attached to the return | CGI art. 209 B; CGI ann. II art. 102 Z; CGI art. 238 A (not cited) | api-unused | `controlledForeignCompany` | Kledg holds no foreign holding and computes no share of foreign profit |
+| IS-173 | `lib/liasse/form-2065.ts:105` `form2065 (crédit d'impôt outre-mer)` | Declaration of overseas productive investments (199 undecies A to C, 217 undecies, 217 duodecies from 2018-12-31, 244 quater W, X, Y from 2022) with the return of the exercice of the investment, lessee identity for a leased investment, on the 2083-SD | CGI art. 242 sexies (not cited) | api-unused | `overseasInvestmentDeclaration` | the 2065 has the 244 quater W checkbox only; no 2083-SD |
 
 ## Local taxes
 
@@ -1093,6 +1097,9 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | PAY-080 | `lib/remuneration/rules.ts:209` `readContext (forfait social)` | Forfait social 8 % on the employer prévoyance contribution from eleven employees | CSS art. L137-15, L137-16 | calls | `forfaitSocial`, `employerThresholds` | Moved from social-contributions.ts: rate from forfaitSocial, liability from employerThresholds; applied to the prévoyance at social-contributions.ts:204. |
 | PAY-081 | `lib/remuneration/rules.ts:250` `readContext (versement mobilité)` | Versement mobilité at the local rate from eleven employees | CGCT art. L2333-64, L2333-67 | calls | `employerThresholds` | Moved from social-contributions.ts: liability from employerThresholds (mobility_payment); the local rate is a user input (no law value). |
 | PAY-082 | `lib/remuneration/sources.ts:18` `REMUNERATION_SOURCES labels` | Source labels hard-code values: 509 € à 14 555 €, 15 % jusqu'à 42 500 €, 48 060 €, 450 fois le SMIC, 0,25/0,34/0,29 %, 8 %, FNAL rates, 10,6 % | Various (CGI 83, 219; arrêté PASS 2026; CSS D633-2...) | calls | `socialSecurityCeiling`, `csgRate`, `selfEmployedHealthContribution`, `selfEmployedCsgBase` | labels of articles in force no longer carry figures (1,75 %, L232-10 fractions, 10 % of capital, 40 % removed); still hard-coded, as values of dated texts: LFSS 2026 'CSG de 10,6 %' (csgRate investment), décret 2024-688 'maladie 8,5 % jusqu'à 3 PASS, abattement de 26 %' (selfEmployedHealthContribution, selfEmployedContributionBase), arrêté PASS 2026 '48 060 €' (socialSecurityCeiling); sources.ts imports none, and the list is the same whatever year is simulated |
+| PAY-086 | `lib/remuneration/income-tax.ts:80` `incomeTax` | Withholding at source on salaries, pensions and annuities of French source paid to a président or employee not tax-resident in France: yearly tariff 0 %, 12 %, 20 % (8 %, 14,4 % overseas) with limits revised each year, divided by period; minimum tax of 20 % / 30 % set against it; paid and declared on the 2494-SD by the 15th of the month after the quarter | CGI art. 182 A; CGI art. 197 A; CGI art. 1671 A (not cited) | api-unused | `nonResidentSalaryWithholding`, `nonResidentMinimumTax`, `nonResidentWithholdingPayment` | Kledg computes the income tax of a resident only; the non-resident président is not recorded |
+| PAY-087 | `lib/remuneration/rules.ts:30` `RULES` | Withholding at source on the gains of stock options, free shares and BSPCE of non-resident beneficiaries: BSPCE at 12,8 % or 30 % (final), other gains at the 182 A tariff on the year total, 75 % in a non-cooperative State; paid with the 2494-BIS-SD by the 15th of the month after the quarter | CGI art. 182 A ter; CGI art. 1671 A (not cited) | api-unused | `nonResidentEquityWithholding` | Kledg records no grant of options, free shares or BSPCE |
+| PAY-085 | `lib/remuneration/rules.ts:30` `RULES` | Individual statement of the gains of stock options, free shares (granted from 2012-09-28) and BSPCE, given to each beneficiary by 1 March of the next year, duplicate to the tax office when not in the DSN, copy to the account keeper by 1 March or at the sale | CGI ann. III art. 38 septdecies; CGI ann. III art. 41 V bis (not cited) | api-unused | `equityGainStatement` | Kledg records no grant of options, free shares or BSPCE |
 | PAY-083 | `lib/declarations/status.ts:156` `deriveStatus` | Late social contributions: 5 % plus 0,2 % a month or fraction (0,4 % until 11 March 2018); remission once paid, the 0,2 % only when paid within 30 days | CSS art. R243-16; R243-18; R243-20 (not cited) | api-unused | `socialLateSurcharge`, `socialSurchargeRemission` | an overdue URSSAF payment gets no surcharge; socialLateSurcharge (Securite_sociale_r243_16, Securite_sociale_r243_18) and socialSurchargeRemission (Securite_sociale_r243_20) (PAY-LATE-CONTRIBUTIONS) |
 | PAY-084 | `lib/declarations/status.ts:156` `deriveStatus` | DSN filed late: 1,5 % of the monthly ceiling per employee and per month or fraction, capped at 150 % of the ceiling within five days once a year | CSS art. R243-12 (not cited) | api-unused | `dsnLatePenalty` | an overdue DSN gets no penalty; dsnLatePenalty (Securite_sociale_r243_12) with the ceiling of the due date (PAY-LATE-DSN) |
 

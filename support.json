@@ -364,11 +364,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -385,7 +385,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -481,11 +485,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 70,
+     "rules": 73,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -493,6 +497,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -822,11 +829,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -843,7 +850,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -939,11 +950,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 70,
+     "rules": 73,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -951,6 +962,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -1283,11 +1297,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1304,7 +1318,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -1400,11 +1418,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 87,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -1412,6 +1430,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -1742,11 +1763,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1763,7 +1784,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -1859,11 +1884,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 87,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -1871,6 +1896,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -2461,9 +2489,6 @@
      "IR-2042-C-PRO",
      "IR-MICRO-DECLARATION",
      "IR-PAS-ACOMPTE",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -2628,11 +2653,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2649,7 +2674,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -2745,11 +2774,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 70,
+     "rules": 73,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -2757,6 +2786,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -3088,11 +3120,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3109,7 +3141,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -3205,11 +3241,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 87,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -3217,6 +3253,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -3549,11 +3588,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3570,7 +3609,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -3666,11 +3709,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 70,
+     "rules": 73,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -3678,6 +3721,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -4253,9 +4299,6 @@
      "IR-2044-SCI",
      "IR-2036",
      "IR-PAS-ACOMPTE",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -4417,11 +4460,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -4438,7 +4481,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -4534,11 +4581,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 87,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -4546,6 +4593,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -5110,9 +5160,6 @@
      "IR-PARTNERS",
      "IR-2042-C-PRO",
      "IR-PAS-ACOMPTE",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -5523,9 +5570,6 @@
      "IR-PARTNERS",
      "IR-2042-C-PRO",
      "IR-PAS-ACOMPTE",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -5690,11 +5734,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 153,
+     "rules": 157,
      "counts": {
       "calls": 126,
       "partial": 8,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -5711,7 +5755,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-170",
+       "IS-171",
+       "IS-172",
+       "IS-173"
       ],
       "missing": []
      }
@@ -5807,11 +5855,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 87,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -5819,6 +5867,9 @@
      "open": {
       "partial": [],
       "api-unused": [
+       "PAY-086",
+       "PAY-087",
+       "PAY-085",
        "PAY-083",
        "PAY-084"
       ],
@@ -6396,9 +6447,6 @@
      "IR-MICRO-DECLARATION",
      "IR-VERSEMENT-LIBERATOIRE",
      "IR-PAS-ACOMPTE",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",

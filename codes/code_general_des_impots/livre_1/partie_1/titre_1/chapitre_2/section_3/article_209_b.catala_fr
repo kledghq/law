@@ -1,0 +1,486 @@
+> Module Cgi_209_b
+
+> Usage de Cgi_238_a
+
+## Code général des impôts, article 209 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section III : Détermination du bénéfice imposable_
+
+**Ce que l'article calcule.** Le champ BénéficesÉtrangers dit si les
+bénéfices ou revenus positifs d'une entreprise exploitée hors de France, ou
+d'une entité juridique établie ou constituée hors de France dont la
+personne morale passible de l'impôt sur les sociétés détient directement ou
+indirectement plus de 50 % (5 % quand plus de 50 % sont détenus par des
+entreprises établies en France agissant de concert ou liées au sens de
+l'article 57), sont imposables en France quand l'entreprise ou l'entité est
+soumise à un régime fiscal privilégié au sens de l'article 238 A (module
+Cgi_238_a) (I, 1) ; sauf dans un État de l'Union européenne hors montage
+artificiel (II) ou quand la personne morale démontre que les opérations ont
+principalement un autre objet et un autre effet que la localisation des
+bénéfices, ce qui est réputé démontré pour une activité industrielle ou
+commerciale effective dans l'État d'établissement (III). Il donne la part
+imposable (la proportion des actions, parts ou droits financiers détenus
+pour une entité), le jour où elle est réputée acquise (premier jour du mois
+qui suit la clôture de l'exercice de l'entité, 3), l'impôt local imputable
+(4) et les retenues imputables (5).
+
+Lectures retenues. La date d'appréciation est la date de clôture de
+l'exercice de l'entreprise ou de l'entité ; le régime fiscal privilégié
+s'apprécie selon la rédaction de l'article 238 A de ce jour (impôt local
+inférieur de 40 % ou plus à l'impôt français depuis 2020). Le taux de
+détention pour le seuil compte les détentions indirectes du 2 (chaîne
+multipliée, détentions des a à d) ; celui de la part imposable n'en compte
+pas les a à d (dernier alinéa du 2) : ce sont deux entrées. Le bénéfice
+déterminé selon les règles du code (3) est une entrée ; un résultat négatif
+n'est pas imposé. L'impôt local imputable est sa part dans la proportion
+détenue, s'il est comparable à l'impôt sur les sociétés ; l'article ne le
+plafonne pas. Les retenues du 5 sont imputables quand l'État de la source
+est la France ou un État lié par une convention non non coopératif : leur
+montant au taux de la convention est une entrée. Les obligations
+déclaratives sont à l'article 102 Z de l'annexe II (module Cgian2_102_z).
+Avant le 1er janvier 2018, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi209b_2015_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Forme:
+  # « exploite une entreprise hors de France ».
+  -- EntrepriseExploitée
+  # « détient [...] dans une entité juridique : personne morale, organisme,
+  # fiducie ou institution comparable, établie ou constituée hors de
+  # France ».
+  -- EntitéJuridique
+
+déclaration champ d'application BénéficesÉtrangers:
+  # Date de clôture de l'exercice de l'entreprise ou de l'entité.
+  entrée date_appréciation contenu date
+  entrée forme contenu Forme
+  # Taux de détention directe ou indirecte des actions, parts, droits
+  # financiers ou droits de vote (2, détentions des a à d comprises).
+  entrée taux_de_détention contenu décimal
+  # Plus de 50 % de l'entité sont détenus par des entreprises établies en
+  # France agissant de concert (entité cotée) ou liées au sens de l'article
+  # 57 à la personne morale.
+  entrée détenue_par_des_entreprises_françaises_liées contenu booléen
+  # Proportion des actions, parts ou droits financiers détenus pour la part
+  # imposable (sans les détentions des a à d).
+  entrée proportion_détenue contenu décimal
+  # Pour l'article 238 A : non imposable, impôt acquitté localement et impôt
+  # qui aurait été dû en France.
+  entrée non_imposable contenu booléen
+  entrée impôt_local contenu argent
+  entrée impôt_en_france contenu argent
+  entrée établie_dans_l_union_européenne contenu booléen
+  entrée montage_artificiel contenu booléen
+  # III : la personne morale démontre que les opérations ont principalement
+  # un objet et un effet autres que la localisation des bénéfices.
+  entrée preuve_objet_principal contenu booléen
+  # III : activité industrielle ou commerciale effective exercée
+  # principalement sur le territoire de l'État d'établissement.
+  entrée activité_industrielle_ou_commerciale_effective contenu booléen
+  # Bénéfices ou revenus de l'exercice déterminés selon les règles du code.
+  entrée bénéfice contenu argent
+  # L'impôt acquitté localement est comparable à l'impôt sur les sociétés.
+  entrée impôt_local_comparable contenu booléen
+  # Retenues à la source sur dividendes, intérêts ou redevances d'un autre
+  # État qui remplissent les conditions du 5, au taux de la convention.
+  entrée retenues_de_source_tierce contenu argent
+  interne texte contenu Texte
+  interne seuil contenu décimal
+  interne proportion contenu décimal
+  résultat applicable contenu booléen
+  résultat contrôle contenu booléen
+  résultat régime_privilégié contenu booléen
+  résultat exclu_par_le_ii contenu booléen
+  résultat exclu_par_le_iii contenu booléen
+  résultat imposable contenu booléen
+  résultat revenu_imposable contenu argent
+  résultat date_acquisition contenu date
+  résultat impôt_local_imputable contenu argent
+  résultat retenues_imputables contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Tenu à compter du 1er janvier 2018.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi209b_2015_01_01
+```
+
+### Version à compter du 2015-01-01 | LEGIARTI000029355796
+
+I. – 1. Lorsqu'une personne morale établie en France et passible de l'impôt
+sur les sociétés exploite une entreprise hors de France ou détient directement
+ou indirectement plus de 50 % des actions, parts, droits financiers ou droits
+de vote dans une entité juridique : personne morale, organisme, fiducie ou
+institution comparable, établie ou constituée hors de France et que cette
+entreprise ou entité juridique est soumise à un régime fiscal privilégié au
+sens de l'article 238 A, les bénéfices ou revenus positifs de cette entreprise
+ou entité juridique sont imposables à l'impôt sur les sociétés. Lorsqu'ils
+sont réalisés par une entité juridique, ils sont réputés constituer un revenu
+de capitaux mobiliers imposable de la personne morale établie en France dans
+la proportion des actions, parts ou droits financiers qu'elle détient
+directement ou indirectement.
+
+Le taux de détention mentionné à l'alinéa précédent est ramené à 5 % lorsque
+plus de 50 % des actions, parts, droits financiers ou droits de vote de
+l'entité juridique établie ou constituée hors de France sont détenus par des
+entreprises établies en France qui, dans le cas où l'entité étrangère est
+cotée sur un marché réglementé, agissent de concert ou bien par des
+entreprises qui sont placées directement ou indirectement dans une situation
+de contrôle ou de dépendance au sens de l'article 57 à l'égard de la personne
+morale établie en France.
+
+2. Les actions, parts, droits financiers ou droits de vote détenus
+indirectement par la personne morale visée au 1 s'entendent des actions,
+parts, droits financiers ou droits de vote détenus par l'intermédiaire d'une
+chaîne d'actions, de parts, de droits financiers ou de droits de vote ;
+l'appréciation du pourcentage des actions, parts, droits financiers ou droits
+de vote ainsi détenus s'opère en multipliant entre eux les taux de détention
+successifs.
+
+La détention indirecte s'entend également des actions, parts, droits
+financiers ou droits de vote détenus directement ou indirectement :
+
+a. Par les salariés ou les dirigeants de droit ou de fait de la personne
+morale mentionnée au 1 ;
+
+b. Par une personne physique, son conjoint, ou leurs ascendants ou descendants
+lorsque l'une au moins de ces personnes est directement ou indirectement
+actionnaire, porteuse de parts, titulaire de droits financiers ou de droits de
+vote dans cette personne morale ;
+
+c. Par une entreprise ou une entité juridique ayant en commun avec cette
+personne morale un actionnaire, un porteur de parts ou un titulaire de droits
+financiers ou de droits de vote qui dispose directement ou indirectement du
+nombre le plus élevé de droits de vote dans cette entreprise ou entité
+juridique et dans cette personne morale ;
+
+d. Par un partenaire commercial de la personne morale dès lors que les
+relations entre cette personne morale et ce partenaire sont telles qu'il
+existe entre eux un lien de dépendance économique.
+
+Toutefois, les actions, parts, droits financiers ou droits de vote mentionnés
+aux a, b, c et d ne sont pas pris en compte pour le calcul du pourcentage de
+résultat de l'entité juridique établie hors de France, qui est réputé
+constituer un revenu de capitaux mobiliers de la personne morale.
+
+3. Le bénéfice de l'entreprise ou le revenu de capitaux mobiliers mentionné au
+1 est réputé acquis le premier jour du mois qui suit la clôture de l'exercice
+de l'entreprise ou de l'entité juridique établie ou constituée hors de France.
+Il est déterminé selon les règles fixées par le présent code à l'exception des
+dispositions prévues à l'article 223 A et à l'article 223 A bis.
+
+4. L'impôt acquitté localement par l'entreprise ou l'entité juridique, établie
+hors de France, est imputable sur l'impôt établi en France, à condition d'être
+comparable à l'impôt sur les sociétés et, s'il s'agit d'une entité juridique,
+dans la proportion mentionnée à la dernière phrase du premier alinéa du 1.
+
+5. Lorsque les produits ou revenus de l'entreprise ou de l'entité juridique
+comprennent des dividendes, intérêts ou redevances qui proviennent d'un Etat
+ou territoire autre que celui dans lequel l'entreprise ou l'entité juridique
+est établie ou constituée, les retenues à la source auxquelles ont donné lieu
+ces dividendes, intérêts ou redevances sont imputables dans la proportion
+mentionnée à la dernière phrase du premier alinéa du 1 sur l'impôt sur les
+sociétés dû par la personne morale établie en France. Cette imputation est
+toutefois subordonnée à la condition que l'Etat ou le territoire d'où
+proviennent ces dividendes, intérêts ou redevances soit la France ou un Etat
+ou territoire qui est lié à la France par une convention d'élimination des
+doubles impositions en matière d'impôt sur les revenus et qui n'est pas non
+coopératif au sens de l'article 238-0 A, auquel cas l'imputation se fait au
+taux fixé dans la convention.
+
+II. – Les dispositions du I ne sont pas applicables :
+
+– si l'entreprise ou l'entité juridique est établie ou constituée dans un Etat
+de la Communauté européenne et
+
+– si l'exploitation de l'entreprise ou la détention des actions, parts, droits
+financiers ou droits de vote de l'entité juridique par la personne morale
+passible de l'impôt sur les sociétés ne peut être regardée comme constitutive
+d'un montage artificiel dont le but serait de contourner la législation
+fiscale française.
+
+III. – En dehors des cas mentionnés au II, le I ne s'applique pas lorsque la
+personne morale établie en France démontre que les opérations de l'entreprise
+ou de l'entité juridique établie ou constituée hors de France ont
+principalement un objet et un effet autres que de permettre la localisation de
+bénéfices dans un Etat ou territoire où elle est soumise à un régime fiscal
+privilégié.
+
+Cette condition est réputée remplie notamment lorsque l'entreprise ou l'entité
+juridique établie ou constituée hors de France a principalement une activité
+industrielle ou commerciale effective exercée sur le territoire de l'Etat de
+son établissement ou de son siège.
+
+III. – bis (Abrogé).
+
+IV. – Un décret en Conseil d'Etat fixe les conditions d'application du présent
+article et notamment les modalités permettant d'éviter la double imposition
+des bénéfices ou revenus de capitaux mobiliers effectivement répartis ainsi
+que les obligations déclaratives de la personne morale.
+
+```catala
+champ d'application BénéficesÉtrangers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi209b_2015_01_01
+
+  # I, 1 : « plus de 50 % » ; « ramené à 5 % lorsque plus de 50 % [...]
+  # sont détenus par des entreprises établies en France ».
+  définition seuil égal à
+    si détenue_par_des_entreprises_françaises_liées alors 5 % sinon 50 %
+  définition contrôle égal à
+    applicable
+    et (selon forme sous forme
+        -- EntrepriseExploitée: vrai
+        -- EntitéJuridique: taux_de_détention > seuil)
+
+  # « soumise à un régime fiscal privilégié au sens de l'article 238 A ».
+  définition régime_privilégié égal à
+    applicable
+    et (résultat de Cgi_238_a.DéductibilitéDépense avec {
+      -- date_appréciation: date_appréciation
+      -- dépense: Cgi_238_a.Dépense {
+           -- nature: Cgi_238_a.NatureDépense.AutreDépense
+           -- montant: 0 €
+           -- état_non_coopératif: faux
+           -- non_imposable: non_imposable
+           -- impôt_acquitté: impôt_local
+           -- impôt_en_france: impôt_en_france
+           -- emprunt_antérieur_au_1er_mars_2010: faux
+           -- preuve_opérations_réelles: faux
+           -- preuve_objet_principal: faux } }).régime_privilégié
+
+  # II : « dans un Etat de la Communauté européenne et [...] ne peut être
+  # regardée comme constitutive d'un montage artificiel ».
+  définition exclu_par_le_ii égal à
+    établie_dans_l_union_européenne et non montage_artificiel
+
+  # III : « En dehors des cas mentionnés au II », la démonstration ; « réputée
+  # remplie notamment lorsque » l'activité industrielle ou commerciale est
+  # effective.
+  définition exclu_par_le_iii égal à
+    non exclu_par_le_ii
+    et (preuve_objet_principal
+        ou activité_industrielle_ou_commerciale_effective)
+
+  définition imposable égal à
+    contrôle et régime_privilégié
+    et non exclu_par_le_ii et non exclu_par_le_iii
+
+  # « dans la proportion des actions, parts ou droits financiers qu'elle
+  # détient directement ou indirectement » ; une entreprise exploitée est
+  # imposée sur tout son bénéfice.
+  définition proportion égal à
+    selon forme sous forme
+    -- EntrepriseExploitée: 1,0
+    -- EntitéJuridique: proportion_détenue
+
+  # « les bénéfices ou revenus positifs ».
+  définition revenu_imposable égal à
+    si imposable et bénéfice > 0 € alors bénéfice * proportion sinon 0 €
+
+  # 3 : « réputé acquis le premier jour du mois qui suit la clôture de
+  # l'exercice ».
+  définition date_acquisition égal à
+    Date.premier_jour_du_mois de (date_appréciation + 1 mois)
+
+  # 4 : « imputable sur l'impôt établi en France, à condition d'être
+  # comparable à l'impôt sur les sociétés et, s'il s'agit d'une entité
+  # juridique, dans la proportion ».
+  définition impôt_local_imputable égal à
+    si revenu_imposable > 0 € et impôt_local_comparable
+    alors impôt_local * proportion sinon 0 €
+
+  # 5 : imputables « dans la proportion mentionnée à la dernière phrase du
+  # premier alinéa du 1 ».
+  définition retenues_imputables égal à
+    si revenu_imposable > 0 € alors retenues_de_source_tierce * proportion
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBénéfices:
+  résultat avant contenu BénéficesÉtrangers
+  résultat base contenu BénéficesÉtrangers
+  résultat cinquante contenu BénéficesÉtrangers
+  résultat cinq contenu BénéficesÉtrangers
+  résultat non_privilegie contenu BénéficesÉtrangers
+  résultat quarante contenu BénéficesÉtrangers
+  résultat moitie_2019 contenu BénéficesÉtrangers
+  résultat ue contenu BénéficesÉtrangers
+  résultat ue_montage contenu BénéficesÉtrangers
+  résultat activite contenu BénéficesÉtrangers
+  résultat entreprise contenu BénéficesÉtrangers
+  résultat perte contenu BénéficesÉtrangers
+  résultat grand contenu BénéficesÉtrangers
+
+champ d'application TestBénéfices:
+  définition avant égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2017-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition base égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition cinquante égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 50 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 50 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition cinq égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 6 %
+    -- détenue_par_des_entreprises_françaises_liées: vrai
+    -- proportion_détenue: 6 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition non_privilegie égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 150 001 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition quarante égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 150 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition moitie_2019 égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2019-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 125 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition ue égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: vrai
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition ue_montage égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: vrai
+    -- montage_artificiel: vrai -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition activite égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: vrai
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition entreprise égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntrepriseExploitée -- taux_de_détention: 0,0
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 0,0 -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 1 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition perte égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 60 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 60 % -- non_imposable: faux -- impôt_local: 100 000 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: -500 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  définition grand égal à résultat de BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- forme: EntitéJuridique -- taux_de_détention: 75 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 75 % -- non_imposable: vrai -- impôt_local: 0 €
+    -- impôt_en_france: 250 000 € -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 30 000 000 € -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 10 000 € }
+  assertion non avant.applicable et non avant.imposable
+  # 100 000 € d'impôt local pour 250 000 € en France : 60 % de moins.
+  assertion base.contrôle et base.régime_privilégié et base.imposable
+  assertion base.revenu_imposable = 600 000 € et base.date_acquisition = |2027-01-01|
+  assertion base.impôt_local_imputable = 60 000 € et base.retenues_imputables = 6 000 €
+  # « plus de 50 % » : 50 % ne suffit pas.
+  assertion non cinquante.contrôle et non cinquante.imposable
+  assertion cinq.contrôle et cinq.revenu_imposable = 60 000 €
+  # 40 % de moins exactement : privilégié depuis 2020 ; un euro de plus,
+  # non.
+  assertion non non_privilegie.régime_privilégié
+  assertion quarante.régime_privilégié
+  # En 2019 : « inférieur de plus de la moitié » (50 % de moins : non).
+  assertion non moitie_2019.régime_privilégié
+  assertion ue.exclu_par_le_ii et non ue.imposable
+  assertion non ue_montage.exclu_par_le_ii et ue_montage.imposable
+  assertion activite.exclu_par_le_iii et non activite.imposable
+  assertion entreprise.contrôle et entreprise.revenu_imposable = 1 000 000 €
+  assertion perte.imposable et perte.revenu_imposable = 0 € et perte.impôt_local_imputable = 0 €
+  assertion grand.revenu_imposable = 22 500 000 €
+```
