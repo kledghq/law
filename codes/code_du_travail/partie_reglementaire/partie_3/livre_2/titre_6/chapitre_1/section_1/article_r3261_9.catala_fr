@@ -1,0 +1,135 @@
+> Module Travail_r3261_9
+> Usage de Travail_r3261_1
+
+## Code du travail, article R3261-9
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre VI : Avantages divers ; Chapitre Ier : Frais de transport ; Section 1 Prise en charge des frais de transports publics dans la région Ile-de-france_
+
+**Prise en charge des abonnements de transport d'un salarié à temps
+partiel.** PriseEnChargeTempsPartiel donne la prise en charge des titres
+d'abonnement (article R. 3261-1) d'un salarié à temps partiel : la même que
+celle d'un salarié à temps complet s'il travaille au moins la moitié de la
+durée légale hebdomadaire, ou de la durée conventionnelle si elle lui est
+inférieure ; sinon à proportion de ses heures par rapport à cette moitié.
+Lectures retenues : les heures du salarié et la durée de référence (légale
+ou conventionnelle si inférieure) sont des entrées hebdomadaires ; la
+prise en charge est au centime le plus proche. Rédaction du 1er janvier 2009
+seule tenue ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr32619_2009_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PriseEnChargeTempsPartiel:
+  entrée date_appréciation contenu date
+  entrée coût_titres contenu argent
+  # Heures hebdomadaires du salarié.
+  entrée heures_salarié contenu décimal
+  # Durée hebdomadaire légale, ou conventionnelle si elle lui est inférieure.
+  entrée durée_temps_complet contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat proportion contenu décimal
+  résultat prise_en_charge contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Travailr32619_2009_01_01
+```
+
+### Version à compter du 2009-01-01 | LEGIARTI000020080251
+
+Le salarié à temps partiel, employé pour un nombre d'heures égal ou supérieur
+à la moitié de la durée légale hebdomadaire ou conventionnelle, si cette
+dernière lui est inférieure, bénéficie d'une prise en charge équivalente à
+celle d'un salarié à temps complet.
+
+Le salarié à temps partiel, employé pour un nombre d'heures inférieur à la
+moitié de la durée du travail à temps complet défini conformément au premier
+alinéa, bénéficie d'une prise en charge calculée à due proportion du nombre
+d'heures travaillées par rapport à la moitié de la durée du travail à temps
+complet.
+
+### Règles
+
+```catala
+champ d'application PriseEnChargeTempsPartiel:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Premier alinéa : au moins la moitié de la durée, prise en charge
+  # équivalente à celle d'un temps complet ; second alinéa : « à due
+  # proportion du nombre d'heures travaillées par rapport à la moitié de la
+  # durée du travail à temps complet ».
+  définition proportion égal à
+    soit moitié égal à durée_temps_complet / 2,0 dans
+    si non applicable alors 0,0
+    sinon si heures_salarié >= moitié alors 1,0
+    sinon heures_salarié / moitié
+
+  définition prise_en_charge égal à
+    si non applicable alors 0 €
+    sinon
+      (résultat de Travail_r3261_1.PriseEnCharge avec {
+        -- date_appréciation: date_appréciation
+        -- coût_titres: coût_titres }).prise_en_charge * proportion
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTempsPartiel:
+  résultat moitié contenu PriseEnChargeTempsPartiel
+  résultat dix_heures contenu PriseEnChargeTempsPartiel
+  résultat conventionnel contenu PriseEnChargeTempsPartiel
+  résultat avant contenu PriseEnChargeTempsPartiel
+
+champ d'application TestTempsPartiel:
+  définition moitié égal à résultat de PriseEnChargeTempsPartiel avec {
+    -- date_appréciation: |2026-01-01| -- coût_titres: 88,80 €
+    -- heures_salarié: 17,5 -- durée_temps_complet: 35,0 }
+  assertion moitié.proportion = 1,0
+  assertion moitié.prise_en_charge = 44,40 €
+  définition dix_heures égal à résultat de PriseEnChargeTempsPartiel avec {
+    -- date_appréciation: |2026-01-01| -- coût_titres: 88,80 €
+    -- heures_salarié: 10,0 -- durée_temps_complet: 35,0 }
+  assertion dix_heures.prise_en_charge = 25,37 €
+  définition conventionnel égal à résultat de PriseEnChargeTempsPartiel avec {
+    -- date_appréciation: |2026-01-01| -- coût_titres: 88,80 €
+    -- heures_salarié: 16,0 -- durée_temps_complet: 32,0 }
+  assertion conventionnel.prise_en_charge = 44,40 €
+  définition avant égal à résultat de PriseEnChargeTempsPartiel avec {
+    -- date_appréciation: |2008-12-31| -- coût_titres: 88,80 €
+    -- heures_salarié: 16,0 -- durée_temps_complet: 35,0 }
+  assertion non avant.applicable
+  assertion avant.prise_en_charge = 0 €
+```
