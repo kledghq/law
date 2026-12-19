@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../README.md) › [Section II : Revenus imposables](../README.md)
 
-334 articles, 23 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+334 articles, 24 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -10,7 +10,7 @@
 - [II : Bénéfices industriels et commerciaux](ii/README.md): 109 articles, 10 in Catala
 - [III : Rémunérations allouées aux gérants et associés de certaines sociétés](iii/README.md): 1 article, 1 in Catala
 - [IV : Bénéfices de l'exploitation agricole](iv/README.md): 35 articles
-- [V : Traitements, salaires, pensions et rentes viagères](v/README.md): 38 articles, 2 in Catala
+- [V : Traitements, salaires, pensions et rentes viagères](v/README.md): 38 articles, 3 in Catala
 - [VI : Bénéfices des professions non commerciales](vi/README.md): 18 articles, 1 in Catala
 - [VII : Revenus des capitaux mobiliers](vii/README.md): 58 articles, 5 in Catala
 - [VII ter : Plus-values de cession à titre onéreux de biens ou de droits de toute nature](vii_ter/README.md): 28 articles

@@ -320,7 +320,9 @@
         "researchTaxCredit",
         "researchCreditImputation",
         "researchCreditClaimUse",
-        "researchCreditClaimRefund"
+        "researchCreditClaimRefund",
+        "familyTaxCredit",
+        "form2069ALines"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
@@ -389,7 +391,8 @@
         "note": "nonProfessionalAssetsTest calls nonProfessionalAssetsTax with a zero base only to flag a company that may be liable, from book values and passive income; the balance deadline names the tax. Missing: the tax itself (classification and market value of the assets at the closing, control by natural persons), its annex to the return and its entry."
       },
       "law": [
-        "nonProfessionalAssetsTax"
+        "nonProfessionalAssetsTax",
+        "nonProfessionalAssetsTaxFiling"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },

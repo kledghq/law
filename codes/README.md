@@ -118,7 +118,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code de la route](code_de_la_route/README.md): 1174 articles
 - [Code de la santé publique](code_de_la_sante_publique/README.md): 13697 articles
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
-- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 60 in Catala
+- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 61 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
 - [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles, 1 in Catala
 - [Code de procédure pénale](code_de_procedure_penale/README.md): 8817 articles
@@ -146,14 +146,14 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 68 in Catala
+- [Code du travail](code_du_travail/README.md): 11625 articles, 70 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 201 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 203 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 19 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 14 in Catala

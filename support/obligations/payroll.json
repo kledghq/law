@@ -60,7 +60,8 @@
         "mobilityPaymentLiability",
         "apprenticeshipTax",
         "executiveDeathCover",
-        "dsnDeadline"
+        "dsnDeadline",
+        "severanceCsgBase"
       ]
     },
     {
@@ -210,7 +211,9 @@
         "note": "Withholding at the rate the DGFiP sent, typed on the contract with the identifier of that rate from its compte rendu (or read from an imported DSN), or at the neutral grid of defaultWithholding; shown on the payslip with its base, rate and amount; declared in S21.G00.50 (006, 007, 008 the identifier, required with type 01 by CCH-11, 009); paid through a DGFiP payment block when an IBAN is set and booked to 4421 (tests compute-payslip.test.ts, dsn.test.ts, payroll.db.test.ts). The rate typed without its identifier blocks the DSN with a message saying what to fill in. Simple case (the président, metropolitan France); outside it: the short-contract abatement and the overseas grids of defaultWithholding are not applied. Reviewed against the code on 2026-12-14 (Kledg branch claude/payroll-dsn-gaps)."
       },
       "law": [
-        "defaultWithholding"
+        "defaultWithholding",
+        "severanceIncomeTaxExemption",
+        "employerHealthTaxableShare"
       ]
     },
     {
@@ -536,7 +539,9 @@
       },
       "law": [
         "disabledEmploymentObligation",
-        "disabledEmploymentContribution"
+        "disabledEmploymentContribution",
+        "yearlyObligationThreshold",
+        "disabledEmploymentDeclarationPeriod"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
@@ -565,7 +570,8 @@
       },
       "law": [
         "participationRequired",
-        "participationReserve"
+        "participationReserve",
+        "yearlyObligationThreshold"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
@@ -594,7 +600,8 @@
       },
       "law": [
         "forfaitSocial",
-        "forfaitSocialLiability"
+        "forfaitSocialLiability",
+        "dsnContributionCodes"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
@@ -993,7 +1000,8 @@
       },
       "law": [
         "constructionEffort",
-        "constructionEffortContribution"
+        "constructionEffortContribution",
+        "yearlyObligationThreshold"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
@@ -1054,7 +1062,8 @@
         "note": "apprenticeshipSurcharge exists in @kledg/law; Kledg does not call it."
       },
       "law": [
-        "apprenticeshipSurcharge"
+        "apprenticeshipSurcharge",
+        "yearlyObligationThreshold"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
@@ -1204,7 +1213,8 @@
         "note": "Kledg records no exposure and the DSN export writes none."
       },
       "law": [
-        "riskExposure"
+        "riskExposure",
+        "riskExposureDeclaration"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
@@ -1709,7 +1719,8 @@
         "note": "Kledg's law package has conventionalTerminationFloor for the indemnity but the contribution is not computed on the payslip or the DSN."
       },
       "law": [
-        "terminationContribution"
+        "terminationContribution",
+        "dsnContributionCodes"
       ]
     },
     {

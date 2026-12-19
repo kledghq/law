@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III](../README.md)
 
-143 articles, 11 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+143 articles, 12 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -52,7 +52,7 @@
 - [XXVII : Crédit d'impôt pour dépenses de recherche effectuées par les entreprises industrielles et commerciales ou agricoles](xxvii/README.md): 2 articles, 1 in Catala
 - [XXVIII : Crédit d'impôt pour dépenses de formation.](xxviii/README.md): 1 article
 - [XXX : Crédit d'impôt pour certains investissements réalisés et exploités en Corse](xxx/README.md): 1 article
-- [XXXI : Crédit d'impôt famille](xxxi/README.md): 1 article
+- [XXXI : Crédit d'impôt famille](xxxi/README.md): 1 article, 1 in Catala
 - [XXXIV : Crédit d'impôt pour relocalisation d'activité en France](xxxiv/README.md): 1 article
 - [XXXV : Crédit d'impôt au titre des avances remboursables ne portant pas intérêt pour financer l'acquisition ou la construction d'une résidence principale](xxxv/README.md): 1 article
 - [XXXVI : Crédit d'impôt pour investissement dans les technologies de l'information](xxxvi/README.md): 1 article
