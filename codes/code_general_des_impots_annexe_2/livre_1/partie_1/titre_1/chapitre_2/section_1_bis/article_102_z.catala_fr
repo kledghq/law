@@ -1,0 +1,225 @@
+> Module Cgian2_102_z
+
+## Code général des impôts, annexe II, article 102 Z
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section I bis : Bénéfices réalisés par l'intermédiaire de sociétés établies dans des pays à régime fiscal privilégié_
+
+**Ce que l'article calcule.** Le champ DéclarationJointe dit quelle
+déclaration la personne morale passible de l'impôt sur les sociétés joint à
+sa déclaration de résultats au titre de l'article 209 B du code : la
+déclaration complète (renseignements et documents a à f) quand elle relève
+du I de cet article ; la déclaration réduite aux renseignements a et b quand
+elle estime relever de son II ou de son III, déclaration qui vaut
+indication expresse au sens de l'article 1727 (II).
+
+Lectures retenues. La date d'appréciation est la date de clôture de
+l'exercice de la personne morale. Le contenu de la déclaration (a à f) est
+dans le texte, non calculé. Les deux rédactions ne diffèrent que par le
+renvoi à l'article 1727 (2, puis 1 du II). Avant le 1er janvier 2018, aucune
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2102z_2006_10_27
+  -- Cgian2102z_2019_06_08
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationJointe:
+  entrée date_appréciation contenu date
+  # Elle relève du I de l'article 209 B (bénéfices imposables en France).
+  entrée relève_du_i contenu booléen
+  # Elle estime relever du II ou du III de l'article 209 B.
+  entrée estime_relever_du_ii_ou_du_iii contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_complète contenu booléen
+  résultat déclaration_réduite contenu booléen
+  résultat indication_expresse contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Tenu à compter du 1er janvier 2018.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgian2102z_2006_10_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgian2102z_2019_06_08
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application DéclarationJointe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I : « Lorsqu'elle relève du I de l'article 209 B [...] une déclaration
+  # comportant les renseignements et documents suivants » (a à f).
+  définition déclaration_complète égal à applicable et relève_du_i
+
+  # II : « Lorsque la personne morale [...] estime relever des dispositions
+  # du II ou du III de l'article 209 B [...] une déclaration contenant les
+  # renseignements mentionnés aux a et b du I ».
+  définition déclaration_réduite égal à
+    applicable et non relève_du_i et estime_relever_du_ii_ou_du_iii
+
+  # « La production de cette déclaration vaut indication expresse au sens
+  # du [2, puis 1] du II de l'article 1727 ».
+  définition indication_expresse égal à déclaration_réduite
+```
+
+### Version du 2006-10-27 au 2019-06-08 | LEGIARTI000006295307
+
+I.-Lorsqu'elle relève du I de l'article 209 B du code général des impôts, la
+personne morale établie en France et passible de l'impôt sur les sociétés doit
+joindre à sa déclaration de résultats une déclaration comportant les
+renseignements et documents suivants :
+
+a. Le nom ou la raison sociale ainsi que l'adresse du siège social, l'objet,
+l'activité, le lieu de la résidence fiscale, les noms, prénoms ou raisons
+sociales et l'adresse des associés et la proportion de la participation
+mentionnée à l'article 102 SA en ce qui concerne les entités juridiques
+établies ou constituées hors de France soumises à un régime fiscal privilégié,
+dans lesquelles son taux de détention, direct ou indirect en actions, parts,
+droits financiers ou droits de vote au sens du premier alinéa du 2 du I de
+l'article 209 B du code général des impôts, excède le seuil mentionné au 1 du
+I de ce dernier article ;
+
+b. Le lieu d'exercice et l'objet de l'activité de chaque entreprise établie
+hors de France soumise à un régime fiscal privilégié ;
+
+c. Pour chaque entité juridique mentionnée au a ou chaque entreprise
+mentionnée au b, l'ensemble des documents qui sont exigés des sociétés
+passibles de l'impôt sur les sociétés, y compris le bilan et le compte de
+résultats établis selon les règles fixées par les articles 102 U et 102 V ;
+
+d. Le bilan et le compte de résultats de chaque entreprise ou entité
+juridique, fournis à l'administration fiscale du pays ou territoire où elle
+est située, dans tous les cas où cette administration exige le dépôt de tels
+documents ;
+
+e. Un état faisant apparaître de manière détaillée les bénéfices ou revenus de
+capitaux mobiliers déterminés selon les règles fixées au 3 du I de l'article
+209 B du code général des impôts ;
+
+f. Pour chacune des entités juridiques établies ou constituées hors de France,
+un état faisant apparaître le montant cumulé des bénéfices ou revenus positifs
+ayant fait l'objet d'une imposition au titre de l'article 209 B du code
+général des impôts et le montant cumulé des distributions reçues de ces
+sociétés.
+
+II.-Lorsque la personne morale établie en France et passible de l'impôt sur
+les sociétés estime relever des dispositions du II ou du III de l'article 209
+B du code général des impôts, elle joint à sa déclaration de résultats une
+déclaration contenant les renseignements mentionnés aux a et b du I du présent
+article. La production de cette déclaration vaut indication expresse au sens
+du 2 du II de l'article 1727 du même code.
+
+### Version à compter du 2019-06-08 | LEGIARTI000038668471
+
+I.-Lorsqu'elle relève du I de l'article 209 B du code général des impôts, la
+personne morale établie en France et passible de l'impôt sur les sociétés doit
+joindre à sa déclaration de résultats une déclaration comportant les
+renseignements et documents suivants :
+
+a. Le nom ou la raison sociale ainsi que l'adresse du siège social, l'objet,
+l'activité, le lieu de la résidence fiscale, les noms, prénoms ou raisons
+sociales et l'adresse des associés et la proportion de la participation
+mentionnée à l'article 102 SA en ce qui concerne les entités juridiques
+établies ou constituées hors de France soumises à un régime fiscal privilégié,
+dans lesquelles son taux de détention, direct ou indirect en actions, parts,
+droits financiers ou droits de vote au sens du premier alinéa du 2 du I de
+l'article 209 B du code général des impôts, excède le seuil mentionné au 1 du
+I de ce dernier article ;
+
+b. Le lieu d'exercice et l'objet de l'activité de chaque entreprise établie
+hors de France soumise à un régime fiscal privilégié ;
+
+c. Pour chaque entité juridique mentionnée au a ou chaque entreprise
+mentionnée au b, l'ensemble des documents qui sont exigés des sociétés
+passibles de l'impôt sur les sociétés, y compris le bilan et le compte de
+résultats établis selon les règles fixées par les articles 102 U et 102 V ;
+
+d. Le bilan et le compte de résultats de chaque entreprise ou entité
+juridique, fournis à l'administration fiscale du pays ou territoire où elle
+est située, dans tous les cas où cette administration exige le dépôt de tels
+documents ;
+
+e. Un état faisant apparaître de manière détaillée les bénéfices ou revenus de
+capitaux mobiliers déterminés selon les règles fixées au 3 du I de l'article
+209 B du code général des impôts ;
+
+f. Pour chacune des entités juridiques établies ou constituées hors de France,
+un état faisant apparaître le montant cumulé des bénéfices ou revenus positifs
+ayant fait l'objet d'une imposition au titre de l'article 209 B du code
+général des impôts et le montant cumulé des distributions reçues de ces
+sociétés.
+
+II.-Lorsque la personne morale établie en France et passible de l'impôt sur
+les sociétés estime relever des dispositions du II ou du III de l'article 209
+B du code général des impôts, elle joint à sa déclaration de résultats une
+déclaration contenant les renseignements mentionnés aux a et b du I du présent
+article. La production de cette déclaration vaut indication expresse au sens
+du 1 du II de l'article 1727 du même code.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat complete contenu DéclarationJointe
+  résultat reduite contenu DéclarationJointe
+  résultat aucune contenu DéclarationJointe
+  résultat avant contenu DéclarationJointe
+  résultat nouvelle contenu Texte
+
+champ d'application TestDéclaration:
+  définition complete égal à résultat de DéclarationJointe avec {
+    -- date_appréciation: |2018-01-01| -- relève_du_i: vrai
+    -- estime_relever_du_ii_ou_du_iii: faux }
+  définition reduite égal à résultat de DéclarationJointe avec {
+    -- date_appréciation: |2026-12-31| -- relève_du_i: faux
+    -- estime_relever_du_ii_ou_du_iii: vrai }
+  définition aucune égal à résultat de DéclarationJointe avec {
+    -- date_appréciation: |2026-12-31| -- relève_du_i: faux
+    -- estime_relever_du_ii_ou_du_iii: faux }
+  définition avant égal à résultat de DéclarationJointe avec {
+    -- date_appréciation: |2017-12-31| -- relève_du_i: vrai
+    -- estime_relever_du_ii_ou_du_iii: faux }
+  définition nouvelle égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-06-08| }).texte
+  assertion complete.déclaration_complète et non complete.déclaration_réduite
+  assertion reduite.déclaration_réduite et reduite.indication_expresse
+  assertion non aucune.déclaration_complète et non aucune.déclaration_réduite
+  assertion non avant.applicable et non avant.déclaration_complète
+  assertion nouvelle sous forme Cgian2102z_2019_06_08
+```
