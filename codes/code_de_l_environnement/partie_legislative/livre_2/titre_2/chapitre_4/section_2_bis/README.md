@@ -2,11 +2,11 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Milieux physiques](../../../README.md) › [Titre II : Air et atmosphère](../../README.md) › [Chapitre IV : Mesures techniques nationales de prévention de la pollution atmosphérique et d'utilisation rationnelle de l'énergie](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+19 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Sous-section 1 : Caractérisation des véhicules en fonction de leurs émissions](sous_section_1/README.md): 8 articles
+- [Sous-section 1 : Caractérisation des véhicules en fonction de leurs émissions](sous_section_1/README.md): 8 articles, 2 in Catala
 
 ## Articles
 
