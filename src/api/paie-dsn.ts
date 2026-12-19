@@ -348,3 +348,63 @@ export function endOfContractReportDeadline(input: EndOfContractReportInput): Da
   const r1234 = R1234_9_IDS.find(([from]) => input.endedOn >= from)
   return eventDeadline(input.endedOn, d, r, r1234 ? [art('C. trav., art. R1234-9', r1234[1])] : [])
 }
+
+// Codes of two employer contributions in the DSN (cahier technique)
+
+/**
+ * - `forfait_social_20`: forfait social at 20 % (CSS art. L137-15, L137-16);
+ * - `termination_employer_contribution`: employer contribution on the
+ *   indemnities of mise à la retraite and rupture conventionnelle (CSS art.
+ *   L137-12).
+ */
+export type DsnContribution = 'forfait_social_20' | 'termination_employer_contribution'
+
+export interface DsnContributionCodes {
+  /** Code of the individual contribution, S21.G00.81.001 (DSN_Ref_Code_Cotis). */
+  individualContributionCode: string
+  /** Code of the base, S21.G00.78.001, when the cahier gives one for this contribution; null otherwise. */
+  baseCode: string | null
+  /** Code of the contribution at establishment level, S21.G00.82.002 (DSN_Code_Cotisation); null when none. */
+  establishmentContributionCode: string | null
+  /** Code type de personnel (CTP) of the URSSAF aggregated contribution, S21.G00.23.001, as the URSSAF publishes it. */
+  ctp: string
+}
+
+const NET_ENTREPRISES = 'https://www.net-entreprises.fr/media/documentation/'
+const DSN_TABLES: { from: string; version: string; file: string }[] = [
+  { from: '2026-01-01', version: 'CT2026', file: 'dsn-datatypes-CT2026.xlsx' },
+  { from: '2027-01-01', version: 'CT2027', file: 'dsn-datatypes-CT2027.xlsx' },
+]
+const URSSAF_SOURCES: Record<DsnContribution, LawSource> = {
+  forfait_social_20: {
+    label: 'URSSAF, le forfait social au taux de 20 %, modalités déclaratives (CTP 012)',
+    url: 'https://www.urssaf.fr/portail/home/employeur/calculer-les-cotisations/les-taux-de-cotisations/le-forfait-social/le-forfait-social-au-taux-de-20/les-modalites-declaratives.html',
+  },
+  termination_employer_contribution: {
+    label: 'URSSAF, rupture conventionnelle, contribution patronale (CTP 719)',
+    url: 'https://www.urssaf.fr/accueil/employeur/embaucher-gerer-salaries/gerer-fin-relation-travail/rupture-conventionnelle.html',
+  },
+}
+// The same codes in the cahiers techniques 2026 and 2027.
+const DSN_CODES: Record<DsnContribution, DsnContributionCodes> = {
+  forfait_social_20: { individualContributionCode: '071', baseCode: '14', establishmentContributionCode: '045', ctp: '012' },
+  termination_employer_contribution: { individualContributionCode: '093', baseCode: null, establishmentContributionCode: null, ctp: '719' },
+}
+
+/**
+ * The DSN codes of the forfait social at 20 % and of the employer
+ * contribution of CSS art. L137-12, for a DSN of the period of `asOf`: from
+ * the data types of the cahier technique of the DSN (net-entreprises.fr,
+ * version 2026 and 2027; not a law text) and the CTP published by the
+ * URSSAF. No table before the 2026 cahier: `applicable` false.
+ */
+export function dsnContributionCodes(input: { asOf: string; contribution: DsnContribution }): Dated<DsnContributionCodes> {
+  iso(day(input.asOf))
+  const table = DSN_TABLES.filter((t) => t.from <= input.asOf).pop()
+  if (!table) return { applicable: false, asOf: input.asOf }
+  const sources: LawSource[] = [
+    { label: `Cahier technique de la DSN, types de données (${table.version})`, url: `${NET_ENTREPRISES}${table.file}` },
+    URSSAF_SOURCES[input.contribution],
+  ]
+  return { applicable: true, asOf: input.asOf, version: table.version, sources, ...DSN_CODES[input.contribution] }
+}
