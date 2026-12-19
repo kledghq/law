@@ -353,9 +353,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -372,11 +372,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -474,24 +470,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 73,
      "counts": {
-      "calls": 62,
+      "calls": 65,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -554,9 +546,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -620,6 +618,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -650,13 +649,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -818,9 +810,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -837,11 +829,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -939,24 +927,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 73,
      "counts": {
-      "calls": 62,
+      "calls": 65,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1020,9 +1004,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -1086,6 +1076,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -1116,13 +1107,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -1288,9 +1272,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1307,11 +1291,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -1409,24 +1389,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 87,
      "counts": {
-      "calls": 76,
+      "calls": 79,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1487,9 +1463,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -1553,6 +1535,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -1585,13 +1568,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -1756,9 +1732,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1775,11 +1751,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -1877,24 +1849,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 87,
      "counts": {
-      "calls": 76,
+      "calls": 79,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1955,9 +1923,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -2021,6 +1995,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -2053,13 +2028,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -2637,9 +2605,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2656,11 +2624,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -2758,24 +2722,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 73,
      "counts": {
-      "calls": 62,
+      "calls": 65,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2837,9 +2797,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -2904,6 +2870,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -2935,13 +2902,6 @@
     "missing": [
      "CO-SA-FIVE-YEARS",
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -3106,9 +3066,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3125,11 +3085,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -3227,24 +3183,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 87,
      "counts": {
-      "calls": 76,
+      "calls": 79,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3305,9 +3257,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -3371,6 +3329,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -3403,13 +3362,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -3574,9 +3526,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3593,11 +3545,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -3695,24 +3643,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 73,
      "counts": {
-      "calls": 62,
+      "calls": 65,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3776,9 +3720,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -3842,6 +3792,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -3872,13 +3823,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -4437,9 +4381,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -4456,11 +4400,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -4558,24 +4498,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 87,
      "counts": {
-      "calls": 76,
+      "calls": 79,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4628,9 +4564,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -4692,6 +4634,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -4722,13 +4665,6 @@
     ],
     "missing": [
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",
@@ -5691,9 +5627,9 @@
      "tagged": true,
      "rules": 157,
      "counts": {
-      "calls": 126,
+      "calls": 130,
       "partial": 8,
-      "api-unused": 5,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -5710,11 +5646,7 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142",
-       "IS-170",
-       "IS-171",
-       "IS-172",
-       "IS-173"
+       "IS-142"
       ],
       "missing": []
      }
@@ -5812,24 +5744,20 @@
      }
     },
     "payroll": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 87,
      "counts": {
-      "calls": 76,
+      "calls": 79,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "PAY-086",
-       "PAY-087",
-       "PAY-085"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5890,9 +5818,15 @@
      "IS-SUMPTUARY",
      "IS-243-BIS",
      "IS-CESSATION",
+     "IS-2257",
      "IS-PARTNER-INTEREST",
      "IS-117-BENEFICIARIES",
      "IS-VEHICLE-STATE",
+     "IS-TP-DOC",
+     "IS-242-SEXIES",
+     "IR-182A",
+     "IR-182A-TER",
+     "IR-EQUITY-STATES",
      "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -5956,6 +5890,7 @@
      "IS-ASSETS-TAX",
      "IS-EXCEPTIONAL",
      "IS-GROUP",
+     "IS-209B",
      "IS-54-SEPTIES",
      "LOC-1329-AC",
      "LOC-1329-DEF",
@@ -5988,13 +5923,6 @@
      "CO-APPROVAL-SCA",
      "CO-SA-FIVE-YEARS",
      "CO-PROVISIONAL-DOCS",
-     "IS-2257",
-     "IS-209B",
-     "IS-TP-DOC",
-     "IS-242-SEXIES",
-     "IR-182A",
-     "IR-182A-TER",
-     "IR-EQUITY-STATES",
      "LOC-TASCOM",
      "LOC-IFER",
      "LOC-TAXE-AMENAGEMENT",

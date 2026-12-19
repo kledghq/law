@@ -574,9 +574,11 @@
       "issue": "large-companies",
       "frequency": "each exercice, within six months after the deadline of the corporate tax return",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Outside the size of Kledg's companies; the management fees module records intra-group billing but no 2257."
+        "status": "supported",
+        "where": [
+          "lib/corporate-tax/international.ts"
+        ],
+        "note": "Opérations internationales card on the IS page: transferPricingReturn decides the 2257-SD (50 M€ or by link, parent for a tax group) and its deadline prix-transfert-2257. Gross assets are approximated from the books (classes 2 to 5, net of 28, 29, 39, 49, 59)."
       },
       "law": [
         "transferPricingReturn"
@@ -640,9 +642,11 @@
       "issue": "groups-and-holdings",
       "frequency": "each exercice, with the return of results",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "lib/corporate-tax/compute.ts only labels the subtotal line K7 of the liasse; Kledg holds no foreign holding, computes no share of foreign profit and produces none of the documents."
+        "status": "partial",
+        "where": [
+          "lib/corporate-tax/international.ts"
+        ],
+        "note": "controlledForeignCompany gives the taxable share and the 102 Z statement as a check; the taxable profit is not added to the 2058-A (no 209 B line in the law package): the user adds it as a manual reintegration."
       },
       "law": [
         "controlledForeignCompany"
@@ -831,9 +835,11 @@
       "frequency": "each exercice, produced at the start of an audit",
       "penalty": "up to 0,5 % of the transactions not documented or 5 % of the reassessment, at least 50 000 € per exercice (CGI art. 1735 ter)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg (IS-2257 is the separate return)."
+        "status": "supported",
+        "where": [
+          "lib/corporate-tax/international.ts"
+        ],
+        "note": "transferPricingDocumentation and transferPricingDocumentationFine: a check with the threshold, the 30 days after a formal notice, the L13 AB extra file and the CGI 1735 ter fine bounds."
       },
       "law": [
         "transferPricingDocumentation",
@@ -861,9 +867,11 @@
       "frequency": "the exercice of the investment, with the return",
       "penalty": "1 500 € for the declaration not filed, 150 € per omission (CGI art. 1729 B)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg."
+        "status": "supported",
+        "where": [
+          "lib/corporate-tax/international.ts"
+        ],
+        "note": "overseasInvestmentDeclaration: check and investissement-outre-mer deadline (2083-SD)."
       },
       "law": [
         "overseasInvestmentDeclaration",
