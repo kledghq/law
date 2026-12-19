@@ -1993,6 +1993,113 @@ function surplus2502(millesime: number, lineQ: R.Money, s: NonNullable<PayrollTa
   return { line22: euros(e.ligne22), line22bis: euros(e.ligne22Bis), line23: euros(e.ligne23), fullyAllocated: e.excedentReparti }
 }
 
+// --- Box letters of the CVAE forms (1329-AC, 1329-DEF) -----------------------
+
+/** A box of a CVAE form: its letter, the numbered line it sits on (null when unnumbered), its wording on the form and what it holds. */
+export interface CvaeFormBox {
+  box: string
+  line: string | null
+  /** The wording printed on the line, or the heading above an unworded line; quoted from the form. */
+  label: string
+  kind: 'amount' | 'rate' | 'checkbox' | 'reserved'
+}
+
+type BoxRow = [box: string, line: string | null, label: string, kind?: CvaeFormBox['kind']]
+const boxes = (rows: BoxRow[]): CvaeFormBox[] => rows.map(([box, line, label, kind]) => ({ box, line, label, kind: kind ?? 'amount' }))
+
+const CA_ROWS: BoxRow[] = [
+  ['A1', '01', 'Montant du CA de la période de référence'],
+  ['A2', '02', 'Montant du CA réel si la période de référence est différente de 12 mois'],
+  ['A3', '03', 'Montant du CA de référence du groupe'],
+  ['B', '04', 'Taux exprimé en pourcentage et arrondi au centième le plus proche', 'rate'],
+  ['C', '05', 'VALEUR AJOUTÉE PRODUITE'],
+  ['D0', null, 'Pour certaines entreprises notamment à caractère financier (Cf. notice), cochez la case ci-contre et ne remplissez pas la case D.', 'checkbox'],
+  ['D', '06', 'LIMITATION DE LA VALEUR AJOUTÉE'],
+  ['E', '07', 'MONTANT DE LA CVAE BRUTE'],
+]
+
+const DEF_ROWS = (chamberRate: string, contribution: boolean): BoxRow[] => [
+  ...CA_ROWS,
+  ['F', '08', 'Cotisation avant réduction'],
+  ['G', '09', 'Exonérations'],
+  ['H', '10', 'Réduction supplémentaire'],
+  ['I1', '11', 'CVAE due (F - G – H) (Cf. notice)'],
+  ['I2', '12', 'Acomptes de CVAE versés'],
+  ['I3', '13', 'Solde de CVAE à payer (I1 - I2)'],
+  ['I4', '14', 'Excédent de CVAE constaté (I2 - I1)'],
+  ['J0', null, 'Si vous êtes exonéré du paiement de la taxe additionnelle (Cf. notice), cochez la case ci-contre :', 'checkbox'],
+  ['J1', '15', `Taxe additionnelle due (I1 x ${chamberRate} %)`],
+  ['J2', '16', 'Acomptes de taxe additionnelle versés'],
+  ['J3', '17', 'Solde de taxe additionnelle à payer (J1 - J2 )'],
+  ['J4', '18', 'Excédent de taxe additionnelle constaté (J2 - J1)'],
+  ['K0', null, 'CADRE RÉSERVÉ', 'reserved'],
+  ['K', '19', 'CADRE RÉSERVÉ', 'reserved'],
+  ...(contribution
+    ? [
+        ['L1', '20', 'Contribution complémentaire due (I1 x 47,4 %)'],
+        ['L2', '21', 'Acompte de contribution complémentaire versé'],
+        ['L3', '22', 'Solde de contribution complémentaire à payer (L1 – L2)'],
+        ['L4', '23', 'Excédent de contribution complémentaire constaté (L2 - L1)'],
+        ['M', '24', 'Total des acomptes versés (I2 + J2 + L2)'],
+        ['N', '25', 'TOTAL À PAYER (I3 + J3 + L3)'],
+        ['O', '26', 'TOTAL DES EXCÉDENTS (I4 + J4 + L4)'],
+      ] as BoxRow[]
+    : [
+        ['L1', '20', 'FRAIS DE GESTION', 'reserved'],
+        ['L2', '21', 'FRAIS DE GESTION', 'reserved'],
+        ['L3', '22', 'FRAIS DE GESTION', 'reserved'],
+        ['L4', '23', 'FRAIS DE GESTION', 'reserved'],
+        ['M', '24', 'Total des acomptes versés (I2 + J2)'],
+        ['N', '25', 'TOTAL À PAYER (I3 + J3)'],
+        ['O', '26', 'TOTAL DES EXCÉDENTS (I4 + J4)'],
+      ] as BoxRow[]),
+  ['Y', '27', 'CVAE DUE (Ligne 25 - ligne 26)'],
+  ['Z', '28', 'EXCÉDENT DE VERSEMENT (Ligne 26 - ligne 25)'],
+]
+
+const AC_ROWS = (chamberRate: string, contribution: boolean): BoxRow[] => [
+  ['JUIN', null, 'PÉRIODE DE L\'ACOMPTE : JUIN', 'checkbox'],
+  ['SEPTEMBRE', null, 'PÉRIODE DE L\'ACOMPTE : SEPTEMBRE', 'checkbox'],
+  ['Z', '19', 'MONTANT TOTAL À PAYER (*) Report de la ligne 18, page 3'],
+  ...CA_ROWS.map((r): BoxRow => (r[0] === 'D0' ? ['D0', null, 'Pour certaines entreprises à caractère financier (Cf. notice), cochez la case ci-contre et ne remplissez pas la case D', 'checkbox'] : r)),
+  ['F', '08', 'Acompte avant réduction'],
+  ['G', '09', 'Exonérations'],
+  ['H', '10', 'Réduction supplémentaire'],
+  ['I', '11', 'Acompte dû (F - G - H )'],
+  ['J', '12', 'Augmentation'],
+  ['K', '13', 'Diminution'],
+  ['L', '14', 'Acompte à verser (I + J - K)'],
+  ['M0', null, 'Si vous êtes exonéré du paiement de la taxe additionnelle (Cf. notice), cochez la case ci-contre :', 'checkbox'],
+  ['M', '15', `Taxe additionnelle (L x ${chamberRate} %)`],
+  ['N0', null, 'CADRE RÉSERVÉ', 'reserved'],
+  ['N', '16', 'CADRE RÉSERVÉ', 'reserved'],
+  contribution ? ['O', '17', 'Acompte de contribution complémentaire (L x 2 x 47,4 %)'] : ['O', '17', 'CADRE RÉSERVÉ', 'reserved'],
+  ['P', '18', contribution ? 'TOTAL À PAYER (L + M + O)' : 'TOTAL À PAYER (L + M)'],
+]
+
+/**
+ * The boxes of the 1329-DEF (millésime: the year of the CVAE, 2024 or 2025) by letter: the numbered line, the wording quoted
+ * from the form, and whether the box holds an amount, the rate (B), a checkbox (D0, J0) or is reserved to the
+ * administration (K0, K; L1 to L4 in 2024). G and H are the declarant's: the optional exemptions kept from before 2024
+ * (CGI art. 1586 nonies) and any other reduction.
+ */
+export function cvae1329DefBoxes(input: { millesime: number }): ForMillesime<{ boxes: CvaeFormBox[] }> {
+  const sources = sourcesOf('cvae1329def', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  return { available: true, millesime: input.millesime, sources, boxes: boxes(input.millesime === 2024 ? DEF_ROWS('9,23', false) : DEF_ROWS('13,84', true)) }
+}
+
+/**
+ * The boxes of the 1329-AC relevé d'acompte (millésime 2025 or 2026) by letter: the period boxes, line 19 (Z), the lines
+ * 01 to 18 (A1 to P) with the adjustment of the first instalment (J increase, K decrease), the checkboxes D0 and M0 and the
+ * reserved boxes N0 and N (and O in 2026).
+ */
+export function cvae1329AcBoxes(input: { millesime: number }): ForMillesime<{ boxes: CvaeFormBox[] }> {
+  const sources = sourcesOf('cvae1329ac', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  return { available: true, millesime: input.millesime, sources, boxes: boxes(input.millesime === 2025 ? AC_ROWS('13,84', true) : AC_ROWS('9,23', false)) }
+}
+
 // --- Box codes and lines of the VAT returns ---------------------------------
 
 /** Every constructor of a line enumeration, with the code the form prints next to it (without leading zeros: 0979 is 979), keyed by the line as printed ('A1', '08', '9B'). */

@@ -1288,3 +1288,91 @@ export function vehicleE85AllowanceRules(input: { asOf: string }): Dated<Vehicle
     maxHorsepower: Number(r.puissanceMaximale),
   }
 }
+
+// CVAE: the settlement of a year composed from the law (the 1329-DEF of any year)
+
+export interface CvaeSettlementInput {
+  year: number
+  /** A1: turnover of the period of reference (brought to twelve months by the caller when needed, cvaeFullYearTurnover). */
+  turnoverCents: number
+  /** C: value added produced. */
+  valueAddedCents: number
+  /** D0: the value added is not capped (some financial companies). */
+  uncapped?: boolean
+  /** G: optional exemptions (CGI art. 1586 nonies), H: additional reduction; the declarant's. */
+  exemptionsCents?: number
+  extraReductionCents?: number
+  /** I2, J2, L2: instalments paid. */
+  instalmentsPaidCents?: number
+  chamberInstalmentsPaidCents?: number
+  complementaryInstalmentPaidCents?: number
+  /** J0: exempt from the taxe additionnelle (CGI art. 1600, I). */
+  chamberTaxExempt?: boolean
+}
+
+export interface CvaeSettlement {
+  /** D: value added kept (capped unless uncapped). */
+  valueAddedKeptCents: number
+  ratePercent: number
+  /** E before relief and F after the dégrèvement of art. 1586 quater. */
+  grossCents: number
+  beforeReductionCents: number
+  /** I1: F − G − H, then the minimum (to 2023) or the franchise (from 2024) of art. 1586 septies. */
+  dueCents: number
+  balanceCents: number
+  excessCents: number
+  /** J1: rate of art. 1600, III × I1; null when no rate is given for the year (2015 to 2019) or exempt. */
+  chamberTaxCents: number | null
+  chamberBalanceCents: number | null
+  chamberExcessCents: number | null
+  /** L1: the contribution complémentaire of 2025 (47,4 % of I1); 0 for other years. */
+  complementaryCents: number
+  complementaryBalanceCents: number
+  complementaryExcessCents: number
+  /** N − O when positive (Y, line 27), O − N when positive (Z, line 28); null when the chamber tax is not given. */
+  toPayCents: number | null
+  overpaidCents: number | null
+}
+
+/**
+ * The CVAE settlement of `year` composed from the law, as the 1329-DEF lays it out, for any year from 2018 (the forms held
+ * cover 2024 and 2025, cvaeLiquidation1329Def): the value added capped (CGI art. 1586 sexies, I, 7; not with D0), the
+ * rate and the dégrèvement (art. 1586 quater), less the exemptions and reduction the declarant reports (G, H), the minimum
+ * or the franchise (art. 1586 septies), the taxe additionnelle (art. 1600, III; none when the rate is not set by the law,
+ * 2018 and 2019), the contribution complémentaire of 2025 (loi n° 2025-127, art. 62), then the balances against the
+ * instalments paid. To the cent: the rounding of each box to the euro (art. 1724) is left to the caller.
+ */
+export function cvaeSettlement(input: CvaeSettlementInput): Dated<CvaeSettlement> {
+  const asOf = firstOfYear(input.year)
+  const cap = cvaeValueAddedCap({ year: input.year, turnoverCents: input.turnoverCents, valueAddedCents: input.valueAddedCents })
+  if (!cap.applicable) return { applicable: false, asOf }
+  const kept = input.uncapped ? input.valueAddedCents : cap.valueAddedCents
+  const c = cvae({ year: input.year, turnoverCents: input.turnoverCents, valueAddedCents: kept })
+  if (!c.applicable) return { applicable: false, asOf }
+  const reductions = (input.exemptionsCents ?? 0) + (input.extraReductionCents ?? 0)
+  for (const [k, v] of Object.entries({ exemptionsCents: input.exemptionsCents, extraReductionCents: input.extraReductionCents, instalmentsPaidCents: input.instalmentsPaidCents, chamberInstalmentsPaidCents: input.chamberInstalmentsPaidCents, complementaryInstalmentPaidCents: input.complementaryInstalmentPaidCents })) {
+    if (v !== undefined && (!Number.isSafeInteger(v) || v < 0)) throw new RangeError(`${k} must be a whole number of cents, zero or more, got ${v}`)
+  }
+  const afterReductions = Math.max(0, c.cvaeCents - reductions)
+  const due = cvaeDue({ year: input.year, turnoverCents: input.turnoverCents, cvaeCents: afterReductions })
+  const dueCents = due.applicable ? due.dueCents : afterReductions
+  const paid = input.instalmentsPaidCents ?? 0
+  const chamber = input.chamberTaxExempt ? null : cvaeChamberTax({ year: input.year, cvaeCents: dueCents })
+  const chamberTaxCents = input.chamberTaxExempt ? 0 : chamber && chamber.applicable ? chamber.taxCents : null
+  const chamberPaid = input.chamberInstalmentsPaidCents ?? 0
+  const compl = input.year === 2025 ? cvaeComplementaryContribution({ asOf: '2026-05-05', year: 2025, cvaeCents: dueCents }) : null
+  const complementaryCents = compl && compl.applicable && compl.due ? compl.contributionCents : 0
+  const complPaid = input.complementaryInstalmentPaidCents ?? 0
+  const pos = (x: number) => Math.max(0, x)
+  const n = chamberTaxCents === null ? null : pos(dueCents - paid) + pos(chamberTaxCents - chamberPaid) + pos(complementaryCents - complPaid)
+  const o = chamberTaxCents === null ? null : pos(paid - dueCents) + pos(chamberPaid - chamberTaxCents) + pos(complPaid - complementaryCents)
+  const sources = [...cap.sources, ...c.sources, ...(due.applicable ? due.sources : []), ...(chamber && chamber.applicable ? chamber.sources : []), ...(compl && compl.applicable ? compl.sources : [])]
+  const result: CvaeSettlement = {
+    valueAddedKeptCents: kept, ratePercent: c.ratePercent, grossCents: c.beforeReliefCents, beforeReductionCents: c.cvaeCents,
+    dueCents, balanceCents: pos(dueCents - paid), excessCents: pos(paid - dueCents),
+    chamberTaxCents, chamberBalanceCents: chamberTaxCents === null ? null : pos(chamberTaxCents - chamberPaid), chamberExcessCents: chamberTaxCents === null ? null : pos(chamberPaid - chamberTaxCents),
+    complementaryCents, complementaryBalanceCents: pos(complementaryCents - complPaid), complementaryExcessCents: pos(complPaid - complementaryCents),
+    toPayCents: n === null || o === null ? null : pos(n - o), overpaidCents: n === null || o === null ? null : pos(o - n),
+  }
+  return { applicable: true, asOf, version: c.version, sources: [...new Map(sources.map((x) => [x.url, x])).values()], ...result }
+}
