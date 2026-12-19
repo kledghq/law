@@ -1,0 +1,110 @@
+> Module Travail_l5212_2
+
+## Code du travail, article L5212-2
+
+_Partie législative ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 2 : Obligation d'emploi._
+
+**Taux d'emploi des travailleurs handicapés : 6 % de l'effectif.** Taux donne
+la proportion minimale de bénéficiaires de l'obligation d'emploi (article L.
+5212-13) dans l'effectif total des salariés : 6 %. Jusqu'au 31 décembre 2019
+elle s'appliquait à l'effectif de chaque établissement, ensuite à l'effectif
+de l'employeur ; la révision quinquennale du taux (second alinéa, depuis
+2020) n'a pas encore changé le chiffre. Le nombre de bénéficiaires à employer
+est à l'article D. 5212-2. Rédactions en vigueur depuis le 1er mai 2008 ;
+avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill52122_2008_05_01
+  -- Travaill52122_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaill52122_2008_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaill52122_2020_01_01
+```
+
+### Version du 2008-05-01 au 2020-01-01 | LEGIARTI000006903680
+
+Tout employeur emploie, dans la proportion de 6 % de l'effectif total de ses
+salariés, à temps plein ou à temps partiel, des travailleurs handicapés,
+mutilés de guerre et assimilés, mentionnés à l'article L. 5212-13.
+
+### Version à compter du 2020-01-01 | LEGIARTI000037388717
+
+Tout employeur emploie des bénéficiaires de l'obligation d'emploi mentionnés à
+l'article L. 5212-13 dans la proportion minimale de 6 % de l'effectif total de
+ses salariés.
+
+Ce taux est révisé tous les cinq ans, en référence à la part des bénéficiaires
+de l'obligation d'emploi dans la population active et à leur situation au
+regard du marché du travail, après avis du conseil mentionné à l'article L.
+146-1 du code de l'action sociale et des familles.
+
+### Règles
+
+```catala
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « dans la proportion minimale de 6 % de l'effectif total de ses
+  # salariés »
+  définition taux égal à si applicable alors 6% sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat avant contenu Taux
+  résultat v2008 contenu Taux
+  résultat v2020 contenu Taux
+
+champ d'application TestTaux:
+  définition avant égal à résultat de Taux avec { -- date_appréciation: |2008-04-30| }
+  assertion non avant.applicable
+  définition v2008 égal à résultat de Taux avec { -- date_appréciation: |2019-12-31| }
+  assertion v2008.taux = 6%
+  définition v2020 égal à résultat de Taux avec { -- date_appréciation: |2020-01-01| }
+  assertion v2020.taux = 6%
+```
