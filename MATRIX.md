@@ -16,19 +16,20 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 160 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 165 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 91 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 78 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 108 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 18 | 0 | 0 |
-| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 50 | 0 | 0 |
+| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 54 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 45 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 3 | 0 | 0 |
-| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 7 | 0 | 0 |
+| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 20 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 11 | 0 | 0 |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 11 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
+| [Code des relations entre le public et l'administration](codes/code_des_relations_entre_le_public_et_l_administration/README.md) | 476 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 0 | 4 | 0 | 0 |
 | [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 1 | 0 | 0 |
@@ -105,7 +106,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](normes/anc/reglement_2026_04/README.md) | 2 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 | 0 | 0 |
 
-Every ANC regulation held here is listed; 61 other codes hold articles Kledg
+Every ANC regulation held here is listed; 60 other codes hold articles Kledg
 does not cite.
 
 ## By status

@@ -338,6 +338,38 @@
       ]
     },
     {
+      "id": "CO-LATE-APPROVAL",
+      "domain": "company-law",
+      "label": "Approve and file late accounts: the decision of the sole associé past the six months, then the filing at the greffe within one month (two online)",
+      "source": [
+        "C. com. art. L227-9",
+        "C. com. art. L227-1",
+        "C. com. art. L232-23",
+        "C. com. art. R247-3",
+        "C. com. art. L123-5-1"
+      ],
+      "applies": {
+        "form": [
+          "@sas"
+        ]
+      },
+      "when": "if the accounts were not approved within six months of the closing",
+      "cases": [],
+      "frequency": "each exercice approved late, as soon as possible",
+      "penalty": "failure to file: contravention of the fifth class and injunction under penalty payment (C. com. art. R247-3, L123-5-1); no court extension of the six months for an SAS (C. com. art. L227-1 excludes L225-100)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg gives the six-month deadline and the filing pack (CO-APPROVAL-SASU, CO-FILING) but not what to do once it passed: accountsApprovalDeadline (approvalBy, extensionPossible) and accountsFilingSanction give the late case."
+      },
+      "law": [
+        "accountsApprovalDeadline",
+        "accountsFilingSanction",
+        "accountsFiling",
+        "filingWorthApproval"
+      ]
+    },
+    {
       "id": "CO-CONFIDENTIALITY",
       "domain": "company-law",
       "label": "Declaration of confidentiality of the accounts (micro, small) or of simplified publication (medium) at the filing",
