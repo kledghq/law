@@ -74,6 +74,7 @@ import * as G59_25 from '../generated/F2050_2025_2059_g.js'
 import * as Bis2065_25 from '../generated/F2065_2025_2065_bis.js'
 import * as D2065_25 from '../generated/F2065_2025_2065.js'
 import * as Cgi219 from '../generated/Cgi_219.js'
+import { FORM_BOX_LABEL_PARTS } from './formulaires-liasse-libelles.js'
 
 const DGFIP = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 
@@ -3053,6 +3054,30 @@ export function formBoxes(input: { millesime: number; table: StatementTable }): 
       })),
       resultOfTheYear: r.resultatDeLExercice.tag === 'Present' ? boxCode(r.resultatDeLExercice.value) : null,
     }
+  })
+}
+
+/** A table of the liasse whose box labels `formBoxLabels` gives. */
+export type LabelledTable = keyof typeof FORM_BOX_LABEL_PARTS
+
+/**
+ * The label of each box of the body of a table 2050-SD to 2053-SD (the
+ * boxes `formBoxes` lists, in the same order), as the form of the millésime
+ * prints it: « Chiffres d'affaires nets » for FJ, FK and FL of the 2052-SD.
+ * The boxes of one line share its label; their column is in `formBoxes`.
+ * The asterisk that sends to the notice, the renvois (« (3) ») and the
+ * dotted fields are left out; a line that continues a heading printed with
+ * it starts with the heading (FD: « Production vendue – Biens »; GA: « Sur
+ * immobilisations – dotations aux amortissements »). The labels change with
+ * the millésime: 2052-SD FZ is « Charges sociales » in 2025, « Cotisations
+ * sociales » in 2026.
+ */
+export function formBoxLabels(input: { millesime: number; table: LabelledTable }): ForMillesime<{ labels: Readonly<Record<string, string>> }> {
+  const t = FORM_BOX_LABEL_PARTS[input.table]
+  if (!t) throw new RangeError(`table must be one of ${Object.keys(FORM_BOX_LABEL_PARTS).join(', ')}, got ${String(input.table)}`)
+  return held(input.millesime, SOURCES_2050, () => {
+    const parts = t[input.millesime] ?? {}
+    return { labels: Object.fromEntries(Object.entries(parts).map(([box, p]) => [box, p.join(' – ')])) }
   })
 }
 

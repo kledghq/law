@@ -114,11 +114,12 @@
       "issue": "non-residents",
       "frequency": "each payment",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/dividends/rules.ts"
+          "lib/dividends/rules.ts",
+          "lib/late-obligations/law.ts"
         ],
-        "note": "lib/dividends/rules.ts calls nonResidentDividendWithholding (also for a resident paid in a non-cooperative State, 75 %) and fills the IFU zones BN and BP through ifuBoxes; a treaty rate applies only once the company says it holds forms 5000/5001, otherwise the art. 187 rate with a notice. Missing: the beneficiary's part of forms 5000/5001, which Kledg cannot fill, and the sorting of non-resident payments into BN and BP, LAW-MISSING.",
+        "note": "lib/dividends/rules.ts calls nonResidentDividendWithholding (also for a resident paid in a non-cooperative State, 75 %), fills the 2777 cadre 7 (form2777Lines) and the IFU zones BN and BP (ifuBoxes with nonResidentPayments); lib/late-obligations gives the reassessment limit of the 2494 and 2777 withholdings (reassessmentLimit, non-resident-182). A treaty rate applies once the company says it holds the beneficiary's forms 5000/5001, otherwise the art. 187 rate with a notice. Forms 5000 and 5001 are filled and signed by the beneficiary and kept by the payer: Kledg records that they are held, it does not fill them.",
         "evidence": "withholdingOn in lib/dividends/rules.ts calls nonResidentDividendWithholding (scope, rate, amount); treaty rate typed by the user overrides it; 2777 cadre 7 via form2777Lines. Missing: separate beneficial owner, foreign funds, 111 a advances, forms 5000/5001, non-resident IFU boxes."
       },
       "law": [
@@ -678,9 +679,10 @@
       "kledg": {
         "status": "partial",
         "where": [
+          "lib/other-taxes/tgap-kinds.ts",
           "lib/other-taxes/tgap.ts"
         ],
-        "note": "tgapYear in lib/other-taxes/tgap.ts calls tgapLiability, tgap, wasteTax and tgapCalendar on the components and quantities recorded on the Taxes diverses page: rate and amount per line, a typed rate where the law gives an indexed rate as not provided, the return by VAT regime and the instalments in the calendar, MCP get_tgap and save_tgap_facts. Missing: the operations of each TGAP component, the instalments from 2020 and the calendar of the CIBS waste taxes, LAW-MISSING."
+        "note": "lib/other-taxes/tgap.ts calls tgapInstalment and wasteTaxCalendar, lib/other-taxes/tgap-kinds.ts calls tgapOperationComponents; the page shows the instalment and the waste-tax due days, deadline tgap-acompte. Partial: the indexation rate is typed by the user, the decree on the waste-tax instalments is not held, the instalment reduction and cessation are not offered."
       },
       "law": [
         "tgapLiability",
