@@ -13,6 +13,7 @@ import { percentOf } from './decimals.js'
 import * as Cege from '../generated/Loi_2025_127_48.js'
 import * as Csb from '../generated/Cgi_1668_d.js'
 import * as Cir from '../generated/Cgi_244_quater_b.js'
+import * as Family from '../generated/Cgi_244_quater_f.js'
 import * as CirUse from '../generated/Cgi_199_ter_b.js'
 import * as Cess from '../generated/Cgi_201.js'
 import * as Is221 from '../generated/Cgi_221.js'
@@ -338,6 +339,75 @@ export function researchTaxCredit(input: ResearchTaxCreditInput): Dated<Research
     creditCents: cents(r.credit),
     detailedStatement: r.etatDetaille,
     doctorsStatement: r.etatDocteurs,
+  }
+}
+
+// ---------------------------------------------------------------- Crédit d'impôt famille (CGI art. 244 quater F)
+
+const FAMILY_SOURCES: Record<Version<Family.Texte>, LawSource[]> = {
+  Cgi244quaterf2009_01_01: [art('CGI, art. 244 quater F (version 2009-2023)', 'LEGIARTI000020058684')],
+  Cgi244quaterf2023_12_20: [art('CGI, art. 244 quater F', 'LEGIARTI000048590114')],
+}
+
+export interface FamilyTaxCreditInput {
+  /** Closing day of the exercice (calendar year of the expenses). */
+  asOf: string
+  /** I, 1: creation and running of establishments caring for the employees' children under three (50 %). */
+  childcareCents?: number
+  /** I, 2: financial aid of the company for services to persons (C. trav. art. L7233-4 and L7233-5) (25 %). */
+  personalServicesAidCents?: number
+  /** I, 3, a to d: training, pay during family leave, exceptional childcare costs (10 %). */
+  trainingAndLeaveCents?: number
+  /** II: public grants received for the expenses of each base, deducted from it (not below zero). */
+  childcareGrantsCents?: number
+  personalServicesGrantsCents?: number
+  trainingAndLeaveGrantsCents?: number
+  /** Shares of partnerships (sociétés de personnes) in the credit, counted in the 500 000 € ceiling. */
+  partnershipSharesCents?: number
+}
+
+export interface FamilyTaxCredit {
+  childcareRatePercent: number
+  personalServicesRatePercent: number
+  trainingAndLeaveRatePercent: number
+  ceilingCents: number
+  creditBeforeCeilingCents: number
+  creditCents: number
+}
+
+/**
+ * Crédit d'impôt famille: 50 % of the childcare establishment expenses, 25 %
+ * of the aid for services to persons, 10 % of the training and family leave
+ * expenses, each net of the grants received for it, within 500 000 € per
+ * company (shares of partnerships included) (CGI art. 244 quater F). The
+ * credit is in cents; the rounding, eligibility and use are the caller's.
+ */
+export function familyTaxCredit(input: FamilyTaxCreditInput): Dated<FamilyTaxCredit> {
+  const asOf = day(input.asOf)
+  const { texte } = Family.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const m = (v: number | undefined, name: string) => money(v ?? 0, name)
+  const r = Family.creditImpotFamille({
+    dateAppreciationIn: asOf,
+    depensesEtablissementsIn: m(input.childcareCents, 'childcareCents'),
+    depensesAideFinanciereIn: m(input.personalServicesAidCents, 'personalServicesAidCents'),
+    depensesFormationEtCongesIn: m(input.trainingAndLeaveCents, 'trainingAndLeaveCents'),
+    subventionsEtablissementsIn: m(input.childcareGrantsCents, 'childcareGrantsCents'),
+    subventionsAideFinanciereIn: m(input.personalServicesGrantsCents, 'personalServicesGrantsCents'),
+    subventionsFormationEtCongesIn: m(input.trainingAndLeaveGrantsCents, 'trainingAndLeaveGrantsCents'),
+    quotePartSocietesDePersonnesIn: m(input.partnershipSharesCents, 'partnershipSharesCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: FAMILY_SOURCES[texte.tag],
+    childcareRatePercent: percentOf(r.tauxEtablissements),
+    personalServicesRatePercent: percentOf(r.tauxAideFinanciere),
+    trainingAndLeaveRatePercent: percentOf(r.tauxFormationEtConges),
+    ceilingCents: cents(r.plafond),
+    creditBeforeCeilingCents: cents(r.creditAvantPlafond),
+    creditCents: cents(r.credit),
   }
 }
 

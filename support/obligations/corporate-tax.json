@@ -317,7 +317,9 @@
         "researchTaxCredit",
         "researchCreditImputation",
         "researchCreditClaimUse",
-        "researchCreditClaimRefund"
+        "researchCreditClaimRefund",
+        "familyTaxCredit",
+        "form2069ALines"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
@@ -383,7 +385,8 @@
         "note": "nonProfessionalAssetsTaxOf in lib/corporate-tax/non-professional-assets.ts calls nonProfessionalAssetsTest and nonProfessionalAssetsTax on the market values, holding share and base typed (migration 20270327190000): a card with the three conditions, the tax and a check. Missing: the form, the 2572 line and the due date (LAW-MISSING)."
       },
       "law": [
-        "nonProfessionalAssetsTax"
+        "nonProfessionalAssetsTax",
+        "nonProfessionalAssetsTaxFiling"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },

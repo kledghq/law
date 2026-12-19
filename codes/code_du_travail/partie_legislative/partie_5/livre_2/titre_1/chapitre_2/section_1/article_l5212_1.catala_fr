@@ -19,6 +19,9 @@ d'employeurs) ; le franchissement du seuil selon l'article L. 130-1 est une
 entrée distincte. Avant 2020, la déclaration n'était due qu'au-delà du seuil.
 Rédactions en vigueur depuis le 24 mars 2012 ; avant, aucune règle.
 
+Le champ SeuilEffectif donne le seuil de vingt salariés de la rédaction
+en vigueur à une date.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -40,6 +43,15 @@ déclaration champ d'application Assujettissement:
   résultat applicable contenu booléen
   résultat assujetti contenu booléen
   résultat déclaration_obligatoire contenu booléen
+
+# Nombre de salariés à partir duquel l'article s'applique.
+déclaration champ d'application SeuilEffectif:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
 ```
 
 ### Texte applicable
@@ -154,6 +166,18 @@ champ d'application Assujettissement:
     assujetti ou (applicable et non (texte sous forme Travaill52121_2012_03_24))
 ```
 
+
+```catala
+champ d'application SeuilEffectif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Premier alinéa : « à tout employeur occupant au moins vingt salariés »
+  # (les quatre rédactions).
+  définition seuil égal à 20
+```
+
 ### Tests
 
 ```catala
@@ -211,4 +235,30 @@ champ d'application TestVersions:
   définition le_jour égal à (résultat de TexteApplicable avec
     { -- date_appréciation: |2022-01-01| }).texte
   assertion le_jour sous forme Travaill52121_2022_01_01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilEffectif:
+  résultat s_avant contenu SeuilEffectif
+  résultat s_premier contenu SeuilEffectif
+  résultat s_milieu contenu SeuilEffectif
+  résultat s_dernier contenu SeuilEffectif
+
+champ d'application TestSeuilEffectif:
+  définition s_avant égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2012-03-23| }
+  définition s_premier égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2012-03-24| }
+  définition s_milieu égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2020-01-01| }
+  définition s_dernier égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non s_avant.applicable
+  assertion s_premier.applicable
+  assertion s_premier.seuil = 20
+  assertion s_milieu.applicable
+  assertion s_milieu.seuil = 20
+  assertion s_dernier.applicable
+  assertion s_dernier.seuil = 20
 ```

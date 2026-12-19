@@ -46,6 +46,9 @@ import * as ForeignTaxFiling from '../generated/Entree_et_du_sejour_des_etranger
 import * as Exposure from '../generated/Travail_d4163_2.js'
 import * as LeaveFund from '../generated/Travail_d3141_12.js'
 import * as Apprentice from '../generated/Travail_d6224_1.js'
+import * as OethFiling from '../generated/Travail_d5212_8.js'
+import * as ExposureFiling from '../generated/Travail_r4163_8.js'
+import * as ApprenticeshipSurcharge from '../generated/Travail_l6242_1.js'
 
 /** LEGIARTI id of each version, by its Texte constructor (two versions starting the same day: the one that stayed in force). */
 const IDS: Record<string, string> = {
@@ -112,6 +115,13 @@ const IDS: Record<string, string> = {
   Travaild41632_2023_09_01: 'LEGIARTI000047962458',
   Travaild314112_2009_05_03: 'LEGIARTI000020572124',
   Travaild62241_2020_01_01: 'LEGIARTI000039789635',
+  Travaild52128_2021_01_01: 'LEGIARTI000042502799',
+  Travaild52128_2021_07_12: 'LEGIARTI000043780212',
+  Travaild52128_2023_04_23: 'LEGIARTI000047480928',
+  Travailr41638_2019_01_01: 'LEGIARTI000036409881',
+  Travaill62421_2014_08_10: 'LEGIARTI000029355070',
+  Travaill62421_2022_01_01: 'LEGIARTI000043701803',
+  Travaill62421_2023_12_31: 'LEGIARTI000048839886',
 }
 
 /** An article as a source: label and the version a Texte constructor names. */
@@ -763,5 +773,100 @@ export function apprenticeContractFilingDeadline(input: { asOf: string }): Dated
   return dated(input.asOf, texte, () => [source('Code du travail, art. D6224-1', texte), art('Code du travail, art. L3133-1', 'LEGIARTI000033020901')], () => {
     const r = Apprentice.transmission({ dateAppreciationIn: asOf })
     return { deadline: iso(r.dateLimite) }
+  })
+}
+
+// Headcount thresholds of the yearly obligations (C. trav. art. L5212-1, L3322-2, L6242-1; CCH art. L313-1)
+
+/**
+ * - `disabled_employment`: obligation to employ disabled workers, 20
+ *   employees (C. trav. art. L5212-1);
+ * - `profit_sharing`: participation of the employees in the results, 50
+ *   employees (C. trav. art. L3322-2);
+ * - `housing_contribution`: participation des employeurs à l'effort de
+ *   construction, 20 employees until 2019, 50 from 2020 (CCH art. L313-1);
+ * - `apprenticeship_contribution_higher_rate`: the contribution
+ *   supplémentaire à l'apprentissage at higher rates for companies above
+ *   2 000 employees (C. trav. art. L6242-1, from 2022; strictly above).
+ */
+export type YearlyObligationThreshold = 'disabled_employment' | 'profit_sharing' | 'housing_contribution' | 'apprenticeship_contribution_higher_rate'
+
+interface ThresholdModule {
+  texteApplicable: (i: { dateAppreciationIn: R.CDate }) => { texte: { tag: string } }
+}
+
+const YEARLY_THRESHOLDS: Record<YearlyObligationThreshold, { label: string; module: ThresholdModule; value: (asOf: R.CDate) => { applicable: boolean; seuil: R.Integer }; strictlyAbove: boolean }> = {
+  disabled_employment: { label: 'Code du travail, art. L5212-1', module: Oeth, value: (d) => Oeth.seuilEffectif({ dateAppreciationIn: d }), strictlyAbove: false },
+  profit_sharing: { label: 'Code du travail, art. L3322-2', module: Participation, value: (d) => Participation.seuilEffectif({ dateAppreciationIn: d }), strictlyAbove: false },
+  housing_contribution: { label: 'CCH, art. L313-1', module: Peec, value: (d) => Peec.seuilEffectif({ dateAppreciationIn: d }), strictlyAbove: false },
+  apprenticeship_contribution_higher_rate: { label: 'Code du travail, art. L6242-1', module: ApprenticeshipSurcharge, value: (d) => ApprenticeshipSurcharge.seuilTauxMajore({ dateAppreciationIn: d }), strictlyAbove: true },
+}
+
+/** The headcount from which a yearly obligation of the employer applies, as the article in force on `asOf` sets it; `strictlyAbove` when the text says « excède » (above the threshold, not at it). */
+export function yearlyObligationThreshold(input: { asOf: string; obligation: YearlyObligationThreshold }): Dated<{ threshold: number; strictlyAbove: boolean }> {
+  const asOf = day(input.asOf)
+  const m = YEARLY_THRESHOLDS[input.obligation]
+  const { texte } = m.module.texteApplicable({ dateAppreciationIn: asOf })
+  const r = texte.tag === 'AucunTexte' ? null : m.value(asOf)
+  if (!r || !r.applicable) return { applicable: false, asOf: input.asOf }
+  return dated(input.asOf, texte, () => [source(m.label, texte)], () => ({ threshold: Number(r.seuil), strictlyAbove: m.strictlyAbove }))
+}
+
+// Yearly declarations in the DSN (C. trav. art. D5212-8, R4163-8)
+
+const month = (d: R.CDate): string => iso(d).slice(0, 7)
+
+/**
+ * The DSN period (yyyy-mm) in which the employer declares the employment
+ * obligation of disabled workers for `year` and pays the contribution: the
+ * February DSN of the next year (versions of 2021), the April DSN since 23
+ * April 2023 (C. trav. art. D5212-8). `asOf`: the day the declaration is
+ * prepared.
+ */
+export function disabledEmploymentDeclarationPeriod(input: { asOf: string; year: number }): Dated<{ period: string }> {
+  const asOf = day(input.asOf)
+  const { texte } = OethFiling.texteApplicable({ dateAppreciationIn: asOf })
+  return dated(input.asOf, texte, () => [source('Code du travail, art. D5212-8', texte)], () => {
+    const r = OethFiling.periodeDeDeclaration({ dateAppreciationIn: asOf, anneeIn: whole(input.year, 'year') })
+    return { period: month(r.periodeDEmploi) }
+  })
+}
+
+export interface RiskExposureDeclarationInput {
+  /** The day the declaration is prepared. */
+  asOf: string
+  /** Calendar year of the exposure. */
+  year: number
+  /** The contract is still running on 31 December of `year`. */
+  runningAtYearEnd: boolean
+  /** Otherwise: the last day of the contract, and whether it lasted one month or more. */
+  contractEnd?: string
+  lastedOneMonth?: boolean
+  /** The DSN of the employer is due on the 5th of the month (else the 15th, CSS art. R133-14). */
+  dsnDueOnThe5th: boolean
+}
+
+/**
+ * When the risk factors of an exposed employee are declared in the DSN: at
+ * the latest with the December pay for a contract still running at the end
+ * of the year, with the last pay for a contract of one month or more ending
+ * in the year, not at all for a shorter one; and until when the employer may
+ * correct the declaration: 5 or 15 April of the next year (C. trav. art.
+ * R4163-8, I, II and IV, 1°). `latestPayPeriod` is yyyy-mm.
+ */
+export function riskExposureDeclaration(input: RiskExposureDeclarationInput): Dated<{ due: boolean; latestPayPeriod: string; correctionDeadline: string }> {
+  const asOf = day(input.asOf)
+  const { texte } = ExposureFiling.texteApplicable({ dateAppreciationIn: asOf })
+  if (!input.runningAtYearEnd && !input.contractEnd) throw new RangeError('contractEnd is required when the contract does not run at the end of the year')
+  return dated(input.asOf, texte, () => [source('Code du travail, art. R4163-8', texte)], () => {
+    const r = ExposureFiling.declaration({
+      dateAppreciationIn: asOf,
+      anneeIn: whole(input.year, 'year'),
+      contratEnCoursFinAnneeIn: input.runningAtYearEnd,
+      finDuContratIn: day(input.contractEnd ?? `${input.year}-12-31`),
+      dureeAuMoinsUnMoisIn: input.runningAtYearEnd || (input.lastedOneMonth ?? false),
+      echeanceLe5In: input.dsnDueOnThe5th,
+    })
+    return { due: r.declarationDue, latestPayPeriod: month(r.paieAuPlusTard), correctionDeadline: iso(r.rectificationJusquAu) }
   })
 }

@@ -1825,6 +1825,23 @@ export function nonProfessionalAssetsTaxRules(input: { asOf: string }): Dated<No
   })
 }
 
+export interface NonProfessionalAssetsTaxFiling {
+  /** The tax is declared with the corporate tax: an annex to the déclaration de résultat details the computation of II (V, 1°). */
+  annexToResultReturn: boolean
+  /** Last day of the spontaneous payment: the date of the balance of the corporate tax, CGI art. 1668, 2 (VII, 1°). */
+  paymentDeadline: string
+}
+
+/** How the tax on the non-professional assets of holding companies of an exercice closed on `asOf` is declared and paid (CGI art. 235 ter C, V, 1° and VII, 1°; CGI art. 1668, 2). The article names no form and no line of the relevé de solde. */
+export function nonProfessionalAssetsTaxFiling(input: { asOf: string }): Dated<NonProfessionalAssetsTaxFiling> {
+  const asOf = day(input.asOf)
+  const sources = (v: Version<A235TerC.Texte>) => [...A235_TER_C_SOURCES(v), art('CGI, art. 1668, 2', 'LEGIARTI000033836779')]
+  return rule(input.asOf, A235TerC.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, sources, () => {
+    const r = A235TerC.paiement({ dateAppreciationIn: asOf })
+    return { annexToResultReturn: r.annexeALaDeclarationDeResultat, paymentDeadline: iso(r.dateLimiteDePaiement) }
+  })
+}
+
 // Mécénat (CGI art. 238 bis)
 
 export interface PatronageReductionInput {

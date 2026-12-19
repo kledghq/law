@@ -1,0 +1,343 @@
+> Module Cgi_244_quater_f
+
+## Code général des impôts, article 244 quater F
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XXXI : Crédit d'impôt famille_
+
+**Crédit d'impôt famille.** Le champ CréditImpôtFamille calcule le crédit
+d'une entreprise imposée d'après son bénéfice réel : 50 % des dépenses de
+création et de fonctionnement d'établissements d'accueil des enfants de
+moins de trois ans de ses salariés (I, 1), 25 % des aides financières pour
+des services à la personne (I, 2), 10 % de la somme des dépenses de
+formation et des rémunérations du I, 3 (a à d), chaque base diminuée des
+subventions publiques reçues à raison de ces dépenses (II), le tout plafonné
+à 500 000 € par entreprise (III). Les deux rédactions tenues (depuis le 1er
+janvier 2009 et depuis le 20 décembre 2023) ont les mêmes taux et le même
+plafond. Avant le 1er janvier 2009, aucun texte n'est tenu.
+
+Lectures retenues : les subventions sont données par base (I, 1, 2 ou 3) et
+ne la rendent pas négative ; le plafond s'apprécie sur le crédit de
+l'entreprise, la fraction reçue de sociétés de personnes ou de groupements
+(III) étant une entrée ajoutée avant plafonnement. Le crédit est calculé au
+centime ; l'arrondi fiscal est laissé à l'appelant. L'éligibilité des
+dépenses, le décret d'application (IV) et l'utilisation du crédit par les
+associés sont laissés à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi244quaterf_2009_01_01
+  -- Cgi244quaterf_2023_12_20
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CréditImpôtFamille:
+  entrée date_appréciation contenu date
+  # I, 1 : dépenses de création et de fonctionnement des établissements.
+  entrée dépenses_établissements contenu argent
+  # I, 2 : aide financière de l'entreprise (articles L. 7233-4 et L. 7233-5
+  # du code du travail).
+  entrée dépenses_aide_financière contenu argent
+  # I, 3, a à d : formation, rémunérations pendant les congés, frais
+  # exceptionnels de garde.
+  entrée dépenses_formation_et_congés contenu argent
+  # II : subventions publiques reçues à raison des dépenses de chaque base.
+  entrée subventions_établissements contenu argent
+  entrée subventions_aide_financière contenu argent
+  entrée subventions_formation_et_congés contenu argent
+  # III : fraction du crédit correspondant aux parts de sociétés de
+  # personnes ou de groupements.
+  entrée quote_part_sociétés_de_personnes contenu argent
+  interne texte contenu Texte
+  interne base_établissements contenu argent
+  interne base_aide_financière contenu argent
+  interne base_formation_et_congés contenu argent
+  résultat applicable contenu booléen
+  résultat taux_établissements contenu décimal
+  résultat taux_aide_financière contenu décimal
+  résultat taux_formation_et_congés contenu décimal
+  résultat plafond contenu argent
+  résultat crédit_avant_plafond contenu argent
+  résultat crédit contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Cgi244quaterf_2009_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-20|
+  conséquence égal à Cgi244quaterf_2023_12_20
+```
+
+### Version du 2009-01-01 au 2023-12-20 | LEGIARTI000020058684
+
+I. – 1. Les entreprises imposées d'après leur bénéfice réel peuvent bénéficier
+d'un crédit d'impôt égal à 50 % des dépenses ayant pour objet de financer la
+création et le fonctionnement d'établissements mentionnés aux deux premiers
+alinéas de l'article L. 2324-1 du code de la santé publique et assurant
+l'accueil des enfants de moins de trois ans de leurs salariés.
+
+2. Elles peuvent également bénéficier d'un crédit d'impôt égal à 25 % des
+dépenses engagées au titre de l'aide financière de l'entreprise mentionnée aux
+articles L. 7233-4 et L. 7233-5 du code du travail.
+
+3. Elles peuvent également bénéficier d'un crédit d'impôt égal à 10 % de la
+somme :
+
+a) Des dépenses de formation engagées en faveur des salariés de l'entreprise
+bénéficiant d'un congé parental d'éducation dans les conditions prévues aux
+articles L. 1225-47 à L. 1225-51 du code du travail ;
+
+b) Des dépenses de formation engagées par l'entreprise en faveur de nouveaux
+salariés recrutés à la suite d'une démission ou d'un licenciement pendant un
+congé parental d'éducation mentionné à l'article L. 1225-47 du même code,
+lorsque cette formation débute dans les trois mois de l'embauche et dans les
+six mois qui suivent le terme de ce congé ;
+
+c) Des rémunérations versées par l'entreprise à ses salariés bénéficiant d'un
+congé dans les conditions prévues aux articles L. 1225-8,
+
+L. 1225-17, L. 1225-35 à L. 1225-38,
+
+L. 1225-40, L. 1225-41, L. 1225-43, L. 1225-44, L. 1225-47 à L. 1225-51 et L.
+1225-61 du même code ;
+
+d) Des dépenses visant à indemniser les salariés de l'entreprise qui ont dû
+engager des frais exceptionnels de garde d'enfants à la suite d'une obligation
+professionnelle imprévisible survenant en dehors des horaires habituels de
+travail, dans la limite des frais réellement engagés.
+
+II. – Les subventions publiques reçues par les entreprises à raison des
+dépenses ouvrant droit au crédit d'impôt sont déduites des bases de calcul de
+ce crédit.
+
+III. – Le crédit d'impôt est plafonné pour chaque entreprise y compris les
+sociétés de personnes, à 500 000 €. Ce plafond s'apprécie en prenant en compte
+la fraction du crédit d'impôt correspondant aux parts des associés de sociétés
+de personnes mentionnées aux articles 8,238 bis L, 239 ter et 239 quater A, et
+aux droits des membres de groupements mentionnés aux articles 238 ter, 239
+quater,
+
+239 quater B, 239 quater C et 239 quinquies.
+
+Lorsque ces sociétés ou groupements ne sont pas soumis à l'impôt sur les
+sociétés, le crédit d'impôt peut être utilisé par les associés
+proportionnellement à leurs droits dans ces sociétés ou ces groupements, à
+condition qu'il s'agisse de redevables de l'impôt sur les sociétés ou de
+personnes physiques participant à l'exploitation au sens du 1° bis du I de
+l'article 156.
+
+IV. – Un décret fixe les conditions d'application du présent article.
+
+### Version à compter du 2023-12-20 | LEGIARTI000048590114
+
+I. – 1. Les entreprises imposées d'après leur bénéfice réel peuvent bénéficier
+d'un crédit d'impôt égal à 50 % des dépenses ayant pour objet de financer la
+création et le fonctionnement d'établissements mentionnés au premier alinéa de
+l'article L. 2324-1 du code de la santé publique et assurant l'accueil des
+enfants de moins de trois ans de leurs salariés.
+
+2. Elles peuvent également bénéficier d'un crédit d'impôt égal à 25 % des
+dépenses engagées au titre de l'aide financière de l'entreprise mentionnée aux
+articles L. 7233-4 et L. 7233-5 du code du travail.
+
+3. Elles peuvent également bénéficier d'un crédit d'impôt égal à 10 % de la
+somme :
+
+a) Des dépenses de formation engagées en faveur des salariés de l'entreprise
+bénéficiant d'un congé parental d'éducation dans les conditions prévues aux
+articles L. 1225-47 à L. 1225-51 du code du travail ;
+
+b) Des dépenses de formation engagées par l'entreprise en faveur de nouveaux
+salariés recrutés à la suite d'une démission ou d'un licenciement pendant un
+congé parental d'éducation mentionné à l'article L. 1225-47 du même code,
+lorsque cette formation débute dans les trois mois de l'embauche et dans les
+six mois qui suivent le terme de ce congé ;
+
+c) Des rémunérations versées par l'entreprise à ses salariés bénéficiant d'un
+congé dans les conditions prévues aux articles L. 1225-8, L. 1225-17, L.
+1225-35 à L. 1225-38, L. 1225-40, L. 1225-41, L. 1225-43, L. 1225-44, L.
+1225-47 à L. 1225-51 et L. 1225-61 du même code ;
+
+d) Des dépenses visant à indemniser les salariés de l'entreprise qui ont dû
+engager des frais exceptionnels de garde d'enfants à la suite d'une obligation
+professionnelle imprévisible survenant en dehors des horaires habituels de
+travail, dans la limite des frais réellement engagés.
+
+II. – Les subventions publiques reçues par les entreprises à raison des
+dépenses ouvrant droit au crédit d'impôt sont déduites des bases de calcul de
+ce crédit.
+
+III. – Le crédit d'impôt est plafonné pour chaque entreprise y compris les
+sociétés de personnes, à 500 000 €. Ce plafond s'apprécie en prenant en compte
+la fraction du crédit d'impôt correspondant aux parts des associés de sociétés
+de personnes mentionnées aux articles 8, 238 bis L, 239 ter et 239 quater A,
+et aux droits des membres de groupements mentionnés aux articles 238 ter, 239
+quater, 239 quater B, 239 quater C et 239 quinquies.
+
+Lorsque ces sociétés ou groupements ne sont pas soumis à l'impôt sur les
+sociétés, le crédit d'impôt peut être utilisé par les associés
+proportionnellement à leurs droits dans ces sociétés ou ces groupements, à
+condition qu'il s'agisse de redevables de l'impôt sur les sociétés ou de
+personnes physiques participant à l'exploitation au sens du 1° bis du I de
+l'article 156.
+
+IV. – Un décret fixe les conditions d'application du présent article.
+
+### Règles
+
+```catala
+champ d'application CréditImpôtFamille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # II : « Les subventions publiques reçues par les entreprises à raison des
+  # dépenses ouvrant droit au crédit d'impôt sont déduites des bases de
+  # calcul de ce crédit. »
+  définition base_établissements égal à
+    si dépenses_établissements > subventions_établissements
+    alors dépenses_établissements - subventions_établissements sinon 0 €
+  définition base_aide_financière égal à
+    si dépenses_aide_financière > subventions_aide_financière
+    alors dépenses_aide_financière - subventions_aide_financière sinon 0 €
+  définition base_formation_et_congés égal à
+    si dépenses_formation_et_congés > subventions_formation_et_congés
+    alors dépenses_formation_et_congés - subventions_formation_et_congés
+    sinon 0 €
+
+  # I, 1 : « un crédit d'impôt égal à 50 % des dépenses » ; I, 2 : « 25 % » ;
+  # I, 3 : « 10 % de la somme » (les deux rédactions).
+  définition taux_établissements égal à 0 %
+  exception définition taux_établissements sous condition applicable
+  conséquence égal à 50 %
+  définition taux_aide_financière égal à 0 %
+  exception définition taux_aide_financière sous condition applicable
+  conséquence égal à 25 %
+  définition taux_formation_et_congés égal à 0 %
+  exception définition taux_formation_et_congés sous condition applicable
+  conséquence égal à 10 %
+
+  # III : « Le crédit d'impôt est plafonné pour chaque entreprise y compris
+  # les sociétés de personnes, à 500 000 €. »
+  définition plafond égal à 0 €
+  exception définition plafond sous condition applicable
+  conséquence égal à 500 000 €
+
+  définition crédit_avant_plafond égal à
+    si non applicable alors 0 €
+    sinon base_établissements * taux_établissements
+      + base_aide_financière * taux_aide_financière
+      + base_formation_et_congés * taux_formation_et_congés
+      + quote_part_sociétés_de_personnes
+  définition crédit égal à
+    si crédit_avant_plafond > plafond alors plafond sinon crédit_avant_plafond
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCrédit:
+  résultat r contenu CréditImpôtFamille
+
+champ d'application TestCrédit:
+  # 40 000 € de crèche dont 10 000 € subventionnés, 2 000 € d'aide aux
+  # services à la personne, 5 000 € de rémunérations pendant des congés.
+  définition r égal à résultat de CréditImpôtFamille avec {
+    -- date_appréciation: |2026-12-31|
+    -- dépenses_établissements: 40 000 €
+    -- dépenses_aide_financière: 2 000 €
+    -- dépenses_formation_et_congés: 5 000 €
+    -- subventions_établissements: 10 000 €
+    -- subventions_aide_financière: 0 €
+    -- subventions_formation_et_congés: 8 000 €
+    -- quote_part_sociétés_de_personnes: 0 €
+  }
+  assertion r.applicable
+  # 15 000 € + 500 € + 0 € (subvention supérieure à la base).
+  assertion r.crédit_avant_plafond = 15 500 €
+  assertion r.crédit = 15 500 €
+
+#[test]
+déclaration champ d'application TestPlafond:
+  résultat r contenu CréditImpôtFamille
+
+champ d'application TestPlafond:
+  # Au-delà de 2^31 centimes : 30 000 000 € de dépenses d'établissements.
+  définition r égal à résultat de CréditImpôtFamille avec {
+    -- date_appréciation: |2026-12-31|
+    -- dépenses_établissements: 30 000 000 €
+    -- dépenses_aide_financière: 0 €
+    -- dépenses_formation_et_congés: 0 €
+    -- subventions_établissements: 0 €
+    -- subventions_aide_financière: 0 €
+    -- subventions_formation_et_congés: 0 €
+    -- quote_part_sociétés_de_personnes: 1 000 €
+  }
+  assertion r.crédit_avant_plafond = 15 001 000 €
+  assertion r.crédit = 500 000 €
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat texte_veille contenu Texte
+  résultat texte_jour contenu Texte
+  résultat ancien contenu CréditImpôtFamille
+  résultat avant contenu CréditImpôtFamille
+
+champ d'application TestVersions:
+  définition texte_veille égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2023-12-19| }).texte
+  définition texte_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2023-12-20| }).texte
+  assertion texte_veille sous forme Cgi244quaterf_2009_01_01
+  assertion texte_jour sous forme Cgi244quaterf_2023_12_20
+  définition ancien égal à résultat de CréditImpôtFamille avec {
+    -- date_appréciation: |2023-12-19|
+    -- dépenses_établissements: 0 €
+    -- dépenses_aide_financière: 0 €
+    -- dépenses_formation_et_congés: 1 000 €
+    -- subventions_établissements: 0 €
+    -- subventions_aide_financière: 0 €
+    -- subventions_formation_et_congés: 0 €
+    -- quote_part_sociétés_de_personnes: 0 €
+  }
+  assertion ancien.crédit = 100 €
+  définition avant égal à résultat de CréditImpôtFamille avec {
+    -- date_appréciation: |2008-12-31|
+    -- dépenses_établissements: 1 000 €
+    -- dépenses_aide_financière: 0 €
+    -- dépenses_formation_et_congés: 0 €
+    -- subventions_établissements: 0 €
+    -- subventions_aide_financière: 0 €
+    -- subventions_formation_et_congés: 0 €
+    -- quote_part_sociétés_de_personnes: 0 €
+  }
+  assertion non avant.applicable
+  assertion avant.crédit = 0 €
+```

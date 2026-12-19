@@ -53,6 +53,10 @@ taxées WU, les produits du régime des sociétés mères XA et la quote-part de
 frais et charges en case 2A ; lectures retenues, faute de ligne nommée, le
 dégrèvement d'impôt sur les sociétés comptabilisé en produit en XG et la taxe
 sur les actifs non professionnels (art. 235 ter C, non déductible) en WQ.
+Enfin : une réintégration ou une déduction que le tableau ne nomme pas en WQ
+(« Réintégrations diverses ») et XG (« Déductions diverses »), et les
+résultats bénéficiaires de l'article 209 B du CGI (entité établie dans un
+pays à fiscalité privilégiée) en L7, quote-part reprise dans K7.
 
 ```catala-metadata
 déclaration champ d'application RésultatFiscal:
@@ -137,6 +141,15 @@ déclaration énumération Retraitement:
   # Quote-part de frais et charges de 12 % du montant brut des plus-values
   # relevant du taux de 0 %, à réintégrer.
   -- QuotePartSurPlusValues
+  # Réintégration extra-comptable que le tableau ne nomme pas
+  # (« réintégrations diverses »).
+  -- RéintégrationDiverse
+  # Déduction extra-comptable que le tableau ne nomme pas (« déductions
+  # diverses »).
+  -- DéductionDiverse
+  # Résultats bénéficiaires d'une entité établie dans un pays à fiscalité
+  # privilégiée (art. 209 B du CGI), à réintégrer.
+  -- BénéficesArticle209B
 
 déclaration énumération LigneDuTableau:
   -- LigneI7
@@ -152,6 +165,7 @@ déclaration énumération LigneDuTableau:
   -- LigneWH
   -- LigneZN
   -- LigneWQ
+  -- LigneL7
 
 déclaration champ d'application LigneDuRetraitement:
   entrée retraitement contenu Retraitement
@@ -1115,6 +1129,14 @@ champ d'application LigneDuRetraitement:
     -- PlusValueNetteParticipations: LigneWH
     -- MoinsValueNetteParticipations: LigneZN
     -- QuotePartSurPlusValues: LigneWQ
+    # Notice : « Réintégrations diverses » (WQ) et « Déductions diverses »
+    # (XG), à détailler sur feuillet séparé.
+    -- RéintégrationDiverse: LigneWQ
+    -- DéductionDiverse: LigneXG
+    # « Quote-part | WL | Résultats bénéficiaires visés à l'article 209 B du
+    # CGI | L7 | K7 » ; notice : « Il s'agit des résultats bénéficiaires
+    # provenant d'une entité établie dans un pays à fiscalité privilégiée. »
+    -- BénéficesArticle209B: LigneL7
   définition dont_zi égal à retraitement sous forme CréanceDeReportEnArrière
   définition case_2a égal à retraitement sous forme QuotePartDeFraisEtCharges
   définition dont_m8 égal à retraitement sous forme QuotePartSurPlusValues
@@ -1125,6 +1147,7 @@ champ d'application LigneDuRetraitement:
     -- ProduitsDesSociétésMères: faux
     -- DégrèvementDImpôtSurLesSociétés: faux
     -- PlusValueNetteParticipations: faux
+    -- DéductionDiverse: faux
     -- n'importe quel: vrai
 ```
 
@@ -1524,4 +1547,25 @@ champ d'application TestCasesDontAuDelàDe2Puissance31:
   assertion existe p parmi r.renvois tel que
     p.case_du_renvoi = RB et p.montant = 30 000 001 € et p.comprise
   assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDiversEt209B:
+  résultat divers_plus contenu LigneDuRetraitement
+  résultat divers_moins contenu LigneDuRetraitement
+  résultat cfc contenu LigneDuRetraitement
+
+champ d'application TestDiversEt209B:
+  définition divers_plus égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: RéintégrationDiverse }
+  définition divers_moins égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: DéductionDiverse }
+  définition cfc égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: BénéficesArticle209B }
+  assertion divers_plus.ligne sous forme LigneWQ et divers_plus.réintégration
+  assertion non divers_plus.dont_m8
+  assertion divers_moins.ligne sous forme LigneXG et non divers_moins.réintégration
+  assertion non divers_moins.dont_zi
+  assertion cfc.ligne sous forme LigneL7 et cfc.réintégration
 ```

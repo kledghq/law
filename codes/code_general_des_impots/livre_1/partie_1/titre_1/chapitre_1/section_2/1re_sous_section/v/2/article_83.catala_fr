@@ -13,6 +13,20 @@ minimum sans excéder le revenu brut. Le plafond et le minimum sont ceux que
 chaque rédaction écrit (de 12 305 € et 430 € pour les rémunérations de 2017 à
 14 555 € et 509 € pour celles de 2025).
 
+Le champ PrévoyanceComplémentaire applique le 1° quater, le même dans les
+quinze rédactions tenues pour ce qu'il calcule : les cotisations de
+l'employeur aux garanties de frais de santé (maladie, maternité, accident)
+sont ajoutées à la rémunération imposable (troisième alinéa) ; les
+cotisations du salarié et celles de l'employeur aux autres garanties sont
+déductibles dans la limite de 5 % du plafond annuel de l'article L. 241-3
+du code de la sécurité sociale et de 2 % de la rémunération annuelle brute,
+sans excéder 2 % de huit fois ce plafond, l'excédent étant ajouté à la
+rémunération (quatrième alinéa). Le revenu imposable se déduit du brut en
+retranchant les cotisations du salarié et en ajoutant le montant ajouté. Le
+caractère obligatoire et collectif des régimes, et le respect des conditions
+de l'article L. 871-1, sont laissés à l'appelant ; le plafond annuel et la
+rémunération annuelle brute sont des entrées.
+
 Hors du champ : l'option pour les frais réels, le minimum propre aux
 demandeurs d'emploi depuis plus d'un an, et les déductions des 1° à 2° ter
 (cotisations sociales), faites par l'appelant.
@@ -60,6 +74,30 @@ déclaration champ d'application DéductionForfaitaire:
   résultat taux contenu décimal
   résultat déduction contenu argent
   résultat revenu_net contenu argent
+
+déclaration champ d'application PrévoyanceComplémentaire:
+  entrée date_appréciation contenu date
+  entrée rémunération_annuelle_brute contenu argent
+  # Montant annuel du plafond de l'article L. 241-3 du code de la sécurité
+  # sociale.
+  entrée plafond_annuel contenu argent
+  # Cotisations de l'employeur aux garanties de remboursement ou
+  # d'indemnisation de frais occasionnés par une maladie, une maternité ou un
+  # accident.
+  entrée cotisations_employeur_santé contenu argent
+  # Cotisations de l'employeur aux autres garanties (prévoyance).
+  entrée cotisations_employeur_autres contenu argent
+  # Cotisations à la charge du salarié, toutes garanties.
+  entrée cotisations_salarié contenu argent
+  interne texte contenu Texte
+  interne cotisations_mentionnées contenu argent
+  résultat applicable contenu booléen
+  résultat limite contenu argent
+  résultat part_déductible contenu argent
+  résultat excédent contenu argent
+  # Cotisations de santé de l'employeur et excédent, ajoutés à la
+  # rémunération.
+  résultat montant_ajouté contenu argent
 ```
 
 ### Texte applicable
@@ -3139,6 +3177,47 @@ champ d'application DéductionForfaitaire:
   définition revenu_net égal à revenu_brut - déduction
 ```
 
+
+```catala
+champ d'application PrévoyanceComplémentaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 1° quater, deuxième alinéa : « s'agissant des cotisations à la charge de
+  # l'employeur, de celles correspondant à des garanties autres que celles
+  # portant sur le remboursement ou l'indemnisation de frais occasionnés par
+  # une maladie, une maternité ou un accident ».
+  définition cotisations_mentionnées égal à
+    cotisations_salarié + cotisations_employeur_autres
+
+  # Quatrième alinéa : « dans la limite d'un montant égal à la somme de 5 %
+  # du montant annuel du plafond [...] et de 2 % de la rémunération annuelle
+  # brute, sans que le total ainsi obtenu puisse excéder 2 % de huit fois le
+  # montant annuel du plafond précité ».
+  définition limite égal à
+    si non applicable alors 0 €
+    sinon (
+      soit total égal à plafond_annuel * 5 % + rémunération_annuelle_brute * 2 % dans
+      soit plus_haut égal à (plafond_annuel * 8,0) * 2 % dans
+      si total > plus_haut alors plus_haut sinon total)
+  définition part_déductible égal à
+    si non applicable alors 0 €
+    sinon (si cotisations_mentionnées > limite alors limite
+           sinon cotisations_mentionnées)
+  # « En cas d'excédent, celui-ci est ajouté à la rémunération. »
+  définition excédent égal à
+    si non applicable alors 0 € sinon cotisations_mentionnées - part_déductible
+  # Troisième alinéa : « Les cotisations à la charge de l'employeur
+  # correspondant à des garanties portant sur le remboursement ou
+  # l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+  # accident sont ajoutées à la rémunération prise en compte pour la
+  # détermination des bases d'imposition. »
+  définition montant_ajouté égal à
+    si non applicable alors 0 € sinon cotisations_employeur_santé + excédent
+```
+
 ### Tests
 
 ```catala
@@ -3258,4 +3337,76 @@ champ d'application TestParamètres:
   assertion r.taux = 10 %
   assertion r.plafond = 14 555 €
   assertion r.plancher = 509 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPrévoyanceSanté:
+  résultat r contenu PrévoyanceComplémentaire
+
+champ d'application TestPrévoyanceSanté:
+  # 40 000 € de rémunération, plafond de 48 060 € : limite 2 403 € + 800 €.
+  définition r égal à résultat de PrévoyanceComplémentaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_annuelle_brute: 40 000 €
+    -- plafond_annuel: 48 060 €
+    -- cotisations_employeur_santé: 600 €
+    -- cotisations_employeur_autres: 300 €
+    -- cotisations_salarié: 500 €
+  }
+  assertion r.limite = 3 203 €
+  assertion r.part_déductible = 800 €
+  assertion r.excédent = 0 €
+  assertion r.montant_ajouté = 600 €
+
+#[test]
+déclaration champ d'application TestPrévoyanceExcédent:
+  résultat r contenu PrévoyanceComplémentaire
+
+champ d'application TestPrévoyanceExcédent:
+  # Au-delà de 2^31 centimes : la limite atteint 2 % de huit plafonds,
+  # 7 689,60 €.
+  définition r égal à résultat de PrévoyanceComplémentaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_annuelle_brute: 30 000 000 €
+    -- plafond_annuel: 48 060 €
+    -- cotisations_employeur_santé: 0 €
+    -- cotisations_employeur_autres: 10 000 €
+    -- cotisations_salarié: 2 000 €
+  }
+  assertion r.limite = 7 689,60 €
+  assertion r.excédent = 4 310,40 €
+  assertion r.montant_ajouté = 4 310,40 €
+
+#[test]
+déclaration champ d'application TestPrévoyanceAvant:
+  résultat r contenu PrévoyanceComplémentaire
+
+champ d'application TestPrévoyanceAvant:
+  définition r égal à résultat de PrévoyanceComplémentaire avec {
+    -- date_appréciation: |2018-12-30|
+    -- rémunération_annuelle_brute: 40 000 €
+    -- plafond_annuel: 39 732 €
+    -- cotisations_employeur_santé: 600 €
+    -- cotisations_employeur_autres: 0 €
+    -- cotisations_salarié: 0 €
+  }
+  assertion non r.applicable
+  assertion r.montant_ajouté = 0 €
+
+#[test]
+déclaration champ d'application TestPrévoyancePremièreVersion:
+  résultat r contenu PrévoyanceComplémentaire
+
+champ d'application TestPrévoyancePremièreVersion:
+  définition r égal à résultat de PrévoyanceComplémentaire avec {
+    -- date_appréciation: |2018-12-31|
+    -- rémunération_annuelle_brute: 40 000 €
+    -- plafond_annuel: 39 732 €
+    -- cotisations_employeur_santé: 600 €
+    -- cotisations_employeur_autres: 0 €
+    -- cotisations_salarié: 0 €
+  }
+  assertion r.applicable
+  assertion r.montant_ajouté = 600 €
 ```

@@ -66,20 +66,22 @@
      }
     },
     "corporate-tax": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 136,
+     "rules": 137,
      "counts": {
       "calls": 118,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "IS-175"
+      ],
       "missing": []
      }
     },
@@ -349,11 +351,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -369,7 +371,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -395,11 +401,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -411,7 +417,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -468,20 +476,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 88,
+     "rules": 96,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -806,11 +823,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -826,7 +843,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -852,11 +873,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -868,7 +889,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -925,20 +948,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 88,
+     "rules": 96,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -1268,11 +1300,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1288,7 +1320,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -1314,11 +1350,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -1330,7 +1366,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1387,20 +1425,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 102,
+     "rules": 110,
      "counts": {
       "calls": 94,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -1728,11 +1775,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -1748,7 +1795,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -1774,11 +1825,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -1790,7 +1841,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1847,20 +1900,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 102,
+     "rules": 110,
      "counts": {
       "calls": 94,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -2286,20 +2348,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 99,
+     "rules": 107,
      "counts": {
       "calls": 91,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -2601,11 +2672,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -2621,7 +2692,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -2647,11 +2722,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -2663,7 +2738,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2720,20 +2797,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 88,
+     "rules": 96,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -3062,11 +3148,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3082,7 +3168,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -3108,11 +3198,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -3124,7 +3214,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3181,20 +3273,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 102,
+     "rules": 110,
      "counts": {
       "calls": 94,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -3522,11 +3623,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -3542,7 +3643,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -3568,11 +3673,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -3584,7 +3689,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3641,20 +3748,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 88,
+     "rules": 96,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -4081,20 +4197,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 99,
+     "rules": 107,
      "counts": {
       "calls": 91,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -4377,11 +4502,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -4397,7 +4522,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -4423,11 +4552,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 109,
+     "rules": 110,
      "counts": {
       "calls": 91,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 8,
       "no-rule": 4
@@ -4439,7 +4568,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4496,20 +4627,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 102,
+     "rules": 110,
      "counts": {
       "calls": 94,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -4921,20 +5061,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 99,
+     "rules": 107,
      "counts": {
       "calls": 91,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -5320,20 +5469,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 99,
+     "rules": 107,
      "counts": {
       "calls": 91,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -5623,11 +5781,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 158,
+     "rules": 162,
      "counts": {
       "calls": 132,
       "partial": 7,
-      "api-unused": 1,
+      "api-unused": 5,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
@@ -5643,7 +5801,11 @@
        "IS-167"
       ],
       "api-unused": [
-       "IS-142"
+       "IS-142",
+       "IS-175",
+       "IS-176",
+       "IS-177",
+       "IS-178"
       ],
       "missing": []
      }
@@ -5669,11 +5831,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 113,
+     "rules": 114,
      "counts": {
       "calls": 93,
       "partial": 4,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 4
@@ -5685,7 +5847,9 @@
        "FRM-065",
        "FRM-114"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-121"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -5742,20 +5906,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 102,
+     "rules": 110,
      "counts": {
       "calls": 94,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },
@@ -6181,20 +6354,29 @@
      }
     },
     "payroll": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 99,
+     "rules": 107,
      "counts": {
       "calls": 91,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "PAY-103",
+       "PAY-104",
+       "PAY-105",
+       "PAY-106",
+       "PAY-107",
+       "PAY-108",
+       "PAY-109",
+       "PAY-110"
+      ],
       "missing": []
      }
     },

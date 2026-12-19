@@ -33,6 +33,10 @@ Securite_sociale_l130_1). L'assiette est celle de la taxe d'apprentissage
 entreprises de travail temporaire (V). Lecture retenue : la contribution
 déclarée est calculée sur l'assiette arrondie.
 
+Le champ SeuilTauxMajoré donne le seuil de deux mille salariés que
+l'effectif doit excéder pour le taux de 0,6 % (rédactions de 2022 et de
+2023 ; la rédaction de 2014 ne l'a pas).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -75,6 +79,16 @@ déclaration champ d'application SeuilEffectif:
   # Une rédaction de l'article est en vigueur à la date d'appréciation.
   résultat applicable contenu booléen
   # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
+
+# IV, 1° : taux « porté à 0,6 % lorsque l'effectif salarié annuel excède deux
+# mille salariés » (rédactions de 2022 et de 2023).
+déclaration champ d'application SeuilTauxMajoré:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction en vigueur à la date d'appréciation fixe ce seuil.
+  résultat applicable contenu booléen
+  # Effectif que l'effectif salarié annuel doit excéder.
   résultat seuil contenu entier
 ```
 
@@ -339,6 +353,19 @@ champ d'application SeuilEffectif:
   définition seuil égal à 250
 ```
 
+```catala
+champ d'application SeuilTauxMajoré:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Travaill62421_2022_01_01
+    ou texte sous forme Travaill62421_2023_12_31
+  # IV, 1° : « lorsque l'effectif salarié annuel excède deux mille
+  # salariés ».
+  définition seuil égal à 2000
+```
+
 ### Tests
 
 ```catala
@@ -523,4 +550,26 @@ champ d'application TestSeuilEffectif:
   assertion premier_jour.applicable
   assertion premier_jour.seuil = 250
   assertion fin_2026.seuil = 250
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilTauxMajoré:
+  résultat s_2021 contenu SeuilTauxMajoré
+  résultat s_2022 contenu SeuilTauxMajoré
+  résultat s_2026 contenu SeuilTauxMajoré
+
+champ d'application TestSeuilTauxMajoré:
+  # La rédaction de 2014 ne majore pas le taux ; aucune n'est en vigueur en
+  # 2021.
+  définition s_2021 égal à résultat de SeuilTauxMajoré avec {
+    -- date_appréciation: |2021-12-31| }
+  définition s_2022 égal à résultat de SeuilTauxMajoré avec {
+    -- date_appréciation: |2022-01-01| }
+  définition s_2026 égal à résultat de SeuilTauxMajoré avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non s_2021.applicable
+  assertion s_2022.applicable
+  assertion s_2022.seuil = 2000
+  assertion s_2026.seuil = 2000
 ```

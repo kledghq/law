@@ -154,6 +154,17 @@
  *   D5212-3, D5212-20 to D5212-24, L3322-2, L3324-1, D4163-2, D3141-12,
  *   D6224-1; loi n° 2023-1107 art. 5; CCH L313-1, L313-4, L313-5; CESEDA
  *   L436-10, D436-1, D436-2.
+ * - yearlyObligationThreshold, disabledEmploymentDeclarationPeriod,
+ *   riskExposureDeclaration (paie-obligations.ts): C. trav. L5212-1,
+ *   L3322-2, L6242-1, D5212-8, R4163-8; CCH L313-1.
+ * - severanceIncomeTaxExemption, employerHealthTaxableShare
+ *   (paie-imposable.ts): CGI 80 duodecies, 83, 1° quater; severanceCsgBase
+ *   (paie-cotisations.ts): CSS L136-1-1, III, 5°; dsnContributionCodes
+ *   (paie-dsn.ts): codes of the cahier technique of the DSN, not a law text.
+ * - familyTaxCredit (is-complements.ts): CGI 244 quater F;
+ *   nonProfessionalAssetsTaxFiling (is-resultat.ts): CGI 235 ter C, V and
+ *   VII, 1668; form2069ALines (formulaires-is-annexes.ts): form 2069-A-SD
+ *   2026.
  * - ifer (ifer.ts): IFER of wind, thermal, photovoltaic and hydraulic
  *   plants, transformers and radio stations (CGI 1519 D to 1519 H, 1635-0
  *   quinquies), declared by the second working day after 1 May.
@@ -190,6 +201,7 @@ export * from './api/paie-cotisations.js'
 export * from './api/paie-avantages.js'
 export * from './api/paie-dsn.js'
 export * from './api/paie-obligations.js'
+export * from './api/paie-imposable.js'
 export * from './api/impots-locaux.js'
 export * from './api/ifer.js'
 export * from './api/tgap.js'

@@ -1,0 +1,2921 @@
+> Module Cir2069a_2026_credits
+
+## Formulaire n° 2069-A-SD 2026, cadres I à VIII : Crédits d'impôt pour dépenses de recherche, de collection et d'innovation, et en faveur de la recherche collaborative
+
+_Cerfa n° 11081*28, notice n° 50489#28, impots.gouv.fr, retrieved 2026-12-19: 2069-a-sd_5266.pdf, pages 1 à 7; 2069-a-sd_5270.pdf, pages 1 à 14._
+
+**Crédits d'impôt pour dépenses de recherche, formulaire n° 2069-A-SD
+(millésime 2026, dépenses exposées au titre de 2025).** Le champ
+CréditsRecherche fait les opérations du formulaire à partir des montants des
+lignes que le déclarant remplit, chacun arrondi à l'euro le plus proche
+comme chaque ligne calculée (notice, « Les arrondis fiscaux ») :
+
+- cadre I (crédit d'impôt recherche) : les autres dépenses de fonctionnement
+  (ligne 6) au prorata des deux périodes de 2025, 75 % de la ligne 1 et 43 %
+  des lignes 3a, 3b et 4, plus la ligne 5, pour les dépenses exposées du 1er
+  janvier au 14 février, 75 % et 40 % pour celles exposées ensuite ; le total
+  des dépenses de fonctionnement (ligne 7, sans la ligne 3b, comme le disent
+  le formulaire et la notice) ; les lignes 12 et 13 dans la limite de
+  60 000 € ; le total des dépenses réalisées par l'entreprise (14) ; la
+  recherche externalisée (17) dans la limite de trois fois la ligne 14 (18),
+  de 2 000 000 € avec lien de dépendance (19), de 10 000 000 € sans lien
+  (20), et de 10 000 000 € en tout (21) ; les dépenses ouvrant droit au
+  crédit (22) et leur montant net (26a) ;
+- cadre II (collection) : la ligne 28 dans la limite de 60 000 €, les totaux
+  29, 33a et 34a, 34b ;
+- cadre III, A (somme des lignes 34a et 86 jusqu'à 100 000 000 €) : le
+  crédit de recherche, 30 % (50 % dans un DOM) (36, 38a, 38b) ; le crédit de
+  collection au même taux (40, 42a, 42b), plafonné avec les aides de minimis
+  à 300 000 € (44, 45a, 45b) ; le total (46a, 46b) ;
+- cadre IV (innovation) : les dépenses (70) dans la limite de 400 000 €
+  (71), leur montant net (76a), le crédit à 20 %, 60 % dans un DOM, 40 % et
+  35 % pour les micro et petites et pour les moyennes entreprises en Corse
+  (77, 79a, 79b, 79c) ; le total des crédits de recherche, de collection et
+  d'innovation (80a, 80b), que le cadre VIII fait reporter sur le relevé de
+  solde n° 2572-SD et la déclaration n° 2069-RCI-SD ;
+- cadre V (recherche collaborative) : les dépenses (83) dans la limite de
+  6 000 000 €, leur montant net (86), le crédit à 40 %, 50 % pour les PME
+  (88, 90).
+
+Lectures retenues. Les montants nets (26a, 33a, 76a, 86) ne sont pas
+négatifs. La part DOM du crédit de recherche (38b) est la ligne 35b à 50 % ;
+la part DOM du crédit de collection après plafonnement (45b) est la ligne 42b
+dans la limite de la ligne 45a ; la part Corse du crédit d'innovation (79c)
+est 40 % de la ligne 76c et 35 % de la ligne 76d. Au-delà de 100 000 000 €
+(cadre III, B, résultat cadre_iii_b), les lignes 47a à 64b ne sont pas
+calculées : les lignes 35a à 46b et 80a, 80b sont alors données à zéro. Les
+cases de la première page (CX, DX, DX1, DX2, AZ, BZ, KZ, DZ, CZ, EZ, FZ, IZ,
+GZ), les quotes-parts reçues de sociétés de personnes (lignes 37, 41, 78, 89
+et cadre VI), la répartition entre associés (cadre VII) et la mobilisation
+des créances (93, 94) sont laissées au déclarant ; la qualification des
+dépenses, de PME au sens communautaire et la localisation dans un DOM ou en
+Corse aussi.
+
+```catala-metadata
+déclaration champ d'application CréditsRecherche:
+  # Ligne 1 : dotations aux amortissements des immobilisations affectées à la
+  # recherche (année).
+  entrée ligne_1 contenu argent
+  # Part de la ligne 1 exposée du 01/01 au 14/02/2025.
+  entrée ligne_1_jusqu_au_14_février contenu argent
+  # Ligne 2 : dotations aux amortissements pour les immobilisations
+  # sinistrées.
+  entrée ligne_2 contenu argent
+  # Ligne 3a : dépenses de personnel des chercheurs et techniciens.
+  entrée ligne_3a contenu argent
+  # Part de la ligne 3a exposée du 01/01 au 14/02/2025.
+  entrée ligne_3a_jusqu_au_14_février contenu argent
+  # Ligne 3b : forfait représentatif de la participation personnelle des
+  # dirigeants.
+  entrée ligne_3b contenu argent
+  # Part de la ligne 3b exposée du 01/01 au 14/02/2025.
+  entrée ligne_3b_jusqu_au_14_février contenu argent
+  # Ligne 4 : rémunérations et justes prix des salariés auteurs d'une
+  # invention.
+  entrée ligne_4 contenu argent
+  # Part de la ligne 4 exposée du 01/01 au 14/02/2025.
+  entrée ligne_4_jusqu_au_14_février contenu argent
+  # Ligne 5 : jeunes docteurs, dépenses exposées jusqu'au 14/02/2025, pour le
+  # double de leur montant.
+  entrée ligne_5 contenu argent
+  # Lignes 8 à 13 : brevets et COV (8, 9, 10, jusqu'au 14/02/2025),
+  # normalisation pour moitié (11), assurance de protection juridique (12) et
+  # veille technologique (13), avant la limite de 60 000 €.
+  entrée ligne_8 contenu argent
+  entrée ligne_9 contenu argent
+  entrée ligne_10 contenu argent
+  entrée ligne_11 contenu argent
+  entrée ligne_12 contenu argent
+  entrée ligne_13 contenu argent
+  # Lignes 15a et 15b : recherche externalisée avec lien de dépendance, en
+  # France et à l'étranger ; 16a et 16b : sans lien de dépendance.
+  entrée ligne_15a contenu argent
+  entrée ligne_15b contenu argent
+  entrée ligne_16a contenu argent
+  entrée ligne_16b contenu argent
+  # Lignes 23a (subventions publiques), 23b (prestataires : dépenses pour le
+  # compte de tiers), 24 (conseil pour l'octroi du crédit), 25 (remboursements
+  # de subventions).
+  entrée ligne_23a contenu argent
+  entrée ligne_23b contenu argent
+  entrée ligne_24 contenu argent
+  entrée ligne_25 contenu argent
+  # Ligne 26b : dont montant net des dépenses de recherche exposées dans un
+  # DOM.
+  entrée ligne_26b contenu argent
+  # Lignes 27 (frais de collection) et 28 (défense des dessins et modèles,
+  # avant la limite de 60 000 €).
+  entrée ligne_27 contenu argent
+  entrée ligne_28 contenu argent
+  # Lignes 30 (subventions), 31 (conseil), 32 (remboursements) ; 33b : dont
+  # DOM.
+  entrée ligne_30 contenu argent
+  entrée ligne_31 contenu argent
+  entrée ligne_32 contenu argent
+  entrée ligne_33b contenu argent
+  # Lignes 37, 41, 78 et 89 : quotes-parts de crédit des sociétés de personnes
+  # (lignes 91a, 91b, 91c et 91d).
+  entrée ligne_37 contenu argent
+  entrée ligne_41 contenu argent
+  entrée ligne_78 contenu argent
+  entrée ligne_89 contenu argent
+  # Ligne 43 : aides de minimis accordées à l'entreprise.
+  entrée ligne_43 contenu argent
+  # Lignes 65 à 69 : dépenses d'innovation.
+  entrée ligne_65 contenu argent
+  entrée ligne_66 contenu argent
+  entrée ligne_67 contenu argent
+  entrée ligne_68 contenu argent
+  entrée ligne_69 contenu argent
+  # Lignes 72 (subventions), 73 (prestataires), 74 (conseil), 75
+  # (remboursements).
+  entrée ligne_72 contenu argent
+  entrée ligne_73 contenu argent
+  entrée ligne_74 contenu argent
+  entrée ligne_75 contenu argent
+  # Lignes 76b (dont DOM), 76c (dont micro et petites entreprises en Corse),
+  # 76d (dont moyennes entreprises en Corse).
+  entrée ligne_76b contenu argent
+  entrée ligne_76c contenu argent
+  entrée ligne_76d contenu argent
+  # Ligne 81 : dépenses facturées par des organismes de recherche agréés
+  # (contrat de collaboration).
+  entrée ligne_81 contenu argent
+  # Lignes 82a et 82b : dont opérations réalisées directement par les
+  # organismes, en France et à l'étranger.
+  entrée ligne_82a contenu argent
+  entrée ligne_82b contenu argent
+  # Lignes 84 (aides publiques) et 85 (remboursements) ; 87 : dont dépenses
+  # exposées par les PME.
+  entrée ligne_84 contenu argent
+  entrée ligne_85 contenu argent
+  entrée ligne_87 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne avant_15_février contenu argent
+  interne après_14_février contenu argent
+  # Lorsque la somme des lignes 34a et 86 excède 100 000 000 €, le cadre III,
+  # B s'applique : ses lignes 47a à 64b ne sont pas calculées.
+  résultat cadre_iii_b contenu booléen
+  résultat ligne_6 contenu argent
+  résultat ligne_7 contenu argent
+  résultat ligne_12_retenue contenu argent
+  résultat ligne_13_retenue contenu argent
+  résultat ligne_14 contenu argent
+  résultat ligne_17 contenu argent
+  résultat ligne_18 contenu argent
+  résultat ligne_19 contenu argent
+  résultat ligne_20 contenu argent
+  résultat ligne_21 contenu argent
+  résultat ligne_22 contenu argent
+  résultat ligne_26a contenu argent
+  résultat ligne_28_retenue contenu argent
+  résultat ligne_29 contenu argent
+  résultat ligne_33a contenu argent
+  résultat ligne_34a contenu argent
+  résultat ligne_34b contenu argent
+  résultat ligne_35a contenu argent
+  résultat ligne_35b contenu argent
+  résultat ligne_36 contenu argent
+  résultat ligne_38a contenu argent
+  résultat ligne_38b contenu argent
+  résultat ligne_39a contenu argent
+  résultat ligne_39b contenu argent
+  résultat ligne_40 contenu argent
+  résultat ligne_42a contenu argent
+  résultat ligne_42b contenu argent
+  résultat ligne_44 contenu argent
+  résultat ligne_45a contenu argent
+  résultat ligne_45b contenu argent
+  résultat ligne_46a contenu argent
+  résultat ligne_46b contenu argent
+  résultat ligne_70 contenu argent
+  résultat ligne_71 contenu argent
+  résultat ligne_76a contenu argent
+  résultat ligne_77 contenu argent
+  résultat ligne_79a contenu argent
+  résultat ligne_79b contenu argent
+  résultat ligne_79c contenu argent
+  résultat ligne_80a contenu argent
+  résultat ligne_80b contenu argent
+  résultat ligne_83 contenu argent
+  résultat ligne_86 contenu argent
+  résultat ligne_88 contenu argent
+  résultat ligne_90 contenu argent
+```
+
+```catala
+champ d'application CréditsRecherche:
+  définition arrondi_de de montant égal à arrondi de montant
+
+  # Ligne 6 : « dépenses exposées du 01/01 au 14/02/2025 : (ligne 1 × 75 %)
+  # + [(ligne 3a + ligne 3b+ ligne 4) x 43 %] + ligne 5 » ; « dépenses
+  # exposées du 15/02 au 31/12/2025 : (ligne 1 × 75 %) + [(ligne 3a + ligne
+  # 3b + ligne 4) x 40 %] ».
+  définition avant_15_février égal à
+    arrondi_de de ligne_1_jusqu_au_14_février * 75 %
+    + (arrondi_de de ligne_3a_jusqu_au_14_février
+       + arrondi_de de ligne_3b_jusqu_au_14_février
+       + arrondi_de de ligne_4_jusqu_au_14_février) * 43 %
+    + arrondi_de de ligne_5
+  définition après_14_février égal à
+    (arrondi_de de ligne_1 - arrondi_de de ligne_1_jusqu_au_14_février) * 75 %
+    + ((arrondi_de de ligne_3a - arrondi_de de ligne_3a_jusqu_au_14_février)
+       + (arrondi_de de ligne_3b - arrondi_de de ligne_3b_jusqu_au_14_février)
+       + (arrondi_de de ligne_4 - arrondi_de de ligne_4_jusqu_au_14_février)) * 40 %
+  définition ligne_6 égal à arrondi_de de (avant_15_février + après_14_février)
+
+  # « (ligne 1 + ligne 2 + ligne 3a + ligne 4 + ligne 5 + ligne 6) | 7 »
+  définition ligne_7 égal à
+    arrondi_de de ligne_1 + arrondi_de de ligne_2 + arrondi_de de ligne_3a
+    + arrondi_de de ligne_4 + arrondi_de de ligne_5 + ligne_6
+
+  # Lignes 12 et 13 : « dans la limite de 60 000 € ».
+  définition ligne_12_retenue égal à
+    si arrondi_de de ligne_12 > 60 000 € alors 60 000 € sinon arrondi_de de ligne_12
+  définition ligne_13_retenue égal à
+    si arrondi_de de ligne_13 > 60 000 € alors 60 000 € sinon arrondi_de de ligne_13
+  # « (ligne 7 + ligne 8 + ligne 9 + ligne 10 + ligne 11 + ligne 12 + ligne
+  # 13) | 14 »
+  définition ligne_14 égal à
+    ligne_7 + arrondi_de de ligne_8 + arrondi_de de ligne_9
+    + arrondi_de de ligne_10 + arrondi_de de ligne_11
+    + ligne_12_retenue + ligne_13_retenue
+
+  # « (ligne 15a + ligne 15b + ligne 16a + ligne 16b) » : ligne 17.
+  définition ligne_17 égal à
+    arrondi_de de ligne_15a + arrondi_de de ligne_15b
+    + arrondi_de de ligne_16a + arrondi_de de ligne_16b
+  # Ligne 18 : « Si ligne 17 supérieure à (ligne 14 x 3), reporter le
+  # résultat du calcul précité ».
+  définition ligne_18 égal à
+    si ligne_17 > ligne_14 * 3,0 alors ligne_14 * 3,0 sinon ligne_17
+  # Ligne 19 : « (ligne 15a + ligne 15b) (dans la limite du montant figurant
+  # ligne 18) », dans la limite de 2 000 000 €.
+  définition ligne_19 égal à
+    soit montant égal à arrondi_de de ligne_15a + arrondi_de de ligne_15b dans
+    soit montant égal à si montant > ligne_18 alors ligne_18 sinon montant dans
+    si montant > 2 000 000 € alors 2 000 000 € sinon montant
+  # Ligne 20 : « (ligne 16a + ligne 16b) [dans la limite du montant suivant :
+  # (ligne 18 - ligne 19)] », dans la limite de 10 000 000 €.
+  définition ligne_20 égal à
+    soit montant égal à arrondi_de de ligne_16a + arrondi_de de ligne_16b dans
+    soit montant égal à
+      si montant > ligne_18 - ligne_19 alors ligne_18 - ligne_19 sinon montant dans
+    si montant > 10 000 000 € alors 10 000 000 € sinon montant
+  # « (ligne 19 + ligne 20 dans la limite de 10 000 000 €) | 21 »
+  définition ligne_21 égal à
+    si ligne_19 + ligne_20 > 10 000 000 € alors 10 000 000 €
+    sinon ligne_19 + ligne_20
+  # « (ligne 14 + ligne 21) | 22 »
+  définition ligne_22 égal à ligne_14 + ligne_21
+  # « (ligne 22 - ligne 23a - ligne 23b - ligne 24 + ligne 25) | 26a »
+  définition ligne_26a égal à
+    soit net égal à
+      ligne_22 - arrondi_de de ligne_23a - arrondi_de de ligne_23b
+      - arrondi_de de ligne_24 + arrondi_de de ligne_25 dans
+    si net < 0 € alors 0 € sinon net
+
+  # Cadre II. « Frais de défense des dessins et modèles dans la limite de
+  # 60 000 € | 28 » ; « (ligne 27 + ligne 28) | 29 » ; « (ligne 29 - ligne
+  # 30 - ligne 31 + ligne 32) | 33a » ; « (ligne 26a + ligne 33a) | 34a » ;
+  # « (ligne 26b + ligne 33b) | 34b ».
+  définition ligne_28_retenue égal à
+    si arrondi_de de ligne_28 > 60 000 € alors 60 000 € sinon arrondi_de de ligne_28
+  définition ligne_29 égal à arrondi_de de ligne_27 + ligne_28_retenue
+  définition ligne_33a égal à
+    soit net égal à
+      ligne_29 - arrondi_de de ligne_30 - arrondi_de de ligne_31
+      + arrondi_de de ligne_32 dans
+    si net < 0 € alors 0 € sinon net
+  définition ligne_34a égal à ligne_26a + ligne_33a
+  définition ligne_34b égal à arrondi_de de ligne_26b + arrondi_de de ligne_33b
+
+  # « B. LORSQUE LA SOMME DES DÉPENSES PORTÉES LIGNES 34a et 86 EST
+  # SUPÉRIEURE À 100 000 000 € ».
+  définition cadre_iii_b égal à ligne_34a + ligne_86 > 100 000 000 €
+
+  # Cadre III, A. Lignes 35a et 35b : « reporter le montant indiqué ligne
+  # 26a », « ligne 26b ».
+  définition ligne_35a égal à si cadre_iii_b alors 0 € sinon ligne_26a
+  définition ligne_35b égal à si cadre_iii_b alors 0 € sinon arrondi_de de ligne_26b
+  # « [(ligne 35a - ligne 35b) × 30 %] + (ligne 35b x 50 %) | 36 »
+  définition ligne_36 égal à
+    arrondi_de de ((ligne_35a - ligne_35b) * 30 % + ligne_35b * 50 %)
+  # « (ligne 36 + ligne 37) | 38a »
+  définition ligne_38a égal à
+    si cadre_iii_b alors 0 € sinon ligne_36 + arrondi_de de ligne_37
+  définition ligne_38b égal à arrondi_de de (ligne_35b * 50 %)
+  # Lignes 39a et 39b : « reporter le montant indiqué ligne 33a », « ligne
+  # 33b » ; « [(ligne 39a - ligne 39b) × 30 %] + (ligne 39b x 50 %) | 40 » ;
+  # « (ligne 40 + ligne 41) | 42a ».
+  définition ligne_39a égal à si cadre_iii_b alors 0 € sinon ligne_33a
+  définition ligne_39b égal à si cadre_iii_b alors 0 € sinon arrondi_de de ligne_33b
+  définition ligne_40 égal à
+    arrondi_de de ((ligne_39a - ligne_39b) * 30 % + ligne_39b * 50 %)
+  définition ligne_42a égal à
+    si cadre_iii_b alors 0 € sinon ligne_40 + arrondi_de de ligne_41
+  définition ligne_42b égal à arrondi_de de (ligne_39b * 50 %)
+  # « (ligne 42a + ligne 43) | 44 » ; ligne 45a : « Si le montant ligne 44
+  # est inférieur à 300 000 €, reporter le montant déterminé ligne 42a » ;
+  # « Si le montant ligne 44 est supérieur à 300 000 €, reporter (300 000 € -
+  # ligne 43) ».
+  définition ligne_44 égal à
+    si cadre_iii_b alors 0 € sinon ligne_42a + arrondi_de de ligne_43
+  définition ligne_45a égal à
+    si cadre_iii_b alors 0 €
+    sinon si ligne_44 <= 300 000 € alors ligne_42a
+    sinon (si arrondi_de de ligne_43 >= 300 000 € alors 0 €
+           sinon 300 000 € - arrondi_de de ligne_43)
+  définition ligne_45b égal à
+    si ligne_42b > ligne_45a alors ligne_45a sinon ligne_42b
+  # « (ligne 38a + ligne 45a) | 46a » ; « (ligne 38b + ligne 45b) | 46b ».
+  définition ligne_46a égal à ligne_38a + ligne_45a
+  définition ligne_46b égal à ligne_38b + ligne_45b
+
+  # Cadre IV. « (ligne 65 + ligne 66 + ligne 67 + ligne 68 + ligne 69) |
+  # 70 » ; « (ligne 70 dans la limite de 400 000 €) | 71 ».
+  définition ligne_70 égal à
+    arrondi_de de ligne_65 + arrondi_de de ligne_66 + arrondi_de de ligne_67
+    + arrondi_de de ligne_68 + arrondi_de de ligne_69
+  définition ligne_71 égal à si ligne_70 > 400 000 € alors 400 000 € sinon ligne_70
+  # « (ligne 71 - ligne 72 - ligne 73- ligne 74 + ligne 75) » : ligne 76a.
+  définition ligne_76a égal à
+    soit net égal à
+      ligne_71 - arrondi_de de ligne_72 - arrondi_de de ligne_73
+      - arrondi_de de ligne_74 + arrondi_de de ligne_75 dans
+    si net < 0 € alors 0 € sinon net
+  # « [(ligne 76a - ligne 76b - ligne 76c – ligne 76d) x 20 %] + (ligne 76b
+  # x 60 %) + (ligne 76c x 40 %) + (ligne 76d x 35 %) » : ligne 77.
+  définition ligne_77 égal à
+    arrondi_de de (
+      (ligne_76a - arrondi_de de ligne_76b - arrondi_de de ligne_76c
+       - arrondi_de de ligne_76d) * 20 %
+      + arrondi_de de ligne_76b * 60 % + arrondi_de de ligne_76c * 40 %
+      + arrondi_de de ligne_76d * 35 %)
+  # « (ligne 77 + ligne 78) | 79a ».
+  définition ligne_79a égal à ligne_77 + arrondi_de de ligne_78
+  définition ligne_79b égal à arrondi_de de (arrondi_de de ligne_76b * 60 %)
+  définition ligne_79c égal à
+    arrondi_de de (arrondi_de de ligne_76c * 40 % + arrondi_de de ligne_76d * 35 %)
+  # « (ligne 46a ou 64a + ligne 79a) » : ligne 80a ; « (ligne 46b ou 64b +
+  # ligne 79b) » : ligne 80b.
+  définition ligne_80a égal à si cadre_iii_b alors 0 € sinon ligne_46a + ligne_79a
+  définition ligne_80b égal à si cadre_iii_b alors 0 € sinon ligne_46b + ligne_79b
+
+  # Cadre V. Ligne 83 : « Si (ligne 82a + ligne 82b) excède 6 000 000 €,
+  # reporter 6 000 000 € ligne 83 » ; « (ligne 83 - ligne 84 + ligne 85) » :
+  # ligne 86 ; « [(ligne 86 - ligne 87) x 40 %] + (ligne 87 x 50 %) | 88 » ;
+  # « (ligne 88 + ligne 89) | 90 ».
+  définition ligne_83 égal à
+    soit montant égal à arrondi_de de ligne_82a + arrondi_de de ligne_82b dans
+    si montant > 6 000 000 € alors 6 000 000 € sinon montant
+  définition ligne_86 égal à
+    soit net égal à ligne_83 - arrondi_de de ligne_84 + arrondi_de de ligne_85 dans
+    si net < 0 € alors 0 € sinon net
+  définition ligne_88 égal à
+    arrondi_de de ((ligne_86 - arrondi_de de ligne_87) * 40 %
+                   + arrondi_de de ligne_87 * 50 %)
+  définition ligne_90 égal à ligne_88 + arrondi_de de ligne_89
+```
+
+### Formulaire
+
+N° 2069-A-SD
+
+Dépenses exposées
+
+au titre de 2025
+
+cerfa
+
+CRÉDITS D’IMPÔT POUR DÉPENSES DE RECHERCHE
+
+CRÉDIT D’IMPÔT RECHERCHE (ARTICLE 244 QUATER B DU CGI)
+
+ET CRÉDIT D’IMPÔT EN FAVEUR DE LA RECHERCHE COLLABORATIVE (ARTICLE 244 QUATER
+
+B BIS DU CGI)
+
+N° 11081*28
+
+(article 244 quater B du CGI et
+
+article 244 quater B bis du CGI)
+
+Rappel : Les déclarations 2069-A-SD, 2069-A-1-SD, 2069-A-2-SD et 2069-A-3-SD sont obligatoirement télé-déclarées en
+
+utilisant la procédure EDI-TDFC. Pour plus d’information sur la télédéclaration, veuillez consulter le portail fiscal
+
+www.impots.gouv.fr, rubrique « Professionnels ». Dans ces conditions, il n'est pas nécessaire d'adresser une copie au
+
+ministère chargé de la recherche, les données lui étant directement transmises.
+
+Le modèle de dossier justificatif du crédit d’impôt recherche (CIR) est à la disposition des entreprises sur le site du
+
+m inistère chargé de la r echerche . Ce dossier est à remplir chaque année par les entreprises pour justifier leur déclaration.
+
+Exercice ouvert le1 | Clos le
+
+Nom et prénoms ou dénomination | N° SIREN de l'entreprise | Code NACE | - - - - -
+
+et adresse de l'entreprise
+
+Activités
+
+Cachet du Service | (cf. notice)
+
+(ancienne adresse en cas de changement)
+
+ Société bénéficiant du régime fiscal des groupes de sociétés (article 223 A du CGI)*
+
+N° SIREN de la société mère
+
+CX
+
+Nombre de sociétés du groupe (y compris la société mère) pour lesquelles une
+
+déclaration 2069-A-SD est ou sera déposée
+
+Montant des crédits d’impôt du groupe (à compléter exclusivement dans le cadre du
+
+dépôt de la déclaration de la société mère, renseignement non demandé à une société | DX
+
+fille)
+
+Dont crédit d’impôt recherche (CIR) | DX1
+
+Dont crédit d’impôt en faveur de la recherche collaborative (CRC)2 | DX2
+
+Entreprises ayant engagé pour la 1ère fois des dépenses de recherche en 2025* | AZ
+
+créées en 2025*  Entreprises nouvelles | BZ | Préciser la date de début d’activité (cf. notice)
+
+communautaire* |  PME au sens | KZ | Préciser si entreprise autonome, partenaire et/ou liée (cf. notice)
+
+ Chiffre d’affaires HT | DZ
+
+ Nombre de
+
+EZ |  Nombre de « jeunes docteurs »
+
+ Nombre de salariés | CZ | chercheurs et | (si dépenses déclarées ligne I-5) | FZ
+
+techniciens
+
+ Sociétés de personnes | n’ayant pas opté pour l’IS* | IZ |  Société bénéficiant du régime des JEI (article 44 sexies A du
+
+CGI)* | GZ
+
+* Cocher la ou les case(s) correspondante(s)
+
+1 Le crédit d’impôt est calculé par référence aux dépenses exposées au cours de l'année civile. En cas de clôture d’exercice en cours d’année, le montant
+
+du crédit d’impôt est calculé en prenant en compte les dépenses éligibles exposées au titre de l’année d’ouverture de l’exercice.
+
+2 Les termes CRC et CICo sont utilisés de manière équivalente pour désigner le crédit d’impôt en faveur de la recherche collaborative.
+
+CRÉDIT D’IMPÔT POUR DÉPENSES DE RECHERCHE PRÉVU À L’ARTICLE 244 QUATER B DU CGI
+
+I - DÉPENSES DE RECHERCHE OUVRANT DROIT AU CRÉDIT D’IMPÔT (CIR-RECHERCHE) | ANNÉE CIVILE
+
+2025
+
+A. DÉPENSES RELATIVES À DES OPÉRATIONS DE RECHERCHE RÉALISÉES EN PROPRE PAR L’ENTREPRISE
+
+Dotations aux amortissements des immobilisations affectées à la recherche | 1
+
+Dotations aux amortissements pour les immobilisations sinistrées | 2
+
+Dépenses de personnel relatives aux chercheurs et techniciens de recherche
+
+(sauf dépenses lignes 4 et 5) | 3a
+
+Forfait représentatif de la participation personnelle des dirigeants d'entreprises individuelles et des
+
+associés de sociétés soumises au régime fiscal des sociétés de personnes | 3b
+
+Rémunérations et justes prix au profit des salariés auteurs d’une invention résultant d’opérations de
+
+recherche | 4
+
+Dépenses de personnel relatives aux jeunes docteurs exposées jusqu’au 14/02/20253 (à indiquer pour le
+
+double de leur montantpour les vingt-quatre premiers mois suivant leur premier recrutement) | 5
+
+Autres dépenses de fonctionnement (hors frais de collection) au prorata des périodes suivantes :
+
+dépenses exposées du 01/01 au 14/02/2025 : (ligne 1 | × | 75 %) + [(ligne 3a + ligne 3b+ ligne 4) x
+
+43 %] + ligne 5 | 6
+
+dépenses exposées du 15/02 au 31/12/2025 : (ligne 1 | × | 75 %) + [(ligne 3a + ligne 3b + ligne 4) x
+
+40 %4]
+
+Montant total des dépenses de fonctionnement
+
+(ligne 1 + ligne 2 + ligne 3a + ligne 4 + ligne 5 + ligne 6) | 7
+
+Frais de prise et maintenance de brevets et de certificats d’obtention végétale (COV) exposées
+
+jusqu’au 14/02/20255 | 8
+
+Dépenses de défense de brevets et de certificats d’obtention végétale (COV) exposées jusqu’au
+
+14/02/20255 | 9
+
+Dotations aux amortissements de brevets acquis en vue de la recherche et du développement
+
+expérimental et de certificats d’obtention végétale (COV) des frais et dépenses exposées jusqu’au | 10
+
+14/02/20255
+
+Dépenses liées à la normalisation (à indiquer pour la moitié de leur montant, cf. notice) | 11
+
+Primes et cotisations ou part des primes et cotisations afférentes à des contrats d’assurance de
+
+protection juridique prévoyant la prise en charge des dépenses exposées jusqu’au 14/02/20255 dans le
+
+12
+
+cadre de litiges portant sur un brevet ou un certificat d’obtention végétale (COV) dont l’entreprise est
+
+titulaire dans la limite de 60 000 €
+
+Dépenses de veille technologique, exposées jusqu’au 14/02/2025, dans la limite de 60 000 €5 | 13
+
+Montant total des dépenses de recherche réalisées par l’entreprise
+
+(ligne 7 + ligne 8 + ligne 9 + ligne 10 + ligne 11 + ligne 12 + ligne 13) | 14
+
+B. DÉPENSES RELATIVES À DES OPÉRATIONS DE RECHERCHE EXTERNALISÉES AUPRÈS DE CERTAINS ORGANISMES6
+
+(joindre la liste des organismes à partir du formulaire n° 2069-A-2-SD)
+
+Dépenses afférentes aux opérations confiées à des organismes de recherche ou experts scientifiques
+
+ou techniques agréés avec un lien de dépendance | 15a
+
+en France :
+
+à l’étranger7 | : 15b
+
+Dépenses afférentes aux opérations confiées à des organismes de recherche ou experts scientifiques
+
+ou techniques agréés sans lien de dépendance | 16a
+
+en France :
+
+à l’étranger | ⁷ | : 16b
+
+Montant total des dépenses de recherche externalisée auprès d’organismes de recherche ou
+
+experts scientifiques ou techniques agréés | 17
+
+(ligne 15a + ligne 15b + ligne 16a + ligne 16b)
+
+Plafonnement des dépenses de recherche externalisée auprès d’organismes de recherche ou
+
+experts scientifiques ou techniques agréés
+
+18
+
+Si ligne 17 inférieure à (ligne 14 x 3), reporter le montant indiqué ligne 17
+
+Si ligne 17 supérieure à (ligne 14 x 3), reporter le résultat du calcul précité
+
+3 L’article 55 de la loi n° 2025-127 du 14 février 2025 de finances pour 2025 supprime le dispositif « jeunes docteurs » pour les dépenses exposées à
+
+compter du 15 février 2025.
+
+4 L’article 55 de la loi n° 2025-127 du 14 février 2025 de finances pour 2025 abaisse le taux du « forfait de fonctionnement » applicable aux dépenses de
+
+personnel de 43 % à 40 %.
+
+5 L’article 55 de la loi n° 2025-127 du 14 février 2025 de finances pour 2025 exclut de l’assiette du crédit d’impôt recherche (CIR) les dotations aux
+
+amortissements et les frais liés à la prise, la maintenance et la défense des brevets et des certificats d’obtention végétale ainsi que les dépenses relatives
+
+à la veille technologique.
+
+6 Ouvrent droit au crédit d’impôt les seules opérations de recherche externalisée réalisées directement par des organismes éligibles agréés, de premier
+
+ou de second rang (BOI-BIC-RICI-10-10-20-30 II-B § 175 et 177).
+
+7 Les prestataires publics ou privés peuvent être implantés en France, dans un État membre de l’Union européenne ou de l’Espace économique
+
+européen (UE, Norvège, Islande et Liechtenstein).
+
+Plafonnement spécifique des dépenses de recherche externalisée auprès d’organismes avec un
+
+lien de dépendance
+
+Si (ligne 15a + ligne 15b) (dans la limite du montant figurant ligne 18) n’excède pas 2 000 000 €,
+
+19
+
+reporter ce montant ligne 19
+
+Si (ligne 15a + ligne 15b) (dans la limite du montant figurant ligne 18) excède 2 000 000 €, reporter
+
+2 000 000 € ligne 19
+
+Plafonnement spécifique des dépenses de recherche externalisée auprès d’organismes sans
+
+lien de dépendance
+
+Si (ligne 16a + ligne 16b) [dans la limite du montant suivant : (ligne 18 | - | ligne 19)] n’excède pas
+
+20
+
+10 000 000 €, reporter ce montant ligne 20
+
+Si (ligne 16a + ligne 16b) [dans la limite du montant suivant : (ligne 18 | - | ligne 19)] excède
+
+10 000 000 €, reporter 10 000 000 € ligne 20
+
+Montant total des dépenses de recherche externalisée après plafonnements
+
+(ligne 19 + ligne 20 dans la limite de 10 000 000 €) | 21
+
+C. MONTANT TOTAL DES DÉPENSES DE RECHERCHE | ANNÉE CIVILE 2025
+
+Montant des dépenses de recherche ouvrant droit au crédit d’impôt (CIR-Recherche)
+
+(ligne 14 + ligne 21) | 22
+
+Montant des subventions publiques remboursables ou non8,9 | 23a
+
+Pour les prestataires, le montant des dépenses exposées pour la réalisation des opérations de
+
+recherche pour le compte de tiers | 23b
+
+Dépenses exposées auprès de tiers au titre de prestations de conseil pour l’octroi du bénéfice du
+
+crédit d’impôt10 | 24
+
+Montant des remboursements de subventions publiques | 11 | 25
+
+Montant net total des dépenses de recherche
+
+(ligne 22 - ligne 23a - ligne 23b - ligne 24 + ligne 25) | 26a
+
+Dont montant net des dépenses de recherche exposées dans des exploitations situées
+
+dans un DOM | 26b
+
+II - DÉPENSES DE COLLECTION OUVRANT DROIT AU CRÉDIT D’IMPÔT (CIR-COLLECTION) | ANNÉE CIVILE 2025
+
+Frais de collection | 27
+
+Frais de défense des dessins et modèles dans la limite de 60 000 € | 28
+
+Total des dépenses de collection
+
+(ligne 27 + ligne 28) | 29
+
+Montant des subventions publiques remboursables ou non | ⁸ | 30
+
+Dépenses exposées auprès de tiers au titre de prestations de conseil pour l’octroi du bénéfice du
+
+crédit d’impôt10 | 31
+
+Montant des remboursements de subventions publiques11 | 32
+
+Montant net total des dépenses de collection
+
+(ligne 29 - ligne 30 - ligne 31 + ligne 32) | 33a
+
+Dont montant net des dépenses de collection exposées dans des exploitations situées dans
+
+un DOM | 33b
+
+MONTANT NET TOTAL DES DÉPENSES DE RECHERCHE ET DE COLLECTION
+
+(ligne 26a + ligne 33a) | 34a
+
+Dont montant net des dépenses de recherche et de collection exposées dans des
+
+exploitations situées dans un DOM (ligne 26b + ligne 33b) | 34b
+
+III - CALCUL DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES DE RECHERCHE ET DE COLLECTION
+
+A. LORSQUE LA SOMME DES DÉPENSES PORTÉES LIGNES 34a et 86 N’EXCÈDE PAS 100 000 000 €
+
+DÉTERMINATION DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES DE RECHERCHE (CIR-RECHERCHE)
+
+Montant net total des dépenses de recherche
+
+(reporter le montant indiqué ligne 26a) | 35a
+
+8 Les subventions publiques, remboursables ou non, doivent être déduites de la base de calcul du crédit d’impôt calculé au titre de l'année ou des années
+
+au cours de laquelle ou desquelles les dépenses éligibles, que ces avances ou subventions ont vocation à couvrir, sont exposées, conformément au III de
+
+l'article 244 quater B du CGI (BOI-BIC-RICI-10-10-30-20 § 10).
+
+9 L’article 58 de la loi de finances pour 2025 précise que les subventions publiques à déduire des bases de calcul du CIR s’entendent des aides reçues
+
+par les entreprises à raison des opérations ouvrant droit au crédit d’impôt versées par les personnes morales de droit public ou par les personnes morales
+
+de droit privé chargées d'une mission de service public.
+
+10 Le montant des dépenses à déduire correspond soit au montant total des rémunérations allouées en contrepartie de ces prestations fixées
+
+proportionnellement au montant du crédit d’impôt obtenu par l’entreprise, soit le montant des dépenses exposées autres que les rémunérations
+
+proportionnelles excédant 15 000 € hors taxes ou 5 % du montant des dépenses éligibles au crédit d’impôt minoré des subventions publiques (cf. notice).
+
+11 Le montant des remboursements de subventions publiques doit être multiplié par le rapport existant entre le taux du crédit d’impôt de l’année où la
+
+subvention remboursable a été déduite et le taux du crédit d’impôt de l’année où elle est remboursée partiellement ou totalement.
+
+Dont montant net total des dépenses de recherche exposées dans des exploitations situées dans
+
+un DOM | 35b
+
+(reporter le montant indiqué ligne 26b)
+
+Montant du crédit d’impôt
+
+(ligne 35b x 50 %)12 | 36
+
+[(ligne 35a | - | ligne 35b) | × | 30 %] | +
+
+Quote-part de crédit d’impôt résultant de la participation de l’entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 37
+
+(reporter le montant indiqué ligne 91a)
+
+Montant du crédit d’impôt pour les dépenses de recherche
+
+(ligne 36 + ligne 37) | 38a
+
+Dont montant du crédit d'impôt pour dépenses de recherche exposées dans des exploitations
+
+situées dans un DOM | 38b
+
+DÉTERMINATION DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES DE COLLECTION (CIR-COLLECTION)
+
+Montant net total des dépenses de collection
+
+(reporter le montant indiqué ligne 33a) | 39a
+
+Dont montant net total des dépenses de collection exposées dans des exploitations situées dans
+
+un DOM | 39b
+
+(reporter le montant indiqué ligne 33b)
+
+Montant du crédit d’impôt pour dépenses de collection avant plafonnement de minimis
+
+(ligne 39b x 50 %)12 | 40
+
+[(ligne 39a | - | ligne 39b) × 30 %] | +
+
+Quote-part de crédit d’impôt résultant de la participation de l’entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 41
+
+(reporter le montant indiqué ligne 91b)
+
+Montant total du crédit d’impôt pour dépenses de collection avant plafonnement de minimis
+
+(ligne 40 + ligne 41) | 42a
+
+Dont montant du crédit d'impôt pour dépenses de collection exposées dans des exploitations
+
+situées dans un DOM avant plafonnement de minimis | 42b
+
+Montant des aides de minimis accordées à l'entreprise dans les conditions du règlement (UE)
+
+n° 2023/2831 de la Commission du 13 décembre 2023, relatif à l'application des articles 107 et 108 | 43
+
+du traité sur le fonctionnement de l'Union européenne aux aides de minimis
+
+Montant cumulé du crédit d’impôt et des aides de minimis
+
+(ligne 42a + ligne 43) | 44
+
+Montant du crédit d’impôt pour dépenses de collection après plafonnement de minimis :
+
+Si le montant ligne 43 est égal à 300 000 €, reporter zéro ligne 45a
+
+Si le montant ligne 44 est inférieur à 300 000 €, reporter le montant déterminé ligne 42a à la ligne | 45a
+
+45a
+
+Si le montant ligne 44 est supérieur à 300 000 €, reporter (300 000 € - ligne 43) à la ligne 45a
+
+Dont montant du crédit d'impôt pour dépenses de collection exposées dans des exploitations
+
+situées dans un DOM après plafonnement | 45b
+
+Montant total du crédit d’impôt au titre des dépenses de recherche et de collection
+
+(ligne 38a + ligne 45a) | 46a
+
+Dont montant total du crédit d'impôt pour dépenses de recherche et de collection exposées
+
+dans des exploitations situées dans un DOM (ligne 38b + ligne 45b) | 46b
+
+B. LORSQUE LA SOMME DES DÉPENSES PORTÉES LIGNES 34a et 86 EST SUPÉRIEURE À 100 000 000 €
+
+DÉTERMINATION DU CRÉDIT D’IMPÔT POUR LES DÉPENSES DE RECHERCHE
+
+Montant net total des dépenses de recherche limité à (100 000 000 € - dépenses de recherche
+
+collaborative) | 47a
+
+(reporter le montant indiqué ligne 26a dans la limite de (100 000 000 € - ligne 86))
+
+Dont montant net total des dépenses de recherche exposées dans des exploitations situées dans
+
+un DOM | 47b
+
+(reporter le montant indiqué ligne 26b dans la limite de (100 000 000 € - ligne 86))
+
+Montant du crédit d’impôt pour dépenses de recherche
+
+(ligne 47b x 50 %) | 48
+
+[(ligne 47a | - | ligne 47b) x 30 %] | +
+
+Indiquer la part des dépenses de recherche supérieure à (100 000 000 € - dépenses de recherche
+
+collaborative) | 49
+
+[ligne 26a - (100 000 000 € - ligne 86)]
+
+Puis déterminer le montant du crédit d’impôt relatif à la fraction supérieure à (100 000 000 € -
+
+5 %) | 50
+
+dépenses de recherche collaborative) (ligne 49 | ×
+
+Montant total du crédit d’impôt
+
+(ligne 48 + ligne 50) | 51
+
+Quote-part de crédit d’impôt résultant de la participation de l’entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 52
+
+(reporter le montant indiqué ligne 91a)
+
+12 Le taux est de 50 % pour les dépenses exposées à compter du 1er janvier 2015 dans des exploitations situées dans un DOM.
+
+Montant du crédit d’impôt pour dépenses de recherche
+
+(ligne 51 + ligne 52) | 53a
+
+Dont montant du crédit d'impôt pour dépenses de recherche exposées dans des exploitations
+
+situées dans un DOM | 53b
+
+DÉTERMINATION DU CRÉDIT D’IMPÔT POUR LES DÉPENSES DE COLLECTION
+
+Montant net total des dépenses de collection
+
+(reporter le montant indiqué ligne 33a) | 54a
+
+Dont montant net total des dépenses de collection exposées dans des exploitations situées dans
+
+un DOM | 54b
+
+(reporter le montant indiqué ligne 33b)
+
+Plafond disponible
+
+ligne 47a) | 55
+
+(100 000 000 € | - | ligne 86-
+
+Crédit d’impôt pour dépenses de collection exposées par l’entreprise
+
+[(ligne 54a dans la limite de la ligne 55 | - | ligne 54b dans la limite de la ligne 55) x 30]% | + | (ligne | 56
+
+54b dans la limite de la ligne 55 x 50 %)
+
+Lorsque la part des dépenses de collection excède le plafond disponible
+
+[(ligne 54a - ligne 55)>0], le crédit d’impôt est calculé au taux de 5 % [(ligne 54a - ligne 55) x 5 %] | 57
+
+Crédit d’impôt pour dépenses de collection avant plafonnement de minimis
+
+(ligne 56 + ligne 57) | 58
+
+Quote-part de crédit d’impôt résultant de la participation de l’entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 59
+
+(reporter le montant indiqué ligne 91b)
+
+Montant du crédit d’impôt avant plafonnement de minimis
+
+(ligne 58 + ligne 59) | 60
+
+Montant des aides de minimis accordées à l'entreprise dans les conditions du règlement (UE)
+
+n° 2023/2831 de la Commission du 13 décembre 2023, relatif à l’application des articles 107 et | 61
+
+108 du traité sur le fonctionnement de l'Union européenne aux aides de minimis
+
+Montant cumulé du crédit d’impôt et des aides de minimis
+
+(ligne 60 + ligne 61) | 62
+
+Montant du crédit d’impôt pour dépenses de collection après plafonnement de minimis
+
+Si le montant ligne 61 est égal à 300 000 €, reporter zéro ligne 63a
+
+Si le montant ligne 62 est inférieur à 300 000 €, reporter le montant déterminé ligne 60 à la ligne | 63a
+
+63a
+
+Si le montant ligne 62 est supérieur à 300 000 €, reporter (300 000 € - ligne 61) à la ligne 63a
+
+Dont montant du crédit d'impôt pour dépenses de collection exposées dans des exploitations
+
+situées dans un DOM | 63b
+
+Montant total du crédit d’impôt au titre des dépenses de recherche et de collection
+
+(ligne 53a + ligne 63a) | 64a
+
+Dont montant du crédit d'impôt au titre des dépenses de recherche et de collection
+
+exposées dans des exploitations situées dans un DOM | 64b
+
+(ligne 53b + ligne 63b)
+
+IV - DÉPENSES D’INNOVATION OUVRANT DROIT AU CRÉDIT D’IMPÔT (CIR-INNOVATION)13 | ANNÉE CIVILE 2025
+
+DÉTERMINATION DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES D’INNOVATION
+
+Dotations aux amortissements des immobilisations affectées aux opérations de conception de
+
+prototypes ou installations pilotes de nouveaux produits | 65
+
+Dépenses de personnel affecté à la réalisation d’opérations de conception de prototypes ou
+
+installations pilotes de nouveaux produits | 66
+
+Dotations aux amortissements, frais de prise et de maintenance de brevets et de certificats
+
+d’obtention végétale (COV), frais de dépôt de dessins et modèles | 67
+
+Frais de défense des brevets, certificats d’obtention végétale (COV), dessins et modèles | 68
+
+Opérations confiées à des entreprises ou bureaux d’études et d’ingénierie agréés | 69
+
+Montant total des dépenses d’innovation
+
+(ligne 65 + ligne 66 + ligne 67 + ligne 68 + ligne 69) | 70
+
+Montant total des dépenses d’innovation après plafonnement
+
+(ligne 70 dans la limite de 400 000 €) | 71
+
+Montant des subventions publiques remboursables ou non14 | 72
+
+Pour les prestataires, montant des sommes encaissées au titre des travaux d’innovation qui leur
+
+ont été confiés | 73
+
+Montant des dépenses exposées auprès de tiers au titre de prestations de conseil pour l’octroi du
+
+bénéfice du crédit d’impôt15 | 74
+
+13 Sont prises en compte dans l’assiette du crédit d’impôt les seules dépenses d’innovation exposées par les petites et moyennes entreprises (PME) au
+
+sens du droit de l’Union européenne.
+
+14 Les subventions publiques, remboursables ou non, doivent être déduites de la base de calcul du crédit d’impôt calculé au titre de l'année ou des
+
+années au cours de laquelle ou desquelles les dépenses éligibles, que ces avances ou subventions ont vocation à couvrir, sont exposées, conformément
+
+au III de l'article 244 quater B du CGI (BOI-BIC-RICI-10-10-30-20 § 10).
+
+Montant des remboursements de subventions publiques16 | 75
+
+Montant net des dépenses d'innovation
+
+ligne 75) | 76a
+
+(ligne 71 | - | ligne 72 | - | ligne 73- ligne 74 | +
+
+Dont montant net des dépenses d'innovation exposées dans des exploitations situées dans un
+
+DOM | 76b
+
+Dont montant net des dépenses d'innovation exposées par les micro et petites entreprises dans
+
+des exploitations situées sur le territoire de la collectivité de Corse | 76c
+
+Dont montant net des dépenses d'innovation exposées par les moyennes entreprises dans des
+
+exploitations situées sur le territoire de la collectivité de Corse | 76d
+
+Montant du crédit d’impôt au titre des dépenses d’innovation
+
+[(ligne 76a | - | ligne 76b | - | ligne 76c | – | ligne 76d) x 20 %17] | 77
+
++ (ligne 76b x 60 %) + (ligne 76c x 40 %) + (ligne 76d x 35 %)18
+
+Quote-part de crédit d’impôt résultant de la participation de l’entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 78
+
+(reporter le montant indiqué ligne 91c)
+
+Montant total du crédit d’impôt au titre des dépenses d’innovation
+
+(ligne 77 + ligne 78) | 79a
+
+Dont montant du crédit d'impôt pour dépenses d'innovation exposées dans des exploitations
+
+situées dans un DOM | 79b
+
+Dont montant du crédit d'impôt pour dépenses d'innovation exposées dans des exploitations
+
+situées sur le territoire de la collectivité de Corse | 79c
+
+Montant total du crédit d’impôt au titre des dépenses de recherche, de collection et
+
+d’innovation | 80a
+
+(ligne 46a ou 64a + ligne 79a)
+
+Dont montant du crédit d'impôt au titre des dépenses de recherche, de collection et
+
+d'innovation exposées dans des exploitations situées dans un DOM | 80b
+
+(ligne 46b ou 64b + ligne 79b)
+
+CRÉDIT D’IMPÔT EN FAVEUR DE LA RECHERCHE COLLABORATIVE PRÉVU À L’ARTICLE 244 QUATER B BIS DU CGI
+
+V - DÉPENSES DE RECHERCHE COLLABORATIVE OUVRANT DROIT AU CRÉDIT D’IMPÔT (CRC) | ANNÉE CIVILE 2025
+
+Dépenses facturées par des organismes de recherche et de diffusion des connaissances agréés
+
+dans le cadre d’un contrat de collaboration de recherche effective | 81
+
+(joindre la liste des organismes à partir du formulaire n° 2069-A-3-SD)
+
+Dont dépenses éligibles afférentes aux opérations réalisées directement par des organismes de
+
+recherche et de diffusion des connaissances agréés (de premier ou second rang)19 | 82a
+
+en France :
+
+à l’étranger : | 82b
+
+Montant total des dépenses de recherche collaborative éligibles après plafonnement
+
+Si (ligne 82a + ligne 82b) n’excède pas 6 000 000 €, reporter ce montant ligne 83 | 83
+
+Si (ligne 82a + ligne 82b) excède 6 000 000 €, reporter 6 000 000 € ligne 83
+
+Montant des aides publiques remboursables ou non20 | 84
+
+Montant des remboursements des aides publiques21 | 85
+
+Montant net des dépenses de recherche collaborative
+
+(ligne 83 - ligne 84 + ligne 85) | 86
+
+Dont montant net des dépenses de recherche collaborative exposées par les PME | 87
+
+Montant du crédit d’impôt au titre des dépenses de recherche collaborative
+
+[(ligne 86 - ligne 87) x 40 %] + (ligne 87 x 50 %) | 88
+
+15 Le montant des dépenses à déduire correspond soit au montant total des rémunérations allouées en contrepartie de ces prestations fixées
+
+proportionnellement au montant du crédit d’impôt obtenu par l’entreprise, soit le montant des dépenses exposées autres que les rémunérations
+
+proportionnelles excédant 15 000 € hors taxes ou 5 % du montant des dépenses éligibles au crédit d’impôt minoré des subventions publiques (cf. notice).
+
+16 Le montant des remboursements de subventions publiques doit être multiplié par le rapport existant entre le taux du crédit d’impôt de l’année où la
+
+subvention remboursable a été déduite et le taux du crédit d’impôt de l’année où elle est remboursée partiellement ou totalement.
+
+17 L’article 56 de la loi n° 2025-127 du 14 février 2025 de finances pour 2025 a abaissé le taux de droit commun du dispositif de 30 % à 20 % aux
+
+dépenses exposées à compter du 1er janvier 2025.
+
+18 Le taux est porté à 60 % pour les dépenses exposées dans des exploitations situées dans un DOM. Le taux est porté respectivement à 35 % pour les
+
+moyennes entreprises et à 40 % pour les petites entreprises pour les dépenses exposées dans des exploitations situées sur le territoire de la collectivité
+
+de Corse.
+
+19 Les opérations de recherche prévues au contrat de collaboration sont réalisées directement par les organismes de recherche agréés avec lesquels
+
+l’entreprise a conclu ledit contrat. Par dérogation, peuvent ouvrir droit au crédit d’impôt, les dépenses afférentes à certains travaux dont la réalisation est
+
+confiée par les organismes de recherche parties au contrat de collaboration à d’autres organismes de recherche agréés (BOI-BIC-RICI-10-15-20, II-C §
+
+300 à 340).
+
+20 Les aides publiques, remboursables ou non, doivent être déduites de la base de calcul du crédit d’impôt calculé au titre de l'année ou des années au
+
+cours de laquelle ou desquelles les dépenses éligibles, que ces aides ont vocation à couvrir, sont exposées, conformément au 1 du B du II de l'article 244
+
+quater B bis du CGI (BOI-BIC-RICI-10-15-30, I-C-3 § 120 à 150).
+
+21 Le montant des remboursements d’aides publiques doit être multiplié par le rapport existant entre le taux du crédit d’impôt de l’année où l’aide
+
+remboursable a été déduite et le taux du crédit d’impôt de l’année où elle est remboursée partiellement ou totalement.
+
+Quote-part de crédit d’impôt résultant de la participation de l’entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 89
+
+(reporter le montant indiqué ligne 91d)
+
+Montant total du crédit d’impôt au titre des dépenses de recherche collaborative
+
+(ligne 88 + ligne 89) | 90
+
+VI - CADRE À SERVIR PAR LES ENTREPRISES DÉCLARANTES QUI DÉTIENNENT DES PARTICIPATIONS DANS DES
+
+SOCIÉTÉS DE PERSONNES OU GROUPEMENTS ASSIMILÉS
+
+Quote-part de crédit d’impôt
+
+CIR | CRC
+
+Nom et adresse des sociétés de | % de droits
+
+personnes ou groupements assimilés et n° | détenus
+
+Pour
+
+SIREN | dans la | Pour | Pour | Pour
+
+dépenses de
+
+(pour les entreprises) | société | dépenses de | dépenses de | dépenses
+
+recherche
+
+recherche | collection | d’innovation
+
+collaborative
+
+TOTAL 91a | 91b | 91c | 91d
+
+VII - CADRE À SERVIR POUR LA RÉPARTITION DES CRÉDITS D’IMPÔT ENTRE LES ASSOCIÉS MEMBRES DE SOCIÉTÉS DE
+
+PERSONNES OU GROUPEMENTS ASSIMILÉS
+
+Quote-part de crédit d’impôt
+
+CIR | CRC
+
+% de droits
+
+Nom et adresse des associés membres de
+
+détenus | Pour
+
+sociétés de personnes et n° SIREN | Pour | Pour | Pour
+
+dans la | dépenses de
+
+(pour les entreprises) | dépenses de | dépenses de | dépenses
+
+société | recherche
+
+recherche | collection | d’innovation
+
+collaborative
+
+TOTAL 92a | 92b | 92c | 92d
+
+VIII - UTILISATION DE LA CRÉANCE22
+
+VIII-1. Entreprises à l’impôt sur les sociétés : reporter le montant des crédits d’impôt déterminés lignes 80a et 90 sur le
+
+relevé de solde n° 2572-SD et les montants déterminés lignes 80a, 80b et 90 sur la déclaration des réductions et crédits
+
+d’impôt n° 2069-RCI-SD.
+
+VIII-2. Entreprises à l’impôt sur le revenu : reporter le montant des crédits d’impôt déterminés lignes 80a et 90 sur la
+
+déclaration de revenus n° 2042-C-PRO et les montants déterminés lignes 80a, 80b et 90 sur la déclaration des réductions
+
+et crédits d'impôt n° 2069-RCI-SD.
+
+VIII-3. Mobilisation de créance auprès d’un établissement de crédit :
+
+Montant des créances de CIR dont la mobilisation est demandée | 93
+
+Montant des créances de CRC dont la mobilisation est demandée | 94
+
+Les demandes de remboursement immédiat ou à l’issue de la période d’imputation du crédit d’impôt non imputé sur l’impôt sur les sociétés
+
+sont formulées sur l’imprimé n° 2573-SD par voie dématérialisée ou sur l’imprimé n° 2573-SD disponible sur le portail fiscal
+
+www.impots.gouv.fr.
+
+IX - SIGNATURE
+
+À…………………………………. | Le………………………………….
+
+Nom, Qualité…………………………………………………………. | Signature
+
+Adresse courriel…………………………………………………………
+
+Téléphone………………………
+
+22 S’agissant des sociétés relevant du régime de groupe prévu à l’article 223 A du CGI, la société mère joint les déclarations spéciales des sociétés du
+
+groupe y compris sa propre déclaration au relevé de solde n° 2572-SD relatif au résultat d’ensemble. Le crédit d’impôt de chaque société du groupe est
+
+porté sur la déclaration n° 2058-CG.
+
+### Notice
+
+**N° 2069-A-NOT-SD**
+
+**Pour les dépenses exposées**
+
+**au titre de 2025**
+
+**cerfa**
+
+**N° 50489#28**
+
+**Art. 244 quater B du CGI**
+
+**Art. 244 quater B bis du CGI**
+
+**CRÉDITS D’IMPÔT POUR DÉPENSES DE RECHERCHE**
+
+**CRÉDIT D’IMPÔT RECHERCHE (ARTICLE 244 QUATER B DU CGI) ET CRÉDIT D’IMPÔT EN**
+
+**FAVEUR DE LA RECHERCHE COLLABORATIVE (ARTICLE 244 QUATER B BIS DU CGI)**
+
+**NOTICE**
+
+**Nouveautés : la loi n° 2025-127 du 17 février 2025 de finances pour 2025 apporte plusieurs modifications aux**
+
+**dépenses de recherche exposées à compter du 15 février 2025 : suppression du dispositif «**
+
+**jeunes docteurs**
+
+**»,**
+
+**exclusion de l’assiette du CIR des dépenses de dotations aux amortissements et des frais de prise, maintenance et**
+
+**défense de brevets et certificats d’obtention végétale ainsi que des dépenses relatives à la veille technologique, et**
+
+**abaissement du taux du forfait de fonctionnement applicable aux dépenses de personnel de 43 à 40%. L’article 56**
+
+**de la loi de finances pour 2025 proroge le crédit d’impôt innovation jusqu’au 31 décembre 2027.**
+
+**Rappel : Les déclarations 2069-A-SD, 2069-A-1-SD, 2069-A-2-SD et 2069-A-3-SD sont obligatoirement télé-déclarées**
+
+**en utilisant la procédure EDI-TDFC. Pour plus d’information sur la télédéclaration, veuillez consulter le portail fiscal**
+
+**www.impots.gouv.fr, rubrique « Professionnels ». Dans ces conditions, il n'est pas nécessaire d'adresser une copie**
+
+**au ministère chargé de la recherche, les données lui étant directement transmises.**
+
+**Le modèle de dossier justificatif du CIR est à la disposition des entreprises sur le site du ministère chargé de la**
+
+**recherche. Ce dossier est à remplir chaque année par les entreprises pour justifier leur déclaration.**
+
+**http://www.enseignementsup-recherche.gouv.fr/cid79474/cir-preparer-son-controle.html**
+
+**ENTREPRISES CONCERNÉES**
+
+Les entreprises industrielles, commerciales, ou agricoles imposées d’après
+leur bénéfice réel (normal ou simplifié) passibles de l’impôt sur le revenu
+(IR) ou de l’impôt sur les sociétés (IS) ou exonérées en application des
+articles 44 sexies, 44 sexies A, 44 octies A, 44 duodecies, 44 terdecies à 44
+septdecies du CGI peuvent bénéficier du crédit impôt recherche (CIR) et du
+crédit d’impôt en faveur de la recherche collaborative (CRC) lorsqu’elles
+remplissent les conditions prévues respectivement par les articles 244 quater
+B et 244 quater B bis du CGI. Ainsi, sont notamment exclues du bénéfice de ces
+crédits d’impôt, les entreprises exonérées d’IR ou d’IS par un dispositif
+autre que ceux limitativement énumérés ci-dessus.
+
+**INDICATIONS GÉNÉRALES**
+
+**Il est indispensable de préciser :**
+
+le numéro d’immatriculation SIREN (9 chiffres) de l’entreprise ;  le code
+NACE de l’entreprise et le code correspondant au champ d’activité de recherche
+;  si l’entreprise a engagé pour la première fois des dépenses de recherche
+en 2025 [AZ] ;  si l’entreprise a été créée en 2025 [BZ] : dans ce cas, il
+convient de préciser la date de début d’activité figurant sur la déclaration
+d’existence souscrite auprès du centre de formalité des entreprises ;  si
+l’entreprise peut être qualifiée de PME au sens du droit de l'Union européenne
+[KZ] : dans ce cas, préciser si l’entreprise est autonome, partenaire et/ou
+liée à une autre entreprise (cf. paragraphe V) ;  le nombre de salariés [CZ],
+le nombre de chercheurs et de techniciens [EZ], le nombre de docteurs
+bénéficiant de l’avantage « jeune docteur » [FZ]. Le décompte des effectifs se
+fait en personnes physiques présentes à la fin de l'exercice ;  le chiffre
+d’affaires HT de l’entreprise [DZ] ;  si la société de personnes n’a pas opté
+pour l’IS [IZ] ;  si la société bénéficie du régime fiscal des groupes de
+sociétés [CX], préciser :
+
+- le n° SIREN de la société mère,
+
+- le nombre de sociétés du groupe (mère et filiales) pour lesquelles une
+2069-A-SD est ou sera déposée,
+
+- lorsque la déclaration 2069-A-SD est celle de la société mère, le montant du
+crédit d’impôt du groupe [DX], dont le montant du CIR [DX1] et dont le montant
+du CRC [DX2] ;  si la société bénéficie du régime des jeunes entreprises
+innovantes (JEI) prévu à l'article 44 sexies A du CGI [GZ] ;
+
+**Tableau des codes « champ d’activité de recherche**
+
+**»**
+
+|  | A1 Automatique | H1 Sciences médicales |
+|---|---|---|
+|  | A2 Électronique | H2 Sciences pharmacologiques |
+|  | A3 Génie électrique | J Sciences juridiques, Sciences politiques |
+|  | A4 Télécommunications | K Sciences agronomiques et alimentaires |
+|  | A5 Informatique | L Littérature, Langues, Linguistique, Sciences de l'art, Histoire, Archéologie |
+|  | A6 Optique | M Mathématiques |
+|  | B1 Biologie | O Océan, Atmosphère, Terre, Environnement naturel |
+|  | B2 Botanique | P Physique fondamentale |
+| C | Chimie | R Philosophie, Psychologie, Sciences de l'éducation, Information et |
+
+Communication
+
+S Sociologie, démographie, Ethnologie, Anthropologie, Géographie, Aménagement
+de l'espace
+
+T1 Thermique
+
+T2 Énergétique
+
+T3 Génie des procédés
+
+Z Études pluridisciplinaires particulières sur un pays, un continent Z2
+Textile habillement cuir
+
+E
+
+Économie, science de la gestion
+
+**G1**
+
+**G2**
+
+**G3**
+
+**G4**
+
+**G5**
+
+Génie des matériaux
+
+Génie civil
+
+Mécanique
+
+Acoustique
+
+Design
+
+**Les arrondis fiscaux**
+
+Les bases des impositions de toute nature sont arrondies à l’euro le plus
+proche. La fraction d’euro égale à 0,50 est comptée pour 1. Cette règle
+d’arrondissement s’applique également au résultat de la liquidation desdites
+impositions. Les bases et les cotisations inférieures à 0,50 euro seront donc
+négligées, et celles de 0,50 euro et plus seront comptées pour 1 euro.
+
+**Les dépenses sont retenues pour le calcul des crédits d’impôt si elles satisfont à la double**
+
+**condition suivante :**
+
+- elles sont retenues pour la détermination du résultat imposable à l’IR ou à
+l’IS dans les conditions de droit commun ;
+
+- elles correspondent à des opérations localisées au sein de l’Union
+européenne ou dans un autre État partie à l’accord sur l’Espace économique
+européen ayant conclu avec la France une convention d’assistance
+administrative en vue de lutter contre la fraude et l’évasion fiscales.
+
+Dans le cadre du CIR, cette condition de territorialité n’est pas exigée pour
+les dépenses suivantes :
+
+- les frais de prise, de maintenance et de défense de brevets et de
+certificats d’obtention végétale ;
+
+- les primes ou cotisations ou la part des primes et cotisations afférentes à
+des contrats d’assurance de protection juridique prévoyant la prise en charge
+des dépenses exposées dans le cadre de litiges portant sur un brevet ou un
+certificat d’obtention végétale ;
+
+- les dépenses de veille technologique ;
+
+- les dotations aux amortissements, les frais de prise et de maintenance de
+brevets et certificats d’obtention végétale (COV) ainsi que les frais de
+dépôts de dessins et modèles relatifs aux dépenses d’innovation ;
+
+- les frais de dépôt et de défense de brevets, de COV, de dessins et modèles
+relatifs aux dépenses d 'innovation.
+
+**Par ailleurs, quelle que soit la date de clôture des exercices et quelle que soit leur durée, les crédits**
+
+**d’impôt sont calculés par référence aux dépenses exposées au cours de l'année civile. En cas de clôture**
+
+d’exercice en cours d’année, le montant des crédits d’impôt est calculé en
+prenant en compte les dépenses éligibles exposées au titre de la dernière
+année civile écoulée.
+
+**I - DÉTERMINATION DE LA BASE DE CALCUL DU CRÉDIT IMPÔT AU TITRE DES DÉPENSES DE RECHERCHE (CIR-**
+
+**RECHERCHE)**
+
+**(CADRE I DE LA DÉCLARATION N°**
+
+**2069-A-SD)**
+
+**1. DÉPENSES DE RECHERCHE PRISES EN COMPTE DANS LA BASE DE CALCUL (DÉPENSES RELATIVES À DES**
+
+**OPÉRATIONS DE RECHERCHE RÉALISÉES EN PROPRE [CADRE I-A DE LA DÉCLARATION N°**
+
+**2069-A-SD] ET**
+
+**DÉPENSES RELATIVES À DES OPÉRATIONS DE RECHERCHE EXTERNALISÉES [CADRE I-B DE LA DÉCLARATION**
+
+**N°**
+
+**2069-A-SD])**
+
+Ligne 1 - Dotations aux amortissements fiscalement déductibles, des
+immobilisations, créées ou acquises à l’état neuf et affectées directement et
+exclusivement à la réalisation des opérations de recherche scientifique et
+technique, y compris la réalisation de prototypes ou d'installations pilotes.
+
+En cas d’utilisation mixte recherche-fabrication, il convient de déterminer,
+au prorata, le temps d’utilisation pour la seule recherche.
+
+La prise en compte des amortissements des biens financés par crédit-bail est
+subordonnée à la souscription par l’entreprise locataire d’une attestation du
+crédit-bailleur qui doit être jointe à la déclaration n° 2069-A-SD (cf.
+BOI-BIC-RICI-10-10-20-10 § 60 à 90).
+
+**Ligne 2 - Dotations aux amortissements pour les immobilisations sinistrées : en cas de sinistre touchant**
+
+une immobilisation visée à la ligne 1, la dotation aux amortissements
+correspond à la différence entre l’indemnisation d’assurance et le coût de
+reconstruction et de remplacement de l’immobilisation ayant subi un dommage.
+
+Ligne 3a - Dépenses de personnel : les dépenses de personnel afférentes aux
+chercheurs et techniciens de recherche directement et exclusivement affectés
+aux opérations de recherche comprennent les rémunérations et leurs
+accessoires, ainsi que les charges sociales dans la mesure où celles-ci
+correspondent à des cotisations sociales obligatoires
+(BOI-BIC-RICI-10-10-20-20 § 310 et 320). Ces dépenses sont retenues pour leur
+montant réel. Lorsque ces personnels sont affectés à temps partiel ou en cours
+d’année à des opérations de recherche, les dépenses sont à prendre en compte
+au prorata du temps consacré à ces opérations de recherche
+(BOI-BIC-RICI-10-10-20-20 § 300). Par ailleurs, sont prises en compte les
+rémunérations allouées aux dirigeants salariés ou non qui participent
+personnellement aux travaux de recherche de l’entreprise qu’ils dirigent
+(BOI-BIC-RICI-10-10-20-20 § 330 à 350) au prorata du temps passé à la
+recherche. Le personnel de soutien est expressément exclu du champ
+d’application du crédit d’impôt (BOI-BIC-RICI-10-10-20-20 § 140).
+
+**Ligne 3b - Forfait représentatif de la participation personnelle des dirigeants d'entreprises**
+
+**individuelles et des associés de sociétés soumises au régime fiscal des sociétés de personnes :**
+
+Les rémunérations des dirigeants d'entreprises individuelles ou des associés
+de sociétés soumises au régime fiscal des sociétés de personnes, à l'instar
+des SARL de famille ou des entreprises unipersonnelles à responsabilité
+limitée (EURL) qui n'ont pas opté pour l'impôt sur les sociétés, constituent
+une modalité particulière de répartition du résultat de l'entreprise et, à ce
+titre, ne sont pas des charges déductibles du résultat imposable. Toutefois,
+pour ne pas pénaliser les petites entreprises dont le dirigeant participe
+lui-même aux projets de recherche, il est admis de retenir, pour le calcul de
+la part du forfait des frais de fonctionnement relative aux dépenses de
+personnel, un forfait représentatif de la participation personnelle des
+dirigeants d'entreprises individuelles et des associés de sociétés soumises au
+régime fiscal des sociétés de personnes aux opérations de recherche de
+l'entreprise (BOI-BIC-RICI-10-10-20-20 § 340 et 350).
+
+Ligne 4 - Rémunérations supplémentaires et justes prix, mentionnés aux 1 et 2
+de l’article L. 611-7 du code de la propriété intellectuelle, au profit des
+salariés auteurs d’une invention résultant d’opérations de recherche.
+
+**Ligne 5 - Dépenses de personnel relatives aux jeunes docteurs : elles concernent les dépenses exposées**
+
+jusqu’au 14 février 2025 qui se rapportent aux personnes titulaires d’un
+doctorat au sens de l’article L. 612-7 du code de l'éducation ou d’un diplôme
+équivalent pendant les vingt-quatre premiers mois de leur premier recrutement
+ès qualité. Ces dépenses sont à prendre en compte pour le double de leur
+montant à condition que le contrat soit à durée indéterminée et que l'effectif
+du personnel de recherche salarié de l'entreprise ne soit pas inférieur à
+celui de l'année précédente (BOI-BIC-RICI-10-10-20-20 § 180 à 260).
+
+Ligne 6 - Autres dépenses de fonctionnement : le montant des autres dépenses
+de fonctionnement éligible au crédit d’impôt est fixé forfaitairement à 75 %
+des dotations aux amortissements des immobilisations affectées à la recherche
+mentionnées ligne 1 et 40 % des dépenses de personnel (43 % pour les dépenses
+de personnel exposées jusqu ‘au 14 février 2025) mentionnées lignes 3a, 3b et
+4. Si elles sont exposées avant le 14 février 2025, ces dépenses sont évaluées
+forfaitairement à 200 % des dépenses de personnel qui se rapportent aux
+personnes titulaires d’un doctorat au sens de l'article L. 612-7 du code de
+l’éducation ou d’un diplôme équivalent pendant les vingt-quatre premiers mois
+suivant leur premier recrutement ès qualité. Dans la mesure où les
+
+**dépenses de jeunes docteurs sont déjà prises en compte pour le double de leur montant (ligne 5), il**
+
+**convient de retenir le montant de la ligne 5.**
+
+Ligne 7 - Montant total des dépenses de fonctionnement : ligne 1 + ligne 2 +
+ligne 3a + ligne 4 + ligne 5 + ligne 6.
+
+**Ligne 8 - Dépenses de prise et maintenance de brevets et de certificats d’obtention végétale (COV) : sont**
+
+pris en compte, les frais exposées jusqu’au 14 février 2025 afférents aux
+titres de propriété industrielle protégeant les inventions et aux COV à
+l’exclusion des frais relatifs aux dessins, modèles et marques de fabrique
+(BOI-BIC-RICI-10-10-20-40 § 1).
+
+Ligne 9 - Dépenses de défense de brevets et de COV : sont prises en compte,
+les dépenses exposées jusqu’au 14 février 2025, exposées dans le cadre
+d’actions en contrefaçon menées par les entreprises et notamment les frais de
+justice dont les émoluments des auxiliaires de justice (avocats, experts
+judiciaires) et les dépenses de personnels (dont les frais de missions)
+supportées par l’entreprise au titre de la défense de brevets.
+
+Ces dépenses ne sont pas plafonnées.
+
+**Ligne 10 - Dotations aux amortissements de brevets acquis en vue de la recherche et de COV : ne sont**
+
+concernées que les dotations aux amortissements fiscalement déductibles des
+brevets acquis dans le cadre de nouvelles recherches (et non de leur
+industrialisation en l’état) et les COV. Les dotations aux amortissements ne
+sont plus retenues pour les dépenses exposées à compter du 15 février 2025.
+
+**Ligne 11**
+
+- Dépenses liées à la normalisation : il convient de prendre en compte 50 % du
+montant :
+
+- des salaires et charges sociales afférents aux réunions de normalisation :
+il s’agit des salaires et charges sociales afférents aux périodes pendant
+lesquelles les salariés de l’entreprise participent aux réunions officielles
+de normalisation ;
+
+- des autres dépenses liées à la normalisation qui sont évaluées
+forfaitairement à 30 % des salaires et charges sociales ;
+
+- des dépenses liées à la participation aux réunions officielles de
+normalisation : dépenses comptabilisées dans les charges d’exploitation, liées
+à la participation des chefs d’entreprise et assimilés aux réunions
+officielles de normalisation plafonnées à 450 € par jour éventuellement
+réduits au prorata temporis. Ces dépenses concernent les chefs d’entreprise
+individuelle, les mandataires sociaux et les associés de sociétés de personnes
+qui exercent leur activité professionnelle dans la société.
+
+**Ligne 12 - Primes et cotisations ou part des primes et cotisations afférentes à des contrats d’assurance**
+
+de protection juridique prévoyant la prise en charge des dépenses exposées
+jusqu’au 14/02/2025 dans le cadre de litiges portant sur un brevet ou un COV
+dont l’entreprise est titulaire, prises en compte dans la limite de 60 000 € :
+seules sont éligibles, les primes et cotisations afférentes aux assurances
+couvrant les frais de justice exposés lors des procédures suivies par
+l’entreprise pour faire reconnaître ou respecter son titre (brevet ou COV). En
+revanche, les primes afférentes à des contrats prévoyant la prise en charge
+des dépenses procédant d’une condamnation éventuelle ou la compensation de la
+perte de chiffre d’affaires sont exclues.
+
+Ligne 13 - Dépenses de veille technologique : elles sont éligibles dès lors
+qu’elles sont exposées lors de la réalisation d’opérations de recherche et
+dans la limite de 60 000 €. Il s’agit des dépenses, exposées jusqu’au 14
+février 2025, d’abonnements à des revues scientifiques, à des bases de données
+et de participation à des congrès scientifiques. Les dépenses de personnel
+générées par la participation à ces congrès (versements de primes,
+d’indemnités, etc.) ne sont pas prises en compte lorsqu’elles constituent des
+dépenses de personnel déjà éligibles au crédit d’impôt recherche. Par
+ailleurs, les dépenses de personnel correspondant à du temps passé en
+consultation de la documentation ne sont pas éligibles.
+
+**Lignes 15a à 21 - Dépenses de recherche externalisée :**
+
+Les dépenses exposées doivent être afférentes à de véritables opérations de
+recherche et de développement (R&D) nettement individualisées dont la
+réalisation est, soit confiée complètement à un organisme de recherche tiers,
+soit menée dans le cadre d’une collaboration de recherche avec cet organisme.
+
+Les dépenses afférentes aux travaux scientifiques et techniques externalisés
+qui ne constituent pas en tant que tels des opérations de R&D, mais qui sont
+indispensables à la réalisation d’une opération de R&D éligible au CIR menée
+en interne par le donneur d'ordre, peuvent également être prises en compte
+dans la base de calcul du CIR de l’entreprise donneuse d’ordre
+(BOI-BIC-RICI-10-10-20-30 § 171 et 172).
+
+Il convient de joindre la liste des organismes ou experts agréés par le
+ministre chargé de la recherche, à qui l’entreprise confie la réalisation
+d'opérations de recherche, en indiquant la nature et le montant du contrat
+(BOI-BIC-RICI-10-10-60 § 40).
+
+Le montant plafond des dépenses de recherche externalisée à prendre en compte
+diffère selon que les entités donneuses d’ordre et les prestataires
+entretiennent ou non un lien de dépendance*. La liste des prestataires, à
+joindre au formulaire n° 2069-A-SD, est établie à partir du formulaire n°
+2069-A-2-SD (les modalités pour remplir ce formulaire sont exposées au
+paragraphe X).
+
+*Rappel concernant la notion de lien de dépendance : un lien de dépendance est
+réputé exister entre deux entreprises lorsque l’une détient directement ou par
+personne interposée la majorité du capital social de l’autre ou y exerce en
+fait le pouvoir de décision ou, encore, lorsqu’elles sont placées l’une et
+l’autre sous le contrôle d’une tierce entreprise qui détient directement ou
+par personne interposée la majorité du capital social des deux entreprises ou
+y exerce en fait le pouvoir de décision (cf. article 39-12 du code général des
+impôts).
+
+- Territorialité des dépenses de recherche externalisée : les prestataires
+agréés peuvent être implantés en France, dans un État membre de l’Union
+européenne ou de l’Espace économique européen (UE, Norvège et Islande).
+
+- Montant des dépenses de recherche externalisée à prendre en compte : il est
+précisé que les opérations doivent être réalisées directement par les
+organismes auxquels elles ont été confiées. Par dérogation, ces organismes
+peuvent recourir eux-mêmes à des organismes éligibles au dispositif de
+recherche externalisée au CIR pour la réalisation de certains travaux
+nécessaires à ces opérations.
+
+- Application concrète : l’entreprise confie la réalisation d’opérations de
+recherche ouvrant droit au crédit d’impôt à des organismes de recherche agréés
+par le ministre chargé de la recherche ou des experts scientifiques ou
+techniques agréés dans les mêmes conditions. Les dépenses de recherche
+externalisée sont à indiquer pour leur montant réel (lignes 15a et/ou 15b pour
+les opérations confiées à des organismes avec lesquels l’entreprise entretient
+un lien de dépendance, et/ou lignes 16a et/ou 16b pour les opérations confiées
+à des organismes avec lesquels elle n’entretient pas de lien de dépendance).
+
+Plafond applicable aux dépenses de recherche externalisée, déterminé en
+proportion des dépenses relatives à des opérations de recherche éligibles
+réalisées en propre : les dépenses de recherche externalisée (lignes 15a et/ou
+15b et/ou 16a et/ou 16b) sont retenues dans la limite de trois fois le montant
+total des autres dépenses de recherche ouvrant droit au crédit d’impôt et
+avant application du plafond général des dépenses de recherche externalisée
+prévu au d ter du II de l’article 244 quater B du CGI. Pour calculer le
+plafond applicable : (ligne 14 x 3).
+
+Cas 1 : si le montant des dépenses de recherche externalisée, déterminé en
+ligne 17, est inférieur au plafond calculé (ligne 14 x 3), reporter en ligne
+18 le montant indiqué ligne 17.
+
+Cas 2 : si le montant des dépenses de recherche externalisée, déterminé en
+ligne 17, est supérieur au plafond calculé (ligne 14 x 3), indiquer en ligne
+18 le montant calculé du plafond applicable (ligne 14 x 3).
+
+Plafond des dépenses de recherche externalisée fixé en montant :
+
+Cas 1 : l’entreprise confie la réalisation d’opérations de recherche à des
+organismes ou experts scientifiques ou techniques agréés avec lesquels elle
+entretient des liens de dépendance : le plafond applicable est de 2 millions
+d’euros.
+
+Ligne 19 : si le montant des dépenses exposées ligne 15a et 15b, dans la
+limite du montant figurant ligne 18, n’excède pas 2 000 000 €, reporter le
+montant des dépenses en ligne 19 ; sinon, indiquer 2 000 000 € en ligne 19.
+
+Cas 2 : l’entreprise confie la réalisation d’opérations de recherche à des
+organismes ou experts scientifiques ou techniques agréés avec lesquels elle
+n’entretient pas de lien de dépendance : le plafond applicable est de 10
+millions d’euros. -
+
+--
+
+Ligne 20 : si le montant des dépenses exposées ligne 16a et 16b, dans la
+limite du montant figurant ligne 18 minoré du montant figurant ligne 19,
+n’excède pas 10 000 000 €, reporter le montant des dépenses en ligne 20 ;
+sinon, indiquer 10 000 000 € en ligne 20.
+
+Montant total des dépenses de recherche externalisée après plafonnements :
+
+Ligne 21 : indiquer le montant total des dépenses de recherche externalisée :
+(ligne 19 + ligne 20) dans la limite de 10 000 000 €.
+
+**2. DÉDUCTION ET RÉINTÉGRATION DES SUBVENTIONS PUBLIQUES – DÉDUCTION DES SOMMES REÇUES**
+
+**PAR LES ORGANISMES PRESTATAIRES MENTIONNÉS AU D BIS DU II DE L’ARTICLE 244 QUATER B DU CGI**
+
+**– DÉDUCTION DES DÉPENSES AU TITRE DE PRESTATIONS DE CONSEIL POUR L’OBTENTION DU CRÉDIT**
+
+**D’IMPÔT [CADRE I-C DE LA DÉCLARATION N°**
+
+**2069-A-SD]**
+
+Les subventions publiques, qui s’entendent des aides versées par les personnes
+morales de droit public ou par les personnes morales de droit privé chargées
+d’une mission de service public, remboursables ou non, doivent être déduites
+de la base de calcul du crédit d'impôt calculé au titre de l'année ou des
+années au cours de laquelle ou desquelles les dépenses éligibles, que ces
+avances ou subventions ont vocation à couvrir, sont exposées, conformément au
+III de l'article 244 quater B du CGI (BOI-BIC-RICI-10-10-30-20 § 10).
+
+Lorsqu’elles sont remboursables, ces subventions publiques sont ajoutées aux
+bases de calcul du crédit d’impôt de l’année au cours de laquelle elles sont
+remboursées à l’organisme qui les a versées.
+
+Les prêts à taux zéro innovation (PTZI) distribués par Bpifrance, de par leurs
+caractéristiques, sont assimilés à un financement public de projets de
+recherche. Ces PTZI sont donc pris en compte dans la base de calcul du CIR
+selon les mêmes modalités que celles applicables aux subventions remboursables
+(BOI-BIC-RICI-10-10-30-20 § 25).
+
+Par ailleurs, en application du même III de l'article 244 quater B du CGI, les
+prestataires mentionnés au d bis du II de l’article 244 quater B du CGI
+doivent déduire de la base de calcul de leur propre CIR les sommes reçues des
+entreprises qui leur ont confié la réalisation d’opérations de recherche Le
+Conseil d’État (CE, 8ème et 3ème chambres réunies, décision « Takima » du 9
+septembre 2020, n° 440523) interprète cette disposition comme l’obligation
+pour les prestataires d’exclure de la base de calcul de leur propre CIR les
+dépenses éligibles exposées pour la réalisation des opérations de recherche
+pour le compte de l’entreprise (BOI-BIC-RICI-10-10-30-20, § 37).
+
+Si l’entreprise qui a confié les travaux de recherche à l’organisme de
+recherche agréé ne peut pas bénéficier du CIR parce qu’elle ne satisfait pas à
+l’ensemble des conditions prévues à l’article 244 quater B du CGI, en
+particulier s’il s’agit d’un organisme public de recherche non lucratif ou
+d’une entreprise étrangère, l’organisme agréé n’est alors pas tenu de déduire
+de la base de calcul de son propre CIR les sommes reçues de cette entreprise
+(c’est-à-dire, l’organisme agréé peut prendre en compte les dépenses
+correspondantes pour le calcul de son propre CIR). En revanche, le fait que
+cette entreprise renonce volontairement au bénéfice du CIR au titre de l’année
+considérée (soit pour la seule fraction des dépenses de recherche qu’elle a
+externalisées, soit pour l’ensemble des dépenses de recherche qu’elle a
+exposées, y compris en interne) n’est pas de nature à permettre à l’organisme
+agréé de prendre en compte les sommes correspondantes pour le calcul de son
+propre crédit d’impôt (l’organisme agréé doit donc les déduire de son propre
+CIR).
+
+Enfin, les dépenses exposées par les entreprises au titre de prestations de
+conseil pour l’obtention du crédit d’impôt doivent être totalement ou
+partiellement déduites (BOI-BIC-RICI-10-10-30-20 § 36 et 36-5).
+
+Ligne 23a : indiquer le montant des subventions publiques remboursables
+(notamment les avances publiques remboursables et les PTZI) ou définitivement
+acquises reçues à raison des opérations ouvrant droit au crédit d’impôt. Les
+subventions publiques remboursables (notamment les avances publiques
+remboursables) doivent, comme les subventions publiques définitivement
+acquises reçues à raison des opérations ouvrant droit au crédit d’impôt, être
+déduites de la base de calcul de ce crédit d’impôt.
+
+Ligne 23b : pour les prestataires, indiquer le montant des dépenses de
+recherche exposées pour le compte de l’entreprise donneuse d’ordre qui
+bénéficie du crédit d’impôt.
+
+Ligne 24 : indiquer le montant des dépenses exposées auprès de tiers au titre
+de prestation de conseil pour l’obtention du crédit d’impôt. Le montant des
+dépenses à déduire est ainsi déterminé :
+
+Cas 1 : montant total des rémunérations allouées en contrepartie de ces
+prestations fixé proportionnellement au montant du crédit d’impôt obtenu par
+l’entreprise.
+
+Cas 2 : montant des dépenses exposées autres que les rémunérations
+proportionnelles mentionnées ci-avant qui excède le plus élevé des deux
+montants suivants : 15 000 € hors taxes ou 5 % du total hors taxes des
+dépenses de recherche éligibles minoré des subventions publiques reçues.
+
+Précision : le montant des prestations de conseil doit être porté en déduction
+de l’assiette du CIR de l’année au titre de laquelle ces prestations sont
+déduites du résultat imposable à l’impôt sur le revenu ou à l’impôt sur les
+sociétés dans les conditions de droit commun.
+
+En pratique, le montant des rémunérations fixées proportionnellement est
+déduit au titre de l’année N+1, l’obtention du crédit d’impôt en N+1
+déclenchant la facturation du conseil. Bien entendu, si le montant des
+dépenses est déterminé à la fin de l’année N et donc déduit du résultat
+relatif à cette même année, le montant des honoraires vient en diminution de
+l’assiette du crédit d’impôt de l’année N.
+
+Ligne 25 : indiquer le montant des remboursements de subventions publiques
+antérieurement déduites qui ont été effectués au cours de l’année. Ce montant
+doit être multiplié par le rapport défini ci-dessous.
+
+Le montant correspondant au remboursement total ou partiel de la subvention
+publique (déduite au titre des années antérieures) doit être ajouté à la base
+de calcul du crédit d’impôt calculé au titre de l’année au cours de laquelle
+un remboursement est effectué.
+
+Le montant de la subvention publique ou de la fraction de subvention publique
+remboursée qui doit être réintégré est multiplié par le rapport suivant :
+(taux du crédit d’impôt de l'année au cours de laquelle la subvention publique
+remboursable a été déduite) / (taux du crédit d’impôt de l'année au cours de
+laquelle elle est remboursée partiellement ou totalement).
+
+**3. BASE DE CALCUL DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES DE RECHERCHE [CADRE I-C DE**
+
+**LA DÉCLARATION N°**
+
+**2069-A-SD]**
+
+Ligne 26a : indiquer le montant net total des dépenses de recherche (dépenses
+prises en compte dans le calcul du crédit d’impôt diminuées des subventions
+publiques reçues à raison des opérations ouvrant droit au crédit d’impôt et
+augmentées des remboursements de subventions publiques).
+
+Ligne 26b : indiquer le montant net total des dépenses de recherche figurant à
+la ligne 26a réalisées dans des exploitations situées dans un département
+d'outre-mer (DOM).
+
+**II**
+
+**-**
+
+**DÉTERMINATION DE LA BASE DE CALCUL DU CRÉDIT IMPÔT AU TITRE DES DÉPENSES DE COLLECTION (CIR-**
+
+**COLLECTION)**
+
+**(CADRE II DE LA DÉCLARATION N° 2069-A-SD)**
+
+**1. DÉPENSES DE COLLECTION PRISES EN COMPTE DANS LA BASE DE CALCUL**
+
+**Ligne 27**
+
+**- Frais de collection des entreprises industrielles du secteur textile-habillement-cuir : les**
+
+entreprises industrielles du secteur textile-habillement-cuir inscrivent le
+total des dépenses liées à l'élaboration des nouvelles collections
+correspondant aux :
+
+- dépenses de personnel afférentes aux stylistes et techniciens des bureaux de
+style directement et exclusivement chargés de la conception de nouveaux
+produits et aux ingénieurs et techniciens de production chargés de la création
+et de la réalisation de prototypes et d’échantillons non vendus ;
+
+- dotations aux amortissements des immobilisations créées ou acquises à l’état
+neuf qui sont directement affectées à ces travaux ;
+
+- autres dépenses de fonctionnement liées à l’élaboration des nouvelles
+collections ou la réalisation de prototypes ou d’échantillons non vendus,
+retenues de manière forfaitaire pour un montant égal à 75 % des dépenses de
+personnel ;
+
+- frais de dépôt des dessins et modèles ;
+
+- dépenses liées à l’élaboration de nouvelles collections confiées à des
+stylistes ou bureaux de style agréés.
+
+Ligne 28 - Frais de défense des dessins et modèles : ils sont pris en compte
+dans la limite de 60 000 € par an et par entreprise.
+
+**2. DÉDUCTION ET RÉINTÉGRATION DES SUBVENTIONS PUBLIQUES**
+
+Cf. I-2.
+
+**3. BASE DE CALCUL DU CRÉDIT D’IMPÔT DÉTERMINÉE AU TITRE DES DÉPENSES DE COLLECTION**
+
+Ligne 33a : indiquer le montant net total des dépenses de collection (dépenses
+prises en compte dans le calcul du crédit d’impôt diminuées des subventions
+publiques reçues à raison des opérations ouvrant droit au crédit d’impôt et
+augmentées des remboursements de subventions publiques).
+
+Ligne 33b : indiquer le montant net total des dépenses de collection figurant
+à la ligne 33a réalisées dans des exploitations situées dans un DOM.
+
+**III - CALCUL DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES DE RECHERCHE ET DE COLLECTION**
+
+**(CADRE III DE LA DÉCLARATION N° 2069-A-SD)**
+
+En application du troisième alinéa du I de l’article 244 quater B du CGI, le
+seuil de 100 000 000 € au-delà duquel le taux du CIR est fixé à 5 % est
+apprécié en prenant en compte les dépenses de recherche et de collection
+ouvrant droit au CIR ainsi que les dépenses de recherche collaborative ouvrant
+droit au CRC.
+
+**1. CRÉDIT D’IMPÔT DÉTERMINÉ AU TITRE DES DÉPENSES DE RECHERCHE**
+
+**Deux situations à distinguer :**
+
+** Lorsque le montant net des dépenses de recherche et de collection (ligne 34a) et de recherche**
+
+**collaborative (ligne 86) n’excède pas 100 000 000 € :**
+
+Ligne 35a : indiquer le montant net des dépenses de recherche retenues dans la
+base de calcul (report de la ligne 26a).
+
+Ligne 35b : indiquer le montant net des dépenses de recherche exposées dans
+des exploitations situées dans un DOM, retenues dans la base de calcul (report
+de la ligne 26b)
+
+Ligne 36 : indiquer le montant du crédit d’impôt calculé : (montant figurant
+ligne 35a – montant figurant ligne 35b) x 30 % + montant figurant ligne 35b x
+50 % (le taux est de 50 % pour les dépenses exposées dans des exploitations
+situées dans un DOM).
+
+Ligne 37 : indiquer le montant du crédit d’impôt dont bénéficie l’entreprise
+au titre de sa participation dans une société de personnes ou un groupement
+assimilé. Reporter le montant indiqué ligne 91a.
+
+Ligne 38a : montant total du crédit d’impôt calculé au titre des dépenses de
+recherche : (ligne 36 + ligne 37).
+
+Ligne 38b : montant du crédit d’impôt calculé au titre des dépenses de
+recherche exposées dans des exploitations situées dans un DOM. 
+
+**Lorsque le montant net des dépenses de recherche et de collection (ligne 36a) et de recherche**
+
+**collaborative (ligne 86) est supérieur à 100 000 000 € :**
+
+Pour la fraction comprise entre 0 et (100 000 000 € - le montant des dépenses
+de recherche collaborative)
+
+Ligne 47a : indiquer le montant net des dépenses de recherche retenues dans la
+base de calcul (report ligne 26a dans la limite de 100 000 000 € après
+soustraction des dépenses de recherche collaborative, soit dans la limite
+
+**de 100 000 000 € – ligne 86).**
+
+Ligne 47b : indiquer le montant net des dépenses de recherche exposées dans
+des exploitations situées dans un DOM, retenues dans la base de calcul (report
+ligne 26b dans la limite de 100 000 000 € après soustraction des dépenses de
+recherche collaborative, soit dans la limite de 100 000 000 € – ligne 86).
+
+| Ligne 48 : indiquer le montant du crédit d’impôt calculé sur cette fraction de dépenses : ([ligne 47a |  | - | ligne |
+|---|---|---|---|
+| 47b] | × |  | 30 % + ligne 47b x 50 % [le taux est de 50 % pour les dépenses exposées dans des exploitations situées |
+
+dans un DOM]).
+
+Pour la fraction supérieure à (100 000 000 € - le montant des dépenses de
+recherche collaborative)
+
+Ligne 50 : le taux applicable est de 5 % : indiquer le montant du crédit
+d’impôt correspondant à la fraction de dépenses de recherche supérieure au
+seuil : [Montant net des dépenses de recherche -
+
+(100 000 000 € - ligne 86)] x 5 %.
+
+Totalisation du crédit d’impôt au titre des dépenses de recherche
+
+Ligne 51 : indiquer le montant du crédit d’impôt : (ligne 48 + ligne 50).
+
+Ligne 52 : indiquer le montant du crédit d’impôt dont bénéficie l’entreprise
+au titre de sa participation dans une société de personnes ou un groupement
+assimilé. Reporter le montant indiqué ligne 91a.
+
+Ligne 53a : montant total du crédit d’impôt calculé au titre des dépenses de
+recherche : (ligne 51 + ligne 52).
+
+Ligne 53b : montant du crédit d'impôt au titre des dépenses de recherche
+exposées dans des exploitations situées dans un DOM.
+
+**2. CRÉDIT D’IMPÔT DÉTERMINÉ AU TITRE DES DÉPENSES DE COLLECTION**
+
+Le bénéfice de la fraction du crédit d’impôt qui résulte de la prise en compte
+des dépenses prévues au h et i du II de l’article 244 quater B du CGI est
+subordonné au respect de la réglementation de minimis.
+
+**Deux situations à distinguer :**
+
+** Lorsque le montant net des dépenses de collection et le cas échéant de recherche (ligne 34a) et de**
+
+**recherche collaborative (ligne 86) n’excède pas 100 000 000 € :**
+
+Ligne 39a : indiquer le montant des dépenses de collection (report de la ligne
+33a).
+
+Ligne 39b : indiquer le montant des dépenses de collection réalisées dans des
+exploitations situées dans un DOM (report de la ligne 33b).
+
+Ligne 40 : indiquer le montant du crédit d’impôt calculé au titre des dépenses
+de collection engagées par l’entreprise : [Dépenses de collection retenues
+dans la base (ligne 39a) – celles réalisées dans un DOM (ligne 39b)] x 30 % +
+celles réalisées dans un DOM (ligne 39b) x 50 % (le taux est de 50 % pour les
+dépenses exposées dans des exploitations situées dans un DOM).
+
+Ligne 41 : indiquer le montant du crédit d’impôt relatif à des dépenses de
+collection dont bénéficie l’entreprise au titre de sa participation dans une
+société de personnes ou un groupement assimilé qui a calculé un crédit d’impôt
+au titre des dépenses de collection. Reporter le montant indiqué ligne 91b.
+
+Ligne 42a : montant total du crédit d’impôt calculé au titre des dépenses de
+collection : (ligne 40 + ligne 41).
+
+Ligne 42b : montant du crédit d'impôt au titre des dépenses de collection
+exposées dans un DOM avant plafonnement.
+
+Ligne 43 : indiquer le montant des autres aides de minimis obtenues au titre
+de l’exercice au cours duquel la déclaration est déposée et au cours des deux
+exercices précédents dans la limite de 300 000 €.
+
+Ligne 44 : indiquer la totalité des aides de minimis y compris le montant
+total de crédit d’impôt calculé au titre des dépenses de collection : (ligne
+42a + ligne 43).
+
+Ligne 45a : indiquer le montant plafonné du crédit d’impôt afférent aux
+dépenses de collection.
+
+Ligne 45b : indiquer le montant du crédit d'impôt au titre des dépenses de
+collection exposées dans un DOM après plafonnement. 
+
+**Lorsque le montant net des dépenses de collection et le cas échéant des dépenses de recherche**
+
+**(ligne 34a) et de recherche collaborative (ligne 86) est supérieur à 100 000 000 € :**
+
+En cas d’activités mixtes (activité d’élaboration d’une nouvelle collection et
+activité de recherche), les dépenses liées à l’élaboration de nouvelles
+collections sont prises en compte dans la base de calcul du CIR après les
+autres dépenses de recherche éligibles au crédit d’impôt.
+
+Ainsi, il conviendra de déterminer le crédit d’impôt avec le taux de 30 % (50
+% pour les dépenses exposées à compter du 1er janvier 2015, dans des
+exploitations situées dans un DOM) jusqu’à 100 000 000 € (après soustraction
+des dépenses de recherche collaborative) pour les dépenses de recherche puis
+pour les dépenses de collection à hauteur du plafond non-utilisé. Au-delà de
+ce seuil, il conviendra d’appliquer le taux de 5 %.
+
+S’il n’y a pas d’activités mixtes, il conviendra d’appliquer aux dépenses, le
+taux du crédit d’impôt dans la limite de 100 000 000 € (après soustraction des
+dépenses de recherche collaborative) puis le taux de 5 % pour les dépenses qui
+excèdent ce seuil.
+
+Pour la fraction comprise entre 0 et (100 000 000 € - le montant des dépenses
+de recherche collaborative) :
+
+Ligne 54a : indiquer le montant des dépenses de collection (report de la ligne
+33a).
+
+Ligne 54b : indiquer le montant des dépenses de collection exposées dans des
+exploitations situées dans un DOM (report de la ligne 33b).
+
+Ligne 55 : indiquer le montant des dépenses de collection à retenir sous le
+seuil (plafond disponible) :
+
+100 000 000 € - Dépenses de recherche (ligne 47a) - Dépenses de recherche
+collaborative (ligne 86).
+
+Ligne 55 : indiquer le montant du crédit d’impôt calculé sur cette fraction de
+dépenses : [(Dépenses de collection portées ligne 54a dans la limite de la
+ligne 55 -
+
+Dépenses portées ligne 54b dans la limite de la ligne 55)× 30 % + (Dépenses
+portées ligne 54b dans la limite de la ligne 55) x 50 %] (le taux est de 50 %
+pour les dépenses exposées dans des exploitations situées dans un DOM).
+
+Ligne 57 : indiquer le montant du crédit d’impôt relatif aux dépenses de
+collection calculé au taux de 5 % ([ligne 54a – ligne 55] x 5 %).
+
+Ligne 58 : indiquer le montant du crédit d’impôt calculé au titre des dépenses
+de collection exposées par l’entreprise : (ligne 56 + ligne 57).
+
+Ligne 59 : indiquer le montant du crédit d’impôt dont bénéficie l’entreprise
+au titre de sa participation dans une société de personnes ou un groupement
+assimilé qui a calculé un crédit d’impôt au titre de dépenses de collection.
+Reporter le montant indiqué ligne 91b.
+
+Ligne 60 : indiquer le montant total du crédit d’impôt calculé au titre des
+dépenses de collection, avant plafonnement de minimis : (ligne 58 + ligne 59).
+
+Ligne 61 : indiquer le montant des autres aides de minimis obtenues au titre
+de l’exercice au cours duquel la déclaration est déposée et au cours des deux
+exercices précédents dans la limite de 300 000 €.
+
+Ligne 62 : indiquer la totalité des aides de minimis y compris le montant
+total de crédit d’impôt calculé au titre des dépenses de collection : (ligne
+60 + ligne 61).
+
+Ligne 63a : indiquer le montant plafonné du crédit d’impôt afférent aux
+dépenses de collection.
+
+Ligne 63b : indiquer le montant plafonné du crédit d’impôt au titre des
+dépenses de collection exposées dans un DOM.
+
+**3. MONTANT TOTAL DU CRÉDIT D’IMPÔT CALCULÉ AU TITRE DES DÉPENSES DE RECHERCHE ET DE COLLECTION**
+
+**Lorsque le montant net des dépenses de recherche et de collection (ligne 34a) et de recherche**
+
+collaborative (ligne 86) n’excède pas 100 000 000 € : indiquer ligne 46a la
+somme des crédits d’impôts figurant lignes 38a et 45a.
+
+Ligne 46b : montant du crédit d'impôt pour dépenses de recherche et de
+collection exposées dans des exploitations situées dans un DOM (somme des
+lignes 38b et 45b).
+
+**Lorsque le montant net des dépenses de recherche et de collection (ligne 34a) et de recherche**
+
+collaborative (ligne 86) est supérieur à 100 000 000 € : indiquer ligne 64a la
+somme des crédits d’impôts figurant lignes 53a et 63a.
+
+Ligne 64b : montant du crédit d'impôt pour dépenses de recherche et de
+collection exposées dans des exploitations situées dans un DOM (somme des
+lignes 53b et 63b).
+
+**IV - CALCUL DU CRÉDIT D’IMPÔT AU TITRE DES DÉPENSES D’INNOVATION (CIR-INNOVATION)**
+
+**(CADRE IV DE LA DÉCLARATION N° 2069-A-SD)**
+
+Le dispositif prévu au k du II de l’article 244 quater B du CGI est réservé
+aux entreprises qui satisfont à la définition des micro, petites et moyennes
+entreprises donnée à l’annexe I au règlement (UE) n°651/2014 de la Commission
+du 17 juin 2014. Pour savoir si une entreprise est une PME au sens du droit de
+l'Union européenne, il convient de se reporter au BOI-BIC-RICI-10-10-50 § 60 à
+130.
+
+Pour l’application du k du II de l'article 244 quater B du CGI, la date
+d'appréciation des données de l'entreprise (effectif, chiffre d’affaires et
+total de bilan) est la date de fin du dernier exercice clôturé au jour du
+dépôt de la déclaration spéciale (imprimé n° 2069-A-SD (CERFA n° 11081)
+disponible sur le site www.impots.gouv.fr à la rubrique « Recherche de
+formulaires »). Ces données sont calculées sur une base de 12 mois.
+
+S’agissant des activités innovantes éligibles, il convient de se reporter au
+BOI-BIC-RICI-10-10-45-10 § 40 à 450.
+
+**1. DÉPENSES D’INNOVATION PRISES EN COMPTE DANS LA BASE DE CALCUL**
+
+Ligne 65 : indiquer les dotations aux amortissements correspondant à des biens
+créés ou acquis à l’état neuf et affectés directement à la réalisation
+d’opérations de conception de prototypes ou installations pilotes de nouveaux
+produits. En cas d’utilisation mixte d’une immobilisation pour des opérations
+de conception de prototypes ou installations pilotes de nouveaux produits et
+pour d’autres activités, les amortissements sont pris en compte au prorata du
+temps effectif d’utilisation des biens pour les opérations de conception
+précitées, à condition que l’entreprise puisse déterminer avec précision ce
+temps d’utilisation.
+
+**Sont éligibles les dotations aux amortissements des immobilisations créées ou acquises à compter du**
+
+**1er janvier 2013.**
+
+Ligne 66 : indiquer les dépenses de personnel affecté directement et
+exclusivement à la réalisation d’opérations de conception de prototypes ou
+installations pilotes de nouveaux produits.
+
+**Le personnel de soutien est expressément exclu du champ d’application du crédit d’impôt (BOI-BIC-RICI-**
+
+**10-10-45-20 § 40).**
+
+Ligne 67 : indiquer les dotations aux amortissements, les frais de prise et de
+maintenance de brevets et de certificats d’obtention végétale (COV), frais de
+dépôt de dessins et modèles (dépenses relatives à la propriété
+intellectuelle).
+
+Ligne 68 : indiquer les frais de défense de brevets, de COV et de dessins et
+modèles (dépenses relatives à la propriété intellectuelle).
+
+Ligne 69 : indiquer les opérations externalisées auprès d’entreprises agréées
+(CGI, ann. III, art. 49 septies I
+
+**quinquies).**
+
+Ligne 70 : indiquer le montant total des dépenses d’innovation réalisées par
+l’entreprise (ligne 65 + ligne 66 + ligne 67 + ligne 68 + ligne 69).
+
+Ligne 71 : indiquer le total des dépenses d’innovation après plafonnement
+(ligne 70 dans la limite de 400 000 €).
+
+**2. DÉDUCTION ET RÉINTÉGRATION DES SUBVENTIONS PUBLIQUES**
+
+Cf. I-2.
+
+**3. BASE DE CALCUL DU CRÉDIT D’IMPÔT DÉTERMINÉE AU TITRE DES DÉPENSES D’INNOVATION**
+
+Ligne 76a : indiquer le montant net des dépenses d'innovation après prise en
+compte des subventions, des sommes encaissées par les prestataires au titre de
+travaux d’innovation qui leur ont été confiés, et enfin des dépenses exposées
+auprès de tiers au titre de prestations de conseils.
+
+Ligne 76b : indiquer le montant net des dépenses d'innovation exposées dans
+des exploitations situées dans un DOM.
+
+Ligne 76c : indiquer le montant net des dépenses d'innovation exposées par les
+micro et petites entreprises dans des exploitations situées sur le territoire
+de la collectivité de Corse.
+
+Ligne 76d : indiquer le montant net des dépenses d'innovation exposées par les
+moyennes entreprises dans des exploitations situées sur le territoire de la
+collectivité de Corse.
+
+Ligne 77 : indiquer le montant total du crédit d’impôt au titre des dépenses
+d’innovation après prise en compte des subventions, des sommes encaissées par
+les prestataires au titre de travaux d’innovation qui leur ont été confiés, et
+enfin des dépenses exposées auprès de tiers au titre de prestations de
+conseils.
+
+Ligne 78 : indiquer la quote-part de crédit d’impôt résultant de la
+participation de l’entreprise dans des sociétés de personnes ou groupements
+assimilés (reporter le montant indiqué ligne 91c).
+
+Ligne 79a : indiquer le montant total du crédit d’impôt au titre des dépenses
+d’innovation.
+
+Ligne 79b : indiquer le montant du crédit d'impôt au titre des dépenses
+d'innovation exposées dans des exploitations situées dans un DOM.
+
+Ligne 79c : indiquer le montant du crédit d'impôt au titre des dépenses
+d'innovation exposées dans des exploitations situées sur le territoire de la
+collectivité de Corse.
+
+Ligne 80a : indiquer le montant du crédit d’impôt au titre des dépenses de
+recherche, de collection et d’innovation (ligne 46a ou 64a + ligne 79a).
+
+Ligne 80b : indiquer le montant du crédit d’impôt au titre des dépenses de
+recherche, de collection et d’innovation exposées dans des exploitations
+situées dans un DOM (ligne 46b ou 64b + ligne 79b).
+
+**V**
+
+**- CALCUL DU CRÉDIT D’IMPÔT EN FAVEUR DE LA RECHERCHE COLLABORATIVE (CRC)**
+
+**(CADRE V DE LA DÉCLARATION N° 2069-A-SD)**
+
+Le dispositif prévu à l’article 244 quater B bis du CGI s’applique aux
+dépenses de recherche facturées à l’entreprise par des organismes de recherche
+et de diffusion des connaissances (ORDC) agréés, dans le cadre de contrats de
+collaboration de recherche. Pour plus de précisions sur les conditions
+d’éligibilité des dépenses, il convient de se reporter au
+BOI-BIC-RICI-10-15-20.
+
+Le crédit d’impôt est égal à 40 % des dépenses éligibles, dans la limite de 6
+millions d’euros de dépenses de recherche collaborative par an. Ce taux est
+porté à 50 % pour les entreprises qui satisfont à la définition des micro,
+petites et moyennes entreprises donnée à l’annexe I au règlement (UE)
+n°651/2014 de la Commission du 17 juin 2014. Pour savoir si une entreprise est
+une PME au sens du droit de l'Union européenne, il convient de se reporter au
+BOI-BIC-RICI-10-15-30 § 180.
+
+**1. DÉPENSES DE RECHERCHE COLLABORATIVE PRISES EN COMPTE DANS LA BASE DE CALCUL**
+
+Ligne 81 : indiquer le montant des dépenses facturées à l’entreprise par les
+ORDC agréés avec lesquels l’entreprise a conclu un contrat de collaboration de
+recherche dans les conditions prévues au C du I de l’article 244 quater B bis
+du CGI (BOI-BIC-RICI-10-15-20 § 100 à 310).
+
+Ligne 82a : indiquer le montant des dépenses éligibles et non plafonnées
+afférentes à des opérations et travaux de recherche réalisés directement par
+un ORDC (de premier ou de second rang) en France (BOI-BIC-RICI-10-15-20 § 320
+à 360).
+
+Ligne 82b : indiquer le montant des dépenses éligibles et non plafonnées
+afférentes à des opérations et travaux de recherche réalisés directement par
+un ORDC (de premier ou de second rang) à l’étranger (BOI-BIC-RICI-10-15-20 §
+320 à 360).
+
+Ligne 83 : indiquer le montant des dépenses de recherche collaborative ouvrant
+droit au crédit d’impôt : (ligne 82a + ligne 82b) dans la limite de 6 000 000
+€.
+
+**2. DÉDUCTION ET RÉINTÉGRATION DES AIDES PUBLIQUES**
+
+Cf. I-2.
+
+**3. BASE DE CALCUL DU CRÉDIT D’IMPÔT EN FAVEUR DE LA RECHERCHE COLLABORATIVE**
+
+Ligne 86 : indiquer le montant net des dépenses de recherche collaborative
+après prise en compte des aides publiques.
+
+Ligne 87 : indiquer le montant net des dépenses de recherche collaborative
+exposées par les petites et moyennes entreprises.
+
+Ligne 88 : indiquer le montant total du crédit d’impôt au titre des dépenses
+de recherche collaborative : [Dépenses de recherche collaborative (ligne 86) –
+celles exposées par les PME (ligne 87)] x 40 % + Dépenses de recherche
+collaborative exposées par les PME (ligne 87) x 50 %.
+
+Ligne 89 : indiquer la quote-part de crédit d’impôt résultant de la
+participation de l’entreprise dans des sociétés de personnes ou groupements
+assimilés (reporter le montant indiqué ligne 91d).
+
+Ligne 90 : indiquer le montant total du crédit d’impôt au titre des dépenses
+de recherche collaborative : (ligne 88 + ligne 89).
+
+**VI**
+
+**-**
+
+**PARTICIPATIONS DE L’ENTREPRISE DANS DES SOCIÉTÉS DE PERSONNES OU GROUPEMENTS ASSIMILÉS**
+
+**(CADRE VI DE LA DÉCLARATION N° 2069-A-SD)**
+
+Lorsque l’entreprise déclarante détient des participations dans des sociétés
+de personnes ou groupements assimilés1, elle doit servir le cadre VI de la
+déclaration n° 2069-A-SD puis reporter la quote-part de CIR et/ou de CRC
+résultant de sa participation dans des sociétés de personnes ou groupements
+assimilés aux lignes 37, 41, 52, 59 et 78. Cette quote-part sera ajoutée au
+CIR et/ou CRC dont elle bénéficie directement.
+
+1 Sociétés de personnes mentionnées aux articles 8 et 238 bis L et groupements
+mentionnés aux articles 239 quater, 239 quater B, 239 quater C et 239 quater D
+du CGI qui ne sont pas soumis à l’impôt sur les sociétés.
+
+**VII - RÉPARTITION DU CRÉDIT D’IMPÔT ENTRE LES ASSOCIÉS MEMBRES DE SOCIÉTÉS DE PERSONNES OU GROUPEMENTS**
+
+**ASSIMILÉS**
+
+**(CADRE VII DE LA DÉCLARATION N° 2069-A-SD)**
+
+Ce cadre est à servir par la société de personnes déclarante ou le groupement
+assimilé. Il doit être indiqué les noms et adresses des associés membres, sous
+réserve pour les associés personnes physiques qu’ils participent à
+l’exploitation au sens du 1° bis du I de l’article 156 du CGI, qui sont les
+seuls membres personnes physiques pouvant bénéficier du CIR et/ou du CRC au
+titre de la participation dans une société de personnes ou groupement assimilé
+qui a calculé un CIR et/ou un CRC.
+
+**VIII - UTILISATION DE LA CRÉANCE DE CIR ET/OU DE CRC**
+
+**(CADRE VIII DE LA DÉCLARATION N° 2069-A-SD)**
+
+**En cas d'admission totale d'une demande de remboursement de CIR et/ou de CRC, la décision qui est**
+
+**prononcée dans ce cadre ne constitue pas une opération de contrôle fiscal.**
+
+
+
+**Imputation sur l’IS ou sur l’IR l’année de la détermination du crédit :**
+
+Le crédit d’impôt est imputé sur l’IR ou lors du paiement du solde de l’IS dû
+par l’entreprise. 
+
+**Imputation les années suivantes et remboursement à l’expiration de la période :**
+
+La créance est imputée sur l’impôt des 3 années suivantes et, s’il y a lieu,
+remboursée à l’expiration de la période.
+
+Les imputations effectuées sur l’IS dû au titre des exercices suivants sont
+mentionnées sur les relevés d’acompte et de solde de ces exercices.
+
+Les demandes de remboursement correspondant au montant du crédit d’impôt non
+imputé sur l’IS à l’issue de la période d’imputation sont formulées en
+complétant l’imprimé n° 2573-SD « Suivi des créances ». Ce formulaire peut
+être transmis par voie dématérialisée et est disponible sur le portail fiscal
+www.impots.gouv.fr.
+
+Pour les entreprises membres d’un groupe mentionné à l’article 223 A du CGI,
+il est rappelé que seule la société mère du groupe peut demander le
+remboursement d’une créance. 
+
+**Remboursement immédiat :**
+
+Les demandes de remboursement immédiat sont formulées en complétant l’imprimé
+n° 2573-SD « Suivi des créances ». Ce formulaire peut être transmis par voie
+dématérialisée et est disponible sur le portail fiscal www.impots.gouv.fr.
+
+Pour les entreprises membres d’un groupe mentionné à l’article 223 A du CGI,
+il est rappelé que seule la société mère du groupe peut demander le
+remboursement d’une créance.
+
+Bénéficient d’un remboursement immédiat les entreprises nouvelles (au titre de
+l’année de création et des quatre années suivantes) :
+
+Sont concernées les entreprises nouvelles dont le capital est détenu à 50 % au
+moins par des personnes physiques, ou par une société dont le capital est
+détenu pour 50 % au moins par des personnes physiques, ou par des sociétés de
+capital-risque, des fonds communs de placement à risques, des fonds
+professionnels spécialisés relevant de l'article L. 214-37 du code monétaire
+et financier dans sa rédaction antérieure à l'ordonnance n° 2013-676 du 25
+juillet 2013 modifiant le cadre juridique de la gestion d'actifs, des fonds
+professionnels de capital investissement, des sociétés de libre partenariat,
+des sociétés de développement régional, des sociétés financières d’innovation
+ou des sociétés unipersonnelles d’investissement à risque.
+
+L’entreprise ne doit pas être créée dans le cadre d’une concentration, d’une
+restructuration, ou d’une extension d’activités préexistantes, ou reprendre de
+telles activités (articles 199 ter B et 199 ter B bis, et le III de l’article
+44 sexies du CGI).
+
+Bénéficient d’un remboursement immédiat les jeunes entreprises innovantes
+(JEI) :
+
+Les entreprises peuvent bénéficier du remboursement immédiat de leurs créances
+de CIR et/ou de CRC constatées au titre des années au cours desquelles elles
+bénéficient de la qualification de JEI.
+
+Remarque : pour être qualifiée de JEI, l’entreprise doit réaliser, au titre de
+l’exercice, des dépenses de recherche définies aux a à g du II de l’article
+244 quater B du CGI et au 1 du A du II de l'article 244 quater B bis du CGI
+représentant au moins 20 % des charges fiscalement déductibles au titre de ce
+même exercice. Pour l’appréciation du seuil de 20 % devant être atteint pour
+obtenir la qualification de JEI, seule la nature des dépenses visées aux a à g
+du II de l’article 244 quater B et au 1 du A du II de l'article 244 quater B
+bis précités doit être retenue, à l’exclusion des plafonds et forfaitisations
+(cf. BOI-BIC-CHAMP-80-20-20-10 § 190 à 230).
+
+Bénéficient d’un remboursement immédiat les PME au sens du droit de l'Union
+européenne (Annexe I au règlement (UE) 651/2014 du 17 juin 2014) :
+
+La catégorie des micro, petites et moyennes entreprises au sens du droit de
+l'Union européenne est constituée
+
+**des entreprises qui occupent moins de 250 personnes, et ont un chiffre d’affaires annuel qui n’excède pas**
+
+**50 millions d’euros ou un total de bilan n’excédant pas 43 millions d’euros.**
+
+**Ces seuils s’apprécient selon des modalités différentes selon que les entreprises concernées sont**
+
+**considérées comme autonomes (entreprises totalement indépendantes), partenaires ou liées :**
+
+- Entreprise autonome : données propres de l’entreprise ;
+
+- Entreprise partenaire : agrégation des données propres de l’entreprise et
+des données des entreprises partenaires, proportionnellement au pourcentage de
+détention du capital ou des droits de vote ;
+
+- Entreprise liée : agrégation des données propres de l’entreprise et des
+données, dans leur intégralité, des entreprises liées.
+
+Précision : une entreprise est qualifiée d’entreprise partenaire avec une
+autre lorsque, notamment, l’une des deux entreprises possède dans l’autre une
+participation ou des droits de vote compris entre 25 % et moins de 50 %. Une
+entreprise est qualifiée d’entreprise liée avec une autre lorsque, notamment,
+l’une des deux entreprises détient la majorité des droits de vote dans l’autre
+ou bien exerce une influence dominante sur cette autre entreprise. Une
+entreprise autonome est une entreprise qui ne peut être qualifiée ni
+d’entreprise partenaire ni d’entreprise liée.
+
+Cas particulier des procédures collectives :
+
+Les entreprises ayant fait l’objet d’une procédure de conciliation, de
+sauvegarde, de redressement judiciaire ou de liquidation judiciaire peuvent
+demander le remboursement de leur créance de CIR et ou de CRC non utilisée à
+compter de la date de la décision ou du jugement d’ouverture de l’une de ces
+procédures par le biais du formulaire n° 2573-SD.
+
+Justificatifs à produire par les entreprises créées depuis moins de deux ans :
+
+Les entreprises créées depuis moins de deux ans (à compter de la date de début
+d’activité figurant sur la déclaration d’existence souscrite auprès du centre
+de formalité des entreprises) qui sollicitent le
+
+**remboursement immédiat du CIR et/ou du CRC doivent présenter à l’appui de leur demande les pièces**
+
+**justificatives permettant d’établir la réalité des dépenses de recherche (contrats, factures, déclarations**
+
+DADS, feuilles de paie délivrées aux chercheurs et techniciens etc).
+
+Ces justificatifs sont à produire par les entreprises créées depuis moins de
+deux ans pour toute demande de remboursement immédiat prévue par l’article 199
+ter B du CGI et/ou l’article 199 ter B bis du CGI (au titre des entreprises
+nouvelles, des JEI, des PME au sens du droit communautaire, et des entreprises
+objet d’une procédure de conciliation ou collective). Il n’est cependant pas
+exigé que celles-ci produisent l’ensemble des justificatifs relatifs aux
+différentes catégories de dépenses éligibles au crédit d’impôt. 
+
+**Mobilisation de la créance :**
+
+Les entreprises qui souhaitent mobiliser cette créance indiquent en ligne 93
+(CIR) et/ou en ligne 94 (CRC) le montant des créances dont la mobilisation est
+demandée et formalisent leur demande en utilisant l’imprimé
+
+n° 2574-SD « Certificat de créance » disponible sur le site
+www.impots.gouv.fr.
+
+**IX - ÉTAT ANNEXE N° 2069-A-1-SD À COMPLÉTER PAR LES ENTREPRISES AYANT EXPOSÉ UN MONTANT DE DÉPENSES**
+
+**DE RECHERCHE SUPÉRIEUR À 10 MILLIONS D'EUROS ET N'EXCÉDANT PAS 100 MILLIONS D'EUROS (I) ET PAR LES**
+
+**ENTREPRISES AYANT EXPOSÉ PLUS DE 100 MILLIONS D’EUROS DE DÉPENSES DE RECHERCHE (II)**
+
+**1. Les entreprises dont le montant des dépenses de recherche exposées en 2025 et éligibles au CIR,**
+
+**au sens de l’article 244 quater B du CGI, est supérieur à 10 millions d’euros et n'excède pas 100 millions**
+
+d'euros doivent indiquer, pour l'exercice au titre duquel la déclaration est
+déposée, la part de titulaires d’un doctorat financés par ces dépenses ou
+recrutés sur leur base, le nombre d’équivalents temps plein correspondant et
+leur rémunération moyenne. À cette fin, elles doivent compléter le I de l'état
+annexe n° 2069-A-1-SD.
+
+**2. Les entreprises dont le montant des dépenses de recherche exposées et éligibles au CIR, au sens du**
+
+**II de l’article 244 quater B du CGI, est supérieur à 100 millions d’euros sont tenues de produire un état**
+
+décrivant leurs travaux de recherche en cours. Elles doivent compléter le II
+de l’état annexe n° 2069-A-1-SD.
+
+Elles doivent souscrire cet état annexe décrivant les travaux de recherche en
+cours en 2026, à la date de dépôt de cet état, et pour lesquels elles ont
+bénéficié du CIR au titre de 2025 (nature des travaux en cours, état
+d’avancement des programmes de recherche, moyens humains (notamment la part de
+titulaires d'un doctorat, le nombre d'équivalents temps plein correspondants
+et leur rémunération moyenne) et matériels directs ou indirects ainsi que leur
+localisation).
+
+**Sanctions applicables (article 1729 B du CGI) : l’absence de dépôt de cet état pour les entreprises dont le**
+
+**montant des dépenses de recherche exposées et éligibles au CIR, au sens du II de l’article 244 quater B**
+
+**du CGI, est supérieur à 100 millions d’euros est sanctionnée par une amende fiscale de 1 500 euros. Par**
+
+ailleurs, les omissions ou inexactitudes constatées entraînent une amende de
+15 euros par omission ou inexactitude sans que le total puisse être inférieur
+à 60 euros ni supérieur à 10 000 euros.
+
+**X - ÉTAT ANNEXE N° 2069-A-2-SD À COMPLÉTER PAR LES ENTREPRISES AU TITRE DE LA RECHERCHE EXTERNALISÉE**
+
+**DANS LE CADRE DU CIR**
+
+Les dépenses exposées pour la réalisation d'opérations de recherche, confiées
+à des organismes de recherche agréés par le ministre chargé de la recherche ou
+à des experts scientifiques ou techniques agréés dans les mêmes conditions
+(CGI, art. 244 quater B, II-d bis), sont retenues pour déterminer la base de
+calcul du CIR.
+
+Lorsque de telles opérations sont prises en compte par une entreprise pour la
+détermination du CIR, il lui convient de joindre à la déclaration n° 2069-A-SD
+la liste des prestataires en indiquant la nature et le montant des contrats
+(annexe n° 2069-A-2-SD).
+
+Cet état annexe doit être renseigné en indiquant, prestataire par prestataire
+auquel la société a confié des opérations de recherche, les informations
+suivantes : le n° SIREN, la dénomination et l’adresse du prestataire, le
+dispositif concerné par les travaux confiés, en cochant la case CIR ou CII, le
+montant des dépenses HT et la ligne de la déclaration n° 2069-A-SD sur
+laquelle la dépense a été inscrite (15a, 15b, 16a, 16b ou 69).
+
+Contrairement aux montants à faire figurer dans la déclaration n° 2069-A-SD,
+le montant à inscrire est bien le montant non plafonné.
+
+**XI - ÉTAT ANNEXE N° 2069-A-3-SD À COMPLÉTER PAR LES ENTREPRISES AU TITRE DE LA RECHERCHE**
+
+**COLLABORATIVE**
+
+Les dépenses de recherche facturées par les organismes de recherche et de
+diffusion des connaissances (ORDC) agréés avec lesquels l’entreprise a conclu
+un contrat de collaboration de recherche dans les conditions prévues à
+l’article 244 quater B bis du CGI sont retenues pour déterminer la base de
+calcul du CRC.
+
+Il revient à l’entreprise qui déclare de telles dépenses de recherche
+collaborative de joindre à la déclaration n° 2069-A-SD la liste des ORDC avec
+lesquels elle a conclu un contrat de collaboration de recherche (annexe
+
+n° 2069-A-3-SD).
+
+Cet état annexe doit être renseigné en indiquant, pour chaque ORDC avec lequel
+l’entreprise collabore, les informations suivantes : le n° SIREN, la
+dénomination et l’adresse de l’organisme ainsi que le montant total des
+dépenses facturées à l’entreprise dans le cadre du contrat collaboration et le
+montant des dépenses ouvrant droit au CRC et reporté dans la déclaration n°
+2069-A-SD.
+
+**XII - OBLIGATIONS DÉCLARATIVES**
+
+Sociétés passibles de l’IS
+
+Pour bénéficier du CIR et/ou du CRC, les entreprises non membres d'un groupe
+fiscal au sens de l'article
+
+223 A du CGI ainsi que les sociétés mères de tels groupes doivent
+télé-déclarer la déclaration spéciale n° 2069-
+
+A-SD dans le même délai que celui qui est prévu pour le dépôt du relevé de
+solde de l'IS (formulaire n° 2572-SD).
+
+Le montant du crédit d’impôt déterminé au moyen de cette déclaration spéciale
+doit être reporté sur la déclaration des réductions et crédits d’impôt n°
+2069-RCI-SD.
+
+Régime des groupes de sociétés
+
+Le crédit d'impôt est déterminé au niveau de chaque société membre du groupe.
+Mais la société mère est substituée aux sociétés du groupe pour l'imputation,
+sur le montant de l'IS dont elle est redevable au titre de chaque exercice,
+des crédits d’impôt dégagés par chaque société du groupe.
+
+La société mère télé-déclare sa déclaration n° 2069-A-SD ainsi que celles de
+ses filiales dans le même délai que celui qui est prévu pour le dépôt du
+relevé de solde de l'IS (formulaire n° 2572-SD) relatif au résultat d'ensemble
+du groupe.
+
+La société mère mentionne le montant du crédit d’impôt sur l’imprimé n°
+2058-CG.
+
+Les sociétés filles sont dispensées d’annexer la déclaration spéciale les
+concernant à leur déclaration de résultats.
+
+Entreprises individuelles
+
+Les entreprises individuelles doivent télé-déclarer la déclaration spéciale n°
+2069-A-SD dans le même délai que la déclaration annuelle de résultats. Le
+montant des crédits d'impôt pour dépenses de recherche déterminé au moyen de
+cette déclaration spéciale doit être reporté sur :
+
+- la déclaration des réductions et crédits d'impôt n° 2069-RCI-SD ;
+
+- la déclaration complémentaire de revenu n° 2042 C-PRO, dans le cadre «
+Réductions et crédits d’impôt » dans les cases « Crédit d’impôt recherche »
+et/ou « Crédit d’impôt en faveur de la recherche collaborative » prévues à cet
+effet.
+
+Les sociétés de personnes
+
+Les sociétés de personnes qui ont exposé des dépenses ouvrant droit au crédit
+d’impôt doivent télé-déclarer la déclaration n° 2069-A-SD dans le même délai
+que la déclaration annuelle de résultats. Cependant, elles ne peuvent utiliser
+directement ce crédit d’impôt lorsqu’elles n’ont pas opté pour leur
+assujettissement à l'IS.
+
+Deux situations sont alors à distinguer selon que l'associé bénéficie ou non
+par ailleurs d’un crédit d’impôt (CIR et/ou CRC) propre étant rappelé que
+s’agissant des associés personnes physiques seuls ceux qui participent à
+l’exploitation au sens du 1° bis de l'article 156 peuvent utiliser la fraction
+de crédit d’impôt correspondant à leurs droits sociaux.
+
+- L’associé (personne morale ou personne physique participant à
+l’exploitation) bénéficie d’un crédit d’impôt (CIR et/ou CRC) au titre de
+dépenses exposées directement par lui ou de quote-part de ce crédit d’impôt
+dégagé par d’autres sociétés de personnes dans lesquelles il est associé. Dans
+ce cas, l’associé doit porter, sur la déclaration n° 2069-A-SD prévue à cet
+effet, sa quote-part de crédit d’impôt dégagée au titre de chacune de ses
+participations dans des sociétés de personnes.
+
+- L’associé ne bénéficie par ailleurs d’aucun crédit d’impôt (CIR et/ou CRC)
+propre ou issu de sa participation dans d’autres sociétés de personnes. Dans
+ce cas, l'associé n’est pas tenu au dépôt d’une déclaration n° 2069-A-SD. Il
+porte le montant de la quote-part de crédit d’impôt calculée au niveau de la
+société de personnes dont il est associé sur sa déclaration des réductions et
+crédits d'impôt n° 2069-RCI-SD (associés personnes morales soumises à l'IS) ou
+de revenus n° 2042-C-PRO (associés personnes physiques soumises à l'IR).
+
+**Cas particulier : Opérations de restructuration**
+
+En cas de fusion, ou d’opération assimilée, le crédit d’impôt est calculé en
+fonction des dépenses engagées par chaque société participante en prenant en
+compte la date d’effet de l’opération de transfert. Aucun retraitement des
+dépenses exposées au cours de l’année de réalisation de l’opération n’est
+nécessaire.
+
+À la déclaration n° 2069-A-SD, peuvent être annexés les documents suivants : 
+pour la prise en compte des amortissements des biens financés par crédit-bail,
+l’attestation du crédit-bailleur, la valeur d’acquisition des biens loués et
+le montant des amortissements pratiqués à raison de ces biens par l’entreprise
+de crédit-bail.  pour les dépenses liées à la normalisation, un état
+récapitulatif de la nature et du montant des dépenses.  la nature et le
+montant des dépenses de collection.
+
+Textes de référence : articles 199 ter B, 199 ter B bis, 220 B, 220 B bis, 244
+quater B et 244 quater B bis du CGI ; articles 49 septies F à 49 septies N et
+49 septies V à 49 septies VF de l’annexe III au CGI ; documents liés aux
+séries référencées BOI-BIC-RICI-10-10 et BOI-BIC-RICI-10-15 publiées dans la
+base BOFiP-Impôts.
+
+Suivi des aides d’État : Certains dispositifs figurant sur la présente
+déclaration sont des aides d’État au sens de la réglementation européenne en
+matière d’aides d’État (article 107, paragraphe 1, du traité sur le
+fonctionnement de l’Union européenne). À ce titre, ils sont soumis à une
+obligation de transparence (définie notamment par l’article 9 du règlement
+(UE) n° 651/2014 du 17 juin 2014 déclarant certaines catégories d’aides
+compatibles avec le marché intérieur en application des articles 107 et 108 du
+traité ou par une décision ad hoc de la Commission européenne). Ce faisant,
+les autorités françaises sont tenues de publier, sur un site internet dédié de
+la Commission, des informations sur les entreprises bénéficiaires.
+
+* *
+
+*****
+
+Les dispositions des articles 39 et 40 de la loi n° 78-17 du 6 janvier 1978
+relative à l'informatique, aux fichiers et aux libertés modifié, garantissent
+les droits des personnes physiques à l'égard des traitements des données à
+caractère personnel.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPME:
+  résultat r contenu CréditsRecherche
+
+champ d'application TestPME:
+  # Ligne 6 : 1 000 × 75 % + 10 000 × 43 % = 5 050 € jusqu'au 14 février ;
+  # 9 000 × 75 % + 90 000 × 40 % = 42 750 € ensuite.
+  définition r égal à résultat de CréditsRecherche avec {
+    -- ligne_1: 10 000 €
+    -- ligne_1_jusqu_au_14_février: 1 000 €
+    -- ligne_2: 0 €
+    -- ligne_3a: 100 000 €
+    -- ligne_3a_jusqu_au_14_février: 10 000 €
+    -- ligne_3b: 0 €
+    -- ligne_3b_jusqu_au_14_février: 0 €
+    -- ligne_4: 0 €
+    -- ligne_4_jusqu_au_14_février: 0 €
+    -- ligne_5: 0 €
+    -- ligne_8: 0 €
+    -- ligne_9: 0 €
+    -- ligne_10: 0 €
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- ligne_13: 80 000 €
+    -- ligne_15a: 0 €
+    -- ligne_15b: 0 €
+    -- ligne_16a: 50 000 €
+    -- ligne_16b: 0 €
+    -- ligne_23a: 5 000 €
+    -- ligne_23b: 0 €
+    -- ligne_24: 0 €
+    -- ligne_25: 0 €
+    -- ligne_26b: 0 €
+    -- ligne_27: 0 €
+    -- ligne_28: 0 €
+    -- ligne_30: 0 €
+    -- ligne_31: 0 €
+    -- ligne_32: 0 €
+    -- ligne_33b: 0 €
+    -- ligne_37: 0 €
+    -- ligne_41: 0 €
+    -- ligne_78: 0 €
+    -- ligne_89: 0 €
+    -- ligne_43: 0 €
+    -- ligne_65: 500 000 €
+    -- ligne_66: 0 €
+    -- ligne_67: 0 €
+    -- ligne_68: 0 €
+    -- ligne_69: 0 €
+    -- ligne_72: 0 €
+    -- ligne_73: 0 €
+    -- ligne_74: 0 €
+    -- ligne_75: 0 €
+    -- ligne_76b: 0 €
+    -- ligne_76c: 0 €
+    -- ligne_76d: 0 €
+    -- ligne_81: 0 €
+    -- ligne_82a: 100 000 €
+    -- ligne_82b: 0 €
+    -- ligne_84: 0 €
+    -- ligne_85: 0 €
+    -- ligne_87: 100 000 €
+  }
+  assertion r.ligne_6 = 47 800 €
+  assertion r.ligne_7 = 157 800 €
+  assertion r.ligne_13_retenue = 60 000 €
+  assertion r.ligne_14 = 217 800 €
+  assertion r.ligne_20 = 50 000 €
+  assertion r.ligne_22 = 267 800 €
+  assertion r.ligne_26a = 262 800 €
+  assertion non r.cadre_iii_b
+  assertion r.ligne_36 = 78 840 €
+  assertion r.ligne_46a = 78 840 €
+  # Innovation : 400 000 € retenus, 20 %.
+  assertion r.ligne_71 = 400 000 €
+  assertion r.ligne_79a = 80 000 €
+  assertion r.ligne_80a = 158 840 €
+  # Recherche collaborative : 100 000 € des PME à 50 %.
+  assertion r.ligne_90 = 50 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondsEtDom:
+  résultat r contenu CréditsRecherche
+
+champ d'application TestPlafondsEtDom:
+  # Recherche externalisée au-delà de trois fois la ligne 14 et des plafonds ;
+  # montants au-delà de 2^31 centimes.
+  définition r égal à résultat de CréditsRecherche avec {
+    -- ligne_1: 0 €
+    -- ligne_1_jusqu_au_14_février: 0 €
+    -- ligne_2: 0 €
+    -- ligne_3a: 30 000 000 €
+    -- ligne_3a_jusqu_au_14_février: 0 €
+    -- ligne_3b: 0 €
+    -- ligne_3b_jusqu_au_14_février: 0 €
+    -- ligne_4: 0 €
+    -- ligne_4_jusqu_au_14_février: 0 €
+    -- ligne_5: 0 €
+    -- ligne_8: 0 €
+    -- ligne_9: 0 €
+    -- ligne_10: 0 €
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- ligne_13: 0 €
+    -- ligne_15a: 5 000 000 €
+    -- ligne_15b: 0 €
+    -- ligne_16a: 60 000 000 €
+    -- ligne_16b: 0 €
+    -- ligne_23a: 0 €
+    -- ligne_23b: 0 €
+    -- ligne_24: 0 €
+    -- ligne_25: 0 €
+    -- ligne_26b: 1 000 000 €
+    -- ligne_27: 2 000 000 €
+    -- ligne_28: 0 €
+    -- ligne_30: 0 €
+    -- ligne_31: 0 €
+    -- ligne_32: 0 €
+    -- ligne_33b: 0 €
+    -- ligne_37: 0 €
+    -- ligne_41: 0 €
+    -- ligne_78: 0 €
+    -- ligne_89: 0 €
+    -- ligne_43: 250 000 €
+    -- ligne_65: 0 €
+    -- ligne_66: 0 €
+    -- ligne_67: 0 €
+    -- ligne_68: 0 €
+    -- ligne_69: 0 €
+    -- ligne_72: 0 €
+    -- ligne_73: 0 €
+    -- ligne_74: 0 €
+    -- ligne_75: 0 €
+    -- ligne_76b: 0 €
+    -- ligne_76c: 0 €
+    -- ligne_76d: 0 €
+    -- ligne_81: 0 €
+    -- ligne_82a: 8 000 000 €
+    -- ligne_82b: 0 €
+    -- ligne_84: 0 €
+    -- ligne_85: 0 €
+    -- ligne_87: 0 €
+  }
+  assertion r.ligne_6 = 12 000 000 €
+  assertion r.ligne_14 = 42 000 000 €
+  assertion r.ligne_18 = 65 000 000 €
+  assertion r.ligne_19 = 2 000 000 €
+  assertion r.ligne_20 = 10 000 000 €
+  assertion r.ligne_21 = 10 000 000 €
+  assertion r.ligne_26a = 52 000 000 €
+  assertion r.ligne_83 = 6 000 000 €
+  assertion non r.cadre_iii_b
+  # (52 000 000 - 1 000 000) × 30 % + 1 000 000 × 50 %.
+  assertion r.ligne_36 = 15 800 000 €
+  assertion r.ligne_38b = 500 000 €
+  # Collection : 600 000 € de crédit, 300 000 € - 250 000 € de minimis.
+  assertion r.ligne_42a = 600 000 €
+  assertion r.ligne_45a = 50 000 €
+  assertion r.ligne_46a = 15 850 000 €
+  assertion r.ligne_88 = 2 400 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreIIIB:
+  résultat r contenu CréditsRecherche
+
+champ d'application TestCadreIIIB:
+  définition r égal à résultat de CréditsRecherche avec {
+    -- ligne_1: 0 €
+    -- ligne_1_jusqu_au_14_février: 0 €
+    -- ligne_2: 0 €
+    -- ligne_3a: 80 000 000 €
+    -- ligne_3a_jusqu_au_14_février: 0 €
+    -- ligne_3b: 0 €
+    -- ligne_3b_jusqu_au_14_février: 0 €
+    -- ligne_4: 0 €
+    -- ligne_4_jusqu_au_14_février: 0 €
+    -- ligne_5: 0 €
+    -- ligne_8: 0 €
+    -- ligne_9: 0 €
+    -- ligne_10: 0 €
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- ligne_13: 0 €
+    -- ligne_15a: 0 €
+    -- ligne_15b: 0 €
+    -- ligne_16a: 0 €
+    -- ligne_16b: 0 €
+    -- ligne_23a: 0 €
+    -- ligne_23b: 0 €
+    -- ligne_24: 0 €
+    -- ligne_25: 0 €
+    -- ligne_26b: 0 €
+    -- ligne_27: 0 €
+    -- ligne_28: 0 €
+    -- ligne_30: 0 €
+    -- ligne_31: 0 €
+    -- ligne_32: 0 €
+    -- ligne_33b: 0 €
+    -- ligne_37: 0 €
+    -- ligne_41: 0 €
+    -- ligne_78: 0 €
+    -- ligne_89: 0 €
+    -- ligne_43: 0 €
+    -- ligne_65: 0 €
+    -- ligne_66: 0 €
+    -- ligne_67: 0 €
+    -- ligne_68: 0 €
+    -- ligne_69: 0 €
+    -- ligne_72: 0 €
+    -- ligne_73: 0 €
+    -- ligne_74: 0 €
+    -- ligne_75: 0 €
+    -- ligne_76b: 0 €
+    -- ligne_76c: 0 €
+    -- ligne_76d: 0 €
+    -- ligne_81: 0 €
+    -- ligne_82a: 1 000 000 €
+    -- ligne_82b: 0 €
+    -- ligne_84: 0 €
+    -- ligne_85: 0 €
+    -- ligne_87: 0 €
+  }
+  assertion r.cadre_iii_b
+  assertion r.ligne_46a = 0 €
+  assertion r.ligne_80a = 0 €
+```

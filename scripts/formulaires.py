@@ -643,6 +643,27 @@ SOURCES += [
              "form_pages": (4, 4)},
         ],
     },
+    {
+        # Crédits d'impôt pour dépenses de recherche (CGI 244 quater B and B
+        # bis), dépenses exposées en 2025: the form (7 pages, cerfa
+        # 11081*28) and its notice 2069-A-NOT-SD (14 pages), two PDFs.
+        "dir": "dgfip/2069_a_sd/2026",
+        "module": "Cir2069a_2026",
+        "name": "2069-A-SD",
+        "title": "Crédits d'impôt pour dépenses de recherche : crédit d'impôt recherche (article 244 quater B du CGI) et crédit d'impôt en faveur de la recherche collaborative (article 244 quater B bis du CGI)",
+        "year": 2026,
+        "cerfa": "11081*28",
+        "retrieved": "2026-12-19",
+        "notice_no": "50489#28",
+        "form": "2069-a-sd_5266",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-a-sd/2026/2069-a-sd_5266.pdf",
+        "notice": "2069-a-sd_5270",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-a-sd/2026/2069-a-sd_5270.pdf",
+        "parts": [
+            {"num": "credits", "label": "cadres I à VIII", "title": "Crédits d'impôt pour dépenses de recherche, de collection et d'innovation, et en faveur de la recherche collaborative",
+             "form_pages": (1, 7), "notice_pages": (1, 14)},
+        ],
+    },
 ]
 
 
@@ -944,6 +965,19 @@ BOXES = {
         "œuvres phonographiques", "métiers d'art", "jeux vidéo", "œuvres musicales", "Éco-PTZ",
         "prêt à taux zéro renforcé", "remplacement temporaire de l'exploitant agricole",
         "outre-mer dans le secteur productif", "outre-mer dans le secteur du logement social"]},
+    # CIR and CRC: the boxes are the line numbers (1 to 94, some with a letter) and the
+    # codes of the first page.
+    "dgfip/2069_a_sd": {"codes": [
+        "CX", "DX", "DX1", "DX2", "AZ", "BZ", "KZ", "DZ", "CZ", "EZ", "FZ", "IZ", "GZ", "1", "2", "3a",
+        "3b", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15a", "15b", "16a", "16b",
+        "17", "18", "19", "20", "21", "22", "23a", "23b", "24", "25", "26a", "26b", "27", "28", "29", "30",
+        "31", "32", "33a", "33b", "34a", "34b", "35a", "35b", "36", "37", "38a", "38b", "39a", "39b", "40", "41",
+        "42a", "42b", "43", "44", "45a", "45b", "46a", "46b", "47a", "47b", "48", "49", "50", "51", "52", "53a",
+        "53b", "54a", "54b", "55", "56", "57", "58", "59", "60", "61", "62", "63a", "63b", "64a", "64b", "65",
+        "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76a", "76b", "76c", "76d", "77", "78",
+        "79a", "79b", "79c", "80a", "80b", "81", "82a", "82b", "83", "84", "85", "86", "87", "88", "89", "90",
+        "91a", "91b", "91c", "91d", "92a", "92b", "92c", "92d", "93", "94",
+    ]},
     "dgfip/2069_rci_sd:mecenat": {"codes": [
         "nom du bénéficiaire", "adresse du bénéficiaire", "identification du bénéficiaire", "montant des dons",
         "date de versement", "nom de l'intermédiaire", "adresse de l'intermédiaire",
