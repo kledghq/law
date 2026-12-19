@@ -1,0 +1,96 @@
+> Module Agirc_arrco_38
+
+## Accord national interprofessionnel du 17 novembre 2017 relatif au régime AGIRC-ARRCO de retraite complémentaire, article 38
+
+_Chapitre III Cotisations et recouvrement ; Section 2 Répartition des cotisations_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682
+
+**What this article computes.** Répartition donne la part d'un taux de
+cotisation AGIRC-ARRCO (de la tranche 1 ou de la tranche 2) prise en charge
+par l'employeur, 60 %, et par le salarié, 40 %. L'employeur peut appliquer une
+répartition plus favorable pour les salariés : non tenu (la répartition de
+l'accord est donnée). L'arrondi des taux répartis est celui de la circulaire
+Agirc-Arrco 2019-1-DRJ (module Agirc_arrco_circulaire_fiche_4). Avant le 1er
+janvier 2019, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Agircarrco_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Répartition:
+  entrée date_appréciation contenu date
+  entrée taux contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat part_employeur contenu décimal
+  résultat part_salarié contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Agircarrco_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | KALIARTI000036731799
+
+Les cotisations dues au présent régime, tant au titre de la tranche 1 que de
+la tranche 2, sont prises en charge par l'employeur à hauteur de 60 % et par
+le salarié à hauteur de 40 %.
+
+Les employeurs peuvent appliquer une répartition plus favorable pour les
+salariés.
+
+### Règles
+
+```catala
+champ d'application Répartition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « prises en charge par l'employeur à hauteur de 60 % et par le salarié à
+  # hauteur de 40 % »
+  définition part_employeur égal à si applicable alors taux * 60 % sinon 0,0
+  définition part_salarié égal à si applicable alors taux * 40 % sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Répartition
+
+champ d'application TestAvant:
+  définition r égal à résultat de Répartition avec {
+    -- date_appréciation: |2018-12-31|
+    -- taux: 7,87 % }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRépartition:
+  résultat r contenu Répartition
+
+champ d'application TestRépartition:
+  définition r égal à résultat de Répartition avec {
+    -- date_appréciation: |2019-01-01|
+    -- taux: 7,87 % }
+  assertion r.part_employeur = 4,722 %
+  assertion r.part_salarié = 3,148 %
+```
