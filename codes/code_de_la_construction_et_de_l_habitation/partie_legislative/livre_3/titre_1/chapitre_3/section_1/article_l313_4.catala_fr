@@ -1,0 +1,233 @@
+> Module Construction_et_de_l_habitation_l313_4
+> Usage de Construction_et_de_l_habitation_l313_5
+
+## Code de la construction et de l'habitation, article L313-4
+
+_Partie législative ; Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement ; Titre Ier : Mesures tendant à favoriser la construction d'habitations. ; Chapitre III : Participation des employeurs à l'effort de construction. ; Section 1 : Participation des employeurs à l'effort de construction._
+
+**Cotisation de 2 % à défaut d'investissement de la participation à l'effort
+de construction.** Cotisation donne la cotisation due par l'employeur
+assujetti à l'article L. 313-1 qui n'a pas réalisé ses investissements dans
+le délai (le 31 décembre de l'année suivant le versement des rémunérations,
+article L. 313-5) : 2 % des bases de l'article L. 313-1 ; et le dernier jour
+de dépôt du bordereau qui l'accompagne, le 30 avril de la deuxième année
+qui suit celle du versement des rémunérations.
+
+Lectures retenues : la date d'appréciation est un jour de l'année de
+versement des rémunérations ; quand une partie seulement de l'obligation a
+été investie, la cotisation porte sur la part des rémunérations
+correspondant à l'insuffisance (base × insuffisance / obligation) ; le
+minimum et les sommes investies dans le délai sont des entrées (article L.
+313-1) ; la cotisation est au centime le plus proche. Le recouvrement (comme
+les taxes sur le chiffre d'affaires, puis à compter de 2027 comme les taxes
+sur les biens et services) ne change pas le montant. Rédactions en vigueur
+depuis le 1er avril 2014 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Constructionetdelhabitationl3134_2014_04_01
+  -- Constructionetdelhabitationl3134_2019_01_01
+  -- Constructionetdelhabitationl3134_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Cotisation:
+  # Un jour de l'année civile du versement des rémunérations.
+  entrée date_appréciation contenu date
+  # Bases de l'article L. 313-1 : rémunérations de l'année.
+  entrée rémunérations contenu argent
+  # Minimum à investir selon l'article L. 313-1 (zéro si non assujetti).
+  entrée obligation contenu argent
+  # Sommes investies dans le délai.
+  entrée investi contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat insuffisance contenu argent
+  résultat base_cotisation contenu argent
+  résultat cotisation contenu argent
+  résultat date_limite_investissement contenu date
+  résultat date_limite_bordereau contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-04-01|
+  conséquence égal à Constructionetdelhabitationl3134_2014_04_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Constructionetdelhabitationl3134_2019_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Constructionetdelhabitationl3134_2027_01_01
+```
+
+### Version du 2014-04-01 au 2019-01-01 | LEGIARTI000028670832
+
+Les employeurs qui, dans le délai d'un an à compter de la fin de l'année
+civile écoulée, n'ont pas procédé, dans les conditions fixées par décret en
+Conseil d'Etat, aux investissements prévus à l'article L. 313-1 sont
+assujettis à une cotisation de 2 p. 100 calculée sur les bases fixées à
+l'article L. 313-1.
+
+Le versement de cette cotisation est effectué auprès du comptable public
+compétent, accompagné du bordereau prévu au III de l'article 1678 quinquies du
+code général des impôts comportant les informations relatives à la
+participation des employeurs à l'effort de construction et déposé au plus tard
+le 30 avril de la deuxième année qui suit le versement des rémunérations
+mentionnées à l'article L. 313-1.
+
+Cette cotisation est recouvrée sous les suretés, garanties et sanctions
+applicables aux taxes sur le chiffre d'affaires. Toutefois la commission
+prévue à l'article 1651 ou à l'article 1651 H du code général des impôts n'est
+pas appelée à intervenir dans la procédure de rectification.
+
+### Version du 2019-01-01 au 2027-01-01 | LEGIARTI000037387268
+
+Les employeurs qui, dans le délai d'un an à compter de la fin de l'année
+civile écoulée, n'ont pas procédé, dans les conditions fixées par décret en
+Conseil d'Etat, aux investissements prévus à l'article L. 313-1 sont
+assujettis à une cotisation de 2 p. 100 calculée sur les bases fixées à
+l'article L. 313-1.
+
+Le versement de cette cotisation est effectué auprès du comptable public
+compétent accompagné d'un bordereau établi selon un modèle fixé par
+l'administration comportant les informations relatives à la participation des
+employeurs à l'effort de construction et déposé au plus tard le 30 avril de la
+deuxième année qui suit celle du versement des rémunérations mentionnées à
+l'article L. 313-1.
+
+Cette cotisation est recouvrée sous les suretés, garanties et sanctions
+applicables aux taxes sur le chiffre d'affaires. Toutefois la commission
+prévue à l'article 1651 ou à l'article 1651 H du code général des impôts n'est
+pas appelée à intervenir dans la procédure de rectification.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053151481
+
+Les employeurs qui, dans le délai d'un an à compter de la fin de l'année
+civile écoulée, n'ont pas procédé, dans les conditions fixées par décret en
+Conseil d'Etat, aux investissements prévus à l'article L. 313-1 sont
+assujettis à une cotisation de 2 p. 100 calculée sur les bases fixées à
+l'article L. 313-1.
+
+Le versement de cette cotisation est effectué auprès du comptable public
+compétent accompagné d'un bordereau établi selon un modèle fixé par
+l'administration comportant les informations relatives à la participation des
+employeurs à l'effort de construction et déposé au plus tard le 30 avril de la
+deuxième année qui suit celle du versement des rémunérations mentionnées à
+l'article L. 313-1.
+
+Cette cotisation dans les conditions prévues par les dispositions du livre II
+du code général des impôts et du livre des procédures fiscales qui sont
+applicables aux taxes sur les biens et services. Toutefois la commission
+prévue à l'article 1651 ou à l'article 1651 H du code général des impôts n'est
+pas appelée à intervenir dans la procédure de rectification.
+
+### Règles
+
+```catala
+champ d'application Cotisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition date_limite_investissement égal à
+    (résultat de Construction_et_de_l_habitation_l313_5.Calendrier avec {
+      -- date_appréciation: date_appréciation }).date_limite_investissement
+
+  définition insuffisance égal à
+    si applicable alors Argent.max de (obligation - investi), 0 € sinon 0 €
+
+  # « une cotisation de 2 p. 100 calculée sur les bases fixées à l'article
+  # L. 313-1 », pour la part non investie.
+  définition base_cotisation égal à
+    si insuffisance = 0 € alors 0 €
+    sinon rémunérations * (insuffisance / obligation)
+
+  définition cotisation égal à base_cotisation * 2%
+
+  # « déposé au plus tard le 30 avril de la deuxième année qui suit [celle
+  # du] versement des rémunérations »
+  définition date_limite_bordereau égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 2, 4, 30)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-03-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisation:
+  résultat rien_investi contenu Cotisation
+  résultat moitié contenu Cotisation
+  résultat tout_investi contenu Cotisation
+  résultat avant contenu Cotisation
+  résultat grand contenu Cotisation
+
+champ d'application TestCotisation:
+  définition rien_investi égal à résultat de Cotisation avec {
+    -- date_appréciation: |2025-06-30| -- rémunérations: 1 000 000 €
+    -- obligation: 4 500 € -- investi: 0 € }
+  assertion rien_investi.cotisation = 20 000 €
+  assertion rien_investi.date_limite_investissement = |2026-12-31|
+  assertion rien_investi.date_limite_bordereau = |2027-04-30|
+  définition moitié égal à résultat de Cotisation avec {
+    -- date_appréciation: |2018-06-30| -- rémunérations: 1 000 000 €
+    -- obligation: 4 500 € -- investi: 2 250 € }
+  assertion moitié.base_cotisation = 500 000 €
+  assertion moitié.cotisation = 10 000 €
+  définition tout_investi égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30| -- rémunérations: 1 000 000 €
+    -- obligation: 4 500 € -- investi: 4 500 € }
+  assertion tout_investi.cotisation = 0 €
+  définition avant égal à résultat de Cotisation avec {
+    -- date_appréciation: |2014-03-31| -- rémunérations: 1 000 000 €
+    -- obligation: 4 500 € -- investi: 0 € }
+  assertion non avant.applicable
+  assertion avant.cotisation = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Cotisation avec {
+    -- date_appréciation: |2027-06-30| -- rémunérations: 2 000 000 000 €
+    -- obligation: 9 000 000 € -- investi: 0 € }
+  assertion grand.cotisation = 40 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille contenu Texte
+  résultat le_jour contenu Texte
+
+champ d'application TestVersions:
+  définition veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-12-31| }).texte
+  assertion veille sous forme Constructionetdelhabitationl3134_2019_01_01
+  définition le_jour égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2027-01-01| }).texte
+  assertion le_jour sous forme Constructionetdelhabitationl3134_2027_01_01
+```
