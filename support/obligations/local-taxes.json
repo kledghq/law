@@ -502,11 +502,11 @@
       "frequency": "event-driven",
       "penalty": "10 % or 40 % for a late declaration, 80 % for works without authorisation (CGI art. 1728, 1)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/premises/rules.ts"
         ],
-        "note": "developmentTax in lib/premises/rules.ts gives the value per m², the base, the archaeology tax and the 90-day declaration; developmentTaxParts multiplies the base by the communal, departmental and regional rates typed on the permit. Missing: the amount (base × voted rates, CGI 1635 quater H, L to N) is computed in Kledg, not by the law package, LAW-MISSING."
+        "note": "lib/premises/rules.ts calls developmentTaxAmount on each building permit: communal (1 % by right without a deliberation), departmental and regional parts, total, rate bounds with the raised sector and an out-of-bounds warning on the Locaux page; MCP get_premises and save_premises."
       },
       "law": [
         "developmentTax",

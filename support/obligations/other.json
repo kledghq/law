@@ -337,11 +337,9 @@
       "kledg": {
         "status": "supported",
         "where": [
-          "lib/other-taxes/rules.ts",
-          "lib/premises/rules.ts",
-          "lib/deadlines/rules.ts"
+          "lib/other-taxes/rules.ts"
         ],
-        "note": "c3sContribution, shown only above 19 M€ of the previous year's accounts 70: amount and 15 May deadline (c3s). The mapping of Kledg legal forms to the C3S forms is local (LAW-MISSING)."
+        "note": "lib/other-taxes/rules.ts calls c3sLiableForm and passes c3sForm to c3sContribution (an SCS is liable); a notice when the legal form is not set."
       },
       "law": [
         "c3sContribution",
@@ -592,12 +590,13 @@
       "issue": "large-companies",
       "frequency": "each year: 3310-A of the April return (normal regime), or the CA12",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/deadlines/rules.ts",
           "lib/other-taxes/rules.ts",
           "lib/vat-returns/annexes.ts"
         ],
-        "note": "printedAdvertisingOfYear in lib/other-taxes/rules.ts calls printedAdvertisingTax on the 6236 expenses; lib/vat-returns/annexes.ts calls annex3310A and fills line 47 of the 3310-A on the March or first-quarter CA3 (and a CA12 line), lines 29/55, the PDF, CSV and MCP. Missing: which return carries the tax for expenses from 2024 is a local reading (D454-9, D161-27, A161-28) and the CA12 line is provisional, LAW-MISSING."
+        "note": "lib/vat-returns/annexes.ts calls annex3310A with the printed advertising base, printedAdvertisingTaxLine (line 47, code 4213 on the 3310-A and the CA12) and printedAdvertisingReturn; lib/other-taxes/rules.ts shows the return carrying the tax and its due date on the Taxes diverses page; deadline imprimes-publicitaires in lib/deadlines/rules.ts. The 2025 CA12 carries only one year of expenses (GAPS)."
       },
       "law": [
         "printedAdvertisingTax",
