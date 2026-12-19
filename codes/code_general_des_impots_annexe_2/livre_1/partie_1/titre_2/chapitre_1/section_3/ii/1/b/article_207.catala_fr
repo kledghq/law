@@ -4,7 +4,8 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 1 : Modalités d'exercice ; B : Régularisations et reversements_
 
-**Régularisations de la TVA déduite sur les immobilisations (II, III, VI).**
+**Régularisations de la TVA déduite sur les immobilisations (II, III, VI) et
+sur les autres biens et les services (IV, 2 et VI).**
 Le champ PériodeRégularisation donne la durée de la période de
 régularisation : cinq ans, vingt ans pour un immeuble, le nombre d'années
 jusqu'à l'échéance du bail (vingt au plus) pour un immeuble en crédit-bail
@@ -21,7 +22,14 @@ entre secteurs ou d'un changement d'utilisation (III, 1 et 2) : la somme des
 régularisations des années restantes, et la taxe que le cédant peut porter
 sur l'attestation remise au bénéficiaire (III, 3). Le champ
 DateLimiteReversement donne le dernier jour du reversement du VI : la veille
-du 25 du mois qui suit l'événement.
+du 25 du mois qui suit l'événement. Le champ RégularisationAutresBiens donne, pour un
+bien autre qu'une immobilisation ou un service, le reversement de la taxe
+déduite quand les marchandises ont disparu ou que le bien ou le service sert
+une opération qui n'est pas effectivement soumise à l'impôt (VI), sauf
+destruction avant toute utilisation ou cession, ou vol, justifiés, et son
+dernier jour ; et la déduction de la taxe initiale d'un bien en stock qui
+vient à être utilisé à des opérations ouvrant droit à déduction, à
+proportion du coefficient de déduction qui résulte de ce changement (IV, 2).
 
 Lectures retenues. Les années restantes sont celles qui suivent l'année de
 l'événement jusqu'au terme de la période (BOI-TVA-DED-60-20-10 : immeuble
@@ -29,8 +37,13 @@ livré en N, événement en N+12, sept années restantes, de N+13 à N+19). Les
 coefficients de déduction sont arrondis par excès à la deuxième décimale
 (article 206, V, 2) ; les produits comparés au dixième du II, 4 ne le sont
 pas. Les montants sont arrondis au centime le plus proche. Ne sont pas
-écrits : les immeubles d'avant 1996 (II, 5, 2°), le 6 du II, les biens en
-stock (IV), la tenue des coefficients de référence (V, 2). Les quatre
+écrits : les immeubles d'avant 1996 (II, 5, 2°), le 6 du II, les immeubles
+en stock (IV, 3), la tenue des coefficients de référence (V, 2). Pour les
+autres biens et les services, le reversement porte sur toute la taxe déduite
+qui les a grevés (le VI dit « le montant de la taxe dont la déduction a déjà
+été opérée ») ; la casse est une destruction ; la perte d'un bien sans vol ni
+destruction justifiés est une disparition ; le coefficient de déduction du
+IV, 2 est donné par l'appelant, déjà arrondi. Les quatre
 rédactions tenues ont le même calcul, sauf le délai du 25 mai (2023).
 
 ```catala-metadata
@@ -129,6 +142,45 @@ déclaration champ d'application RégularisationGlobale:
   # du 1 du III.
   résultat taxe_attestation contenu argent
 
+déclaration énumération ÉvénementAutresBiens:
+  # VI, 1° : les marchandises ont disparu.
+  -- Disparition
+  # VI, 2° : le bien ou le service est utilisé pour une opération qui n'est
+  # pas effectivement soumise à l'impôt.
+  -- OpérationNonSoumise
+  # IV, 2 : le bien en stock vient à être utilisé à des opérations ouvrant
+  # droit à déduction ; coefficient de déduction résultant de ce changement.
+  -- UtilisationOuvrantDroit contenu décimal
+
+déclaration énumération CauseDeLaDisparition:
+  # Destruction, casse comprise.
+  -- Destruction
+  -- Vol
+  -- AutreCause
+
+déclaration champ d'application RégularisationAutresBiens:
+  # Jour de l'événement.
+  entrée date_appréciation contenu date
+  entrée événement contenu ÉvénementAutresBiens
+  # VI : taxe déjà déduite ; IV, 2 : taxe initiale.
+  entrée taxe contenu argent
+  entrée cause contenu CauseDeLaDisparition
+  # Il est justifié de la destruction ou du vol.
+  entrée justifiée contenu booléen
+  # Le bien a été utilisé ou cédé avant sa destruction.
+  entrée utilisé_ou_cédé_avant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # VI, dernier alinéa : le reversement n'est pas exigé.
+  résultat dispense contenu booléen
+  # Taxe à reverser (VI), positive ; 0 € sinon.
+  résultat reversement contenu argent
+  # Taxe déductible (IV, 2) ; 0 € sinon.
+  résultat déduction contenu argent
+  # Dernier jour du reversement (VI) ; absent pour le IV, 2 ou sans
+  # reversement.
+  résultat date_limite contenu optionnel de date
+
 déclaration champ d'application DateLimiteReversement:
   # Jour de l'événement qui motive le reversement.
   entrée date_appréciation contenu date
@@ -141,11 +193,11 @@ déclaration champ d'application DateLimiteReversement:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2010-09-13|
   conséquence égal à Cgian2207_2010_09_13
 
@@ -472,6 +524,55 @@ champ d'application DateLimiteReversement:
     si m = 12
     alors Date.depuis_année_mois_jour de (a + 1), 1, 24
     sinon Date.depuis_année_mois_jour de a, (m + 1), 24
+```
+
+```catala
+champ d'application RégularisationAutresBiens:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # VI, dernier alinéa : « ces reversements ne sont pas exigés lorsque les
+  # biens ont été détruits avant toute utilisation ou cession, ou volés, et
+  # qu'il est justifié de cette destruction ou de ce vol ».
+  définition dispense égal à
+    applicable et justifiée et
+    (selon cause sous forme
+     -- Destruction: non utilisé_ou_cédé_avant
+     -- Vol: vrai
+     -- AutreCause: faux)
+
+  # VI : « Le montant de la taxe dont la déduction a déjà été opérée doit
+  # être reversé » : 1° « Lorsque les marchandises ont disparu » ; 2° «
+  # Lorsque les biens ou services [...] ont été utilisés pour une opération
+  # qui n'est pas effectivement soumise à l'impôt ».
+  définition reversement égal à
+    si non applicable ou dispense alors 0 €
+    sinon
+      (selon événement sous forme
+       -- Disparition: taxe
+       -- OpérationNonSoumise: taxe
+       -- UtilisationOuvrantDroit contenu c: 0 €)
+
+  # IV, 2 : « la taxe initiale peut être déduite à proportion du coefficient
+  # de déduction résultant de ce changement ».
+  définition déduction égal à
+    si non applicable alors 0 €
+    sinon
+      (selon événement sous forme
+       -- UtilisationOuvrantDroit contenu c: taxe * c
+       -- n'importe quel: 0 €)
+
+  # VI : « avant le 25 du mois qui suit celui au cours duquel l'événement
+  # qui motive le reversement est intervenu ».
+  définition date_limite égal à
+    si reversement > 0 €
+    alors
+      Présent contenu
+        (résultat de DateLimiteReversement avec
+          { -- date_appréciation: date_appréciation }).date_limite
+    sinon Absent
 ```
 
 ### Version du 2015-08-06 au 2016-01-01 | LEGIARTI000030974903
@@ -1219,6 +1320,78 @@ champ d'application TestGlobale:
   assertion grand.années_restantes = 13
   assertion grand.régularisation = -55 834 574,85 €
   assertion grand.taxe_attestation = 55 834 574,85 €
+
+#[test]
+déclaration champ d'application TestAutresBiens:
+  résultat disparue contenu RégularisationAutresBiens
+  résultat volée contenu RégularisationAutresBiens
+  résultat vol_non_justifié contenu RégularisationAutresBiens
+  résultat détruite contenu RégularisationAutresBiens
+  résultat détruite_après_usage contenu RégularisationAutresBiens
+  résultat exonérée contenu RégularisationAutresBiens
+  résultat stock_taxé contenu RégularisationAutresBiens
+  résultat avant contenu RégularisationAutresBiens
+  résultat grand contenu RégularisationAutresBiens
+
+champ d'application TestAutresBiens:
+  # VI, 1° : 1 200 € de taxe déduite sur des marchandises disparues en
+  # mars 2026, sans justification : reversées avant le 25 avril.
+  définition disparue égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-03-10| -- événement: Disparition
+    -- taxe: 1 200 € -- cause: AutreCause -- justifiée: faux
+    -- utilisé_ou_cédé_avant: faux }
+  assertion disparue.reversement = 1 200 €
+  assertion disparue.date_limite = Présent contenu |2026-04-24|
+  définition volée égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2018-01-01| -- événement: Disparition
+    -- taxe: 1 200 € -- cause: Vol -- justifiée: vrai
+    -- utilisé_ou_cédé_avant: vrai }
+  assertion volée.dispense et volée.reversement = 0 €
+  assertion volée.date_limite = Absent
+  définition vol_non_justifié égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2022-12-31| -- événement: Disparition
+    -- taxe: 1 200 € -- cause: Vol -- justifiée: faux
+    -- utilisé_ou_cédé_avant: faux }
+  assertion vol_non_justifié.reversement = 1 200 €
+  assertion vol_non_justifié.date_limite = Présent contenu |2023-01-24|
+  # Casse justifiée avant toute utilisation : dispense.
+  définition détruite égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2023-01-01| -- événement: Disparition
+    -- taxe: 1 200 € -- cause: Destruction -- justifiée: vrai
+    -- utilisé_ou_cédé_avant: faux }
+  assertion détruite.dispense et détruite.reversement = 0 €
+  définition détruite_après_usage égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2023-01-01| -- événement: Disparition
+    -- taxe: 1 200 € -- cause: Destruction -- justifiée: vrai
+    -- utilisé_ou_cédé_avant: vrai }
+  assertion détruite_après_usage.reversement = 1 200 €
+  # VI, 2° : un service déduit sert une opération exonérée.
+  définition exonérée égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-31| -- événement: OpérationNonSoumise
+    -- taxe: 300 € -- cause: AutreCause -- justifiée: faux
+    -- utilisé_ou_cédé_avant: faux }
+  assertion exonérée.reversement = 300 €
+  assertion exonérée.déduction = 0 €
+  # IV, 2 : 1 000 € de taxe initiale, coefficient de déduction 0,75.
+  définition stock_taxé égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2025-05-15|
+    -- événement: UtilisationOuvrantDroit contenu 0,75
+    -- taxe: 1 000 € -- cause: AutreCause -- justifiée: faux
+    -- utilisé_ou_cédé_avant: faux }
+  assertion stock_taxé.déduction = 750 € et stock_taxé.reversement = 0 €
+  assertion stock_taxé.date_limite = Absent
+  définition avant égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2010-09-12| -- événement: Disparition
+    -- taxe: 1 200 € -- cause: AutreCause -- justifiée: faux
+    -- utilisé_ou_cédé_avant: faux }
+  assertion non avant.applicable et avant.reversement = 0 €
+  # 2^33 centimes.
+  définition grand égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-01| -- événement: OpérationNonSoumise
+    -- taxe: 85 899 345,92 € -- cause: AutreCause -- justifiée: faux
+    -- utilisé_ou_cédé_avant: faux }
+  assertion grand.reversement = 85 899 345,92 €
+  assertion grand.date_limite = Présent contenu |2027-01-24|
 
 #[test]
 déclaration champ d'application TestReversement:
