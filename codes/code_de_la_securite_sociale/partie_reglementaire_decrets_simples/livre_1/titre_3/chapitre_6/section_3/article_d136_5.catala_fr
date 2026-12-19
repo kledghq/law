@@ -14,8 +14,8 @@ champ dit « applicable : faux ».
 
 Lecture retenue : la date d'appréciation est un jour de la période au titre de
 laquelle la contribution est due ; le plafond de la sécurité sociale de cette
-période est une entrée (module Openfisca_ps_pss) ; les deux montants sont
-arrondis au centime le plus proche, le texte ne fixant pas d'arrondi.
+période est une entrée (arrêté annuel, article D. 242-17) ; les deux montants
+sont arrondis au centime le plus proche, le texte ne fixant pas d'arrondi.
 
 ```catala-metadata
 déclaration énumération Texte:
