@@ -678,9 +678,10 @@
       "kledg": {
         "status": "partial",
         "where": [
+          "lib/other-taxes/tgap-kinds.ts",
           "lib/other-taxes/tgap.ts"
         ],
-        "note": "tgapYear in lib/other-taxes/tgap.ts calls tgapLiability, tgap, wasteTax and tgapCalendar on the components and quantities recorded on the Taxes diverses page: rate and amount per line, a typed rate where the law gives an indexed rate as not provided, the return by VAT regime and the instalments in the calendar, MCP get_tgap and save_tgap_facts. Missing: the operations of each TGAP component, the instalments from 2020 and the calendar of the CIBS waste taxes, LAW-MISSING."
+        "note": "lib/other-taxes/tgap.ts calls tgapInstalment and wasteTaxCalendar, lib/other-taxes/tgap-kinds.ts calls tgapOperationComponents; the page shows the instalment and the waste-tax due days, deadline tgap-acompte. Partial: the indexation rate is typed by the user, the decree on the waste-tax instalments is not held, the instalment reduction and cessation are not offered."
       },
       "law": [
         "tgapLiability",

@@ -194,9 +194,10 @@
       "kledg": {
         "status": "partial",
         "where": [
+          "lib/local-taxes/cvae-form-lines.ts",
           "lib/local-taxes/cvae.ts"
         ],
-        "note": "cvaeLiquidation1329Def in lib/local-taxes/cvae.ts with the instalments paid (63513 included) gives the settlement (box M, line 27 or 28) and the draft entry of the balance or the excess; the deadline follows the books. Missing: the composed settlement for millésimes other than 2024 and 2025, the exemptions G/H (CGI 1586 nonies) and the box letters, LAW-MISSING."
+        "note": "lib/local-taxes/cvae.ts calls cvaeSettlement and lib/local-taxes/cvae-form-lines.ts takes the 1329-DEF and 1329-AC boxes from cvae1329DefBoxes and cvae1329AcBoxes, shown on the local-taxes page and in its CSV/PDF worksheets; supported for the 2024 and 2025 filings. Partial: no 1329-DEF 2026 millésime in the law (filing due May 2027), and the cap, J1 and minimum-waiver errors of cvaeSettlement are being fixed."
       },
       "law": [
         "cvae",

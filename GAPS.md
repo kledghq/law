@@ -272,3 +272,9 @@ repository.
 | 255 | The interest of an on-demand related current account is computed from the register terms on the books average and scaled down pro rata when it exceeds account 6615. | `lib/corporate-tax/partner-interest.ts` | CGI art. 212 | low | open |
 | 256 | CFE apprentices and disabled workers are matched by name between the payroll facts and the employees; the payroll facts should store an employee id. | `lib/local-taxes/cfe-declaration.service.tsx` | CGI art. 1477 | low | open |
 | 257 | Thin capitalisation counts opening equity as 0 when there is no previous fiscal year. | `lib/corporate-tax/partner-interest.ts` | CGI art. 212, II | low | open |
+| 258 | Exempt pay of the taxe sur les salaires is taken off the 2502 base only, not off the monthly or quarterly relevé bases, because it is entered per year. | `lib/payroll-tax/rules.ts` | CGI 231 bis | low | open |
+| 259 | Kledg does not record whether the employee asked to be paid in cash, so a cash payment under the limit is never flagged. | `lib/payroll/salary-payment.ts` | C. trav. L3241-1 | low | open |
+| 260 | The exemptions of the taxe sur les salaires have no page form; only the MCP tool save_payroll_tax can enter them. | `components/features/payroll-tax` | CGI 231 bis | low | open |
+| 261 | The unfitness dismissal of occupational origin does not compute the compensatory indemnity equal to the notice; the payslip asks the user to enter it. | `lib/payroll/end-of-contract.ts` | C. trav. L1226-14 | medium | open |
+| 262 | End of contract takes 26 working days for the month, Kledg holds no working schedule. | `lib/payroll/end-of-contract.ts` | C. trav. L3141-24 | low | open |
+| 263 | The TGAP instalment reduction and the cessation case are not offered in the UI. | `components/features/other-taxes` | CGI 266 undecies | low | open |
