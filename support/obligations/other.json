@@ -398,7 +398,10 @@
         "trainingReportFrameC",
         "trainingReportFrameD",
         "trainingReportDeadline",
-        "TRAINING_REPORT_C_LINES"
+        "TRAINING_REPORT_C_LINES",
+        "trainingReportFrameE",
+        "trainingReportFrameF",
+        "trainingReportFrameG"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
@@ -672,7 +675,10 @@
         "tgapLiability",
         "tgap",
         "tgapCalendar",
-        "wasteTax"
+        "wasteTax",
+        "tgapOperationComponents",
+        "tgapInstalment",
+        "wasteTaxCalendar"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },

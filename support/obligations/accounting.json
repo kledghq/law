@@ -259,7 +259,10 @@
         "note": "Validated entries cannot change and are sealed; lib/accounting/integrity/ledger-archive.service.ts archives each closed period once (FEC, manifest, hash of the period's entries) and keeps it until accountingRecordsRetention and taxRecordsRetention, verified on the Contrôle fiscal page (migration 20270330090000); a draft publisher attestation following BOI-LETTRE-000242 is produced, never signed or sent. Missing: the publisher's signed attestation or a certification (the publisher's act), and the four conditions of CGI 286, I, 3° bis, the attestation model and the CGI 1770 duodecies fine in the law package (LAW-MISSING)."
       },
       "law": [
-        "entryCanChange"
+        "entryCanChange",
+        "cashRegisterSoftware",
+        "cashRegisterSoftwareFine",
+        "CASH_REGISTER_ATTESTATION_MODEL"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
     },

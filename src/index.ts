@@ -174,10 +174,20 @@
  * - ifer (ifer.ts): IFER of wind, thermal, photovoltaic and hydraulic
  *   plants, transformers and radio stations (CGI 1519 D to 1519 H, 1635-0
  *   quinquies), declared by the second working day after 1 May.
- * - tgapLiability, tgap, tgapCalendar, wasteTax (tgap.ts): TGAP (C. douanes
- *   266 sexies, 266 nonies, 266 undecies until March 2026; CGI 299, 299
- *   quater, 299 septies) and the taxes on waste (CIBS L433-45, L433-57,
- *   L433-58, L433-74, L433-86, L433-88, L433-90).
+ * - tgapLiability, tgap, tgapCalendar, wasteTax, tgapOperationComponents,
+ *   tgapInstalment, wasteTaxCalendar (tgap.ts): TGAP (C. douanes 266 sexies,
+ *   266 nonies, 266 undecies until March 2026; CGI 299, 299 quater, 299
+ *   septies; the 2026 rates of the arrêté du 13 décembre 2022, art. 10-13,
+ *   10-14, 10-16; décret n° 2020-442, art. 5 to 7) and the taxes on waste
+ *   (CIBS L433-45, L433-57, L433-58, L433-70, L433-74, L433-86, L433-88,
+ *   L433-90, L433-103).
+ * - cashRegisterSoftware, cashRegisterSoftwareFine,
+ *   CASH_REGISTER_ATTESTATION_MODEL (logiciels-de-caisse.ts): CGI 286, I,
+ *   3° bis and II, 2; CIBS L216-40; CGI 1770 duodecies; BOI-LETTRE-000242.
+ * - cvaeSettlement (impots-locaux.ts): the CVAE settlement of any year from
+ *   2018; cvae1329DefBoxes, cvae1329AcBoxes (formulaires-tva-is.ts);
+ *   trainingReportFrameE, trainingReportFrameF, trainingReportFrameG
+ *   (formulaires.ts): BPF cadres E to G.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -211,6 +221,7 @@ export * from './api/paie-imposable.js'
 export * from './api/impots-locaux.js'
 export * from './api/ifer.js'
 export * from './api/tgap.js'
+export * from './api/logiciels-de-caisse.js'
 export * from './api/taxes-diverses.js'
 export * from './api/is-resultat.js'
 export * from './api/is-complements.js'
