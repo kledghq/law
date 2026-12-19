@@ -485,11 +485,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 73,
+     "rules": 86,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -501,7 +501,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -950,11 +963,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 73,
+     "rules": 86,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -966,7 +979,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -1418,11 +1444,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 87,
+     "rules": 100,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -1434,7 +1460,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -1884,11 +1923,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 87,
+     "rules": 100,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -1900,7 +1939,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -2329,11 +2381,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 97,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 15,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -2342,7 +2394,20 @@
       "partial": [],
       "api-unused": [
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -2774,11 +2839,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 73,
+     "rules": 86,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -2790,7 +2855,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -3241,11 +3319,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 87,
+     "rules": 100,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -3257,7 +3335,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -3709,11 +3800,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 73,
+     "rules": 86,
      "counts": {
       "calls": 60,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -3725,7 +3816,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -4155,11 +4259,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 97,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 15,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -4168,7 +4272,20 @@
       "partial": [],
       "api-unused": [
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -4581,11 +4698,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 87,
+     "rules": 100,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -4597,7 +4714,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -5012,11 +5142,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 97,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 15,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -5025,7 +5155,20 @@
       "partial": [],
       "api-unused": [
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -5422,11 +5565,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 97,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 15,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -5435,7 +5578,20 @@
       "partial": [],
       "api-unused": [
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -5855,11 +6011,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 87,
+     "rules": 100,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 5,
+      "api-unused": 18,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -5871,7 +6027,20 @@
        "PAY-087",
        "PAY-085",
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
@@ -6300,11 +6469,11 @@
     "payroll": {
      "state": "partial",
      "tagged": true,
-     "rules": 84,
+     "rules": 97,
      "counts": {
       "calls": 74,
       "partial": 0,
-      "api-unused": 2,
+      "api-unused": 15,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
@@ -6313,7 +6482,20 @@
       "partial": [],
       "api-unused": [
        "PAY-083",
-       "PAY-084"
+       "PAY-084",
+       "PAY-088",
+       "PAY-089",
+       "PAY-090",
+       "PAY-091",
+       "PAY-092",
+       "PAY-093",
+       "PAY-094",
+       "PAY-095",
+       "PAY-096",
+       "PAY-097",
+       "PAY-098",
+       "PAY-099",
+       "PAY-100"
       ],
       "missing": []
      }
