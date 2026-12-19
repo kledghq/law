@@ -1,0 +1,506 @@
+> Module Idcc1979_salaires_grille
+
+## Hôtels, cafés, restaurants (IDCC 1979), salaires minima conventionnels, article grille
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635534
+
+**What this article computes.** SalaireMinimal donne le salaire minimum
+conventionnel horaire brut d'un salarié des hôtels, cafés, restaurants selon
+son niveau (I à V) et son échelon (1 à 3), et si une rémunération horaire
+l'atteint. Versions : les grilles de l'avenant n° 29 du 16 décembre 2021
+(étendu par arrêté du 3 mars 2022, JORF du 10 mars : 1er avril 2022), de
+l'avenant n° 31 du 1er juin 2023 (arrêté du 12 septembre 2023, JORF du 23
+septembre : 1er octobre 2023) et de l'avenant n° 33 du 19 juin 2024 (arrêté
+du 5 novembre 2024, JORF du 9 novembre : 1er décembre 2024). Le salaire
+minimum de croissance s'applique quand il est plus élevé (code du travail,
+article L. 3231-2), hors de cet article. Avant le 1er avril 2022, pas de
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1979salaires_2022_04_01
+  -- Idcc1979salaires_2023_10_01
+  -- Idcc1979salaires_2024_12_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireMinimal:
+  entrée date_appréciation contenu date
+  # Niveau I à V : 1 à 5.
+  entrée niveau contenu entier
+  # Échelon 1 à 3.
+  entrée échelon contenu entier
+  # Rémunération horaire brute à comparer au minimum.
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat classification_connue contenu booléen
+  # Salaire minimum conventionnel horaire brut.
+  résultat salaire_minimal contenu argent
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-04-01|
+  conséquence égal à Idcc1979salaires_2022_04_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-10-01|
+  conséquence égal à Idcc1979salaires_2023_10_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-12-01|
+  conséquence égal à Idcc1979salaires_2024_12_01
+```
+
+### Règles communes
+
+```catala
+champ d'application SalaireMinimal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_ligne
+  définition classification_connue égal à faux
+  étiquette aucun_montant
+  définition salaire_minimal égal à 0 €
+  définition conforme égal à rémunération >= salaire_minimal
+  définition insuffisance égal à
+    si rémunération >= salaire_minimal alors 0 €
+    sinon salaire_minimal - rémunération
+```
+
+### Version du 2022-04-01 au 2023-10-01 | KALIARTI000045457447
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000045457442
+
+Les rémunérations horaires brutes applicables sur le territoire métropolitain
+et les Dom sont déterminées dans le respect des salaires minima conventionnels
+suivants :
+
+Échelon Niveau I Niveau II Niveau III Niveau IV Niveau V
+
+1 11,01 € 11,30 € 12,40 € 13,50 € 17,50 €
+
+2 11,09 € 11,60 € 12,60 € 14,00 € 20,80 €
+
+3 11,20 € 12,20 € 13,00 € 14,50 € 27,00 €
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau I, échelon 1 : 11,01 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 1 et échelon = 1
+  conséquence égal à 11,01 €
+  # Niveau II, échelon 1 : 11,30 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 2 et échelon = 1
+  conséquence égal à 11,30 €
+  # Niveau III, échelon 1 : 12,40 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 3 et échelon = 1
+  conséquence égal à 12,40 €
+  # Niveau IV, échelon 1 : 13,50 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 4 et échelon = 1
+  conséquence égal à 13,50 €
+  # Niveau V, échelon 1 : 17,50 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 5 et échelon = 1
+  conséquence égal à 17,50 €
+  # Niveau I, échelon 2 : 11,09 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 1 et échelon = 2
+  conséquence égal à 11,09 €
+  # Niveau II, échelon 2 : 11,60 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 2 et échelon = 2
+  conséquence égal à 11,60 €
+  # Niveau III, échelon 2 : 12,60 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 3 et échelon = 2
+  conséquence égal à 12,60 €
+  # Niveau IV, échelon 2 : 14,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 4 et échelon = 2
+  conséquence égal à 14,00 €
+  # Niveau V, échelon 2 : 20,80 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 5 et échelon = 2
+  conséquence égal à 20,80 €
+  # Niveau I, échelon 3 : 11,20 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 1 et échelon = 3
+  conséquence égal à 11,20 €
+  # Niveau II, échelon 3 : 12,20 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 2 et échelon = 3
+  conséquence égal à 12,20 €
+  # Niveau III, échelon 3 : 13,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 3 et échelon = 3
+  conséquence égal à 13,00 €
+  # Niveau IV, échelon 3 : 14,50 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 4 et échelon = 3
+  conséquence égal à 14,50 €
+  # Niveau V, échelon 3 : 27,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau = 5 et échelon = 3
+  conséquence égal à 27,00 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1979salaires_2022_04_01 et niveau >= 1 et niveau <= 5 et
+    échelon >= 1 et échelon <= 3
+  conséquence égal à vrai
+```
+
+### Version du 2023-10-01 au 2024-12-01 | KALIARTI000048150975
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000048150970
+
+Les rémunérations horaires brutes applicables sur le territoire métropolitain
+et les DROM sont déterminées dans le respect des salaires minima
+conventionnels suivants :
+
+Échelon Niveau I Niveau II Niveau III Niveau IV Niveau V
+
+1 11,72 € 12,00 € 13,04 € 14,17 € 18,16 €
+
+2 11,80 € 12,27 € 13,26 € 14,54 € 21,50 €
+
+3 11,90 € 12,89 € 13,69 € 15,17 € 27,81 €
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau I, échelon 1 : 11,72 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 1 et échelon = 1
+  conséquence égal à 11,72 €
+  # Niveau II, échelon 1 : 12,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 2 et échelon = 1
+  conséquence égal à 12,00 €
+  # Niveau III, échelon 1 : 13,04 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 3 et échelon = 1
+  conséquence égal à 13,04 €
+  # Niveau IV, échelon 1 : 14,17 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 4 et échelon = 1
+  conséquence égal à 14,17 €
+  # Niveau V, échelon 1 : 18,16 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 5 et échelon = 1
+  conséquence égal à 18,16 €
+  # Niveau I, échelon 2 : 11,80 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 1 et échelon = 2
+  conséquence égal à 11,80 €
+  # Niveau II, échelon 2 : 12,27 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 2 et échelon = 2
+  conséquence égal à 12,27 €
+  # Niveau III, échelon 2 : 13,26 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 3 et échelon = 2
+  conséquence égal à 13,26 €
+  # Niveau IV, échelon 2 : 14,54 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 4 et échelon = 2
+  conséquence égal à 14,54 €
+  # Niveau V, échelon 2 : 21,50 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 5 et échelon = 2
+  conséquence égal à 21,50 €
+  # Niveau I, échelon 3 : 11,90 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 1 et échelon = 3
+  conséquence égal à 11,90 €
+  # Niveau II, échelon 3 : 12,89 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 2 et échelon = 3
+  conséquence égal à 12,89 €
+  # Niveau III, échelon 3 : 13,69 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 3 et échelon = 3
+  conséquence égal à 13,69 €
+  # Niveau IV, échelon 3 : 15,17 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 4 et échelon = 3
+  conséquence égal à 15,17 €
+  # Niveau V, échelon 3 : 27,81 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau = 5 et échelon = 3
+  conséquence égal à 27,81 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1979salaires_2023_10_01 et niveau >= 1 et niveau <= 5 et
+    échelon >= 1 et échelon <= 3
+  conséquence égal à vrai
+```
+
+### Version à compter du 2024-12-01 | KALIARTI000050394795
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050394790
+
+Les rémunérations horaires brutes applicables sur le territoire métropolitain
+et les DROM sont déterminées dans le respect des salaires minima
+conventionnels suivants :
+
+Niveau I Niveau II Niveau III Niveau IV Niveau V
+
+Échelon 1 12,00 € 12,28 € 13,32 € 14,40 € 18,43 €
+
+Échelon 2 12,08 € 12,55 € 13,54 € 14,77 € 21,78 €
+
+Échelon 3 12,18 € 13,17 € 14,00 € 15,40 € 28,12 €
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau I, échelon 1 : 12,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 1 et échelon = 1
+  conséquence égal à 12,00 €
+  # Niveau II, échelon 1 : 12,28 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 2 et échelon = 1
+  conséquence égal à 12,28 €
+  # Niveau III, échelon 1 : 13,32 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 3 et échelon = 1
+  conséquence égal à 13,32 €
+  # Niveau IV, échelon 1 : 14,40 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 4 et échelon = 1
+  conséquence égal à 14,40 €
+  # Niveau V, échelon 1 : 18,43 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 5 et échelon = 1
+  conséquence égal à 18,43 €
+  # Niveau I, échelon 2 : 12,08 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 1 et échelon = 2
+  conséquence égal à 12,08 €
+  # Niveau II, échelon 2 : 12,55 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 2 et échelon = 2
+  conséquence égal à 12,55 €
+  # Niveau III, échelon 2 : 13,54 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 3 et échelon = 2
+  conséquence égal à 13,54 €
+  # Niveau IV, échelon 2 : 14,77 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 4 et échelon = 2
+  conséquence égal à 14,77 €
+  # Niveau V, échelon 2 : 21,78 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 5 et échelon = 2
+  conséquence égal à 21,78 €
+  # Niveau I, échelon 3 : 12,18 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 1 et échelon = 3
+  conséquence égal à 12,18 €
+  # Niveau II, échelon 3 : 13,17 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 2 et échelon = 3
+  conséquence égal à 13,17 €
+  # Niveau III, échelon 3 : 14,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 3 et échelon = 3
+  conséquence égal à 14,00 €
+  # Niveau IV, échelon 3 : 15,40 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 4 et échelon = 3
+  conséquence égal à 15,40 €
+  # Niveau V, échelon 3 : 28,12 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau = 5 et échelon = 3
+  conséquence égal à 28,12 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1979salaires_2024_12_01 et niveau >= 1 et niveau <= 5 et
+    échelon >= 1 et échelon <= 3
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-03-31|
+    -- niveau: 1
+    -- échelon: 1
+    -- rémunération: 0 € }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-04-01|
+    -- niveau: 1
+    -- échelon: 1
+    -- rémunération: 11,00 € }
+  assertion r.applicable
+  assertion r.salaire_minimal = 11,01 €
+  assertion non r.conforme
+  assertion r.insuffisance = 0,01 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeilleAvenant31:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestVeilleAvenant31:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2023-09-30|
+    -- niveau: 5
+    -- échelon: 3
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 27,00 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvenant31:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvenant31:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2023-10-01|
+    -- niveau: 5
+    -- échelon: 3
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 27,81 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeilleAvenant33:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestVeilleAvenant33:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2024-11-30|
+    -- niveau: 2
+    -- échelon: 2
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 12,27 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvenant33:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvenant33:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2024-12-01|
+    -- niveau: 2
+    -- échelon: 2
+    -- rémunération: 12,55 € }
+  assertion r.salaire_minimal = 12,55 €
+  assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNiveauInconnu:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestNiveauInconnu:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- niveau: 6
+    -- échelon: 1
+    -- rémunération: 0 € }
+  assertion non r.classification_connue
+  assertion r.salaire_minimal = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- niveau: 4
+    -- échelon: 3
+    -- rémunération: 21 474 836,48 € }
+  assertion r.salaire_minimal = 15,40 €
+  assertion r.conforme
+```

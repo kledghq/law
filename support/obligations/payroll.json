@@ -1600,7 +1600,13 @@
         ],
         "note": "lib/payroll/compute-payslip.ts calls minimumWageTopUp (SMIC by age) and notes on the payslip that the agreement minima of any IDCC other than 9999 are not checked. Missing: the agreement minimum wages, LAW-MISSING."
       },
-      "law": [],
+      "law": [
+        "collectiveAgreements",
+        "agreementMinimumWage",
+        "agreementNoticePeriod",
+        "agreementDismissalIndemnity",
+        "agreementWorkingTimePayFloor"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {

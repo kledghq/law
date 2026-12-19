@@ -1,0 +1,377 @@
+> Module Idcc1486_salaires_ingenieurs_et_cadres
+
+## Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173
+
+**What this article computes.** SalaireMinimal donne le salaire minimal
+hiérarchique mensuel brut d'un ingénieur ou cadre selon le coefficient de sa
+position, et si une rémunération l'atteint. Versions : la grille de l'avenant
+n° 47 du 31 mars 2022 (en vigueur le 1er août 2022), puis celle de l'accord
+du 26 juin 2024 (1er janvier 2025). La position 2.1 a deux coefficients, 105
+et 115 : le coefficient désigne la ligne. Avant le 1er août 2022, pas de
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486salaires_2022_08_01
+  -- Idcc1486salaires_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireMinimal:
+  entrée date_appréciation contenu date
+  # Coefficient hiérarchique de la position du salarié dans la grille.
+  entrée coefficient contenu entier
+  # Rémunération mensuelle brute à comparer au minimum : le douzième de la
+  # rémunération annuelle, avantages compris (convention, article 7.1).
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Le coefficient figure dans la grille de la version applicable.
+  résultat classification_connue contenu booléen
+  # Salaire minimal hiérarchique mensuel brut.
+  résultat salaire_minimal contenu argent
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-08-01|
+  conséquence égal à Idcc1486salaires_2022_08_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Idcc1486salaires_2025_01_01
+```
+
+### Règles communes
+
+```catala
+champ d'application SalaireMinimal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_ligne
+  définition classification_connue égal à faux
+  étiquette aucun_montant
+  définition salaire_minimal égal à 0 €
+  définition conforme égal à rémunération >= salaire_minimal
+  définition insuffisance égal à
+    si rémunération >= salaire_minimal alors 0 €
+    sinon salaire_minimal - rémunération
+```
+
+### Version du 2022-08-01 au 2025-01-01 | KALIARTI000046033602
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033597
+
+Les salaires minimaux hiérarchiques mensuels bruts applicables aux emplois de
+la catégorie « ingénieurs et cadres » sont déterminés selon la formule
+suivante :
+
+Coefficient de la position × valeur du point
+
+En application de la formule ci-dessus, les valeurs des salaires minimaux
+hiérarchiques mensuels bruts sont les suivantes :
+
+Grille « ingénieurs et cadres »
+
+Position Coefficient Valeur du point Salaires minimaux
+
+1.1 95 21,400 € 2 033 €
+
+1.2 100 21,400 € 2 140 €
+
+2.1 105 21,342 € 2 241 €
+
+2.1 115 21,339 € 2 454 €
+
+2.2 130 21,338 € 2 774 €
+
+2.3 150 21,340 € 3 201 €
+
+3.1 170 21,041 € 3 577 €
+
+3.2 210 21,042 € 4 419 €
+
+3.3 270 21,044 € 5 681 €
+
+```catala
+champ d'application SalaireMinimal:
+  # Position 1.1, coefficient 95 : 2 033 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 95
+  conséquence égal à 2 033 €
+  # Position 1.2, coefficient 100 : 2 140 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 100
+  conséquence égal à 2 140 €
+  # Position 2.1, coefficient 105 : 2 241 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 105
+  conséquence égal à 2 241 €
+  # Position 2.1, coefficient 115 : 2 454 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 115
+  conséquence égal à 2 454 €
+  # Position 2.2, coefficient 130 : 2 774 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 130
+  conséquence égal à 2 774 €
+  # Position 2.3, coefficient 150 : 3 201 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 150
+  conséquence égal à 3 201 €
+  # Position 3.1, coefficient 170 : 3 577 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 170
+  conséquence égal à 3 577 €
+  # Position 3.2, coefficient 210 : 4 419 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 210
+  conséquence égal à 4 419 €
+  # Position 3.3, coefficient 270 : 5 681 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 270
+  conséquence égal à 5 681 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et
+     (coefficient = 95 ou
+      coefficient = 100 ou
+      coefficient = 105 ou
+      coefficient = 115 ou
+      coefficient = 130 ou
+      coefficient = 150 ou
+      coefficient = 170 ou
+      coefficient = 210 ou
+      coefficient = 270)
+  conséquence égal à vrai
+```
+
+### Version à compter du 2025-01-01 | KALIARTI000050228718
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050228699
+
+Annexe
+
+Salaires minimaux des «  ETAM  »
+
+[...]
+
+À l'occasion du prochain cycle de négociation sur les salaires minimaux devant
+s'ouvrir en 2025, en application de l'article 7.1 de la convention collective,
+les organisations professionnelles s'engagent à présenter une proposition
+d'augmentation des salaires minimaux de la grille des ETAM de 20 euros par
+mois.
+
+Salaires minimaux des « Ingénieurs et cadres  »
+
+Position Coefficient Salaires minimaux
+
+1.1 95 2 135 €
+
+1.2 100 2 240 €
+
+2.1 105 2 315 €
+
+2.1 115 2 530 €
+
+2.2 130 2 850 €
+
+2.3 150 3 275 €
+
+3.1 170 3 650 €
+
+3.2 210 4 495 €
+
+3.3 270 5 755 €
+
+À l'occasion du prochain cycle de négociation sur les salaires minimaux devant
+s'ouvrir en 2025, en application de l'article 7.1 de la convention collective,
+les organisations professionnelles s'engagent à présenter une proposition
+d'augmentation des salaires minimaux de la grille des ingénieurs et cadres
+(IC) de 20 euros par mois.
+
+```catala
+champ d'application SalaireMinimal:
+  # Position 1.1, coefficient 95 : 2 135 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 95
+  conséquence égal à 2 135 €
+  # Position 1.2, coefficient 100 : 2 240 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 100
+  conséquence égal à 2 240 €
+  # Position 2.1, coefficient 105 : 2 315 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 105
+  conséquence égal à 2 315 €
+  # Position 2.1, coefficient 115 : 2 530 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 115
+  conséquence égal à 2 530 €
+  # Position 2.2, coefficient 130 : 2 850 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 130
+  conséquence égal à 2 850 €
+  # Position 2.3, coefficient 150 : 3 275 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 150
+  conséquence égal à 3 275 €
+  # Position 3.1, coefficient 170 : 3 650 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 170
+  conséquence égal à 3 650 €
+  # Position 3.2, coefficient 210 : 4 495 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 210
+  conséquence égal à 4 495 €
+  # Position 3.3, coefficient 270 : 5 755 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 270
+  conséquence égal à 5 755 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et
+     (coefficient = 95 ou
+      coefficient = 100 ou
+      coefficient = 105 ou
+      coefficient = 115 ou
+      coefficient = 130 ou
+      coefficient = 150 ou
+      coefficient = 170 ou
+      coefficient = 210 ou
+      coefficient = 270)
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-07-31|
+    -- coefficient: 95
+    -- rémunération: 0 € }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-08-01|
+    -- coefficient: 95
+    -- rémunération: 2 000 € }
+  assertion r.applicable
+  assertion r.salaire_minimal = 2 033 €
+  assertion non r.conforme
+  assertion r.insuffisance = 33 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDeuxCoefficientsPosition21:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestDeuxCoefficientsPosition21:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2024-12-31|
+    -- coefficient: 115
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 2 454 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAccord2024:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAccord2024:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2025-01-01|
+    -- coefficient: 115
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 2 530 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPosition33:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestPosition33:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2025-01-01|
+    -- coefficient: 270
+    -- rémunération: 5 755 € }
+  assertion r.salaire_minimal = 5 755 €
+  assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCoefficientInconnu:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestCoefficientInconnu:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- coefficient: 240
+    -- rémunération: 0 € }
+  assertion non r.classification_connue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- coefficient: 270
+    -- rémunération: 21 474 836,48 € }
+  assertion r.conforme
+  assertion r.insuffisance = 0 €
+```

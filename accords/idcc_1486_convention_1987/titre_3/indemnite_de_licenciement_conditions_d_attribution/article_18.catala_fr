@@ -1,0 +1,194 @@
+> Module Idcc1486_ccn_1987_18
+
+## Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 (IDCC 1486), article 18
+
+_Titre III : Résiliation du contrat de travail ; Indemnité de licenciement - Conditions d'attribution_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005679895
+
+**What this article computes.** DroitÀIndemnité dit si un salarié licencié a
+droit à l'indemnité conventionnelle de licenciement (2 ans d'ancienneté, pas
+de faute grave ou lourde) et la part versée : les deux tiers lorsque
+l'employeur lui procure, avant la fin du préavis, un emploi équivalent
+accepté hors de l'entreprise (le dernier tiers est dû si la période d'essai
+dans ce nouvel emploi reste sans suite : l'appelant ne déclare alors pas
+l'emploi procuré). En vigueur jusqu'au 30 avril 2023 ; avant le 5 juillet
+1991, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486ccn1987_1991_07_05
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DroitÀIndemnité:
+  entrée date_appréciation contenu date
+  # Ancienneté, en mois complets.
+  entrée ancienneté_mois contenu entier
+  entrée faute_grave_ou_lourde contenu booléen
+  # Emploi équivalent procuré par l'employeur avant la fin du préavis et
+  # accepté par le salarié, en dehors de l'entreprise.
+  entrée emploi_équivalent_procuré contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat droit contenu booléen
+  # Part de l'indemnité versée.
+  résultat part_versée contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1991-07-05|
+  conséquence égal à Idcc1486ccn1987_1991_07_05
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-05-01|
+  conséquence égal à AucunTexte
+```
+
+### Règles communes
+
+```catala
+champ d'application DroitÀIndemnité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette défaut_droit
+  définition droit égal à faux
+  étiquette défaut_part
+  définition part_versée égal à 0,0
+```
+
+### Version du 1991-07-05 au 2023-05-01 | KALIARTI000005851444
+
+Il est attribué à tout salarié licencié justifiant d'au moins 2 années
+d'ancienneté une indemnité de licenciement distincte de l'indemnité éventuelle
+de préavis.
+
+Cette indemnité de licenciement n'est pas due dans le cas où le licenciement
+est intervenu pour faute grave ou lourde.
+
+Cette indemnité sera réduite de 1/3 lorsque le salarié sera pourvu par
+l'employeur, avant la fin de la période de préavis, d'un emploi équivalent et
+accepté par l'intéressé en dehors de l'entreprise.
+
+Ce tiers restant sera versé à l'intéressé si la période d'essai dans le nouvel
+emploi reste sans suite.
+
+```catala
+champ d'application DroitÀIndemnité:
+  # « au moins 2 années d'ancienneté » ; « n'est pas due dans le cas où le
+  # licenciement est intervenu pour faute grave ou lourde ».
+  exception défaut_droit
+  définition droit sous condition texte sous forme Idcc1486ccn1987_1991_07_05
+  conséquence égal à ancienneté_mois >= 24 et non faute_grave_ou_lourde
+  # « réduite de 1/3 lorsque le salarié sera pourvu par l'employeur [...]
+  # d'un emploi équivalent ».
+  exception défaut_part
+  définition part_versée sous condition
+    texte sous forme Idcc1486ccn1987_1991_07_05 et droit
+  conséquence égal à
+    si emploi_équivalent_procuré alors 2,0 / 3,0 sinon 1,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu DroitÀIndemnité
+
+champ d'application TestAvant:
+  définition r égal à résultat de DroitÀIndemnité avec {
+    -- date_appréciation: |1991-07-04|
+    -- ancienneté_mois: 36
+    -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  assertion non r.applicable
+  assertion non r.droit
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoinsDeDeuxAns:
+  résultat r contenu DroitÀIndemnité
+
+champ d'application TestMoinsDeDeuxAns:
+  définition r égal à résultat de DroitÀIndemnité avec {
+    -- date_appréciation: |2023-04-30|
+    -- ancienneté_mois: 23
+    -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  assertion r.applicable
+  assertion non r.droit
+  assertion r.part_versée = 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDeuxAns:
+  résultat r contenu DroitÀIndemnité
+
+champ d'application TestDeuxAns:
+  définition r égal à résultat de DroitÀIndemnité avec {
+    -- date_appréciation: |2023-04-30|
+    -- ancienneté_mois: 24
+    -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  assertion r.droit
+  assertion r.part_versée = 1,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEmploiProcure:
+  résultat r contenu DroitÀIndemnité
+
+champ d'application TestEmploiProcure:
+  définition r égal à résultat de DroitÀIndemnité avec {
+    -- date_appréciation: |2022-01-01|
+    -- ancienneté_mois: 60
+    -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: vrai }
+  assertion r.droit
+  assertion r.part_versée = 2,0 / 3,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFauteGrave:
+  résultat r contenu DroitÀIndemnité
+
+champ d'application TestFauteGrave:
+  définition r égal à résultat de DroitÀIndemnité avec {
+    -- date_appréciation: |2022-01-01|
+    -- ancienneté_mois: 60
+    -- faute_grave_ou_lourde: vrai
+    -- emploi_équivalent_procuré: faux }
+  assertion non r.droit
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApres:
+  résultat r contenu DroitÀIndemnité
+
+champ d'application TestApres:
+  définition r égal à résultat de DroitÀIndemnité avec {
+    -- date_appréciation: |2023-05-01|
+    -- ancienneté_mois: 60
+    -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  assertion non r.applicable
+```

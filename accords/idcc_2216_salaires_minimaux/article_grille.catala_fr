@@ -1,0 +1,2319 @@
+> Module Idcc2216_salaires_grille
+
+## Commerce de détail et de gros à prédominance alimentaire (IDCC 2216), salaires minima conventionnels hiérarchiques, article grille
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635085
+
+**What this article computes.** SalaireMinimal donne, pour un niveau de la
+classification (1 à 8, l'échelon A de la période d'accueil ou B aux niveaux 1
+à 4), le taux horaire, le salaire mensuel pour 151,67 heures, le salaire
+mensuel minimum garanti, seul montant à comparer au salaire réel brut pour
+35 heures effectives, et le salaire annuel minimum garanti ; et si une
+rémunération mensuelle atteint le minimum garanti. Le niveau 9 est hors
+grille. Versions : les grilles des avenants n° 84 (1er septembre 2022), n° 86
+(1er décembre 2022), n° 88 (1er septembre 2023), n° 88 bis (1er janvier 2024),
+n° 91 (1er août 2024), n° 95 (1er août 2025) et n° 99 (1er août 2026), chacun
+applicable le 1er jour du mois suivant la publication de son arrêté
+d'extension. Avant le 1er septembre 2022, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc2216salaires_2022_09_01
+  -- Idcc2216salaires_2022_12_01
+  -- Idcc2216salaires_2023_09_01
+  -- Idcc2216salaires_2024_01_01
+  -- Idcc2216salaires_2024_08_01
+  -- Idcc2216salaires_2025_08_01
+  -- Idcc2216salaires_2026_08_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireMinimal:
+  entrée date_appréciation contenu date
+  # Niveau de classification du titre IV de la convention : 1 à 9.
+  entrée niveau contenu entier
+  # Niveaux 1 à 4 : le salarié est dans sa période d'accueil (échelon A) ;
+  # sans effet aux niveaux 5 à 8.
+  entrée période_d_accueil contenu booléen
+  # Salaire réel brut mensuel, pour 35 heures effectives, à comparer au
+  # salaire mensuel minimum garanti.
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Niveaux 1 à 8 ; le niveau 9 est hors grille.
+  résultat classification_connue contenu booléen
+  résultat hors_grille contenu booléen
+  # Taux horaire, en euros.
+  résultat taux_horaire contenu décimal
+  # Salaire mensuel pour 151,67 heures.
+  résultat salaire_mensuel contenu argent
+  # Salaire mensuel minimum garanti, seul montant à comparer au salaire réel.
+  résultat salaire_minimal contenu argent
+  # Salaire annuel minimum garanti sur 12 mois (salarié relevant de
+  # l'article 3.6 de la convention).
+  résultat salaire_annuel_garanti contenu argent
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Idcc2216salaires_2022_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-12-01|
+  conséquence égal à Idcc2216salaires_2022_12_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-09-01|
+  conséquence égal à Idcc2216salaires_2023_09_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Idcc2216salaires_2024_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-08-01|
+  conséquence égal à Idcc2216salaires_2024_08_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-08-01|
+  conséquence égal à Idcc2216salaires_2025_08_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-08-01|
+  conséquence égal à Idcc2216salaires_2026_08_01
+```
+
+### Règles communes
+
+```catala
+champ d'application SalaireMinimal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_ligne
+  définition classification_connue égal à faux
+  étiquette aucun_montant
+  définition salaire_minimal égal à 0 €
+  définition conforme égal à rémunération >= salaire_minimal
+  définition insuffisance égal à
+    si rémunération >= salaire_minimal alors 0 €
+    sinon salaire_minimal - rémunération
+  définition hors_grille égal à applicable et niveau = 9
+  étiquette aucun_taux_horaire
+  définition taux_horaire égal à 0,0
+  étiquette aucun_salaire_mensuel
+  définition salaire_mensuel égal à 0 €
+  étiquette aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti égal à 0 €
+```
+
+### Version du 2022-09-01 au 2022-12-01 | KALIARTI000046033740
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033732
+
+Le salaire minimum conventionnel hiérarchique, obéissant aux règles de calcul
+fixées par la CCN et notamment ses articles 3-6 et 5-2.1, est ainsi fixé :
+
+Niveau Taux horaire Salaire mensuel (151 h 67) Salaire mensuel minimum garanti
+[1] Salaire annuel minimum garanti 12 mois [1] [2] [3]
+
+Niveau 1 (1 B – après 6 mois) 10,60 € 1 607,70 € 1 688,05 € 21 945 €
+
+(1 A – 6 premiers mois) 10,58 € 1 604,67 € 1 684,87 € 21 903 €
+
+Niveau 2 (2 B – après 6 mois) 10,71 € 1 624,39 € 1 705,57 € 22 172 €
+
+(2 A – 6 premiers mois) 10,64 € 1 613,77 € 1 694,42 € 22 027 €
+
+Niveau 3 (3 B – après 12 mois) 10,85 € 1 645,62 € 1 727,86 € 22 462 €
+
+(3 A – 12 premiers mois) 10,73 € 1 627,42 € 1 708,75 € 22 214 €
+
+Niveau 4 (4 B – après 24 mois) 11,48 € 1 741,17 € 1 828,19 € 23 766 €
+
+(4 A – 24 premiers mois) 10,86 € 1 647,14 € 1 729,46 € 22 483 €
+
+Niveau 5 12,112 € 1 837,03 € 1 928,84 € 25 075 €
+
+Niveau 6 12,810 € 1 942,89 € 2 039,99 € 26 520 €
+
+Niveau 7 16,637 € 2 523,33 € 2 649,44 € 34 443 €
+
+Niveau 8 22,361 € 3 391,49 € 3 560,99 € 46 293 €
+
+Niveau 9 Hors grille
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3-6 de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 10,60 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 10,60
+  # Niveau 1 B : 1 607,70 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 607,70 €
+  # Niveau 1 B : 1 688,05 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 688,05 €
+  # Niveau 1 B : 21 945 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 21 945 €
+  # Niveau 1 A : 10,58 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 10,58
+  # Niveau 1 A : 1 604,67 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 604,67 €
+  # Niveau 1 A : 1 684,87 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 684,87 €
+  # Niveau 1 A : 21 903 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 21 903 €
+  # Niveau 2 B : 10,71 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 10,71
+  # Niveau 2 B : 1 624,39 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 624,39 €
+  # Niveau 2 B : 1 705,57 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 705,57 €
+  # Niveau 2 B : 22 172 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 22 172 €
+  # Niveau 2 A : 10,64 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 10,64
+  # Niveau 2 A : 1 613,77 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 613,77 €
+  # Niveau 2 A : 1 694,42 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 694,42 €
+  # Niveau 2 A : 22 027 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 22 027 €
+  # Niveau 3 B : 10,85 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 10,85
+  # Niveau 3 B : 1 645,62 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 645,62 €
+  # Niveau 3 B : 1 727,86 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 727,86 €
+  # Niveau 3 B : 22 462 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 22 462 €
+  # Niveau 3 A : 10,73 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 10,73
+  # Niveau 3 A : 1 627,42 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 627,42 €
+  # Niveau 3 A : 1 708,75 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 708,75 €
+  # Niveau 3 A : 22 214 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 22 214 €
+  # Niveau 4 B : 11,48 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 11,48
+  # Niveau 4 B : 1 741,17 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 741,17 €
+  # Niveau 4 B : 1 828,19 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 828,19 €
+  # Niveau 4 B : 23 766 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 23 766 €
+  # Niveau 4 A : 10,86 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 10,86
+  # Niveau 4 A : 1 647,14 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 647,14 €
+  # Niveau 4 A : 1 729,46 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 729,46 €
+  # Niveau 4 A : 22 483 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 22 483 €
+  # Niveau 5 : 12,112 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 5
+  conséquence égal à 12,112
+  # Niveau 5 : 1 837,03 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 5
+  conséquence égal à 1 837,03 €
+  # Niveau 5 : 1 928,84 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 5
+  conséquence égal à 1 928,84 €
+  # Niveau 5 : 25 075 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 5
+  conséquence égal à 25 075 €
+  # Niveau 6 : 12,810 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 6
+  conséquence égal à 12,810
+  # Niveau 6 : 1 942,89 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 6
+  conséquence égal à 1 942,89 €
+  # Niveau 6 : 2 039,99 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 6
+  conséquence égal à 2 039,99 €
+  # Niveau 6 : 26 520 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 6
+  conséquence égal à 26 520 €
+  # Niveau 7 : 16,637 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 7
+  conséquence égal à 16,637
+  # Niveau 7 : 2 523,33 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 7
+  conséquence égal à 2 523,33 €
+  # Niveau 7 : 2 649,44 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 7
+  conséquence égal à 2 649,44 €
+  # Niveau 7 : 34 443 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 7
+  conséquence égal à 34 443 €
+  # Niveau 8 : 22,361 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 8
+  conséquence égal à 22,361
+  # Niveau 8 : 3 391,49 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 8
+  conséquence égal à 3 391,49 €
+  # Niveau 8 : 3 560,99 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 8
+  conséquence égal à 3 560,99 €
+  # Niveau 8 : 46 293 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau = 8
+  conséquence égal à 46 293 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2022_09_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Version du 2022-12-01 au 2023-09-01 | KALIARTI000046598737
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046598729
+
+Le salaire minimum conventionnel hiérarchique, obéissant aux règles de calcul
+fixées par la CCN et notamment ses articles 3-6 et 5-2.1, est ainsi fixé :
+
+Niveau Taux horaire Salaire mensuel (151 h 67) Salaire mensuel minimum
+garanti[1] Salaire annuel minimum garanti 12 mois[1] [2] [3]
+
+Niveau 1 (1 B – après 6 mois) 10,88 € 1 650,17 € 1 732,64 € 22 524 €
+
+(1 A – 6 premiers mois) 10,86 € 1 647,14 € 1 729,46 € 22 483 €
+
+Niveau 2 (2 B – après 6 mois) 10,98 € 1 665,34 € 1 748,57 € 22 731 €
+
+(2 A – 6 premiers mois) 10,91 € 1 654,72 € 1 737,42 € 22 586 €
+
+Niveau 3 (3 B – après 12 mois) 11,10 € 1 683,54 € 1 767,68 € 22 980 €
+
+(3 A – 12 premiers mois) 10,98 € 1 665,34 € 1 748,57 € 22 731 €
+
+Niveau 4 (4 B – après 24 mois) 11,71 € 1 776,06 € 1 864,82 € 24 243 €
+
+(4 A – 24 premiers mois) 11,10 € 1 683,54 € 1 767,68 € 22 980 €
+
+Niveau 5 12,245 € 1 857,23 € 1 950,05 € 25 351 €
+
+Niveau 6 12,951 € 1 964,26 € 2 062,43 € 26 812 €
+
+Niveau 7 16,803 € 2 548,57 € 2 675,94 € 34 787 €
+
+Niveau 8 22,585 € 3 425,41 € 3 596,60 € 46 756 €
+
+Niveau 9 Hors grille
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3-6 de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 10,88 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 10,88
+  # Niveau 1 B : 1 650,17 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 650,17 €
+  # Niveau 1 B : 1 732,64 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 732,64 €
+  # Niveau 1 B : 22 524 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 22 524 €
+  # Niveau 1 A : 10,86 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 10,86
+  # Niveau 1 A : 1 647,14 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 647,14 €
+  # Niveau 1 A : 1 729,46 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 729,46 €
+  # Niveau 1 A : 22 483 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 22 483 €
+  # Niveau 2 B : 10,98 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 10,98
+  # Niveau 2 B : 1 665,34 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 665,34 €
+  # Niveau 2 B : 1 748,57 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 748,57 €
+  # Niveau 2 B : 22 731 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 22 731 €
+  # Niveau 2 A : 10,91 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 10,91
+  # Niveau 2 A : 1 654,72 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 654,72 €
+  # Niveau 2 A : 1 737,42 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 737,42 €
+  # Niveau 2 A : 22 586 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 22 586 €
+  # Niveau 3 B : 11,10 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 11,10
+  # Niveau 3 B : 1 683,54 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 683,54 €
+  # Niveau 3 B : 1 767,68 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 767,68 €
+  # Niveau 3 B : 22 980 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 22 980 €
+  # Niveau 3 A : 10,98 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 10,98
+  # Niveau 3 A : 1 665,34 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 665,34 €
+  # Niveau 3 A : 1 748,57 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 748,57 €
+  # Niveau 3 A : 22 731 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 22 731 €
+  # Niveau 4 B : 11,71 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 11,71
+  # Niveau 4 B : 1 776,06 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 776,06 €
+  # Niveau 4 B : 1 864,82 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 864,82 €
+  # Niveau 4 B : 24 243 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 24 243 €
+  # Niveau 4 A : 11,10 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 11,10
+  # Niveau 4 A : 1 683,54 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 683,54 €
+  # Niveau 4 A : 1 767,68 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 767,68 €
+  # Niveau 4 A : 22 980 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 22 980 €
+  # Niveau 5 : 12,245 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 5
+  conséquence égal à 12,245
+  # Niveau 5 : 1 857,23 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 5
+  conséquence égal à 1 857,23 €
+  # Niveau 5 : 1 950,05 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 5
+  conséquence égal à 1 950,05 €
+  # Niveau 5 : 25 351 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 5
+  conséquence égal à 25 351 €
+  # Niveau 6 : 12,951 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 6
+  conséquence égal à 12,951
+  # Niveau 6 : 1 964,26 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 6
+  conséquence égal à 1 964,26 €
+  # Niveau 6 : 2 062,43 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 6
+  conséquence égal à 2 062,43 €
+  # Niveau 6 : 26 812 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 6
+  conséquence égal à 26 812 €
+  # Niveau 7 : 16,803 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 7
+  conséquence égal à 16,803
+  # Niveau 7 : 2 548,57 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 7
+  conséquence égal à 2 548,57 €
+  # Niveau 7 : 2 675,94 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 7
+  conséquence égal à 2 675,94 €
+  # Niveau 7 : 34 787 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 7
+  conséquence égal à 34 787 €
+  # Niveau 8 : 22,585 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 8
+  conséquence égal à 22,585
+  # Niveau 8 : 3 425,41 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 8
+  conséquence égal à 3 425,41 €
+  # Niveau 8 : 3 596,60 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 8
+  conséquence égal à 3 596,60 €
+  # Niveau 8 : 46 756 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau = 8
+  conséquence égal à 46 756 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2022_12_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Version du 2023-09-01 au 2024-01-01 | KALIARTI000047866390
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000047866382
+
+Le salaire minimum conventionnel hiérarchique, obéissant aux règles de calcul
+fixées par la CCN et notamment ses articles 3.6 et 5.2.1, est ainsi fixé :
+
+Grille des salaires minima conventionnels hiérarchiques – salariés en décompte
+horaire
+
+Niveau Taux horaire Salaire mensuel (151,67 heures) Salaire mensuel minimum
+garanti[1] Salaire annuel minimum garanti 12 mois[1] [2] [3]
+
+Niveau 1 (1 B – après 6 mois) 11,52 € 1 747,24 € 1 834,56 € 23 849 €
+
+(1 A – 6 premiers mois) 11,52 € 1 747,24 € 1 834,56 € 23 849 €
+
+Niveau 2 (2 B – après 6 mois) 11,53 € 1 748,76 € 1 836,15 € 23 870 €
+
+(2 A – 6 premiers mois) 11,52 € 1 747,24 € 1 834,56 € 23 849 €
+
+Niveau 3 (3 B – après 12 mois) 11,54 € 1 750,27 € 1 837,75 € 23 891 €
+
+(3 A – 12 premiers mois) 11,53 € 1 748,76 € 1 836,15 € 23 870 €
+
+Niveau 4 (4 B – après 24 mois) 12,18 € 1 847,34 € 1 939,67 € 25 216 €
+
+(4 A – 24 premiers mois) 11,55 € 1 751,79 € 1 839,34 € 23 911 €
+
+Niveau 5 12,851 € 1 949,11 € 2 046,52 € 26 605 €
+
+Niveau 6 13,591 € 2 061,35 € 2 164,37 € 28 137 €
+
+Niveau 7 17,652 € 2 677,28 € 2 811,08 € 36 544 €
+
+Niveau 8 23,725 € 3 598,37 € 3 778,21 € 49 117 €
+
+Niveau 9 Hors grille
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3.6 de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 11,52 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 11,52
+  # Niveau 1 B : 1 747,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 747,24 €
+  # Niveau 1 B : 1 834,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 834,56 €
+  # Niveau 1 B : 23 849 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 23 849 €
+  # Niveau 1 A : 11,52 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 11,52
+  # Niveau 1 A : 1 747,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 747,24 €
+  # Niveau 1 A : 1 834,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 834,56 €
+  # Niveau 1 A : 23 849 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 23 849 €
+  # Niveau 2 B : 11,53 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 11,53
+  # Niveau 2 B : 1 748,76 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 748,76 €
+  # Niveau 2 B : 1 836,15 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 836,15 €
+  # Niveau 2 B : 23 870 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 23 870 €
+  # Niveau 2 A : 11,52 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 11,52
+  # Niveau 2 A : 1 747,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 747,24 €
+  # Niveau 2 A : 1 834,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 834,56 €
+  # Niveau 2 A : 23 849 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 23 849 €
+  # Niveau 3 B : 11,54 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 11,54
+  # Niveau 3 B : 1 750,27 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 750,27 €
+  # Niveau 3 B : 1 837,75 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 837,75 €
+  # Niveau 3 B : 23 891 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 23 891 €
+  # Niveau 3 A : 11,53 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 11,53
+  # Niveau 3 A : 1 748,76 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 748,76 €
+  # Niveau 3 A : 1 836,15 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 836,15 €
+  # Niveau 3 A : 23 870 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 23 870 €
+  # Niveau 4 B : 12,18 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 12,18
+  # Niveau 4 B : 1 847,34 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 847,34 €
+  # Niveau 4 B : 1 939,67 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 939,67 €
+  # Niveau 4 B : 25 216 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 25 216 €
+  # Niveau 4 A : 11,55 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 11,55
+  # Niveau 4 A : 1 751,79 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 751,79 €
+  # Niveau 4 A : 1 839,34 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 839,34 €
+  # Niveau 4 A : 23 911 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 23 911 €
+  # Niveau 5 : 12,851 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 5
+  conséquence égal à 12,851
+  # Niveau 5 : 1 949,11 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 5
+  conséquence égal à 1 949,11 €
+  # Niveau 5 : 2 046,52 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 5
+  conséquence égal à 2 046,52 €
+  # Niveau 5 : 26 605 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 5
+  conséquence égal à 26 605 €
+  # Niveau 6 : 13,591 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 6
+  conséquence égal à 13,591
+  # Niveau 6 : 2 061,35 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 6
+  conséquence égal à 2 061,35 €
+  # Niveau 6 : 2 164,37 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 6
+  conséquence égal à 2 164,37 €
+  # Niveau 6 : 28 137 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 6
+  conséquence égal à 28 137 €
+  # Niveau 7 : 17,652 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 7
+  conséquence égal à 17,652
+  # Niveau 7 : 2 677,28 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 7
+  conséquence égal à 2 677,28 €
+  # Niveau 7 : 2 811,08 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 7
+  conséquence égal à 2 811,08 €
+  # Niveau 7 : 36 544 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 7
+  conséquence égal à 36 544 €
+  # Niveau 8 : 23,725 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 8
+  conséquence égal à 23,725
+  # Niveau 8 : 3 598,37 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 8
+  conséquence égal à 3 598,37 €
+  # Niveau 8 : 3 778,21 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 8
+  conséquence égal à 3 778,21 €
+  # Niveau 8 : 49 117 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau = 8
+  conséquence égal à 49 117 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2023_09_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Version du 2024-01-01 au 2024-08-01 | KALIARTI000049067577
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049067571
+
+Afin de recréer un écart entre les salaires minima des premiers niveaux, les
+montants des salaires minima conventionnels hiérarchiques des niveaux 2 B, 3
+A, 3 B et 4 A figurant dans le tableau issu de l'article 2 de l'avenant n° 88
+du 7 avril 2023 sont ainsi modifiés :
+
+– niveau 2 B : 11,60/ heure, soit 1 847,3 € mensuels TTP et 24 015 € annuels ;
+
+– niveau 3 A : 11,61/ heure, soit 1848,9 € mensuels TTP et 24 035 € annuels ;
+
+– niveau 3 B : 11,70/ heure, soit 1 863,23 € mensuels TTP et 24 222 € annuels
+;
+
+– niveau 4 A : 11,71/ heure, soit 1 864,82 € mensuels TTP et 24 242 € annuels.
+
+Les salaires minima conventionnels hiérarchiques des salariés en décompte
+horaire sont en conséquence les suivants :
+
+Niveau Taux horaire Salaire mensuel (151,67 heures) Salaire mensuel minimum
+garanti [1] Salaire annuel minimum garanti 12 mois [1] [2] [3]
+
+Niveau 1 (1 B – après 6 mois) 11,52 € 1 747,24 € 1 834,56 € 23 849 €
+
+(1 A – 6 premiers mois) 11,52 € 1 747,24 € 1 834,56 € 23 849 €
+
+Niveau 2 (2 B – après 6 mois) 11,60 € 1 759,37 € 1 847,30 € 24 015 €
+
+(2 A – 6 premiers mois) 11,52 € 1 747,24 € 1 834,56 € 23 849 €
+
+Niveau 3 (3 B – après 12 mois) 11,70 € 1 774,54 € 1 863,23 € 24 222 €
+
+(3 A – 12 premiers mois) 11,61 € 1 760,89 € 1 848,90 € 24 035 €
+
+Niveau 4 (4 B – après 24 mois) 12,18 € 1 847,34 € 1 939,67 € 25 216 €
+
+(4 A – 24 premiers mois) 11,71 € 1 776,06 € 1 864,82 € 24 242 €
+
+Niveau 5 12,851 € 1 949,11 € 2 046,52 € 26 605 €
+
+Niveau 6 13,591 € 2 061,35 € 2 164,37 € 28 137 €
+
+Niveau 7 17,652 € 2 677,28 € 2 811,08 € 36 544 €
+
+Niveau 8 23,725 € 3 598,37 € 3 778,21 € 49 117 €
+
+Niveau 9 Hors grille
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3-6 de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 11,52 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 11,52
+  # Niveau 1 B : 1 747,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 747,24 €
+  # Niveau 1 B : 1 834,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 834,56 €
+  # Niveau 1 B : 23 849 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 23 849 €
+  # Niveau 1 A : 11,52 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 11,52
+  # Niveau 1 A : 1 747,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 747,24 €
+  # Niveau 1 A : 1 834,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 834,56 €
+  # Niveau 1 A : 23 849 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 23 849 €
+  # Niveau 2 B : 11,60 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 11,60
+  # Niveau 2 B : 1 759,37 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 759,37 €
+  # Niveau 2 B : 1 847,30 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 847,30 €
+  # Niveau 2 B : 24 015 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 24 015 €
+  # Niveau 2 A : 11,52 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 11,52
+  # Niveau 2 A : 1 747,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 747,24 €
+  # Niveau 2 A : 1 834,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 834,56 €
+  # Niveau 2 A : 23 849 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 23 849 €
+  # Niveau 3 B : 11,70 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 11,70
+  # Niveau 3 B : 1 774,54 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 774,54 €
+  # Niveau 3 B : 1 863,23 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 863,23 €
+  # Niveau 3 B : 24 222 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 24 222 €
+  # Niveau 3 A : 11,61 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 11,61
+  # Niveau 3 A : 1 760,89 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 760,89 €
+  # Niveau 3 A : 1 848,90 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 848,90 €
+  # Niveau 3 A : 24 035 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 24 035 €
+  # Niveau 4 B : 12,18 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 12,18
+  # Niveau 4 B : 1 847,34 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 847,34 €
+  # Niveau 4 B : 1 939,67 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 939,67 €
+  # Niveau 4 B : 25 216 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 25 216 €
+  # Niveau 4 A : 11,71 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 11,71
+  # Niveau 4 A : 1 776,06 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 776,06 €
+  # Niveau 4 A : 1 864,82 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 864,82 €
+  # Niveau 4 A : 24 242 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 24 242 €
+  # Niveau 5 : 12,851 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 5
+  conséquence égal à 12,851
+  # Niveau 5 : 1 949,11 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 5
+  conséquence égal à 1 949,11 €
+  # Niveau 5 : 2 046,52 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 5
+  conséquence égal à 2 046,52 €
+  # Niveau 5 : 26 605 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 5
+  conséquence égal à 26 605 €
+  # Niveau 6 : 13,591 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 6
+  conséquence égal à 13,591
+  # Niveau 6 : 2 061,35 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 6
+  conséquence égal à 2 061,35 €
+  # Niveau 6 : 2 164,37 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 6
+  conséquence égal à 2 164,37 €
+  # Niveau 6 : 28 137 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 6
+  conséquence égal à 28 137 €
+  # Niveau 7 : 17,652 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 7
+  conséquence égal à 17,652
+  # Niveau 7 : 2 677,28 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 7
+  conséquence égal à 2 677,28 €
+  # Niveau 7 : 2 811,08 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 7
+  conséquence égal à 2 811,08 €
+  # Niveau 7 : 36 544 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 7
+  conséquence égal à 36 544 €
+  # Niveau 8 : 23,725 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 8
+  conséquence égal à 23,725
+  # Niveau 8 : 3 598,37 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 8
+  conséquence égal à 3 598,37 €
+  # Niveau 8 : 3 778,21 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 8
+  conséquence égal à 3 778,21 €
+  # Niveau 8 : 49 117 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau = 8
+  conséquence égal à 49 117 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2024_01_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Version du 2024-08-01 au 2025-08-01 | KALIARTI000049870258
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049870250
+
+Le salaire minimum conventionnel hiérarchique, obéissant aux règles de calcul
+fixées par la convention collective nationale et notamment ses articles 3.6 et
+5.2.1, est ainsi fixé :
+
+Niveau Taux horaire Salaire mensuel (151 h 67) Salaire mensuel minimum garanti
+[1] Salaire annuel minimum garanti 12 mois [1] [2] [3]
+
+Niveau 1 (1 B – après période d'accueil) 11,67 € 1 769,99 € 1 858,45 € 24 160
+€
+
+(1 A – période d'accueil) 11,66 € 1 768,47 € 1 856,86 € 24 139 €
+
+Niveau 2 (2 B – après période d'accueil) 11,77 € 1 785,16 € 1 874,37 € 24 367
+€
+
+(2 A – période d'accueil) 11,69 € 1 773,02 € 1 861,63 € 24 201 €
+
+Niveau 3 (3 B – après période d'accueil) 11,91 € 1 806,39 € 1 896,67 € 24 657
+€
+
+(3 A – période d'accueil) 11,78 € 1 786,67 € 1 875,97 € 24 388 €
+
+Niveau 4 (4 B – après période d'accueil) 12,60 € 1 911,04 € 2 006,55 € 26 085
+€
+
+(4 A – période d'accueil) 11,98 € 1 817,01 € 1 907,82 € 24 802 €
+
+Niveau 5 13,301 € 2 017,36 € 2 118,18 € 27 536 €
+
+Niveau 6 14,060 € 2 132,48 € 2 239,06 € 29 108 €
+
+Niveau 7 18,252 € 2 768,28 € 2 906,63 € 37 786 €
+
+Niveau 8 24,531 € 3 720,62 € 3 906,56 € 50 785 €
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3.6 de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 11,67 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 11,67
+  # Niveau 1 B : 1 769,99 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 769,99 €
+  # Niveau 1 B : 1 858,45 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 858,45 €
+  # Niveau 1 B : 24 160 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 24 160 €
+  # Niveau 1 A : 11,66 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 11,66
+  # Niveau 1 A : 1 768,47 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 768,47 €
+  # Niveau 1 A : 1 856,86 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 856,86 €
+  # Niveau 1 A : 24 139 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 24 139 €
+  # Niveau 2 B : 11,77 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 11,77
+  # Niveau 2 B : 1 785,16 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 785,16 €
+  # Niveau 2 B : 1 874,37 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 874,37 €
+  # Niveau 2 B : 24 367 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 24 367 €
+  # Niveau 2 A : 11,69 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 11,69
+  # Niveau 2 A : 1 773,02 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 773,02 €
+  # Niveau 2 A : 1 861,63 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 861,63 €
+  # Niveau 2 A : 24 201 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 24 201 €
+  # Niveau 3 B : 11,91 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 11,91
+  # Niveau 3 B : 1 806,39 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 806,39 €
+  # Niveau 3 B : 1 896,67 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 896,67 €
+  # Niveau 3 B : 24 657 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 24 657 €
+  # Niveau 3 A : 11,78 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 11,78
+  # Niveau 3 A : 1 786,67 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 786,67 €
+  # Niveau 3 A : 1 875,97 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 875,97 €
+  # Niveau 3 A : 24 388 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 24 388 €
+  # Niveau 4 B : 12,60 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 12,60
+  # Niveau 4 B : 1 911,04 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 911,04 €
+  # Niveau 4 B : 2 006,55 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 2 006,55 €
+  # Niveau 4 B : 26 085 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 26 085 €
+  # Niveau 4 A : 11,98 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 11,98
+  # Niveau 4 A : 1 817,01 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 817,01 €
+  # Niveau 4 A : 1 907,82 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 907,82 €
+  # Niveau 4 A : 24 802 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 24 802 €
+  # Niveau 5 : 13,301 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 5
+  conséquence égal à 13,301
+  # Niveau 5 : 2 017,36 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 5
+  conséquence égal à 2 017,36 €
+  # Niveau 5 : 2 118,18 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 5
+  conséquence égal à 2 118,18 €
+  # Niveau 5 : 27 536 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 5
+  conséquence égal à 27 536 €
+  # Niveau 6 : 14,060 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 6
+  conséquence égal à 14,060
+  # Niveau 6 : 2 132,48 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 6
+  conséquence égal à 2 132,48 €
+  # Niveau 6 : 2 239,06 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 6
+  conséquence égal à 2 239,06 €
+  # Niveau 6 : 29 108 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 6
+  conséquence égal à 29 108 €
+  # Niveau 7 : 18,252 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 7
+  conséquence égal à 18,252
+  # Niveau 7 : 2 768,28 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 7
+  conséquence égal à 2 768,28 €
+  # Niveau 7 : 2 906,63 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 7
+  conséquence égal à 2 906,63 €
+  # Niveau 7 : 37 786 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 7
+  conséquence égal à 37 786 €
+  # Niveau 8 : 24,531 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 8
+  conséquence égal à 24,531
+  # Niveau 8 : 3 720,62 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 8
+  conséquence égal à 3 720,62 €
+  # Niveau 8 : 3 906,56 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 8
+  conséquence égal à 3 906,56 €
+  # Niveau 8 : 50 785 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau = 8
+  conséquence égal à 50 785 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2024_08_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Version du 2025-08-01 au 2026-08-01 | KALIARTI000051947563
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051947555
+
+Le salaire minimum conventionnel hiérarchique, obéissant aux règles de calcul
+fixées par la CCN et notamment ses articles 3.6 et 5.2.1, est ainsi fixé :
+
+Niveau Taux horaire Salaire mensuel (151,67 heures) Salaire mensuel minimum
+garanti [1] Salaire annuel minimum garanti 12 mois [1] [2] [3]
+
+Niveau 1 (1 B – après 4 mois) 11,90 € 1 804,87 € 1 895,08 € 24 636 €
+
+(1 A – période d'accueil) 11,89 € 1 803,36 € 1 893,48 € 24 615 €
+
+Niveau 2 (2 B – après 6 mois, ou 3 mois si promotion interne depuis 1B) 12,00
+€ 1 820,04 € 1 911,00 € 24 843 €
+
+(2 A – période d'accueil) 11,91 € 1 806,39 € 1 896,67 € 24 657 €
+
+Niveau 3 (3 B – après 12 mois, ou 6 mois si promotion interne depuis 2 B)
+12,12 € 1 838,24 € 1 930,11 € 25 091 €
+
+(3 A – période d'accueil) 12,01 € 1 821,56 € 1 912,59 € 24 864 €
+
+Niveau 4 (4 B – après 18 mois, ou 12 mois si promotion depuis 3 B) 12,76 € 1
+935,31 € 2 032,03 € 26 416 €
+
+(4 A – période d'accueil) 12,14 € 1 841,27 € 1 933,30 € 25 133 €
+
+Niveau 5 13,461 € 2 041,63 € 2 143,66 € 27 868 €
+
+Niveau 6 14,229 € 2 158,11 € 2 265,97 € 29 458 €
+
+Niveau 7 18,471 € 2 801,50 € 2 941,51 € 38 240 €
+
+Niveau 8 24,825 € 3 765,21 € 3 953,38 € 51 394 €
+
+Niveau 9 Hors grille
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3.6 de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 11,90 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 11,90
+  # Niveau 1 B : 1 804,87 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 804,87 €
+  # Niveau 1 B : 1 895,08 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 895,08 €
+  # Niveau 1 B : 24 636 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 24 636 €
+  # Niveau 1 A : 11,89 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 11,89
+  # Niveau 1 A : 1 803,36 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 803,36 €
+  # Niveau 1 A : 1 893,48 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 893,48 €
+  # Niveau 1 A : 24 615 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 24 615 €
+  # Niveau 2 B : 12,00 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 12,00
+  # Niveau 2 B : 1 820,04 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 820,04 €
+  # Niveau 2 B : 1 911,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 911,00 €
+  # Niveau 2 B : 24 843 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 24 843 €
+  # Niveau 2 A : 11,91 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 11,91
+  # Niveau 2 A : 1 806,39 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 806,39 €
+  # Niveau 2 A : 1 896,67 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 896,67 €
+  # Niveau 2 A : 24 657 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 24 657 €
+  # Niveau 3 B : 12,12 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 12,12
+  # Niveau 3 B : 1 838,24 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 838,24 €
+  # Niveau 3 B : 1 930,11 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 930,11 €
+  # Niveau 3 B : 25 091 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 25 091 €
+  # Niveau 3 A : 12,01 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 12,01
+  # Niveau 3 A : 1 821,56 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 821,56 €
+  # Niveau 3 A : 1 912,59 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 912,59 €
+  # Niveau 3 A : 24 864 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 24 864 €
+  # Niveau 4 B : 12,76 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 12,76
+  # Niveau 4 B : 1 935,31 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 935,31 €
+  # Niveau 4 B : 2 032,03 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 2 032,03 €
+  # Niveau 4 B : 26 416 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 26 416 €
+  # Niveau 4 A : 12,14 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 12,14
+  # Niveau 4 A : 1 841,27 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 841,27 €
+  # Niveau 4 A : 1 933,30 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 933,30 €
+  # Niveau 4 A : 25 133 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 25 133 €
+  # Niveau 5 : 13,461 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 5
+  conséquence égal à 13,461
+  # Niveau 5 : 2 041,63 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 5
+  conséquence égal à 2 041,63 €
+  # Niveau 5 : 2 143,66 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 5
+  conséquence égal à 2 143,66 €
+  # Niveau 5 : 27 868 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 5
+  conséquence égal à 27 868 €
+  # Niveau 6 : 14,229 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 6
+  conséquence égal à 14,229
+  # Niveau 6 : 2 158,11 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 6
+  conséquence égal à 2 158,11 €
+  # Niveau 6 : 2 265,97 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 6
+  conséquence égal à 2 265,97 €
+  # Niveau 6 : 29 458 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 6
+  conséquence égal à 29 458 €
+  # Niveau 7 : 18,471 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 7
+  conséquence égal à 18,471
+  # Niveau 7 : 2 801,50 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 7
+  conséquence égal à 2 801,50 €
+  # Niveau 7 : 2 941,51 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 7
+  conséquence égal à 2 941,51 €
+  # Niveau 7 : 38 240 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 7
+  conséquence égal à 38 240 €
+  # Niveau 8 : 24,825 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 8
+  conséquence égal à 24,825
+  # Niveau 8 : 3 765,21 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 8
+  conséquence égal à 3 765,21 €
+  # Niveau 8 : 3 953,38 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 8
+  conséquence égal à 3 953,38 €
+  # Niveau 8 : 51 394 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau = 8
+  conséquence égal à 51 394 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2025_08_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Version à compter du 2026-08-01 | KALIARTI000054434587
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054434579
+
+Le salaire minimum conventionnel hiérarchique, obéissant aux règles de calcul
+fixées par la CCN et notamment ses articles 3.6 et 5.2.1, est ainsi fixé :
+
+Niveau Taux horaire Salaire mensuel (151, 67 heures) Salaire mensuel minimum
+garanti [1] Salaire annuel minimum garanti 12 mois [1] [2] [3]
+
+Niveau 1 (1 B – après 4 mois) 12,03 € 1 824,59 € 1 915,78 € 24 905 €
+
+(1 A – période d'accueil) 12,02 € 1 823,07 € 1 914,19 € 24 884 €
+
+Niveau 2 (2 B – après 6 mois, ou 3 mois si promotion interne depuis 1B) 12,13
+€ 1 839,76 € 1 931,70 € 25 112 €
+
+(2 A – période d'accueil) 12,04 € 1 826,11 € 1 917,37 € 24 926 €
+
+Niveau 3 (3 B – après 12 mois, ou 6 mois si promotion interne depuis 2B) 12,25
+€ 1 857,96 € 1 950,81 € 25 361 €
+
+(3 A – période d'accueil) 12,14 € 1 841,27 € 1 933,30 € 25 133 €
+
+Niveau 4 (4 B – après 18 mois, ou 12 mois si promotion depuis 3B) 12,90 € 1
+956,54 € 2 054,33 € 26 706 €
+
+(4 A – période d'accueil) 12,27 € 1 860,99 € 1 954,00 € 25 402 €
+
+Niveau 5 13,608 € 2 063,88 € 2 167,03 € 28 171 €
+
+Niveau 6 14,384 € 2 181,64 € 2 290,67 € 29 779 €
+
+Niveau 7 18,672 € 2 832,03 € 2 973,57 € 38 656 €
+
+Niveau 8 25,096 € 3 806,25 € 3 996,47 € 51 954 €
+
+Niveau 9 Hors grille
+
+[1] Seuls montants à comparer au salaire réel brut ; pour 35 heures
+effectives. [2] Pour les 12 mois suivant l'entrée en vigueur de l'accord. [3]
+Montant applicable pour un salarié bénéficiant des dispositions de l'article
+3.6. de la CCN ; se reporter aux règles de calcul de cet article.
+
+```catala
+champ d'application SalaireMinimal:
+  # Niveau 1 B : 12,03 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 12,03
+  # Niveau 1 B : 1 824,59 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 824,59 €
+  # Niveau 1 B : 1 915,78 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 1 915,78 €
+  # Niveau 1 B : 24 905 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et non période_d_accueil
+  conséquence égal à 24 905 €
+  # Niveau 1 A : 12,02 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 12,02
+  # Niveau 1 A : 1 823,07 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 823,07 €
+  # Niveau 1 A : 1 914,19 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 1 914,19 €
+  # Niveau 1 A : 24 884 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 1 et période_d_accueil
+  conséquence égal à 24 884 €
+  # Niveau 2 B : 12,13 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 12,13
+  # Niveau 2 B : 1 839,76 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 839,76 €
+  # Niveau 2 B : 1 931,70 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 1 931,70 €
+  # Niveau 2 B : 25 112 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et non période_d_accueil
+  conséquence égal à 25 112 €
+  # Niveau 2 A : 12,04 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 12,04
+  # Niveau 2 A : 1 826,11 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 826,11 €
+  # Niveau 2 A : 1 917,37 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 1 917,37 €
+  # Niveau 2 A : 24 926 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 2 et période_d_accueil
+  conséquence égal à 24 926 €
+  # Niveau 3 B : 12,25 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 12,25
+  # Niveau 3 B : 1 857,96 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 857,96 €
+  # Niveau 3 B : 1 950,81 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 1 950,81 €
+  # Niveau 3 B : 25 361 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et non période_d_accueil
+  conséquence égal à 25 361 €
+  # Niveau 3 A : 12,14 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 12,14
+  # Niveau 3 A : 1 841,27 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 841,27 €
+  # Niveau 3 A : 1 933,30 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 1 933,30 €
+  # Niveau 3 A : 25 133 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 3 et période_d_accueil
+  conséquence égal à 25 133 €
+  # Niveau 4 B : 12,90 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 12,90
+  # Niveau 4 B : 1 956,54 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 1 956,54 €
+  # Niveau 4 B : 2 054,33 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 2 054,33 €
+  # Niveau 4 B : 26 706 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et non période_d_accueil
+  conséquence égal à 26 706 €
+  # Niveau 4 A : 12,27 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 12,27
+  # Niveau 4 A : 1 860,99 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 860,99 €
+  # Niveau 4 A : 1 954,00 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 1 954,00 €
+  # Niveau 4 A : 25 402 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 4 et période_d_accueil
+  conséquence égal à 25 402 €
+  # Niveau 5 : 13,608 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 5
+  conséquence égal à 13,608
+  # Niveau 5 : 2 063,88 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 5
+  conséquence égal à 2 063,88 €
+  # Niveau 5 : 2 167,03 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 5
+  conséquence égal à 2 167,03 €
+  # Niveau 5 : 28 171 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 5
+  conséquence égal à 28 171 €
+  # Niveau 6 : 14,384 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 6
+  conséquence égal à 14,384
+  # Niveau 6 : 2 181,64 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 6
+  conséquence égal à 2 181,64 €
+  # Niveau 6 : 2 290,67 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 6
+  conséquence égal à 2 290,67 €
+  # Niveau 6 : 29 779 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 6
+  conséquence égal à 29 779 €
+  # Niveau 7 : 18,672 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 7
+  conséquence égal à 18,672
+  # Niveau 7 : 2 832,03 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 7
+  conséquence égal à 2 832,03 €
+  # Niveau 7 : 2 973,57 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 7
+  conséquence égal à 2 973,57 €
+  # Niveau 7 : 38 656 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 7
+  conséquence égal à 38 656 €
+  # Niveau 8 : 25,096 €.
+  exception aucun_taux_horaire
+  définition taux_horaire sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 8
+  conséquence égal à 25,096
+  # Niveau 8 : 3 806,25 €.
+  exception aucun_salaire_mensuel
+  définition salaire_mensuel sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 8
+  conséquence égal à 3 806,25 €
+  # Niveau 8 : 3 996,47 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 8
+  conséquence égal à 3 996,47 €
+  # Niveau 8 : 51 954 €.
+  exception aucun_salaire_annuel_garanti
+  définition salaire_annuel_garanti sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau = 8
+  conséquence égal à 51 954 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc2216salaires_2026_08_01 et niveau >= 1 et niveau <= 8
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-08-31|
+    -- niveau: 1
+    -- période_d_accueil: faux
+    -- rémunération: 0 € }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-09-01|
+    -- niveau: 1
+    -- période_d_accueil: vrai
+    -- rémunération: 1 684,86 € }
+  assertion r.applicable
+  assertion r.taux_horaire = 10,58
+  assertion r.salaire_mensuel = 1 604,67 €
+  assertion r.salaire_minimal = 1 684,87 €
+  assertion r.salaire_annuel_garanti = 21 903 €
+  assertion non r.conforme
+  assertion r.insuffisance = 0,01 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeilleAvenant86:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestVeilleAvenant86:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-11-30|
+    -- niveau: 5
+    -- période_d_accueil: faux
+    -- rémunération: 0 € }
+  assertion r.taux_horaire = 12,112
+  assertion r.salaire_minimal = 1 928,84 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvenant86:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvenant86:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-12-01|
+    -- niveau: 1
+    -- période_d_accueil: faux
+    -- rémunération: 0 € }
+  assertion r.taux_horaire = 10,88
+  assertion r.salaire_minimal = 1 732,64 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeilleAvenant99:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestVeilleAvenant99:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-07-31|
+    -- niveau: 8
+    -- période_d_accueil: faux
+    -- rémunération: 0 € }
+  assertion r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvenant99:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvenant99:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-08-01|
+    -- niveau: 8
+    -- période_d_accueil: vrai
+    -- rémunération: 3 996,47 € }
+  assertion r.taux_horaire = 25,096
+  assertion r.salaire_mensuel = 3 806,25 €
+  assertion r.salaire_minimal = 3 996,47 €
+  assertion r.salaire_annuel_garanti = 51 954 €
+  assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAccueilNiveau4:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAccueilNiveau4:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-08-01|
+    -- niveau: 4
+    -- période_d_accueil: vrai
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 1 954,00 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestHorsGrille:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestHorsGrille:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-08-01|
+    -- niveau: 9
+    -- période_d_accueil: faux
+    -- rémunération: 0 € }
+  assertion r.hors_grille
+  assertion non r.classification_connue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- niveau: 3
+    -- période_d_accueil: faux
+    -- rémunération: 21 474 836,48 € }
+  assertion r.conforme
+  assertion r.salaire_minimal = 1 950,81 €
+```

@@ -1,0 +1,220 @@
+> Module Idcc1486_ccn_4_2
+
+## Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.2
+
+_Annexes ; Annexe 1 : convention collective nationale ; Titre 4 Rupture du contrat de travail_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000044253019
+
+**What this article computes.** DuréeDuPréavis donne la durée du préavis de
+licenciement ou de démission : ETAM, 1 mois avant 2 ans d'ancienneté, 2 mois
+au-delà ou aux coefficients 400, 450 et 500 ; ingénieurs et cadres, 3 mois ;
+pas de préavis pour faute grave ou lourde ou impossibilité de reclassement
+après une inaptitude d'origine non professionnelle. Lecture : le texte dit
+« moins de 2 ans » et « plus de 2 ans » ; à 2 ans exactement, 2 mois, comme
+l'article 15 de la convention de 1987 (« Après 2 ans ») et le code du
+travail (article L. 1234-1, « au moins deux ans »). Une durée différente
+convenue entre les parties n'est pas calculée ici. Avant le 1er mai 2023,
+l'article 15 de la convention de 1987.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486ccn_2023_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Catégorie:
+  -- Etam
+  -- IngénieurOuCadre
+
+déclaration champ d'application DuréeDuPréavis:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  # Coefficient hiérarchique conventionnel du salarié (ETAM).
+  entrée coefficient contenu entier
+  # Ancienneté acquise, en mois complets.
+  entrée ancienneté_mois contenu entier
+  # Cas sans préavis : faute grave ou lourde, et à compter du 1er mai 2023
+  # impossibilité de reclassement après une inaptitude d'origine non
+  # professionnelle.
+  entrée sans_préavis contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat préavis_dû contenu booléen
+  # Durée du préavis, en mois.
+  résultat durée_mois contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-05-01|
+  conséquence égal à Idcc1486ccn_2023_05_01
+```
+
+### Règles communes
+
+```catala
+champ d'application DuréeDuPréavis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition préavis_dû égal à applicable et non sans_préavis
+  étiquette aucune
+  définition durée_mois égal à 0
+```
+
+### Version à compter du 2023-05-01 | KALIARTI000047513833
+
+La durée du préavis varie selon l'ancienneté et la catégorie professionnelle
+du salarié.
+
+Il n'y a pas de préavis notamment en cas de faute grave, faute lourde ou en
+raison d'une impossibilité de reclassement suite à une déclaration
+d'inaptitude d'origine non professionnelle.
+
+Les durées suivantes s'appliquent en cas de licenciement ou de démission :
+
+– pour les ETAM :
+
+–– de moins de 2 ans d'ancienneté : 1 mois ;
+
+–– de plus de 2 ans d'ancienneté : 2 mois ;
+
+–– classés aux coefficients hiérarchiques conventionnels 400, 450 et 500,
+quelle que soit leur ancienneté acquise : 2 mois ;
+
+– pour les ingénieurs et cadres : 3 mois.
+
+Une durée de préavis supérieure ou inférieure peut être définie par accord
+entre les parties.
+
+```catala
+champ d'application DuréeDuPréavis:
+  # ETAM : 1 mois.
+  étiquette etam
+  exception aucune
+  définition durée_mois sous condition
+    texte sous forme Idcc1486ccn_2023_05_01 et préavis_dû et catégorie sous forme Etam
+  conséquence égal à 1
+  # Plus de 2 ans d'ancienneté, ou coefficients 400, 450 et 500 : 2 mois.
+  exception etam
+  définition durée_mois sous condition
+    texte sous forme Idcc1486ccn_2023_05_01 et préavis_dû et catégorie sous forme Etam et
+    (ancienneté_mois >= 24 ou coefficient = 400 ou coefficient = 450 ou
+     coefficient = 500)
+  conséquence égal à 2
+  # Ingénieurs et cadres : 3 mois.
+  exception aucune
+  définition durée_mois sous condition
+    texte sous forme Idcc1486ccn_2023_05_01 et préavis_dû et
+    catégorie sous forme IngénieurOuCadre
+  conséquence égal à 3
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu DuréeDuPréavis
+
+champ d'application TestAvant:
+  définition r égal à résultat de DuréeDuPréavis avec {
+    -- date_appréciation: |2023-04-30|
+    -- catégorie: Etam
+    -- coefficient: 240
+    -- ancienneté_mois: 30
+    -- sans_préavis: faux }
+  assertion non r.applicable
+  assertion r.durée_mois = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEtamMoinsDeDeuxAns:
+  résultat r contenu DuréeDuPréavis
+
+champ d'application TestEtamMoinsDeDeuxAns:
+  définition r égal à résultat de DuréeDuPréavis avec {
+    -- date_appréciation: |2023-05-01|
+    -- catégorie: Etam
+    -- coefficient: 240
+    -- ancienneté_mois: 23
+    -- sans_préavis: faux }
+  assertion r.applicable
+  assertion r.préavis_dû
+  assertion r.durée_mois = 1
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEtamDeuxAns:
+  résultat r contenu DuréeDuPréavis
+
+champ d'application TestEtamDeuxAns:
+  définition r égal à résultat de DuréeDuPréavis avec {
+    -- date_appréciation: |2023-05-01|
+    -- catégorie: Etam
+    -- coefficient: 240
+    -- ancienneté_mois: 24
+    -- sans_préavis: faux }
+  assertion r.durée_mois = 2
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEtamCoefficient400:
+  résultat r contenu DuréeDuPréavis
+
+champ d'application TestEtamCoefficient400:
+  définition r égal à résultat de DuréeDuPréavis avec {
+    -- date_appréciation: |2023-05-01|
+    -- catégorie: Etam
+    -- coefficient: 400
+    -- ancienneté_mois: 3
+    -- sans_préavis: faux }
+  assertion r.durée_mois = 2
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadre:
+  résultat r contenu DuréeDuPréavis
+
+champ d'application TestCadre:
+  définition r égal à résultat de DuréeDuPréavis avec {
+    -- date_appréciation: |2023-05-01|
+    -- catégorie: IngénieurOuCadre
+    -- coefficient: 95
+    -- ancienneté_mois: 1
+    -- sans_préavis: faux }
+  assertion r.durée_mois = 3
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFauteGrave:
+  résultat r contenu DuréeDuPréavis
+
+champ d'application TestFauteGrave:
+  définition r égal à résultat de DuréeDuPréavis avec {
+    -- date_appréciation: |2023-05-01|
+    -- catégorie: IngénieurOuCadre
+    -- coefficient: 95
+    -- ancienneté_mois: 60
+    -- sans_préavis: vrai }
+  assertion r.applicable
+  assertion non r.préavis_dû
+  assertion r.durée_mois = 0
+```

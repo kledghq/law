@@ -1,0 +1,377 @@
+> Module Idcc1486_ccn_4_5
+
+> Usage de Travail_r1234_2
+
+## Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5
+
+_Annexes ; Annexe 1 : convention collective nationale ; Titre 4 Rupture du contrat de travail_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000044253019
+
+**What this article computes.** IndemnitéDeLicenciement donne l'indemnité de
+licenciement due à un salarié licencié justifiant de 8 mois d'ancienneté
+ininterrompue, hors faute grave ou lourde : la plus élevée de l'indemnité
+conventionnelle et de l'indemnité légale (code du travail, article R. 1234-2,
+sur le salaire de référence de l'article R. 1234-4). Indemnité
+conventionnelle, en mois de rémunération (le douzième de la rémunération des
+12 derniers mois) : ETAM, 1/4 de mois par année de présence jusqu'à 10 ans
+et 1/3 au-delà ; IC, 1/4 de mois par année de présence pour une ancienneté
+inférieure à 2 ans, 1/3 pour chaque année de présence à partir de 2 ans ; les
+années incomplètes au prorata des mois de présence. Lectures : pour les
+ETAM, les tranches se cumulent comme celles de l'article R. 1234-2 (1/4 pour
+les dix premières années, 1/3 pour les suivantes) ; pour les IC, à partir de
+2 ans, 1/3 pour chaque année, les premières comprises. Avant le 1er mai 2023,
+les articles 18 et 19 de la convention de 1987.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486ccn_2023_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Catégorie:
+  -- Etam
+  -- IngénieurOuCadre
+
+déclaration champ d'application IndemnitéDeLicenciement:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  # Ancienneté ininterrompue, en mois complets.
+  entrée ancienneté_mois contenu entier
+  # Années de présence : années pleines, et mois complets au-delà (0 à 11).
+  entrée années_pleines contenu entier
+  entrée mois_complets contenu entier
+  # Rémunération des 12 derniers mois précédant la notification, primes
+  # contractuelles comprises, hors majorations pour heures supplémentaires
+  # et majorations ou indemnités de déplacement ou de détachement.
+  entrée rémunération_douze_mois contenu argent
+  # Salaire de référence de l'indemnité légale (article R. 1234-4).
+  entrée salaire_de_référence_légal contenu argent
+  entrée faute_grave_ou_lourde contenu booléen
+  interne texte contenu Texte
+  interne années_de_présence contenu décimal
+  résultat applicable contenu booléen
+  résultat due contenu booléen
+  résultat mois_de_rémunération contenu décimal
+  résultat indemnité_conventionnelle contenu argent
+  résultat indemnité_légale contenu argent
+  résultat indemnité contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-05-01|
+  conséquence égal à Idcc1486ccn_2023_05_01
+```
+
+### Règles communes
+
+```catala
+champ d'application IndemnitéDeLicenciement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition années_de_présence égal à
+    décimal de années_pleines + (décimal de mois_complets) / 12,0
+  étiquette défaut_due
+  définition due égal à faux
+  étiquette aucun
+  définition mois_de_rémunération égal à 0,0
+  définition indemnité_conventionnelle égal à
+    si due alors rémunération_douze_mois * (mois_de_rémunération / 12,0)
+    sinon 0 €
+  # L'indemnité légale (code du travail, article R. 1234-2), calculée
+  # seulement quand l'indemnité est due.
+  définition indemnité_légale égal à
+    si due alors
+      (résultat de Travail_r1234_2.IndemnitéMinimale avec {
+        -- date_appréciation: date_appréciation
+        -- salaire_de_référence: salaire_de_référence_légal
+        -- années_pleines: années_pleines
+        -- mois_complets: mois_complets }).indemnité
+    sinon 0 €
+```
+
+### Version à compter du 2023-05-01 | KALIARTI000047513839
+
+1. Condition d'attribution
+
+Il est attribué à tout salarié licencié justifiant d'au moins 8 mois
+d'ancienneté ininterrompue une indemnité de licenciement. Cette indemnité
+s'ajoute à l'indemnité compensatrice de préavis éventuellement versée.
+
+Cette indemnité n'est pas due en cas de faute grave ou lourde.
+
+2. Montant
+
+L'indemnité de licenciement se calcule en mois de rémunération sur les bases
+suivantes :
+
+– concernant les ETAM :
+
+– – pour une ancienneté jusqu'à 10 ans : 1/4 de mois pour chaque année de
+présence ;
+
+– – après 10 ans d'ancienneté : 1/3 de mois pour chaque année de présence ;
+
+– concernant les ingénieurs et cadres :
+
+– – pour une ancienneté inférieure à 2 ans : 1/4 de mois pour chaque année de
+présence ;
+
+– – pour une ancienneté égale ou supérieure à 2 ans : 1/3 de mois pour chaque
+année de présence.
+
+Le mois de rémunération s'entend comme 1/12 de la rémunération des 12 derniers
+mois précédant la notification de la rupture du contrat de travail. Cette
+rémunération inclut les primes prévues par le contrat de travail. Sont exclues
+les majorations pour heures supplémentaires et les majorations de salaire ou
+les indemnités liées à un déplacement ou à un détachement.
+
+Pour les années incomplètes, l'indemnité de licenciement est calculée
+proportionnellement au nombre de mois de présence.
+
+L'employeur verse l'indemnité dont le montant est le plus élevé, entre celle
+calculée selon les règles prévues ci-dessus et celle calculée selon les règles
+prévues par le code du travail.
+
+```catala
+champ d'application IndemnitéDeLicenciement:
+  # « au moins 8 mois d'ancienneté ininterrompue » ; « n'est pas due en cas
+  # de faute grave ou lourde ».
+  exception défaut_due
+  définition due sous condition texte sous forme Idcc1486ccn_2023_05_01
+  conséquence égal à ancienneté_mois >= 8 et non faute_grave_ou_lourde
+  # ETAM : 1/4 de mois par année jusqu'à 10 ans, 1/3 après 10 ans.
+  exception aucun
+  définition mois_de_rémunération sous condition
+    texte sous forme Idcc1486ccn_2023_05_01 et due et
+    catégorie sous forme Etam
+  conséquence égal à
+    si années_de_présence <= 10,0 alors années_de_présence / 4,0
+    sinon 10,0 / 4,0 + (années_de_présence - 10,0) / 3,0
+  # IC : 1/4 de mois par année sous 2 ans d'ancienneté, 1/3 à partir de 2 ans.
+  exception aucun
+  définition mois_de_rémunération sous condition
+    texte sous forme Idcc1486ccn_2023_05_01 et due et
+    catégorie sous forme IngénieurOuCadre
+  conséquence égal à
+    si années_de_présence < 2,0 alors années_de_présence / 4,0
+    sinon années_de_présence / 3,0
+  # « L'employeur verse l'indemnité dont le montant est le plus élevé ».
+  définition indemnité égal à
+    si indemnité_conventionnelle >= indemnité_légale
+    alors indemnité_conventionnelle
+    sinon indemnité_légale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestAvant:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2023-04-30|
+    -- catégorie: Etam
+    -- ancienneté_mois: 60
+    -- années_pleines: 5
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 €
+    -- salaire_de_référence_légal: 3 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEtamCinqAns:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestEtamCinqAns:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2023-05-01|
+    -- catégorie: Etam
+    -- ancienneté_mois: 60
+    -- années_pleines: 5
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 €
+    -- salaire_de_référence_légal: 3 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.due
+  assertion r.mois_de_rémunération = 1,25
+  assertion r.indemnité_conventionnelle = 3 750 €
+  assertion r.indemnité_légale = 3 750 €
+  assertion r.indemnité = 3 750 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEtamDouzeAns:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestEtamDouzeAns:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: Etam
+    -- ancienneté_mois: 144
+    -- années_pleines: 12
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 €
+    -- salaire_de_référence_légal: 3 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.mois_de_rémunération = 2,5 + 2,0 / 3,0
+  assertion r.indemnité_conventionnelle = 9 500 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreUnAn:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestCadreUnAn:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 12
+    -- années_pleines: 1
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 60 000 €
+    -- salaire_de_référence_légal: 5 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.mois_de_rémunération = 0,25
+  assertion r.indemnité_conventionnelle = 1 250 €
+  assertion r.indemnité = 1 250 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreDeuxAns:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestCadreDeuxAns:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 24
+    -- années_pleines: 2
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 60 000 €
+    -- salaire_de_référence_légal: 5 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.mois_de_rémunération = 2,0 / 3,0
+  assertion r.indemnité_conventionnelle = 3 333,33 €
+  assertion r.indemnité_légale = 2 500 €
+  assertion r.indemnité = 3 333,33 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLegalePlusElevee:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestLegalePlusElevee:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: Etam
+    -- ancienneté_mois: 60
+    -- années_pleines: 5
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 €
+    -- salaire_de_référence_légal: 3 600 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.indemnité_conventionnelle = 3 750 €
+  assertion r.indemnité_légale = 4 500 €
+  assertion r.indemnité = 4 500 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeptMois:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestSeptMois:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 7
+    -- années_pleines: 0
+    -- mois_complets: 7
+    -- rémunération_douze_mois: 60 000 €
+    -- salaire_de_référence_légal: 5 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion non r.due
+  assertion r.indemnité = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestHuitMois:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestHuitMois:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 8
+    -- années_pleines: 0
+    -- mois_complets: 8
+    -- rémunération_douze_mois: 60 000 €
+    -- salaire_de_référence_légal: 5 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.due
+  assertion r.mois_de_rémunération = 1,0 / 6,0
+  assertion r.indemnité_conventionnelle = 833,33 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFauteGrave:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestFauteGrave:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: Etam
+    -- ancienneté_mois: 60
+    -- années_pleines: 5
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 €
+    -- salaire_de_référence_légal: 3 000 €
+    -- faute_grave_ou_lourde: vrai }
+  assertion non r.due
+  assertion r.indemnité = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu IndemnitéDeLicenciement
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de IndemnitéDeLicenciement avec {
+    -- date_appréciation: |2026-12-19|
+    -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 36
+    -- années_pleines: 3
+    -- mois_complets: 0
+    -- rémunération_douze_mois: 300 000 000 €
+    -- salaire_de_référence_légal: 25 000 000 €
+    -- faute_grave_ou_lourde: faux }
+  assertion r.indemnité_conventionnelle = 25 000 000 €
+  assertion r.indemnité_légale = 18 750 000 €
+  assertion r.indemnité = 25 000 000 €
+```

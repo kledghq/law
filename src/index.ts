@@ -202,6 +202,12 @@
  *   and § 200 (doctrine); CSS L130-1, I. mobilityPaymentMaxRate
  *   (paie-cotisations.ts): CGCT L2333-67 (local rates are deliberations,
  *   not held).
+ * - collectiveAgreements, agreementMinimumWage, agreementNoticePeriod,
+ *   agreementDismissalIndemnity, agreementWorkingTimePayFloor
+ *   (conventions-collectives.ts): IDCC 1486 (Syntec: salary grids, CCN arts.
+ *   15, 18, 19 of 1987 and 4.2, 4.5 of 2021, accord du 22 juin 1999 arts. 3
+ *   and 4.4), IDCC 1979 (HCR grids), IDCC 2216 (commerce à prédominance
+ *   alimentaire grids), from KALI.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -224,6 +230,7 @@ export * from './api/tva-biens-investissement.js'
 export * from './api/societes-decisions.js'
 export * from './api/paie-autres.js'
 export * from './api/paie-travail.js'
+export * from './api/conventions-collectives.js'
 export * from './api/societes-comptes.js'
 export * from './api/societes-commissaire.js'
 export * from './api/paie-reductions.js'

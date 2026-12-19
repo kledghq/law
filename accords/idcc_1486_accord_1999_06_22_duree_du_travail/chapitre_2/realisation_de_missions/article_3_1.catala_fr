@@ -1,0 +1,220 @@
+> Module Idcc1486_duree_travail_3_1
+
+## Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)
+
+_Chapitre II : Dispositions relatives aux horaires de travail ; Réalisation de missions_
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005679936
+
+**What this article computes.** PlancherRéalisationDeMissions donne les
+conditions de rémunération des modalités « réalisation de missions » : une
+rémunération au moins égale au plafond de la sécurité sociale, et une
+rémunération annuelle au moins égale à 115 % du minimum conventionnel de la
+catégorie. Lectures : le plafond est le plafond annuel, comparé à la
+rémunération annuelle ; le minimum conventionnel annuel est douze fois le
+salaire minimal hiérarchique mensuel du coefficient du salarié. Le plafond et
+le minimum sont des entrées. Avant le 1er janvier 2000, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486dureetravail_2000_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlancherRéalisationDeMissions:
+  entrée date_appréciation contenu date
+  # Salaire minimal hiérarchique mensuel du coefficient du salarié.
+  entrée salaire_minimal_mensuel contenu argent
+  entrée plafond_annuel_sécurité_sociale contenu argent
+  entrée rémunération_annuelle contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # 115 % du minimum conventionnel annuel.
+  résultat plancher_conventionnel contenu argent
+  résultat plafond_atteint contenu booléen
+  # Le plus élevé du plancher conventionnel et du plafond.
+  résultat plancher contenu argent
+  résultat conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-01-01|
+  conséquence égal à Idcc1486dureetravail_2000_01_01
+```
+
+### Règles communes
+
+```catala
+champ d'application PlancherRéalisationDeMissions:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette défaut_plancher
+  définition plancher_conventionnel égal à 0 €
+  étiquette défaut_plafond
+  définition plafond_atteint égal à faux
+  définition plancher égal à
+    si plancher_conventionnel >= plafond_annuel_sécurité_sociale
+    alors plancher_conventionnel sinon plafond_annuel_sécurité_sociale
+  définition conforme égal à
+    applicable et rémunération_annuelle >= plancher
+```
+
+### Version à compter du 2000-01-01 | KALIARTI000005851638
+
+Ces modalités s'appliquent aux salariés non concernés par les modalités
+standard ou les réalisations de missions avec autonomie complète. Tous les
+ingénieurs et cadres sont a priori concernés, à condition que leur
+rémunération soit au moins égale au plafond de la sécurité sociale. De plus,
+en fonction de l'activité de l'entreprise, un accord d'entreprise doit
+préciser les conditions dans lesquelles d'autres catégories de personnel
+peuvent disposer de ces modalités de gestion.
+
+Compte tenu de la nature des tâches accomplies (responsabilités particulières
+d'expertise technique ou de gestion qui ne peuvent s'arrêter à heure fixe,
+utilisation d'outils de haute technologie mis en commun, coordination de
+travaux effectués par des collaborateurs travaillant aux mêmes tâches...), le
+personnel concerné, tout en disposant d'une autonomie moindre par rapport aux
+collaborateurs définis à l'article 3, ne peut suivre strictement un horaire
+prédéfini. La comptabilisation du temps de travail de ces collaborateurs dans
+le respect des dispositions légales se fera également en jours, avec un
+contrôle du temps de travail opéré annuellement (chapitre III).
+
+Les appointements de ces salariés englobent les variations horaires
+éventuellement accomplies dans une limite dont la valeur est au maximum de 10
+% pour un horaire hebdomadaire de 35 heures.
+
+La rémunération mensuelle du salarié n'est pas affectée par ces variations.
+
+Les dépassements significatifs du temps de travail, commandés par l'employeur,
+au-delà de cette limite, représentant des tranches exceptionnelles d'activité
+de 3,5 heures, sont enregistrés en suractivité. Le compte de temps disponible
+peut être utilisé pour enregistrer ces suractivités qui ont vocation à être
+compensées par des sous-activités (récupérations, intercontrats...) par
+demi-journée dans le cadre de la gestion annuelle retenue.
+
+Ces salariés ne peuvent travailler plus de 219 jours pour l'entreprise, compte
+non tenu des éventuels jours d'ancienneté conventionnels. Le compte de temps
+disponible peut être utilisé pour enregistrer les jours accordés aux salariés
+concernés par ces modalités. Toutefois, ce chiffre de 219 jours pourra être
+abaissé par accord d'entreprise ou d'établissement, négocié dans le cadre de
+l'article L. 132-19 du code du travail.
+
+Le personnel ainsi autorisé à dépasser l'horaire habituel dans la limite de 10
+% doit bénéficier d'une rémunération annuelle au moins égale à 115 % du
+minimum conventionnel de sa catégorie.
+
+L'adoption de ces modalités de gestion du temps de travail ne peut entraîner
+une baisse du salaire brut de base en vigueur à la date de ce choix.
+
+(1) Article étendu sous réserve que les cadres bénéficient d'une réduction
+effective de leur durée de travail en application du paragraphe I de l'article
+L. 212-15-3 du code du travail (arrêté du 10 novembre 2000, art. 1er).
+
+```catala
+champ d'application PlancherRéalisationDeMissions:
+  # « au moins égale à 115 % du minimum conventionnel de sa catégorie ».
+  exception défaut_plancher
+  définition plancher_conventionnel sous condition
+    texte sous forme Idcc1486dureetravail_2000_01_01
+  conséquence égal à salaire_minimal_mensuel * 12,0 * 115 %
+  # « à condition que leur rémunération soit au moins égale au plafond de la
+  # sécurité sociale ».
+  exception défaut_plafond
+  définition plafond_atteint sous condition
+    texte sous forme Idcc1486dureetravail_2000_01_01
+  conséquence égal à
+    rémunération_annuelle >= plafond_annuel_sécurité_sociale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu PlancherRéalisationDeMissions
+
+champ d'application TestAvant:
+  définition r égal à résultat de PlancherRéalisationDeMissions avec {
+    -- date_appréciation: |1999-12-31|
+    -- salaire_minimal_mensuel: 2 530 €
+    -- plafond_annuel_sécurité_sociale: 48 060 €
+    -- rémunération_annuelle: 50 000 € }
+  assertion non r.applicable
+  assertion non r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondPlusEleve:
+  résultat r contenu PlancherRéalisationDeMissions
+
+champ d'application TestPlafondPlusEleve:
+  définition r égal à résultat de PlancherRéalisationDeMissions avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_minimal_mensuel: 2 530 €
+    -- plafond_annuel_sécurité_sociale: 48 060 €
+    -- rémunération_annuelle: 48 060 € }
+  assertion r.plancher_conventionnel = 34 914 €
+  assertion r.plafond_atteint
+  assertion r.plancher = 48 060 €
+  assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSousLePlafond:
+  résultat r contenu PlancherRéalisationDeMissions
+
+champ d'application TestSousLePlafond:
+  définition r égal à résultat de PlancherRéalisationDeMissions avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_minimal_mensuel: 2 530 €
+    -- plafond_annuel_sécurité_sociale: 48 060 €
+    -- rémunération_annuelle: 48 059,99 € }
+  assertion non r.plafond_atteint
+  assertion non r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMinimumPlusEleve:
+  résultat r contenu PlancherRéalisationDeMissions
+
+champ d'application TestMinimumPlusEleve:
+  définition r égal à résultat de PlancherRéalisationDeMissions avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_minimal_mensuel: 5 755 €
+    -- plafond_annuel_sécurité_sociale: 48 060 €
+    -- rémunération_annuelle: 79 000 € }
+  assertion r.plancher_conventionnel = 79 419 €
+  assertion r.plancher = 79 419 €
+  assertion non r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu PlancherRéalisationDeMissions
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de PlancherRéalisationDeMissions avec {
+    -- date_appréciation: |2026-12-19|
+    -- salaire_minimal_mensuel: 20 000 000 €
+    -- plafond_annuel_sécurité_sociale: 48 060 €
+    -- rémunération_annuelle: 300 000 000 € }
+  assertion r.plancher_conventionnel = 276 000 000 €
+  assertion r.conforme
+```

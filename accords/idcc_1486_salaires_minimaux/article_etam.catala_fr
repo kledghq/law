@@ -1,0 +1,498 @@
+> Module Idcc1486_salaires_etam
+
+## Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article etam
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173
+
+**What this article computes.** SalaireMinimal donne le salaire minimal
+hiérarchique mensuel brut d'un ETAM selon le coefficient de sa position, et
+si une rémunération l'atteint. Versions : la grille de l'avenant n° 47 du 31
+mars 2022 (étendu par arrêté du 18 juillet 2022, JORF du 22 juillet : en
+vigueur le 1er août 2022), celle des avenants n° 1 et n° 2 du 29 septembre
+2022 (arrêté du 12 décembre 2022, JORF du 27 décembre : 1er janvier 2023),
+qui suppriment le coefficient 230, puis celle de l'accord du 26 juin 2024
+(arrêté du 8 novembre 2024, JORF du 27 novembre : au plus tôt le 1er janvier
+2025). Les montants sont ceux des tableaux, pour la durée légale ou
+conventionnelle du travail (article 7.1). Avant le 1er août 2022, pas de
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Idcc1486salaires_2022_08_01
+  -- Idcc1486salaires_2023_01_01
+  -- Idcc1486salaires_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireMinimal:
+  entrée date_appréciation contenu date
+  # Coefficient hiérarchique de la position du salarié dans la grille.
+  entrée coefficient contenu entier
+  # Rémunération mensuelle brute à comparer au minimum : le douzième de la
+  # rémunération annuelle, avantages compris (convention, article 7.1).
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Le coefficient figure dans la grille de la version applicable.
+  résultat classification_connue contenu booléen
+  # Salaire minimal hiérarchique mensuel brut.
+  résultat salaire_minimal contenu argent
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-08-01|
+  conséquence égal à Idcc1486salaires_2022_08_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Idcc1486salaires_2023_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Idcc1486salaires_2025_01_01
+```
+
+### Règles communes
+
+```catala
+champ d'application SalaireMinimal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_ligne
+  définition classification_connue égal à faux
+  étiquette aucun_montant
+  définition salaire_minimal égal à 0 €
+  définition conforme égal à rémunération >= salaire_minimal
+  définition insuffisance égal à
+    si rémunération >= salaire_minimal alors 0 €
+    sinon salaire_minimal - rémunération
+```
+
+### Version du 2022-08-01 au 2023-01-01 | KALIARTI000046033601
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033597
+
+Les salaires minimaux hiérarchiques mensuels bruts applicables aux emplois de
+la catégorie « ETAM » sont déterminés selon la formule suivante :
+
+Base fixe + (Valeur du point ETAM × coefficient de la position)
+
+En application de la formule ci-dessus, les valeurs des salaires minimaux
+hiérarchiques mensuels bruts sont les suivantes :
+
+Grille « ETAM »
+
+Position Coefficient Valeur du point Base fixe Salaires minimaux
+
+1.1 230 3,441 € 843,50 € 1 635 €
+
+1.2 240 3,331 € 843,50 € 1 643 €
+
+1.3 250 3,262 € 843,50 € 1 659 €
+
+2.1 275 3,183 € 850,50 € 1 726 €
+
+2.2 310 3,162 € 850,50 € 1 831 €
+
+2.3 355 3,156 € 850,50 € 1 971 €
+
+3.1 400 3,138 € 855,80 € 2 111 €
+
+3.2 450 3,133 € 855,80 € 2 266 €
+
+3.3 500 3,118 € 855,80 € 2 415 €
+
+```catala
+champ d'application SalaireMinimal:
+  # Position 1.1, coefficient 230 : 1 635 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 230
+  conséquence égal à 1 635 €
+  # Position 1.2, coefficient 240 : 1 643 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 240
+  conséquence égal à 1 643 €
+  # Position 1.3, coefficient 250 : 1 659 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 250
+  conséquence égal à 1 659 €
+  # Position 2.1, coefficient 275 : 1 726 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 275
+  conséquence égal à 1 726 €
+  # Position 2.2, coefficient 310 : 1 831 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 310
+  conséquence égal à 1 831 €
+  # Position 2.3, coefficient 355 : 1 971 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 355
+  conséquence égal à 1 971 €
+  # Position 3.1, coefficient 400 : 2 111 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 400
+  conséquence égal à 2 111 €
+  # Position 3.2, coefficient 450 : 2 266 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 450
+  conséquence égal à 2 266 €
+  # Position 3.3, coefficient 500 : 2 415 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et coefficient = 500
+  conséquence égal à 2 415 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1486salaires_2022_08_01 et
+     (coefficient = 230 ou
+      coefficient = 240 ou
+      coefficient = 250 ou
+      coefficient = 275 ou
+      coefficient = 310 ou
+      coefficient = 355 ou
+      coefficient = 400 ou
+      coefficient = 450 ou
+      coefficient = 500)
+  conséquence égal à vrai
+```
+
+### Version du 2023-01-01 au 2025-01-01 | KALIARTI000046816912
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046033597
+
+Les salaires minimaux hiérarchiques mensuels bruts applicables aux emplois de
+la catégorie « ETAM » sont déterminés selon la formule suivante :
+
+Base fixe + (Valeur du point ETAM × coefficient de la position)
+
+En application de la formule ci-dessus, les valeurs des salaires minimaux
+hiérarchiques mensuels bruts sont les suivantes :
+
+Grille “ ETAM ”
+
+Position Coefficient Valeur du point Base fixe Salaires minimaux
+
+1.1 240 3,602 € 850,50 € 1 715 €
+
+1.2 250 3,578 € 850,50 € 1 745 €
+
+2.1 275 3,361 € 850,50 € 1 775 €
+
+2.2 310 3,162 € 850,50 € 1 831 €
+
+2.3 355 3,156 € 850,50 € 1 971 €
+
+3.1 400 3,138 € 855,80 € 2 111 €
+
+3.2 450 3,133 € 855,80 € 2 266 €
+
+3.3 500 3,118 € 855,80 € 2 415 €
+
+```catala
+champ d'application SalaireMinimal:
+  # Position 1.1, coefficient 240 : 1 715 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 240
+  conséquence égal à 1 715 €
+  # Position 1.2, coefficient 250 : 1 745 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 250
+  conséquence égal à 1 745 €
+  # Position 2.1, coefficient 275 : 1 775 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 275
+  conséquence égal à 1 775 €
+  # Position 2.2, coefficient 310 : 1 831 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 310
+  conséquence égal à 1 831 €
+  # Position 2.3, coefficient 355 : 1 971 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 355
+  conséquence égal à 1 971 €
+  # Position 3.1, coefficient 400 : 2 111 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 400
+  conséquence égal à 2 111 €
+  # Position 3.2, coefficient 450 : 2 266 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 450
+  conséquence égal à 2 266 €
+  # Position 3.3, coefficient 500 : 2 415 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et coefficient = 500
+  conséquence égal à 2 415 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1486salaires_2023_01_01 et
+     (coefficient = 240 ou
+      coefficient = 250 ou
+      coefficient = 275 ou
+      coefficient = 310 ou
+      coefficient = 355 ou
+      coefficient = 400 ou
+      coefficient = 450 ou
+      coefficient = 500)
+  conséquence égal à vrai
+```
+
+### Version à compter du 2025-01-01 | KALIARTI000050228718
+
+Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050228699
+
+Annexe
+
+Salaires minimaux des «  ETAM  »
+
+Position Coefficient Salaires minimaux
+
+1.1 240 1 815 €
+
+1.2 250 1 845 €
+
+2.1 275 1 875 €
+
+2.2 310 1 905 €
+
+2.3 355 2 045 €
+
+3.1 400 2 185 €
+
+3.2 450 2 340 €
+
+3.3 500 2 490 €
+
+À l'occasion du prochain cycle de négociation sur les salaires minimaux devant
+s'ouvrir en 2025, en application de l'article 7.1 de la convention collective,
+les organisations professionnelles s'engagent à présenter une proposition
+d'augmentation des salaires minimaux de la grille des ETAM de 20 euros par
+mois.
+
+Salaires minimaux des « Ingénieurs et cadres  »
+
+[...]
+
+À l'occasion du prochain cycle de négociation sur les salaires minimaux devant
+s'ouvrir en 2025, en application de l'article 7.1 de la convention collective,
+les organisations professionnelles s'engagent à présenter une proposition
+d'augmentation des salaires minimaux de la grille des ingénieurs et cadres
+(IC) de 20 euros par mois.
+
+```catala
+champ d'application SalaireMinimal:
+  # Position 1.1, coefficient 240 : 1 815 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 240
+  conséquence égal à 1 815 €
+  # Position 1.2, coefficient 250 : 1 845 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 250
+  conséquence égal à 1 845 €
+  # Position 2.1, coefficient 275 : 1 875 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 275
+  conséquence égal à 1 875 €
+  # Position 2.2, coefficient 310 : 1 905 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 310
+  conséquence égal à 1 905 €
+  # Position 2.3, coefficient 355 : 2 045 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 355
+  conséquence égal à 2 045 €
+  # Position 3.1, coefficient 400 : 2 185 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 400
+  conséquence égal à 2 185 €
+  # Position 3.2, coefficient 450 : 2 340 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 450
+  conséquence égal à 2 340 €
+  # Position 3.3, coefficient 500 : 2 490 €.
+  exception aucun_montant
+  définition salaire_minimal sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et coefficient = 500
+  conséquence égal à 2 490 €
+  exception aucune_ligne
+  définition classification_connue sous condition
+    texte sous forme Idcc1486salaires_2025_01_01 et
+     (coefficient = 240 ou
+      coefficient = 250 ou
+      coefficient = 275 ou
+      coefficient = 310 ou
+      coefficient = 355 ou
+      coefficient = 400 ou
+      coefficient = 450 ou
+      coefficient = 500)
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-07-31|
+    -- coefficient: 240
+    -- rémunération: 0 € }
+  assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-08-01|
+    -- coefficient: 230
+    -- rémunération: 1 634 € }
+  assertion r.applicable
+  assertion r.classification_connue
+  assertion r.salaire_minimal = 1 635 €
+  assertion non r.conforme
+  assertion r.insuffisance = 1 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeilleAvenants:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestVeilleAvenants:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2022-12-31|
+    -- coefficient: 240
+    -- rémunération: 1 643 € }
+  assertion r.salaire_minimal = 1 643 €
+  assertion r.conforme
+  assertion r.insuffisance = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvenantsCoefficientSupprime:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvenantsCoefficientSupprime:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2023-01-01|
+    -- coefficient: 230
+    -- rémunération: 0 € }
+  assertion r.applicable
+  assertion non r.classification_connue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvenants:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAvenants:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2023-01-01|
+    -- coefficient: 240
+    -- rémunération: 0 € }
+  assertion r.classification_connue
+  assertion r.salaire_minimal = 1 715 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeilleAccord2024:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestVeilleAccord2024:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2024-12-31|
+    -- coefficient: 500
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 2 415 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAccord2024:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestAccord2024:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2025-01-01|
+    -- coefficient: 500
+    -- rémunération: 0 € }
+  assertion r.salaire_minimal = 2 490 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCoefficientInconnu:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestCoefficientInconnu:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- coefficient: 95
+    -- rémunération: 0 € }
+  assertion non r.classification_connue
+  assertion r.salaire_minimal = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu SalaireMinimal
+
+champ d'application TestGrandMontant:
+  définition r égal à résultat de SalaireMinimal avec {
+    -- date_appréciation: |2026-12-19|
+    -- coefficient: 240
+    -- rémunération: 25 000 000,00 € }
+  assertion r.conforme
+  assertion r.insuffisance = 0 €
+  assertion r.salaire_minimal = 1 815 €
+```
