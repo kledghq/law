@@ -885,6 +885,7 @@
       "label": "Pay a tax paid late with its surcharge and the intérêt de retard",
       "source": [
         "CGI art. 1731",
+        "CGI art. 1731 B",
         "CGI art. 1727",
         "CGI art. 1730",
         "LPF art. L247",
@@ -899,11 +900,11 @@
       "when": "if a tax was paid after its due date",
       "cases": [],
       "frequency": "each payment made late",
-      "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 10 % for roll taxes such as the CFE (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
+      "penalty": "5 % for the taxes paid without a roll (CGI art. 1731), 5 % for the CFE (CGI art. 1731 B), 10 % for the other roll taxes (CGI art. 1730), and interest of 0,20 % a month (CGI art. 1727); the director can be held jointly liable when serious and repeated failures made recovery impossible (LPF art. L267)",
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Kledg records the payment of a declaration but computes no surcharge: latePaymentSurcharge (CGI 1731), rollTaxLatePayment (CGI 1730) and lateInterest give them; penaltyRemission says what the SIE can remit or settle."
+        "note": "Kledg records the payment of a declaration but computes no surcharge: latePaymentSurcharge (CGI 1731, and 1731 B for the CFE), rollTaxLatePayment (CGI 1730) and lateInterest give them; penaltyRemission says what the SIE can remit or settle."
       },
       "law": [
         "latePaymentSurcharge",
@@ -928,6 +929,7 @@
         "LPF art. L180",
         "LPF art. L186",
         "LPF art. R*196-1",
+        "LPF art. R*196-2",
         "CGI art. 1741"
       ],
       "applies": {
