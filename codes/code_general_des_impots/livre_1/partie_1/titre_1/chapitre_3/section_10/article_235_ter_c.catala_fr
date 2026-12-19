@@ -2,6 +2,8 @@
 
 > Usage de Loi_2026_103_7
 
+> Usage de Cgi_1668
+
 ## Code général des impôts, article 235 ter C
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section X : Participation des employeurs au développement de la formation professionnelle continue_
@@ -24,7 +26,16 @@ que l'appelant apprécie. L'article ne dit pas à partir de quel exercice la
 taxe est due : le II de l'article 7 de la loi n° 2026-103 du 19 février 2026
 le dit (exercices clos à compter du 31 décembre 2026, module
 Loi_2026_103_7), et la taxe n'est due que pour ces exercices. Hors de ce champ : les sociétés dont le siège est hors de France
-(III, 2 ; VI ; X), la déclaration et le paiement (V et VII).
+(III, 2 ; VI ; X).
+
+Déclaration et paiement (V, 1° et VII, 1°), pour les sociétés du 1 du III :
+le champ Paiement dit que la taxe est déclarée selon les règles de l'impôt
+sur les sociétés, avec une annexe à la déclaration de résultat détaillant
+les calculs du II, et qu'elle est payée spontanément au plus tard à la date
+du versement du solde de l'impôt sur les sociétés du 2 de l'article 1668
+(module Cgi_1668, champ DateSolde) : le 15 du quatrième mois qui suit la
+clôture, le 15 mai de l'année suivante pour un exercice clos le 31
+décembre. L'article ne nomme ni formulaire ni ligne du relevé de solde.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -66,6 +77,17 @@ déclaration champ d'application TaxeActifsNonProfessionnels:
   résultat taxe_due contenu booléen
   résultat taux contenu décimal
   résultat taxe contenu argent
+
+déclaration champ d'application Paiement:
+  # Date de clôture de l'exercice au titre duquel la taxe est due.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne solde contenu Cgi_1668.DateSolde
+  résultat applicable contenu booléen
+  # V, 1° : annexe à la déclaration de résultat détaillant les calculs du II.
+  résultat annexe_à_la_déclaration_de_résultat contenu booléen
+  # VII, 1° : date limite du paiement spontané.
+  résultat date_limite_de_paiement contenu date
 ```
 
 ### Texte applicable
@@ -443,6 +465,25 @@ champ d'application TaxeActifsNonProfessionnels:
   définition taxe égal à si taxe_due alors assiette * taux sinon 0 €
 ```
 
+
+```catala
+champ d'application Paiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # V, 1° : « Les sociétés joignent à leur déclaration de résultat une
+  # annexe détaillant les calculs réalisés pour l'application du II ».
+  définition annexe_à_la_déclaration_de_résultat égal à applicable
+  # VII, 1° : « La taxe est payée spontanément au comptable public
+  # compétent, au plus tard à la date prévue au 2 de l'article 1668 pour le
+  # versement du solde de liquidation de l'impôt sur les sociétés ».
+  définition solde égal à résultat de Cgi_1668.DateSolde avec {
+    -- date_appréciation: date_appréciation
+  }
+  définition date_limite_de_paiement égal à solde.date_limite
+```
+
 ### Tests
 
 ```catala
@@ -572,4 +613,26 @@ champ d'application TestExerciceClosAvant:
   assertion non r.exercice_concerné
   assertion non r.taxe_due
   assertion r.taxe = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiement:
+  résultat décembre contenu Paiement
+  résultat juin contenu Paiement
+  résultat avant contenu Paiement
+
+champ d'application TestPaiement:
+  définition décembre égal à résultat de Paiement avec {
+    -- date_appréciation: |2026-12-31| }
+  définition juin égal à résultat de Paiement avec {
+    -- date_appréciation: |2027-06-30| }
+  définition avant égal à résultat de Paiement avec {
+    -- date_appréciation: |2026-02-20| }
+  assertion décembre.applicable
+  assertion décembre.annexe_à_la_déclaration_de_résultat
+  assertion décembre.date_limite_de_paiement = |2027-05-15|
+  assertion juin.date_limite_de_paiement = |2027-10-15|
+  assertion non avant.applicable
+  assertion non avant.annexe_à_la_déclaration_de_résultat
 ```
