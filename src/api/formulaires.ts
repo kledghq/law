@@ -301,13 +301,17 @@ export interface TrainingReportFrameF {
   totalsEqual: boolean
   /** The « dont » lines do not exceed line a. */
   levelsWithinRncp: boolean
+  /** F-2 is a « dont » of F-1: line (2) does not exceed total (1), trainees and hours. */
+  subcontractedWithinTotal1: boolean
 }
 
 /**
  * BPF (cerfa 10443, millésime 2026) cadre F: F-1 trainees and apprentices by
  * type and total (1), F-2 line (2), F-3 general objective and total (3), F-4
  * the five main specialities, « Autres spécialités » and total (4); whether
- * the totals agree. Hours rounded to the nearest whole number, line by line.
+ * the totals agree, and whether line (2) stays within total (1) (« DONT
+ * ACTIVITÉ SOUS-TRAITÉE »: the actions entrusted to another body are counted
+ * in F-1). Hours rounded to the nearest whole number, line by line.
  * Actions entrusted to the body by another go to cadre G.
  */
 export function trainingReportFrameF(input: TrainingReportFrameFInput): ForMillesime<TrainingReportFrameF> {
@@ -328,7 +332,7 @@ export function trainingReportFrameF(input: TrainingReportFrameFInput): ForMille
     available: true, millesime: 2026, sources: BPF_SOURCES,
     f1: r.f1.map(lineOut), total1: lineOut(r.total1), line2: lineOut(r.ligne2), f3: r.f3.map(lineOut), total3: lineOut(r.total3),
     mainSpecialities: r.principalesSpecialites.map((s) => ({ code: Number(s.code), ...lineOut(s) })), otherSpecialities: lineOut(r.autresSpecialites), total4: lineOut(r.total4),
-    totalsEqual: r.totauxEgaux, levelsWithinRncp: r.dontInclusDansA,
+    totalsEqual: r.totauxEgaux, levelsWithinRncp: r.dontInclusDansA, subcontractedWithinTotal1: r.ligne2IncluseDansTotal1,
   }
 }
 
@@ -336,12 +340,16 @@ export function trainingReportFrameF(input: TrainingReportFrameFInput): ForMille
  * BPF (cerfa 10443, millésime 2026) cadre G, line (5): the trainees and the
  * hours of the training entrusted to the body by another training body; they
  * match the products of line 10 of cadre C. Hours rounded to the nearest
- * whole number (reading kept, as in cadre E).
+ * whole number (reading kept, as in cadre E). With `line10Cents` (line 10 of
+ * cadre C): `traineesRequired` when line 10 has products, and `matchesLine10`
+ * when line (5) and line 10 are filled together (both or neither); null
+ * without it.
  */
-export function trainingReportFrameG(input: { millesime: number; entrusted: TrainingReportLine }): ForMillesime<{ line5: TrainingReportLine }> {
+export function trainingReportFrameG(input: { millesime: number; entrusted: TrainingReportLine; line10Cents?: number }): ForMillesime<{ line5: TrainingReportLine; traineesRequired: boolean | null; matchesLine10: boolean | null }> {
   if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
-  const r = BpfG.cadreG({ formationsConfieesIn: lineIn(input.entrusted, 'entrusted') })
-  return { available: true, millesime: 2026, sources: BPF_SOURCES, line5: lineOut(r.ligne5) }
+  const r = BpfG.cadreG({ formationsConfieesIn: lineIn(input.entrusted, 'entrusted'), produitsLigne10In: money(input.line10Cents ?? 0, 'line10Cents') })
+  const given = input.line10Cents !== undefined
+  return { available: true, millesime: 2026, sources: BPF_SOURCES, line5: lineOut(r.ligne5), traineesRequired: given ? r.stagiairesRequis : null, matchesLine10: given ? r.coherentAvecLigne10 : null }
 }
 
 /**

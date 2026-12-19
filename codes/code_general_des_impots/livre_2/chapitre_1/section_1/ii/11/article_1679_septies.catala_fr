@@ -24,11 +24,22 @@ acompte est arrondi au centime le plus proche ; l'arrondi à l'euro de
 l'article 1724 et le report d'une échéance tombant un jour non ouvré ne sont
 pas dans cet article.
 
+Le champ AjustementSecondAcompte applique la dernière phrase du quatrième
+alinéa : quand la déclaration de résultat exigible à la date du second
+acompte n'est plus celle du premier, le second acompte est ajusté pour que le
+premier corresponde à cette nouvelle valeur ajoutée. Lecture retenue : le
+premier acompte « corrigé » est 50 % de la cotisation calculée d'après la
+valeur ajoutée exigible au 15 septembre ; l'écart avec le premier acompte
+versé est ajouté au second (augmentation) ou retranché (diminution), comme les
+cadres J et K du relevé n° 1329-AC ; le second acompte ajusté n'est jamais
+négatif, l'excédent restant attendant la liquidation.
+
 Reste à l'appréciation : la cotisation qui sert de base aux acomptes
 (calculée par l'entreprise aux taux de l'année sur la dernière valeur
-ajoutée déclarée), l'ajustement du second acompte, la réduction des acomptes
-sous la responsabilité du redevable et leur limitation en cas d'exonération
-ou d'abattement.
+ajoutée déclarée), la réduction des acomptes sous la responsabilité du
+redevable et leur limitation en cas d'exonération ou d'abattement. Le
+relevé n° 1329-AC dispense du paiement l'acompte de 750 € ou moins : ce seuil
+est celui du formulaire, pas de cet article.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -65,6 +76,23 @@ déclaration champ d'application AcomptesCvae:
   résultat date_liquidation contenu date
   # Rang du jour ouvré de la date limite après le 1er mai.
   résultat rang_jour_ouvré contenu entier
+
+déclaration champ d'application AjustementSecondAcompte:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée cotisation_année_précédente contenu argent
+  # Cotisation calculée d'après la valeur ajoutée de la déclaration de
+  # résultat exigible à la date du paiement du second acompte.
+  entrée cotisation_de_référence_second_acompte contenu argent
+  entrée premier_acompte_versé contenu argent
+  interne acomptes contenu AcomptesCvae
+  résultat acomptes_dus contenu booléen
+  # 50 % de la cotisation de référence du second acompte : le premier
+  # acompte tel qu'il aurait dû être, et le second avant ajustement.
+  résultat acompte_corrigé contenu argent
+  résultat augmentation contenu argent
+  résultat diminution contenu argent
+  résultat second_acompte contenu argent
 ```
 
 ### Texte applicable
@@ -372,6 +400,27 @@ champ d'application AcomptesCvae:
     selon (Liste.nième_élément de ouvrés, rang_jour_ouvré) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
+
+champ d'application AjustementSecondAcompte:
+  définition acomptes égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: date_appréciation
+    -- cotisation_année_précédente: cotisation_année_précédente
+    -- cotisation_de_référence: cotisation_de_référence_second_acompte
+  }
+  définition acomptes_dus égal à acomptes.acomptes_dus
+  # « le montant du second acompte est ajusté de manière à ce que le premier
+  # acompte corresponde à la valeur ajoutée mentionnée dans la déclaration de
+  # résultat exigée [...] à la date du paiement du second acompte. »
+  définition acompte_corrigé égal à acomptes.montant_acompte
+  définition augmentation égal à
+    si acomptes_dus et acompte_corrigé > premier_acompte_versé
+    alors acompte_corrigé - premier_acompte_versé sinon 0 €
+  définition diminution égal à
+    si acomptes_dus et premier_acompte_versé > acompte_corrigé
+    alors premier_acompte_versé - acompte_corrigé sinon 0 €
+  définition second_acompte égal à
+    si acompte_corrigé + augmentation > diminution
+    alors acompte_corrigé + augmentation - diminution sinon 0 €
 ```
 
 ### Tests
@@ -464,4 +513,65 @@ champ d'application TestRangJourOuvré:
     -- cotisation_de_référence: 0 € }
   assertion r.rang_jour_ouvré = 2
   assertion r.date_liquidation = |2027-05-04|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAjustement:
+  résultat hausse contenu AjustementSecondAcompte
+  résultat baisse contenu AjustementSecondAcompte
+  résultat absorbé contenu AjustementSecondAcompte
+  résultat sans_acompte contenu AjustementSecondAcompte
+  résultat grand contenu AjustementSecondAcompte
+
+champ d'application TestAjustement:
+  # Premier acompte de 1 000 € ; la nouvelle déclaration donne 3 000 € :
+  # premier corrigé 1 500 €, augmentation 500 €, second 2 000 €.
+  définition hausse égal à résultat de AjustementSecondAcompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 2 000 €
+    -- cotisation_de_référence_second_acompte: 3 000 €
+    -- premier_acompte_versé: 1 000 €
+  }
+  assertion hausse.acompte_corrigé = 1 500 €
+  assertion hausse.augmentation = 500 €
+  assertion hausse.diminution = 0 €
+  assertion hausse.second_acompte = 2 000 €
+  # Premier acompte de 1 500 € ; la nouvelle déclaration donne 2 000 € :
+  # diminution 500 €, second 500 €.
+  définition baisse égal à résultat de AjustementSecondAcompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 3 000 €
+    -- cotisation_de_référence_second_acompte: 2 000 €
+    -- premier_acompte_versé: 1 500 €
+  }
+  assertion baisse.diminution = 500 €
+  assertion baisse.second_acompte = 500 €
+  # La diminution excède l'acompte corrigé : second acompte nul.
+  définition absorbé égal à résultat de AjustementSecondAcompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 3 000 €
+    -- cotisation_de_référence_second_acompte: 1 000 €
+    -- premier_acompte_versé: 1 500 €
+  }
+  assertion absorbé.diminution = 1 000 €
+  assertion absorbé.second_acompte = 0 €
+  # Pas d'acompte dû (1 500 € n'est pas supérieur au seuil) : rien.
+  définition sans_acompte égal à résultat de AjustementSecondAcompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 1 500 €
+    -- cotisation_de_référence_second_acompte: 3 000 €
+    -- premier_acompte_versé: 0 €
+  }
+  assertion non sans_acompte.acomptes_dus
+  assertion sans_acompte.second_acompte = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de AjustementSecondAcompte avec {
+    -- date_appréciation: |2021-01-01|
+    -- cotisation_année_précédente: 85 899 345,92 €
+    -- cotisation_de_référence_second_acompte: 85 899 345,92 €
+    -- premier_acompte_versé: 21 474 836,48 €
+  }
+  assertion grand.augmentation = 21 474 836,48 €
+  assertion grand.second_acompte = 64 424 509,44 €
 ```

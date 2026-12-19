@@ -9,7 +9,12 @@ stagiaires et d'apprentis et le nombre total d'heures qu'ils ont suivies dans
 les formations confiées à l'organisme par un autre organisme de formation
 (sous-traitance, prestation de service, honoraires), qui correspondent aux
 produits de la ligne 10 du cadre C. Lecture retenue : les heures sont
-arrondies au nombre entier le plus proche, comme au cadre E.
+arrondies au nombre entier le plus proche, comme au cadre E. Il dit aussi si
+le cadre est cohérent avec la ligne 10 du cadre C : « Ces données
+correspondent aux actions pour lesquelles vous avez indiqué des produits ligne
+10 du cadre C » ; lecture retenue, des produits à la ligne 10 demandent des
+stagiaires à la ligne (5), et des stagiaires à la ligne (5) des produits à la
+ligne 10.
 
 ```catala-metadata
 déclaration structure Ligne:
@@ -19,7 +24,14 @@ déclaration structure Ligne:
 
 déclaration champ d'application CadreG:
   entrée formations_confiées contenu Ligne
+  # Ligne 10 du cadre C : produits des contrats conclus avec d'autres
+  # organismes de formation.
+  entrée produits_ligne_10 contenu argent
   résultat ligne_5 contenu Ligne
+  # Des produits à la ligne 10 : des stagiaires sont attendus à la ligne (5).
+  résultat stagiaires_requis contenu booléen
+  # La ligne (5) et la ligne 10 du cadre C sont servies ensemble.
+  résultat cohérent_avec_ligne_10 contenu booléen
 ```
 
 ### Formulaire
@@ -46,6 +58,11 @@ champ d'application CadreG:
   définition ligne_5 égal à Ligne {
     -- stagiaires: formations_confiées.stagiaires
     -- heures: arrondi de formations_confiées.heures }
+  # « Ces données correspondent aux actions pour lesquelles vous avez
+  # indiqué des produits ligne 10 du cadre C. »
+  définition stagiaires_requis égal à produits_ligne_10 > 0 €
+  définition cohérent_avec_ligne_10 égal à
+    stagiaires_requis = (ligne_5.stagiaires > 0)
 ```
 
 ### Tests
@@ -57,6 +74,33 @@ déclaration champ d'application TestCadreG:
 
 champ d'application TestCadreG:
   définition r égal à résultat de CadreG avec {
-    -- formations_confiées: Ligne { -- stagiaires: 12 -- heures: 84,5 } }
+    -- formations_confiées: Ligne { -- stagiaires: 12 -- heures: 84,5 }
+    -- produits_ligne_10: 21 474 836,48 € }
   assertion r.ligne_5.stagiaires = 12 et r.ligne_5.heures = 85,0
+  assertion r.stagiaires_requis
+  assertion r.cohérent_avec_ligne_10
+
+#[test]
+déclaration champ d'application TestLigne10SansStagiaires:
+  résultat sans_stagiaires contenu CadreG
+  résultat sans_produits contenu CadreG
+  résultat vide contenu CadreG
+
+champ d'application TestLigne10SansStagiaires:
+  # Des produits à la ligne 10, aucun stagiaire à la ligne (5).
+  définition sans_stagiaires égal à résultat de CadreG avec {
+    -- formations_confiées: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- produits_ligne_10: 0,01 € }
+  assertion sans_stagiaires.stagiaires_requis
+  assertion non sans_stagiaires.cohérent_avec_ligne_10
+  # Des stagiaires à la ligne (5), aucun produit à la ligne 10.
+  définition sans_produits égal à résultat de CadreG avec {
+    -- formations_confiées: Ligne { -- stagiaires: 4 -- heures: 21,0 }
+    -- produits_ligne_10: 0 € }
+  assertion non sans_produits.stagiaires_requis
+  assertion non sans_produits.cohérent_avec_ligne_10
+  définition vide égal à résultat de CadreG avec {
+    -- formations_confiées: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- produits_ligne_10: 0 € }
+  assertion vide.cohérent_avec_ligne_10
 ```
