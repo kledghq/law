@@ -1,0 +1,1186 @@
+> Module Cgi_1519_h
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, article 1519 H
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section VII : Autres taxes communales ; I : Taxes obligatoires ; D : Imposition forfaitaire sur les entreprises de réseaux_
+
+**Imposition forfaitaire sur les entreprises de réseaux : stations
+radioélectriques.** Le champ ImpositionStation donne, pour une station dont
+la personne dispose au 1er janvier pour les besoins de son activité
+professionnelle (II), le montant de l'imposition (III) : le tarif par station
+(1 620 € en 2017, 1 636 € en 2018, 1 657 € en 2019, 1 674 € en 2020, 1 684 €
+en 2021, 1 709 € en 2022, 1 782 € en 2023, 1 827 € en 2024, 1 860 € en 2025,
+1 884 € en 2026) ; 10 % de ce tarif pour un émetteur de radiocommunications
+mobiles pour lequel ni l'accord ni l'avis de l'Agence nationale des
+fréquences n'est requis ; ces montants réduits de 75 % pour une nouvelle
+station au titre de ses trois premières années d'imposition, et de moitié
+pour une station couvrant une zone blanche (avis, accord ou déclaration
+depuis le 1er janvier 2010) ; non imposées : les stations desservant une zone
+sans offre haut débit terrestre (depuis 2010), les stations de téléphonie
+mobile construites en montagne en 2017 à 2020, et, depuis la rédaction du 1er
+janvier 2019, les stations installées entre le 3 juillet 2018 et le 31
+décembre 2022 pour couvrir une zone à besoin d'aménagement numérique, au
+titre de leurs cinq premières années d'imposition ; le montant est divisé par
+le nombre de personnes disposant de la même station. Pour une station
+relevant de la loi n° 86-1067 du 30 septembre 1986 (radio et télévision) :
+233 € (2017), 235 € (2018), 238 € (2019), 240 € (2020), 241 € (2021), 245 €
+(2022), 256 € (2023), 262 € (2024), 267 € (2025), 270 € (2026), rien pour un
+service de radio qui n'est pas un réseau national et dispose d'au plus
+soixante stations. Date limite de la déclaration : deuxième jour ouvré
+suivant le 1er mai (IV). Rédactions tenues depuis le 5 mai 2017 ; avant,
+AucunTexte.
+
+Lectures retenues. Comme pour l'article 1519 D : la date d'appréciation est
+le 31 décembre de l'année d'imposition, la rédaction publiée en cours d'année
+portant le tarif revalorisé de l'année (II de l'article 1635-0 quinquies) ;
+la rédaction du 1er janvier 2019 porte les tarifs de 2018. Les deux
+réductions (75 % et moitié) se cumulent l'une après l'autre ; la division
+entre plusieurs personnes ne vaut que pour les montants du premier alinéa
+du III, comme le texte le dit. Le montant est arrondi au centime. L'appelant
+dit la catégorie de la station, si elle est nouvelle, le rang de l'année
+d'imposition et les situations des exonérations ; les zones (blanches, sans
+haut débit, de montagne, à besoin d'aménagement numérique) sont fixées par
+voie réglementaire ou par arrêté.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1519h_2017_05_05
+  -- Cgi1519h_2018_06_23
+  -- Cgi1519h_2019_01_01
+  -- Cgi1519h_2019_06_08
+  -- Cgi1519h_2020_07_25
+  -- Cgi1519h_2021_06_12
+  -- Cgi1519h_2022_05_07
+  -- Cgi1519h_2023_06_03
+  -- Cgi1519h_2024_06_02
+  -- Cgi1519h_2025_06_19
+  -- Cgi1519h_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Catégorie:
+  # Station soumise à avis, accord ou déclaration à l'Agence nationale des
+  # fréquences (premier alinéa du III, première phrase).
+  -- Station
+  # Émetteur de radiocommunications mobiles pour lequel ni l'accord ni l'avis
+  # de l'Agence n'est requis (deuxième phrase).
+  -- ÉmetteurSansAccord
+  # Station relevant de la loi n° 86-1067 du 30 septembre 1986 (deuxième
+  # alinéa du III).
+  -- StationAudiovisuelle
+
+déclaration champ d'application ImpositionStation:
+  # Le 31 décembre de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  # Nouvelle station.
+  entrée nouvelle contenu booléen
+  # Rang de l'année d'imposition de la station : 1 la première.
+  entrée rang_année_imposition contenu entier
+  # Couvre une zone qu'aucun réseau mobile ne couvrait au 1er janvier 2010
+  # (avis, accord ou déclaration depuis cette date).
+  entrée zone_blanche contenu booléen
+  # Dessert une zone sans offre haut débit terrestre au 1er janvier 2010
+  # (avis, accord ou déclaration depuis cette date).
+  entrée zone_sans_haut_débit contenu booléen
+  # Station de téléphonie mobile construite en zone de montagne entre le
+  # 1er janvier 2017 et le 31 décembre 2020.
+  entrée montagne_2017_2020 contenu booléen
+  # Station que l'opérateur doit installer en zone à besoin d'aménagement
+  # numérique, installée entre le 3 juillet 2018 et le 31 décembre 2022.
+  entrée aménagement_numérique contenu booléen
+  # Service de radio qui n'est pas un réseau national et dispose d'au plus
+  # soixante stations au 1er janvier.
+  entrée radio_locale contenu booléen
+  # Nombre de personnes disposant de la même station (1 au moins).
+  entrée nombre_utilisateurs contenu entier
+  interne texte contenu Texte
+  interne année contenu entier
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  interne tarif_audiovisuel contenu argent
+  interne exonérée contenu booléen
+  résultat année_du_tarif contenu entier
+  # Tarif d'une station du premier alinéa du III.
+  résultat tarif_station contenu argent
+  résultat assujetti contenu booléen
+  résultat montant contenu argent
+  résultat date_limite_déclaration contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-05-05|
+  conséquence égal à Cgi1519h_2017_05_05
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgi1519h_2018_06_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1519h_2019_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi1519h_2019_06_08
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi1519h_2020_07_25
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi1519h_2021_06_12
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi1519h_2022_05_07
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi1519h_2023_06_03
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi1519h_2024_06_02
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi1519h_2025_06_19
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1519h_2026_07_01
+```
+
+```catala
+champ d'application ImpositionStation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  # III : « fixé à [...] € par station radioélectrique dont le redevable
+  # dispose au 1er janvier de l'année d'imposition ».
+  définition tarif_station égal à 0 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2017_05_05
+  conséquence égal à 1 620 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2018_06_23
+  conséquence égal à 1 636 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2019_01_01
+  conséquence égal à 1 636 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2019_06_08
+  conséquence égal à 1 657 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2020_07_25
+  conséquence égal à 1 674 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2021_06_12
+  conséquence égal à 1 684 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2022_05_07
+  conséquence égal à 1 709 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2023_06_03
+  conséquence égal à 1 782 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2024_06_02
+  conséquence égal à 1 827 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2025_06_19
+  conséquence égal à 1 860 €
+  exception définition tarif_station sous condition texte sous forme Cgi1519h_2026_07_01
+  conséquence égal à 1 884 €
+
+  # III, deuxième alinéa : « fixé à [...] € par station relevant de la loi
+  # n° 86-1067 du 30 septembre 1986 ».
+  définition tarif_audiovisuel égal à 0 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2017_05_05
+  conséquence égal à 233 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2018_06_23
+  conséquence égal à 235 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2019_01_01
+  conséquence égal à 235 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2019_06_08
+  conséquence égal à 238 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2020_07_25
+  conséquence égal à 240 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2021_06_12
+  conséquence égal à 241 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2022_05_07
+  conséquence égal à 245 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2023_06_03
+  conséquence égal à 256 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2024_06_02
+  conséquence égal à 262 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2025_06_19
+  conséquence égal à 267 €
+  exception définition tarif_audiovisuel sous condition texte sous forme Cgi1519h_2026_07_01
+  conséquence égal à 270 €
+
+  définition année_du_tarif égal à 0
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2017_05_05
+  conséquence égal à 2017
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2018_06_23
+  conséquence égal à 2018
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2019_01_01
+  conséquence égal à 2018
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2019_06_08
+  conséquence égal à 2019
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2020_07_25
+  conséquence égal à 2020
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2021_06_12
+  conséquence égal à 2021
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2022_05_07
+  conséquence égal à 2022
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2023_06_03
+  conséquence égal à 2023
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2024_06_02
+  conséquence égal à 2024
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2025_06_19
+  conséquence égal à 2025
+  exception définition année_du_tarif sous condition texte sous forme Cgi1519h_2026_07_01
+  conséquence égal à 2026
+
+  # III : « ne sont pas imposées » les stations desservant une zone sans
+  # offre haut débit terrestre, et « ne sont pas soumises à cette
+  # imposition » les stations de montagne de 2017 à 2020 ; depuis le 1er
+  # janvier 2019, les stations des zones à besoin d'aménagement numérique,
+  # « au titre de leurs cinq premières années d'imposition ».
+  définition exonérée égal à
+    zone_sans_haut_débit ou montagne_2017_2020
+    ou (aménagement_numérique et rang_année_imposition <= 5
+        et non (texte sous forme Cgi1519h_2017_05_05
+                ou texte sous forme Cgi1519h_2018_06_23))
+
+  définition montant égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon selon catégorie sous forme
+    -- StationAudiovisuelle:
+      si radio_locale alors 0 € sinon tarif_audiovisuel
+    -- n'importe quel:
+      si exonérée alors 0 €
+      sinon
+        soit base égal à
+          selon catégorie sous forme
+          -- ÉmetteurSansAccord: tarif_station * 10 %
+          -- n'importe quel: tarif_station dans
+        # « réduits de 75 % pour les nouvelles stations au titre des trois
+        # premières années d'imposition ».
+        soit après_nouvelle égal à
+          si nouvelle et rang_année_imposition <= 3 alors base * 25 %
+          sinon base dans
+        # « réduits de moitié » en zone blanche.
+        soit après_zone égal à
+          si zone_blanche alors après_nouvelle * 50 % sinon après_nouvelle dans
+        # « divisé par le nombre de ces personnes ».
+        si nombre_utilisateurs > 1
+        alors après_zone / (décimal de nombre_utilisateurs)
+        sinon après_zone
+
+  définition assujetti égal à montant > 0 €
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai de l'année
+  # d'imposition ».
+  définition date_limite_déclaration sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit premier_mai égal à Date.depuis_année_mois_jour de année, 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Version du 2017-05-05 au 2018-06-23 | LEGIARTI000034596613
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 620 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 233 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2018-06-23 au 2019-01-01 | LEGIARTI000037100584
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 636 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition.
+
+Le montant de l'imposition forfaitaire est fixé à 235 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2019-01-01 au 2019-06-08 | LEGIARTI000037992871
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 636 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 235 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2019-06-08 au 2020-07-25 | LEGIARTI000038686733
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 657 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 238 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042160021
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 674 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 240 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2021-06-12 au 2022-05-07 | LEGIARTI000043663049
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 684 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 241 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045765050
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 709 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 245 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623255
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 782 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 256 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641340
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 827 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 262 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051764677
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 860 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 267 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373185
+
+I. – L'imposition forfaitaire mentionnée à l'article 1635-0 quinquies
+s'applique aux stations radioélectriques dont la puissance impose un avis, un
+accord ou une déclaration à l'Agence nationale des fréquences en application
+de l'article L. 43 du code des postes et des communications électroniques, à
+l'exception des stations appartenant aux réseaux mentionnés au 1° de l'article
+L. 33 et à l'article L. 33-2 du même code, ainsi que des installations visées
+à l'article L. 33-3 du même code.
+
+II. – L'imposition forfaitaire est due chaque année par la personne qui
+dispose pour les besoins de son activité professionnelle des stations
+radioélectriques au 1er janvier de l'année d'imposition.
+
+III. – Le montant de l'imposition forfaitaire est fixé à 1 884 € par station
+radioélectrique dont le redevable dispose au 1er janvier de l'année
+d'imposition. Pour tout émetteur assurant la couverture de zones du territoire
+national par un réseau de radiocommunications mobiles et pour lequel n'est pas
+requis l'accord ou l'avis de l'Agence nationale des fréquences, dans les
+conditions prévues au dernier alinéa du I de l'article L. 43 du code des
+postes et des communications électroniques, le montant de l'imposition
+forfaitaire est fixé à 10 % du montant mentionné à la première phrase du
+présent alinéa. Ces montants sont réduits de 75 % pour les nouvelles stations
+au titre des trois premières années d'imposition. Ces montants sont réduits de
+moitié pour les stations ayant fait l'objet d'un avis, d'un accord ou d'une
+déclaration à l'Agence nationale des fréquences à compter du 1er janvier 2010
+et assurant la couverture par un réseau de radiocommunications mobiles de
+zones, définies par voie réglementaire, qui n'étaient couvertes par aucun
+réseau de téléphonie mobile à cette date. Les stations ayant fait l'objet d'un
+avis, d'un accord ou d'une déclaration à l'Agence nationale des fréquences à
+compter du 1er janvier 2010 et destinées à desservir les zones dans lesquelles
+il n'existe pas d'offre haut débit terrestre à cette date ne sont pas
+imposées. Les stations radioélectriques de téléphonie mobile construites en
+zone de montagne entre le 1er janvier 2017 et le 31 décembre 2020 ne sont pas
+soumises à cette imposition. Les stations radioélectriques de téléphonie
+mobile que les opérateurs de radiocommunications mobiles ont l'obligation
+d'installer pour couvrir les zones caractérisées par un besoin d'aménagement
+numérique conformément à leurs autorisations d'utilisation de fréquences
+radioélectriques prévues à l'article L. 42-1 du code des postes et des
+communications électroniques, et qui sont installées entre le 3 juillet 2018
+et le 31 décembre 2022, ne sont pas soumises à cette imposition au titre de
+leurs cinq premières années d'imposition. Un arrêté du ministre chargé des
+communications électroniques précise la liste des zones caractérisées par un
+besoin d'aménagement numérique.
+
+Le montant de l'imposition forfaitaire est fixé à 270 € par station relevant
+de la loi n° 86-1067 du 30 septembre 1986 relative à la liberté de
+communication dont le redevable dispose au 1er janvier de l'année
+d'imposition. Les personnes exploitant un service de radiodiffusion sonore qui
+ne constitue pas un réseau de diffusion à caractère national au sens du b du
+4° de l'article 41-3 de la même loi ne sont pas redevables de l'imposition
+forfaitaire sur la totalité des stations radioélectriques dont elles disposent
+au 1er janvier de l'année d'imposition si elles disposent de soixante stations
+radioélectriques au plus.
+
+Lorsque plusieurs personnes disposent d'une même station pour les besoins de
+leur activité professionnelle au 1er janvier de l'année d'imposition, le
+montant de l'imposition forfaitaire applicable en vertu du premier alinéa est
+divisé par le nombre de ces personnes.
+
+IV. – Le redevable de la taxe déclare, au plus tard le deuxième jour ouvré
+suivant le 1er mai de l'année d'imposition, le nombre de stations
+radioélectriques par commune et département.
+
+Le contrôle, le recouvrement, le contentieux, les garanties, sûretés et
+privilèges sont régis comme en matière de cotisation foncière des entreprises.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-04| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontants:
+  résultat simple_2026 contenu ImpositionStation
+  résultat simple_2017 contenu ImpositionStation
+  résultat veille_2019 contenu ImpositionStation
+  résultat a2019 contenu ImpositionStation
+  résultat émetteur contenu ImpositionStation
+  résultat nouvelle_3 contenu ImpositionStation
+  résultat nouvelle_4 contenu ImpositionStation
+  résultat blanche_nouvelle contenu ImpositionStation
+  résultat partagée contenu ImpositionStation
+  résultat haut_débit contenu ImpositionStation
+  résultat aménagement_2018 contenu ImpositionStation
+  résultat aménagement_2019 contenu ImpositionStation
+  résultat aménagement_6 contenu ImpositionStation
+  résultat audiovisuelle contenu ImpositionStation
+  résultat radio_locale contenu ImpositionStation
+
+champ d'application TestMontants:
+  définition simple_2026 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station -- nouvelle: faux
+      -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion simple_2026.montant = 1 884 € et simple_2026.assujetti
+  assertion simple_2026.date_limite_déclaration = |2026-05-05|
+  définition simple_2017 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2017-12-31| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion simple_2017.montant = 1 620 €
+  # La rédaction du 1er janvier 2019 garde le tarif de 2018.
+  définition veille_2019 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2019-06-07| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion veille_2019.montant = 1 636 € et veille_2019.année_du_tarif = 2018
+  définition a2019 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2019-12-31| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion a2019.montant = 1 657 €
+  définition émetteur égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: ÉmetteurSansAccord
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion émetteur.montant = 188,40 €
+  définition nouvelle_3 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station
+      -- nouvelle: vrai -- rang_année_imposition: 3 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion nouvelle_3.montant = 471 €
+  définition nouvelle_4 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station
+      -- nouvelle: vrai -- rang_année_imposition: 4 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion nouvelle_4.montant = 1 884 €
+  définition blanche_nouvelle égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station
+      -- nouvelle: vrai -- rang_année_imposition: 1 -- zone_blanche: vrai
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion blanche_nouvelle.montant = 235,50 €
+  définition partagée égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 3 }
+  assertion partagée.montant = 628 €
+  définition haut_débit égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: vrai -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion non haut_débit.assujetti et haut_débit.montant = 0 €
+  # Exonération d'aménagement numérique : pas dans la rédaction de 2018.
+  définition aménagement_2018 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2018-12-31| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 1 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: vrai -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion aménagement_2018.montant = 1 636 €
+  définition aménagement_2019 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2019-01-01| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 1 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: vrai -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion aménagement_2019.montant = 0 €
+  définition aménagement_6 égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: Station
+      -- nouvelle: faux -- rang_année_imposition: 6 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: vrai -- radio_locale: faux
+      -- nombre_utilisateurs: 1 }
+  assertion aménagement_6.montant = 1 884 €
+  définition audiovisuelle égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: StationAudiovisuelle
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: faux
+      -- nombre_utilisateurs: 2 }
+  assertion audiovisuelle.montant = 270 €
+  définition radio_locale égal à résultat de ImpositionStation avec
+    { -- date_appréciation: |2026-12-31| -- catégorie: StationAudiovisuelle
+      -- nouvelle: faux -- rang_année_imposition: 10 -- zone_blanche: faux
+      -- zone_sans_haut_débit: faux -- montagne_2017_2020: faux
+      -- aménagement_numérique: faux -- radio_locale: vrai
+      -- nombre_utilisateurs: 2 }
+  assertion radio_locale.montant = 0 €
+```
