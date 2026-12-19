@@ -1,0 +1,306 @@
+> Module Cgi_1635_quater_h
+
+## Code général des impôts, article 1635 quater H
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre IV : Impositions perçues au profit des collectivités territoriales et des établissements publics de coopération intercommunale ; Chapitre Ier ; Section 1 : Taxe d'aménagement ; Sous-section 6 : Assiette de la taxe_
+
+**Taxe d'aménagement : valeur forfaitaire par mètre carré.** Le champ
+ValeurForfaitaire donne la valeur par mètre carré de surface de la
+construction (ou, à compter du 16 février 2025, de la surface transformée)
+du 1° : hors région d'Île-de-France et dans cette région, selon la
+rédaction. Chaque rédaction porte les valeurs actualisées de l'année : 820 €
+et 929 € (2022), 885 € et 1 003 € (2023), 914 € et 1 036 € (2024), 930 € et
+1 054 € (2025), 892 € et 1 011 € (2026). Le champ en tire l'assiette de la
+construction : surface × valeur.
+
+Lectures retenues : la date d'appréciation est celle du fait générateur
+(délivrance de l'autorisation d'urbanisme), dont les règles s'appliquent
+selon le II de l'article 1635 quater F ; la surface est donnée en entrée
+(surface de plancher du décret) ; l'abattement de 50 % est à l'article
+1635 quater I (module Cgi_1635_quater_i) ; la valeur des aménagements et
+installations (2°, article 1635 quater J) n'est pas écrite. Avant le 1er
+septembre 2022, la taxe relevait du code de l'urbanisme : aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1635quaterh_2022_09_01
+  -- Cgi1635quaterh_2023_06_03
+  -- Cgi1635quaterh_2024_06_02
+  -- Cgi1635quaterh_2025_02_16
+  -- Cgi1635quaterh_2025_06_19
+  -- Cgi1635quaterh_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ValeurForfaitaire:
+  # Jour du fait générateur (autorisation de construire).
+  entrée date_appréciation contenu date
+  entrée île_de_france contenu booléen
+  # Surface de plancher de la construction, en mètres carrés.
+  entrée surface contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat valeur_par_mètre_carré contenu argent
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Cgi1635quaterh_2022_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi1635quaterh_2023_06_03
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi1635quaterh_2024_06_02
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1635quaterh_2025_02_16
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi1635quaterh_2025_06_19
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1635quaterh_2026_07_01
+```
+
+### Version du 2022-09-01 au 2023-06-03 | LEGIARTI000045913771
+
+L'assiette de la taxe d'aménagement est constituée par :
+
+1° Le produit de la surface de la construction par la valeur par mètre carré
+de cette surface, fixée forfaitairement à 820 € pour les communes situées hors
+de la région d'Ile-de-France et à 929 € pour les communes situées dans la
+région d'Ile-de-France.
+
+La surface de la construction s'entend de la somme des surfaces de plancher de
+chaque niveau clos et couvert, calculées à partir du nu intérieur des façades
+du bâtiment dans des conditions définies par décret.
+
+Les valeurs par mètre carré sont actualisées au 1er janvier de chaque année en
+fonction du dernier indice du coût de la construction publié par l'Institut
+national de la statistique et des études économiques. Les valeurs sont
+arrondies, s'il y a lieu, à l'euro inférieur ;
+
+2° La valeur des aménagements et installations, fixée forfaitairement dans les
+conditions prévues à l'article 1635 quater J.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623411
+
+L'assiette de la taxe d'aménagement est constituée par :
+
+1° Le produit de la surface de la construction par la valeur par mètre carré
+de cette surface, fixée forfaitairement à 885 € pour les communes situées hors
+de la région d'Ile-de-France et à 1 003 € pour les communes situées dans la
+région d'Ile-de-France.
+
+La surface de la construction s'entend de la somme des surfaces de plancher de
+chaque niveau clos et couvert, calculées à partir du nu intérieur des façades
+du bâtiment dans des conditions définies par décret.
+
+Les valeurs par mètre carré sont actualisées au 1er janvier de chaque année en
+fonction du dernier indice du coût de la construction publié par l'Institut
+national de la statistique et des études économiques. Les valeurs sont
+arrondies, s'il y a lieu, à l'euro inférieur ;
+
+2° La valeur des aménagements et installations, fixée forfaitairement dans les
+conditions prévues à l'article 1635 quater J.
+
+### Version du 2024-06-02 au 2025-02-16 | LEGIARTI000049641227
+
+L'assiette de la taxe d'aménagement est constituée par :
+
+1° Le produit de la surface de la construction par la valeur par mètre carré
+de cette surface, fixée forfaitairement à 914 € pour les communes situées hors
+de la région d'Ile-de-France et à 1 036 € pour les communes situées dans la
+région d'Ile-de-France.
+
+La surface de la construction s'entend de la somme des surfaces de plancher de
+chaque niveau clos et couvert, calculées à partir du nu intérieur des façades
+du bâtiment dans des conditions définies par décret.
+
+Les valeurs par mètre carré sont actualisées au 1er janvier de chaque année en
+fonction du dernier indice du coût de la construction publié par l'Institut
+national de la statistique et des études économiques. Les valeurs sont
+arrondies, s'il y a lieu, à l'euro inférieur ;
+
+2° La valeur des aménagements et installations, fixée forfaitairement dans les
+conditions prévues à l'article 1635 quater J.
+
+### Version du 2025-02-16 au 2025-06-19 | LEGIARTI000051219754
+
+L'assiette de la taxe d'aménagement est constituée par :
+
+1° Le produit de la surface de la construction ou de la surface transformée
+dans les conditions prévues au dernier alinéa de l'article 1635 quater B par
+la valeur par mètre carré de cette surface, fixée forfaitairement à 914 € pour
+les communes situées hors de la région d'Ile-de-France et à 1 036 € pour les
+communes situées dans la région d'Ile-de-France.
+
+La surface de la construction ou la surface transformée s'entend de la somme
+des surfaces de plancher de chaque niveau clos et couvert, calculées à partir
+du nu intérieur des façades du bâtiment dans des conditions définies par
+décret.
+
+Les valeurs par mètre carré sont actualisées au 1er janvier de chaque année en
+fonction du dernier indice du coût de la construction publié par l'Institut
+national de la statistique et des études économiques. Les valeurs sont
+arrondies, s'il y a lieu, à l'euro inférieur ;
+
+2° La valeur des aménagements et installations, fixée forfaitairement dans les
+conditions prévues à l'article 1635 quater J.
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051764598
+
+L'assiette de la taxe d'aménagement est constituée par :
+
+1° Le produit de la surface de la construction ou de la surface transformée
+dans les conditions prévues au dernier alinéa de l'article 1635 quater B par
+la valeur par mètre carré de cette surface, fixée forfaitairement à 930 € pour
+les communes situées hors de la région d'Ile-de-France et à 1 054 € pour les
+communes situées dans la région d'Ile-de-France.
+
+La surface de la construction ou la surface transformée s'entend de la somme
+des surfaces de plancher de chaque niveau clos et couvert, calculées à partir
+du nu intérieur des façades du bâtiment dans des conditions définies par
+décret.
+
+Les valeurs par mètre carré sont actualisées au 1er janvier de chaque année en
+fonction du dernier indice du coût de la construction publié par l'Institut
+national de la statistique et des études économiques. Les valeurs sont
+arrondies, s'il y a lieu, à l'euro inférieur ;
+
+2° La valeur des aménagements et installations, fixée forfaitairement dans les
+conditions prévues à l'article 1635 quater J.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373090
+
+L'assiette de la taxe d'aménagement est constituée par :
+
+1° Le produit de la surface de la construction ou de la surface transformée
+dans les conditions prévues au dernier alinéa de l'article 1635 quater B par
+la valeur par mètre carré de cette surface, fixée forfaitairement à 892 € pour
+les communes situées hors de la région d'Ile-de-France et à 1 011 € pour les
+communes situées dans la région d'Ile-de-France.
+
+La surface de la construction ou la surface transformée s'entend de la somme
+des surfaces de plancher de chaque niveau clos et couvert, calculées à partir
+du nu intérieur des façades du bâtiment dans des conditions définies par
+décret.
+
+Les valeurs par mètre carré sont actualisées au 1er janvier de chaque année en
+fonction du dernier indice du coût de la construction publié par l'Institut
+national de la statistique et des études économiques. Les valeurs sont
+arrondies, s'il y a lieu, à l'euro inférieur ;
+
+2° La valeur des aménagements et installations, fixée forfaitairement dans les
+conditions prévues à l'article 1635 quater J.
+
+```catala
+champ d'application ValeurForfaitaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 1° : « fixée forfaitairement à [...] pour les communes situées hors de la
+  # région d'Ile-de-France et à [...] pour les communes situées dans la
+  # région d'Ile-de-France ».
+  définition valeur_par_mètre_carré égal à
+    selon texte sous forme
+    -- AucunTexte: 0 €
+    -- Cgi1635quaterh_2022_09_01: si île_de_france alors 929 € sinon 820 €
+    -- Cgi1635quaterh_2023_06_03: si île_de_france alors 1 003 € sinon 885 €
+    -- Cgi1635quaterh_2024_06_02: si île_de_france alors 1 036 € sinon 914 €
+    -- Cgi1635quaterh_2025_02_16: si île_de_france alors 1 036 € sinon 914 €
+    -- Cgi1635quaterh_2025_06_19: si île_de_france alors 1 054 € sinon 930 €
+    -- Cgi1635quaterh_2026_07_01: si île_de_france alors 1 011 € sinon 892 €
+
+  définition assiette égal à valeur_par_mètre_carré * surface
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu ValeurForfaitaire
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-08-31| }).texte
+  définition r égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2022-08-31| -- île_de_france: faux
+    -- surface: 100,0 }
+  assertion texte sous forme AucunTexte
+  assertion non r.applicable et r.assiette = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat v2022 contenu ValeurForfaitaire
+  résultat v2023 contenu ValeurForfaitaire
+  résultat v2024 contenu ValeurForfaitaire
+  résultat v2025_fev contenu ValeurForfaitaire
+  résultat v2025 contenu ValeurForfaitaire
+  résultat v2026_juin contenu ValeurForfaitaire
+  résultat v2026 contenu ValeurForfaitaire
+
+champ d'application TestValeurs:
+  définition v2022 égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2022-09-01| -- île_de_france: faux
+    -- surface: 250,5 }
+  définition v2023 égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2023-06-03| -- île_de_france: vrai
+    -- surface: 100,0 }
+  définition v2024 égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2024-06-02| -- île_de_france: faux
+    -- surface: 100,0 }
+  définition v2025_fev égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2025-06-18| -- île_de_france: vrai
+    -- surface: 100,0 }
+  définition v2025 égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2025-06-19| -- île_de_france: vrai
+    -- surface: 100,0 }
+  définition v2026_juin égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2026-06-30| -- île_de_france: faux
+    -- surface: 100,0 }
+  # Entrepôt de 30 000 m² : assiette au-delà de 2^31 centimes.
+  définition v2026 égal à résultat de ValeurForfaitaire avec {
+    -- date_appréciation: |2026-07-01| -- île_de_france: faux
+    -- surface: 30000,0 }
+  assertion v2022.valeur_par_mètre_carré = 820 €
+  assertion v2022.assiette = 205 410 €
+  assertion v2023.valeur_par_mètre_carré = 1 003 €
+  assertion v2024.valeur_par_mètre_carré = 914 €
+  assertion v2025_fev.valeur_par_mètre_carré = 1 036 €
+  assertion v2025.valeur_par_mètre_carré = 1 054 €
+  assertion v2026_juin.valeur_par_mètre_carré = 930 €
+  assertion v2026.valeur_par_mètre_carré = 892 €
+  assertion v2026.assiette = 26 760 000 €
+```

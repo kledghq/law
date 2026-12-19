@@ -1,0 +1,129 @@
+> Module Cgi_1635_quater_m
+
+## Code général des impôts, article 1635 quater M
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre IV : Impositions perçues au profit des collectivités territoriales et des établissements publics de coopération intercommunale ; Chapitre Ier ; Section 1 : Taxe d'aménagement ; Sous-section 7 : Taux d'imposition_
+
+**Taxe d'aménagement : limites des taux.** Le champ LimitesDesTaux donne
+les bornes du taux que fixe chaque collectivité : commune ou établissement
+public de coopération intercommunale à fiscalité propre, de 1 % à 5 % (I) ;
+département, au plus 2,5 % (II) ; région d'Île-de-France, au plus 1 % (III).
+Il dit si des taux votés, donnés en entrée, sont dans ces bornes. Le
+relèvement du taux communal jusqu'à 20 % dans certains secteurs (article
+1635 quater N) n'est pas écrit : un taux communal au-delà de 5 % est dit
+hors bornes. Avant le 1er septembre 2022, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1635quaterm_2022_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LimitesDesTaux:
+  entrée date_appréciation contenu date
+  entrée taux_commune contenu décimal
+  entrée taux_département contenu décimal
+  entrée taux_région contenu décimal
+  interne texte contenu Texte
+  résultat taux_commune_minimal contenu décimal
+  résultat taux_commune_maximal contenu décimal
+  résultat taux_département_maximal contenu décimal
+  résultat taux_région_maximal contenu décimal
+  résultat dans_les_bornes contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Cgi1635quaterm_2022_09_01
+```
+
+### Version à compter du 2022-09-01 | LEGIARTI000045913785
+
+I.-Le taux de taxe d'aménagement fixé par une commune ou un établissement
+public de coopération intercommunale à fiscalité propre ne peut être inférieur
+à 1 % et ne peut excéder 5 %.
+
+II.-Le taux de taxe d'aménagement fixé par un département ne peut excéder 2,5
+%.
+
+III.-Le taux de taxe d'aménagement fixé par la région d'Ile-de-France ne peut
+excéder 1 %.
+
+```catala
+champ d'application LimitesDesTaux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, II et III.
+  définition taux_commune_minimal égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 1 %
+  définition taux_commune_maximal égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 5 %
+  définition taux_département_maximal égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 2,5 %
+  définition taux_région_maximal égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 1 %
+
+  définition dans_les_bornes égal à
+    non (texte sous forme AucunTexte)
+    et taux_commune >= taux_commune_minimal
+    et taux_commune <= taux_commune_maximal
+    et taux_département >= 0,0
+    et taux_département <= taux_département_maximal
+    et taux_région >= 0,0
+    et taux_région <= taux_région_maximal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu LimitesDesTaux
+
+champ d'application TestAvant:
+  définition r égal à résultat de LimitesDesTaux avec {
+    -- date_appréciation: |2022-08-31| -- taux_commune: 3 %
+    -- taux_département: 1 % -- taux_région: 0,0 }
+  assertion non r.dans_les_bornes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBornes:
+  résultat ordinaire contenu LimitesDesTaux
+  résultat aux_bornes contenu LimitesDesTaux
+  résultat trop_bas contenu LimitesDesTaux
+  résultat trop_haut contenu LimitesDesTaux
+
+champ d'application TestBornes:
+  définition ordinaire égal à résultat de LimitesDesTaux avec {
+    -- date_appréciation: |2022-09-01| -- taux_commune: 3 %
+    -- taux_département: 1,5 % -- taux_région: 0,0 }
+  définition aux_bornes égal à résultat de LimitesDesTaux avec {
+    -- date_appréciation: |2026-01-01| -- taux_commune: 5 %
+    -- taux_département: 2,5 % -- taux_région: 1 % }
+  définition trop_bas égal à résultat de LimitesDesTaux avec {
+    -- date_appréciation: |2026-01-01| -- taux_commune: 0,5 %
+    -- taux_département: 1 % -- taux_région: 0,0 }
+  définition trop_haut égal à résultat de LimitesDesTaux avec {
+    -- date_appréciation: |2026-01-01| -- taux_commune: 3 %
+    -- taux_département: 2,6 % -- taux_région: 0,0 }
+  assertion ordinaire.dans_les_bornes
+  assertion aux_bornes.dans_les_bornes
+  assertion non trop_bas.dans_les_bornes
+  assertion non trop_haut.dans_les_bornes
+  assertion ordinaire.taux_commune_maximal = 0,05
+```
