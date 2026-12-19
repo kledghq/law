@@ -34,7 +34,23 @@ quand une déclaration omet des comptes et en déclare d'autres de façon
 inexacte ; la limite de 10 000 € vaut aussi pour les montants portés à
 1 500 € et 250 €.
 
-Les autres amendes de l'article (I, 2 à 6, III à IX, XI à XV) ne sont pas
+Le champ PlafondAbattement écrit le 2 du I : l'amende du 1 est plafonnée à
+750 € par déclaration lorsque des revenus distribués sont déclarés à tort
+comme non éligibles à l'abattement de 40 % (l'erreur est donnée en entrée).
+Lecture retenue : le plafond vaut pour l'amende du 1 née de cette seule
+erreur. Le champ AmendeQualificationDesIntérêts écrit le 3 du I, l'amende
+annuelle de 25 000 € de l'organisme dont les documents conduisent à tort à
+ne pas qualifier d'intérêts les revenus des cessions, rachats ou
+remboursements de ses parts ou actions. Le champ AmendeIndividualisation
+écrit le 4 du I : 150 € par information omise ou erronée dans
+l'individualisation des sommes de l'article 242 ter B, dans la limite de
+500 € par déclaration, rien pour une infraction commise sur la base des
+informations fournies à l'établissement payeur. Le 2 à 4 du I sont les
+mêmes dans toutes les rédactions tenues ; la décharge de responsabilité des
+établissements payeurs (2 du I, fin, et second alinéa) n'est pas un
+montant et n'est pas écrite.
+
+Les autres amendes de l'article (I, 5 et 6, III à IX, XI à XV) ne sont pas
 écrites. Rédactions tenues depuis celle en vigueur le 1er janvier 2019.
 
 ```catala-metadata
@@ -95,6 +111,42 @@ déclaration champ d'application AmendeActifsNumériques:
   résultat applicable contenu booléen
   résultat montant_par_non_déclaré contenu argent
   résultat montant_par_omission contenu argent
+  résultat plafond contenu argent
+  résultat amende contenu argent
+
+# I, 2 : plafond de l'amende du 1 quand des revenus distribués sont déclarés
+# à tort comme non éligibles à l'abattement de 40 %.
+déclaration champ d'application PlafondAbattement:
+  entrée date_appréciation contenu date
+  # Amende du 1 née de l'omission.
+  entrée amende_du_1 contenu argent
+  # Les revenus distribués ont été déclarés à tort comme non éligibles.
+  entrée déclarés_à_tort_non_éligibles contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat plafond contenu argent
+  résultat amende contenu argent
+
+# I, 3 : amende annuelle de l'organisme dont les documents conduisent à tort
+# à ne pas qualifier d'intérêts certains revenus.
+déclaration champ d'application AmendeQualificationDesIntérêts:
+  entrée date_appréciation contenu date
+  entrée informations_erronées contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat amende contenu argent
+
+# I, 4 : absence d'individualisation des sommes de l'article 242 ter B et
+# insuffisance de déclaration.
+déclaration champ d'application AmendeIndividualisation:
+  entrée date_appréciation contenu date
+  entrée informations_omises_ou_erronées contenu entier
+  # Infractions commises sur la base des informations fournies à
+  # l'établissement payeur (article 242 ter B).
+  entrée sur_la_base_des_informations_fournies contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat montant_par_information contenu argent
   résultat plafond contenu argent
   résultat amende contenu argent
 ```
@@ -2157,6 +2209,51 @@ champ d'application AmendeActifsNumériques:
     si brute > plafond alors plafond sinon brute
 ```
 
+```catala
+champ d'application PlafondAbattement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, 2 : « L'amende fiscale prévue au 1 est plafonnée à 750 € par
+  # déclaration lorsque des revenus distribués sont déclarés à tort comme non
+  # éligibles à l'abattement de 40 % ».
+  définition plafond égal à si applicable alors 750 € sinon 0 €
+  définition amende égal à
+    si non applicable alors 0 €
+    sinon si déclarés_à_tort_non_éligibles et amende_du_1 > plafond
+    alors plafond
+    sinon amende_du_1
+
+champ d'application AmendeQualificationDesIntérêts:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, 3 : « est passible d'une amende fiscale annuelle de 25 000 € ».
+  définition amende égal à
+    si applicable et informations_erronées alors 25 000 € sinon 0 €
+
+champ d'application AmendeIndividualisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, 4 : « une amende fiscale de 150 € par information omise ou erronée,
+  # dans la limite de 500 € par déclaration. Cette amende n'est pas
+  # applicable pour les infractions commises sur la base des informations
+  # fournies à l'établissement payeur ».
+  définition montant_par_information égal à
+    si applicable alors 150 € sinon 0 €
+  définition plafond égal à si applicable alors 500 € sinon 0 €
+  définition amende égal à
+    si non applicable ou sur_la_base_des_informations_fournies alors 0 €
+    sinon
+      soit brute égal à
+        montant_par_information * (décimal de informations_omises_ou_erronées)
+      dans si brute > plafond alors plafond sinon brute
+```
+
 ### Tests
 
 ```catala
@@ -2286,4 +2383,60 @@ champ d'application TestActifsNumériques:
   assertion majorée.amende = 1 750 €
   assertion plafonnée.amende = 10 000 €
   assertion en_2030.amende = 5 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIfu:
+  résultat plafonnée contenu PlafondAbattement
+  résultat sous_le_plafond contenu PlafondAbattement
+  résultat autre_erreur contenu PlafondAbattement
+  résultat plafond_2018 contenu PlafondAbattement
+  résultat intérêts contenu AmendeQualificationDesIntérêts
+  résultat intérêts_2030 contenu AmendeQualificationDesIntérêts
+  résultat trois contenu AmendeIndividualisation
+  résultat quatre contenu AmendeIndividualisation
+  résultat fournies contenu AmendeIndividualisation
+  résultat individualisation_2018 contenu AmendeIndividualisation
+
+champ d'application TestIfu:
+  # Amende du 1 au-delà de 2^31 centimes, ramenée à 750 €.
+  définition plafonnée égal à résultat de PlafondAbattement avec {
+    -- date_appréciation: |2026-12-19| -- amende_du_1: 25 000 000 €
+    -- déclarés_à_tort_non_éligibles: vrai }
+  assertion plafonnée.amende = 750 €
+  définition sous_le_plafond égal à résultat de PlafondAbattement avec {
+    -- date_appréciation: |2019-01-01| -- amende_du_1: 749,99 €
+    -- déclarés_à_tort_non_éligibles: vrai }
+  assertion sous_le_plafond.amende = 749,99 €
+  définition autre_erreur égal à résultat de PlafondAbattement avec {
+    -- date_appréciation: |2030-01-01| -- amende_du_1: 25 000 000 €
+    -- déclarés_à_tort_non_éligibles: faux }
+  assertion autre_erreur.amende = 25 000 000 €
+  définition plafond_2018 égal à résultat de PlafondAbattement avec {
+    -- date_appréciation: |2018-12-31| -- amende_du_1: 1 000 €
+    -- déclarés_à_tort_non_éligibles: vrai }
+  assertion non plafond_2018.applicable et plafond_2018.amende = 0 €
+  définition intérêts égal à résultat de AmendeQualificationDesIntérêts avec {
+    -- date_appréciation: |2026-07-01| -- informations_erronées: vrai }
+  assertion intérêts.amende = 25 000 €
+  définition intérêts_2030 égal à résultat de AmendeQualificationDesIntérêts
+    avec { -- date_appréciation: |2030-01-01| -- informations_erronées: faux }
+  assertion intérêts_2030.amende = 0 €
+  définition trois égal à résultat de AmendeIndividualisation avec {
+    -- date_appréciation: |2026-06-27| -- informations_omises_ou_erronées: 3
+    -- sur_la_base_des_informations_fournies: faux }
+  assertion trois.amende = 450 €
+  définition quatre égal à résultat de AmendeIndividualisation avec {
+    -- date_appréciation: |2026-06-27| -- informations_omises_ou_erronées: 4
+    -- sur_la_base_des_informations_fournies: faux }
+  assertion quatre.amende = 500 €
+  définition fournies égal à résultat de AmendeIndividualisation avec {
+    -- date_appréciation: |2026-06-27| -- informations_omises_ou_erronées: 4
+    -- sur_la_base_des_informations_fournies: vrai }
+  assertion fournies.amende = 0 €
+  définition individualisation_2018 égal à résultat de AmendeIndividualisation
+    avec { -- date_appréciation: |2018-12-31| -- informations_omises_ou_erronées: 4
+    -- sur_la_base_des_informations_fournies: faux }
+  assertion individualisation_2018.amende = 0 €
 ```

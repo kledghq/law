@@ -26,6 +26,15 @@ proche ») ; entre parenthèses, la case de la déclaration n° 2042 :
   soumis au seul prélèvement de solidarité ; la zone DQ n'est alors pas
   complétée pour eux.
 
+Le champ ZonesDuNonRésident porte les paiements faits à un bénéficiaire
+établi ou fiscalement domicilié hors de France : en zone BN la base, le
+montant brut ; en zone BP le prélèvement ou la retenue opéré, sans les
+prélèvements sociaux, zéro pour un revenu dispensé (sauf les établissements
+financiers européens qui acquittent eux-mêmes la retenue, que la notice met
+à part et qui ne sont pas écrits) ; chacune arrondie à l'euro le plus
+proche. Lecture retenue : les paiements de l'année au même bénéficiaire
+s'additionnent avant l'arrondi, comme pour les autres zones.
+
 Ce que le feuillet laisse au déclarant est une entrée : pour chaque
 paiement, sa nature (l'éligibilité à l'abattement de 40 % est celle du 2°
 du 3 de l'article 158 du CGI, module Cgi_158), son montant brut, le
@@ -66,6 +75,17 @@ déclaration champ d'application ZonesDuBénéficiaire:
   résultat ad contenu argent
   résultat dq contenu argent
   résultat bx contenu argent
+# Un paiement à un bénéficiaire établi ou domicilié hors de France.
+déclaration structure PaiementÀUnNonRésident:
+  donnée montant_brut contenu argent
+  # Prélèvement ou retenue à la source opéré (prélèvements sociaux exclus) ;
+  # zéro pour un revenu dispensé.
+  donnée retenue contenu argent
+
+déclaration champ d'application ZonesDuNonRésident:
+  entrée paiements contenu liste de PaiementÀUnNonRésident
+  résultat bn contenu argent
+  résultat bp contenu argent
 ```
 
 ```catala
@@ -98,6 +118,18 @@ champ d'application ZonesDuBénéficiaire:
       (liste de p parmi paiements tel que
         p.prélèvements_sociaux = SeulPrélèvementDeSolidarité)
       en p.montant_brut))
+champ d'application ZonesDuNonRésident:
+  # « Les revenus doivent être déclarés en zone BN pour la base de
+  # prélèvement et en zone BP pour le montant du prélèvement. » ; revenus
+  # dispensés : « la zone relative au montant du prélèvement (zone BP) étant
+  # alors égale à zéro » ; « Ne doivent pas y figurer les prélèvements
+  # sociaux. »
+  définition bn égal à
+    arrondi de (Argent.somme de
+      (transforme chaque p parmi paiements en p.montant_brut))
+  définition bp égal à
+    arrondi de (Argent.somme de
+      (transforme chaque p parmi paiements en p.retenue))
 ```
 
 
@@ -304,6 +336,7 @@ déclaration énumération DépartementDeNaissance:
 
 déclaration champ d'application Feuillet:
   entrée paiements contenu liste de Paiement
+  entrée paiements_non_résidents contenu liste de PaiementÀUnNonRésident
   entrée montants contenu liste de MontantDeZone
   entrée pour_compte_de_tiers contenu booléen
   entrée bénéficiaire contenu Bénéficiaire
@@ -317,6 +350,7 @@ déclaration champ d'application Feuillet:
   entrée date_d_ouverture_du_pep contenu optionnel de date
   entrée exercice_décalé contenu booléen
   interne zones contenu ZonesDuBénéficiaire
+  interne zones_non_résident contenu ZonesDuNonRésident
   interne montant_porté contenu argent dépend de zone contenu ZoneDeMontant
   interne montant_des_paiements contenu argent dépend de zone contenu ZoneDeMontant
   interne montant contenu argent dépend de zone contenu ZoneDeMontant
@@ -382,6 +416,8 @@ déclaration champ d'application Feuillet:
 champ d'application Feuillet:
   définition zones égal à résultat de ZonesDuBénéficiaire avec {
     -- paiements: paiements }
+  définition zones_non_résident égal à résultat de ZonesDuNonRésident avec {
+    -- paiements: paiements_non_résidents }
   définition montant_porté de zone égal à
     Argent.somme de (transforme chaque m parmi
       (liste de m parmi montants tel que m.zone = zone) en m.montant)
@@ -394,6 +430,8 @@ champ d'application Feuillet:
     -- ZoneAD: zones.ad
     -- ZoneDQ: zones.dq
     -- ZoneBX: zones.bx
+    -- ZoneBN: zones_non_résident.bn
+    -- ZoneBP: zones_non_résident.bp
     -- n'importe quel : 0 €
   # « arrondissez la base imposable et l'impôt à l'euro le plus proche ».
   définition montant de zone égal à
@@ -483,6 +521,7 @@ champ d'application TestFeuillet:
   # Un dividende de 1 000,40 € avec prélèvements sociaux et 12,8 %, des
   # jetons de présence de 99,50 € et des frais de 10,49 €.
   définition r égal à résultat de Feuillet avec {
+    -- paiements_non_résidents: []
     -- paiements: [ Paiement {
       -- nature: RevenusDistribuésÉligibles -- montant_brut: 1 000,40 €
       -- prélèvement: 128,05 € -- prélèvements_sociaux: Appliqués } ]
@@ -504,6 +543,7 @@ champ d'application TestFeuillet:
   assertion r.zone_ab = B et r.zone_ao = Case2 et r.zone_af = Code99
   assertion r.zone_ac = Présent contenu |1980-02-29| et non r.zone_cy
   définition joint égal à résultat de Feuillet avec {
+    -- paiements_non_résidents: []
     -- paiements: [] -- montants: [] -- pour_compte_de_tiers: vrai
     -- bénéficiaire: PersonnePhysiqueFemme -- né_à_l_étranger: faux
     -- nature_du_compte: NonIndiquée
@@ -514,6 +554,7 @@ champ d'application TestFeuillet:
   assertion joint.zone_ab = T et joint.zone_ao = Case1
   assertion joint.zone_af = CodeDuDépartement
   définition société égal à résultat de Feuillet avec {
+    -- paiements_non_résidents: []
     -- paiements: [] -- montants: [
       MontantDeZone { -- zone: ZoneBN -- montant: 100 € };
       MontantDeZone { -- zone: ZoneBP -- montant: 12,80 € } ]
@@ -1355,4 +1396,41 @@ champ d'application TestDispenseRuyterGros:
   assertion ruyter.ay = 2 000 € et ruyter.dq = 0 € et ruyter.bx = 2 000 €
   assertion gros.ay = 30 000 000 € et gros.ad = 3 840 000 €
   assertion gros.dq = 30 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNonRésident:
+  résultat exemple contenu ZonesDuNonRésident
+  résultat dispensé contenu ZonesDuNonRésident
+  résultat feuillet contenu Feuillet
+
+champ d'application TestNonRésident:
+  # Notice : « un dividende de 100 € a été distribué hors de France avec
+  # application d'une retenue à la source au taux de 12,8 %. Il convient de
+  # reporter 100 dans la zone BN et 13 dans la zone BP. »
+  définition exemple égal à résultat de ZonesDuNonRésident avec {
+    -- paiements: [ PaiementÀUnNonRésident {
+      -- montant_brut: 100 € -- retenue: 12,80 € } ] }
+  assertion exemple.bn = 100 € et exemple.bp = 13 €
+  # Un revenu dispensé : BP égale à zéro ; montants au-delà de 2^31
+  # centimes.
+  définition dispensé égal à résultat de ZonesDuNonRésident avec {
+    -- paiements: [
+      PaiementÀUnNonRésident { -- montant_brut: 30 000 000,40 € -- retenue: 0 € };
+      PaiementÀUnNonRésident { -- montant_brut: 0,20 € -- retenue: 0 € } ] }
+  assertion dispensé.bn = 30 000 001 € et dispensé.bp = 0 €
+  définition feuillet égal à résultat de Feuillet avec {
+    -- paiements: []
+    -- paiements_non_résidents: [ PaiementÀUnNonRésident {
+      -- montant_brut: 100 € -- retenue: 12,80 € } ]
+    -- montants: [ MontantDeZone { -- zone: ZoneBN -- montant: 50 € } ]
+    -- pour_compte_de_tiers: faux
+    -- bénéficiaire: PersonneMorale -- né_à_l_étranger: faux
+    -- nature_du_compte: NonIndiquée -- type_de_compte: NonIndiqué
+    -- période_de_référence: Absent -- date_de_naissance: Absent
+    -- date_d_ouverture_du_plan: Absent -- date_du_premier_retrait: Absent
+    -- date_d_ouverture_du_pep: Absent -- exercice_décalé: faux }
+  assertion feuillet.zone_bn = 150 € et feuillet.zone_bp = 13 €
+  assertion feuillet.zone_ay = 0 € et feuillet.zone_dq = 0 €
 ```

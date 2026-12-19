@@ -154,6 +154,8 @@ déclaration énumération Retraitement:
   # Résultats bénéficiaires d'une entité établie dans un pays à fiscalité
   # privilégiée (art. 209 B du CGI), à réintégrer.
   -- BénéficesArticle209B
+  # Charges et dépenses somptuaires (art. 39-4 du CGI).
+  -- DépensesSomptuaires
 
 déclaration énumération LigneDuTableau:
   -- Ligne316
@@ -1130,6 +1132,11 @@ champ d'application LigneDuRetraitement:
     # Lecture retenue : le tableau et sa notice ne nomment pas les résultats
     # de l'article 209 B du CGI ; ligne 330 « Divers à réintégrer ».
     -- BénéficesArticle209B: Ligne330
+    # Notice, « 330 Divers à réintégrer » : « les charges ayant trait à
+    # l'exercice de la chasse ou de la pêche, à la disposition de résidences
+    # [...] ou de bateaux de plaisance », les dépenses de l'article 39-4 du
+    # CGI ; le tableau n'a pas de ligne propre.
+    -- DépensesSomptuaires: Ligne330
   définition dont égal à
     selon retraitement sous forme
     -- IntérêtsExcédentairesDesComptesCourants: Présent contenu Ligne247
@@ -1775,4 +1782,15 @@ champ d'application TestDiversEt209B:
   assertion divers_moins.ligne sous forme Ligne350 et non divers_moins.réintégration
   assertion divers_moins.dont sous forme Absent
   assertion cfc.ligne sous forme Ligne330 et cfc.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDépensesSomptuaires:
+  résultat r contenu LigneDuRetraitement
+
+champ d'application TestDépensesSomptuaires:
+  définition r égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: DépensesSomptuaires }
+  assertion r.ligne sous forme Ligne330 et r.réintégration
 ```
