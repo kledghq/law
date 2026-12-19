@@ -1,0 +1,725 @@
+> Module Lpf_l169
+
+## Livre des procédures fiscales, article L169
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre IV : Les délais de prescription ; Section I : Impôts directs et taxes assimilées ; I : Impôts directs d'État ; A : Dispositions générales_
+
+**Délai de reprise en impôt sur le revenu et en impôt sur les sociétés.** Le
+champ DroitDeReprise donne le dernier jour où l'administration peut exercer
+son droit de reprise : la fin de la troisième année qui suit celle au titre
+de laquelle l'imposition est due (premier alinéa), la fin de la dixième
+année en cas d'activité occulte (deuxième alinéa : déclarations non déposées
+dans le délai légal et activité non déclarée à un centre de formalités ou au
+greffe, ou illicite ; l'appelant le dit). Lecture retenue : l'impôt sur les
+sociétés d'un exercice est dû au titre de l'année de sa clôture. Les autres
+alinéas (comptes et avoirs à l'étranger, agréments, déficits des groupes,
+fausse domiciliation à l'étranger) ne sont pas écrits. Rédactions en vigueur
+depuis le 1er janvier 2018 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl169_2018_01_01
+  -- Lpfl169_2018_10_25
+  -- Lpfl169_2022_01_01
+  -- Lpfl169_2023_01_01
+  -- Lpfl169_2024_03_14
+  -- Lpfl169_2025_02_16
+  -- Lpfl169_2025_06_19
+  -- Lpfl169_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application DroitDeReprise:
+  entrée date_appréciation contenu date
+  # Année au titre de laquelle l'imposition est due.
+  entrée année_imposition contenu entier
+  entrée activité_occulte contenu booléen
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat années contenu entier
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Lpfl169_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-10-25|
+  conséquence égal à Lpfl169_2018_10_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Lpfl169_2022_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Lpfl169_2023_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-03-14|
+  conséquence égal à Lpfl169_2024_03_14
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Lpfl169_2025_02_16
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Lpfl169_2025_06_19
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Lpfl169_2026_07_01
+```
+
+### Version du 2018-01-01 au 2018-10-25 | LEGIARTI000036432407
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à un
+centre de formalités des entreprises ou au greffe du tribunal de commerce,
+soit s'est livré à une activité illicite.
+
+Le droit de reprise mentionné au deuxième alinéa ne s'applique qu'aux seules
+catégories de revenus que le contribuable n'a pas fait figurer dans une
+quelconque des déclarations qu'il a déposées dans le délai légal. Il ne
+s'applique pas lorsque des revenus ou plus-values ont été déclarés dans une
+catégorie autre que celle dans laquelle ils doivent être imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A, 1649 AA et 1649 AB du même code n'ont pas été respectées. Toutefois,
+en cas de non-respect de l'obligation déclarative prévue à l'article 1649 A,
+cette extension de délai ne s'applique pas lorsque le contribuable apporte la
+preuve que le total des soldes créditeurs de ses comptes à l'étranger est
+inférieur à 50 000 € au 31 décembre de l'année au titre de laquelle la
+déclaration devait être faite. Le droit de reprise de l'administration
+concerne les seuls revenus ou bénéfices afférents aux obligations déclaratives
+qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au sixième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+### Version du 2018-10-25 au 2022-01-01 | LEGIARTI000037526113
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à un
+centre de formalités des entreprises ou au greffe du tribunal de commerce,
+soit s'est livré à une activité illicite.
+
+Le droit de reprise mentionné au deuxième alinéa ne s'applique qu'aux seules
+catégories de revenus que le contribuable n'a pas fait figurer dans une
+quelconque des déclarations qu'il a déposées dans le délai légal. Il ne
+s'applique pas lorsque des revenus ou plus-values ont été déclarés dans une
+catégorie autre que celle dans laquelle ils doivent être imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A, 1649 AA et 1649 AB du même code n'ont pas été respectées. Toutefois,
+en cas de non-respect de l'obligation déclarative prévue à l'article 1649 A,
+cette extension de délai ne s'applique pas lorsque le contribuable apporte la
+preuve que le total des soldes créditeurs de ses comptes à l'étranger n'a pas
+excédé 50 000 € à un moment quelconque de l'année au titre de laquelle la
+déclaration devait être faite. Le droit de reprise de l'administration
+concerne les seuls revenus ou bénéfices afférents aux obligations déclaratives
+qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au sixième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044981256
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à un
+centre de formalités des entreprises ou au greffe du tribunal de commerce,
+soit s'est livré à une activité illicite.
+
+Le droit de reprise mentionné au deuxième alinéa ne s'applique qu'aux seules
+catégories de revenus que le contribuable n'a pas fait figurer dans une
+quelconque des déclarations qu'il a déposées dans le délai légal. Il ne
+s'applique pas lorsque des revenus ou plus-values ont été déclarés dans une
+catégorie autre que celle dans laquelle ils doivent être imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A, 1649 AA et 1649 AB du même code n'ont pas été respectées. Toutefois,
+en cas de non-respect de l'obligation déclarative prévue à l'article 1649 A,
+cette extension de délai ne s'applique pas lorsque le contribuable apporte la
+preuve que le total des soldes créditeurs de ses comptes à l'étranger n'a pas
+excédé 50 000 € à un moment quelconque de l'année au titre de laquelle la
+déclaration devait être faite. Le droit de reprise de l'administration
+concerne les seuls revenus ou bénéfices afférents aux obligations déclaratives
+qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au sixième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+Le retrait de l'un des agréments prévus aux articles 199 undecies B, 199
+undecies C, 217 undecies, 217 duodecies, 244 quater W et 244 quater Y du code
+général des impôts et la reprise des avantages fiscaux en application du 1 de
+l'article 1649 nonies A du même code peuvent intervenir jusqu'à la fin de la
+troisième année qui suit celle de la rupture de l'engagement souscrit en vue
+d'obtenir l'agrément ou celle du non-respect des conditions auxquelles
+l'octroi de ce dernier a été subordonné.
+
+### Version du 2023-01-01 au 2024-03-14 | LEGIARTI000038595833
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à
+l'organisme mentionné au deuxième alinéa de l'article L. 123-33 du code de
+commerce, soit s'est livré à une activité illicite.
+
+Le droit de reprise mentionné au deuxième alinéa du présent article ne
+s'applique qu'aux seules catégories de revenus que le contribuable n'a pas
+fait figurer dans une quelconque des déclarations qu'il a déposées dans le
+délai légal. Il ne s'applique pas lorsque des revenus ou plus-values ont été
+déclarés dans une catégorie autre que celle dans laquelle ils doivent être
+imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A, 1649 AA et 1649 AB du même code n'ont pas été respectées. Toutefois,
+en cas de non-respect de l'obligation déclarative prévue à l'article 1649 A,
+cette extension de délai ne s'applique pas lorsque le contribuable apporte la
+preuve que le total des soldes créditeurs de ses comptes à l'étranger n'a pas
+excédé 50 000 € à un moment quelconque de l'année au titre de laquelle la
+déclaration devait être faite. Le droit de reprise de l'administration
+concerne les seuls revenus ou bénéfices afférents aux obligations déclaratives
+qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au sixième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+Le retrait de l'un des agréments prévus aux articles 199 undecies B, 199
+undecies C, 217 undecies, 217 duodecies, 244 quater W et 244 quater Y du code
+général des impôts et la reprise des avantages fiscaux en application du 1 de
+l'article 1649 nonies A du même code peuvent intervenir jusqu'à la fin de la
+troisième année qui suit celle de la rupture de l'engagement souscrit en vue
+d'obtenir l'agrément ou celle du non-respect des conditions auxquelles
+l'octroi de ce dernier a été subordonné.
+
+### Version du 2024-03-14 au 2025-02-16 | LEGIARTI000048831289
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à
+l'organisme mentionné au deuxième alinéa de l'article L. 123-33 du code de
+commerce, soit s'est livré à une activité illicite.
+
+Le droit de reprise mentionné au deuxième alinéa du présent article ne
+s'applique qu'aux seules catégories de revenus que le contribuable n'a pas
+fait figurer dans une quelconque des déclarations qu'il a déposées dans le
+délai légal. Il ne s'applique pas lorsque des revenus ou plus-values ont été
+déclarés dans une catégorie autre que celle dans laquelle ils doivent être
+imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A, 1649 AA et 1649 AB du même code n'ont pas été respectées. Toutefois,
+en cas de non-respect de l'obligation déclarative prévue à l'article 1649 A,
+cette extension de délai ne s'applique pas lorsque le contribuable apporte la
+preuve que le total des soldes créditeurs de ses comptes à l'étranger n'a pas
+excédé 50 000 € à un moment quelconque de l'année au titre de laquelle la
+déclaration devait être faite. Le droit de reprise de l'administration
+concerne les seuls revenus ou bénéfices afférents aux obligations déclaratives
+qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au sixième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+Le retrait de l'un des agréments prévus aux articles 199 undecies B, 199
+undecies C, 217 undecies, 217 duodecies, 244 quater I, 244 quater W et 244
+quater Y du code général des impôts et la reprise des avantages fiscaux en
+application du 1 de l'article 1649 nonies A du même code peuvent intervenir
+jusqu'à la fin de la troisième année qui suit celle de la rupture de
+l'engagement souscrit en vue d'obtenir l'agrément ou celle du non-respect des
+conditions auxquelles l'octroi de ce dernier a été subordonné.
+
+### Version du 2025-02-16 au 2025-06-19 | LEGIARTI000051215895
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à
+l'organisme mentionné au deuxième alinéa de l'article L. 123-33 du code de
+commerce, soit s'est livré à une activité illicite.
+
+Par exception au premier alinéa du présent article, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsqu'une personne physique se prévaut
+d'une fausse domiciliation fiscale à l'étranger.
+
+Le droit de reprise mentionné aux deuxième et troisième alinéas du présent
+article ne s'applique qu'aux seules catégories de revenus que le contribuable
+n'a pas fait figurer dans une quelconque des déclarations qu'il a déposées
+dans le délai légal. Il ne s'applique pas lorsque des revenus ou plus-values
+ont été déclarés dans une catégorie autre que celle dans laquelle ils doivent
+être imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A, 1649 AA, 1649 AB et 1649 bis C du code général des impôts n'ont pas
+été respectées. Toutefois, en cas de non-respect de l'obligation déclarative
+prévue à l'article 1649 A, cette extension de délai ne s'applique pas lorsque
+le contribuable apporte la preuve que le total des soldes créditeurs de ses
+comptes à l'étranger n'a pas excédé 50 000 € à un moment quelconque de l'année
+au titre de laquelle la déclaration devait être faite. Le droit de reprise de
+l'administration concerne les seuls revenus ou bénéfices afférents aux
+obligations déclaratives qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au septième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+Le retrait de l'un des agréments prévus aux articles 199 undecies B, 199
+undecies C, 217 undecies, 217 duodecies, 244 quater I, 244 quater W et 244
+quater Y du code général des impôts et la reprise des avantages fiscaux en
+application du 1 de l'article 1649 nonies A du même code peuvent intervenir
+jusqu'à la fin de la troisième année qui suit celle de la rupture de
+l'engagement souscrit en vue d'obtenir l'agrément ou celle du non-respect des
+conditions auxquelles l'octroi de ce dernier a été subordonné.
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051759330
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à
+l'organisme mentionné au deuxième alinéa de l'article L. 123-33 du code de
+commerce, soit s'est livré à une activité illicite.
+
+Par exception au premier alinéa du présent article, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsqu'une personne physique se prévaut
+d'une fausse domiciliation fiscale à l'étranger.
+
+Le droit de reprise mentionné aux deuxième et troisième alinéas du présent
+article ne s'applique qu'aux seules catégories de revenus que le contribuable
+n'a pas fait figurer dans une quelconque des déclarations qu'il a déposées
+dans le délai légal. Il ne s'applique pas lorsque des revenus ou plus-values
+ont été déclarés dans une catégorie autre que celle dans laquelle ils doivent
+être imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B,
+
+1649 A , 1649 AA, 1649 AB et 1649 bis C du code général des impôts n'ont pas
+été respectées. Toutefois, en cas de non-respect de l'obligation déclarative
+prévue à l'article 1649 A, cette extension de délai ne s'applique pas lorsque
+le contribuable apporte la preuve que le total des soldes créditeurs de ses
+comptes à l'étranger n'a pas excédé 50 000 € à un moment quelconque de l'année
+au titre de laquelle la déclaration devait être faite. Le droit de reprise de
+l'administration concerne les seuls revenus ou bénéfices afférents aux
+obligations déclaratives qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au septième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+Le retrait de l'un des agréments prévus aux articles 199 undecies B, 199
+undecies C, 217 undecies, 217 duodecies,
+
+244 quater I, 244 quater W et 244 quater Y du code général des impôts et la
+reprise des avantages fiscaux en application du 1 de l'article 1649 nonies A
+du même code peuvent intervenir jusqu'à la fin de la troisième année qui suit
+celle de la rupture de l'engagement souscrit en vue d'obtenir l'agrément ou
+celle du non-respect des conditions auxquelles l'octroi de ce dernier a été
+subordonné.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054358875
+
+Pour l'impôt sur le revenu et l'impôt sur les sociétés, le droit de reprise de
+l'administration des impôts s'exerce jusqu'à la fin de la troisième année qui
+suit celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due, lorsque le contribuable exerce une
+activité occulte ou lorsqu'il est bénéficiaire de revenus distribués par une
+personne morale exerçant une activité occulte. L'activité occulte est réputée
+exercée lorsque le contribuable ou la personne morale mentionnée à la première
+phrase du présent alinéa n'a pas déposé dans le délai légal les déclarations
+qu'il était tenu de souscrire et soit n'a pas fait connaître son activité à
+l'organisme mentionné au deuxième alinéa de l'article L. 123-33 du code de
+commerce, soit s'est livré à une activité illicite.
+
+Par exception au premier alinéa du présent article, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsqu'une personne physique se prévaut
+d'une fausse domiciliation fiscale à l'étranger.
+
+Le droit de reprise mentionné aux deuxième et troisième alinéas du présent
+article ne s'applique qu'aux seules catégories de revenus que le contribuable
+n'a pas fait figurer dans une quelconque des déclarations qu'il a déposées
+dans le délai légal. Il ne s'applique pas lorsque des revenus ou plus-values
+ont été déclarés dans une catégorie autre que celle dans laquelle ils doivent
+être imposés.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque les
+obligations déclaratives prévues aux articles 123 bis, 209 B, 1649 A , 1649
+AA, 1649 AB et 1649 bis C du code général des impôts n'ont pas été respectées.
+Toutefois, en cas de non-respect de l'obligation déclarative prévue à
+l'article 1649 A précité, cette extension de délai ne s'applique pas lorsque
+le contribuable apporte la preuve que le total des soldes créditeurs de ses
+comptes à l'étranger n'a pas excédé 50 000 € à un moment quelconque de l'année
+au titre de laquelle la déclaration devait être faite. Le droit de reprise de
+l'administration concerne les seuls revenus ou bénéfices afférents aux
+obligations déclaratives qui n'ont pas été respectées.
+
+Le droit de reprise de l'administration s'exerce jusqu'à la fin de la dixième
+année qui suit celle au titre de laquelle l'imposition est due, lorsque
+l'administration a dressé un procès-verbal de flagrance fiscale dans les
+conditions prévues à l'article L. 16-0 BA, au titre d'une année postérieure.
+
+Si le déficit d'ensemble ou la moins-value nette à long terme d'ensemble subis
+par un groupe mentionné à l'article 223 A ou à l'article 223 A bis du code
+général des impôts sont imputés dans les conditions prévues aux articles 223 C
+et 223 D dudit code sur le résultat d'ensemble ou la plus-value nette à long
+terme d'ensemble réalisés au titre de l'un des exercices clos au cours de la
+période mentionnée au premier alinéa, les résultats et les plus-values ou
+moins-values nettes à long terme réalisés par les sociétés de ce groupe et qui
+ont concouru à la détermination de ce déficit ou de cette moins-value peuvent
+être remis en cause à hauteur du montant du déficit ou de la moins-value ainsi
+imputés, nonobstant les dispositions prévues au premier alinéa.
+
+Si le groupe a cessé d'exister, les règles définies au septième alinéa
+demeurent applicables au déficit ou à la moins-value nette à long terme
+définis au cinquième alinéa de l'article 223 S du code général des impôts.
+
+Le retrait de l'un des agréments prévus aux articles 199 undecies B, 199
+undecies C, 217 undecies, 217 duodecies,
+
+244 quater I, 244 quater W et 244 quater Y du code général des impôts et la
+reprise des avantages fiscaux en application du 1 de l'article 1649 nonies A
+du même code peuvent intervenir jusqu'à la fin de la troisième année qui suit
+celle de la rupture de l'engagement souscrit en vue d'obtenir l'agrément ou
+celle du non-respect des conditions auxquelles l'octroi de ce dernier a été
+subordonné.
+
+### Règles
+
+```catala
+champ d'application DroitDeReprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition concerné égal à non (texte sous forme AucunTexte)
+
+  # « jusqu'à la fin de la troisième année qui suit celle au titre de
+  # laquelle l'imposition est due » ; « jusqu'à la fin de la dixième année
+  # [...] lorsque le contribuable exerce une activité occulte »
+  définition années égal à si activité_occulte alors 10 sinon 3
+
+  définition dernier_jour égal à
+    Date.depuis_année_mois_jour de (année_imposition + années), 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestReprise:
+  résultat normal contenu DroitDeReprise
+  résultat occulte contenu DroitDeReprise
+
+champ d'application TestReprise:
+  définition normal égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- année_imposition: 2025
+    -- activité_occulte: faux }
+  assertion normal.dernier_jour = |2028-12-31|
+  définition occulte égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2018-01-01| -- année_imposition: 2017
+    -- activité_occulte: vrai }
+  assertion occulte.dernier_jour = |2027-12-31|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_0 contenu Texte
+  résultat jour_0 contenu Texte
+  résultat veille_1 contenu Texte
+  résultat jour_1 contenu Texte
+  résultat veille_2 contenu Texte
+  résultat jour_2 contenu Texte
+  résultat veille_3 contenu Texte
+  résultat jour_3 contenu Texte
+  résultat veille_4 contenu Texte
+  résultat jour_4 contenu Texte
+  résultat veille_5 contenu Texte
+  résultat jour_5 contenu Texte
+  résultat veille_6 contenu Texte
+  résultat jour_6 contenu Texte
+
+champ d'application TestVersions:
+  définition veille_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-10-24| }).texte
+  assertion veille_0 sous forme Lpfl169_2018_01_01
+  définition jour_0 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2018-10-25| }).texte
+  assertion jour_0 sous forme Lpfl169_2018_10_25
+  définition veille_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2021-12-31| }).texte
+  assertion veille_1 sous forme Lpfl169_2018_10_25
+  définition jour_1 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-01-01| }).texte
+  assertion jour_1 sous forme Lpfl169_2022_01_01
+  définition veille_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-12-31| }).texte
+  assertion veille_2 sous forme Lpfl169_2022_01_01
+  définition jour_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion jour_2 sous forme Lpfl169_2023_01_01
+  définition veille_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-03-13| }).texte
+  assertion veille_3 sous forme Lpfl169_2023_01_01
+  définition jour_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-03-14| }).texte
+  assertion jour_3 sous forme Lpfl169_2024_03_14
+  définition veille_4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-15| }).texte
+  assertion veille_4 sous forme Lpfl169_2024_03_14
+  définition jour_4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte
+  assertion jour_4 sous forme Lpfl169_2025_02_16
+  définition veille_5 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-06-18| }).texte
+  assertion veille_5 sous forme Lpfl169_2025_02_16
+  définition jour_5 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-06-19| }).texte
+  assertion jour_5 sous forme Lpfl169_2025_06_19
+  définition veille_6 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-06-30| }).texte
+  assertion veille_6 sous forme Lpfl169_2025_06_19
+  définition jour_6 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-07-01| }).texte
+  assertion jour_6 sous forme Lpfl169_2026_07_01
+```
