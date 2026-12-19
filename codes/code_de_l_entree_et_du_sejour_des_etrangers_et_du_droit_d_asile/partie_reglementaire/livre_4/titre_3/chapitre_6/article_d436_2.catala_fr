@@ -1,0 +1,189 @@
+> Module Entree_et_du_sejour_des_etrangers_et_du_droit_d_asile_d436_2
+
+## Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2
+
+_Partie réglementaire ; Livre IV : SÉJOUR EN FRANCE ; Titre III : PROCÉDURE ADMINISTRATIVE ; Chapitre VI : DISPOSITIONS FISCALES_
+
+**Paiement et déclaration de la taxe sur l'emploi d'un travailleur
+étranger.** Déclaration donne, jusqu'au 23 février 2023, le dernier jour de
+paiement de la taxe de l'article L. 436-10 : trois mois après la délivrance
+des documents d'entrée ou de l'autorisation de travail ; et depuis le 24
+février 2023, le support et la période de déclaration : pour un redevable de
+la TVA au régime normal, l'annexe à la déclaration du mois de janvier ou du
+premier trimestre de l'année suivant celle de l'exigibilité ; au régime
+simplifié (ou agricole de l'article 298 bis), la déclaration annuelle de
+l'exercice au cours duquel la taxe est devenue exigible ; dans les autres
+cas, l'annexe déposée au plus tard le 25 février de l'année suivante.
+
+Lectures retenues : la date d'appréciation est, jusqu'en février 2023, la
+date de délivrance des documents ou de l'autorisation, puis la date
+d'exigibilité ; la date limite de dépôt des déclarations de TVA (régimes
+normal et simplifié) relève d'autres textes et n'est pas donnée ici ; le
+régime de TVA est une entrée. Rédactions en vigueur depuis le 1er mai 2021 ;
+avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01
+  -- Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération RégimeTva:
+  -- RéelNormal
+  -- RéelSimplifié
+  -- AutreCas
+
+déclaration champ d'application Déclaration:
+  entrée date_appréciation contenu date
+  entrée régime contenu RégimeTva
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Jusqu'en février 2023 : dernier jour de paiement.
+  résultat date_limite_paiement contenu date
+  # Depuis février 2023 : premier jour de la période de la déclaration (régime
+  # normal) ou de l'année d'exigibilité (régime simplifié).
+  résultat période_déclaration contenu date
+  # Depuis février 2023, autres cas : dépôt au plus tard le 25 février.
+  résultat date_limite_dépôt_connue contenu booléen
+  résultat date_limite_dépôt contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2021-05-01|
+  conséquence égal à Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-02-24|
+  conséquence égal à Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24
+```
+
+### Version du 2021-05-01 au 2023-02-24 | LEGIARTI000042806778
+
+La taxe prévue à l'article L. 436-10 doit être acquittée par l'employeur dans
+un délai de trois mois à compter de :
+
+1° La délivrance des documents exigés aux 1° et 3° de l'article L. 311-1 lors
+de la première entrée en France du travailleur étranger ou du salarié détaché
+;
+
+2° La délivrance de l'autorisation de travail mentionnée à l'article R.
+5221-18 du code du travail lors de la première admission au séjour en qualité
+de salarié.
+
+### Version à compter du 2023-02-24 | LEGIARTI000047216100
+
+La taxe annuelle acquittée par les employeurs de main d'œuvre étrangère prévue
+à l'article L. 436-10 du code de l'entrée et du séjour des étrangers et du
+droit d'asile est déclarée et liquidée par le redevable selon les modalités
+suivantes :
+
+1° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime
+normal d'imposition mentionné au 2 de l'article 287 du code général des
+impôts, la déclaration est souscrite sur l'annexe à la déclaration mentionnée
+au 1 du même article 287 et déposée au titre du mois de janvier ou du premier
+trimestre de l'année qui suit celle au cours de laquelle la taxe est devenue
+exigible ;
+
+2° Pour les redevables de la taxe sur la valeur ajoutée soumis au régime réel
+simplifié d'imposition mentionné à l'article 302 septies A du code général des
+impôts ou à celui prévu à l'article 298 bis du même code, la déclaration est
+souscrite sur la déclaration annuelle mentionnée au 3 de l'article 287 du même
+code et déposée au titre de l'exercice au cours duquel la taxe est devenue
+exigible ;
+
+3° Dans tous les autres cas, la déclaration est souscrite sur l'annexe à la
+déclaration prévue au 1 de l'article 287 du code général des impôts et déposée
+auprès du service de recouvrement dont relève le siège ou le principal
+établissement du redevable, au plus tard le 25 février de l'année qui suit
+celle au cours de laquelle la taxe est devenue exigible.
+
+Les dates de déclaration, liquidation et paiement résultant du présent article
+peuvent être modifiées par arrêté du ministre chargé du budget .
+
+### Règles
+
+```catala
+champ d'application Déclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « dans un délai de trois mois à compter de [la délivrance] »
+  définition date_limite_paiement égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 3 mois
+
+  # 1° « déposée au titre du mois de janvier ou du premier trimestre de
+  # l'année qui suit » ; 2° « au titre de l'exercice au cours duquel la taxe
+  # est devenue exigible ».
+  définition période_déclaration égal à
+    selon régime sous forme
+    -- RéelSimplifié: Date.premier_jour_de_l_année de date_appréciation
+    -- n'importe quel:
+      Date.premier_jour_de_l_année de date_appréciation + 1 an
+
+  définition date_limite_dépôt_connue égal à
+    texte sous forme Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24
+    et régime sous forme AutreCas
+
+  # 3° « au plus tard le 25 février de l'année qui suit »
+  définition date_limite_dépôt égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 1, 2, 25)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat v2021 contenu Déclaration
+  résultat normal contenu Déclaration
+  résultat simplifié contenu Déclaration
+  résultat autre contenu Déclaration
+  résultat avant contenu Déclaration
+
+champ d'application TestDéclaration:
+  définition v2021 égal à résultat de Déclaration avec {
+    -- date_appréciation: |2022-11-30| -- régime: AutreCas }
+  assertion v2021.date_limite_paiement = |2023-02-28|
+  assertion non v2021.date_limite_dépôt_connue
+  définition normal égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-04-30| -- régime: RéelNormal }
+  assertion normal.période_déclaration = |2027-01-01|
+  assertion non normal.date_limite_dépôt_connue
+  définition simplifié égal à résultat de Déclaration avec {
+    -- date_appréciation: |2026-04-30| -- régime: RéelSimplifié }
+  assertion simplifié.période_déclaration = |2026-01-01|
+  définition autre égal à résultat de Déclaration avec {
+    -- date_appréciation: |2023-02-24| -- régime: AutreCas }
+  assertion autre.date_limite_dépôt_connue
+  assertion autre.date_limite_dépôt = |2024-02-25|
+  définition avant égal à résultat de Déclaration avec {
+    -- date_appréciation: |2021-04-30| -- régime: AutreCas }
+  assertion non avant.applicable
+```
