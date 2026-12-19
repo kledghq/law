@@ -1,0 +1,144 @@
+> Module Travail_d6224_1
+> Usage de Travail_l3133_1
+
+## Code du travail, article D6224-1
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre II : Contrat d'apprentissage ; Chapitre IV : Dépôt du contrat_
+
+**Transmission du contrat d'apprentissage à l'opérateur de compétences.**
+Transmission donne le dernier jour où l'employeur transmet le contrat
+d'apprentissage, avec la convention de formation (et, le cas échéant, la
+convention tripartite ou, pour un centre de formation d'apprentis interne,
+l'annexe pédagogique et financière), à l'opérateur de compétences : « au
+plus tard dans les cinq jours ouvrables qui suivent le début de l'exécution
+du contrat ». Lectures retenues : la date d'appréciation est le premier jour
+d'exécution du contrat, non compté ; un jour ouvrable est un jour qui n'est
+ni un dimanche ni un jour férié légal (article L. 3133-1, module
+Travail_l3133_1), le samedi compte. Rédaction du 1er janvier 2020 seule
+tenue (avant, le contrat était enregistré par une chambre consulaire selon
+des articles abrogés, non écrits) ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild62241_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Transmission:
+  # Premier jour d'exécution du contrat d'apprentissage.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne ouvrable contenu booléen dépend de jour_examiné contenu date
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaild62241_2020_01_01
+```
+
+### Version à compter du 2020-01-01 | LEGIARTI000039789635
+
+Au plus tard dans les cinq jours ouvrables qui suivent le début de l'exécution
+du contrat d'apprentissage, l'employeur transmet ce contrat, accompagné de la
+convention mentionnée à l'article L. 6353-1 et, le cas échéant, de la
+convention tripartite prévue au troisième alinéa de l'article L. 6222-7-1, à
+l'opérateur de compétences.
+
+Lorsque la formation de l'apprenti est confiée à un centre de formation
+d'apprentis, service interne de l'entreprise, mentionné à l'article D.
+6241-30, l'employeur transmet à l'opérateur de compétences le contrat,
+accompagné le cas échéant de la convention tripartite mentionnée à l'alinéa
+précédent, et une annexe pédagogique et financière précisant l'intitulé,
+l'objectif et le contenu de l'action de formation, les moyens prévus, la durée
+et la période de réalisation, les modalités de déroulement, de suivi et de
+sanction de l'action et le prix.
+
+Les transmissions prévues au présent article peuvent se faire par voie
+dématérialisée.
+
+### Règles
+
+```catala
+champ d'application Transmission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « jour ouvrable » : tout jour sauf le dimanche et les jours fériés
+  # légaux (C. trav. L3133-1).
+  définition ouvrable de jour_examiné égal à
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi
+          (résultat de Travail_l3133_1.JoursFériés avec
+            { -- date_appréciation: jour_examiné }).jours
+        tel que férié = jour_examiné)
+
+  # « Au plus tard dans les cinq jours ouvrables qui suivent le début de
+  # l'exécution du contrat d'apprentissage »
+  définition date_limite égal à
+    soit jours égal à
+      transforme chaque n parmi (Liste.séquence de 1, 16)
+      en date_appréciation + (n * 1 jour) dans
+    selon (Liste.nième_élément de
+             (liste de j parmi jours tel que ouvrable de j), 5)
+    sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmission:
+  résultat lundi contenu Transmission
+  résultat jeudi contenu Transmission
+  résultat noël contenu Transmission
+  résultat avant contenu Transmission
+
+champ d'application TestTransmission:
+  # Lundi 7 septembre 2026 : mardi 8 à samedi 12.
+  définition lundi égal à résultat de Transmission avec {
+    -- date_appréciation: |2026-09-07| }
+  assertion lundi.date_limite = |2026-09-12|
+  # Jeudi 10 septembre 2026 : vendredi 11, samedi 12, lundi 14, mardi 15,
+  # mercredi 16.
+  définition jeudi égal à résultat de Transmission avec {
+    -- date_appréciation: |2026-09-10| }
+  assertion jeudi.date_limite = |2026-09-16|
+  # Mardi 22 décembre 2026 : 23, 24, 26, 28, 29 (25 férié, 27 dimanche).
+  définition noël égal à résultat de Transmission avec {
+    -- date_appréciation: |2026-12-22| }
+  assertion noël.date_limite = |2026-12-29|
+  définition avant égal à résultat de Transmission avec {
+    -- date_appréciation: |2019-12-31| }
+  assertion non avant.applicable
+```
