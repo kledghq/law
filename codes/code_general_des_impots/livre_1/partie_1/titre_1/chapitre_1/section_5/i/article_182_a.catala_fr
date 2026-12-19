@@ -1,0 +1,855 @@
+> Module Cgi_182_a
+
+## Code général des impôts, article 182 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; I : Retenue à la source de l'impôt sur le revenu_
+
+**Ce que l'article calcule.** Le champ Retenue donne, pour un paiement de
+traitements, salaires, pensions ou rentes viagères de source française à
+une personne qui n'est pas fiscalement domiciliée en France, s'il entre
+dans le champ de la retenue (I), et la retenue : le tarif annuel du III
+(0 %, 12 % puis 20 %, 8 % et 14,4 % dans les départements d'outre-mer),
+dont les limites sont divisées par 4, 12, 52 ou 312 pour un paiement qui se
+rapporte à un trimestre, un mois, une semaine ou une journée. Le champ
+Tarif donne les limites annuelles de l'année du paiement.
+
+Lectures retenues. La date d'appréciation est le jour du paiement. Les
+limites sont celles de l'année du paiement, révisées chaque année (IV) :
+chaque rédaction écrit les limites de l'année où elle est publiée et elles
+valent pour les paiements de toute cette année (BOI-BAREME-000043 : le
+tarif « applicable pour l'imposition des revenus de l'année ») ; la
+rédaction du 21 février 2026 garde les limites de 2025, celle du 1er
+juillet 2026 écrit celles de 2026. Jusqu'au 30 décembre 2020, le texte ne
+donne que le tarif de 2006, que le IV fait varier chaque année : les
+limites de 2018, 2019 et 2020 sont celles que l'administration a publiées
+(2018 et 2019 : BOI-IR-DOMIC-10-20-20-10, § 180 ; 2020 : 14 988 € et
+43 477 €, publiées pour 2020). Après la dernière année connue (2026), le
+tarif n'est pas écrit : `tarif_connu` est faux et la retenue n'est pas
+calculée. Les limites d'une période sont les limites annuelles divisées et
+arrondies à l'euro le plus proche, 0,50 € compté pour 1 (les tableaux de
+l'administration ; le IV arrondit ainsi les limites révisées), multipliées
+par le nombre de périodes auxquelles se rapporte le paiement (la retenue
+d'un paiement de dix jours est celle du tarif journalier appliqué dix
+fois). La base est le montant net des sommes (II), déterminé par
+l'appelant ; la retenue est arrondie au centime. Le paiement qui se
+rapporte à des périodes de durées différentes (un mois et trois semaines)
+n'est pas écrit : l'appelant additionne les limites. Non écrits ici :
+l'imputation de la retenue sur l'impôt (V, article 197 A), le caractère
+libératoire de la retenue au taux de 12 % jusqu'en 2020 (article 197 B), la
+réfaction de 40 % des pensions servies dans certaines collectivités. Le
+versement et la déclaration sont à l'article 1671 A. Avant le 1er janvier
+2018, aucune règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi182a_2009_01_01
+  -- Cgi182a_2020_12_31
+  -- Cgi182a_2022_05_07
+  -- Cgi182a_2023_06_03
+  -- Cgi182a_2024_06_02
+  -- Cgi182a_2025_06_19
+  -- Cgi182a_2026_02_21
+  -- Cgi182a_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# La période à laquelle se rapporte le paiement (III : « payées par
+# trimestre, au mois, à la semaine ou à la journée »).
+déclaration énumération Période:
+  -- Année
+  -- Trimestre
+  -- Mois
+  -- Semaine
+  -- Journée
+
+déclaration champ d'application Tarif:
+  # Date du paiement.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne année contenu entier
+  résultat tarif_connu contenu booléen
+  # Limite au-delà de laquelle s'applique le taux de 12 % (8 %), pour un an.
+  résultat limite_basse contenu argent
+  # Limite au-delà de laquelle s'applique le taux de 20 % (14,4 %).
+  résultat limite_haute contenu argent
+  résultat taux_moyen contenu décimal
+  résultat taux_supérieur contenu décimal
+  résultat taux_moyen_outre_mer contenu décimal
+  résultat taux_supérieur_outre_mer contenu décimal
+
+déclaration champ d'application Retenue:
+  # Date du paiement.
+  entrée date_appréciation contenu date
+  # Montant net des sommes versées (II).
+  entrée base contenu argent
+  entrée période contenu Période
+  # Nombre de périodes auxquelles se rapporte le paiement (1 en général).
+  entrée nombre_de_périodes contenu entier
+  # Les sommes sont des traitements, salaires, pensions ou rentes viagères
+  # de source française.
+  entrée sommes_de_source_française contenu booléen
+  # Le bénéficiaire n'est pas fiscalement domicilié en France.
+  entrée bénéficiaire_non_domicilié contenu booléen
+  # Salaires entrant dans le champ de l'article 182 A bis (artistes).
+  entrée salaires_de_l_article_182_a_bis contenu booléen
+  # Fraction du gain net imposée selon le IV de l'article 163 bis H
+  # (exclue à compter du 21 février 2026).
+  entrée gain_du_iv_de_l_article_163_bis_h contenu booléen
+  # Sommes ayant leur source dans les départements d'outre-mer.
+  entrée outre_mer contenu booléen
+  interne texte contenu Texte
+  interne tarif contenu Tarif
+  interne diviseur contenu entier
+  interne taux_moyen contenu décimal
+  interne taux_supérieur contenu décimal
+  résultat applicable contenu booléen
+  résultat dans_le_champ contenu booléen
+  # Limites du tarif pour la durée du paiement.
+  résultat limite_basse contenu argent
+  résultat limite_haute contenu argent
+  résultat retenue contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  # Tenu à compter du 1er janvier 2018.
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi182a_2009_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi182a_2020_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi182a_2022_05_07
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi182a_2023_06_03
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi182a_2024_06_02
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi182a_2025_06_19
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi182a_2026_02_21
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi182a_2026_07_01
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application Tarif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  # Les limites de l'année du paiement ; aucune pour une année que le texte
+  # n'écrit pas encore.
+  étiquette tarif_inconnu
+  définition limite_basse égal à 0 €
+  étiquette tarif_inconnu
+  définition limite_haute égal à 0 €
+
+  définition tarif_connu égal à
+    non (texte sous forme AucunTexte) et année >= 2018 et année <= 2026
+
+  # III : « 12 % », « 20 % », « ramenés, respectivement, à 8 % et 14,4 %
+  # dans les départements d'outre-mer » (toutes les rédactions).
+  définition taux_moyen égal à 12 %
+  définition taux_supérieur égal à 20 %
+  définition taux_moyen_outre_mer égal à 8 %
+  définition taux_supérieur_outre_mer égal à 14,4 %
+
+champ d'application Retenue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition tarif égal à
+    résultat de Tarif avec { -- date_appréciation: date_appréciation }
+
+  définition applicable égal à tarif.tarif_connu
+
+  # I : « les traitements, salaires, pensions et rentes viagères, de source
+  # française, servis à des personnes qui ne sont pas fiscalement domiciliées
+  # en France », « à l'exception des salaires entrant dans le champ
+  # d'application de l'article 182 A bis ».
+  étiquette champ
+  définition dans_le_champ égal à
+    applicable et sommes_de_source_française et bénéficiaire_non_domicilié
+    et non salaires_de_l_article_182_a_bis
+
+  # III : « divisées respectivement par 4, par 12, par 52 ou par 312 ».
+  définition diviseur égal à
+    selon période sous forme
+    -- Année: 1
+    -- Trimestre: 4
+    -- Mois: 12
+    -- Semaine: 52
+    -- Journée: 312
+
+  définition limite_basse égal à
+    (arrondi de (tarif.limite_basse / diviseur)) * nombre_de_périodes
+  définition limite_haute égal à
+    (arrondi de (tarif.limite_haute / diviseur)) * nombre_de_périodes
+
+  définition taux_moyen égal à
+    si outre_mer alors tarif.taux_moyen_outre_mer sinon tarif.taux_moyen
+  définition taux_supérieur égal à
+    si outre_mer alors tarif.taux_supérieur_outre_mer sinon tarif.taux_supérieur
+
+  # « en appliquant à la fraction des sommes soumises à retenue qui excède »
+  # la limite basse le taux de 12 % jusqu'à la limite haute, de 20 % au-delà.
+  définition retenue égal à
+    si non dans_le_champ alors 0 €
+    sinon
+      (si base <= limite_basse alors 0 €
+       sinon
+         ((si base <= limite_haute alors base sinon limite_haute)
+          - limite_basse) * taux_moyen)
+      + (si base <= limite_haute alors 0 €
+         sinon (base - limite_haute) * taux_supérieur)
+```
+
+### Version du 2009-01-01 au 2020-12-31 | LEGIARTI000020051576
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. La retenue est calculée, pour l'année 2006, selon le tarif suivant,
+correspondant à une durée d'un an :
+
+Fraction des sommes soumises à retenue :
+
+En pourcentage
+
+Inférieure à 13 170 €
+
+0 %
+
+De 13 170 € à 38 214 €
+
+12 %
+
+Supérieure à 38 214 €
+
+20 %
+
+Les limites de ces tranches sont fixées par décret en Conseil d'Etat
+proportionnellement à la durée de l'activité exercée en France ou de la
+période à laquelle les paiements se rapportent quand cette durée diffère d'un
+an.
+
+Les taux de 12 % et 20 % ci-dessus sont ramenés à 8 % et 14,4 % dans les
+départements d'outre-mer.
+
+IV. Chacun des seuils indiqués au III varie chaque année dans la même
+proportion que la limite la plus proche des tranches du barème prévu au 1 du I
+de l'article 197.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # Tarif de 2006 révisé chaque année (IV) : les limites publiées par
+  # l'administration pour 2018 et 2019 (BOI-IR-DOMIC-10-20-20-10, § 180) et
+  # pour 2020.
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2018 conséquence égal à 14 605 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2018 conséquence égal à 42 370 €
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2019 conséquence égal à 14 839 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2019 conséquence égal à 43 047 €
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2020 conséquence égal à 14 988 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2020 conséquence égal à 43 477 €
+```
+
+### Version du 2020-01-01 au 2019-12-30 | LEGIARTI000037985938
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II.-La base de cette retenue est constituée par le montant net imposable à
+l'impôt sur le revenu des sommes versées et des avantages accordés, déterminé
+conformément aux dispositions de l'article 204 F.
+
+III.-La retenue est calculée par l'application d'un taux fixé dans les
+conditions prévues à l'article 204 H.
+
+IV. (abrogé)
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+### Version du 2020-12-31 au 2020-12-31 | LEGIARTI000042907683
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III.-La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 15
+018 € le taux de :
+
+a) 12 % pour la fraction supérieure à 15 018 € et inférieure ou égale à 43 563
+€ ;
+
+b) 20 % pour la fraction supérieure à 43 563 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV.-Chacune des limites des tranches du tarif prévu au III est révisée chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis à
+l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+### Version du 2020-12-31 au 2022-05-07 | LEGIARTI000043506309
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III.-La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 15
+018 € le taux de :
+
+a) 12 % pour la fraction supérieure à 15 018 € et inférieure ou égale à 43 563
+€ ;
+
+b) 20 % pour la fraction supérieure à 43 563 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV.-Chacune des limites des tranches du tarif prévu au III est révisée chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis à
+l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # « qui excède 15 018 € », « inférieure ou égale à 43 563 € » : le tarif
+  # de 2021.
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2021 conséquence égal à 15 018 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2021 conséquence égal à 43 563 €
+```
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045764721
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III.-La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 15
+228 € le taux de :
+
+a) 12 % pour la fraction supérieure à 15 228 € et inférieure ou égale à 44 172
+€ ;
+
+b) 20 % pour la fraction supérieure à 44 172 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV.-Chacune des limites des tranches du tarif prévu au III est révisée chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis à
+l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # « qui excède 15 228 € », « inférieure ou égale à 44 172 € » : 2022.
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2022 conséquence égal à 15 228 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2022 conséquence égal à 44 172 €
+```
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047622537
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III.-La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 16
+050 € le taux de :
+
+a) 12 % pour la fraction supérieure à 16 050 € et inférieure ou égale à 46 557
+€ ;
+
+b) 20 % pour la fraction supérieure à 46 557 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV.-Chacune des limites des tranches du tarif prévu au III est révisée chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis à
+l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # « qui excède 16 050 € », « inférieure ou égale à 46 557 € » : 2023.
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2023 conséquence égal à 16 050 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2023 conséquence égal à 46 557 €
+```
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641820
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. - La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 16
+820 € le taux de :
+
+a) 12 % pour la fraction supérieure à 16 820 € et inférieure ou égale à 48 790
+€ ;
+
+b) 20 % pour la fraction supérieure à 48 790 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV. - Chacune des limites des tranches du tarif prévu au III est révisée
+chaque année dans la même proportion que la limite supérieure de la première
+tranche du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis
+à l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # « qui excède 16 820 € », « inférieure ou égale à 48 790 € » : 2024.
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2024 conséquence égal à 16 820 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2024 conséquence égal à 48 790 €
+```
+
+### Version du 2025-06-19 au 2026-02-21 | LEGIARTI000051765171
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis, les traitements, salaires, pensions et rentes viagères, de source
+française, servis à des personnes qui ne sont pas fiscalement domiciliées en
+France donnent lieu à l'application d'une retenue à la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. - La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 17
+122 € le taux de :
+
+a) 12 % pour la fraction supérieure à 17 122 € et inférieure ou égale à 49 667
+€ ;
+
+b) 20 % pour la fraction supérieure à 49 667 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV. - Chacune des limites des tranches du tarif prévu au III est révisée
+chaque année dans la même proportion que la limite supérieure de la première
+tranche du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis
+à l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # « qui excède 17 122 € », « inférieure ou égale à 49 667 € » : 2025 (la
+  # rédaction du 21 février 2026 garde ces limites).
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2025 conséquence égal à 17 122 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2025 conséquence égal à 49 667 €
+```
+
+### Version du 2026-02-21 au 2026-07-01 | LEGIARTI000053543850
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis et de la fraction du gain net imposée dans les conditions prévues au
+IV de l'article 163 bis H, les traitements, salaires, pensions et rentes
+viagères, de source française, servis à des personnes qui ne sont pas
+fiscalement domiciliées en France donnent lieu à l'application d'une retenue à
+la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. - La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 17
+122 € le taux de :
+
+a) 12 % pour la fraction supérieure à 17 122 € et inférieure ou égale à 49 667
+€ ;
+
+b) 20 % pour la fraction supérieure à 49 667 €.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV. - Chacune des limites des tranches du tarif prévu au III est révisée
+chaque année dans la même proportion que la limite supérieure de la première
+tranche du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis
+à l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Retenue:
+  # « A l'exception [...] de la fraction du gain net imposée dans les
+  # conditions prévues au IV de l'article 163 bis H ».
+  exception champ
+  définition dans_le_champ sous condition
+    texte sous forme Cgi182a_2026_02_21 ou texte sous forme Cgi182a_2026_07_01
+  conséquence égal à
+    applicable et sommes_de_source_française et bénéficiaire_non_domicilié
+    et non salaires_de_l_article_182_a_bis
+    et non gain_du_iv_de_l_article_163_bis_h
+```
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373628
+
+I. A l'exception des salaires entrant dans le champ d'application de l'article
+182 A bis et de la fraction du gain net imposée dans les conditions prévues au
+IV de l'article 163 bis H, les traitements, salaires, pensions et rentes
+viagères, de source française, servis à des personnes qui ne sont pas
+fiscalement domiciliées en France donnent lieu à l'application d'une retenue à
+la source.
+
+II. La base de cette retenue est constituée par le montant net des sommes
+versées, déterminé conformément aux règles applicables en matière d'impôt sur
+le revenu, à l'exclusion de celles qui prévoient la déduction des frais
+professionnels réels.
+
+III. - La retenue est calculée, selon un tarif correspondant à une durée d'un
+an, en appliquant à la fraction des sommes soumises à retenue qui excède 17
+275 € le taux de :
+
+a) 12 % pour la fraction supérieure à 17 275 € et inférieure ou égale à 50
+112€ ;
+
+b) 20 % pour la fraction supérieure à 50 112€.
+
+Les taux de 12 % et 20 % mentionnés aux a et b du présent III sont ramenés,
+respectivement, à 8 % et 14,4 % dans les départements d'outre-mer.
+
+Lorsque les sommes soumises à retenue sont payées par trimestre, au mois, à la
+semaine ou à la journée, les limites des tranches du tarif annuel prévu au
+présent III sont divisées respectivement par 4, par 12, par 52 ou par 312.
+
+IV. - Chacune des limites des tranches du tarif prévu au III est révisée
+chaque année dans la même proportion que la limite supérieure de la première
+tranche du barème de l'impôt sur le revenu. Les montants obtenus sont arrondis
+à l'euro le plus proche ; la fraction d'euro égale à 0,5 est comptée pour 1.
+
+V. La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A.
+
+```catala
+champ d'application Tarif:
+  # « qui excède 17 275 € », « inférieure ou égale à 50 112€ » : 2026.
+  exception tarif_inconnu
+  définition limite_basse sous condition année = 2026 conséquence égal à 17 275 €
+  exception tarif_inconnu
+  définition limite_haute sous condition année = 2026 conséquence égal à 50 112 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu Retenue
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  définition r égal à résultat de Retenue avec {
+    -- date_appréciation: |2017-12-31| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  assertion texte sous forme AucunTexte
+  assertion non r.applicable et non r.dans_le_champ et r.retenue = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat t2018 contenu Tarif
+  résultat t2019 contenu Tarif
+  résultat t2020 contenu Tarif
+  résultat veille_2021 contenu Tarif
+  résultat t2021 contenu Tarif
+  résultat janvier_2022 contenu Tarif
+  résultat t2023 contenu Tarif
+  résultat t2024 contenu Tarif
+  résultat t2025 contenu Tarif
+  résultat fevrier_2026 contenu Tarif
+  résultat juillet_2026 contenu Tarif
+  résultat t2027 contenu Tarif
+
+champ d'application TestTarifs:
+  définition t2018 égal à résultat de Tarif avec { -- date_appréciation: |2018-01-01| }
+  définition t2019 égal à résultat de Tarif avec { -- date_appréciation: |2019-06-30| }
+  définition t2020 égal à résultat de Tarif avec { -- date_appréciation: |2020-12-30| }
+  définition veille_2021 égal à résultat de Tarif avec { -- date_appréciation: |2020-12-31| }
+  définition t2021 égal à résultat de Tarif avec { -- date_appréciation: |2021-03-15| }
+  définition janvier_2022 égal à résultat de Tarif avec { -- date_appréciation: |2022-01-15| }
+  définition t2023 égal à résultat de Tarif avec { -- date_appréciation: |2023-06-02| }
+  définition t2024 égal à résultat de Tarif avec { -- date_appréciation: |2024-12-31| }
+  définition t2025 égal à résultat de Tarif avec { -- date_appréciation: |2025-06-18| }
+  définition fevrier_2026 égal à résultat de Tarif avec { -- date_appréciation: |2026-02-21| }
+  définition juillet_2026 égal à résultat de Tarif avec { -- date_appréciation: |2026-07-01| }
+  définition t2027 égal à résultat de Tarif avec { -- date_appréciation: |2027-01-01| }
+  assertion t2018.tarif_connu et t2018.limite_basse = 14 605 € et t2018.limite_haute = 42 370 €
+  assertion t2019.limite_basse = 14 839 € et t2019.limite_haute = 43 047 €
+  assertion t2020.limite_basse = 14 988 € et t2020.limite_haute = 43 477 €
+  # Le 31 décembre 2020, la nouvelle rédaction, le tarif de l'année 2020.
+  assertion veille_2021.limite_basse = 14 988 €
+  assertion t2021.limite_basse = 15 018 € et t2021.limite_haute = 43 563 €
+  # Avant la rédaction du 7 mai 2022, le tarif de 2022.
+  assertion janvier_2022.limite_basse = 15 228 € et janvier_2022.limite_haute = 44 172 €
+  assertion t2023.limite_basse = 16 050 € et t2023.limite_haute = 46 557 €
+  assertion t2024.limite_basse = 16 820 € et t2024.limite_haute = 48 790 €
+  assertion t2025.limite_basse = 17 122 € et t2025.limite_haute = 49 667 €
+  assertion fevrier_2026.limite_basse = 17 275 € et fevrier_2026.limite_haute = 50 112 €
+  assertion juillet_2026.limite_basse = 17 275 € et juillet_2026.taux_supérieur = 20 %
+  assertion non t2027.tarif_connu
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRetenue:
+  résultat mois_2026 contenu Retenue
+  résultat trimestre_2019 contenu Retenue
+  résultat jours_2019 contenu Retenue
+  résultat semaine_2019 contenu Retenue
+  résultat limite contenu Retenue
+  résultat outre_mer contenu Retenue
+  résultat resident contenu Retenue
+  résultat artiste contenu Retenue
+  résultat gain_avant contenu Retenue
+  résultat gain_apres contenu Retenue
+  résultat grand contenu Retenue
+  résultat annee_2027 contenu Retenue
+
+champ d'application TestRetenue:
+  définition mois_2026 égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-03-31| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  # Exemple 3 du BOI-IR-DOMIC-10-20-20-10 : 3 825 € pour un trimestre de 2019.
+  définition trimestre_2019 égal à résultat de Retenue avec {
+    -- date_appréciation: |2019-04-15| -- base: 3 825 € -- période: Trimestre
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  # Exemple 1 : 495 € pour dix jours de février 2019.
+  définition jours_2019 égal à résultat de Retenue avec {
+    -- date_appréciation: |2019-02-28| -- base: 495 € -- période: Journée
+    -- nombre_de_périodes: 10 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  # Exemple 2 : 333 € pour une semaine de février 2019.
+  définition semaine_2019 égal à résultat de Retenue avec {
+    -- date_appréciation: |2019-02-08| -- base: 333 € -- période: Semaine
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  # « inférieure ou égale à » la limite : 0 % jusqu'à la limite basse.
+  définition limite égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-08-31| -- base: 1 440 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  définition outre_mer égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-03-31| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: vrai }
+  définition resident égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-03-31| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: faux -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  définition artiste égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-03-31| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: vrai
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  définition gain_avant égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-02-20| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: vrai -- outre_mer: faux }
+  définition gain_apres égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-02-21| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: vrai -- outre_mer: faux }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-12-31| -- base: 30 000 000 € -- période: Année
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  définition annee_2027 égal à résultat de Retenue avec {
+    -- date_appréciation: |2027-01-01| -- base: 5 000 € -- période: Mois
+    -- nombre_de_périodes: 1 -- sommes_de_source_française: vrai
+    -- bénéficiaire_non_domicilié: vrai -- salaires_de_l_article_182_a_bis: faux
+    -- gain_du_iv_de_l_article_163_bis_h: faux -- outre_mer: faux }
+  # Mois de 2026 (limites 1 440 € et 4 176 €) : (4 176 - 1 440) × 12 % +
+  # (5 000 - 4 176) × 20 % = 328,32 + 164,80.
+  assertion mois_2026.dans_le_champ et mois_2026.limite_basse = 1 440 €
+  assertion mois_2026.limite_haute = 4 176 € et mois_2026.retenue = 493,12 €
+  # (3 825 - 3 710) × 12 % = 13,80 € (l'exemple l'arrondit à 14 €).
+  assertion trimestre_2019.limite_basse = 3 710 € et trimestre_2019.retenue = 13,80 €
+  # (495 - 480) × 12 % = 1,80 € (l'exemple : « 2 € »).
+  assertion jours_2019.limite_basse = 480 € et jours_2019.retenue = 1,80 €
+  # (333 - 285) × 12 % = 5,76 €.
+  assertion semaine_2019.limite_basse = 285 € et semaine_2019.retenue = 5,76 €
+  assertion limite.retenue = 0 €
+  # (4 176 - 1 440) × 8 % + 824 × 14,4 % = 218,88 + 118,656.
+  assertion outre_mer.retenue = 337,54 €
+  assertion non resident.dans_le_champ et resident.retenue = 0 €
+  assertion non artiste.dans_le_champ
+  # Le gain du IV de l'article 163 bis H n'est exclu qu'à compter du
+  # 21 février 2026.
+  assertion gain_avant.dans_le_champ et non gain_apres.dans_le_champ
+  # (50 112 - 17 275) × 12 % + (30 000 000 - 50 112) × 20 %.
+  assertion grand.retenue = 5 993 918,04 €
+  assertion non annee_2027.applicable et annee_2027.retenue = 0 €
+```
