@@ -584,7 +584,9 @@
         "where": [],
         "note": "Outside the size of Kledg's companies; the management fees module records intra-group billing but no 2257."
       },
-      "law": [],
+      "law": [
+        "transferPricingReturn"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
@@ -648,7 +650,9 @@
         "where": [],
         "note": "lib/corporate-tax/compute.ts only labels the subtotal line K7 of the liasse; Kledg holds no foreign holding, computes no share of foreign profit and produces none of the documents."
       },
-      "law": [],
+      "law": [
+        "controlledForeignCompany"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
@@ -837,7 +841,10 @@
         "where": [],
         "note": "Not in Kledg (IS-2257 is the separate return)."
       },
-      "law": []
+      "law": [
+        "transferPricingDocumentation",
+        "transferPricingDocumentationFine"
+      ]
     },
     {
       "id": "IS-242-SEXIES",
@@ -864,7 +871,10 @@
         "where": [],
         "note": "Not in Kledg."
       },
-      "law": [],
+      "law": [
+        "overseasInvestmentDeclaration",
+        "lateDocumentFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     }
   ]

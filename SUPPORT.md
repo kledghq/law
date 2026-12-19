@@ -13,19 +13,19 @@ overstates what the profile needs.
 | Profile | Status | accounting | company-law | corporate-tax | fec | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
 | SASU at IS, simple | target | ✅ 196/196 | ✅ 91/91 | 🟡 135/136 | ✅ 67/67 | 🟡 104/105 | 🟡 45/46 | ✅ 34/34 | ✅ 68/68 | ✅ 199/199 |
-| SASU at IS | next | ✅ 196/196 | ✅ 91/91 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 68/68 | 🔴 208/212 |
-| SAS at IS | next | ✅ 196/196 | ✅ 91/91 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 68/68 | 🔴 208/212 |
-| SARL at IS | next | ✅ 196/196 | 🟡 92/95 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 82/82 | 🔴 208/212 |
-| EURL at IS (option, or a legal-person associé) | next | ✅ 196/196 | ✅ 79/79 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 82/82 | 🔴 208/212 |
+| SASU at IS | next | ✅ 196/196 | ✅ 91/91 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 68/71 | 🔴 208/212 |
+| SAS at IS | next | ✅ 196/196 | ✅ 91/91 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 68/71 | 🔴 208/212 |
+| SARL at IS | next | ✅ 196/196 | 🟡 92/95 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 82/85 | 🔴 208/212 |
+| EURL at IS (option, or a legal-person associé) | next | ✅ 196/196 | ✅ 79/79 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 82/85 | 🔴 208/212 |
 | EURL at IR (sole natural-person associé, CGI 8, 4°) | later | ✅ 194/194 | ✅ 79/79 | ✅ 51/51 | ✅ 67/67 | 🔴 88/94 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
-| SA at IS | later | ✅ 196/196 | 🟡 88/89 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 68/68 | 🔴 208/212 |
-| SELARL at IS | later | ✅ 196/196 | 🟡 92/95 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 82/82 | 🔴 208/212 |
-| SELAS at IS | later | ✅ 196/196 | ✅ 91/91 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 68/68 | 🔴 208/212 |
+| SA at IS | later | ✅ 196/196 | 🟡 88/89 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 68/71 | 🔴 208/212 |
+| SELARL at IS | later | ✅ 196/196 | 🟡 92/95 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 82/85 | 🔴 208/212 |
+| SELAS at IS | later | ✅ 196/196 | ✅ 91/91 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 68/71 | 🔴 208/212 |
 | SCI at IR | later | ✅ 194/194 | 🟡 50/51 | ✅ 51/51 | ✅ 67/67 | 🔴 84/90 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
-| SCI at IS (option) | later | ✅ 196/196 | 🟡 50/51 | 🟡 144/153 | ✅ 67/67 | 🔴 103/109 | 🟡 45/53 | 🟡 39/43 | ✅ 82/82 | 🔴 208/212 |
+| SCI at IS (option) | later | ✅ 196/196 | 🟡 50/51 | 🟡 144/157 | ✅ 67/67 | 🔴 103/109 | 🟡 45/53 | 🟡 39/43 | 🟡 82/85 | 🔴 208/212 |
 | SNC at IR | later | ✅ 194/194 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 84/90 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
 | SCS at IR | later | ✅ 194/194 | ✅ 61/61 | ✅ 51/51 | ✅ 67/67 | 🔴 84/90 | 🟡 45/46 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
-| SCA at IS | later | ✅ 196/196 | 🟡 88/89 | 🟡 144/153 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | ✅ 82/82 | 🔴 208/212 |
+| SCA at IS | later | ✅ 196/196 | 🟡 88/89 | 🟡 144/157 | ✅ 67/67 | 🔴 107/113 | 🟡 45/53 | 🟡 39/43 | 🟡 82/85 | 🔴 208/212 |
 | Individual entrepreneur at IR | later | ✅ 194/194 | ✅ 24/24 | ✅ 51/51 | ✅ 67/67 | 🔴 84/90 | 🟡 46/47 | ✅ 34/34 | ✅ 82/82 | 🔴 208/210 |
 
 ## Obligations by profile
@@ -44,16 +44,16 @@ draft issue (support/issues/).
 | SAS at IS | next | 76 | 34 | 43 | 81 |
 | SARL at IS | next | 74 | 36 | 47 | 80 |
 | EURL at IS (option, or a legal-person associé) | next | 74 | 36 | 47 | 80 |
-| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | 64 | 29 | 52 | 78 |
+| EURL at IR (sole natural-person associé, CGI 8, 4°) | later | 64 | 29 | 49 | 78 |
 | SA at IS | later | 75 | 35 | 44 | 80 |
 | SELARL at IS | later | 74 | 36 | 47 | 80 |
 | SELAS at IS | later | 76 | 34 | 43 | 81 |
-| SCI at IR | later | 57 | 23 | 48 | 76 |
+| SCI at IR | later | 57 | 23 | 45 | 76 |
 | SCI at IS (option) | later | 67 | 31 | 47 | 78 |
-| SNC at IR | later | 56 | 26 | 51 | 78 |
-| SCS at IR | later | 56 | 26 | 51 | 78 |
+| SNC at IR | later | 56 | 26 | 48 | 78 |
+| SCS at IR | later | 56 | 26 | 48 | 78 |
 | SCA at IS | later | 74 | 34 | 49 | 80 |
-| Individual entrepreneur at IR | later | 53 | 27 | 54 | 75 |
+| Individual entrepreneur at IR | later | 53 | 27 | 51 | 75 |
 
 ### Cases
 
@@ -1148,9 +1148,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - missing: Professional income on the personal return 2042 and 2042-C-PRO of the exploitant or each associé [CGI art. 170, CGI art. 175]: Kledg's income tax computations (lib/remuneration/income-tax.ts) serve the remuneration simulator of IS companies only. Supporting it: the boxes of the 2042-C-PRO from the 2031/2035 result (professional or not, with or without a CGA) for the exploitant, or each associé's share from IR-PARTNERS; incomeTaxByScale can then estimate the tax.
 - missing: Micro-BIC or micro-BNC: turnover or receipts of the year and professional gains reported on the 2042-C-PRO (no results return) [CGI art. 50-0, 3, CGI art. 102 ter, 2, CGI art. 151-0, V]: Kledg records the turnover by category when the micro regime is chosen (lib/companies/regime-turnover.ts) but computes nothing for the year. The turnover of the calendar year by category of CGI 50-0, 1 (from accounts 70) and microProfit would give the boxes and the taxable profit.
 - missing: Prélèvement à la source: acompte on BIC, BNC or rental income, computed by the administration and debited monthly (15th) or quarterly (the last income tax assessed included such income (not the income under the versement libératoire, CGI 151-0, III)) [CGI art. 204 A, CGI art. 204 C, CGI art. 204 G, CGI art. 1663 C]: The administration computes and debits it from the person's account, so Kledg has nothing to file; it could show the schedule and book an EI's payments to the exploitant's account (108). The law package has no 204 G module.
-- missing: Withhold at source on the salaries paid to a président or employee not tax-resident in France (12 % and 20 % brackets), declare and pay it by the 15th of the month after each quarter (if the president paid (or an employee) is not domiciled in France for tax purposes) [CGI art. 182 A, CGI art. 1671 A, CGI art. 197 A] {cases: president-paid, non-resident-payments; issue: non-residents}: Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration.
-- missing: Withhold at source on the gains of stock options, free shares and BSPCE of beneficiaries not resident in France, at the sale of the shares or the exercise (if the company granted options, free shares or BSPCE to a person who is not tax-resident in France) [CGI art. 182 A ter, CGI art. 1671 A] {cases: events-rare, non-resident-payments}: Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS).
-- missing: Give each beneficiary of stock options, free shares or BSPCE, by 1 March, the individual statement of the gain of the year (lifting of options, final acquisition, exercise of BSPCE), with a copy to the tax office (the year after options are lifted, free shares acquired or BSPCE exercised) [CGI ann. III art. 38 septdecies, CGI ann. III art. 41 V bis, CGI art. 80 bis, CGI art. 80 quaterdecies, CGI art. 163 bis G] {cases: events-rare; issue: rare-events}: Not in Kledg.
 - missing: Taxe foncière on the buildings the company owns (if the company owns buildings or land on 1 January) [CGI art. 1380, CGI art. 1400] {cases: real-estate-owned; issue: premises}: Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar.
 - missing: Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers) (if the company owns residential premises and their occupation changed since the last declaration) [CGI art. 1418] {cases: real-estate-owned; issue: premises}: Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline.
 - missing: Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France (if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds) [CGI art. 231 ter, CGI art. 1599 quater C] {cases: real-estate-owned; issue: premises}: Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C).
@@ -2085,9 +2082,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - missing: Each associé of an SCI at IR reports his share of the rental income on his own return (2044, or micro-foncier on the 2042) [CGI art. 8, 1°, CGI art. 170, CGI ann. III art. 46 C, d]: Follows IR-2072: once Kledg computes the share of each associé, a statement per associé with the 2044 lines would let him file it.
 - missing: Return 2036 of a société civile de moyens: result and share of each associé (the société civile is a société civile de moyens of liberal professions) [CGI art. 239 quater A, CGI ann. III art. 46 terdecies G]: Kledg has no SCM legal form (lib/companies/legal-forms.ts): an SCM would be recorded as an SCI. It needs that form and the split of the result (IR-PARTNERS) on the 2036.
 - missing: Prélèvement à la source: acompte on BIC, BNC or rental income, computed by the administration and debited monthly (15th) or quarterly (the last income tax assessed included such income (not the income under the versement libératoire, CGI 151-0, III)) [CGI art. 204 A, CGI art. 204 C, CGI art. 204 G, CGI art. 1663 C]: The administration computes and debits it from the person's account, so Kledg has nothing to file; it could show the schedule and book an EI's payments to the exploitant's account (108). The law package has no 204 G module.
-- missing: Withhold at source on the salaries paid to a président or employee not tax-resident in France (12 % and 20 % brackets), declare and pay it by the 15th of the month after each quarter (if the president paid (or an employee) is not domiciled in France for tax purposes) [CGI art. 182 A, CGI art. 1671 A, CGI art. 197 A] {cases: president-paid, non-resident-payments; issue: non-residents}: Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration.
-- missing: Withhold at source on the gains of stock options, free shares and BSPCE of beneficiaries not resident in France, at the sale of the shares or the exercise (if the company granted options, free shares or BSPCE to a person who is not tax-resident in France) [CGI art. 182 A ter, CGI art. 1671 A] {cases: events-rare, non-resident-payments}: Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS).
-- missing: Give each beneficiary of stock options, free shares or BSPCE, by 1 March, the individual statement of the gain of the year (lifting of options, final acquisition, exercise of BSPCE), with a copy to the tax office (the year after options are lifted, free shares acquired or BSPCE exercised) [CGI ann. III art. 38 septdecies, CGI ann. III art. 41 V bis, CGI art. 80 bis, CGI art. 80 quaterdecies, CGI art. 163 bis G] {cases: events-rare; issue: rare-events}: Not in Kledg.
 - missing: Taxe foncière on the buildings the company owns (if the company owns buildings or land on 1 January) [CGI art. 1380, CGI art. 1400] {cases: real-estate-owned; issue: premises}: Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar.
 - missing: Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers) (if the company owns residential premises and their occupation changed since the last declaration) [CGI art. 1418] {cases: real-estate-owned; issue: premises}: Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline.
 - missing: Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France (if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds) [CGI art. 231 ter, CGI art. 1599 quater C] {cases: real-estate-owned; issue: premises}: Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C).
@@ -2520,9 +2514,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - missing: Split of the result of a transparent company between its associés, each taxed on his share (BIC, BNC or revenus fonciers) [CGI art. 8, CGI art. 60, CGI art. 238 bis K, CGI art. 151 nonies]: Kledg knows that the associés are taxed (lib/companies/profit-taxation.ts) and records the associés (Shareholder rows) but splits no result. Supporting it: the share of each associé from the shareholdings, adjusted for an associé that is an IS company (CGI 238 bis K), on the 2031 or 2072 and as a statement to each associé; the law package has partnersTaxation.
 - missing: Professional income on the personal return 2042 and 2042-C-PRO of the exploitant or each associé [CGI art. 170, CGI art. 175]: Kledg's income tax computations (lib/remuneration/income-tax.ts) serve the remuneration simulator of IS companies only. Supporting it: the boxes of the 2042-C-PRO from the 2031/2035 result (professional or not, with or without a CGA) for the exploitant, or each associé's share from IR-PARTNERS; incomeTaxByScale can then estimate the tax.
 - missing: Prélèvement à la source: acompte on BIC, BNC or rental income, computed by the administration and debited monthly (15th) or quarterly (the last income tax assessed included such income (not the income under the versement libératoire, CGI 151-0, III)) [CGI art. 204 A, CGI art. 204 C, CGI art. 204 G, CGI art. 1663 C]: The administration computes and debits it from the person's account, so Kledg has nothing to file; it could show the schedule and book an EI's payments to the exploitant's account (108). The law package has no 204 G module.
-- missing: Withhold at source on the salaries paid to a président or employee not tax-resident in France (12 % and 20 % brackets), declare and pay it by the 15th of the month after each quarter (if the president paid (or an employee) is not domiciled in France for tax purposes) [CGI art. 182 A, CGI art. 1671 A, CGI art. 197 A] {cases: president-paid, non-resident-payments; issue: non-residents}: Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration.
-- missing: Withhold at source on the gains of stock options, free shares and BSPCE of beneficiaries not resident in France, at the sale of the shares or the exercise (if the company granted options, free shares or BSPCE to a person who is not tax-resident in France) [CGI art. 182 A ter, CGI art. 1671 A] {cases: events-rare, non-resident-payments}: Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS).
-- missing: Give each beneficiary of stock options, free shares or BSPCE, by 1 March, the individual statement of the gain of the year (lifting of options, final acquisition, exercise of BSPCE), with a copy to the tax office (the year after options are lifted, free shares acquired or BSPCE exercised) [CGI ann. III art. 38 septdecies, CGI ann. III art. 41 V bis, CGI art. 80 bis, CGI art. 80 quaterdecies, CGI art. 163 bis G] {cases: events-rare; issue: rare-events}: Not in Kledg.
 - missing: Taxe foncière on the buildings the company owns (if the company owns buildings or land on 1 January) [CGI art. 1380, CGI art. 1400] {cases: real-estate-owned; issue: premises}: Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar.
 - missing: Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers) (if the company owns residential premises and their occupation changed since the last declaration) [CGI art. 1418] {cases: real-estate-owned; issue: premises}: Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline.
 - missing: Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France (if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds) [CGI art. 231 ter, CGI art. 1599 quater C] {cases: real-estate-owned; issue: premises}: Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C).
@@ -2734,9 +2725,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - missing: Split of the result of a transparent company between its associés, each taxed on his share (BIC, BNC or revenus fonciers) [CGI art. 8, CGI art. 60, CGI art. 238 bis K, CGI art. 151 nonies]: Kledg knows that the associés are taxed (lib/companies/profit-taxation.ts) and records the associés (Shareholder rows) but splits no result. Supporting it: the share of each associé from the shareholdings, adjusted for an associé that is an IS company (CGI 238 bis K), on the 2031 or 2072 and as a statement to each associé; the law package has partnersTaxation.
 - missing: Professional income on the personal return 2042 and 2042-C-PRO of the exploitant or each associé [CGI art. 170, CGI art. 175]: Kledg's income tax computations (lib/remuneration/income-tax.ts) serve the remuneration simulator of IS companies only. Supporting it: the boxes of the 2042-C-PRO from the 2031/2035 result (professional or not, with or without a CGA) for the exploitant, or each associé's share from IR-PARTNERS; incomeTaxByScale can then estimate the tax.
 - missing: Prélèvement à la source: acompte on BIC, BNC or rental income, computed by the administration and debited monthly (15th) or quarterly (the last income tax assessed included such income (not the income under the versement libératoire, CGI 151-0, III)) [CGI art. 204 A, CGI art. 204 C, CGI art. 204 G, CGI art. 1663 C]: The administration computes and debits it from the person's account, so Kledg has nothing to file; it could show the schedule and book an EI's payments to the exploitant's account (108). The law package has no 204 G module.
-- missing: Withhold at source on the salaries paid to a président or employee not tax-resident in France (12 % and 20 % brackets), declare and pay it by the 15th of the month after each quarter (if the president paid (or an employee) is not domiciled in France for tax purposes) [CGI art. 182 A, CGI art. 1671 A, CGI art. 197 A] {cases: president-paid, non-resident-payments; issue: non-residents}: Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration.
-- missing: Withhold at source on the gains of stock options, free shares and BSPCE of beneficiaries not resident in France, at the sale of the shares or the exercise (if the company granted options, free shares or BSPCE to a person who is not tax-resident in France) [CGI art. 182 A ter, CGI art. 1671 A] {cases: events-rare, non-resident-payments}: Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS).
-- missing: Give each beneficiary of stock options, free shares or BSPCE, by 1 March, the individual statement of the gain of the year (lifting of options, final acquisition, exercise of BSPCE), with a copy to the tax office (the year after options are lifted, free shares acquired or BSPCE exercised) [CGI ann. III art. 38 septdecies, CGI ann. III art. 41 V bis, CGI art. 80 bis, CGI art. 80 quaterdecies, CGI art. 163 bis G] {cases: events-rare; issue: rare-events}: Not in Kledg.
 - missing: Taxe foncière on the buildings the company owns (if the company owns buildings or land on 1 January) [CGI art. 1380, CGI art. 1400] {cases: real-estate-owned; issue: premises}: Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar.
 - missing: Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers) (if the company owns residential premises and their occupation changed since the last declaration) [CGI art. 1418] {cases: real-estate-owned; issue: premises}: Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline.
 - missing: Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France (if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds) [CGI art. 231 ter, CGI art. 1599 quater C] {cases: real-estate-owned; issue: premises}: Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C).
@@ -3189,9 +3177,6 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - missing: Micro-BIC or micro-BNC: turnover or receipts of the year and professional gains reported on the 2042-C-PRO (no results return) [CGI art. 50-0, 3, CGI art. 102 ter, 2, CGI art. 151-0, V]: Kledg records the turnover by category when the micro regime is chosen (lib/companies/regime-turnover.ts) but computes nothing for the year. The turnover of the calendar year by category of CGI 50-0, 1 (from accounts 70) and microProfit would give the boxes and the taxable profit.
 - missing: Versement libératoire of income tax on the micro turnover (1 %, 1,7 % or 2,2 %), declared and paid with the micro-social contributions (the micro-entrepreneur opted for it (household income within the limit of CGI 151-0, I, 2°)) [CGI art. 151-0, CSS art. R613-8]: Nothing in Kledg; the rates are in the article. It needs the turnover of the month or quarter by category and the rates of CGI 151-0, II, in the law package and in a micro-social worksheet.
 - missing: Prélèvement à la source: acompte on BIC, BNC or rental income, computed by the administration and debited monthly (15th) or quarterly (the last income tax assessed included such income (not the income under the versement libératoire, CGI 151-0, III)) [CGI art. 204 A, CGI art. 204 C, CGI art. 204 G, CGI art. 1663 C]: The administration computes and debits it from the person's account, so Kledg has nothing to file; it could show the schedule and book an EI's payments to the exploitant's account (108). The law package has no 204 G module.
-- missing: Withhold at source on the salaries paid to a président or employee not tax-resident in France (12 % and 20 % brackets), declare and pay it by the 15th of the month after each quarter (if the president paid (or an employee) is not domiciled in France for tax purposes) [CGI art. 182 A, CGI art. 1671 A, CGI art. 197 A] {cases: president-paid, non-resident-payments; issue: non-residents}: Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration.
-- missing: Withhold at source on the gains of stock options, free shares and BSPCE of beneficiaries not resident in France, at the sale of the shares or the exercise (if the company granted options, free shares or BSPCE to a person who is not tax-resident in France) [CGI art. 182 A ter, CGI art. 1671 A] {cases: events-rare, non-resident-payments}: Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS).
-- missing: Give each beneficiary of stock options, free shares or BSPCE, by 1 March, the individual statement of the gain of the year (lifting of options, final acquisition, exercise of BSPCE), with a copy to the tax office (the year after options are lifted, free shares acquired or BSPCE exercised) [CGI ann. III art. 38 septdecies, CGI ann. III art. 41 V bis, CGI art. 80 bis, CGI art. 80 quaterdecies, CGI art. 163 bis G] {cases: events-rare; issue: rare-events}: Not in Kledg.
 - missing: Taxe foncière on the buildings the company owns (if the company owns buildings or land on 1 January) [CGI art. 1380, CGI art. 1400] {cases: real-estate-owned; issue: premises}: Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar.
 - missing: Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers) (if the company owns residential premises and their occupation changed since the last declaration) [CGI art. 1418] {cases: real-estate-owned; issue: premises}: Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline.
 - missing: Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France (if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds) [CGI art. 231 ter, CGI art. 1599 quater C] {cases: real-estate-owned; issue: premises}: Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C).
@@ -3399,35 +3384,39 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SASU at IS
 
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### SAS at IS
 
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### SARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### EURL at IS (option, or a legal-person associé)
 
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### EURL at IR (sole natural-person associé, CGI 8, 4°)
@@ -3439,27 +3428,30 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SA at IS
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### SELARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### SELAS at IS
 
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### SCI at IR
@@ -3472,10 +3464,11 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCI at IS (option)
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### SNC at IR
@@ -3493,10 +3486,11 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCA at IS
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142
+- corporate-tax: partial: IS-008, IS-141, IS-143, IS-145, IS-146, IS-162, IS-164, IS-167; api-unused: IS-142, IS-170, IS-171, IS-172, IS-173
 - forms: partial: FRM-009, FRM-048, FRM-065, FRM-114; missing: FRM-006, FRM-007
 - local-taxes: partial: LOC-053; api-unused: LOC-054, LOC-055, LOC-056, LOC-057, LOC-058, LOC-059, LOC-060
 - other: api-unused: OTH-040, OTH-041, OTH-042, OTH-043
+- payroll: api-unused: PAY-083, PAY-084, PAY-085
 - vat: partial: VAT-210; api-unused: VAT-213, VAT-214; missing: VAT-186
 
 ### Individual entrepreneur at IR

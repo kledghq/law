@@ -647,6 +647,11 @@
         "CGI art. 1671 A",
         "CGI art. 197 A"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if the president paid (or an employee) is not domiciled in France for tax purposes",
       "cases": [
         "president-paid",
@@ -660,7 +665,11 @@
         "where": [],
         "note": "Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration."
       },
-      "law": [],
+      "law": [
+        "nonResidentSalaryWithholding",
+        "nonResidentMinimumTax",
+        "nonResidentWithholdingPayment"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
     {
@@ -671,6 +680,11 @@
         "CGI art. 182 A ter",
         "CGI art. 1671 A"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if the company granted options, free shares or BSPCE to a person who is not tax-resident in France",
       "cases": [
         "events-rare",
@@ -683,7 +697,10 @@
         "where": [],
         "note": "Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS)."
       },
-      "law": []
+      "law": [
+        "nonResidentEquityWithholding",
+        "nonResidentWithholdingPayment"
+      ]
     },
     {
       "id": "IR-EQUITY-STATES",
@@ -696,6 +713,11 @@
         "CGI art. 80 quaterdecies",
         "CGI art. 163 bis G"
       ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "the year after options are lifted, free shares acquired or BSPCE exercised",
       "cases": [
         "events-rare"
@@ -708,7 +730,10 @@
         "where": [],
         "note": "Not in Kledg."
       },
-      "law": [],
+      "law": [
+        "equityGainStatement",
+        "lateDocumentFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
