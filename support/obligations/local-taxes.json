@@ -198,7 +198,7 @@
           "lib/local-taxes/cvae-form-lines.ts",
           "lib/local-taxes/cvae.ts"
         ],
-        "note": "lib/local-taxes/cvae.ts calls cvaeSettlement and lib/local-taxes/cvae-form-lines.ts takes the 1329-DEF and 1329-AC boxes from cvae1329DefBoxes and cvae1329AcBoxes, shown on the local-taxes page and in its CSV/PDF worksheets; supported for the 2024 and 2025 filings. Partial: no 1329-DEF 2026 millésime in the law (filing due May 2027), and the cap, J1 and minimum-waiver errors of cvaeSettlement are being fixed."
+        "note": "lib/local-taxes/cvae.ts takes the settlement from cvaeSettlement (cap on the period turnover, rate on the twelve-month turnover, boxes rounded as the form) and the first-instalment adjustment from cvaeSecondInstalmentAdjustment; lib/local-taxes/cvae-form-lines.ts takes the 1329-DEF and 1329-AC boxes from the law; shown on the local-taxes page, its CSV/PDF worksheets and MCP. Supported for the 2024 and 2025 filings. Partial: the 1329-DEF 2026 millésime is not published yet (filing due May 2027)."
       },
       "law": [
         "cvae",

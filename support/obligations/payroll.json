@@ -1907,7 +1907,7 @@
         "where": [
           "lib/payroll/salary-payment.ts"
         ],
-        "note": "lib/payroll/salary-payment.ts calls salaryPaymentMethod, salaryCashAdvances and salaryCashLimit (hint and checks on the payroll month, pay-period view in MCP). Partial: monthlySalaryPayment is not called (law fix pending), no record of the employee asking for cash, no account-holder condition."
+        "note": "lib/payroll/salary-payment.ts calls salaryPaymentMethod, salaryCashAdvances, salaryCashLimit and monthlySalaryPayment (from the previous recorded payment); checks and hint on the payroll month and the MCP pay-period view. Partial: no record of the employee asking for cash, no account-holder condition, excluded workers (homeworkers, seasonal, intermittent, temporary) not passed, the half-month advance on request not offered."
       },
       "law": [
         "salaryCashLimit",
