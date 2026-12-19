@@ -405,7 +405,8 @@
         "payrollTaxFilingExemption",
         "payrollTaxRegularisation",
         "payrollTaxExemption",
-        "payrollTaxSectorBase"
+        "payrollTaxSectorBase",
+        "reassessmentLimit"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
@@ -1906,7 +1907,7 @@
         "where": [
           "lib/payroll/salary-payment.ts"
         ],
-        "note": "lib/payroll/salary-payment.ts, called from the pay period, checks the payment method and the payment date and warns on cash above the limit and late pay. Missing: the cash limit (C. trav. D3241-1) and the monthly payment rule (L3242-1) in the law package, LAW-MISSING."
+        "note": "lib/payroll/salary-payment.ts calls salaryPaymentMethod, salaryCashAdvances and salaryCashLimit (hint and checks on the payroll month, pay-period view in MCP). Partial: monthlySalaryPayment is not called (law fix pending), no record of the employee asking for cash, no account-holder condition."
       },
       "law": [
         "salaryCashLimit",

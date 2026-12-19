@@ -30,24 +30,20 @@
    ],
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -70,20 +66,22 @@
      }
     },
     "corporate-tax": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 137,
+     "rules": 139,
      "counts": {
-      "calls": 119,
+      "calls": 120,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180"
+      ],
       "missing": []
      }
     },
@@ -126,21 +124,19 @@
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 48,
+     "rules": 49,
      "counts": {
-      "calls": 41,
-      "partial": 1,
+      "calls": 43,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
-      "partial": [
-       "LOC-053"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -148,9 +144,9 @@
     "other": {
      "state": "supported",
      "tagged": true,
-     "rules": 40,
+     "rules": 44,
      "counts": {
-      "calls": 26,
+      "calls": 30,
       "partial": 0,
       "api-unused": 0,
       "missing": 0,
@@ -314,24 +310,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -356,23 +348,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -395,79 +387,64 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 117,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 1,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -476,54 +453,40 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 93,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 101,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -595,6 +558,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -607,11 +571,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -680,10 +646,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -786,24 +749,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -828,23 +787,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -867,79 +826,64 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 117,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 1,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -948,54 +892,40 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 93,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 101,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -1068,6 +998,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -1080,11 +1011,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -1153,10 +1086,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -1259,24 +1189,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1305,23 +1231,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -1344,79 +1270,65 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 118,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1425,54 +1337,40 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 107,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 115,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -1542,6 +1440,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -1554,11 +1453,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -1627,10 +1528,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
@@ -1739,24 +1637,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1781,23 +1675,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -1820,79 +1714,65 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 118,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1901,54 +1781,40 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 107,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 115,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -2018,6 +1884,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -2030,11 +1897,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -2103,10 +1972,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
@@ -2215,24 +2081,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2291,66 +2153,61 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 93,
+     "rules": 94,
      "counts": {
-      "calls": 77,
-      "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "calls": 79,
+      "partial": 2,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 9,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 48,
+     "rules": 49,
      "counts": {
-      "calls": 41,
-      "partial": 1,
+      "calls": 43,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
-      "partial": [
-       "LOC-053"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2359,49 +2216,40 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 104,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 112,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 174,
+      "calls": 175,
       "partial": 0,
       "api-unused": 0,
-      "missing": 1,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [],
       "api-unused": [],
-      "missing": [
-       "VAT-186"
-      ]
+      "missing": []
      }
     }
    },
@@ -2456,6 +2304,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -2528,7 +2377,6 @@
      "IR-MICRO-CEILING",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -2640,24 +2488,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2684,23 +2528,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -2723,79 +2567,64 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 117,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 1,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2804,54 +2633,40 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 93,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 101,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -2922,6 +2737,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -2934,11 +2750,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -3008,10 +2826,7 @@
      "CO-SA-GOVERNANCE",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -3115,24 +2930,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3161,23 +2972,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -3200,79 +3011,65 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 118,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3281,54 +3078,40 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 107,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 115,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -3398,6 +3181,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -3410,11 +3194,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -3483,10 +3269,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
@@ -3595,24 +3378,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3637,23 +3416,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -3676,79 +3455,64 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 117,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 1,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3757,54 +3521,40 @@
      "tagged": true,
      "rules": 112,
      "counts": {
-      "calls": 93,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 101,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -3877,6 +3627,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -3889,11 +3640,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -3962,10 +3715,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -4069,24 +3819,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4147,66 +3893,61 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 89,
+     "rules": 90,
      "counts": {
-      "calls": 75,
-      "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "calls": 77,
+      "partial": 2,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 48,
+     "rules": 49,
      "counts": {
-      "calls": 41,
-      "partial": 1,
+      "calls": 43,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
-      "partial": [
-       "LOC-053"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4215,49 +3956,40 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 104,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 112,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 174,
+      "calls": 175,
       "partial": 0,
       "api-unused": 0,
-      "missing": 1,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [],
       "api-unused": [],
-      "missing": [
-       "VAT-186"
-      ]
+      "missing": []
      }
     }
    },
@@ -4303,6 +4035,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -4371,7 +4104,6 @@
      "IR-CFE-SCI",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -4477,24 +4209,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4521,23 +4249,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -4560,79 +4288,65 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 110,
+     "rules": 114,
      "counts": {
-      "calls": 93,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 97,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 8,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4641,54 +4355,40 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 107,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 115,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -4749,6 +4449,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -4761,11 +4462,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -4833,10 +4536,7 @@
     "partial": [
      "ACC-ANTI-FRAUD",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -4941,24 +4641,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5017,66 +4713,61 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 89,
+     "rules": 90,
      "counts": {
-      "calls": 75,
-      "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "calls": 77,
+      "partial": 2,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 48,
+     "rules": 49,
      "counts": {
-      "calls": 41,
-      "partial": 1,
+      "calls": 43,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
-      "partial": [
-       "LOC-053"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5085,49 +4776,40 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 104,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 112,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 174,
+      "calls": 175,
       "partial": 0,
       "api-unused": 0,
-      "missing": 1,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [],
       "api-unused": [],
-      "missing": [
-       "VAT-186"
-      ]
+      "missing": []
      }
     }
    },
@@ -5173,6 +4855,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -5243,7 +4926,6 @@
      "IR-FEC-BNC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -5354,24 +5036,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5430,66 +5108,61 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 89,
+     "rules": 90,
      "counts": {
-      "calls": 75,
-      "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "calls": 77,
+      "partial": 2,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 48,
+     "rules": 49,
      "counts": {
-      "calls": 41,
-      "partial": 1,
+      "calls": 43,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
-      "partial": [
-       "LOC-053"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5498,49 +5171,40 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 104,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 112,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 174,
+      "calls": 175,
       "partial": 0,
       "api-unused": 0,
-      "missing": 1,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [],
       "api-unused": [],
-      "missing": [
-       "VAT-186"
-      ]
+      "missing": []
      }
     }
    },
@@ -5586,6 +5250,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -5656,7 +5321,6 @@
      "IR-FEC-BNC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -5767,24 +5431,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 200,
      "counts": {
-      "calls": 148,
+      "calls": 151,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5811,23 +5471,23 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 162,
+     "rules": 165,
      "counts": {
-      "calls": 140,
-      "partial": 4,
-      "api-unused": 0,
+      "calls": 144,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 15,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-143",
-       "IS-145",
        "IS-162"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "IS-180",
+       "IS-181"
+      ],
       "missing": []
      }
     },
@@ -5850,79 +5510,65 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 114,
+     "rules": 118,
      "counts": {
-      "calls": 95,
-      "partial": 3,
-      "api-unused": 1,
-      "missing": 1,
+      "calls": 99,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
       "api-unused": [
-       "FRM-007"
+       "FRM-006",
+       "FRM-124",
+       "FRM-125"
       ],
-      "missing": [
-       "FRM-006"
-      ]
+      "missing": []
      }
     },
     "local-taxes": {
      "state": "partial",
      "tagged": true,
-     "rules": 67,
+     "rules": 68,
      "counts": {
-      "calls": 56,
+      "calls": 61,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [
-       "LOC-053"
+       "LOC-072"
       ],
-      "api-unused": [
-       "LOC-072",
-       "LOC-073",
-       "LOC-074",
-       "LOC-071"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 68,
+     "rules": 72,
      "counts": {
-      "calls": 47,
+      "calls": 58,
       "partial": 0,
-      "api-unused": 7,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065",
-       "OTH-067",
-       "OTH-068",
-       "OTH-069",
-       "OTH-061",
-       "OTH-063",
-       "OTH-062"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5931,54 +5577,40 @@
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 107,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 115,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 217,
      "counts": {
-      "calls": 176,
-      "partial": 1,
-      "api-unused": 2,
-      "missing": 1,
+      "calls": 180,
+      "partial": 0,
+      "api-unused": 0,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
-      "partial": [
-       "VAT-217"
-      ],
-      "api-unused": [
-       "VAT-218",
-       "VAT-219"
-      ],
-      "missing": [
-       "VAT-186"
-      ]
+      "partial": [],
+      "api-unused": [],
+      "missing": []
      }
     }
    },
@@ -6048,6 +5680,7 @@
      "LOC-THRS",
      "LOC-VACANCY",
      "LOC-1406",
+     "LOC-TAXE-AMENAGEMENT",
      "LOC-FRICHES",
      "OTH-DAS2",
      "OTH-IFU",
@@ -6060,11 +5693,13 @@
      "OTH-2746",
      "OTH-C3S",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "OTH-REGISTRATION-ACTS",
      "OTH-182B",
+     "OTH-PRINTED-ADVERTISING",
      "OTH-FLEET-TAX",
      "OTH-TSCA",
      "OTH-E-FILING",
@@ -6133,10 +5768,7 @@
      "ACC-ANTI-FRAUD",
      "CO-PAYMENT-DELAYS",
      "LOC-1329-DEF",
-     "LOC-TAXE-AMENAGEMENT",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
-     "OTH-PRINTED-ADVERTISING",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"
@@ -6245,24 +5877,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 198,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-200",
-       "ACC-201",
-       "ACC-202"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -6321,66 +5949,61 @@
      }
     },
     "forms": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 89,
+     "rules": 90,
      "counts": {
-      "calls": 75,
-      "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "calls": 77,
+      "partial": 2,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 7,
       "no-rule": 3
      },
      "open": {
       "partial": [
-       "FRM-009",
-       "FRM-048",
+       "FRM-123",
        "FRM-114"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "FRM-006"
-      ]
+      ],
+      "missing": []
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 49,
+     "rules": 50,
      "counts": {
-      "calls": 42,
-      "partial": 1,
+      "calls": 44,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
-      "partial": [
-       "LOC-053"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
     },
     "other": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 36,
      "counts": {
-      "calls": 21,
+      "calls": 22,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "OTH-065"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -6389,49 +6012,40 @@
      "tagged": true,
      "rules": 123,
      "counts": {
-      "calls": 104,
-      "partial": 0,
-      "api-unused": 11,
+      "calls": 112,
+      "partial": 1,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "PAY-120"
+      ],
       "api-unused": [
-       "PAY-116",
        "PAY-117",
-       "PAY-118",
-       "PAY-119",
-       "PAY-120",
-       "PAY-121",
-       "PAY-122",
-       "PAY-123",
-       "PAY-124",
-       "PAY-125",
-       "PAY-126"
+       "PAY-119"
       ],
       "missing": []
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "supported",
      "tagged": true,
      "rules": 212,
      "counts": {
-      "calls": 174,
+      "calls": 175,
       "partial": 0,
       "api-unused": 0,
-      "missing": 1,
+      "missing": 0,
       "not-suited": 26,
       "no-rule": 11
      },
      "open": {
       "partial": [],
       "api-unused": [],
-      "missing": [
-       "VAT-186"
-      ]
+      "missing": []
      }
     }
    },
@@ -6473,6 +6087,7 @@
      "OTH-VEHICLE-TAXES",
      "OTH-2746",
      "OTH-VIGILANCE",
+     "OTH-BPF",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
@@ -6545,7 +6160,6 @@
      "IR-EI-DENOMINATION",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
-     "OTH-BPF",
      "OTH-TGAP",
      "PAY-COLLECTIVE-AGREEMENT",
      "PAY-SALARY-PAYMENT"

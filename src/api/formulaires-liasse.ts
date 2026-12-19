@@ -74,6 +74,7 @@ import * as G59_25 from '../generated/F2050_2025_2059_g.js'
 import * as Bis2065_25 from '../generated/F2065_2025_2065_bis.js'
 import * as D2065_25 from '../generated/F2065_2025_2065.js'
 import * as Cgi219 from '../generated/Cgi_219.js'
+import { FORM_BOX_LABEL_PARTS } from './formulaires-liasse-libelles.js'
 
 const DGFIP = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 
@@ -2437,9 +2438,11 @@ export type LiasseAdjustment =
   | 'otherDeduction'
   /** Profits of an entity established in a privileged tax country (CGI art. 209 B), added back. */
   | 'controlledForeignCompanyProfit'
+  /** Sumptuary expenses of CGI art. 39-4 (hunting, fishing, residences, pleasure boats), added back. */
+  | 'sumptuaryExpenses'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, L7, WD, WE, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
+  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, L7, WD, WE, WF, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
   line: string
   /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG), 2A (2058-A, the cost share netted in XA) or M8 (2058-A, under WQ); null when none. */
   dont: string | null
@@ -2464,7 +2467,11 @@ export interface LiasseAdjustmentLine {
  * Any other add-back or deduction: 330 / WQ and 350 / XG. The profits of
  * article 209 B of the CGI: L7 on the 2058-A (« Résultats bénéficiaires
  * visés à l'article 209 B du CGI », part of K7); on the 2033-B, which names
- * no line for them, 330 (reading).
+ * no line for them, 330 (reading). The sumptuary expenses of article 39-4
+ * of the CGI: WF on the 2058-A (« Autres charges et dépenses somptuaires
+ * (art. 39-4 du CGI) »); on the 2033-B, 330, whose notice lists the charges
+ * of hunting, fishing, residences and pleasure boats among the « Divers à
+ * réintégrer ».
  */
 export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
   if (input.regime === 'simplified') {
@@ -2490,6 +2497,7 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         otherAddBack: m.Retraitement.ReintegrationDiverse(null),
         otherDeduction: m.Retraitement.DeductionDiverse(null),
         controlledForeignCompanyProfit: m.Retraitement.BeneficesArticle209B(null),
+        sumptuaryExpenses: m.Retraitement.DepensesSomptuaires(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -2517,6 +2525,7 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       otherAddBack: m.Retraitement.ReintegrationDiverse(null),
       otherDeduction: m.Retraitement.DeductionDiverse(null),
       controlledForeignCompanyProfit: m.Retraitement.BeneficesArticle209B(null),
+      sumptuaryExpenses: m.Retraitement.DepensesSomptuaires(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
     return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : r.dontM8 ? 'M8' : null, addBack: r.reintegration }
@@ -3045,6 +3054,30 @@ export function formBoxes(input: { millesime: number; table: StatementTable }): 
       })),
       resultOfTheYear: r.resultatDeLExercice.tag === 'Present' ? boxCode(r.resultatDeLExercice.value) : null,
     }
+  })
+}
+
+/** A table of the liasse whose box labels `formBoxLabels` gives. */
+export type LabelledTable = keyof typeof FORM_BOX_LABEL_PARTS
+
+/**
+ * The label of each box of the body of a table 2050-SD to 2053-SD (the
+ * boxes `formBoxes` lists, in the same order), as the form of the millésime
+ * prints it: « Chiffres d'affaires nets » for FJ, FK and FL of the 2052-SD.
+ * The boxes of one line share its label; their column is in `formBoxes`.
+ * The asterisk that sends to the notice, the renvois (« (3) ») and the
+ * dotted fields are left out; a line that continues a heading printed with
+ * it starts with the heading (FD: « Production vendue – Biens »; GA: « Sur
+ * immobilisations – dotations aux amortissements »). The labels change with
+ * the millésime: 2052-SD FZ is « Charges sociales » in 2025, « Cotisations
+ * sociales » in 2026.
+ */
+export function formBoxLabels(input: { millesime: number; table: LabelledTable }): ForMillesime<{ labels: Readonly<Record<string, string>> }> {
+  const t = FORM_BOX_LABEL_PARTS[input.table]
+  if (!t) throw new RangeError(`table must be one of ${Object.keys(FORM_BOX_LABEL_PARTS).join(', ')}, got ${String(input.table)}`)
+  return held(input.millesime, SOURCES_2050, () => {
+    const parts = t[input.millesime] ?? {}
+    return { labels: Object.fromEntries(Object.entries(parts).map(([box, p]) => [box, p.join(' – ')])) }
   })
 }
 

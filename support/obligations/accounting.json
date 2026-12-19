@@ -254,9 +254,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/accounting/integrity/ledger-archive.service.ts"
+          "lib/accounting/integrity/cash-register.ts"
         ],
-        "note": "Validated entries cannot change and are sealed; lib/accounting/integrity/ledger-archive.service.ts archives each closed period once (FEC, manifest, hash of the period's entries) and keeps it until accountingRecordsRetention and taxRecordsRetention, verified on the Contrôle fiscal page (migration 20270330090000); a draft publisher attestation following BOI-LETTRE-000242 is produced, never signed or sent. Missing: the publisher's signed attestation or a certification (the publisher's act), and the four conditions of CGI 286, I, 3° bis, the attestation model and the CGI 1770 duodecies fine in the law package (LAW-MISSING)."
+        "note": "lib/accounting/integrity/cash-register.ts calls cashRegisterSoftware, cashRegisterSoftwareFine and CASH_REGISTER_ATTESTATION_MODEL; shown in the Archives du grand livre card of the Contrôle fiscal page and in MCP get_ledger_archives. Partial: Kledg holds no signed attestation and no certificate, and from 2027-01-01 only a certificate from an accredited body proves compliance (publisher decision); no setting for sales recorded without an invoice."
       },
       "law": [
         "entryCanChange",

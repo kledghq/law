@@ -19,12 +19,12 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 90 | 227 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7273 | 45 | 112 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 78 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 132 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 133 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 21 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7482 | 7 | 67 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 73 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 3 | 0 | 0 |
-| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 23 | 0 | 0 |
+| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 24 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 11 | 0 | 0 |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 14 | 0 | 0 |
 | [Code de l'entrée et du séjour des étrangers et du droit d'asile](codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md) | 2508 | 0 | 3 | 0 | 0 |

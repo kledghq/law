@@ -57,7 +57,10 @@
         "dividendAbatementEligibility",
         "dividendWithholding",
         "interestWithholding",
-        "dividendFlatTax"
+        "dividendFlatTax",
+        "undeclaredSumsFine",
+        "individualisationFine",
+        "interestQualificationFine"
       ]
     },
     {
@@ -91,7 +94,8 @@
         "form2777DueDate",
         "dividendFlatTax",
         "solidarityLevy",
-        "csgRate"
+        "csgRate",
+        "reassessmentLimit"
       ]
     },
     {
@@ -120,7 +124,8 @@
       "law": [
         "nonResidentDividendWithholding",
         "nonResidentWithholdingRate",
-        "form2494"
+        "form2494",
+        "reassessmentLimit"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/261"
     },
@@ -204,7 +209,8 @@
         "eInvoicingReferenceFiscalYear",
         "invoiceNumbering",
         "invoiceVatTotals",
-        "reformMentions"
+        "reformMentions",
+        "exemptionReference"
       ]
     },
     {
@@ -273,7 +279,9 @@
         "vehicleE85Allowance",
         "touristVehicleTaxLine",
         "companyBorneVehicleShare",
-        "companyBorneVehicleMinoration"
+        "companyBorneVehicleMinoration",
+        "reassessmentLimit",
+        "officialAssessment"
       ]
     },
     {
@@ -329,11 +337,9 @@
       "kledg": {
         "status": "supported",
         "where": [
-          "lib/other-taxes/rules.ts",
-          "lib/premises/rules.ts",
-          "lib/deadlines/rules.ts"
+          "lib/other-taxes/rules.ts"
         ],
-        "note": "c3sContribution, shown only above 19 M€ of the previous year's accounts 70: amount and 15 May deadline (c3s). The mapping of Kledg legal forms to the C3S forms is local (LAW-MISSING)."
+        "note": "lib/other-taxes/rules.ts calls c3sLiableForm and passes c3sForm to c3sContribution (an SCS is liable); a notice when the legal form is not set."
       },
       "law": [
         "c3sContribution",
@@ -388,11 +394,12 @@
       "issue": "regulated-activities",
       "frequency": "each year, for the last exercice closed",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "components/features/training-report/training-report-page.tsx",
           "lib/training-report/compute.ts"
         ],
-        "note": "lib/training-report/compute.ts calls trainingReportFrameC, trainingReportFrameD and trainingReportFrameDAccounts with the millésime of the filing year; frames E, F-1 and G are proposed from Kledg's data. Missing: the box layout of the form (no PDF) and frames E/F/G from the law, LAW-MISSING."
+        "note": "lib/training-report/compute.ts calls trainingReportFrameE, F and G (pedagogicalFrames) and frame C on the server; components/features/training-report/training-report-page.tsx recomputes F-1, F-3 and F-4 with the law as the user types and shows the form lines; the CSV export and MCP get_training_report (formFrames) use the same. The BPF is filed online on Mon Activité Formation from these figures; F-2 within F-1 and frame G trainees with line 10 products stay local checks (LAW-MISSING)."
       },
       "law": [
         "trainingReportFrameC",
@@ -584,12 +591,13 @@
       "issue": "large-companies",
       "frequency": "each year: 3310-A of the April return (normal regime), or the CA12",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/deadlines/rules.ts",
           "lib/other-taxes/rules.ts",
           "lib/vat-returns/annexes.ts"
         ],
-        "note": "printedAdvertisingOfYear in lib/other-taxes/rules.ts calls printedAdvertisingTax on the 6236 expenses; lib/vat-returns/annexes.ts calls annex3310A and fills line 47 of the 3310-A on the March or first-quarter CA3 (and a CA12 line), lines 29/55, the PDF, CSV and MCP. Missing: which return carries the tax for expenses from 2024 is a local reading (D454-9, D161-27, A161-28) and the CA12 line is provisional, LAW-MISSING."
+        "note": "lib/vat-returns/annexes.ts calls annex3310A with the printed advertising base, printedAdvertisingTaxLine (line 47, code 4213 on the 3310-A and the CA12) and printedAdvertisingReturn; lib/other-taxes/rules.ts shows the return carrying the tax and its due date on the Taxes diverses page; deadline imprimes-publicitaires in lib/deadlines/rules.ts. The 2025 CA12 carries only one year of expenses (GAPS)."
       },
       "law": [
         "printedAdvertisingTax",
@@ -670,9 +678,10 @@
       "kledg": {
         "status": "partial",
         "where": [
+          "lib/other-taxes/tgap-kinds.ts",
           "lib/other-taxes/tgap.ts"
         ],
-        "note": "tgapYear in lib/other-taxes/tgap.ts calls tgapLiability, tgap, wasteTax and tgapCalendar on the components and quantities recorded on the Taxes diverses page: rate and amount per line, a typed rate where the law gives an indexed rate as not provided, the return by VAT regime and the instalments in the calendar, MCP get_tgap and save_tgap_facts. Missing: the operations of each TGAP component, the instalments from 2020 and the calendar of the CIBS waste taxes, LAW-MISSING."
+        "note": "lib/other-taxes/tgap.ts calls tgapInstalment and wasteTaxCalendar, lib/other-taxes/tgap-kinds.ts calls tgapOperationComponents; the page shows the instalment and the waste-tax due days, deadline tgap-acompte. Partial: the indexation rate is typed by the user, the decree on the waste-tax instalments is not held, the instalment reduction and cessation are not offered."
       },
       "law": [
         "tgapLiability",

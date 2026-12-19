@@ -261,4 +261,30 @@ describe('2033-D-SD, cadre IV (revenu brut social)', () => {
       .toMatchObject({ amountCents: -530_000, lines: { '692': 5_300, '693': 0 } })
     expect(form2033DSocialGrossIncome({ millesime: 2025, companyManagerOrPartner: false, boxes: {} }).available).toBe(false)
   })
+
+  it('takes the boxes of the 2033-B-SD the formula names, and 690 and 691 of the 2033-D-SD', async () => {
+    const { readFileSync } = await import('node:fs')
+    const { form2033DSocialGrossIncome } = await import('../src/index.js')
+    const lines = (table: string) => {
+      const text = readFileSync(new URL(`../formulaires/dgfip/2033_sd/2026/article_2033_${table}.catala_fr`, import.meta.url), 'utf8')
+      return text.slice(text.indexOf('### Formulaire'), text.indexOf('### Notice'))
+    }
+    const printedOn = (table: string, box: string) => new RegExp(`(^|[^0-9])${box}([^0-9]|$)`, 'm').test(lines(table))
+    // « + 312 (bénéfice comptable) ou - 314 (déficit comptable) + 380 [...] + 251 [...] - 350 [...] + 655 + 643 + 645 + 647 + 648 + 641 + 990 + 649 », 316 and 247 for the managers and partners of a company.
+    const from2033B = ['312', '314', '380', '348', '316', '318', '322', '324', '330', '251', '350', '655', '643', '645', '647', '648', '641', '990', '649', '247'] as const
+    for (const box of from2033B) {
+      expect(printedOn('b', box), box).toBe(true)
+      expect(form2033DSocialGrossIncome({ millesime: 2026, companyManagerOrPartner: false, boxes: { [box]: 100 } }).available).toBe(true)
+    }
+    for (const box of ['690', '691', '692', '693']) expect(printedOn('d', box), box).toBe(true)
+    // Each box counts once, with the sign of the formula: a deduction of the 2033-B (655...) is added back.
+    const one = (box: (typeof from2033B)[number], manager = false) => {
+      const r = form2033DSocialGrossIncome({ millesime: 2026, companyManagerOrPartner: manager, boxes: { [box]: 10_000 } })
+      if (!r.available) throw new Error('not available')
+      return r.amountCents
+    }
+    expect(from2033B.filter((b) => b !== '247').map((b) => one(b))).toEqual([10_000, -10_000, 10_000, 10_000, 10_000, 10_000, 10_000, 10_000, 10_000, 10_000, -10_000, 10_000, 10_000, 10_000, 10_000, 10_000, 10_000, 10_000, 10_000])
+    expect([one('316', true), one('247', true), one('247')]).toEqual([0, -10_000, 0])
+    expect(() => form2033DSocialGrossIncome({ millesime: 2026, companyManagerOrPartner: false, boxes: { '310': 100 } as never })).toThrow()
+  })
 })

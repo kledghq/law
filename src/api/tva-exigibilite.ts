@@ -426,6 +426,46 @@ export function reverseChargeMention(input: { asOf: string; customerLiable: bool
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [MENTIONS_I_SOURCES[texte.tag]], required: r.mentionAutoliquidation, mention: r.mentionAutoliquidation ? 'Autoliquidation' : null }
 }
 
+export type ZeroRatedOperation = 'intra-eu-supply' | 'export' | 'service-outside-france'
+
+const EXEMPTION_PROVISIONS = {
+  Cgi262TerI: { provision: 'CGI, art. 262 ter, I', source: art('CGI, art. 262 ter', 'LEGIARTI000051764907') },
+  Cgi262I: { provision: 'CGI, art. 262, I', source: art('CGI, art. 262', 'LEGIARTI000033469152') },
+  CibsL213_12_1: { provision: 'CIBS, art. L. 213-12, 1°', source: art('CIBS, art. L213-12', 'LEGIARTI000054526455') },
+  CibsL213_12_2: { provision: 'CIBS, art. L. 213-12, 2°', source: art('CIBS, art. L213-12', 'LEGIARTI000054526455') },
+} as const
+
+const DIRECTIVE_ARTICLES = { Article138: 'Directive 2006/112/CE, art. 138', Article146: 'Directive 2006/112/CE, art. 146' } as const
+
+/**
+ * The exemption reference an invoice carries for a zero-rated operation
+ * (CGI ann. II art. 242 nonies A, I, 12°, the same in the four wordings
+ * held): for an exempt intra-EU supply or export, the provision of the CGI
+ * (art. 262 ter, I; art. 262, I) until 2026-12-31, from 2027-01-01 the CIBS
+ * exemption (art. L213-12, 1° and 2°, as « toute autre mention indiquant
+ * que l'opération bénéficie d'une mesure d'exonération »), or the
+ * corresponding article of the VAT directive (138, 146), which the 12°
+ * also allows. A service located outside France is not exempt but outside
+ * French VAT: no reference is due (reverseChargeMention gives the
+ * "Autoliquidation" of 13° when the customer is liable).
+ */
+export function exemptionReference(input: { issueDate: string; operation: ZeroRatedOperation }): Dated<{ required: boolean; provision: string | null; directiveArticle: string | null }> {
+  const asOf = day(input.issueDate)
+  const { texte } = Mentions.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.issueDate }
+  const operation = {
+    'intra-eu-supply': Mentions.OperationAZero.LivraisonIntracommunautaireExoneree,
+    export: Mentions.OperationAZero.ExportationExoneree,
+    'service-outside-france': Mentions.OperationAZero.PrestationSitueeHorsDeFrance,
+  }[input.operation]
+  if (!operation) throw new RangeError(`operation must be intra-eu-supply, export or service-outside-france, got ${String(input.operation)}`)
+  const r = Mentions.referenceDeLExoneration({ dateAppreciationIn: asOf, operationIn: operation(null) })
+  const d = r.disposition.tag === 'AucuneDisposition' ? null : EXEMPTION_PROVISIONS[r.disposition.tag]
+  const directive = r.articleDeLaDirective.tag === 'AucunArticle' ? null : DIRECTIVE_ARTICLES[r.articleDeLaDirective.tag]
+  const sources = [MENTIONS_I_SOURCES[texte.tag], ...(d ? [d.source] : []), ...(directive ? [{ label: directive, url: 'https://eur-lex.europa.eu/eli/dir/2006/112/oj' }] : [])]
+  return { applicable: true, asOf: input.issueDate, version: texte.tag, sources, required: r.referenceDue, provision: d ? d.provision : null, directiveArticle: directive }
+}
+
 export interface InvoiceLine {
   /** Amount of the line, cents HT, rebates deducted. */
   baseCents: number

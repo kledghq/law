@@ -160,11 +160,14 @@ déclaration énumération Retraitement:
   # Résultats bénéficiaires d'une entité établie dans un pays à fiscalité
   # privilégiée (art. 209 B du CGI), à réintégrer.
   -- BénéficesArticle209B
+  # Autres charges et dépenses somptuaires (art. 39-4 du CGI).
+  -- DépensesSomptuaires
 
 déclaration énumération LigneDuTableau:
   -- LigneI7
   -- LigneWD
   -- LigneWE
+  -- LigneWF
   -- LigneWG
   -- LigneWJ
   -- LigneXZ
@@ -1182,6 +1185,8 @@ champ d'application LigneDuRetraitement:
     # CGI | L7 | K7 » ; notice : « Il s'agit des résultats bénéficiaires
     # provenant d'une entité établie dans un pays à fiscalité privilégiée. »
     -- BénéficesArticle209B: LigneL7
+    # « Autres charges et dépenses somptuaires (art. 39-4 du CGI) | WF ».
+    -- DépensesSomptuaires: LigneWF
   définition dont_zi égal à retraitement sous forme CréanceDeReportEnArrière
   définition case_2a égal à retraitement sous forme QuotePartDeFraisEtCharges
   définition dont_m8 égal à retraitement sous forme QuotePartSurPlusValues
@@ -1613,4 +1618,15 @@ champ d'application TestDiversEt209B:
   assertion divers_moins.ligne sous forme LigneXG et non divers_moins.réintégration
   assertion non divers_moins.dont_zi
   assertion cfc.ligne sous forme LigneL7 et cfc.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDépensesSomptuaires:
+  résultat r contenu LigneDuRetraitement
+
+champ d'application TestDépensesSomptuaires:
+  définition r égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: DépensesSomptuaires }
+  assertion r.ligne sous forme LigneWF et r.réintégration
 ```

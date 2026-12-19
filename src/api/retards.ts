@@ -3,7 +3,8 @@
  * right: the intérêt de retard and its reductions (CGI 1727; LPF L62), the
  * surcharges for late filing, inaccuracy and late payment (CGI 1728, 1729,
  * 1731, and 1731 B for the CFE), the taxation d'office and its formal notice (LPF L66, L67, L68), the
- * reassessment limits (LPF L169, L174, L176, L180, L186), remission and
+ * reassessment limits (LPF L169, L169 A, L174, L176, L180, L186; CIBS L180-1
+ * for the vehicle taxes), remission and
  * transaction (LPF L247, L251), the réclamation deadline (LPF R*196-1, and
  * R*196-2 for the local direct taxes), the
  * droit à l'erreur (CRPA L123-1), the director held liable (LPF L267), the
@@ -36,6 +37,7 @@ import * as L66 from '../generated/Lpf_l66.js'
 import * as L67 from '../generated/Lpf_l67.js'
 import * as L68 from '../generated/Lpf_l68.js'
 import * as L169 from '../generated/Lpf_l169.js'
+import * as L169A from '../generated/Lpf_l169_a.js'
 import * as L174 from '../generated/Lpf_l174.js'
 import * as L176 from '../generated/Lpf_l176.js'
 import * as L180 from '../generated/Lpf_l180.js'
@@ -46,6 +48,7 @@ import * as L267 from '../generated/Lpf_l267.js'
 import * as R1961 from '../generated/Lpf_r_196_1.js'
 import * as R1962 from '../generated/Lpf_r_196_2.js'
 import * as L1231 from '../generated/Relations_entre_le_public_et_l_administration_l123_1.js'
+import * as L1801 from '../generated/Cibs_l180_1.js'
 import * as R24312 from '../generated/Securite_sociale_r243_12.js'
 import * as R24316 from '../generated/Securite_sociale_r243_16.js'
 import * as R24318 from '../generated/Securite_sociale_r243_18.js'
@@ -478,11 +481,26 @@ const L68_SOURCES: Versions<L68.Texte> = {
 
 /**
  * The return not filed. 'payroll-tax' is the taxe sur les salaires (L66,
- * 5°). The returns of CVAE, CFE, the withholding and the vehicle taxes are
- * not among those L66 names as read here: officialAssessment answers
- * `applicable: false` for them.
+ * 5°). The vehicle taxes (CIBS taxes sur l'affectation des véhicules) follow
+ * the procedures of the taxes sur le chiffre d'affaires, from 2027 of the
+ * taxes sur les biens et services (CIBS L180-1, from 2022-01-01): L66, 3°.
+ * The returns of CVAE, CFE and the withholding are not among those L66
+ * names as read here: officialAssessment answers `applicable: false` for
+ * them.
  */
 export type OfficialAssessmentReturn = 'is' | 'income-tax' | 'vat' | 'registration' | 'payroll-tax' | 'development-tax' | 'cvae' | 'cfe' | 'withholding' | 'vehicle-taxes'
+
+const L1801_SOURCES: Versions<L1801.Texte> = {
+  Cibsl1801_2022_01_01: [art('CIBS, art. L180-1 (version 2022-2026)', 'LEGIARTI000044604039')],
+  Cibsl1801_2027_01_01: [art('CIBS, art. L180-1', 'LEGIARTI000053150405')],
+}
+
+/** CIBS L180-1: the procedures of the taxes on turnover (taxes on goods and services from 2027) apply to a tax of the CIBS; null before 2022. */
+function cibsProcedures(asOf: R.CDate): LawSource[] | null {
+  const { texte } = L1801.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return null
+  return L1801_SOURCES[texte.tag]
+}
 
 const RETURN_KIND: Partial<Record<OfficialAssessmentReturn, L66.Declaration>> = {
   is: L66.Declaration.ImpotSurLesSocietes(null),
@@ -526,12 +544,13 @@ export function officialAssessment(input: {
 }): Dated<OfficialAssessment> {
   const asOf = day(input.asOf)
   const { texte } = L66.texteApplicable({ dateAppreciationIn: asOf })
-  const nature = RETURN_KIND[input.returnKind]
+  const cibs = input.returnKind === 'vehicle-taxes' ? cibsProcedures(asOf) : null
+  const nature = cibs ? L66.Declaration.TaxesSurLeChiffreDAffaires(null) : RETURN_KIND[input.returnKind]
   if (texte.tag === 'AucunTexte' || !nature) return { applicable: false, asOf: input.asOf }
   const filed = input.filedOn ?? null
   const inTime = filed != null && filed <= input.dueDate
   const t = L66.taxationDOffice({ dateAppreciationIn: asOf, natureIn: nature, deposeeDansLeDelaiLegalIn: inTime })
-  const sources = [...L66_SOURCES[texte.tag]]
+  const sources = [...L66_SOURCES[texte.tag], ...(cibs ?? [])]
   const notice = input.formalNoticeReceivedOn ?? null
   const base = { applicable: true as const, asOf: input.asOf, version: texte.tag, sources, notFiledInTime: t.taxeDOffice }
   if (!t.taxeDOffice) return { ...base, formalNoticeRequired: false, formalNoticeArticle: null, taxationOfficeOpen: false, regularisationDeadline: null }
@@ -563,7 +582,7 @@ export function officialAssessment(input: {
   }
 }
 
-// Reassessment limits (LPF L169, L174, L176, L180, L186)
+// Reassessment limits (LPF L169, L169 A, L174, L176, L180, L186)
 
 const L169_SOURCES: Versions<L169.Texte> = {
   Lpfl169_2018_01_01: [art('LPF, art. L169 (version 2018)', 'LEGIARTI000036432407')],
@@ -575,6 +594,14 @@ const L169_SOURCES: Versions<L169.Texte> = {
   Lpfl169_2025_06_19: [art('LPF, art. L169 (version 2025-2026)', 'LEGIARTI000051759330')],
   Lpfl169_2026_07_01: [art('LPF, art. L169', 'LEGIARTI000054358875')],
 }
+
+const L169A_SOURCES: Versions<L169A.Texte> = {
+  Lpfl169a2018_01_01: [art('LPF, art. L169 A (version 2018-2025)', 'LEGIARTI000036432384')],
+  Lpfl169a2025_02_16: [art('LPF, art. L169 A', 'LEGIARTI000051215935')],
+}
+
+/** BOI-CF-PGR-10-20, § 290: the withholdings of CGI 182 A and 182 B take the limit of LPF L169, first paragraph, « à défaut d'autres précisions ». */
+const NON_RESIDENT_WITHHOLDING_DOCTRINE: LawSource = { label: 'BOI-CF-PGR-10-20, § 290 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/1396-PGP.html/identifiant=BOI-CF-PGR-10-20-20160203' }
 
 const L174_SOURCES: Versions<L174.Texte> = {
   Lpfl174_2010_01_01: [art('LPF, art. L174 (version 2010-2022)', 'LEGIARTI000021641196')],
@@ -600,17 +627,30 @@ const L186_SOURCES: Versions<L186.Texte> = {
 
 /**
  * The tax reassessed: the RecoveredTax of the calendar, with 'income-tax'
- * and 'registration'. The limits of the taxe sur les salaires, the vehicle
- * taxes and the withholding are in texts not held here (`applicable:
- * false`); 'other' takes the general limit of L186.
+ * and 'registration'. 'payroll-tax' is the taxe sur les salaires (L169 A,
+ * 6°); 'withholding' a withholding of the company as payer (see
+ * `withholding`); 'vehicle-taxes' the taxes of the CIBS on vehicles (CIBS
+ * L180-1, then L176). 'tvs' (the taxe sur les véhicules de sociétés of CGI
+ * 1010, before 2022) has no rule here (`applicable: false`); 'other' takes
+ * the general limit of L186.
  */
 export type ReassessedTax = RecoveredTax | 'income-tax' | 'registration'
+
+/**
+ * The withholding reassessed: the prélèvements of CGI 117 quater and 125 A
+ * (form 2777, L169 A, 2°), the retenue à la source of CGI 119 bis (form
+ * 2777 for a non-resident, L169 A, last paragraph), and the retenues of
+ * CGI 182 A, 182 A bis and 182 B (form 2494), which no text names: the
+ * doctrine gives them the limit of L169, first paragraph (BOI-CF-PGR-10-20,
+ * § 290).
+ */
+export type ReassessedWithholding = 'levy-117-quater-125-a' | 'withholding-119-bis' | 'non-resident-182'
 
 export interface ReassessmentLimit {
   /** Last day the administration can reassess (31 December of the year the article names). */
   lastDay: string
   /** The article that gave it. */
-  article: 'L169' | 'L174' | 'L176' | 'L180' | 'L186'
+  article: 'L169' | 'L169 A' | 'L174' | 'L176' | 'L180' | 'L186'
 }
 
 /**
@@ -622,14 +662,23 @@ export interface ReassessmentLimit {
  * of the third year after the year it closes in (L176); registration duties,
  * the end of the third year after the registration when the deed revealed
  * them (L180), otherwise the general limit (L186: sixth year after the
- * fait générateur); other taxes, L186.
+ * fait générateur); the taxe sur les salaires and the prélèvements of CGI
+ * 117 quater and 125 A, the end of the third year after the year the tax is
+ * due for, a hidden activity not extending it (L169 A, which applies L169,
+ * first paragraph); the retenue of CGI 119 bis, likewise, tenth year with a
+ * hidden activity (L169 A, last paragraph); the retenues of CGI 182 A, 182 A
+ * bis and 182 B, third year (doctrine); the vehicle taxes of the CIBS, as
+ * VAT (CIBS L180-1 from 2022, L176); other taxes, L186.
  *
  * `periodEnd`: for IS, the closing of the exercice (the tax is due for the
  * year of the closing); for CFE and CVAE, any day of the tax year; for VAT,
  * the day it became exigible (with `fiscalYearEnd`, the closing of the
  * exercice it belongs to, for an exercice that is not the calendar year);
- * for registration duties, the registration day; for 'other', the fait
- * générateur.
+ * for registration duties, the registration day; for the taxe sur les
+ * salaires, any day of the year of the salaries; for a withholding, the day
+ * the sums were due to the Trésor (BOI-CF-PGR-10-20, § 270: the year of
+ * their exigibility); for the vehicle taxes, the day they became exigible;
+ * for 'other', the fait générateur.
  */
 export function reassessmentLimit(input: {
   asOf: string
@@ -641,6 +690,8 @@ export function reassessmentLimit(input: {
   fiscalYearEnd?: string
   /** Registration: the deed revealed the duties without further search (L180). Default true. */
   dutiesRevealed?: boolean
+  /** 'withholding': which one. Default 'levy-117-quater-125-a' (the same limit as the others without a hidden activity). */
+  withholding?: ReassessedWithholding
 }): Dated<ReassessmentLimit> {
   const asOf = day(input.asOf)
   const none = { applicable: false as const, asOf: input.asOf }
@@ -694,6 +745,33 @@ export function reassessmentLimit(input: {
         return g.applicable ? { ...g, sources: [...L180_SOURCES[texte.tag], ...g.sources] } : g
       }
       return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L180_SOURCES[texte.tag], lastDay: iso(r.dernierJour), article: 'L180' }
+    }
+    case 'payroll-tax':
+    case 'withholding': {
+      const kind = input.tax === 'payroll-tax' ? 'payroll-tax' : (input.withholding ?? 'levy-117-quater-125-a')
+      if (kind === 'non-resident-182') {
+        const { texte } = L169.texteApplicable({ dateAppreciationIn: asOf })
+        if (texte.tag === 'AucunTexte') return none
+        const r = L169.droitDeReprise({ dateAppreciationIn: asOf, anneeImpositionIn: BigInt(end.year), activiteOcculteIn: false })
+        return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [...L169_SOURCES[texte.tag], NON_RESIDENT_WITHHOLDING_DOCTRINE], lastDay: iso(r.dernierJour), article: 'L169' }
+      }
+      const { texte } = L169A.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag === 'AucunTexte') return none
+      const imposition =
+        kind === 'payroll-tax' ? L169A.Imposition.TaxeSurLesSalaires(null)
+        : kind === 'withholding-119-bis' ? L169A.Imposition.RetenueALaSource119Bis(null)
+        : L169A.Imposition.Prelevements117QuaterEt125A(null)
+      const r = L169A.droitDeReprise({ dateAppreciationIn: asOf, impositionIn: imposition, anneeImpositionIn: BigInt(end.year), activiteOcculteIn: input.hiddenActivity ?? false })
+      if (!r.concerne) return none
+      const l169 = L169.texteApplicable({ dateAppreciationIn: asOf }).texte
+      const sources = [...L169A_SOURCES[texte.tag], ...(l169.tag === 'AucunTexte' ? [] : L169_SOURCES[l169.tag])]
+      return { applicable: true, asOf: input.asOf, version: texte.tag, sources, lastDay: iso(r.dernierJour), article: 'L169 A' }
+    }
+    case 'vehicle-taxes': {
+      const cibs = cibsProcedures(asOf)
+      if (!cibs) return none
+      const v = reassessmentLimit({ ...input, tax: 'vat', withholding: undefined })
+      return v.applicable ? { ...v, sources: [...cibs, ...v.sources] } : v
     }
     case 'other':
       return general()
