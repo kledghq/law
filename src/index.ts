@@ -107,6 +107,13 @@
  *   (controle-fiscal.ts): CGI 54 bis, 117, 286, 1649 quater
  *   B quater, 1681 septies, 1695 quater, 1729 B, 1729 D, 1734, 1759; LPF L13,
  *   L47 A, L47 AA, L102 B bis, L102 C; C. com. L225-43, L227-12, L232-12; CGI ann. III 46 AI bis; C. com. L123-24;
+ * - lateInterest, lateFilingSurcharge, inaccuracySurcharge,
+ *   latePaymentSurcharge, officialAssessment, reassessmentLimit,
+ *   penaltyRemission, claimDeadline, rightToError, directorTaxLiability,
+ *   taxFraudOffence, socialLateSurcharge, socialSurchargeRemission,
+ *   dsnLatePenalty (retards.ts): CGI 1727, 1728, 1729, 1731, 1741; LPF L62,
+ *   L66, L67, L68, L169, L174, L176, L180, L186, L247, L251, L267, R*196-1;
+ *   CRPA L123-1; CSS R243-12, R243-16, R243-18, R243-20;
  * - feesReturnAmounts (ir-regimes.ts): CGI 240, 1 and 1 bis;
  * - das2Columns, das2AmountToDeclare, das2BeneficiaryListed
  *   (formulaires-das2.ts): form DAS2-T-SD 2025 and 2026 and its remarks;
@@ -168,3 +175,4 @@ export * from './api/travail-vigilance.js'
 export * from './api/taux-interet.js'
 export * from './api/retenues-non-residents.js'
 export * from './api/immobilier.js'
+export * from './api/retards.js'

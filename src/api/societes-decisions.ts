@@ -124,6 +124,27 @@ export interface ApprovalDeadline {
   monthsAfterClosing: number | null
   /** The article reserves an extension by a court decision (SA; SARL from 3 August 2014), which this rule does not know. */
   extendableByCourt: boolean
+  /**
+   * Last day to approve: `deadline`, or the day the court extended it to
+   * when `extensionGranted` and `extendedUntil` are given and the article
+   * allows an extension. null when the statuts set the deadline.
+   */
+  approvalBy: string | null
+  /** Same as extendableByCourt. An SAS or SASU has none: C. com. L227-1 excludes L225-100 from the SA rules it applies. */
+  extensionPossible: boolean
+}
+
+export interface ApprovalDeadlineInput {
+  /** Default 'SASU'. */
+  form?: ApprovalDeadlineForm
+  /** Closing day of the exercice (or fiscalYearEnd). */
+  closing?: string
+  fiscalYearEnd?: string
+  /** Accepted for the common shape; the law is read on the closing day, whose version sets the deadline. */
+  asOf?: string
+  /** A court order extended the delay (SA, SARL): extendedUntil is its last day. */
+  extensionGranted?: boolean
+  extendedUntil?: string
 }
 
 /**
@@ -131,18 +152,28 @@ export interface ApprovalDeadline {
  * day the law is read on. Month-end closings give a month end (30 June:
  * 31 December; 31 August: 28 or 29 February).
  */
-export function accountsApprovalDeadline(input: { form: ApprovalDeadlineForm; closing: string }): Dated<ApprovalDeadline> {
-  const asOf = day(input.closing)
-  const none = { applicable: false as const, asOf: input.closing }
-  const found = <V extends string>(version: V, sources: Record<V, LawSource[]>, deadline: R.CDate | null, extendableByCourt: boolean, months: bigint): Dated<ApprovalDeadline> => ({
-    applicable: true,
-    asOf: input.closing,
-    version,
-    sources: sources[version],
-    deadline: deadline ? iso(deadline) : null,
-    monthsAfterClosing: deadline ? Number(months) : null,
-    extendableByCourt,
-  })
+export function accountsApprovalDeadline(given: ApprovalDeadlineInput): Dated<ApprovalDeadline> {
+  const closing = given.closing ?? given.fiscalYearEnd
+  if (!closing) throw new RangeError('closing (or fiscalYearEnd) is required')
+  const input = { form: given.form ?? 'SASU', closing }
+  if (given.asOf) day(given.asOf)
+  const asOf = day(closing)
+  const none = { applicable: false as const, asOf: closing }
+  const found = <V extends string>(version: V, sources: Record<V, LawSource[]>, deadline: R.CDate | null, extendableByCourt: boolean, months: bigint): Dated<ApprovalDeadline> => {
+    const d = deadline ? iso(deadline) : null
+    const extended = extendableByCourt && given.extensionGranted && given.extendedUntil ? iso(day(given.extendedUntil)) : null
+    return {
+      applicable: true,
+      asOf: closing,
+      version,
+      sources: sources[version],
+      deadline: d,
+      monthsAfterClosing: deadline ? Number(months) : null,
+      extendableByCourt,
+      approvalBy: extended ?? d,
+      extensionPossible: extendableByCourt,
+    }
+  }
   switch (input.form) {
     case 'SNC': {
       const { texte } = Snc.texteApplicable({ dateAppreciationIn: asOf })
