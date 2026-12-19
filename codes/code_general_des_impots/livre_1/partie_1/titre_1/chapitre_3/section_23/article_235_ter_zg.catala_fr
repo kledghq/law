@@ -1,0 +1,327 @@
+> Module Cgi_235_ter_zg
+
+## Code général des impôts, article 235 ter ZG
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section XXIII : Taxe d'archéologie préventive_
+
+**Taxe d'archéologie préventive.** Le champ Taxe donne la taxe due au titre
+des opérations de l'article 1635 quater B affectant le sous-sol soumises à
+autorisation ou déclaration préalable d'urbanisme : 0,40 % de la valeur de
+l'ensemble immobilier servant d'assiette à la taxe d'aménagement (articles
+1635 quater H à 1635 quater K, modules Cgi_1635_quater_h et
+Cgi_1635_quater_i), moins, sur demande, la redevance d'archéologie
+préventive acquittée au titre d'un diagnostic demandé (VIII, dernier
+alinéa). Elle est exigible à l'achèvement, comme la taxe d'aménagement (V),
+et déclarée selon les mêmes modalités (VII, article 1635 quater P).
+
+Lectures retenues : l'assiette et l'exonération (III) sont données en
+entrée ; la déduction de la redevance ne rend pas la taxe négative ; la
+taxe est arrondie au centime. Les trois rédactions tenues (1er septembre
+2022, 3 juin 2023, 1er janvier 2024) ont le même taux ; celle de 2024 étend
+l'exonération au 11° du I de l'article 1635 quater D. Avant le 1er septembre
+2022, aucune règle ici (la redevance du code du patrimoine n'est pas
+écrite).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi235terzg_2022_09_01
+  -- Cgi235terzg_2023_06_03
+  -- Cgi235terzg_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taxe:
+  # Jour du fait générateur (autorisation de construire).
+  entrée date_appréciation contenu date
+  entrée affecte_le_sous_sol contenu booléen
+  entrée exonérée contenu booléen
+  entrée assiette contenu argent
+  entrée redevance_déduite contenu argent
+  interne texte contenu Texte
+  résultat due contenu booléen
+  résultat taux contenu décimal
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-09-01|
+  conséquence égal à Cgi235terzg_2022_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi235terzg_2023_06_03
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi235terzg_2024_01_01
+```
+
+### Version du 2022-09-01 au 2023-06-03 | LEGIARTI000045914152
+
+I.-Il est institué une taxe d'archéologie préventive due au titre des
+opérations mentionnées à l'article 1635 quater B affectant le sous-sol
+soumises à une autorisation ou à une déclaration préalable en application du
+code de l'urbanisme.
+
+II.-La taxe est due par la personne qui réalise les opérations mentionnées au
+I à la date d'exigibilité mentionnée au V.
+
+III.-Sont exonérés de la taxe d'archéologie préventive :
+
+1° Les constructions et aménagements mentionnés aux 1° à 4° et 8° à 10° du I
+de l'article 1635 quater D ;
+
+2° Les aménagements liés à la pose et à l'exploitation de câbles sous-marins
+de transport d'information.
+
+Le bénéfice de l'exonération de la taxe d'archéologie préventive des
+constructions et aménagements mentionnés aux 2° à 4° du I de l'article 1635
+quater D est subordonné au respect des mêmes dispositions que celles
+appliquées pour l'exonération de la taxe d'aménagement.
+
+IV.-Sans préjudice de l'avant-dernier alinéa de l'article L. 524-4 du code du
+patrimoine, le fait générateur de la taxe d'archéologie préventive est celui
+mentionné au I de l'article 1635 quater F, y compris pour les aménagements
+situés dans le domaine public maritime jusqu'à un mille calculé à compter de
+la laisse de basse mer.
+
+La taxe est liquidée selon les mêmes modalités que celles prévues au II du
+même article pour la taxe d'aménagement.
+
+V.-La taxe d'archéologie préventive est exigible à la date d'achèvement des
+opérations imposables dans les conditions prévues à l'article 1635 quater G.
+
+VI.-L'assiette de la taxe d'archéologie préventive est constituée par la
+valeur de l'ensemble immobilier servant d'assiette à la taxe d'aménagement
+déterminée selon les modalités prévues aux articles 1635 quater H à 1635
+quater K ;
+
+Son taux est égal à 0,40 %.
+
+VII.-Le redevable de la taxe d'archéologie préventive déclare les éléments
+nécessaires à l'établissement de celle-ci selon les mêmes modalités que celles
+prévues pour la taxe d'aménagement au premier alinéa de l'article 1635 quater
+P.
+
+VIII.-La taxe d'archéologie préventive est recouvrée par les comptables
+publics compétents et contrôlée selon les mêmes procédures et sous les mêmes
+sanctions, garanties, sûretés et privilèges que la taxe d'aménagement prévue à
+l'article 1635 quater A. Les réclamations sont présentées, instruites et
+jugées selon les règles applicables à cette dernière.
+
+Le recouvrement de la taxe d'archéologie préventive fait l'objet de l'émission
+d'un titre unique de perception selon les mêmes modalités que la taxe
+d'aménagement et dans les conditions prévues aux deuxième et troisième alinéas
+de l'article 1679 octies ainsi qu'à l'article L. 255 A du livre des procédures
+fiscales.
+
+En cas de demande de la réalisation de diagnostic mentionnée à l'avant-dernier
+alinéa de l'article L. 524-4 du code du patrimoine, le montant de la redevance
+d'archéologie préventive acquittée à ce titre en application des articles L.
+524-1 et suivants du même code est déduit, sur demande du redevable, de la
+taxe d'archéologie préventive due pour la réalisation des travaux et des
+aménagements.
+
+### Version du 2023-06-03 au 2024-01-01 | LEGIARTI000047622860
+
+I.-Il est institué une taxe d'archéologie préventive due au titre des
+opérations mentionnées à l'article 1635 quater B affectant le sous-sol
+soumises à une autorisation ou à une déclaration préalable en application du
+code de l'urbanisme.
+
+II.-La taxe est due par la personne qui réalise les opérations mentionnées au
+I à la date d'exigibilité mentionnée au V.
+
+III.-Sont exonérés de la taxe d'archéologie préventive :
+
+1° Les constructions et aménagements mentionnés aux 1° à 4° et 8° à 10° du I
+de l'article 1635 quater D ;
+
+2° Les aménagements liés à la pose et à l'exploitation de câbles sous-marins
+de transport d'information.
+
+Le bénéfice de l'exonération de la taxe d'archéologie préventive des
+constructions et aménagements mentionnés aux 2° à 4° du I de l'article 1635
+quater D est subordonné au respect des mêmes dispositions que celles
+appliquées pour l'exonération de la taxe d'aménagement.
+
+IV.-Sans préjudice de l'avant-dernier alinéa de l'article L. 524-4 du code du
+patrimoine, le fait générateur de la taxe d'archéologie préventive est celui
+mentionné au I de l'article 1635 quater F, y compris pour les aménagements
+situés dans le domaine public maritime jusqu'à un mille calculé à compter de
+la laisse de basse mer.
+
+La taxe est liquidée selon les mêmes modalités que celles prévues au II du
+même article pour la taxe d'aménagement.
+
+V.-La taxe d'archéologie préventive est exigible à la date d'achèvement des
+opérations imposables dans les conditions prévues à l'article 1635 quater G.
+
+VI.-L'assiette de la taxe d'archéologie préventive est constituée par la
+valeur de l'ensemble immobilier servant d'assiette à la taxe d'aménagement
+déterminée selon les modalités prévues aux articles 1635 quater H à 1635
+quater K.
+
+Son taux est égal à 0,40 %.
+
+VII.-Le redevable de la taxe d'archéologie préventive déclare les éléments
+nécessaires à l'établissement de celle-ci selon les mêmes modalités que celles
+prévues pour la taxe d'aménagement au premier alinéa de l'article 1635 quater
+P.
+
+VIII.-La taxe d'archéologie préventive est recouvrée par les comptables
+publics compétents et contrôlée selon les mêmes procédures et sous les mêmes
+sanctions, garanties, sûretés et privilèges que la taxe d'aménagement prévue à
+l'article 1635 quater A. Les réclamations sont présentées, instruites et
+jugées selon les règles applicables à cette dernière.
+
+Le recouvrement de la taxe d'archéologie préventive fait l'objet de l'émission
+d'un titre unique de perception selon les mêmes modalités que la taxe
+d'aménagement et dans les conditions prévues aux deuxième et troisième alinéas
+de l'article 1679 octies ainsi qu'à l'article L. 255 A du livre des procédures
+fiscales.
+
+En cas de demande de la réalisation de diagnostic mentionnée à l'avant-dernier
+alinéa de l'article L. 524-4 du code du patrimoine, le montant de la redevance
+d'archéologie préventive acquittée à ce titre en application des articles L.
+524-1 et suivants du même code est déduit, sur demande du redevable, de la
+taxe d'archéologie préventive due pour la réalisation des travaux et des
+aménagements.
+
+### Version à compter du 2024-01-01 | LEGIARTI000048834039
+
+I.-Il est institué une taxe d'archéologie préventive due au titre des
+opérations mentionnées à l'article 1635 quater B affectant le sous-sol
+soumises à une autorisation ou à une déclaration préalable en application du
+code de l'urbanisme.
+
+II.-La taxe est due par la personne qui réalise les opérations mentionnées au
+I à la date d'exigibilité mentionnée au V.
+
+III.-Sont exonérés de la taxe d'archéologie préventive :
+
+1° Les constructions et aménagements mentionnés aux 1° à 4° et 8° à 11° du I
+de l'article 1635 quater D ;
+
+2° Les aménagements liés à la pose et à l'exploitation de câbles sous-marins
+de transport d'information.
+
+Le bénéfice de l'exonération de la taxe d'archéologie préventive des
+constructions et aménagements mentionnés aux 2° à 4° du I de l'article 1635
+quater D est subordonné au respect des mêmes dispositions que celles
+appliquées pour l'exonération de la taxe d'aménagement.
+
+IV.-Sans préjudice de l'avant-dernier alinéa de l'article L. 524-4 du code du
+patrimoine, le fait générateur de la taxe d'archéologie préventive est celui
+mentionné au I de l'article 1635 quater F, y compris pour les aménagements
+situés dans le domaine public maritime jusqu'à un mille calculé à compter de
+la laisse de basse mer.
+
+La taxe est liquidée selon les mêmes modalités que celles prévues au II du
+même article pour la taxe d'aménagement.
+
+V.-La taxe d'archéologie préventive est exigible à la date d'achèvement des
+opérations imposables dans les conditions prévues à l'article 1635 quater G.
+
+VI.-L'assiette de la taxe d'archéologie préventive est constituée par la
+valeur de l'ensemble immobilier servant d'assiette à la taxe d'aménagement
+déterminée selon les modalités prévues aux articles 1635 quater H à 1635
+quater K.
+
+Son taux est égal à 0,40 %.
+
+VII.-Le redevable de la taxe d'archéologie préventive déclare les éléments
+nécessaires à l'établissement de celle-ci selon les mêmes modalités que celles
+prévues pour la taxe d'aménagement au premier alinéa de l'article 1635 quater
+P.
+
+VIII.-La taxe d'archéologie préventive est recouvrée par les comptables
+publics compétents et contrôlée selon les mêmes procédures et sous les mêmes
+sanctions, garanties, sûretés et privilèges que la taxe d'aménagement prévue à
+l'article 1635 quater A. Les réclamations sont présentées, instruites et
+jugées selon les règles applicables à cette dernière.
+
+Le recouvrement de la taxe d'archéologie préventive fait l'objet de l'émission
+d'un titre unique de perception selon les mêmes modalités que la taxe
+d'aménagement et dans les conditions prévues aux deuxième et troisième alinéas
+de l'article 1679 octies ainsi qu'à l'article L. 255 A du livre des procédures
+fiscales.
+
+En cas de demande de la réalisation de diagnostic mentionnée à l'avant-dernier
+alinéa de l'article L. 524-4 du code du patrimoine, le montant de la redevance
+d'archéologie préventive acquittée à ce titre en application des articles L.
+524-1 et suivants du même code est déduit, sur demande du redevable, de la
+taxe d'archéologie préventive due pour la réalisation des travaux et des
+aménagements.
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition due égal à
+    non (texte sous forme AucunTexte) et affecte_le_sous_sol et non exonérée
+
+  # VI : « Son taux est égal à 0,40 % ».
+  définition taux égal à si due alors 0,40 % sinon 0,0
+
+  définition taxe égal à
+    soit brute égal à assiette * taux dans
+    si brute > redevance_déduite alors brute - redevance_déduite sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Taxe
+
+champ d'application TestAvant:
+  définition r égal à résultat de Taxe avec {
+    -- date_appréciation: |2022-08-31| -- affecte_le_sous_sol: vrai
+    -- exonérée: faux -- assiette: 100 000 € -- redevance_déduite: 0 € }
+  assertion non r.due et r.taxe = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat ordinaire contenu Taxe
+  résultat grand contenu Taxe
+  résultat déduite contenu Taxe
+  résultat sans_sous_sol contenu Taxe
+
+champ d'application TestTaxe:
+  définition ordinaire égal à résultat de Taxe avec {
+    -- date_appréciation: |2022-09-01| -- affecte_le_sous_sol: vrai
+    -- exonérée: faux -- assiette: 91 400 € -- redevance_déduite: 0 € }
+  # Assiette au-delà de 2^31 centimes.
+  définition grand égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-01-01| -- affecte_le_sous_sol: vrai
+    -- exonérée: faux -- assiette: 26 760 000 € -- redevance_déduite: 7 040 € }
+  définition déduite égal à résultat de Taxe avec {
+    -- date_appréciation: |2023-06-03| -- affecte_le_sous_sol: vrai
+    -- exonérée: faux -- assiette: 10 000 € -- redevance_déduite: 50 € }
+  définition sans_sous_sol égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-01-01| -- affecte_le_sous_sol: faux
+    -- exonérée: faux -- assiette: 10 000 € -- redevance_déduite: 0 € }
+  assertion ordinaire.taxe = 365,60 €
+  assertion grand.taxe = 100 000 €
+  assertion déduite.taxe = 0 €
+  assertion non sans_sous_sol.due et sans_sous_sol.taxe = 0 €
+```

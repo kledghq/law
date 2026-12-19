@@ -1,0 +1,125 @@
+> Module Loi_72_657_4
+
+## Loi n° 72-657 du 13 juillet 1972 instituant des mesures en faveur de certaines catégories de commerçants et artisans âgés, article 4
+
+_Titre Ier : Financement._
+
+**Taxe sur les surfaces commerciales : déclaration, paiement et acompte.**
+Le champ Échéance donne le jour avant lequel la taxe est déclarée et payée
+(le 15 juin de l'année au titre de laquelle elle est due : formulaire
+3350-SD) et, quand la taxe porte la majoration du dernier alinéa de l'article
+3 (surface de vente de plus de 2 500 m², module Loi_72_657_3), l'acompte
+versé avec elle : 50 % du montant de la taxe ainsi majorée, imputé sur la
+taxe due le 1er janvier de l'année suivante.
+
+Lectures retenues : « avant le 15 juin » : le dernier jour est le 14 juin ;
+le montant de la taxe ainsi majorée est le montant dû de l'année, majoration
+comprise, donné en entrée ; l'acompte est arrondi au centime. L'imputation
+et la restitution de l'excédent ne sont pas écrites. Rédaction tenue : celle
+du 1er janvier 2017 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi726574_2017_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Échéance:
+  # Le 1er janvier de l'année au titre de laquelle la taxe est due.
+  entrée date_appréciation contenu date
+  # La taxe porte la majoration du dernier alinéa de l'article 3.
+  entrée taxe_majorée contenu booléen
+  entrée montant_de_la_taxe contenu argent
+  interne texte contenu Texte
+  # « avant le 15 juin » : ce jour est exclu.
+  résultat avant_le contenu date
+  résultat dernier_jour contenu date
+  résultat acompte contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Loi726574_2017_01_01
+```
+
+### Version à compter du 2017-01-01 | LEGIARTI000033807566
+
+La taxe est déclarée et payée avant le 15 juin de l'année au titre de laquelle
+elle est due.
+
+Lorsque le montant de la taxe fait l'objet de la majoration prévue au dernier
+alinéa de l'article 3, le paiement de la taxe donne lieu au versement d'un
+acompte égal à 50 % du montant de la taxe ainsi majorée.
+
+Cet acompte s'impute sur le montant de la taxe dû le 1er janvier de l'année
+suivante ou, en cas de cessation d'activité au cours de l'année où l'acompte
+est acquitté, sur le montant de la taxe dû à raison de cette cessation, en
+application du II de l'article 6.
+
+Lorsque le montant de la somme imputable est supérieur au montant de la taxe
+sur laquelle il s'impute, l'excédent est restitué.
+
+```catala
+champ d'application Échéance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa.
+  définition avant_le égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation), 6, 15
+
+  définition dernier_jour égal à avant_le - 1 jour
+
+  # Deuxième alinéa : « un acompte égal à 50 % du montant de la taxe ainsi
+  # majorée ».
+  définition acompte égal à
+    si texte sous forme AucunTexte ou non taxe_majorée alors 0 €
+    sinon montant_de_la_taxe * 50 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu Échéance
+
+champ d'application TestAvant:
+  définition r égal à résultat de Échéance avec {
+    -- date_appréciation: |2016-12-31| -- taxe_majorée: vrai
+    -- montant_de_la_taxe: 10 000 € }
+  assertion r.acompte = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉchéance:
+  résultat simple contenu Échéance
+  résultat majorée contenu Échéance
+
+champ d'application TestÉchéance:
+  définition simple égal à résultat de Échéance avec {
+    -- date_appréciation: |2017-01-01| -- taxe_majorée: faux
+    -- montant_de_la_taxe: 5 740 € }
+  # Montant au-delà de 2^31 centimes.
+  définition majorée égal à résultat de Échéance avec {
+    -- date_appréciation: |2026-01-01| -- taxe_majorée: vrai
+    -- montant_de_la_taxe: 25 000 000,01 € }
+  assertion simple.avant_le = |2017-06-15| et simple.dernier_jour = |2017-06-14|
+  assertion simple.acompte = 0 €
+  assertion majorée.avant_le = |2026-06-15|
+  assertion majorée.acompte = 12 500 000,01 €
+```

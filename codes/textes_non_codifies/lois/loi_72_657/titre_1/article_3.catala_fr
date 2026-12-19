@@ -1,0 +1,606 @@
+> Module Loi_72_657_3
+> Usage de Decret_95_85_1
+> Usage de Decret_95_85_3
+
+## Loi n° 72-657 du 13 juillet 1972 instituant des mesures en faveur de certaines catégories de commerçants et artisans âgés, article 3
+
+_Titre Ier : Financement._
+
+**Taxe sur les surfaces commerciales (TASCOM).** Le champ Taxe dit si un
+établissement de commerce de détail est soumis à la taxe et la calcule :
+
+- assujetti : surface de vente de plus de 400 mètres carrés (ou établissement
+  d'un ensemble sous une même enseigne, contrôlé par une même personne, dont
+  la surface de vente cumulée excède 4 000 mètres carrés), ouvert à partir du
+  1er janvier 1960, chiffre d'affaires annuel d'au moins 460 000 euros ;
+- surface taxable : la surface de vente au 31 décembre de l'année précédente,
+  plus, pour les établissements qui ont aussi une activité de vente au
+  détail de carburants (hors vente ou réparation de véhicules automobiles),
+  la surface forfaitaire par position de ravitaillement (70 mètres carrés,
+  décret n° 95-85, article 1er, module Decret_95_85_1) ;
+- taux au mètre carré selon le chiffre d'affaires par mètre carré : 5,74 €
+  en dessous de 3 000 €, 34,12 € au-dessus de 12 000 €, entre les deux
+  5,74 € + 0,00315 × (CA/S − 3 000) ; avec une activité de carburants (hors
+  automobile) 8,32 €, 35,70 € et 8,32 € + 0,00304 × (CA/S − 3 000) ;
+- réductions de taux du décret (article 3, module Decret_95_85_3) ;
+- majoration de 30 % au-delà de 5 000 mètres carrés et de 3 000 € de
+  chiffre d'affaires par mètre carré ;
+- coefficient de modulation voté par la commune ou l'établissement public de
+  coopération intercommunale (cinquième alinéa du 1.2.4.1 de l'article 77 de
+  la loi n° 2009-1673), donné en entrée ;
+- majoration de 50 % du montant calculé avant modulation, au-delà de 2 500
+  mètres carrés de surface de vente (dernier alinéa), affectée à l'État ;
+- franchise de 1 500 € dans les quartiers prioritaires de la politique de la
+  ville.
+
+Lectures retenues : S, dans les formules, est la surface taxable, forfait
+des positions de ravitaillement compris ; le chiffre d'affaires par mètre
+carré est le chiffre d'affaires annuel hors taxe divisé par S ; « compris
+entre 3 000 et 12 000 euros » inclut les deux bornes ; les réductions
+s'appliquent au taux ; la majoration de 30 % s'applique au montant après
+réductions, la majoration de 50 % à ce montant avant modulation ; la
+franchise de 1 500 € s'impute sur le montant total (modulé, majoration de
+50 % comprise), sans le rendre négatif ; les montants sont arrondis au
+centime. Le chiffre d'affaires (article L651-5 du code de la sécurité
+sociale) et sa mise à l'année en cas d'exploitation incomplète (article 6)
+sont donnés en entrée ; le prorata de l'article 6 n'est pas écrit. Les deux
+rédactions tenues (1er janvier 2015, 31 décembre 2020) ne diffèrent que par
+l'alinéa des réductions, que le décret fixe. Avant 2015, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi726573_2015_01_01
+  -- Loi726573_2020_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taxe:
+  # Le 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Surface de vente au détail, close et couverte, au 31 décembre de l'année
+  # précédente, en mètres carrés.
+  entrée surface_de_vente contenu décimal
+  entrée ouvert_à_partir_de_1960 contenu booléen
+  # Deuxième alinéa : établissements contrôlés par une même personne, sous
+  # une même enseigne, de plus de 4 000 m² de surface de vente cumulée.
+  entrée réseau_de_plus_de_4000_mètres_carrés contenu booléen
+  # Chiffre d'affaires annuel hors taxe des ventes au détail.
+  entrée chiffre_affaires contenu argent
+  # Activité principale : vente ou réparation de véhicules automobiles.
+  entrée vente_réparation_automobile contenu booléen
+  # Vente au détail de carburants sur le site, ou installation contrôlée.
+  entrée activité_carburants contenu booléen
+  entrée positions_de_ravitaillement contenu entier
+  # Décret, article 3, A.
+  entrée profession_à_grande_surface contenu booléen
+  entrée quartier_prioritaire contenu booléen
+  # Coefficient de modulation de la commune (1,0 sans délibération).
+  entrée coefficient_modulation contenu décimal
+  interne texte contenu Texte
+  interne carburants contenu booléen
+  résultat assujetti contenu booléen
+  résultat surface_taxable contenu décimal
+  résultat chiffre_affaires_par_mètre_carré contenu décimal
+  # Taux au mètre carré, en euros, avant réductions.
+  résultat taux contenu décimal
+  résultat réduction contenu décimal
+  # Montant après réductions et majoration de 30 %, avant modulation.
+  résultat montant_de_base contenu argent
+  résultat montant_modulé contenu argent
+  résultat majoration_additionnelle contenu argent
+  résultat franchise contenu argent
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Loi726573_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Loi726573_2020_12_31
+```
+
+### Version du 2015-01-01 au 2020-12-31 | LEGIARTI000030061055
+
+Il est institué une taxe sur les surfaces commerciales assise sur la surface
+de vente des magasins de commerce de détail, dès lors qu'elle dépasse 400
+mètres carrés des établissements ouverts à partir du 1er janvier 1960 quelle
+que soit la forme juridique de l'entreprise qui les exploite. Ne sont pas
+considérés comme magasins de commerce de détail les établissements de commerce
+de gros dont la clientèle est composée de professionnels pour les besoins de
+leur activité ou de collectivités. Lorsque ces établissements réalisent à
+titre accessoire des ventes à des consommateurs pour un usage domestique, ces
+ventes constituent des ventes au détail qui sont soumises à la taxe dans les
+conditions de droit commun.
+
+Toutefois, le seuil de superficie de 400 mètres carrés ne s'applique pas aux
+établissements contrôlés directement ou indirectement par une même personne et
+exploités sous une même enseigne commerciale lorsque la surface de vente
+cumulée de l'ensemble de ces établissements excède 4 000 mètres carrés.
+
+La surface de vente des magasins de commerce de détail, prise en compte pour
+le calcul de la taxe, et celle visée à l'article L. 720-5 du code de commerce,
+s'entendent des espaces affectés à la circulation de la clientèle pour
+effectuer ses achats, de ceux affectés à l'exposition des marchandises
+proposées à la vente, à leur paiement, et de ceux affectés à la circulation du
+personnel pour présenter les marchandises à la vente.
+
+La surface de vente des magasins de commerce de détail prise en compte pour le
+calcul de la taxe ne comprend que la partie close et couverte de ces magasins.
+
+La surface de vente à retenir pour le calcul de la taxe est celle existant au
+31 décembre de l'année précédant l'année d'imposition pour les établissements
+existant à cette date.
+
+Les établissements situés à l'intérieur des quartiers prioritaires de la
+politique de la ville bénéficient d'une franchise de 1 500 euros sur le
+montant de la taxe dont ils sont redevables.
+
+Si ces établissements, à l'exception de ceux dont l'activité principale est la
+vente ou la réparation de véhicules automobiles, ont également une activité de
+vente au détail de carburants, l'assiette de la taxe comprend en outre une
+surface calculée forfaitairement en fonction du nombre de position de
+ravitaillement dans la limite de 70 mètres carrés par position de
+ravitaillement. Le décret prévu à l'article 20 fixe la surface forfaitaire par
+emplacement à un montant compris entre 35 et 70 mètres carrés.
+
+Pour les établissements dont le chiffre d'affaires au mètre carré est
+inférieur à 3 000 €, le taux de cette taxe est de 5, 74 € au mètre carré de
+surface définie au troisième alinéa. Pour les établissements dont le chiffre
+d'affaires au mètre carré est supérieur à 12 000 €, le taux est fixé à 34, 12
+€.
+
+A l'exclusion des établissements qui ont pour activité principale la vente ou
+la réparation de véhicules automobiles, les taux mentionnés à l'alinéa
+précédent sont respectivement portés à 8, 32 € ou 35, 70 € lorsque, sur un
+même site ou au sein d'un ensemble commercial au sens de l'article L. 752-3 du
+code de commerce :
+
+― l'établissement a également une activité de vente au détail de carburants ;
+
+― ou l'établissement contrôle directement ou indirectement une installation de
+distribution au détail de carburants ;
+
+― ou l'établissement et une installation de distribution au détail de
+carburants sont contrôlés directement ou indirectement par une même personne.
+
+Lorsque le chiffre d'affaires au mètre carré est compris entre 3 000 et 12 000
+euros, le taux de la taxe est déterminé par la formule suivante : 5, 74 euros
++ [0, 00315 × (CA / S-3 000)] euros, dans laquelle CA désigne le chiffre
+d'affaires annuel hors taxe de l'établissement assujetti, exprimé en euros, et
+S désigne la surface des locaux imposables, exprimée en mètres carrés.
+
+A l'exclusion des établissements dont l'activité principale est la vente ou la
+réparation de véhicules automobiles, la formule mentionnée à l'alinéa
+précédent est remplacée par la formule suivante : 8, 32 € + [0, 00304 × (CAS /
+S ― 3000)] €, lorsque, sur un même site ou au sein d'un ensemble commercial au
+sens de l'article L. 752-3 du code de commerce :
+
+― l'établissement a également une activité de vente au détail de carburants ;
+
+― ou l'établissement contrôle directement ou indirectement une installation de
+distribution au détail de carburants ;
+
+― ou l'établissement et une installation de distribution au détail de
+carburants sont contrôlés directement ou indirectement par une même personne.
+
+Un décret prévoira, par rapport aux taux ci-dessus, des réductions pour les
+professions dont l'exercice à titre principal requiert des superficies de
+vente anormalement élevées ou, en fonction de leur chiffre d'affaires au mètre
+carré, pour les établissements dont la surface des locaux de vente destinés à
+la vente au détail est comprise entre 400 et 600 mètres carrés. Le montant de
+la taxe est majoré de 30 % pour les établissements dont la superficie est
+supérieure à 5 000 mètres carrés et dont le chiffre d'affaires annuel hors
+taxes est supérieur à 3 000 euros par mètre carré.
+
+La taxe ne s'applique pas aux établissements dont le chiffre d'affaires annuel
+est inférieur à 460 000 euros.
+
+Les dispositions prévues à l'article L. 651-5 du code de la sécurité sociale
+sont applicables pour la détermination du chiffre d'affaires imposable.
+
+Les mêmes taxes frappent les coopératives de consommation et celles
+d'entreprises privées ou nationalisées et d'entreprises publiques.
+
+Le montant de la taxe calculé selon le présent article et avant application de
+la modulation prévue au cinquième alinéa du 1.2.4.1 de l'article 77 de la loi
+n° 2009-1673 du 30 décembre 2009 de finances pour 2010 est majoré de 50 % pour
+les établissements dont la surface de vente excède 2 500 mètres carrés. Le
+produit de cette majoration est affecté au budget de l'Etat.
+
+### Version à compter du 2020-12-31 | LEGIARTI000042913715
+
+Il est institué une taxe sur les surfaces commerciales assise sur la surface
+de vente des magasins de commerce de détail, dès lors qu'elle dépasse 400
+mètres carrés des établissements ouverts à partir du 1er janvier 1960 quelle
+que soit la forme juridique de l'entreprise qui les exploite. Ne sont pas
+considérés comme magasins de commerce de détail les établissements de commerce
+de gros dont la clientèle est composée de professionnels pour les besoins de
+leur activité ou de collectivités. Lorsque ces établissements réalisent à
+titre accessoire des ventes à des consommateurs pour un usage domestique, ces
+ventes constituent des ventes au détail qui sont soumises à la taxe dans les
+conditions de droit commun.
+
+Toutefois, le seuil de superficie de 400 mètres carrés ne s'applique pas aux
+établissements contrôlés directement ou indirectement par une même personne et
+exploités sous une même enseigne commerciale lorsque la surface de vente
+cumulée de l'ensemble de ces établissements excède 4 000 mètres carrés.
+
+La surface de vente des magasins de commerce de détail, prise en compte pour
+le calcul de la taxe, et celle visée à l'article L. 720-5 du code de commerce,
+s'entendent des espaces affectés à la circulation de la clientèle pour
+effectuer ses achats, de ceux affectés à l'exposition des marchandises
+proposées à la vente, à leur paiement, et de ceux affectés à la circulation du
+personnel pour présenter les marchandises à la vente.
+
+La surface de vente des magasins de commerce de détail prise en compte pour le
+calcul de la taxe ne comprend que la partie close et couverte de ces magasins.
+
+La surface de vente à retenir pour le calcul de la taxe est celle existant au
+31 décembre de l'année précédant l'année d'imposition pour les établissements
+existant à cette date.
+
+Les établissements situés à l'intérieur des quartiers prioritaires de la
+politique de la ville bénéficient d'une franchise de 1 500 euros sur le
+montant de la taxe dont ils sont redevables.
+
+Si ces établissements, à l'exception de ceux dont l'activité principale est la
+vente ou la réparation de véhicules automobiles, ont également une activité de
+vente au détail de carburants, l'assiette de la taxe comprend en outre une
+surface calculée forfaitairement en fonction du nombre de position de
+ravitaillement dans la limite de 70 mètres carrés par position de
+ravitaillement. Le décret prévu à l'article 20 fixe la surface forfaitaire par
+emplacement à un montant compris entre 35 et 70 mètres carrés.
+
+Pour les établissements dont le chiffre d'affaires au mètre carré est
+inférieur à 3 000 €, le taux de cette taxe est de 5, 74 € au mètre carré de
+surface définie au troisième alinéa. Pour les établissements dont le chiffre
+d'affaires au mètre carré est supérieur à 12 000 €, le taux est fixé à 34, 12
+€.
+
+A l'exclusion des établissements qui ont pour activité principale la vente ou
+la réparation de véhicules automobiles, les taux mentionnés à l'alinéa
+précédent sont respectivement portés à 8, 32 € ou 35, 70 € lorsque, sur un
+même site ou au sein d'un ensemble commercial au sens de l'article L. 752-3 du
+code de commerce :
+
+― l'établissement a également une activité de vente au détail de carburants ;
+
+― ou l'établissement contrôle directement ou indirectement une installation de
+distribution au détail de carburants ;
+
+― ou l'établissement et une installation de distribution au détail de
+carburants sont contrôlés directement ou indirectement par une même personne.
+
+Lorsque le chiffre d'affaires au mètre carré est compris entre 3 000 et 12 000
+euros, le taux de la taxe est déterminé par la formule suivante : 5, 74 euros
++ [0, 00315 × (CA / S-3 000)] euros, dans laquelle CA désigne le chiffre
+d'affaires annuel hors taxe de l'établissement assujetti, exprimé en euros, et
+S désigne la surface des locaux imposables, exprimée en mètres carrés.
+
+A l'exclusion des établissements dont l'activité principale est la vente ou la
+réparation de véhicules automobiles, la formule mentionnée à l'alinéa
+précédent est remplacée par la formule suivante : 8, 32 € + [0, 00304 × (CAS /
+S ― 3000)] €, lorsque, sur un même site ou au sein d'un ensemble commercial au
+sens de l'article L. 752-3 du code de commerce :
+
+― l'établissement a également une activité de vente au détail de carburants ;
+
+― ou l'établissement contrôle directement ou indirectement une installation de
+distribution au détail de carburants ;
+
+― ou l'établissement et une installation de distribution au détail de
+carburants sont contrôlés directement ou indirectement par une même personne.
+
+Les professions dont l'exercice à titre principal requiert des superficies de
+vente anormalement élevées ou, en fonction de leur chiffre d'affaires au mètre
+carré, les établissements dont la surface des locaux de vente destinés à la
+vente au détail est inférieure à 600 mètres carrés bénéficient de réductions
+précisées par décret par rapport aux taux mentionnés ci-dessus. Le montant de
+la taxe est majoré de 30 % pour les établissements dont la superficie est
+supérieure à 5 000 mètres carrés et dont le chiffre d'affaires annuel hors
+taxes est supérieur à 3 000 euros par mètre carré.
+
+La taxe ne s'applique pas aux établissements dont le chiffre d'affaires annuel
+est inférieur à 460 000 euros.
+
+Les dispositions prévues à l'article L. 651-5 du code de la sécurité sociale
+sont applicables pour la détermination du chiffre d'affaires imposable.
+
+Les mêmes taxes frappent les coopératives de consommation et celles
+d'entreprises privées ou nationalisées et d'entreprises publiques.
+
+Le montant de la taxe calculé selon le présent article et avant application de
+la modulation prévue au cinquième alinéa du 1.2.4.1 de l'article 77 de la loi
+n° 2009-1673 du 30 décembre 2009 de finances pour 2010 est majoré de 50 % pour
+les établissements dont la surface de vente excède 2 500 mètres carrés. Le
+produit de cette majoration est affecté au budget de l'Etat.
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « à l'exception de ceux dont l'activité principale est la vente ou la
+  # réparation de véhicules automobiles ».
+  définition carburants égal à
+    activité_carburants et non vente_réparation_automobile
+
+  # Premier, deuxième et dix-neuvième alinéas : plus de 400 m² (sauf réseau
+  # de plus de 4 000 m²), ouvert à partir de 1960, chiffre d'affaires d'au
+  # moins 460 000 €.
+  définition assujetti égal à
+    non (texte sous forme AucunTexte)
+    et (surface_de_vente > 400,0 ou réseau_de_plus_de_4000_mètres_carrés)
+    et ouvert_à_partir_de_1960
+    et non (chiffre_affaires < 460 000 €)
+
+  # Septième alinéa et décret, article 1er.
+  définition surface_taxable égal à
+    surface_de_vente +
+    (si carburants alors
+       (résultat de Decret_95_85_1.SurfaceCarburant avec {
+         -- date_appréciation: date_appréciation
+         -- positions_de_ravitaillement: positions_de_ravitaillement
+       }).surface_ajoutée
+     sinon 0,0)
+
+  définition chiffre_affaires_par_mètre_carré égal à
+    si surface_taxable <= 0,0 alors 0,0
+    sinon (chiffre_affaires / 1 €) / surface_taxable
+
+  # Huitième à quinzième alinéas.
+  définition taux égal à
+    si non assujetti alors 0,0
+    sinon si chiffre_affaires_par_mètre_carré < 3000,0 alors
+      (si carburants alors 8,32 sinon 5,74)
+    sinon si chiffre_affaires_par_mètre_carré > 12000,0 alors
+      (si carburants alors 35,70 sinon 34,12)
+    sinon si carburants alors
+      8,32 + 0,00304 * (chiffre_affaires_par_mètre_carré - 3000,0)
+    sinon
+      5,74 + 0,00315 * (chiffre_affaires_par_mètre_carré - 3000,0)
+
+  # Seizième alinéa : réductions « précisées par décret ».
+  définition réduction égal à
+    si non assujetti alors 0,0
+    sinon
+      (résultat de Decret_95_85_3.RéductionDeTaux avec {
+        -- date_appréciation: date_appréciation
+        -- profession_à_grande_surface: profession_à_grande_surface
+        -- surface_de_vente: surface_de_vente
+        -- chiffre_affaires_par_mètre_carré: chiffre_affaires_par_mètre_carré
+      }).réduction
+
+  # Seizième alinéa, seconde phrase : « majoré de 30 % pour les
+  # établissements dont la superficie est supérieure à 5 000 mètres carrés et
+  # dont le chiffre d'affaires annuel hors taxes est supérieur à 3 000 euros
+  # par mètre carré ».
+  définition montant_de_base égal à
+    si non assujetti alors 0 €
+    sinon
+      1 € * (taux * (1,0 - réduction) * surface_taxable
+             * (si surface_de_vente > 5000,0
+                   et chiffre_affaires_par_mètre_carré > 3000,0
+                alors 1,3 sinon 1,0))
+
+  définition montant_modulé égal à montant_de_base * coefficient_modulation
+
+  # Dernier alinéa : « avant application de la modulation [...] majoré de
+  # 50 % pour les établissements dont la surface de vente excède 2 500
+  # mètres carrés ».
+  définition majoration_additionnelle égal à
+    si surface_de_vente > 2500,0 alors montant_de_base * 50 % sinon 0 €
+
+  # Sixième alinéa : « une franchise de 1 500 euros sur le montant de la
+  # taxe ».
+  définition franchise égal à
+    si non (assujetti et quartier_prioritaire) alors 0 €
+    sinon si montant_modulé + majoration_additionnelle < 1 500 € alors
+      montant_modulé + majoration_additionnelle
+    sinon 1 500 €
+
+  définition taxe égal à
+    montant_modulé + majoration_additionnelle - franchise
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssujetti:
+  résultat à_400 contenu Taxe
+  résultat réseau contenu Taxe
+  résultat sous_460000 contenu Taxe
+  résultat à_460000 contenu Taxe
+  résultat avant_1960 contenu Taxe
+
+champ d'application TestAssujetti:
+  # « dès lors qu'elle dépasse 400 mètres carrés » : 400 m² non.
+  définition à_400 égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-01-01| -- surface_de_vente: 400,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 2 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  définition réseau égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-01-01| -- surface_de_vente: 300,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: vrai
+    -- chiffre_affaires: 600 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  définition sous_460000 égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-01-01| -- surface_de_vente: 500,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 459 999,99 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  # « inférieur à 460 000 euros » : 460 000 € est assujetti.
+  définition à_460000 égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-01-01| -- surface_de_vente: 500,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 460 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  définition avant_1960 égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-01-01| -- surface_de_vente: 1000,0
+    -- ouvert_à_partir_de_1960: faux
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 2 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  assertion non à_400.assujetti et à_400.taxe = 0 €
+  assertion réseau.assujetti
+  assertion non sous_460000.assujetti
+  assertion à_460000.assujetti
+  assertion non avant_1960.assujetti
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat bas contenu Taxe
+  résultat milieu contenu Taxe
+  résultat haut contenu Taxe
+  résultat carburants contenu Taxe
+  résultat automobile contenu Taxe
+
+champ d'application TestTaux:
+  # 1 000 m², 2 000 000 € : 2 000 €/m², taux de 5,74 €.
+  définition bas égal à résultat de Taxe avec {
+    -- date_appréciation: |2018-01-01| -- surface_de_vente: 1000,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 2 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  # 1 000 m², 8 000 000 € : 8 000 €/m², 5,74 + 0,00315 × 5 000 = 21,49 €.
+  définition milieu égal à résultat de Taxe avec {
+    -- date_appréciation: |2020-12-31| -- surface_de_vente: 1000,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 8 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  définition haut égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-01-01| -- surface_de_vente: 1000,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 15 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,2 }
+  # 930 m² et 1 position (70 m²) : 1 000 m² taxables ; 2 000 €/m², 8,32 €.
+  définition carburants égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-01-01| -- surface_de_vente: 930,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 2 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: vrai -- positions_de_ravitaillement: 1
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  # Concessionnaire automobile : ni taux carburants ni forfait ; réduction
+  # de 30 %.
+  définition automobile égal à résultat de Taxe avec {
+    -- date_appréciation: |2024-01-01| -- surface_de_vente: 1000,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 2 000 000 € -- vente_réparation_automobile: vrai
+    -- activité_carburants: vrai -- positions_de_ravitaillement: 2
+    -- profession_à_grande_surface: vrai -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  assertion bas.taux = 5,74 et bas.taxe = 5 740 €
+  assertion milieu.chiffre_affaires_par_mètre_carré = 8000,0
+  assertion milieu.taux = 21,49 et milieu.taxe = 21 490 €
+  assertion haut.taux = 34,12 et haut.montant_de_base = 34 120 €
+  assertion haut.taxe = 40 944 €
+  assertion carburants.surface_taxable = 1000,0
+  assertion carburants.taux = 8,32 et carburants.taxe = 8 320 €
+  assertion automobile.surface_taxable = 1000,0
+  assertion automobile.taux = 5,74 et automobile.taxe = 4 018 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajorations:
+  résultat grand contenu Taxe
+  résultat très_grand contenu Taxe
+  résultat franchise contenu Taxe
+
+champ d'application TestMajorations:
+  # 3 000 m², 9 000 000 € : 3 000 €/m², 5,74 € ; majoration de 50 %.
+  définition grand égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-01-01| -- surface_de_vente: 3000,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 9 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,1 }
+  # 10 000 m², 150 000 000 € (au-delà de 2^31 centimes) : 15 000 €/m²,
+  # 34,12 € ; majorations de 30 % et de 50 %.
+  définition très_grand égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-01-01| -- surface_de_vente: 10000,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 150 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: faux
+    -- coefficient_modulation: 1,0 }
+  # 500 m², 1 000 000 € : 2 000 €/m², réduction de 20 % ; 5,74 × 0,8 × 500.
+  définition franchise égal à résultat de Taxe avec {
+    -- date_appréciation: |2026-01-01| -- surface_de_vente: 500,0
+    -- ouvert_à_partir_de_1960: vrai
+    -- réseau_de_plus_de_4000_mètres_carrés: faux
+    -- chiffre_affaires: 1 000 000 € -- vente_réparation_automobile: faux
+    -- activité_carburants: faux -- positions_de_ravitaillement: 0
+    -- profession_à_grande_surface: faux -- quartier_prioritaire: vrai
+    -- coefficient_modulation: 1,0 }
+  assertion grand.taux = 5,74 et grand.montant_de_base = 17 220 €
+  assertion grand.montant_modulé = 18 942 €
+  assertion grand.majoration_additionnelle = 8 610 €
+  assertion grand.taxe = 27 552 €
+  assertion très_grand.montant_de_base = 443 560 €
+  assertion très_grand.majoration_additionnelle = 221 780 €
+  assertion très_grand.taxe = 665 340 €
+  assertion franchise.réduction = 0,2
+  assertion franchise.montant_de_base = 2 296 €
+  assertion franchise.franchise = 1 500 € et franchise.taxe = 796 €
+```

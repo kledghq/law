@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-34 articles, 12 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+34 articles, 13 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -24,4 +24,4 @@
 - [Section XX bis : Taxe sur les opérations à haute fréquence](section_20_bis/README.md): 1 article
 - [Section XXI : Taxe de risque systémique](section_21/README.md): 1 article
 - [Section XXI bis : Taxe pour le financement du fonds de soutien aux collectivités territoriales](section_21_bis/README.md): 1 article
-- [Section XXIII : Taxe d'archéologie préventive](section_23/README.md): 1 article
+- [Section XXIII : Taxe d'archéologie préventive](section_23/README.md): 1 article, 1 in Catala

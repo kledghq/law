@@ -16,20 +16,20 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 230 | 192 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 239 | 203 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7273 | 111 | 112 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 86 | 110 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 89 | 117 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 56 | 78 | 0 | 0 |
-| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 41 | 54 | 0 | 0 |
+| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7482 | 44 | 60 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 30 | 45 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 21 | 19 | 0 | 0 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 17 | 23 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 15 | 11 | 0 | 0 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 11 | 13 | 0 | 0 |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 14 | 14 | 0 | 0 |
 | [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 10 | 4 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 4 | 3 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 2 | 2 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 3071 | 2 | 76 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 3071 | 2 | 80 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 1 | 1 | 0 | 0 |
 | [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
 | [Code des relations entre le public et l'administration](codes/code_des_relations_entre_le_public_et_l_administration/README.md) | 476 | 0 | 1 | 0 | 0 |
@@ -113,9 +113,9 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 476 |
+| In Catala | 489 |
 | Not suited | 38 |
-| To review | 123 |
+| To review | 128 |
 
 ## Articles
 
@@ -262,6 +262,9 @@ does not cite.
 | Code de la sécurité sociale | [L136-8](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts`, `lib/remuneration/rules.ts`, `lib/remuneration/social-contributions.ts` and 1 more | CSG rates |
 | Code de la sécurité sociale | [L137-15](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_15.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts`, `lib/remuneration/rules.ts`, `lib/remuneration/social-contributions.ts` and 1 more |  |
 | Code de la sécurité sociale | [L137-16](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_9/article_l137_16.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts`, `lib/remuneration/rules.ts` |  |
+| Code de la sécurité sociale | [L137-30](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_30.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/mcp/small-returns-tools.ts`, `lib/other-taxes/rules.ts` |  |
+| Code de la sécurité sociale | [L137-33](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_33.md) | To review |  | `lib/other-taxes/load-other-taxes.service.ts` |  |
+| Code de la sécurité sociale | [L137-35](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_13/article_l137_35.catala_fr) | In Catala |  | `lib/declarations/status.ts`, `lib/late-obligations/regimes.ts` |  |
 | Code de la sécurité sociale | [L137-40](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_7/section_14/article_l137_40.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts`, `lib/remuneration/rules.ts` |  |
 | Code de la sécurité sociale | [L241-2-1](codes/code_de_la_securite_sociale/partie_legislative/livre_2/titre_4/chapitre_1/section_1/article_l241_2_1.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts` |  |
 | Code de la sécurité sociale | [L241-13](codes/code_de_la_securite_sociale/partie_legislative/livre_2/titre_4/chapitre_1/section_4/article_l241_13.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts` |  |
@@ -341,7 +344,7 @@ does not cite.
 | CIBS | [L233-14](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_2/article_l233_14.catala_fr) | In Catala |  | `lib/vat-returns/franchise-check.service.ts`, `lib/vat-returns/franchise.ts` | Franchise ceilings: activities and sums counted |
 | CIBS | [L233-16](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_2/article_l233_16.md) | To review |  | `lib/vat-returns/franchise.ts` |  |
 | CIBS | [L233-21](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_2/article_l233_21.catala_fr) | In Catala |  | `lib/companies/vat-regime-on.ts`, `lib/expense-reports/vat-recovery.ts`, `lib/invoices/create-in-qonto.service.ts` and 4 more | No VAT deduction under the franchise |
-| CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.catala_fr) | In Catala |  | `app/api/companies/[id]/corporate-tax/vehicles/route.ts`, `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/checks.ts` and 4 more | List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following) |
+| CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.catala_fr) | In Catala |  | `app/api/companies/[id]/corporate-tax/vehicles/route.ts`, `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/checks.ts` and 5 more | List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following) |
 | CIBS | [L421-95](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/paragraphe_1/article_l421_95.md) | To review |  | `lib/corporate-tax/vehicle-register.service.ts`, `lib/mcp/drafts/corporate-tax.ts` |  |
 | CIBS | [L421-107](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_1/article_l421_107.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts`, `lib/vat-returns/annexes.ts` |  |
 | CIBS | [L421-108](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_1/article_l421_108.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts` |  |
@@ -361,9 +364,12 @@ does not cite.
 | CIBS | [L421-130](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_6/article_l421_130.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts` |  |
 | CIBS | [L421-131](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_6/article_l421_131.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts` |  |
 | CIBS | [L421-132](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_6/article_l421_132.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts` |  |
+| CIBS | [L421-132-2](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3_bis/article_l421_132_2.catala_fr) | In Catala |  | `lib/mcp/small-returns-tools.ts` |  |
+| CIBS | [L421-132-4](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3_bis/sous_paragraphe_2/article_l421_132_4.catala_fr) | In Catala |  | `lib/other-taxes/rules.ts` |  |
 | CIBS | [L421-134](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_1/article_l421_134.md) | To review |  | `lib/corporate-tax/vehicle-taxes.ts` |  |
 | CIBS | [L421-135](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_1/article_l421_135.catala_fr) | In Catala |  | `lib/corporate-tax/vehicle-taxes.ts` |  |
 | CIBS | [L421-164](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_6/article_l421_164.md) | To review |  | `app/api/companies/[id]/corporate-tax/vehicles/statement/route.ts`, `lib/corporate-tax/law-missing.ts`, `lib/corporate-tax/vehicle-register.service.ts` and 3 more |  |
+| CIBS | [L454-36](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_36.catala_fr) | In Catala |  | `lib/mcp/small-returns-tools.ts`, `lib/other-taxes/load-other-taxes.service.ts`, `lib/other-taxes/rules.ts` |  |
 | Code du travail | [D2135-34](codes/code_du_travail/partie_reglementaire/partie_2/livre_1/titre_3/chapitre_5/section_2/sous_section_2/article_d2135_34.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts` |  |
 | Code du travail | [D3231-5](codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts` |  |
 | Code du travail | [D3231-6](codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_6.catala_fr) | In Catala |  | `lib/payroll/compute-payslip.ts` |  |
@@ -545,6 +551,7 @@ does not cite.
 | CGI | [297](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr) | In Catala |  | `lib/invoices/vat-rates.ts` |  |
 | CGI | [298](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/iii/article_298.catala_fr) | In Catala |  | `components/features/rules/rule-library.tsx`, `components/features/vat-returns/vat-return-page.tsx`, `lib/deadlines/engine.ts` and 12 more | Fuel VAT deduction: rates by fuel and vehicle |
 | CGI | [298 septies](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/vi/article_298_septies.catala_fr) | In Catala |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts`, `lib/vat-returns/classify.ts` | Press VAT rate |
+| CGI | [302 bis MA](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_8_bis/article_302_bis_ma.catala_fr) | In Catala |  | `lib/other-taxes/rules.ts` |  |
 | CGI | [302 septies A](codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/1/article_302_septies_a.catala_fr) | In Catala |  | `lib/liasse/form-2033d.ts` | Simplified VAT regime: ceilings |
 | CGI | [302 septies A bis](codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr) | In Catala |  | `components/features/companies/tax-regime-history.tsx`, `lib/annexe/fixed-asset-forms.ts`, `lib/companies/regime-turnover.ts` and 3 more | Simplified profit regime: ceilings |
 | CGI | [635](codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr) | In Catala |  | `lib/company-changes/load-company-changes.service.ts`, `lib/company-changes/record-company-change.service.ts`, `lib/deadlines/rules.ts` and 1 more |  |
@@ -558,6 +565,8 @@ does not cite.
 | CGI | [990 E](codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_e.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/premises/load-premises.service.ts`, `lib/premises/rules.ts` |  |
 | CGI | [990 F](codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_f.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` |  |
 | CGI | [990 G](codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_g.catala_fr) | In Catala |  | `lib/deadlines/rules.ts` |  |
+| CGI | [1000](codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_1/i/b/article_1000.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/mcp/small-returns-tools.ts` |  |
+| CGI | [1001](codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_1/ii/article_1001.catala_fr) | In Catala |  | `lib/late-obligations/regimes.ts`, `lib/mcp/drafts/small-returns.ts`, `lib/other-taxes/kinds.ts` and 1 more |  |
 | CGI | [1400](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_2/iii/b/article_1400.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/premises/real-estate-kinds.ts`, `lib/premises/rules.ts` |  |
 | CGI | [1406](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_2/iii/d/article_1406.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/late-obligations/regimes.ts` and 2 more |  |
 | CGI | [1406 bis](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_2_bis/article_1406_bis.md) | To review |  | `lib/premises/rules.ts` |  |
@@ -571,6 +580,7 @@ does not cite.
 | CGI | [1477](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_5/v/article_1477.catala_fr) | In Catala |  | `components/features/local-taxes/local-taxes-page.tsx`, `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` and 5 more | CFE declaration (1447-C) due date |
 | CGI | [1478](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_5/v/annualite_de_la_taxe/article_1478.catala_fr) | In Catala |  | `components/features/local-taxes/local-tax-law-figures.ts`, `components/features/local-taxes/local-taxes-page.tsx`, `lib/deadlines/engine.ts` and 8 more | CFE: creation year exemption, half base the next year |
 | CGI | [1498 bis](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_6/i/c/article_1498_bis.md) | To review |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/late-obligations/regimes.ts` and 4 more |  |
+| CGI | [1530](codes/code_general_des_impots/livre_1/partie_2/titre_1/chapitre_1/section_7/ii/e/article_1530.catala_fr) | In Catala |  | `components/features/premises/real-estate-fields.tsx`, `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` and 6 more |  |
 | CGI | [1586](codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i/article_1586.md) | To review |  | `lib/local-taxes/period.ts` |  |
 | CGI | [1586 nonies](codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_nonies.md) | To review |  | `components/features/local-taxes/local-taxes-page.tsx` |  |
 | CGI | [1586 octies](codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_octies.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/local-taxes/cvae-obligation.ts`, `lib/local-taxes/sources.ts` | CVAE: where the value added is taxed |
@@ -581,11 +591,16 @@ does not cite.
 | CGI | [1586 ter](codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_ter.catala_fr) | In Catala |  | `components/features/deadlines/deadline-settings-card.tsx`, `components/features/local-taxes/local-tax-law-figures.ts`, `lib/deadlines/engine.ts` and 8 more | CVAE: 500 000 € threshold |
 | CGI | [1595 bis](codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_3/section_1/iv/article_1595_bis.catala_fr) | In Catala |  | `lib/registration-duties/rules.ts` |  |
 | CGI | [1600](codes/code_general_des_impots/livre_1/partie_2/titre_3/chapitre_1/section_1/article_1600.catala_fr) | In Catala |  | `components/features/local-taxes/local-taxes-page.tsx`, `lib/deadlines/rules.ts`, `lib/local-taxes/cvae.ts` and 5 more |  |
+| CGI | [1635 quater A](codes/code_general_des_impots/livre_1/partie_2/titre_4/chapitre_1/section_1/sous_section_1/article_1635_quater_a.md) | To review |  | `components/features/premises/real-estate-fields.tsx`, `lib/deadlines/rules.ts`, `lib/mcp/small-returns-tools.ts` and 2 more |  |
+| CGI | [1635 quater H](codes/code_general_des_impots/livre_1/partie_2/titre_4/chapitre_1/section_1/sous_section_6/article_1635_quater_h.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/premises/real-estate-kinds.ts` |  |
+| CGI | [1635 quater K](codes/code_general_des_impots/livre_1/partie_2/titre_4/chapitre_1/section_1/sous_section_6/article_1635_quater_k.md) | To review |  | `lib/premises/rules.ts` |  |
+| CGI | [1635 quater P](codes/code_general_des_impots/livre_1/partie_2/titre_4/chapitre_1/section_1/sous_section_8/article_1635_quater_p.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/late-obligations/regimes.ts` |  |
 | CGI | [1636 B septies](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_1/section_1/article_1636_b_septies.md) | To review |  | `lib/local-taxes/law-missing.ts` |  |
 | CGI | [1647](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2/section_2/article_1647.md) | To review |  | `lib/local-taxes/save-local-taxes.service.ts` |  |
 | CGI | [1647 B sexies](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_bis/section_2/iv/article_1647_b_sexies.catala_fr) | In Catala |  | `components/features/local-taxes/local-taxes-page.tsx`, `lib/local-taxes/cvae.ts`, `lib/local-taxes/load-local-taxes.service.ts` and 2 more | CET cap on value added |
 | CGI | [1647 D](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr) | In Catala |  | `components/features/local-taxes/local-tax-law-figures.ts`, `components/features/local-taxes/local-taxes-page.tsx`, `lib/local-taxes/cfe-check.ts` and 6 more | CFE minimum base |
 | CGI | [1649](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_4/article_1649.md) | To review |  | `lib/local-taxes/cvae.ts` |  |
+| CGI | [1649 bis C](codes/code_general_des_impots/livre_1/partie_3/titre_1/chapitre_1/i_quater/article_1649_bis_c.catala_fr) | In Catala |  | `components/features/other-taxes/other-taxes-page.tsx`, `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` and 4 more |  |
 | CGI | [1649 quater B quater](codes/code_general_des_impots/livre_1/partie_3/titre_1/chapitre_00i_ter/article_1649_quater_b_quater.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/declarations/electronic-means.ts`, `lib/declarations/law-missing.ts` and 2 more | E-filing obligation |
 | CGI | [1649 undecies](codes/code_general_des_impots/livre_1/partie_3/titre_1/chapitre_6/article_1649_undecies.catala_fr) | In Catala |  | `lib/annexe/movements.ts`, `lib/corporate-tax/compute.ts`, `lib/corporate-tax/rules.ts` and 2 more |  |
 | CGI | [1655 sexies](codes/code_general_des_impots/livre_1/partie_3/titre_2/chapitre_2/vii/article_1655_sexies.catala_fr) | In Catala |  | `lib/corporate-tax/load-corporate-tax.service.ts` |  |
@@ -618,7 +633,7 @@ does not cite.
 | CGI | [1731 B](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr) | In Catala |  | `lib/late-obligations/law.ts`, `lib/local-taxes/law-missing.ts` |  |
 | CGI | [1734](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/4/article_1734.catala_fr) | In Catala |  | `components/features/tax-audit/tax-audit-page.tsx`, `lib/mcp/tax-audit-tools.ts`, `lib/tax-audit/audit-rules.ts` and 2 more |  |
 | CGI | [1735 ter](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/4/article_1735_ter.catala_fr) | In Catala |  | `components/features/corporate-tax/international-card.tsx`, `lib/corporate-tax/international.ts` |  |
-| CGI | [1736](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/5/article_1736.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/late-obligations/regimes.ts` | Fines for undeclared fees (DAS2) |
+| CGI | [1736](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/5/article_1736.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/late-obligations/regimes.ts`, `lib/other-taxes/rules.ts` | Fines for undeclared fees (DAS2) |
 | CGI | [1737](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/6/article_1737.md) | To review |  | `lib/late-obligations/regimes.ts` |  |
 | CGI | [1738](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr) | In Catala |  | `components/features/deadlines/deadlines-view.tsx`, `lib/deadlines/rules.ts`, `lib/declarations/electronic-means.ts` and 5 more | Fine for paper filing: 15 € per entry |
 | CGI | [1741](codes/code_general_des_impots/livre_2/chapitre_2/section_1/c/article_1741.catala_fr) | In Catala |  | `lib/late-obligations/assess.ts`, `lib/late-obligations/law.ts`, `lib/mcp/late-obligation-tools.ts` |  |
@@ -658,6 +673,9 @@ does not cite.
 | CGI ann. III | [360 bis](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3/article_360_bis.catala_fr) | In Catala |  | `lib/deadlines/engine.ts` |  |
 | CGI ann. III | [366 L](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3_quater/article_366_l.catala_fr) | In Catala |  | `lib/corporate-tax/acomptes.ts` |  |
 | CGI ann. III | [369](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr) | In Catala |  | `components/features/payroll-tax/payroll-law-figures.ts`, `components/features/payroll-tax/payroll-tax-page.tsx`, `lib/deadlines/engine.ts` and 7 more | Taxe sur les salaires: no return when nothing is due |
+| CGI ann. III | [385](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_3/i/article_385.md) | To review |  | `lib/other-taxes/schemas.ts` |  |
+| CGI ann. III | [388](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_3/i/article_388.md) | To review |  | `lib/other-taxes/schemas.ts` |  |
+| CGI ann. III | [390](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_3/i/article_390.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/declarations/status.ts` |  |
 | CGI ann. IV | [4 J](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr) | In Catala |  | `app/api/companies/[id]/general-expenses/route.ts`, `components/features/general-expenses/general-expenses-page.tsx`, `lib/deadlines/rules.ts` and 4 more |  |
 | CGI ann. IV | [4 K](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_k.md) | To review |  | `lib/general-expenses/law-missing.ts`, `lib/pdf/templates/general-expenses-pdf.tsx` |  |
 | CGI ann. IV | [6 B](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr) | In Catala |  | `components/features/expense-reports/expense-report-editor.tsx`, `lib/expense-reports/mileage-scale.ts` |  |
@@ -767,6 +785,9 @@ after (book IV, titles X to XII): 931-1 to 947-xx no longer exist. Kledg cites
 the former numbers here.
 
 - `PCG art. 932-1`: `lib/accounting/pcg-labels.ts`, `lib/fees-return/law-missing.ts`, `lib/general-expenses/law-missing.ts` and 3 more
+- `PCG art. 946-61`: `lib/other-taxes/load-other-taxes.service.ts`
+- `PCG art. 946-62`: `lib/other-taxes/load-other-taxes.service.ts`
+- `PCG art. 947-70`: `lib/premises/load-premises.service.ts`
 
 ## Links to a version no longer in force
 

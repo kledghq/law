@@ -1,0 +1,194 @@
+> Module Securite_sociale_l651_3
+
+## Code de la sécurité sociale, article L651-3
+
+_Partie législative ; Livre 6 : Régimes des travailleurs non salariés ; Titre 5 : Dispositions communes à l'assurance maladie, maternité et à l'assurance vieillesse ; Chapitre 1er : Contributions d'équilibre ; Section 1 : Contribution sociale de solidarité à la charge des sociétés._
+
+**Contribution sociale de solidarité des sociétés : taux, abattement,
+exigibilité, jusqu'au 13 juin 2018.** Le champ Contribution donne la contribution due au titre
+d'une année : 0,16 % du chiffre d'affaires réalisé l'année précédente, après
+un abattement de 19 millions d'euros, exigible le 15 mai de l'année qui suit
+la réalisation de ce chiffre d'affaires. Son fait générateur est l'existence
+de l'entreprise au 1er janvier de l'année au titre de laquelle elle est due :
+la date d'appréciation est ce 1er janvier. Rédaction tenue : celle du 1er janvier 2018, la
+contribution due au titre de 2018.
+
+Lectures retenues : la contribution est arrondie au centime ; le chiffre
+d'affaires est celui de l'article L651-5, donné en entrée, après les
+exclusions des alinéas suivants (refacturations entre membres, ventes entre
+sociétés liées, coopératives, intérêts de centralisation), qui ne sont pas
+écrites ; le plafonnement en fonction de la marge, que des décrets « peuvent
+prévoir », non plus. À compter du 14 juin 2018, la même règle est à
+l'article L137-32 (module Securite_sociale_l137_32) ; ici, aucune règle avant
+le 1er janvier 2018 ni à compter du 14 juin 2018.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel6513_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  # Le 1er janvier de l'année au titre de laquelle la contribution est due.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires de l'article L651-5 réalisé l'année précédente.
+  entrée chiffre_affaires contenu argent
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat abattement contenu argent
+  résultat assiette contenu argent
+  résultat contribution contenu argent
+  # « exigible au 15 mai de l'année qui suit la réalisation de ce chiffre
+  # d'affaires ».
+  résultat exigible_le contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialel6513_2018_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-14|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2018-01-01 au 2018-06-14 | LEGIARTI000036390530
+
+La contribution sociale de solidarité est annuelle. Son fait générateur est
+constitué par l'existence de l'entreprise débitrice au 1er janvier de l'année
+au titre de laquelle elle est due. Son taux est fixé à 0,16 %. Elle est assise
+sur le chiffre d'affaires défini à l'article L. 651-5 réalisé l'année
+précédant celle au titre de laquelle elle est due, après application d'un
+abattement égal à 19 millions d'euros. Elle est exigible au 15 mai de l'année
+qui suit la réalisation de ce chiffre d'affaires. Des décrets peuvent prévoir
+un plafonnement en fonction de la marge pour les entreprises de commerce
+international et intracommunautaire fonctionnant avec une marge brute
+particulièrement réduite et pour les entreprises du négoce en l'état des
+produits du sol et de l'élevage, engrais et produits connexes, achetant ou
+vendant directement à la production et pour les entreprises du négoce en gros
+des combustibles et de commerce de détail de carburants.
+
+Pour les sociétés ou groupements mentionnés aux 4° bis, 6°, 7° et 8° de
+l'article L. 651-1 ainsi que les groupements d'intérêt public assujettis à la
+taxe sur la valeur ajoutée en application de l'article 256 B du code général
+des impôts, la part du chiffre d'affaires correspondant à des refacturations
+de prestations de services à leurs membres ou associés n'est pas soumise à la
+contribution.
+
+En outre, les redevables mentionnés aux 1° à 3°, 4°, sauf s'il s'agit de
+groupements d'intérêt public assujettis à la taxe sur la valeur ajoutée en
+application de l'article 256 B du code général des impôts, 5°, 10° et 11° de
+l'article L. 651-1 ne tiennent pas compte, pour la détermination de leur
+contribution, de la part du chiffre d'affaires correspondant à des ventes de
+biens réalisées avec les sociétés ou groupements visés à l'alinéa précédent et
+acquittant la contribution, dans lesquels ils détiennent une participation au
+moins égale à 20 %, à condition que ces biens soient utilisés pour les besoins
+d'opérations de production effectuées par ces sociétés ou groupements.
+
+La contribution des organismes coopératifs relevant du chapitre Ier du titre
+III de la loi n° 83-657 du 20 juillet 1983 relative au développement de
+certaines activités d'économie sociale est établie sans tenir compte du
+chiffre d'affaires qu'ils réalisent, au titre des opérations de vente de
+produits issus des entreprises exploitées par leurs membres, avec d'autres
+organismes coopératifs régis par les mêmes dispositions et dont ils sont
+associés coopérateurs.
+
+Pour la détermination de leur contribution, les sociétés ou groupements visés
+au deuxième alinéa ne tiennent pas compte des ventes de biens réalisées à ceux
+de leurs membres ou associés acquittant la contribution et détenant au moins
+20 % des droits à leurs résultats, à condition que ces biens soient vendus à
+l'issue d'opérations de production effectuées par ces sociétés ou groupements.
+
+Pour les redevables visés à l'article L. 651-1 affiliés à l'un des organes
+centraux mentionnés à l'article L. 511-30 du code monétaire et financier, la
+part du chiffre d'affaires correspondant à des intérêts reçus à raison
+d'opérations de centralisation, à l'échelon régional ou national, de leurs
+ressources financières n'est pas soumise à la contribution dans la limite du
+montant des intérêts servis en contrepartie de ces mêmes opérations.
+
+Les dispositions du premier alinéa sont applicables aux entreprises de négoce
+en l'état des produits du sol et de l'élevage, engrais et produits connexes,
+achetant et vendant directement aux coopératives agricoles.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : « Son taux est fixé à 0,16 % » ; « après application
+  # d'un abattement égal à 19 millions d'euros ».
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,16 %
+
+  définition abattement égal à
+    si texte sous forme AucunTexte alors 0 € sinon 19 000 000 €
+
+  définition assiette égal à
+    si texte sous forme AucunTexte ou chiffre_affaires <= abattement alors 0 €
+    sinon chiffre_affaires - abattement
+
+  définition contribution égal à assiette * taux
+
+  # Le chiffre d'affaires est celui de l'année qui précède l'année de la
+  # contribution : l'année suivante est celle de la date d'appréciation.
+  définition exigible_le égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation), 5, 15
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu Contribution
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  définition r égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-06-14| -- chiffre_affaires: 30 000 000 € }
+  assertion texte sous forme AucunTexte
+  assertion r.contribution = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat sous_abattement contenu Contribution
+  résultat à_l_abattement contenu Contribution
+  résultat au_dessus contenu Contribution
+  résultat fin contenu Contribution
+
+champ d'application TestContribution:
+  définition sous_abattement égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires: 800 000 € }
+  définition à_l_abattement égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires: 19 000 000 € }
+  # Chiffre d'affaires au-delà de 2^31 centimes.
+  définition au_dessus égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-01-01| -- chiffre_affaires: 25 000 000 € }
+  définition fin égal à résultat de Contribution avec {
+    -- date_appréciation: |2018-06-13| -- chiffre_affaires: 19 000 123,45 € }
+  assertion sous_abattement.contribution = 0 €
+  assertion sous_abattement.exigible_le = |2018-05-15|
+  assertion à_l_abattement.assiette = 0 € et à_l_abattement.contribution = 0 €
+  assertion au_dessus.assiette = 6 000 000 €
+  assertion au_dessus.contribution = 9 600 €
+  assertion au_dessus.exigible_le = |2018-05-15|
+  assertion fin.taux = 0,0016 et fin.contribution = 0,20 €
+```

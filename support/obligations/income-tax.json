@@ -661,9 +661,13 @@
       "frequency": "each payment, paid quarterly",
       "penalty": "late payment: 5 % and interest (CGI art. 1731, 4 and 1727); omission: 40 % or 80 % (CGI art. 1729)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration."
+        "status": "supported",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "lib/remuneration/income-tax.ts",
+          "lib/deadlines/engine.ts"
+        ],
+        "note": "An employee or the président can be marked as domiciled abroad (Employee.taxCountry): the payslip applies the 182 A withholding (nonResidentSalaryWithholding) instead of the PAS, the entry credits 4425, the DSN leaves it out of the PAS, and the 2494-SD deadline is dated (nonResidentWithholdingPayment). The Rémunération simulator applies the 197 A minimum (nonResidentMinimumTax). Treaties are not applied (« sauf convention fiscale »); the yearly floor and cap of the 10 % deduction are not applied month by month."
       },
       "law": [
         "nonResidentSalaryWithholding",
@@ -693,9 +697,11 @@
       "frequency": "each sale or exercise",
       "penalty": "interest and surcharges on the withholding not made (CGI art. 1727, 1729)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS)."
+        "status": "supported",
+        "where": [
+          "lib/payroll/equity-gains.ts"
+        ],
+        "note": "Stock options, free shares and BSPCE gains are recorded on the Salariés page (equity_gains); nonResidentEquityWithholding gives the withholding of a non-resident beneficiary and the retenue-2494-bis deadline, nothing due when another institution keeps the account. The territory of the beneficiary (75 % rate) is not asked."
       },
       "law": [
         "nonResidentEquityWithholding",
@@ -726,9 +732,11 @@
       "frequency": "each year concerned, by 1 March",
       "penalty": "150 € per missing document and 15 € per omission (CGI art. 1729 B)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg."
+        "status": "supported",
+        "where": [
+          "lib/payroll/equity-gains.ts"
+        ],
+        "note": "equityGainStatement: statement to the beneficiary by 1 March, duplicate to the tax office and copy to the account keeper, with the etats-gains-actions deadline."
       },
       "law": [
         "equityGainStatement",
