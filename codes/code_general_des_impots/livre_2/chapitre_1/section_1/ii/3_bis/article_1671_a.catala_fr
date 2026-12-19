@@ -11,20 +11,25 @@ des sommes, la date limite de leur versement et du dépôt de la déclaration
 versement depuis le 21 février 2026 (virement sur le compte du Trésor à la
 Banque de France), et si la retenue est opérée : elle ne l'est pas quand
 son montant n'excède pas 8 € par mois pour un même bénéficiaire (second
-alinéa).
+alinéa) ; jusqu'au 30 décembre 2020, ce seuil ne vise que les retenues des
+articles 182 A, 182 A ter et 182 A bis, pas celle de l'article 182 B.
 
-Les entrées sont la date du paiement et le montant des retenues dues pour
-le mois sur les versements à un même bénéficiaire. Lectures retenues : la
+Les entrées sont la date du paiement, le montant des retenues dues pour
+le mois sur les versements à un même bénéficiaire et si la retenue est
+celle de l'article 182 B. Lectures retenues : la
 rédaction est celle du jour du paiement ; le seuil de 8 € s'apprécie sur
 l'ensemble des retenues du mois pour un même bénéficiaire (BOI-IR-DOMIC-10-
 20-20-10, § 240). Non écrits ici : la retenue de l'article 182 A ter
 opérée par une autre personne, le modèle de la déclaration (fixé par
-l'administration) et les articles 1771 et 1920. Avant le 1er janvier 2022,
-aucune règle : TexteApplicable donne AucunTexte.
+l'administration) et les articles 1771 et 1920. La rédaction du
+1er janvier 2016 est tenue à compter du 1er janvier 2018 ; avant, aucune
+règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi1671a_2016_01_01
+  -- Cgi1671a_2020_12_31
   -- Cgi1671a_2022_01_01
   -- Cgi1671a_2026_02_21
 
@@ -37,6 +42,8 @@ déclaration champ d'application Versement:
   entrée date_appréciation contenu date
   # Retenues dues sur les versements du mois à un même bénéficiaire.
   entrée retenues_du_mois contenu argent
+  # La retenue est celle de l'article 182 B.
+  entrée retenue_de_l_article_182_b contenu booléen
   interne texte contenu Texte
   interne seuil contenu argent
   interne premier_mois_du_trimestre contenu entier
@@ -59,13 +66,24 @@ champ d'application TexteApplicable:
   étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
+  # Tenu à compter du 1er janvier 2018.
   étiquette version_1
   exception avant_premiere_version
-  définition texte sous condition date_appréciation >= |2022-01-01|
-  conséquence égal à Cgi1671a_2022_01_01
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi1671a_2016_01_01
 
   étiquette version_2
   exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi1671a_2020_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1671a_2022_01_01
+
+  étiquette version_4
+  exception version_3
   définition texte sous condition date_appréciation >= |2026-02-21|
   conséquence égal à Cgi1671a_2026_02_21
 ```
@@ -91,10 +109,70 @@ champ d'application Versement:
       (Date.accès_année de date_appréciation), premier_mois_du_trimestre, 15
     + 3 mois
 
+  étiquette seuil_de_8_euros
   définition opérée égal à
     si applicable alors retenues_du_mois > seuil sinon faux
 
   définition par_virement égal à texte sous forme Cgi1671a_2026_02_21
+```
+
+### Version du 2016-01-01 au 2020-12-31 | LEGIARTI000030752181
+
+Les retenues prévues aux articles 182 A, 182 A bis et 182 B sont opérées par
+le débiteur des sommes versées et celle prévue à l'article 182 A ter est
+opérée par la personne mentionnée au IV dudit article. Les retenues sont
+remises au service des impôts accompagnées d'une déclaration conforme au
+modèle fixé par l'administration, au plus tard le 15 du mois suivant le
+trimestre civil au cours duquel a eu lieu le paiement.. Les dispositions des
+articles 1771 et 1926 sont applicables à ces retenues.
+
+La retenue à la source n'est ni opérée, ni versée au Trésor lorsque son
+montant n'excède pas 8 € par mois :
+
+a. Pour un même salarié, pensionné ou crédirentier dans le cas de la retenue à
+la source prévue à l'article 182 A ou pour un même bénéficiaire dans le cas de
+la retenue à la source prévue à l'article 182 A ter ;
+
+b. Pour un même bénéficiaire des versements donnant lieu au prélèvement de la
+retenue à la source prévue à l'article 182 A bis.
+
+```catala
+champ d'application Versement:
+  # « n'excède pas 8 € par mois : a. Pour un même salarié [...] dans le cas
+  # de la retenue à la source prévue à l'article 182 A ou pour un même
+  # bénéficiaire dans le cas de la retenue à la source prévue à l'article
+  # 182 A ter ; b. [...] article 182 A bis » : la retenue de l'article 182 B
+  # est opérée quel que soit son montant.
+  définition seuil sous condition texte sous forme Cgi1671a_2016_01_01
+  conséquence égal à 8 €
+
+  exception seuil_de_8_euros
+  définition opérée sous condition
+    texte sous forme Cgi1671a_2016_01_01 et retenue_de_l_article_182_b
+  conséquence égal à vrai
+```
+
+### Version du 2020-12-31 au 2022-01-01 | LEGIARTI000042907704
+
+Les retenues prévues aux articles 182 A, 182 A bis et 182 B sont opérées par
+le débiteur des sommes versées et celle prévue à l'article 182 A ter est
+opérée par la personne mentionnée au IV dudit article. Les retenues sont
+remises au service des impôts accompagnées d'une déclaration conforme au
+modèle fixé par l'administration, au plus tard le 15 du mois suivant le
+trimestre civil au cours duquel a eu lieu le paiement.. Les dispositions des
+articles 1771 et 1926 sont applicables à ces retenues.
+
+La retenue à la source n'est ni opérée, ni versée au Trésor lorsque son
+montant n'excède pas 8 € par mois pour un même salarié, pensionné,
+crédirentier ou bénéficiaire des versements donnant lieu à l'une de ces
+retenues.
+
+```catala
+champ d'application Versement:
+  # « lorsque son montant n'excède pas 8 € par mois pour un même [...]
+  # bénéficiaire des versements donnant lieu à l'une de ces retenues ».
+  définition seuil sous condition texte sous forme Cgi1671a_2020_12_31
+  conséquence égal à 8 €
 ```
 
 ### Version du 2022-01-01 au 2026-02-21 | LEGIARTI000044981619
@@ -155,7 +233,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2021-12-31| }).texte
+      { -- date_appréciation: |2017-12-31| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -173,21 +251,21 @@ déclaration champ d'application TestVersement:
 
 champ d'application TestVersement:
   définition avant égal à résultat de Versement avec {
-    -- date_appréciation: |2021-12-31| -- retenues_du_mois: 100 € }
+    -- date_appréciation: |2017-12-31| -- retenues_du_mois: 100 € -- retenue_de_l_article_182_b: faux }
   définition premier égal à résultat de Versement avec {
-    -- date_appréciation: |2022-01-01| -- retenues_du_mois: 100 € }
+    -- date_appréciation: |2022-01-01| -- retenues_du_mois: 100 € -- retenue_de_l_article_182_b: faux }
   définition mars égal à résultat de Versement avec {
-    -- date_appréciation: |2026-03-31| -- retenues_du_mois: 100 € }
+    -- date_appréciation: |2026-03-31| -- retenues_du_mois: 100 € -- retenue_de_l_article_182_b: faux }
   définition veille égal à résultat de Versement avec {
-    -- date_appréciation: |2026-02-20| -- retenues_du_mois: 100 € }
+    -- date_appréciation: |2026-02-20| -- retenues_du_mois: 100 € -- retenue_de_l_article_182_b: faux }
   définition le_21_fevrier égal à résultat de Versement avec {
-    -- date_appréciation: |2026-02-21| -- retenues_du_mois: 100 € }
+    -- date_appréciation: |2026-02-21| -- retenues_du_mois: 100 € -- retenue_de_l_article_182_b: faux }
   définition avril égal à résultat de Versement avec {
-    -- date_appréciation: |2026-04-01| -- retenues_du_mois: 8 € }
+    -- date_appréciation: |2026-04-01| -- retenues_du_mois: 8 € -- retenue_de_l_article_182_b: faux }
   définition septembre égal à résultat de Versement avec {
-    -- date_appréciation: |2026-09-30| -- retenues_du_mois: 8,01 € }
+    -- date_appréciation: |2026-09-30| -- retenues_du_mois: 8,01 € -- retenue_de_l_article_182_b: faux }
   définition decembre égal à résultat de Versement avec {
-    -- date_appréciation: |2026-12-31| -- retenues_du_mois: 30 000 000 € }
+    -- date_appréciation: |2026-12-31| -- retenues_du_mois: 30 000 000 € -- retenue_de_l_article_182_b: faux }
   assertion non avant.applicable et non avant.opérée
   assertion premier.applicable et premier.date_limite = |2022-04-15|
   assertion premier.opérée et non premier.par_virement
@@ -199,4 +277,38 @@ champ d'application TestVersement:
   assertion septembre.date_limite = |2026-10-15| et septembre.opérée
   # Montant au-delà de 2^31 centimes ; trimestre suivant sur l'année d'après.
   assertion decembre.date_limite = |2027-01-15| et decembre.opérée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnciennesRedactions:
+  résultat premier_2018 contenu Versement
+  résultat seuil_182_a contenu Versement
+  résultat seuil_182_b contenu Versement
+  résultat seuil_182_b_2021 contenu Versement
+  résultat veille_2022 contenu Versement
+
+champ d'application TestAnciennesRedactions:
+  définition premier_2018 égal à résultat de Versement avec {
+    -- date_appréciation: |2018-01-01| -- retenues_du_mois: 100 €
+    -- retenue_de_l_article_182_b: faux }
+  définition seuil_182_a égal à résultat de Versement avec {
+    -- date_appréciation: |2020-12-30| -- retenues_du_mois: 8 €
+    -- retenue_de_l_article_182_b: faux }
+  définition seuil_182_b égal à résultat de Versement avec {
+    -- date_appréciation: |2020-12-30| -- retenues_du_mois: 8 €
+    -- retenue_de_l_article_182_b: vrai }
+  définition seuil_182_b_2021 égal à résultat de Versement avec {
+    -- date_appréciation: |2020-12-31| -- retenues_du_mois: 8 €
+    -- retenue_de_l_article_182_b: vrai }
+  définition veille_2022 égal à résultat de Versement avec {
+    -- date_appréciation: |2021-12-31| -- retenues_du_mois: 8,01 €
+    -- retenue_de_l_article_182_b: faux }
+  assertion premier_2018.applicable et premier_2018.date_limite = |2018-04-15|
+  assertion premier_2018.opérée et non premier_2018.par_virement
+  assertion non seuil_182_a.opérée et seuil_182_a.date_limite = |2021-01-15|
+  # Jusqu'au 30 décembre 2020, pas de seuil pour la retenue de l'article 182 B.
+  assertion seuil_182_b.opérée
+  assertion non seuil_182_b_2021.opérée
+  assertion veille_2022.opérée et veille_2022.date_limite = |2022-01-15|
 ```
