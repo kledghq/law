@@ -2,8 +2,20 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, type Dated, type LawSource } from './common.js'
-import * as Pss from '../generated/Openfisca_ps_pss.js'
 import * as D242_19 from '../generated/Securite_sociale_d242_19.js'
+import * as A2002 from '../generated/Decret_2001_1069_1.js'
+import * as A2003 from '../generated/Decret_2002_1374_2.js'
+import * as A2004 from '../generated/Decret_2003_1159_1.js'
+import * as A2005 from '../generated/Decret_2004_1292_1.js'
+import * as A2006 from '../generated/Arrete_2005_12_02_636240_1.js'
+import * as A2007 from '../generated/Arrete_2006_11_15_616003_1.js'
+import * as A2008 from '../generated/Arrete_2007_10_30_651144_1.js'
+import * as A2009 from '../generated/Decret_2008_1394_1.js'
+import * as A2010 from '../generated/Arrete_2009_11_18_334833_1.js'
+import * as A2011 from '../generated/Arrete_2010_11_26_140577_1.js'
+import * as A2012 from '../generated/Arrete_2011_12_30_060928_1.js'
+import * as A2012Bis from '../generated/Arrete_2011_12_30_060928_2.js'
+import * as A2013 from '../generated/Arrete_2012_12_12_805244_1.js'
 import * as A2014 from '../generated/Arrete_2013_11_07_214098_1.js'
 import * as A2015 from '../generated/Arrete_2014_11_26_862934_1.js'
 import * as A2016 from '../generated/Arrete_2015_12_17_680291_1.js'
@@ -20,16 +32,43 @@ import * as A2026 from '../generated/Arrete_2025_12_22_143451_1.js'
 import * as A2027 from '../generated/Arrete_2026_11_18_159295_1.js'
 
 interface PassRule {
-  (input: { dateAppreciationIn: R.CDate }): { enVigueur: boolean; dateEffet: R.CDate; valeurMensuelle: R.Money; valeurJournaliere: R.Money }
+  (input: { dateAppreciationIn: R.CDate }): { enVigueur: boolean; valeurMensuelle: R.Money; valeurJournaliere: R.Money; valeurHoraire?: R.Money; valeurAnnuelle?: R.Money }
 }
 
+interface MoreRule {
+  (input: { dateAppreciationIn: R.CDate }): { valeurHoraire?: R.Money; valeurAnnuelle?: R.Money }
+}
+
+const jorf = (label: string, id: string): LawSource => ({ label, url: `https://www.legifrance.gouv.fr/jorf/id/${id}` })
+
 /**
- * Arrêtés setting the monthly and daily values of the PASS of a year (CSS
- * art. L241-3 and D242-17), each in Catala under its article 1, oldest first.
- * The arrêtés of 2015, 2016 and 2027 are consolidated in LEGI (LEGIARTI); the
- * others are only in the Journal officiel (JORFTEXT).
+ * Décrets (2002 to 2005, 2009) and arrêtés setting the values of the PASS of
+ * a year (CSS art. L241-3 and D242-17), each in Catala under the article
+ * that sets them, oldest first. Until 2011 the text sets every value
+ * (quarterly, monthly, by fortnight, weekly, daily, hourly for less than five
+ * hours of work, and from 2008 yearly); for 2012 article 2 sets the hourly and
+ * yearly values; from 2013 only the monthly and daily values, the others
+ * following from CSS art. D242-19. Texts consolidated in LEGI are cited by
+ * LEGIARTI id, the others by their JORFTEXT.
  */
-const PASS_ORDERS: readonly { year: number; rule: PassRule; source: LawSource }[] = [
+const PASS_ORDERS: readonly { year: number; rule: PassRule; source: LawSource; more?: { rule: MoreRule; source: LawSource } }[] = [
+  { year: 2002, rule: A2002.plafondSecuriteSociale, source: art('Décret n° 2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, art. 1', 'LEGIARTI000006780234') },
+  { year: 2003, rule: A2003.plafondSecuriteSociale, source: art('Décret n° 2002-1374 du 20 novembre 2002 portant fixation du plafond de la sécurité sociale pour 2003, art. 2', 'LEGIARTI000006215199') },
+  { year: 2004, rule: A2004.plafondSecuriteSociale, source: art('Décret n° 2003-1159 du 3 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004, art. 1', 'LEGIARTI000006225940') },
+  { year: 2005, rule: A2005.plafondSecuriteSociale, source: art('Décret n° 2004-1292 du 26 novembre 2004 portant fixation du plafond de la sécurité sociale pour 2005, art. 1', 'LEGIARTI000006236260') },
+  { year: 2006, rule: A2006.plafondSecuriteSociale, source: jorf('Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, art. 1', 'JORFTEXT000000636240') },
+  { year: 2007, rule: A2007.plafondSecuriteSociale, source: jorf('Arrêté du 15 novembre 2006 portant fixation du plafond de la sécurité sociale pour 2007, art. 1', 'JORFTEXT000000616003') },
+  { year: 2008, rule: A2008.plafondSecuriteSociale, source: art('Arrêté du 30 octobre 2007 portant fixation du plafond de la sécurité sociale pour 2008, art. 1', 'LEGIARTI000006269521') },
+  { year: 2009, rule: A2009.plafondSecuriteSociale, source: art('Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009, art. 1', 'LEGIARTI000019987948') },
+  { year: 2010, rule: A2010.plafondSecuriteSociale, source: art('Arrêté du 18 novembre 2009 portant fixation du plafond de la sécurité sociale pour 2010, art. 1', 'LEGIARTI000021336227') },
+  { year: 2011, rule: A2011.plafondSecuriteSociale, source: art('Arrêté du 26 novembre 2010 portant fixation du plafond de la sécurité sociale pour 2011, art. 1', 'LEGIARTI000023141526') },
+  {
+    year: 2012,
+    rule: A2012.plafondSecuriteSociale,
+    source: art('Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, art. 1', 'LEGIARTI000025097569'),
+    more: { rule: A2012Bis.plafondSecuriteSociale, source: art('Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012, art. 2', 'LEGIARTI000025097571') },
+  },
+  { year: 2013, rule: A2013.plafondSecuriteSociale, source: jorf("Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013, art. 1", 'JORFTEXT000026805244') },
   { year: 2014, rule: A2014.plafondSecuriteSociale, source: { label: 'Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014, art. 1', url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000028214098' } },
   { year: 2015, rule: A2015.plafondSecuriteSociale, source: art('Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015, art. 1', 'LEGIARTI000029878049') },
   { year: 2016, rule: A2016.plafondSecuriteSociale, source: art('Arrêté du 17 décembre 2015 portant fixation du plafond de la sécurité sociale pour 2016, art. 1', 'LEGIARTI000031729850') },
@@ -46,12 +85,12 @@ const PASS_ORDERS: readonly { year: number; rule: PassRule; source: LawSource }[
   { year: 2027, rule: A2027.plafondSecuriteSociale, source: art("Arrêté du 18 novembre 2026 portant fixation du plafond de la sécurité sociale pour l'année 2027, art. 1", 'LEGIARTI000055163642') },
 ]
 
-const D242_19_SOURCE = art('CSS, art. D242-19', 'LEGIARTI000033516173')
-const OPENFISCA_PSS: LawSource = { label: 'OpenFisca, prelevements_sociaux.pss', url: 'https://legislation.fr.openfisca.org/prelevements_sociaux.pss.plafond_securite_sociale_annuel' }
+const D242_19_SOURCES: Record<Exclude<D242_19.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Securitesocialed24219_2012_01_01: art('CSS, art. D242-19', 'LEGIARTI000025103320'),
+  Securitesocialed24219_2017_01_01: art('CSS, art. D242-19', 'LEGIARTI000033516173'),
+}
 
-const noValue = (e: unknown) => e instanceof R.CatalaError && e.kind === 'NoValue'
-
-/** The arrêté whose values apply on `asOf` (the latest one in effect), or null. */
+/** The text whose values apply on `asOf` (the latest one in effect), or null. */
 function passOrder(asOf: R.CDate) {
   for (let i = PASS_ORDERS.length - 1; i >= 0; i--) {
     const o = PASS_ORDERS[i]
@@ -62,39 +101,34 @@ function passOrder(asOf: R.CDate) {
 }
 
 /**
- * Monthly PASS on `asOf`, cents: the arrêté of the year from 2014, OpenFisca
- * before (from 2002). Null when no value is held.
+ * Monthly PASS on `asOf`, cents: the décret or arrêté of the year, from 2002.
+ * Null when no value is held.
  */
 export function monthlyCeilingOn(asOf: R.CDate): bigint | null {
   const o = passOrder(asOf)
-  if (o) return o.r.valeurMensuelle
-  try {
-    return Pss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: asOf }).valeur
-  } catch (e) {
-    if (noValue(e)) return null
-    throw e
-  }
+  return o ? o.r.valeurMensuelle : null
 }
 
 /**
  * Plafond de la sécurité sociale in force on `asOf`, in cents.
  *
- * From 2014, the monthly and daily values of the yearly arrêté (each in
- * Catala); the yearly and hourly values from the monthly one by CSS art.
- * D242-19 (x 12, and x 12 / 1 607 hours rounded to the euro) from 2017; for
- * 2014 to 2016, before the version of D242-19 held, the yearly value is twelve
- * monthly values and the hourly one is OpenFisca's. Before 2014 (from 2002),
- * OpenFisca's values. The arrêtés from 2018 apply to the periods of activity
- * "courant à compter du 1er janvier" of their year and set no end: a year
- * after the last arrêté held carries its values, marked `provisional`. The
- * arrêtés of 2014 to 2017 apply to the pay paid from 1 January to 31
- * December of their year (`asOf` is then the day of payment).
+ * The monthly and daily values of the décret or arrêté of the year (each in
+ * Catala), from 2002. The yearly and hourly values: those the text sets
+ * (hourly until 2012, for pay by the hour for less than five hours of work;
+ * yearly from 2008 to 2012); otherwise from the monthly value by CSS art.
+ * D242-19 (x 12, and x 12 / 1 607 hours rounded to the euro), in force from
+ * 2012; from 2002 to 2007, where no text sets a yearly value, twelve monthly
+ * values. The texts apply to the pay paid from 1 January to 31 December of
+ * their year until 2017 (`asOf` is then the day of payment); the arrêtés from
+ * 2018 apply to the periods of activity "courant à compter du 1er janvier" of
+ * their year and set no end: a year after the last arrêté held carries its
+ * values, marked `provisional`.
  */
 export function socialSecurityCeiling(input: { asOf: string }): Dated<{
   yearlyCents: number
   monthlyCents: number
   hourlyCents: number
-  /** Daily value set by the arrêté (null before 2014, from OpenFisca). */
+  /** Daily value set by the décret or arrêté. */
   dailyCents: number | null
   /** True for a year after the last arrêté held: the value is the last one known, not the year's own (set each December by arrêté). */
   provisional: boolean
@@ -102,31 +136,26 @@ export function socialSecurityCeiling(input: { asOf: string }): Dated<{
   const asOf = day(input.asOf)
   const year = Number(input.asOf.slice(0, 4))
   const o = passOrder(asOf)
-  if (o) {
-    const monthly = o.r.valeurMensuelle
-    const sources: LawSource[] = [o.source]
-    let yearly = monthly * 12n
-    let hourly: bigint
+  if (!o) return { applicable: false, asOf: input.asOf }
+  const monthly = o.r.valeurMensuelle
+  const sources: LawSource[] = [o.source]
+  const more = o.more ? o.more.rule({ dateAppreciationIn: asOf }) : null
+  if (o.more) sources.push(o.more.source)
+  let yearly = more?.valeurAnnuelle ?? o.r.valeurAnnuelle
+  let hourly = more?.valeurHoraire ?? o.r.valeurHoraire
+  if (yearly === undefined || hourly === undefined) {
     const v = D242_19.valeursPlafond({ dateAppreciationIn: asOf, valeurMensuelleIn: monthly, heuresAnnuellesIn: 1607n })
     if (v.applicable) {
-      yearly = v.valeurAnnuelle
-      hourly = v.valeurHoraire
-      sources.push(D242_19_SOURCE)
-    } else {
-      hourly = Pss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: asOf }).valeur
-      sources.push(OPENFISCA_PSS)
+      yearly ??= v.valeurAnnuelle
+      hourly ??= v.valeurHoraire
+      const { texte } = D242_19.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag !== 'AucunTexte') sources.push(D242_19_SOURCES[texte.tag])
     }
-    const provisional = year > o.year
-    const version = provisional ? `PASS ${o.year}, celui de ${year} n'étant pas publié` : `PASS ${year}`
-    return { applicable: true, asOf: input.asOf, version, sources, yearlyCents: cents(yearly), monthlyCents: cents(monthly), hourlyCents: cents(hourly), dailyCents: cents(o.r.valeurJournaliere), provisional }
   }
-  try {
-    const yearly = Pss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: asOf }).valeur
-    const monthly = Pss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: asOf }).valeur
-    const hourly = Pss.plafondSecuriteSocialeHoraire({ dateAppreciationIn: asOf }).valeur
-    return { applicable: true, asOf: input.asOf, version: `PASS ${year}`, sources: [OPENFISCA_PSS], yearlyCents: cents(yearly), monthlyCents: cents(monthly), hourlyCents: cents(hourly), dailyCents: null, provisional: false }
-  } catch (e) {
-    if (noValue(e)) return { applicable: false, asOf: input.asOf }
-    throw e
-  }
+  // 2002 to 2007: no text sets a yearly value; twelve monthly values.
+  yearly ??= monthly * 12n
+  if (hourly === undefined) return { applicable: false, asOf: input.asOf }
+  const provisional = year > o.year
+  const version = provisional ? `PASS ${o.year}, celui de ${year} n'étant pas publié` : `PASS ${year}`
+  return { applicable: true, asOf: input.asOf, version, sources, yearlyCents: cents(yearly), monthlyCents: cents(monthly), hourlyCents: cents(hourly), dailyCents: cents(o.r.valeurJournaliere), provisional }
 }

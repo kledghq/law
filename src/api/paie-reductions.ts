@@ -363,8 +363,8 @@ export function generalReductionAllocation(input: { asOf: string; reductionCents
  * generalReductionAllocation with the rates of the day, so the caller does
  * not pass them. The supplementary pension part of the maximum is the
  * employer rate of the AGIRC-ARRCO pension and CEG on tranche 1
- * (complementaryPensionRates, from OpenFisca: the agreement is not held), the
- * URSSAF part the rest of the maximum of the coefficient
+ * (complementaryPensionRates, from the AGIRC-ARRCO agreement of 17 November
+ * 2017 in accords/), the URSSAF part the rest of the maximum of the coefficient
  * (generalReductionMaximum, with the same `fnal` and `effectiveRatesSum`).
  */
 export function generalReductionSplit(input: { asOf: string; reductionCents: number; fnal: FnalRate; effectiveRatesSum?: number }): Dated<{ maximum: number; supplementaryPensionRate: number; urssafRatesSum: number; urssafCents: number; supplementaryPensionCents: number }> {

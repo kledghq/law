@@ -23,7 +23,27 @@ describe('socialSecurityCeiling', () => {
       expect(r.sources[0].label).toContain(`pour ${Number(year) === 2027 ? "l'année " : ''}${year}`)
     }
     expect(applied(socialSecurityCeiling({ asOf: '2014-01-01' }))).toMatchObject({ monthlyCents: 312_900, dailyCents: 17_200 })
-    expect(applied(socialSecurityCeiling({ asOf: '2013-12-31' }))).toMatchObject({ monthlyCents: 308_600, dailyCents: null })
+    expect(applied(socialSecurityCeiling({ asOf: '2013-12-31' }))).toMatchObject({ monthlyCents: 308_600, dailyCents: 17_000 })
+  })
+  it('covers 2002 to 2013 by the décret or arrêté of each year', () => {
+    // monthly, daily, hourly, yearly (euros); yearly set by the text from 2008 to 2012, twelve months before.
+    const values: Record<number, [number, number, number, number]> = {
+      2002: [2_352, 109, 14, 28_224], 2003: [2_432, 112, 14, 29_184], 2004: [2_476, 114, 15, 29_712], 2005: [2_516, 116, 15, 30_192],
+      2006: [2_589, 143, 19, 31_068], 2007: [2_682, 148, 20, 32_184], 2008: [2_773, 153, 21, 33_276], 2009: [2_859, 157, 21, 34_308],
+      2010: [2_885, 159, 22, 34_620], 2011: [2_946, 162, 22, 35_352], 2012: [3_031, 167, 23, 36_372], 2013: [3_086, 170, 23, 37_032],
+    }
+    for (const [year, [monthly, daily, hourly, yearly]] of Object.entries(values)) {
+      for (const asOf of [`${year}-01-01`, `${year}-12-31`]) {
+        const r = applied(socialSecurityCeiling({ asOf }))
+        expect(r).toMatchObject({ monthlyCents: monthly * 100, dailyCents: daily * 100, hourlyCents: hourly * 100, yearlyCents: yearly * 100, provisional: false })
+        expect(r.sources[0].label).toContain(year)
+        expect(r.sources.some((x) => /openfisca/i.test(x.url + x.label))).toBe(false)
+      }
+    }
+    // 2013: hourly and yearly values from D242-19 (version of 2012).
+    expect(applied(socialSecurityCeiling({ asOf: '2013-06-30' })).sources[1].url).toContain('LEGIARTI000025103320')
+    expect(applied(socialSecurityCeiling({ asOf: '2016-06-30' }))).toMatchObject({ hourlyCents: 2_400 })
+    expect(socialSecurityCeiling({ asOf: '2001-12-31' }).applicable).toBe(false)
   })
   it('names the arrêté of the year', () => {
     expect(applied(socialSecurityCeiling({ asOf: '2026-01-01' })).sources[0].label).toContain('22 décembre 2025')
