@@ -548,8 +548,12 @@ export function salaryCashLimit(input: { asOf: string }): Dated<{ limitCents: nu
 /**
  * Monthly payment of the salary (L3242-1): at least once a month for the
  * employees it covers (not homeworkers, seasonal, intermittent and temporary
- * workers: `excluded`), at most one month after the previous payment; an
- * advance of half the monthly pay for the fortnight when the employee asks.
+ * workers: `excluded`), at most one month after the previous payment (the
+ * same day of the next month, cut to the end of a shorter month; after a
+ * payment on the last day of a month, the last day of the next month: paying
+ * on the last day of each month is monthly); an advance of half the monthly
+ * pay, for the fortnight, when the employee asks (the text sets no day for
+ * the request nor for the advance).
  */
 export function monthlySalaryPayment(input: { asOf: string; excluded?: boolean; monthlyPayCents: number; advanceRequested?: boolean; previousPaymentOn: string; paymentOn: string }): Dated<{ applies: boolean; latestPaymentOn: string; advanceCents: number; compliant: boolean }> {
   return dated(input.asOf, L3242_1.texteApplicable, one(`${CT}L3242-1`, 'LEGIARTI000006902858'), (asOf) => {
