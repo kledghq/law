@@ -1,0 +1,167 @@
+> Module Cibs_l433_57
+
+## Code des impositions sur les biens et services, article L433-57
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 4 : Taxe sur les déchets mis en décharge ; Sous-section 3 : Montant ; Paragraphe 1 : Dispositions générales_
+
+**Taxe sur le stockage de déchets : tarif.** Le champ TarifStockage
+donne le tarif, en euros par tonne, selon la dangerosité des déchets et
+l'année civile : non dangereux 69, 73, 77, 81 et 85 euros de 2026 à 2030 ;
+dangereux 30,36 euros en 2026, puis « indexation ». Rédaction tenue à compter
+du 1er mars 2026 ; avant, AucunTexte.
+
+Lectures retenues. L'année est celle du fait générateur. Quand le tableau
+porte « indexation » (dangereux à compter de 2027) ou qu'il s'arrête (après
+2030), le tarif applicable est indexé sur l'inflation (article L. 433-56) et
+n'est pas dans le texte : tarif_donné est faux et quotité est la dernière
+valeur chiffrée (30,36 ou 85 euros par tonne), base de l'indexation.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl43357_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifStockage:
+  entrée date_appréciation contenu date
+  entrée dangereux contenu booléen
+  interne texte contenu Texte
+  interne année contenu entier
+  résultat prévu contenu booléen
+  # Le chiffre est le tarif de l'année (faux quand le tarif est indexé).
+  résultat tarif_donné contenu booléen
+  # En euros par tonne (0 avant la rédaction).
+  résultat quotité contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl43357_2026_03_01
+```
+
+```catala
+champ d'application TarifStockage:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+  définition prévu égal à non (texte sous forme AucunTexte)
+
+  définition quotité égal à
+    si non prévu alors 0,0
+    sinon si dangereux alors 30,36
+    sinon si année <= 2026 alors 69,0
+    sinon si année = 2027 alors 73,0
+    sinon si année = 2028 alors 77,0
+    sinon si année = 2029 alors 81,0
+    sinon 85,0
+
+  définition tarif_donné égal à
+    prévu et (si dangereux alors année <= 2026 sinon année <= 2030)
+```
+
+### Version à compter du 2026-03-01 | LEGIARTI000053562773
+
+Le tarif, exprimé en euro par tonne et déterminé en fonction de la dangerosité
+des déchets, de l'année civile considérée et, le cas échéant, à compter de
+2027, de l'application de l'indexation mentionnée au dernier alinéa de
+l'article L. 433-56, est le suivant :
+
+(En euros par tonne)
+
+Dangerosité des déchets
+
+Tarif en 2026
+
+Tarif en 2027
+
+Tarif en 2028
+
+Tarif en 2029
+
+Tarif en 2030
+
+Non dangereux
+
+69
+
+73
+
+77
+
+81
+
+85
+
+Dangereux
+
+30,36
+
+indexation
+
+indexation
+
+indexation
+
+indexation
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifs:
+  résultat avant contenu TarifStockage
+  résultat nd_2026 contenu TarifStockage
+  résultat nd_2028 contenu TarifStockage
+  résultat nd_2030 contenu TarifStockage
+  résultat nd_2031 contenu TarifStockage
+  résultat d_2026 contenu TarifStockage
+  résultat d_2027 contenu TarifStockage
+
+champ d'application TestTarifs:
+  définition avant égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2026-02-28| -- dangereux: faux }
+  assertion non avant.prévu et avant.quotité = 0,0
+  définition nd_2026 égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2026-03-01| -- dangereux: faux }
+  assertion nd_2026.tarif_donné et nd_2026.quotité = 69,0
+  définition nd_2028 égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2028-07-01| -- dangereux: faux }
+  assertion nd_2028.quotité = 77,0
+  définition nd_2030 égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2030-12-31| -- dangereux: faux }
+  assertion nd_2030.tarif_donné et nd_2030.quotité = 85,0
+  définition nd_2031 égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2031-01-01| -- dangereux: faux }
+  assertion non nd_2031.tarif_donné et nd_2031.quotité = 85,0
+  définition d_2026 égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2026-03-01| -- dangereux: vrai }
+  assertion d_2026.tarif_donné et d_2026.quotité = 30,36
+  définition d_2027 égal à résultat de TarifStockage avec
+    { -- date_appréciation: |2027-01-01| -- dangereux: vrai }
+  assertion non d_2027.tarif_donné et d_2027.quotité = 30,36
+```
