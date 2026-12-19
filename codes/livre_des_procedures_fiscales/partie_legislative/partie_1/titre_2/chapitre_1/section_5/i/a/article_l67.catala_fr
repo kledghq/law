@@ -1,0 +1,168 @@
+> Module Lpf_l67
+
+## Livre des procédures fiscales, article L67
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section V : Procédures d'imposition d'office ; I : Taxation d'office ; A : En cas de défaut ou de retard dans le dépôt des déclarations_
+
+**Mise en demeure avant taxation d'office (impôt sur le revenu, droits
+d'enregistrement).** Le champ MiseEnDemeure dit si la taxation d'office des
+1° et 4° de l'article L. 66 est ouverte : seulement si le contribuable n'a
+pas régularisé dans les trente jours de la notification d'une mise en
+demeure, quatre-vingt-dix jours pour la déclaration de l'article 641 du code
+général des impôts (succession) ; sans mise en demeure dans les cas du
+second alinéa (lieu de séjour changeant, domicile transféré à l'étranger,
+contrôle empêché), que l'appelant donne. Lectures retenues : le délai court
+du jour où la mise en demeure est reçue et finit le trentième (ou
+quatre-vingt-dixième) jour suivant ; tant qu'il court, la taxation d'office
+n'est pas ouverte. Rédaction en vigueur depuis le 1er janvier 2006 ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl67_2006_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application MiseEnDemeure:
+  # Le jour où la règle est lue (aujourd'hui).
+  entrée date_appréciation contenu date
+  # Déclaration de l'article 641 du code général des impôts.
+  entrée déclaration_de_succession contenu booléen
+  # Second alinéa : il n'y a pas lieu à mise en demeure.
+  entrée dispense contenu booléen
+  entrée mise_en_demeure_notifiée contenu booléen
+  entrée date_notification contenu date
+  entrée régularisée contenu booléen
+  entrée date_régularisation contenu date
+  interne texte contenu Texte
+  résultat mise_en_demeure_requise contenu booléen
+  résultat délai_jours contenu entier
+  résultat date_limite contenu date
+  résultat taxation_d_office_ouverte contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Lpfl67_2006_01_01
+```
+
+### Version à compter du 2006-01-01 | LEGIARTI000006315724
+
+La procédure de taxation d'office prévue aux 1° et 4° de l'article L. 66 n'est
+applicable que si le contribuable n'a pas régularisé sa situation dans les
+trente jours de la notification d'une mise en demeure. Toutefois, le délai de
+régularisation est fixé à quatre-vingt-dix jours pour la présentation à
+l'enregistrement de la déclaration mentionnée à l'article 641 du code général
+des impôts.
+
+Il n'y a pas lieu de procéder à cette mise en demeure si le contribuable
+change fréquemment de lieu de séjour ou séjourne dans des locaux d'emprunt ou
+des locaux meublés, ou a transféré son domicile fiscal à l'étranger sans
+déposer sa déclaration de revenus, ou si un contrôle fiscal n'a pu avoir lieu
+du fait du contribuable ou de tiers.
+
+### Règles
+
+```catala
+champ d'application MiseEnDemeure:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Il n'y a pas lieu de procéder à cette mise en demeure si [...] »
+  définition mise_en_demeure_requise égal à
+    non (texte sous forme AucunTexte) et non dispense
+
+  # « dans les trente jours de la notification d'une mise en demeure.
+  # Toutefois, le délai de régularisation est fixé à quatre-vingt-dix jours
+  # pour la présentation à l'enregistrement de la déclaration mentionnée à
+  # l'article 641 »
+  définition délai_jours égal à
+    si déclaration_de_succession alors 90 sinon 30
+
+  définition date_limite égal à date_notification + (délai_jours * 1 jour)
+
+  définition taxation_d_office_ouverte égal à
+    non (texte sous forme AucunTexte)
+    et (non mise_en_demeure_requise
+        ou (mise_en_demeure_notifiée
+            et (si régularisée alors date_régularisation > date_limite
+                sinon date_appréciation > date_limite)))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMiseEnDemeure:
+  résultat en_cours contenu MiseEnDemeure
+  résultat ouverte contenu MiseEnDemeure
+  résultat régularisée contenu MiseEnDemeure
+  résultat succession contenu MiseEnDemeure
+  résultat dispense contenu MiseEnDemeure
+  résultat sans contenu MiseEnDemeure
+
+champ d'application TestMiseEnDemeure:
+  définition en_cours égal à résultat de MiseEnDemeure avec {
+    -- date_appréciation: |2026-07-31| -- déclaration_de_succession: faux
+    -- dispense: faux -- mise_en_demeure_notifiée: vrai
+    -- date_notification: |2026-07-01| -- régularisée: faux
+    -- date_régularisation: |2026-07-31| }
+  assertion en_cours.date_limite = |2026-07-31|
+  assertion non en_cours.taxation_d_office_ouverte
+  définition ouverte égal à résultat de MiseEnDemeure avec {
+    -- date_appréciation: |2026-08-01| -- déclaration_de_succession: faux
+    -- dispense: faux -- mise_en_demeure_notifiée: vrai
+    -- date_notification: |2026-07-01| -- régularisée: faux
+    -- date_régularisation: |2026-08-01| }
+  assertion ouverte.taxation_d_office_ouverte
+  définition régularisée égal à résultat de MiseEnDemeure avec {
+    -- date_appréciation: |2026-09-01| -- déclaration_de_succession: faux
+    -- dispense: faux -- mise_en_demeure_notifiée: vrai
+    -- date_notification: |2026-07-01| -- régularisée: vrai
+    -- date_régularisation: |2026-07-31| }
+  assertion non régularisée.taxation_d_office_ouverte
+  définition succession égal à résultat de MiseEnDemeure avec {
+    -- date_appréciation: |2026-09-01| -- déclaration_de_succession: vrai
+    -- dispense: faux -- mise_en_demeure_notifiée: vrai
+    -- date_notification: |2026-07-01| -- régularisée: faux
+    -- date_régularisation: |2026-09-01| }
+  assertion succession.date_limite = |2026-09-29|
+  assertion non succession.taxation_d_office_ouverte
+  définition dispense égal à résultat de MiseEnDemeure avec {
+    -- date_appréciation: |2026-07-02| -- déclaration_de_succession: faux
+    -- dispense: vrai -- mise_en_demeure_notifiée: faux
+    -- date_notification: |2026-07-01| -- régularisée: faux
+    -- date_régularisation: |2026-07-02| }
+  assertion dispense.taxation_d_office_ouverte
+  définition sans égal à résultat de MiseEnDemeure avec {
+    -- date_appréciation: |2026-07-02| -- déclaration_de_succession: faux
+    -- dispense: faux -- mise_en_demeure_notifiée: faux
+    -- date_notification: |2026-07-01| -- régularisée: faux
+    -- date_régularisation: |2026-07-02| }
+  assertion non sans.taxation_d_office_ouverte
+```
