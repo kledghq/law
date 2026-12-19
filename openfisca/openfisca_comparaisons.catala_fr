@@ -656,3 +656,317 @@ champ d'application TestRéductionGénérale2019:
   assertion c.premier = 0,2809 et c.premier_openfisca = 0,3214
   assertion c.second = 0,2849 et c.second_openfisca = 0,3254
 ```
+
+> Usage de Decret_2001_1069_1
+> Usage de Decret_2002_1374_2
+> Usage de Decret_2003_1159_1
+> Usage de Decret_2004_1292_1
+> Usage de Arrete_2005_12_02_636240_1
+> Usage de Arrete_2006_11_15_616003_1
+> Usage de Arrete_2007_10_30_651144_1
+> Usage de Decret_2008_1394_1
+> Usage de Arrete_2009_11_18_334833_1
+> Usage de Arrete_2010_11_26_140577_1
+> Usage de Arrete_2011_12_30_060928_1
+> Usage de Arrete_2011_12_30_060928_2
+> Usage de Arrete_2012_12_12_805244_1
+
+### Plafond de la sécurité sociale de 2002 à 2013 : décrets et arrêtés annuels
+
+Les valeurs mensuelles des décrets et arrêtés de 2002 à 2013, les valeurs
+annuelles (de 2008 à 2012) et horaires (de 2009 à 2012) qu'ils fixent, et la
+valeur horaire de 2013 donnée par l'article D. 242-19 (rédaction de 2012),
+sont celles d'OpenFisca au 30 juin de chaque année. OpenFisca n'a pas de
+valeur horaire avant 2009, ni de valeur journalière.
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondAvant2014:
+  résultat p2002 contenu Decret_2001_1069_1.PlafondSécuritéSociale
+  résultat p2003 contenu Decret_2002_1374_2.PlafondSécuritéSociale
+  résultat p2004 contenu Decret_2003_1159_1.PlafondSécuritéSociale
+  résultat p2005 contenu Decret_2004_1292_1.PlafondSécuritéSociale
+  résultat p2006 contenu Arrete_2005_12_02_636240_1.PlafondSécuritéSociale
+  résultat p2007 contenu Arrete_2006_11_15_616003_1.PlafondSécuritéSociale
+  résultat p2008 contenu Arrete_2007_10_30_651144_1.PlafondSécuritéSociale
+  résultat p2009 contenu Decret_2008_1394_1.PlafondSécuritéSociale
+  résultat p2010 contenu Arrete_2009_11_18_334833_1.PlafondSécuritéSociale
+  résultat p2011 contenu Arrete_2010_11_26_140577_1.PlafondSécuritéSociale
+  résultat p2012 contenu Arrete_2011_12_30_060928_1.PlafondSécuritéSociale
+  résultat p2012_bis contenu Arrete_2011_12_30_060928_2.PlafondSécuritéSociale
+  résultat p2013 contenu Arrete_2012_12_12_805244_1.PlafondSécuritéSociale
+  résultat v2013 contenu Securite_sociale_d242_19.ValeursPlafond
+
+champ d'application TestPlafondAvant2014:
+  définition p2002 égal à résultat de Decret_2001_1069_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2002-06-30| }
+  définition p2003 égal à résultat de Decret_2002_1374_2.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2003-06-30| }
+  définition p2004 égal à résultat de Decret_2003_1159_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2004-06-30| }
+  définition p2005 égal à résultat de Decret_2004_1292_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2005-06-30| }
+  définition p2006 égal à
+    résultat de Arrete_2005_12_02_636240_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2006-06-30| }
+  définition p2007 égal à
+    résultat de Arrete_2006_11_15_616003_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2007-06-30| }
+  définition p2008 égal à
+    résultat de Arrete_2007_10_30_651144_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2008-06-30| }
+  définition p2009 égal à résultat de Decret_2008_1394_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2009-06-30| }
+  définition p2010 égal à
+    résultat de Arrete_2009_11_18_334833_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2010-06-30| }
+  définition p2011 égal à
+    résultat de Arrete_2010_11_26_140577_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2011-06-30| }
+  définition p2012 égal à
+    résultat de Arrete_2011_12_30_060928_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2012-06-30| }
+  définition p2012_bis égal à
+    résultat de Arrete_2011_12_30_060928_2.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2012-06-30| }
+  définition p2013 égal à
+    résultat de Arrete_2012_12_12_805244_1.PlafondSécuritéSociale
+    avec { -- date_appréciation: |2013-06-30| }
+  définition v2013 égal à résultat de Securite_sociale_d242_19.ValeursPlafond avec {
+    -- date_appréciation: |2013-06-30|
+    -- valeur_mensuelle: p2013.valeur_mensuelle
+    -- heures_annuelles: 1607
+  }
+  assertion p2002.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2002-06-30| }).valeur
+  assertion p2003.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2003-06-30| }).valeur
+  assertion p2004.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2004-06-30| }).valeur
+  assertion p2005.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2005-06-30| }).valeur
+  assertion p2006.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2006-06-30| }).valeur
+  assertion p2007.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2007-06-30| }).valeur
+  assertion p2008.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2008-06-30| }).valeur
+  assertion p2009.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2009-06-30| }).valeur
+  assertion p2010.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2010-06-30| }).valeur
+  assertion p2011.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2011-06-30| }).valeur
+  assertion p2012.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2012-06-30| }).valeur
+  assertion p2013.valeur_mensuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel
+    avec { -- date_appréciation: |2013-06-30| }).valeur
+  # Valeur annuelle : douze valeurs mensuelles avant 2008, où les textes n'en
+  # fixent pas.
+  assertion p2002.valeur_mensuelle * 12,0 = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2002-06-30| }).valeur
+  assertion p2007.valeur_mensuelle * 12,0 = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2007-06-30| }).valeur
+  assertion p2008.valeur_annuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2008-06-30| }).valeur
+  assertion p2009.valeur_annuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2009-06-30| }).valeur
+  assertion p2010.valeur_annuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2010-06-30| }).valeur
+  assertion p2011.valeur_annuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2011-06-30| }).valeur
+  assertion p2012_bis.valeur_annuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2012-06-30| }).valeur
+  assertion v2013.valeur_annuelle = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel
+    avec { -- date_appréciation: |2013-06-30| }).valeur
+  assertion p2009.valeur_horaire = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeHoraire
+    avec { -- date_appréciation: |2009-06-30| }).valeur
+  assertion p2010.valeur_horaire = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeHoraire
+    avec { -- date_appréciation: |2010-06-30| }).valeur
+  assertion p2011.valeur_horaire = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeHoraire
+    avec { -- date_appréciation: |2011-06-30| }).valeur
+  assertion p2012_bis.valeur_horaire = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeHoraire
+    avec { -- date_appréciation: |2012-06-30| }).valeur
+  assertion v2013.valeur_horaire = (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeHoraire
+    avec { -- date_appréciation: |2013-06-30| }).valeur
+```
+
+Valeur horaire de 2014 à 2016 : l'article D. 242-19 dans sa rédaction de
+2012 (LEGIARTI000025103320) donne la même valeur qu'OpenFisca.
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondHoraire2014à2016:
+  résultat c2014 contenu ComparaisonPlafond
+  résultat c2015 contenu ComparaisonPlafond
+  résultat c2016 contenu ComparaisonPlafond
+
+champ d'application TestPlafondHoraire2014à2016:
+  définition c2014 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2014-06-30| }
+  définition c2015 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2015-06-30| }
+  définition c2016 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2016-06-30| }
+  assertion c2014.r.valeur_horaire = c2014.horaire_openfisca
+  assertion c2015.r.valeur_horaire = c2015.horaire_openfisca
+  assertion c2016.r.valeur_horaire = c2016.horaire_openfisca
+```
+
+> Usage de Openfisca_ps_cotisations_regime_assurance_chomage
+> Usage de Unedic_2017_4
+> Usage de Reglement_chomage_2019_50_1
+> Usage de Unedic_2024_reglement_50_1
+> Usage de Ags_taux
+
+### Assurance chômage et AGS : conventions d'assurance chômage, décisions de l'AGS
+
+Sur une assiette égale à un million d'euros et à un plafond d'un million
+d'euros, le barème d'OpenFisca rend le taux de la tranche jusqu'à quatre
+plafonds. Le taux des employeurs est celui de la convention du 14 avril 2017
+(4 % et contribution exceptionnelle temporaire de 0,05 %), puis de l'article
+50-1 du règlement annexé au décret n° 2019-797 (4,05 %) et de l'article 50-1
+du règlement général annexé à la convention du 15 novembre 2024 (4 %) : égal
+à OpenFisca.
+
+Différence connue : à compter du 1er juillet 2024, le conseil
+d'administration de l'AGS a relevé le taux de la cotisation de 0,20 % à
+0,25 % (décision du 18 juin 2024, communiqué de l'AGS ; taux maintenu en
+2026, communiqué du 17 décembre 2025, accords/ags_taux_de_cotisation) ;
+OpenFisca garde 0,20 % (paramètre
+prelevements_sociaux.cotisations_regime_assurance_chomage.ags.employeur.ags).
+Le test ci-dessous l'écrit : quand OpenFisca sera corrigé, il échouera, et
+cette différence sera à retirer.
+
+```catala
+# Le montant sur un million d'euros, rapporté à l'assiette.
+déclaration champ d'application TauxChômageOpenfisca:
+  entrée d contenu date
+  résultat taux contenu décimal
+
+champ d'application TauxChômageOpenfisca:
+  définition taux égal à
+    (résultat de Openfisca_ps_cotisations_regime_assurance_chomage.ChomageEmployeurChomage
+      avec { -- date_appréciation: d
+             -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+
+déclaration champ d'application TauxAgsOpenfisca:
+  entrée d contenu date
+  résultat taux contenu décimal
+
+champ d'application TauxAgsOpenfisca:
+  définition taux égal à
+    (résultat de Openfisca_ps_cotisations_regime_assurance_chomage.AgsEmployeurAgs
+      avec { -- date_appréciation: d
+             -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+
+#[test]
+déclaration champ d'application TestChômageEtAgs:
+  résultat c2019 contenu Unedic_2017_4.Contributions
+  résultat c2020 contenu Reglement_chomage_2019_50_1.TauxContribution
+  résultat c2025_avril contenu Reglement_chomage_2019_50_1.TauxContribution
+  résultat c2025 contenu Unedic_2024_reglement_50_1.TauxContribution
+  résultat c2026 contenu Unedic_2024_reglement_50_1.TauxContribution
+
+champ d'application TestChômageEtAgs:
+  définition c2019 égal à résultat de Unedic_2017_4.Contributions avec
+    { -- date_appréciation: |2019-06-30| }
+  définition c2020 égal à résultat de Reglement_chomage_2019_50_1.TauxContribution
+    avec { -- date_appréciation: |2020-06-30| }
+  définition c2025_avril égal à
+    résultat de Reglement_chomage_2019_50_1.TauxContribution
+    avec { -- date_appréciation: |2025-04-30| }
+  définition c2025 égal à résultat de Unedic_2024_reglement_50_1.TauxContribution
+    avec { -- date_appréciation: |2025-06-30| }
+  définition c2026 égal à résultat de Unedic_2024_reglement_50_1.TauxContribution
+    avec { -- date_appréciation: |2026-06-30| }
+  assertion c2019.taux_employeur + c2019.taux_contribution_exceptionnelle =
+    (résultat de TauxChômageOpenfisca avec { -- d: |2019-06-30| }).taux
+  assertion c2020.taux_employeur = (résultat de TauxChômageOpenfisca avec { -- d: |2020-06-30| }).taux
+  assertion c2025_avril.taux_employeur = (résultat de TauxChômageOpenfisca avec { -- d: |2025-04-30| }).taux
+  assertion c2025.taux_employeur = (résultat de TauxChômageOpenfisca avec { -- d: |2025-06-30| }).taux
+  assertion c2026.taux_employeur = (résultat de TauxChômageOpenfisca avec { -- d: |2026-06-30| }).taux
+  assertion (résultat de Ags_taux.TauxCotisation avec
+    { -- date_appréciation: |2018-06-30| }).taux = (résultat de TauxAgsOpenfisca avec { -- d: |2018-06-30| }).taux
+  assertion (résultat de Ags_taux.TauxCotisation avec
+    { -- date_appréciation: |2024-03-31| }).taux = (résultat de TauxAgsOpenfisca avec { -- d: |2024-03-31| }).taux
+  # Différence connue.
+  assertion (résultat de Ags_taux.TauxCotisation avec
+    { -- date_appréciation: |2024-07-01| }).taux = 0,25 %
+  assertion (résultat de TauxAgsOpenfisca avec { -- d: |2024-07-01| }).taux = 0,20 %
+  assertion (résultat de Ags_taux.TauxCotisation avec
+    { -- date_appréciation: |2026-06-30| }).taux = 0,25 %
+  assertion (résultat de TauxAgsOpenfisca avec { -- d: |2026-06-30| }).taux = 0,20 %
+```
+
+> Usage de Openfisca_ps_regimes_complementaires_retraite_secteur_prive
+> Usage de Agirc_arrco_circulaire_fiche_4
+> Usage de Prevoyance_cadres_1er
+
+### Retraite complémentaire AGIRC-ARRCO et prévoyance des cadres : accords du 17 novembre 2017
+
+Les taux répartis entre l'employeur et le salarié (articles 35 à 38 de
+l'accord AGIRC-ARRCO, circulaire Agirc-Arrco 2019-1-DRJ) sont ceux des
+barèmes d'OpenFisca, lus sur un million d'euros à un plafond d'un million
+(tranche 1) et sur huit millions (tranche 2, sept plafonds) ; la cotisation
+de prévoyance des cadres (article 1er de l'accord sur la prévoyance des
+cadres) a le taux d'OpenFisca.
+
+```catala
+#[test]
+déclaration champ d'application TestAgircArrco:
+  résultat r2019 contenu Agirc_arrco_circulaire_fiche_4.TauxRépartis
+  résultat r2026 contenu Agirc_arrco_circulaire_fiche_4.TauxRépartis
+  résultat prévoyance contenu Prevoyance_cadres_1er.Cotisation
+
+champ d'application TestAgircArrco:
+  définition r2019 égal à
+    résultat de Agirc_arrco_circulaire_fiche_4.TauxRépartis
+    avec { -- date_appréciation: |2019-06-30| }
+  définition r2026 égal à
+    résultat de Agirc_arrco_circulaire_fiche_4.TauxRépartis
+    avec { -- date_appréciation: |2026-06-30| }
+  définition prévoyance égal à résultat de Prevoyance_cadres_1er.Cotisation avec {
+    -- date_appréciation: |2026-06-30|
+    -- rémunération: 1 000 000 €
+    -- plafond: 1 000 000 € }
+  assertion r2019.tranche_1.employeur = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.AgircArrcoEmployeurAgircArrco
+      avec { -- date_appréciation: |2019-06-30| -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.tranche_1.employeur = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.AgircArrcoEmployeurAgircArrco
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.tranche_1.salarié = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.AgircArrcoSalarieAgircArrco
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  # Tranche 2 : huit millions d'euros moins la tranche 1, sur sept plafonds.
+  assertion r2026.tranche_2.employeur * 7,0 + r2026.tranche_1.employeur =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.AgircArrcoEmployeurAgircArrco
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 8 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.tranche_2.salarié * 7,0 + r2026.tranche_1.salarié =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.AgircArrcoSalarieAgircArrco
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 8 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.ceg_tranche_1.employeur = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.CegEmployeurCeg
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.ceg_tranche_1.salarié = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.CegSalarieCeg
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 1 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.ceg_tranche_2.employeur * 7,0 + r2026.ceg_tranche_1.employeur =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.CegEmployeurCeg
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 8 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.cet.employeur * 8,0 = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.Cet2019EmployeurCet2019
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 8 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion r2026.cet.salarié * 8,0 = (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.Cet2019SalarieCet2019
+      avec { -- date_appréciation: |2026-06-30| -- assiette: 8 000 000 €
+             -- plafond_sécurité_sociale: 1 000 000 € }).montant / 1 000 000 €
+  assertion prévoyance.taux =
+    (résultat de Openfisca_ps_regimes_complementaires_retraite_secteur_prive.PrevoyanceDecesCadresEmployeurSousPlafond
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+```
