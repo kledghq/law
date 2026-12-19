@@ -1,0 +1,150 @@
+> Module Travail_d5212_23
+
+## Code du travail, article D5212-23
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre II : Dispositions applicables à certaines catégories de travailleurs ; Titre Ier : Travailleurs handicapés ; Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés ; Section 2 : Modalités de mise en œuvre de l'obligation ; Sous-section 3 : Mise en œuvre par le versement d'une contribution annuelle_
+
+**Déduction des dépenses en faveur des bénéficiaires de l'obligation
+d'emploi.** DéductionDépenses donne la déduction de la contribution annuelle
+au titre des dépenses de l'article L. 5212-11 (accessibilité des locaux,
+maintien dans l'emploi et reconversion, accompagnement, sensibilisation et
+formation) : leur montant (hors taxes depuis 2021), dans la limite de 10 %
+de la contribution calculée selon l'article D. 5212-20. Lecture retenue : le
+montant des dépenses déductibles est une entrée. Rédactions en vigueur
+depuis le 1er janvier 2020 ; avant, aucune règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild521223_2020_01_01
+  -- Travaild521223_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéductionDépenses:
+  entrée date_appréciation contenu date
+  entrée dépenses contenu argent
+  entrée contribution_avant_déductions contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat limite contenu argent
+  résultat déduction contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaild521223_2020_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Travaild521223_2021_01_01
+```
+
+### Version du 2020-01-01 au 2021-01-01 | LEGIARTI000038562454
+
+Les dépenses déductibles mentionnées à l'article L. 5212-11 sont relatives :
+
+1° A la réalisation de diagnostics et de travaux afin de rendre les locaux de
+l'entreprise accessibles aux bénéficiaires de l'obligation d'emploi ;
+
+2° Au maintien dans l'emploi au sein de l'entreprise et à la reconversion
+professionnelle de bénéficiaires de l'obligation d'emploi par la mise en œuvre
+de moyens humains, techniques ou organisationnels compensatoires à la
+situation de handicap, à l'exclusion des dépenses déjà prises en charge ou
+faisant l'objet d'aides financière délivrées par d'autres organismes ;
+
+3° Aux prestations d'accompagnement des bénéficiaires de l'obligation
+d'emploi, aux actions de sensibilisation et de formation des salariés
+réalisées par d'autres organismes pour le compte de l'entreprise afin de
+favoriser la prise de poste et le maintien en emploi des bénéficiaires de
+l'obligation d'emploi.
+
+L'employeur peut déduire du montant de sa contribution annuelle ces dépenses
+dans la limite de 10 % du montant de la contribution annuelle calculée en
+application de l'article D. 5212-20.
+
+### Version à compter du 2021-01-01 | LEGIARTI000042502705
+
+Les dépenses déductibles mentionnées à l'article L. 5212-11 sont relatives :
+
+1° A la réalisation de diagnostics et de travaux afin de rendre les locaux de
+l'entreprise accessibles aux bénéficiaires de l'obligation d'emploi ;
+
+2° Au maintien dans l'emploi au sein de l'entreprise et à la reconversion
+professionnelle de bénéficiaires de l'obligation d'emploi par la mise en œuvre
+de moyens humains, techniques ou organisationnels compensatoires à la
+situation de handicap, à l'exclusion des dépenses déjà prises en charge ou
+faisant l'objet d'aides financière délivrées par d'autres organismes ;
+
+3° Aux prestations d'accompagnement des bénéficiaires de l'obligation
+d'emploi, aux actions de sensibilisation et de formation des salariés
+réalisées par d'autres organismes pour le compte de l'entreprise afin de
+favoriser la prise de poste et le maintien en emploi des bénéficiaires de
+l'obligation d'emploi.
+
+L'employeur peut déduire du montant de sa contribution annuelle ces dépenses,
+au prix hors taxes, dans la limite de 10 % du montant de la contribution
+annuelle calculée en application de l'article D. 5212-20.
+
+### Règles
+
+```catala
+champ d'application DéductionDépenses:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « dans la limite de 10 % du montant de la contribution annuelle »
+  définition limite égal à
+    si applicable alors contribution_avant_déductions * 10% sinon 0 €
+  définition déduction égal à Argent.min de dépenses, limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéduction:
+  résultat sous_limite contenu DéductionDépenses
+  résultat plafonnée contenu DéductionDépenses
+  résultat avant contenu DéductionDépenses
+
+champ d'application TestDéduction:
+  définition sous_limite égal à résultat de DéductionDépenses avec {
+    -- date_appréciation: |2026-12-31| -- dépenses: 1 000 €
+    -- contribution_avant_déductions: 20 000 € }
+  assertion sous_limite.déduction = 1 000 €
+  définition plafonnée égal à résultat de DéductionDépenses avec {
+    -- date_appréciation: |2020-01-01| -- dépenses: 5 000 €
+    -- contribution_avant_déductions: 20 000 € }
+  assertion plafonnée.déduction = 2 000 €
+  définition avant égal à résultat de DéductionDépenses avec {
+    -- date_appréciation: |2019-12-31| -- dépenses: 1 000 €
+    -- contribution_avant_déductions: 20 000 € }
+  assertion non avant.applicable
+  assertion avant.déduction = 0 €
+```
