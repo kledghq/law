@@ -162,7 +162,8 @@ describe('CVAE: settlement composed from the law', () => {
   it('2021: minimum, chamber tax 3,46 %, balance', () => {
     const r = ok(cvaeSettlement({ year: 2021, turnoverCents: 60_000_000 * E, valueAddedCents: 20_000_000 * E, instalmentsPaidCents: 10_000 * E }))
     expect(r.dueCents).toBeGreaterThan(0)
-    expect(r.chamberTaxCents).toBe(Math.round(r.dueCents * 0.0346))
+    expect(r.dueCents % 100).toBe(0)
+    expect(r.chamberTaxCents).toBe(Math.round((r.dueCents * 0.0346) / 100) * 100)
     expect(r.balanceCents).toBe(Math.max(0, r.dueCents - 10_000 * E))
     expect(r.toPayCents).not.toBeNull()
   })
@@ -176,7 +177,7 @@ describe('CVAE: settlement composed from the law', () => {
     expect(r.beforeReductionCents).toBe(Math.round(80_000_000 * E * 0.0019))
     expect(r.dueCents).toBe(r.beforeReductionCents - 1_500 * E)
     expect(r.chamberTaxCents).toBe(0)
-    expect(r.complementaryCents).toBe(Math.round(r.dueCents * 0.474))
+    expect(r.complementaryCents).toBe(Math.round((r.dueCents * 0.474) / 100) * 100)
     expect(r.toPayCents).toBe(r.dueCents + r.complementaryCents)
   })
   it('2024: franchise of 63 €', () => {
