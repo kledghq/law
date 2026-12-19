@@ -36,7 +36,7 @@ accounting law rests on:
 | `normes/anc/` | Accounting standards of the ANC: the consolidated collections and every regulation since 2018 as published | ANC | `normes.py sync` |
 | `bofip/` | The tax administration's doctrine in force (BOFiP-Impôts), 6 363 documents | data.economie.gouv.fr, bofip-vigueur | `bofip.py sync` |
 | `eu/` | EU VAT directive 2006/112/CE, consolidated, with its versions to come (2027, 2030) | Publications Office (Cellar) | `eu.py sync` |
-| `accords/` | Collective agreements and texts of the social partners that set payroll rates: the AGIRC-ARRCO agreement and the prévoyance des cadres agreement of 17 November 2017, the conventions d'assurance chômage of 2017 and 2024, the règlement annexed to décret n° 2019-797, the Agirc-Arrco circular 2019-1-DRJ, the decisions of the AGS on its rate | KALI and LEGI (DILA); PDF and pages of Unédic, Agirc-Arrco and AGS | `accords.py sync` |
+| `accords/` | Collective agreements and texts of the social partners that set payroll rates: the AGIRC-ARRCO agreement and the prévoyance des cadres agreement of 17 November 2017, the conventions d'assurance chômage of 2017 and 2024, the règlement annexed to décret n° 2019-797, the Agirc-Arrco circular 2019-1-DRJ and the circulars of the parameters of the year (APEC contribution), the decisions of the AGS on its rate | KALI and LEGI (DILA); PDF and pages of Unédic, Agirc-Arrco and AGS | `accords.py sync` |
 
 Each script has a `check` that compares the folder with its source.
 
@@ -104,11 +104,11 @@ the rounding rule in Catala (`ca3Totals`).
 ## Agreements and texts of the social partners (accords/)
 
 Rates of payroll contributions set outside the codes: unemployment
-insurance, AGS, AGIRC-ARRCO, prévoyance des cadres. `scripts/accords.py`
+insurance, AGS, AGIRC-ARRCO, APEC, prévoyance des cadres. `scripts/accords.py`
 lists each text and the articles held. Texts in KALI (the agreements, the
 convention d'assurance chômage of 2024) or LEGI (the règlement of 2019) are
 read from the DILA dumps (`~/legal-data/kali`, `~/legal-data/legi`); the
-others (the convention of 2017, the circular 2019-1-DRJ, the communiqués of
+others (the convention of 2017, the Agirc-Arrco circulars, the communiqués of
 the AGS) from the documents of their issuer under
 `~/legal-data/accords/{raw,text}`, PDF turned into text by
 `scripts/pdf_text.swift`. `python3 -I scripts/accords.py sync` writes

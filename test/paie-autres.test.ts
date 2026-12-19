@@ -27,7 +27,7 @@ function applied<T>(r: Dated<T>): Applicable & T {
   return r
 }
 const eur = (n: number) => Math.round(n * 100)
-/** APEC rates, which the caller gives: no text setting them is held. */
+/** APEC rates of the circulars, as an override (before 2021, no circular held). */
 const apec = { employerPercent: 0.036, employeePercent: 0.024, ceilingMultiple: 4 }
 
 describe('unemploymentInsurance', () => {
@@ -74,7 +74,7 @@ describe('unemploymentInsurance', () => {
 
 describe('complementaryPension', () => {
   it('splits a cadre pay of 5 000 € into tranche 1 and tranche 2', () => {
-    const r = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(5_000), executive: true, apec }))
+    const r = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(5_000), executive: true }))
     expect(r).toMatchObject({ tranche1BaseCents: eur(4_005), tranche2BaseCents: eur(995) })
     expect(r.sources.map((x) => x.url).join(' ')).toContain('KALIARTI000052361578')
     // 4,72 % and 12,95 %; CEG 1,29 % and 1,62 %; CET 0,21 % of 5 000 €; APEC 0,036 %.
@@ -84,17 +84,26 @@ describe('complementaryPension', () => {
   })
 
   it('owes no CET up to the ceiling and no APEC for a non-cadre', () => {
-    const low = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(3_000), executive: true, apec }))
+    const low = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(3_000), executive: true }))
     expect(low.employer).toMatchObject({ tranche1Cents: eur(141.6), tranche2Cents: 0, cetCents: 0, apecCents: eur(1.08) })
-    const high = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(50_000), executive: false, apec }))
+    const high = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(50_000), executive: false }))
     // Tranche 2 stops at eight ceilings: 28 035 €.
     expect(high.tranche2BaseCents).toBe(eur(28_035))
     expect(high.employer).toMatchObject({ tranche2Cents: eur(3_630.53), cetCents: eur(67.28), apecCents: 0 })
   })
 
-  it('has no APEC without the rates the caller gives (no text held)', () => {
-    const r = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(3_000), executive: true }))
-    expect([r.employer.apecCents, r.employee.apecCents]).toEqual([0, 0])
+  it('takes the APEC rates of the Agirc-Arrco circulars from 2021, the override before', () => {
+    const r = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(5_000), executive: true }))
+    expect([r.employer.apecCents, r.employee.apecCents]).toEqual([eur(1.8), eur(1.2)])
+    expect(r.sources.map((x) => x.label).join(' ')).toContain('2025-16-SG-DRJ')
+    // Up to four ceilings: 16 020 € in 2026.
+    expect(applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(50_000), executive: true })).employer.apecCents).toBe(eur(5.77))
+    expect(applied(complementaryPension({ asOf: '2021-01-01', grossCents: eur(5_000), executive: true })).employer.apecCents).toBe(eur(1.8))
+    expect(applied(complementaryPension({ asOf: '2025-01-01', grossCents: eur(5_000), executive: true })).sources.map((x) => x.label).join(' ')).toContain('2024-18-DRJ')
+    // No circular held for 2019 and 2020: none without the override.
+    expect(applied(complementaryPension({ asOf: '2020-12-31', grossCents: eur(5_000), executive: true })).employer.apecCents).toBe(0)
+    expect(applied(complementaryPension({ asOf: '2020-12-31', grossCents: eur(5_000), executive: true, apec })).employer.apecCents).toBe(eur(1.8))
+    expect(applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(5_000), executive: true, apec: { ...apec, employerPercent: 0.05 } })).employer.apecCents).toBe(eur(2.5))
     expect(() => complementaryPension({ asOf: '2026-06-30', grossCents: eur(3_000), executive: true, apec: { ...apec, ceilingMultiple: 0 } })).toThrow(RangeError)
   })
 
@@ -357,7 +366,7 @@ describe('trainingContribution and apprenticeshipTax by headcount', () => {
 
 describe('complementaryPensionRates', () => {
   it('gives the AGIRC-ARRCO rates of 2019 onwards', () => {
-    const r = applied(complementaryPensionRates({ asOf: '2026-06-30', apec }))
+    const r = applied(complementaryPensionRates({ asOf: '2026-06-30' }))
     expect(r.employer).toEqual({ tranche1Percent: 4.72, tranche2Percent: 12.95, cegTranche1Percent: 1.29, cegTranche2Percent: 1.62, cetPercent: 0.21, apecPercent: 0.036 })
     expect(r.employee).toEqual({ tranche1Percent: 3.15, tranche2Percent: 8.64, cegTranche1Percent: 0.86, cegTranche2Percent: 1.08, cetPercent: 0.14, apecPercent: 0.024 })
     expect(r.generalReductionPercent).toBe(6.01)

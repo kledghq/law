@@ -11,7 +11,8 @@
  * the règlement annexed to décret n° 2019-797, the decisions of the board of
  * the AGS, the AGIRC-ARRCO agreement of 17 November 2017 with the Agirc-Arrco
  * circular 2019-1-DRJ, the agreement of 17 November 2017 on the prévoyance
- * des cadres. The APEC contribution has no text held: its rates are inputs.
+ * des cadres, the Agirc-Arrco circulars of the parameters of the year (APEC
+ * contribution).
  */
 
 import * as R from '@kledg/catala-runtime'
@@ -29,6 +30,7 @@ import * as AgircArrcoTranches from '../generated/Agirc_arrco_32.js'
 import * as AgircArrcoContributions from '../generated/Agirc_arrco_37.js'
 import * as AgircArrcoRepartition from '../generated/Agirc_arrco_circulaire_fiche_4.js'
 import * as PrevoyanceCadres from '../generated/Prevoyance_cadres_1er.js'
+import * as Apec from '../generated/Agirc_arrco_apec.js'
 import * as FormMoins11 from '../generated/Travail_l6331_1.js'
 import * as Form11 from '../generated/Travail_l6331_3.js'
 import * as CpfCdd from '../generated/Travail_l6331_6.js'
@@ -341,7 +343,7 @@ export interface ComplementaryPensionShare {
   cegTranche2Cents: number
   /** Contribution d'équilibre technique: on tranches 1 and 2 when the pay exceeds the ceiling. */
   cetCents: number
-  /** APEC, cadres only, up to `apec.ceilingMultiple` ceilings, at the rates the caller gives (0 without them). */
+  /** APEC, cadres only: 0,036 % employer and 0,024 % employee up to four ceilings (Agirc-Arrco circulars, from 2021), or the rates of `apec` when given; 0 when neither applies. */
   apecCents: number
 }
 
@@ -355,15 +357,21 @@ export interface ComplementaryPension {
 
 /**
  * Rates of the APEC contribution of cadres, percent, and the number of
- * ceilings its base is capped at. LAW-MISSING: no official text setting them
- * was found (KALI, Journal officiel, Agirc-Arrco circulars); the caller gives
- * them (0,036 % employer and 0,024 % employee up to four ceilings are the
- * rates in use since 2011).
+ * ceilings its base is capped at: an override of the rates of the
+ * Agirc-Arrco circulars of the parameters of the year (0,036 % employer,
+ * 0,024 % employee, up to four ceilings, held from 2021), for instance for a
+ * year before 2021, which no held text covers.
  */
 export interface ApecRates {
   employerPercent: number
   employeePercent: number
   ceilingMultiple: number
+}
+
+const APEC_SOURCES: Record<Exclude<Apec.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Agircarrcoapec2021_01_01: { label: 'Circulaire Agirc-Arrco 2020-22-DRJ du 31 décembre 2020, paramètres 2020-2021 : cotisation Apec (protocole Agirc-Apec)', url: 'https://www.agirc-arrco.fr/wp-content/uploads/2021/11/2020-22-DRJ_Circulaire_Parametres-2020-2021.pdf' },
+  Agircarrcoapec2025_01_01: { label: 'Circulaire Agirc-Arrco 2024-18-DRJ du 23 décembre 2024, paramètres 2025 : cotisation Apec (protocole Agirc-Arrco - Apec du 24 avril 2024)', url: 'https://www.agirc-arrco.fr/storage/2024/12/CirculaireAgircArrco2024_18drj.pdf' },
+  Agircarrcoapec2026_01_01: { label: 'Circulaire Agirc-Arrco 2025-16-SG-DRJ du 30 octobre 2025, paramètres 2026 : cotisation Apec (protocole Agirc-Arrco - Apec du 24 avril 2024)', url: 'https://www.agirc-arrco.fr/storage/CirculaireAgircArrco2025-16sg-drj.pdf' },
 }
 
 /** The AGIRC-ARRCO rates split between employer and employee on `asOf` (articles 36 to 38, circular 2019-1-DRJ), or null before 2019. */
@@ -378,10 +386,16 @@ function percentRate(n: number, name: string): R.Decimal {
   return new R.Decimal(BigInt(Math.round(n * 10_000)), 1_000_000n)
 }
 
-function apecOf(apec: ApecRates | undefined): { employer: R.Decimal; employee: R.Decimal; multiple: bigint } | null {
-  if (apec === undefined) return null
-  if (!Number.isInteger(apec.ceilingMultiple) || apec.ceilingMultiple < 1) throw new RangeError(`apec.ceilingMultiple must be a positive integer, got ${apec.ceilingMultiple}`)
-  return { employer: percentRate(apec.employerPercent, 'apec.employerPercent'), employee: percentRate(apec.employeePercent, 'apec.employeePercent'), multiple: BigInt(apec.ceilingMultiple) }
+/** The APEC rates on `asOf`: those of `override` when given, else those of the circular in force, with its source; null when neither. */
+function apecOf(asOf: R.CDate, override: ApecRates | undefined): { employer: R.Decimal; employee: R.Decimal; multiple: bigint; source?: LawSource } | null {
+  if (override !== undefined) {
+    if (!Number.isInteger(override.ceilingMultiple) || override.ceilingMultiple < 1) throw new RangeError(`apec.ceilingMultiple must be a positive integer, got ${override.ceilingMultiple}`)
+    return { employer: percentRate(override.employerPercent, 'apec.employerPercent'), employee: percentRate(override.employeePercent, 'apec.employeePercent'), multiple: BigInt(override.ceilingMultiple) }
+  }
+  const r = Apec.cotisation({ dateAppreciationIn: asOf, remunerationIn: 0n, plafondIn: 0n })
+  const { texte } = Apec.texteApplicable({ dateAppreciationIn: asOf })
+  if (!r.applicable || texte.tag === 'AucunTexte') return null
+  return { employer: r.tauxEmployeur, employee: r.tauxSalarie, multiple: r.multiplePlafond, source: APEC_SOURCES[texte.tag] }
 }
 
 /**
@@ -390,8 +404,9 @@ function apecOf(apec: ApecRates | undefined): { employer: R.Decimal; employee: R
  * ceiling (agreement of 17 November 2017, art. 32 and 35 to 38; the standard
  * split, 60 % employer and 40 % employee, the split rates rounded to the
  * hundredth by the Agirc-Arrco circular 2019-1-DRJ; a company agreement may
- * set another split), and APEC for a cadre at the rates the caller gives
- * (`apec`, no text held; none without them). Each amount rounded to the
+ * set another split), and APEC for a cadre (0,036 % employer and 0,024 %
+ * employee up to four ceilings, Agirc-Arrco circulars of the parameters of
+ * the year, held from 2021; `apec` overrides them). Each amount rounded to the
  * nearest cent. No rule before 2019.
  */
 export function complementaryPension(input: { asOf: string; grossCents: number; executive: boolean; ceilingCents?: number; apec?: ApecRates }): Dated<ComplementaryPension> {
@@ -400,7 +415,7 @@ export function complementaryPension(input: { asOf: string; grossCents: number; 
   if (pass === null) return { applicable: false, asOf: input.asOf }
   const rates = agircArrcoRates(asOf)
   if (rates === null) return { applicable: false, asOf: input.asOf }
-  const apec = apecOf(input.apec)
+  const apec = apecOf(asOf, input.apec)
   const raw = money(input.grossCents, 'grossCents')
   const gross = raw < 0n ? 0n : raw
   const t = AgircArrcoTranches.tranches({ dateAppreciationIn: asOf, assietteIn: gross, plafondIn: pass })
@@ -418,7 +433,7 @@ export function complementaryPension(input: { asOf: string; grossCents: number; 
     applicable: true,
     asOf: input.asOf,
     version: 'AGIRC-ARRCO 2019',
-    sources: agircArrcoSources(asOf),
+    sources: [...agircArrcoSources(asOf), ...(input.executive && apec?.source ? [apec.source] : [])],
     ceilingCents: cents(pass),
     tranche1BaseCents: cents(t.tranche1),
     tranche2BaseCents: cents(t.tranche2),
@@ -436,7 +451,7 @@ export interface ComplementaryPensionRateShare {
   cegTranche2Percent: number
   /** Contribution d'équilibre technique, on tranches 1 and 2 when the pay exceeds the ceiling, percent. */
   cetPercent: number
-  /** APEC (cadres), percent: the rate the caller gives (no text held), 0 without it. */
+  /** APEC (cadres), percent: 0,036 employer and 0,024 employee (Agirc-Arrco circulars, from 2021), or the rates of `apec`; 0 when neither applies. */
   apecPercent: number
 }
 
@@ -456,7 +471,7 @@ export interface ComplementaryPensionRates {
  * AGIRC-ARRCO rates in force on `asOf`, employer and employee shares (the
  * standard split of the agreement of 17 November 2017, 60 % and 40 %,
  * rounded by the circular 2019-1-DRJ), as `complementaryPension` applies
- * them, with the APEC rates the caller gives (no text held); and the employer
+ * them, with the APEC rates (Agirc-Arrco circulars, or `apec`); and the employer
  * rate in the scope of the réduction générale, for its split between the
  * URSSAF and the supplementary pension (generalReductionSplit). No rule
  * before 2019.
@@ -465,7 +480,7 @@ export function complementaryPensionRates(input: { asOf: string; apec?: ApecRate
   const asOf = day(input.asOf)
   const rates = agircArrcoRates(asOf)
   if (rates === null) return { applicable: false, asOf: input.asOf }
-  const apec = apecOf(input.apec)
+  const apec = apecOf(asOf, input.apec)
   const share = (side: 'employeur' | 'salarie', apecRate: R.Decimal | undefined): ComplementaryPensionRateShare => ({
     tranche1Percent: percent(rates.tranche1[side]),
     tranche2Percent: percent(rates.tranche2[side]),
@@ -479,7 +494,7 @@ export function complementaryPensionRates(input: { asOf: string; apec?: ApecRate
     applicable: true,
     asOf: input.asOf,
     version: 'AGIRC-ARRCO 2019',
-    sources: agircArrcoSources(asOf),
+    sources: [...agircArrcoSources(asOf), ...(apec?.source ? [apec.source] : [])],
     employer,
     employee: share('salarie', apec?.employee),
     generalReductionPercent: percent(R.addRat(rates.tranche1.employeur, rates.cegTranche1.employeur)),
