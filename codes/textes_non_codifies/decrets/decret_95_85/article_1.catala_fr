@@ -1,0 +1,150 @@
+> Module Decret_95_85_1
+
+## Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat, article 1
+
+__
+
+**Taxe sur les surfaces commerciales : surface ajoutée par position de
+ravitaillement en carburant.** Le champ SurfaceCarburant donne la surface de
+vente ajoutée, pour les établissements du sixième alinéa de l'article 3 de la
+loi du 13 juillet 1972 (ceux qui ont aussi une activité de vente au détail de
+carburants, hors vente ou réparation de véhicules automobiles ; module
+Loi_72_657_3) : 70 mètres carrés par position de ravitaillement. Les deux
+rédactions tenues (25 mai 2014, 5 juin 2021) ont le même dernier alinéa ; la
+définition de l'établissement et du chiffre d'affaires des trois premiers
+alinéas n'est pas écrite. Avant le 25 mai 2014, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret95851_2014_05_25
+  -- Decret95851_2021_06_05
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SurfaceCarburant:
+  entrée date_appréciation contenu date
+  entrée positions_de_ravitaillement contenu entier
+  interne texte contenu Texte
+  # Mètres carrés par position ; 0 sans texte.
+  résultat surface_par_position contenu décimal
+  résultat surface_ajoutée contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-05-25|
+  conséquence égal à Decret95851_2014_05_25
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-06-05|
+  conséquence égal à Decret95851_2021_06_05
+```
+
+### Version du 2014-05-25 au 2021-06-05 | LEGIARTI000028971054
+
+Pour l'application de la loi du 13 juillet 1972 susvisée, l'établissement
+s'entend de l'unité locale où s'exerce tout ou partie de l'activité d'une
+entreprise. Lorsque plusieurs locaux d'une même entreprise sont groupés en un
+même lieu comportant une adresse unique ou sont assujettis à une même taxe
+professionnelle, ils constituent un seul établissement. Une présentation
+temporaire, telle que celle qui est réalisée dans une manifestation
+commerciale, n'a pas le caractère d'un établissement.
+
+Il n'y a pas ouverture d'établissement en cas de changement d'exploitant pour
+quelque cause juridique que ce soit, notamment par transmission à titre
+onéreux ou gratuit ou par apport, même après fermeture pour travaux
+d'amélioration ou de transformation, pourvu que l'activité professionnelle
+demeure une activité de vente au détail.
+
+Les prestations de services, notamment la restauration, ne sont pas
+considérées comme des ventes au détail. Lorsqu'un établissement réalise à la
+fois des ventes au détail de marchandises en l'état et une autre activité, le
+chiffre d'affaires à prendre en considération au titre de la taxe sur les
+surfaces commerciales est celui des ventes au détail en l'état, dès lors que
+les deux activités font l'objet de comptes distincts.
+
+Pour les établissements visés au sixième alinéa de l'article 3 de la loi du 13
+juillet 1972 susvisée, la surface de vente à prendre en compte pour le calcul
+de la taxe est majorée de 70 mètres carrés par position de ravitaillement.
+
+### Version à compter du 2021-06-05 | LEGIARTI000043602100
+
+Pour l'application de la loi du 13 juillet 1972 susvisée, l'établissement
+s'entend de l'unité locale où s'exerce tout ou partie de l'activité d'une
+entreprise. Lorsque plusieurs locaux d'une même entreprise sont groupés en un
+même lieu comportant une adresse unique ou sont assujettis à une même
+cotisation foncière des entreprises, ils constituent un seul établissement.
+Une présentation temporaire, telle que celle qui est réalisée dans une
+manifestation commerciale, n'a pas le caractère d'un établissement.
+
+Il n'y a pas ouverture d'établissement en cas de changement d'exploitant pour
+quelque cause juridique que ce soit, notamment par transmission à titre
+onéreux ou gratuit ou par apport, même après fermeture pour travaux
+d'amélioration ou de transformation, pourvu que l'activité professionnelle
+demeure une activité de vente au détail.
+
+Les prestations de services, notamment la restauration, ne sont pas
+considérées comme des ventes au détail. Lorsqu'un établissement réalise à la
+fois des ventes au détail de marchandises en l'état et une autre activité, le
+chiffre d'affaires à prendre en considération au titre de la taxe sur les
+surfaces commerciales est celui des ventes au détail en l'état, dès lors que
+les deux activités font l'objet de comptes distincts.
+
+Pour les établissements visés au sixième alinéa de l'article 3 de la loi du 13
+juillet 1972 susvisée, la surface de vente à prendre en compte pour le calcul
+de la taxe est majorée de 70 mètres carrés par position de ravitaillement.
+
+```catala
+champ d'application SurfaceCarburant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Dernier alinéa : « majorée de 70 mètres carrés par position de
+  # ravitaillement ».
+  définition surface_par_position égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 70,0
+
+  définition surface_ajoutée égal à
+    surface_par_position * (décimal de positions_de_ravitaillement)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu SurfaceCarburant
+
+champ d'application TestAvant:
+  définition r égal à résultat de SurfaceCarburant avec {
+    -- date_appréciation: |2014-05-24| -- positions_de_ravitaillement: 4 }
+  assertion r.surface_ajoutée = 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSurface:
+  résultat en_2018 contenu SurfaceCarburant
+  résultat en_2021 contenu SurfaceCarburant
+
+champ d'application TestSurface:
+  définition en_2018 égal à résultat de SurfaceCarburant avec {
+    -- date_appréciation: |2018-01-01| -- positions_de_ravitaillement: 4 }
+  définition en_2021 égal à résultat de SurfaceCarburant avec {
+    -- date_appréciation: |2021-06-05| -- positions_de_ravitaillement: 6 }
+  assertion en_2018.surface_par_position = 70,0
+  assertion en_2018.surface_ajoutée = 280,0
+  assertion en_2021.surface_ajoutée = 420,0
+```

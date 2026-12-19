@@ -1,0 +1,219 @@
+> Module Decret_95_85_3
+
+## Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat, article 3
+
+__
+
+**Taxe sur les surfaces commerciales : réductions de taux.** Le champ
+RéductionDeTaux donne la réduction des taux de l'article 3 de la loi du 13
+juillet 1972 (module Loi_72_657_3) : 30 % pour la vente à titre principal de
+meubles meublants, de véhicules automobiles, de machinisme agricole ou de
+matériaux de construction (A) ; 20 % pour les établissements dont la surface
+de vente est comprise entre 400 et 600 mètres carrés (rédaction du 25 mai
+2014), puis inférieure à 600 mètres carrés (rédaction du 5 juin 2021),
+lorsque le chiffre d'affaires annuel par mètre carré est au plus égal à
+3 800 euros (B) ; les deux se cumulent (C).
+
+Lectures retenues : « les réductions de taux se cumulent » : elles
+s'additionnent (50 % pour un établissement des deux catégories) ; « comprise
+entre 400 et 600 mètres carrés » inclut les deux bornes. Les professions
+qu'un arrêté ajouterait à la liste du A sont données en entrée avec elle.
+Avant le 25 mai 2014, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret95853_2014_05_25
+  -- Decret95853_2021_06_05
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéductionDeTaux:
+  entrée date_appréciation contenu date
+  # A : vente à titre principal de meubles meublants, véhicules automobiles,
+  # machinisme agricole, matériaux de construction (ou profession ajoutée
+  # par arrêté).
+  entrée profession_à_grande_surface contenu booléen
+  # Surface des locaux destinés à la vente au détail, en mètres carrés.
+  entrée surface_de_vente contenu décimal
+  # Chiffre d'affaires annuel par mètre carré, en euros.
+  entrée chiffre_affaires_par_mètre_carré contenu décimal
+  interne texte contenu Texte
+  résultat réduction_profession contenu décimal
+  résultat réduction_petite_surface contenu décimal
+  résultat réduction contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-05-25|
+  conséquence égal à Decret95853_2014_05_25
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-06-05|
+  conséquence égal à Decret95853_2021_06_05
+```
+
+### Version du 2014-05-25 au 2021-06-05 | LEGIARTI000028971051
+
+A.-La réduction de taux prévue au dix-huitième alinéa de l'article 3 de la loi
+du 13 juillet 1972 susvisée en faveur des professions dont l'exercice requiert
+des superficies de vente anormalement élevées est fixée à 30 % en ce qui
+concerne la vente à titre principal des marchandises énumérées ci-après :
+
+-meubles meublants ;
+
+-véhicules automobiles ;
+
+-machinismes agricoles ;
+
+-matériaux de construction.
+
+Un arrêté conjoint des ministres chargés de l'économie, du budget, du commerce
+et de l'artisanat pourra compléter cette liste par l'énumération d'autres
+professions dont les conditions d'exploitation, eu égard à leur superficie de
+vente, sont comparables à celles des professions énumérées ci-dessus.
+
+B.-La réduction de taux prévue par la même disposition législative en faveur
+des établissements dont la surface de vente est comprise entre 400 et 600
+mètres carrés est fixée à 20 % lorsque le chiffre d'affaires annuel par mètre
+carré visé à l'article précédent est au plus égal à 3 800 euros.
+
+C.-Lorsqu'un établissement relève à la fois des deux catégories ci-dessus, les
+réductions de taux se cumulent.
+
+### Version à compter du 2021-06-05 | LEGIARTI000043602095
+
+A.-La réduction de taux prévue au dix-huitième alinéa de l'article 3 de la loi
+du 13 juillet 1972 susvisée en faveur des professions dont l'exercice requiert
+des superficies de vente anormalement élevées est fixée à 30 % en ce qui
+concerne la vente à titre principal des marchandises énumérées ci-après :
+
+-meubles meublants ;
+
+-véhicules automobiles ;
+
+-machinismes agricoles ;
+
+-matériaux de construction.
+
+Un arrêté conjoint des ministres chargés de l'économie, du budget, du commerce
+et de l'artisanat pourra compléter cette liste par l'énumération d'autres
+professions dont les conditions d'exploitation, eu égard à leur superficie de
+vente, sont comparables à celles des professions énumérées ci-dessus.
+
+B.-La réduction de taux prévue par la même disposition législative en faveur
+des établissements dont la surface de vente est inférieure à 600 mètres carrés
+est fixée à 20 % lorsque le chiffre d'affaires annuel par mètre carré
+mentionné à l'article 3 de la loi du 13 juillet 1972 susvisée est au plus égal
+à 3 800 euros.
+
+C.-Lorsqu'un établissement relève à la fois des deux catégories ci-dessus, les
+réductions de taux se cumulent.
+
+```catala
+champ d'application RéductionDeTaux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # A : « fixée à 30 % ».
+  définition réduction_profession égal à
+    si texte sous forme AucunTexte ou non profession_à_grande_surface alors 0,0
+    sinon 30 %
+
+  # B : « fixée à 20 % lorsque le chiffre d'affaires annuel par mètre carré
+  # [...] est au plus égal à 3 800 euros ».
+  définition réduction_petite_surface égal à
+    si chiffre_affaires_par_mètre_carré > 3800,0 alors 0,0
+    sinon
+      selon texte sous forme
+      -- AucunTexte: 0,0
+      # « comprise entre 400 et 600 mètres carrés »
+      -- Decret95853_2014_05_25:
+        (si surface_de_vente >= 400,0 et surface_de_vente <= 600,0 alors 20 %
+         sinon 0,0)
+      # « inférieure à 600 mètres carrés »
+      -- Decret95853_2021_06_05:
+        (si surface_de_vente < 600,0 alors 20 % sinon 0,0)
+
+  # C : « les réductions de taux se cumulent ».
+  définition réduction égal à réduction_profession + réduction_petite_surface
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat r contenu RéductionDeTaux
+
+champ d'application TestAvant:
+  définition r égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2014-05-24| -- profession_à_grande_surface: vrai
+    -- surface_de_vente: 500,0 -- chiffre_affaires_par_mètre_carré: 1000,0 }
+  assertion r.réduction = 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéductions:
+  résultat meubles contenu RéductionDeTaux
+  résultat petite contenu RéductionDeTaux
+  résultat cumul contenu RéductionDeTaux
+  résultat à_600_avant contenu RéductionDeTaux
+  résultat à_600_après contenu RéductionDeTaux
+  résultat sous_400_avant contenu RéductionDeTaux
+  résultat sous_400_après contenu RéductionDeTaux
+  résultat ca_élevé contenu RéductionDeTaux
+  résultat ca_3800 contenu RéductionDeTaux
+
+champ d'application TestRéductions:
+  définition meubles égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2018-01-01| -- profession_à_grande_surface: vrai
+    -- surface_de_vente: 2000,0 -- chiffre_affaires_par_mètre_carré: 1000,0 }
+  définition petite égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2018-01-01| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 450,0 -- chiffre_affaires_par_mètre_carré: 2000,0 }
+  définition cumul égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2018-01-01| -- profession_à_grande_surface: vrai
+    -- surface_de_vente: 450,0 -- chiffre_affaires_par_mètre_carré: 2000,0 }
+  définition à_600_avant égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2021-06-04| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 600,0 -- chiffre_affaires_par_mètre_carré: 2000,0 }
+  définition à_600_après égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2021-06-05| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 600,0 -- chiffre_affaires_par_mètre_carré: 2000,0 }
+  # Établissement de moins de 400 m² d'un réseau de plus de 4 000 m².
+  définition sous_400_avant égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2021-06-04| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 300,0 -- chiffre_affaires_par_mètre_carré: 2000,0 }
+  définition sous_400_après égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2021-06-05| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 300,0 -- chiffre_affaires_par_mètre_carré: 2000,0 }
+  définition ca_élevé égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2024-01-01| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 450,0 -- chiffre_affaires_par_mètre_carré: 3800,01 }
+  définition ca_3800 égal à résultat de RéductionDeTaux avec {
+    -- date_appréciation: |2024-01-01| -- profession_à_grande_surface: faux
+    -- surface_de_vente: 450,0 -- chiffre_affaires_par_mètre_carré: 3800,0 }
+  assertion meubles.réduction = 0,3
+  assertion petite.réduction = 0,2
+  assertion cumul.réduction = 0,5
+  assertion à_600_avant.réduction = 0,2
+  assertion à_600_après.réduction = 0,0
+  assertion sous_400_avant.réduction = 0,0
+  assertion sous_400_après.réduction = 0,2
+  assertion ca_élevé.réduction = 0,0
+  assertion ca_3800.réduction = 0,2
+```
