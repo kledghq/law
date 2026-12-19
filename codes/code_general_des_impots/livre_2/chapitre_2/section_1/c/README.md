@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre II : Pénalités](../../README.md) › [Section I : Dispositions communes](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article 1741](article_1741.md)
+- [Article 1741](article_1741.catala_fr): in Catala, module Cgi_1741
 - [Article 1741 A](article_1741_a.md)
 - [Article 1742](article_1742.md)
 - [Article 1743](article_1743.md)
