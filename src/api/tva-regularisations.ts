@@ -5,6 +5,10 @@
  * - regularisationPeriod, annualVatRegularisation, globalVatRegularisation,
  *   vatRepaymentDeadline: CGI ann. II art. 207 (fifths and twentieths, global
  *   regularisation on a sale or a change of use);
+ * - vatRegularisationNonFixedAssets: goods other than fixed assets and
+ *   services that disappear, serve an untaxed operation, come to serve a
+ *   taxed one or remain on cessation (CGI ann. II art. 207, IV, 2 and VI;
+ *   CIBS art. L221-17, L224-8 and L211-45 from 2027);
  * - investmentGoodYearlyDeduction: the regime of the CIBS from 2027-01-01
  *   (art. L223-24 to L223-26 and L231-31); the residual tax of a change of
  *   use or a reallocation is in tva-biens-investissement.ts;
@@ -32,6 +36,10 @@ import * as Tolerance from '../generated/Cibs_l223_26.js'
 import * as Building from '../generated/Cibs_l231_31.js'
 import * as Lodging from '../generated/Cibs_l231_22.js'
 import * as Tourist from '../generated/Cibs_l231_23.js'
+import * as Vanish from '../generated/Cibs_l221_17.js'
+import * as Adjust from '../generated/Cibs_l224_8.js'
+import * as FinalUse from '../generated/Cibs_l211_45.js'
+import { ca12RegularisationLine, ca3RegularisationLine, type VatRegularisation } from './formulaires-tva-is.js'
 
 type Tag<T extends { tag: string }> = Exclude<T['tag'], 'AucunTexte'>
 
@@ -205,6 +213,197 @@ export function vatRepaymentDeadline(input: { asOf: string }): Dated<{ deadline:
   if (!text) return { applicable: false, asOf: input.asOf }
   const r = Reg.dateLimiteReversement({ dateAppreciationIn: day(input.asOf) })
   return { applicable: true, asOf: input.asOf, ...text, deadline: iso(r.dateLimite) }
+}
+
+// Goods other than fixed assets, and services (CGI ann. II art. 207, IV, 2 and VI; CIBS from 2027)
+
+/**
+ * What happens to goods other than fixed assets (stock, overheads) or to
+ * services whose VAT was deducted:
+ * - `disappearance`: the goods disappeared (207, VI, 1°; CIBS L221-17);
+ * - `untaxedUse`: they serve an operation not effectively taxed or without a
+ *   right to deduct (207, VI, 2°; CIBS L224-8, 2°, b);
+ * - `taxableUse`: goods in stock, not deducted, come to serve operations with
+ *   a right to deduct (207, IV, 2; CIBS L224-8, 1° and 2°, a);
+ * - `cessation`: goods held when the economic activities stop (CIBS
+ *   L211-45, 2°, from 2027).
+ */
+export type NonFixedAssetEvent = 'disappearance' | 'untaxedUse' | 'taxableUse' | 'cessation'
+
+/** Why goods disappeared; `breakage` is a destruction. */
+export type DisappearanceCause = 'destruction' | 'breakage' | 'theft' | 'loss' | 'unknown'
+
+export interface NonFixedAssetRegularisationInput {
+  /** Day of the event. */
+  asOf: string
+  kind: NonFixedAssetEvent
+  /** VAT already deducted on the goods or services (all kinds but `taxableUse`, where it is the VAT borne and not deducted). */
+  deductedVatCents: number
+  /** `disappearance`: its cause. Default 'unknown'. */
+  cause?: DisappearanceCause
+  /** The destruction or theft is proven (207, VI: « il est justifié »; L221-17: « il est établi »). Default false. */
+  proven?: boolean
+  /** Until 2026: the goods were used or sold before their destruction (no dispensation then). Default false. */
+  usedOrSoldBefore?: boolean
+  /** From 2027: the destruction or loss is not foreign to the economic activities (L221-17). Default true. */
+  lossInTheBusiness?: boolean
+  /**
+   * `taxableUse`: the deduction coefficient resulting from the change, whole
+   * percent (default 100); `untaxedUse` from 2027: the share still
+   * deductible after the change (default 0).
+   */
+  deductiblePercent?: number
+}
+
+export interface NonFixedAssetRegularisation {
+  /** 'cgi' until 2026 (ann. II art. 207), 'cibs' from 2027. */
+  regime: 'cgi' | 'cibs'
+  /** Something to declare: a repayment or a deduction. */
+  due: boolean
+  /** A proven destruction or theft sets the repayment aside. */
+  exempt: boolean
+  /** VAT to pay back, zero or more. */
+  repaymentCents: number
+  /** VAT to deduct (207, IV, 2; L224-8), zero or more. */
+  additionalDeductionCents: number
+  /** `cessation` from 2027: a final consumption, a deemed supply taxed as such (L211-42, 2°); its tax is not computed here. */
+  deemedSupply: boolean
+  /** Until 2026, a repayment: the day before the 25th of the next month (207, VI), as vatRepaymentDeadline. */
+  deadline: string | null
+  /** From 2027: the day the complement or the reduction becomes chargeable (L224-8), the day of the event. */
+  chargeableOn: string | null
+  /** How the returns sort it (ca3RegularisationLine, ca12RegularisationLine). */
+  regularisation: VatRegularisation | null
+  /** CA3 line (15 or 21) and CA12 line (18 or 25), on the latest millésime held up to the year of the event; null when nothing is due. */
+  ca3Line: string | null
+  ca12Line: string | null
+}
+
+const VANISH_ID = 'LEGIARTI000054525250'
+const ADJUST_ID = 'LEGIARTI000054525045'
+const FINAL_USE_ID = 'LEGIARTI000054526824'
+
+function returnLines(asOf: string, regularisation: VatRegularisation | null): { ca3Line: string | null; ca12Line: string | null } {
+  if (!regularisation) return { ca3Line: null, ca12Line: null }
+  const millesime = Math.min(2026, Math.max(2025, Number(asOf.slice(0, 4))))
+  const ca3 = ca3RegularisationLine({ millesime, regularisation })
+  const ca12 = ca12RegularisationLine({ millesime, regularisation })
+  return { ca3Line: ca3.available ? ca3.line : null, ca12Line: ca12.available ? ca12.line : null }
+}
+
+/**
+ * The VAT to pay back, or to deduct, on goods other than fixed assets and on
+ * services. Until 2026 (CGI ann. II art. 207): the whole VAT deducted is paid
+ * back when the goods disappear or serve an operation not effectively taxed,
+ * unless they were destroyed before any use or sale, or stolen, with proof
+ * (VI), before the 25th of the next month; goods in stock that come to serve
+ * taxed operations give a deduction at the coefficient of the change (IV,
+ * 2). From 2027 (CIBS): a disappearance breaks the direct link unless a
+ * destruction or a loss tied to the business, or a theft, is established
+ * (L221-17), and the reduction is the whole VAT deducted; a change of use
+ * makes the complement or the reduction chargeable (L224-8); goods held on
+ * cessation are a final consumption (L211-45, 2°), a deemed supply. Before
+ * 2027 the CGI writes no rule for goods left on cessation: `cessation` is
+ * not applicable then (a removal for private ends or an untaxed use is
+ * `untaxedUse`).
+ */
+export function vatRegularisationNonFixedAssets(input: NonFixedAssetRegularisationInput): Dated<NonFixedAssetRegularisation> {
+  const asOf = day(input.asOf)
+  const vat = money(input.deductedVatCents, 'deductedVatCents')
+  const cause = input.cause ?? 'unknown'
+  if (input.asOf >= '2027-01-01') {
+    const empty = { regime: 'cibs' as const, exempt: false, repaymentCents: 0, additionalDeductionCents: 0, deemedSupply: false, deadline: null }
+    if (input.kind === 'cessation') {
+      const r = FinalUse.consommationFinale({ dateAppreciationIn: asOf, evenementIn: FinalUse.Evenement.CessationDesActivites(null), ouvertDroitADeductionIn: true })
+      if (!r.applicable) return { applicable: false, asOf: input.asOf }
+      const { texte } = FinalUse.texteApplicable({ dateAppreciationIn: asOf })
+      return {
+        applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L211-45, 2°', FINAL_USE_ID)],
+        ...empty, due: false, deemedSupply: r.consommationFinale, chargeableOn: null, regularisation: null, ca3Line: null, ca12Line: null,
+      }
+    }
+    const sources: LawSource[] = [art('CIBS, art. L224-8', ADJUST_ID)]
+    let event: Adjust.Evenement
+    let exempt = false
+    if (input.kind === 'disappearance') {
+      const causes: Record<DisappearanceCause, Vanish.CauseDeLaDisparition> = {
+        destruction: Vanish.CauseDeLaDisparition.Destruction(null),
+        breakage: Vanish.CauseDeLaDisparition.Destruction(null),
+        theft: Vanish.CauseDeLaDisparition.Vol(null),
+        loss: Vanish.CauseDeLaDisparition.Perte(null),
+        unknown: Vanish.CauseDeLaDisparition.AutreCause(null),
+      }
+      const v = Vanish.disparition({ dateAppreciationIn: asOf, causeIn: causes[cause], causeEtablieIn: input.proven ?? false, lieeAuxActivitesEconomiquesIn: input.lossInTheBusiness ?? true })
+      sources.unshift(art('CIBS, art. L221-17', VANISH_ID))
+      exempt = !v.lienRompu
+      event = v.lienRompu ? Adjust.Evenement.RuptureDuLien(null) : Adjust.Evenement.AutreEvenement(null)
+    } else {
+      event = input.kind === 'untaxedUse' ? Adjust.Evenement.UtilisationNOuvrantPasDroit(null) : Adjust.Evenement.UtilisationOuvrantDroit(null)
+    }
+    const share = percentIn(input.deductiblePercent ?? (input.kind === 'taxableUse' ? 100 : 0), 'deductiblePercent')
+    const r = Adjust.complementOuMinoration({
+      dateAppreciationIn: asOf,
+      evenementIn: event,
+      taxeIn: vat,
+      taxeDeduiteIn: input.kind === 'taxableUse' ? money(0, 'deductedVatCents') : vat,
+      partDeductibleIn: share,
+    })
+    if (!r.applicable) return { applicable: false, asOf: input.asOf }
+    const { texte } = Adjust.texteApplicable({ dateAppreciationIn: asOf })
+    const amount = cents(r.montant)
+    const regularisation: VatRegularisation | null = amount < 0 ? 'deductedVatToRepay' : amount > 0 ? 'additionalDeduction' : null
+    return {
+      applicable: true, asOf: input.asOf, version: texte.tag, sources,
+      ...empty, exempt, due: amount !== 0,
+      repaymentCents: amount < 0 ? -amount : 0,
+      additionalDeductionCents: amount > 0 ? amount : 0,
+      chargeableOn: r.exigible ? input.asOf : null,
+      regularisation,
+      ...returnLines(input.asOf, regularisation),
+    }
+  }
+  if (input.kind === 'cessation') return { applicable: false, asOf: input.asOf }
+  const text = regularisationText(input.asOf, input.kind === 'taxableUse' ? 'IV, 2' : 'VI')
+  if (!text) return { applicable: false, asOf: input.asOf }
+  const causes: Record<DisappearanceCause, Reg.CauseDeLaDisparition> = {
+    destruction: Reg.CauseDeLaDisparition.Destruction(null),
+    breakage: Reg.CauseDeLaDisparition.Destruction(null),
+    theft: Reg.CauseDeLaDisparition.Vol(null),
+    loss: Reg.CauseDeLaDisparition.AutreCause(null),
+    unknown: Reg.CauseDeLaDisparition.AutreCause(null),
+  }
+  const event =
+    input.kind === 'disappearance'
+      ? Reg.EvenementAutresBiens.Disparition(null)
+      : input.kind === 'untaxedUse'
+        ? Reg.EvenementAutresBiens.OperationNonSoumise(null)
+        : Reg.EvenementAutresBiens.UtilisationOuvrantDroit(percentIn(input.deductiblePercent ?? 100, 'deductiblePercent'))
+  const r = Reg.regularisationAutresBiens({
+    dateAppreciationIn: asOf,
+    evenementIn: event,
+    taxeIn: vat,
+    causeIn: input.kind === 'disappearance' ? causes[cause] : Reg.CauseDeLaDisparition.AutreCause(null),
+    justifieeIn: input.proven ?? false,
+    utiliseOuCedeAvantIn: input.usedOrSoldBefore ?? false,
+  })
+  const repaymentCents = cents(r.reversement)
+  const additionalDeductionCents = cents(r.deduction)
+  const regularisation: VatRegularisation | null = repaymentCents > 0 ? 'deductedVatToRepay' : additionalDeductionCents > 0 ? 'additionalDeduction' : null
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    ...text,
+    regime: 'cgi',
+    due: regularisation !== null,
+    exempt: r.dispense,
+    repaymentCents,
+    additionalDeductionCents,
+    deemedSupply: false,
+    deadline: r.dateLimite.tag === 'Present' ? iso(r.dateLimite.value) : null,
+    chargeableOn: null,
+    regularisation,
+    ...returnLines(input.asOf, regularisation),
+  }
 }
 
 // Investment goods from 2027 (CIBS art. L223-24 to L223-26, L231-31)

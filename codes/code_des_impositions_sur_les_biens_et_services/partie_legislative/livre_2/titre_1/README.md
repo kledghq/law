@@ -2,11 +2,11 @@
 
 [Code des impositions sur les biens et services](../../../README.md) › [PARTIE LÉGISLATIVE](../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../README.md)
 
-559 articles, 33 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+559 articles, 34 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre Ier : CHAMP D'APPLICATION](chapitre_1/README.md): 158 articles, 7 in Catala
+- [Chapitre Ier : CHAMP D'APPLICATION](chapitre_1/README.md): 158 articles, 8 in Catala
 - [Chapitre II : FAIT GÉNÉRATEUR](chapitre_2/README.md): 9 articles
 - [Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE](chapitre_3/README.md): 266 articles, 13 in Catala
 - [Chapitre IV : EXIGIBILITÉ](chapitre_4/README.md): 19 articles, 7 in Catala

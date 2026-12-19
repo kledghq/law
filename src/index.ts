@@ -127,10 +127,16 @@
  * - nonResidentFeeWithholding, nonResidentArtistWithholding,
  *   nonResidentWithholdingPayment, nonResidentDividendWithholding,
  *   nonResidentSalaryWithholding, nonResidentMinimumTax,
- *   nonResidentEquityWithholding, equityGainStatement
- *   (retenues-non-residents.ts): withholdings on payments to non-residents,
- *   CGI 182 B, 182 A bis, 182 A, 182 A ter, 197 A, 1671 A, 119 bis (2) with
- *   187; statements of equity gains, CGI ann. III 38 septdecies, 41 V bis.
+ *   nonResidentEquityWithholding, equityGainStatement, form2494,
+ *   form2494LineOf (retenues-non-residents.ts): withholdings on payments to
+ *   non-residents, CGI 182 B, 182 A bis, 182 A, 182 A ter, 197 A, 1671 A,
+ *   119 bis (2) with 187; statements of equity gains, CGI ann. III 38
+ *   septdecies, 41 V bis; the return n° 2494-SD, millésime 2026.
+ * - vatRegularisationNonFixedAssets (tva-regularisations.ts): VAT to pay
+ *   back or to deduct on goods other than fixed assets and on services, CGI
+ *   ann. II 207, IV, 2 and VI until 2026, CIBS L221-17, L224-8 and L211-45
+ *   from 2027; ca12ImportLine (formulaires-tva-is.ts): imports go on the
+ *   CA3, not the CA12 (notice of the 3517-S-SD).
  * - transferPricingReturn, transferPricingDocumentation,
  *   transferPricingDocumentationFine, controlledForeignCompany,
  *   overseasInvestmentDeclaration (is-complements.ts): CGI 223 quinquies B,

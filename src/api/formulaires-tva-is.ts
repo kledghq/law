@@ -19,6 +19,7 @@ import * as Ca12III from '../generated/Ca12_2026_cadre_iii.js'
 import * as Ca12IV from '../generated/Ca12_2026_cadre_iv.js'
 import * as Ca12VI from '../generated/Ca12_2026_cadre_vi.js'
 import * as Ca12VII from '../generated/Ca12_2026_cadre_vii.js'
+import * as Ca12Imports from '../generated/Ca12_2026_importations.js'
 import * as Avis3514 from '../generated/Avis3514_2015_avis.js'
 import * as Demande3519 from '../generated/Demande3519_2017_demande.js'
 import * as Solde2572 from '../generated/Solde2572_2026_releve.js'
@@ -41,6 +42,7 @@ import * as Ca12III_2025 from '../generated/Ca12_2025_cadre_iii.js'
 import * as Ca12IV_2025 from '../generated/Ca12_2025_cadre_iv.js'
 import * as Ca12VI_2025 from '../generated/Ca12_2025_cadre_vi.js'
 import * as Ca12VII_2025 from '../generated/Ca12_2025_cadre_vii.js'
+import * as Ca12Imports_2025 from '../generated/Ca12_2025_importations.js'
 import * as Solde2572_2025 from '../generated/Solde2572_2025_releve.js'
 import * as Acompte2571_2025 from '../generated/Acompte2571_2025_releve.js'
 import * as Cvae1330_2025 from '../generated/Cvae1330_2025_declaration.js'
@@ -2305,6 +2307,26 @@ export function ca12RateLine(input: { millesime: number; place: Ca12Place; corsi
   }
   const r = m.ligneDuTaux({ lieuIn: places[input.place], corseIn: input.corsica ?? false, tauxIn: percent(input.ratePercent, 'ratePercent') })
   return { available: true, millesime: input.millesime, sources, line: r.ligne.tag === 'Present' ? lineName(r.ligne.value.tag) : null }
+}
+
+/**
+ * Where the VAT on imports (self-assessed, CGI 1695, II) goes for a company
+ * under the simplified regime: on no line of the CA12. The notice of the
+ * 3517-S-SD sends importers to « une déclaration de TVA selon le régime réel
+ * normal (CGI, art. 287) », the CA3 (`form` '3310-CA3-SD'): the base on
+ * line A4 and the deductible VAT on line 24 (ca3OperationLine with
+ * `import`), the VAT due on lines I1 to I6 (ca3RateLine with place
+ * `import`); simplifiedRegimeFiling (acquisitionsOrImports) gives how often
+ * (CGI 287, 3 ter). Line 01 of the CA12 takes only imports free of tax
+ * (CGI 275).
+ */
+export function ca12ImportLine(millesime: number): ForMillesime<{ line: null; form: '3310-CA3-SD' }> {
+  const sources = sourcesOf('ca12', millesime)
+  if (!sources) return { available: false, millesime }
+  const m = millesime === 2025 ? Ca12Imports_2025 : Ca12Imports
+  const r = m.declarationDesImportations({})
+  if (r.ligneDeLaCa12 || r.formulaire.tag !== 'DeclarationDuRegimeReelNormal') throw new Error('unexpected CA12 import rule')
+  return { available: true, millesime, sources, line: null, form: '3310-CA3-SD' }
 }
 
 /** Where a regularisation goes on the CA12: line 18 of cadre I, line 25 of cadre II, or the frame of line 25A (flat-rate coefficient). */

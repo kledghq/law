@@ -1,0 +1,569 @@
+> Module Ras2494_2026_declaration
+
+## Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source
+
+_Cerfa n° 10325*31, impots.gouv.fr, retrieved 2026-12-19: 2494-sd_5450.pdf, pages 1 à 4._
+
+**Déclaration n° 2494-SD (millésime 2026) de la retenue à la source sur
+certaines sommes payées à des personnes domiciliées ou établies hors de
+France (articles 182 A, 182 A bis, 182 B et 1671 A du code général des
+impôts).** Le champ Déclaration fait les colonnes que le formulaire calcule et
+ses totaux, à partir des lignes que le déclarant y porte :
+
+- page 3 (traitements, salaires, pensions et rentes viagères, article 182 A) :
+  colonne 9 = colonne 7 × 12 % et colonne 10 = colonne 8 × 20 % (8 % et
+  14,4 % dans les départements d'outre-mer, note 5), arrondies à l'euro le plus
+  voisin (note 6), colonne 11 = colonne 9 + colonne 10 ; les totaux des
+  colonnes 3, 4 et 6 à 11 ;
+- page 4 (prestations artistiques ou sportives, et autres revenus de l'article
+  182 B) : la retenue de chaque ligne en colonne 6 (prestations artistiques ou
+  sportives) ou en colonne 7 (autres revenus), les totaux des colonnes 3, 4, 6
+  et 7 ;
+- page 1 : les totaux de la colonne 11 de la page 3, des colonnes 6 et 7 de la
+  page 4, et leur somme, le total des sommes à payer par virement ;
+- la date limite du versement, le 15 du mois qui suit le trimestre civil du
+  paiement (page 1) ;
+- la majoration de 0,2 % du montant payé par chèque, d'au moins 60 €, de
+  l'article 1738 (note 2).
+
+Lectures. Les montants portés en euros sont arrondis à l'euro le plus voisin,
+comme le disent les notes 2 et 6 pour la page 3 ; le formulaire ne dit rien
+de la page 4, où les mêmes arrondis sont faits. Les totaux additionnent les
+montants arrondis. Les taux de la page 3 sont les taux imprimés. La
+répartition de la base entre les colonnes 6 à 8 (le barème de la note 4), la
+base et le taux de chaque ligne de la page 4 et sa retenue (articles 182 A bis
+et 182 B, abattement de 10 % de la note 3, taux de 15 %, 25 % ou 75 % de la
+note 4, conventions fiscales des notes 1 et 2), le seuil de 8 € par mois
+(note 6) et la colonne 12 de la page 3 et la colonne 8 de la page 4
+(observations) sont laissés au déclarant. La retenue sur les gains tirés de
+« management packages » (article 182 A ter, note 7) ne se déclare pas ici.
+
+```catala-metadata
+déclaration énumération ColonneDeLaRetenue:
+  # Colonne 6 de la page 4 : prestations artistiques ou sportives.
+  -- PrestationsArtistiquesOuSportives
+  # Colonne 7 de la page 4 : autres revenus de l'article 182 B.
+  -- AutresRevenus
+
+déclaration structure LigneDeLaPage3:
+  # Colonne 3 : montant des sommes à payer avant retenue.
+  donnée montant contenu argent
+  # Colonne 4 : base de la retenue.
+  donnée base contenu argent
+  # Colonnes 6, 7 et 8 : fractions de la base taxables à 0 %, 12 % et 20 %.
+  donnée fraction_à_0 contenu argent
+  donnée fraction_à_12 contenu argent
+  donnée fraction_à_20 contenu argent
+  # Activité exercée ou arrérages payés dans un département d'outre-mer
+  # (note 5).
+  donnée outre_mer contenu booléen
+
+déclaration structure ColonnesDeLaPage3:
+  donnée colonne_3 contenu argent
+  donnée colonne_4 contenu argent
+  donnée colonne_6 contenu argent
+  donnée colonne_7 contenu argent
+  donnée colonne_8 contenu argent
+  donnée colonne_9 contenu argent
+  donnée colonne_10 contenu argent
+  donnée colonne_11 contenu argent
+
+déclaration structure LigneDeLaPage4:
+  # Colonne 3 : montant brut des sommes payées aux bénéficiaires.
+  donnée montant_brut contenu argent
+  # Colonne 4 : base de la retenue.
+  donnée base contenu argent
+  # Colonne 5 : taux applicable.
+  donnée taux contenu décimal
+  # La retenue effectuée, portée en colonne 6 ou 7 selon le revenu.
+  donnée retenue contenu argent
+  donnée colonne contenu ColonneDeLaRetenue
+
+déclaration structure ColonnesDeLaPage4:
+  donnée colonne_3 contenu argent
+  donnée colonne_4 contenu argent
+  donnée colonne_5 contenu décimal
+  donnée colonne_6 contenu argent
+  donnée colonne_7 contenu argent
+
+déclaration champ d'application Déclaration:
+  # L'année et le trimestre civil (1 à 4) des paiements.
+  entrée année contenu entier
+  entrée trimestre contenu entier
+  entrée lignes_page_3 contenu liste de LigneDeLaPage3
+  entrée lignes_page_4 contenu liste de LigneDeLaPage4
+  # Le versement est fait par chèque et non par virement (note 2).
+  entrée payé_par_chèque contenu booléen
+  résultat page_3 contenu liste de ColonnesDeLaPage3
+  résultat page_4 contenu liste de ColonnesDeLaPage4
+  # Ligne TOTAUX de la page 3.
+  résultat totaux_page_3 contenu ColonnesDeLaPage3
+  # Ligne TOTAUX de la page 4 (la colonne 5 n'a pas de total : 0).
+  résultat totaux_page_4 contenu ColonnesDeLaPage4
+  # Page 1, récapitulation.
+  résultat total_colonne_11_page_3 contenu argent
+  résultat total_colonne_6_page_4 contenu argent
+  résultat total_colonne_7_page_4 contenu argent
+  résultat total_à_payer contenu argent
+  résultat date_limite contenu date
+  résultat majoration_chèque contenu argent
+```
+
+```catala
+champ d'application Déclaration:
+  # Page 3, colonne 9 : « Col. 7 x 12 % (6) (ou 8 %) » ; colonne 10 : « Col.
+  # 8 x 20 % (6) (ou 14,4 %) » ; colonne 11 : « MONTANT de la retenue (col. 9
+  # + col. 10) ». Note 6 : « Les sommes calculées dans les colonnes 9 et 10
+  # sont arrondies à l'euro le plus voisin. » Colonne 12 (observations) :
+  # laissée au déclarant.
+  définition page_3 égal à
+    transforme chaque l parmi lignes_page_3 en
+      (soit c9 égal à
+         arrondi de (l.fraction_à_12 * (si l.outre_mer alors 8 % sinon 12 %))
+       dans
+       soit c10 égal à
+         arrondi de (l.fraction_à_20 * (si l.outre_mer alors 14,4 % sinon 20 %))
+       dans
+       ColonnesDeLaPage3 {
+         -- colonne_3: arrondi de l.montant
+         -- colonne_4: arrondi de l.base
+         -- colonne_6: arrondi de l.fraction_à_0
+         -- colonne_7: arrondi de l.fraction_à_12
+         -- colonne_8: arrondi de l.fraction_à_20
+         -- colonne_9: c9
+         -- colonne_10: c10
+         -- colonne_11: c9 + c10 })
+
+  # « TOTAUX » de la page 3.
+  définition totaux_page_3 égal à ColonnesDeLaPage3 {
+    -- colonne_3: somme argent de (transforme chaque c parmi page_3 en c.colonne_3)
+    -- colonne_4: somme argent de (transforme chaque c parmi page_3 en c.colonne_4)
+    -- colonne_6: somme argent de (transforme chaque c parmi page_3 en c.colonne_6)
+    -- colonne_7: somme argent de (transforme chaque c parmi page_3 en c.colonne_7)
+    -- colonne_8: somme argent de (transforme chaque c parmi page_3 en c.colonne_8)
+    -- colonne_9: somme argent de (transforme chaque c parmi page_3 en c.colonne_9)
+    -- colonne_10: somme argent de (transforme chaque c parmi page_3 en c.colonne_10)
+    -- colonne_11: somme argent de (transforme chaque c parmi page_3 en c.colonne_11) }
+
+  # Page 4 : « MONTANT EN EUROS de la retenue effectuée (prestations
+  # artistiques ou sportives) » en colonne 6, « (autres revenus) » en colonne
+  # 7. Colonne 8 (observations) : laissée au déclarant.
+  définition page_4 égal à
+    transforme chaque l parmi lignes_page_4 en
+      ColonnesDeLaPage4 {
+        -- colonne_3: arrondi de l.montant_brut
+        -- colonne_4: arrondi de l.base
+        -- colonne_5: l.taux
+        -- colonne_6:
+          (selon l.colonne sous forme
+           -- PrestationsArtistiquesOuSportives: arrondi de l.retenue
+           -- AutresRevenus: 0 €)
+        -- colonne_7:
+          (selon l.colonne sous forme
+           -- PrestationsArtistiquesOuSportives: 0 €
+           -- AutresRevenus: arrondi de l.retenue) }
+
+  # « TOTAUX » de la page 4.
+  définition totaux_page_4 égal à ColonnesDeLaPage4 {
+    -- colonne_3: somme argent de (transforme chaque c parmi page_4 en c.colonne_3)
+    -- colonne_4: somme argent de (transforme chaque c parmi page_4 en c.colonne_4)
+    -- colonne_5: 0,0
+    -- colonne_6: somme argent de (transforme chaque c parmi page_4 en c.colonne_6)
+    -- colonne_7: somme argent de (transforme chaque c parmi page_4 en c.colonne_7) }
+
+  # Page 1 : « Total de la colonne 11 de la page 3 », « Total de la colonne
+  # 6 de la page 4 », « Total de la colonne 7 de la page 4 ».
+  définition total_colonne_11_page_3 égal à totaux_page_3.colonne_11
+  définition total_colonne_6_page_4 égal à totaux_page_4.colonne_6
+  définition total_colonne_7_page_4 égal à totaux_page_4.colonne_7
+
+  # « TOTAL DES SOMMES À PAYER PAR VIREMENT(2) AU SERVICE DES IMPÔTS DES
+  # ENTREPRISES (en euros) ».
+  définition total_à_payer égal à
+    total_colonne_11_page_3 + total_colonne_6_page_4 + total_colonne_7_page_4
+
+  # « au plus tard le 15 du mois suivant le trimestre civil au cours duquel a
+  # lieu le paiement ».
+  définition date_limite égal à
+    si trimestre >= 4
+    alors Date.depuis_année_mois_jour de (année + 1), 1, 15
+    sinon Date.depuis_année_mois_jour de année, (trimestre * 3 + 1), 15
+
+  # Note 2 : « une majoration de 0,2 % du montant payé par chèque avec
+  # application d'une majoration minimum de 60 € ».
+  définition majoration_chèque égal à
+    si payé_par_chèque et total_à_payer > 0 €
+    alors
+      (soit m égal à total_à_payer * 0,2 % dans si m < 60 € alors 60 € sinon m)
+    sinon 0 €
+```
+
+### Formulaire
+
+￼
+
+DÉCLARATION DE LA RETENUE À LA SOURCE
+
+SUR CERTAINES SOMMES PAYÉES PAR LES DÉBITEURS
+
+N° 10325 * 31
+
+QUI EXERCENT UNE ACTIVITÉ EN FRANCE
+
+À DES PERSONNES DOMICILIÉES OU ÉTABLIES HORS DE FRANCE | N° 2494-SD
+
+[Articles 182A. 182 A bis, 182 B et 1671 A du Code général des impôts] (1)
+
+Les sommes retenues en application des articles 182 A, 182 A bis et 182 B du Code général des impôts doivent être versées au
+
+service des impôts des entreprises du lieu de domicile ou du siège de la partie versante au plus tard le 15 du mois suivant le
+
+trimestre civil au cours duquel a lieu le paiement.
+
+Nouveauté : la présente déclaration, qui doit accompagner le versement, est à produire en un seul exemplaire.
+
+Déclaration afférente au ................................................................... 2026
+
+Indiquez ici le trimestre au cours duquel ont été payées les sommes donnant lieu à retenue
+
+N° SIRET | CODE APE
+
+Désignation de la partie versante
+
+Nom et prénom ou dénomination sociale...........................
+
+Complément d’adresse (bâtiment, escalier, étage, etc.)...........
+
+Numéro dans la voie, type et nom de la voie .......................
+
+Commune non siège d’un bureau distributeur (éventuellement)........
+
+Code postal et commune de destination (ou bureau distributeur).........
+
+Récapitulation des retenues inscrites pages 3 et 4
+
+Retenues afférentes à des traitements, salaires, pensions et rentes viagères :
+
+Total de la colonne 11 de la page 3............................................................................... | ....................................................€
+
+Retenues effectuées sur les rémunérations des prestations artistiques ou sportives :
+
+Total de la colonne 6 de la page 4 ............................................................................... | ...................................................€
+
+Retenues effectuées sur les autres revenus
+
+Total de la colonne 7 de la page 4 ............................................................................... | ...................................................€
+
+TOTAL DES SOMMES À PAYER PAR VIREMENT(2) AU SERVICE DES IMPÔTS DES ENTREPRISES
+
+(en euros)....................................................€
+
+À remplir par la partie versante | SIE N° du dossier | Clé
+
+2026
+
+Mars
+
+À ......................................................................................................, le ..................................................... | RÉSERVÉ AU SERVICE | DATE DE RÉCEPTION ............................
+
+-
+
+(SDNC-DGFiP)
+
+PRISE EN RECETTE | PRISE EN CHARGE
+
+Signature : | Droits............................................................................... Droits......................................................................
+
+N°.........................................................................................
+
+N°................................................................................
+
+–
+
+2494-SD | Pénalités.......................................................................
+
+Date................................................................................... Date..........................................................................
+
+N°
+
+(1) Ces dispositions sont applicables sous réserve des conventions fiscales conclues par la France dont la liste figure au BOI-ANNX-000306 ;
+
+(2) En application de l’article 1738 du Code général des impôts le non-respect de l’obligation de paiement par virement entraîne une majoration de 0,2 % du montant payé
+
+par chèque avec application d’une majoration minimum de 60 €.
+
+En application de la loi n° 78·17 du 6 janvier 1978 dite «Informatique et libertés», vous pouvez accéder aux données vous concernant, sous réserve que cela ne porte pas atteinte à la recherche des infractions
+
+fiscales, et les laire rectifier, sous réserve des procédures du code général des impôts et du livre des procédures fiscales. Les demandes sont à adresser au centre des finances publiques dont vous relevez.
+
+Les données portées sur les déclarations de revenus sont utilisées pour la gestion de l’impôt sur le revenu, de la taxe d’habitation et de la contribution à l’audiovisuel public. Elles sont rapprochées des
+
+déclarations relatives à l’impôt de solidarité sur la fortune. Les organismes chargés de la gestion d’assurance vieillesse, d’allocations familiales, de régime complémentaire et du contrôle des cotisations des
+
+professions indépendantes sont, sur leur demande, destinataires d’informations issues du traitement de la déclaration de revenus de leurs seuls allocataires, pensionnés ou assurés.
+
+Retenues effectuées sur les traitements, salaires, pensions et rentes viagères [art. 182 A du CGI) (1) à l’exception
+
+des rémunérations des prestations artistiques ou sportives (voir page 4) et de la fraction du gain net tiré de
+
+« management packages » imposée selon les règles des traitements et salaires (7)
+
+ÉTAT | MONTANT | BASE | DURÉE
+
+ou territoire | des sommes | de la | de l’activité
+
+NOM ET PRÉNOMS ET ADRESSE COMPLÈTE
+
+du | à payer | retenue | ou de
+
+du domicile fiscal du bénéficiaire des revenus | domicile | avant | en euros (3) | la période
+
+(adresse à l’étranger) | fiscal | retenue | à laquelle
+
+en euros (2) | s’applique
+
+le paiement
+
+1 | 2 | 3 | 4 | 5
+
+€ | €
+
+TOTAUX .............................
+
+(1) Sous réserve des stipulations des conventions fiscales, les traitements et salaires versés à un résident d’un autre Etat ou territoire au titre d’une activité
+
+exercée en France, sont soumis à une retenue à la source. Ce principe comporte des exceptions notamment pour les missions de courte durée ainsi que
+
+pour les rémunérations versées à certains travailleurs frontaliers, aux professeurs, aux chercheurs ou aux étudiants.
+
+Les conventions fiscales prévoient généralement que les pensions et rentes viagères versées par un débiteur sis en France à un résident d’un autre Etat
+
+ou territoire ne sont pas soumises à une retenue à la source. Les pensions versées en application de la législation sur la sécurité sociale peuvent toutefois
+
+être soumises à une telle retenue si la convention applicable le prévoit. Les pensions et rentes publiques sont, sauf stipulations contraires, soumises à une
+
+retenue à la source.
+
+Un tableau d’analyse des règles applicables au 1er janvier 2017 aux pensions privées et publiques est contenu dans l’annexe à la notice 2041 E-NOT.
+
+(2) Le montant, arrondi à l’euro le plus voisin, à faire figurer dans cette colonne, correspond au montant net à payer avant déduction de la retenue à la source.
+
+Il tient compte, conformément aux règles de droit commun, des avantages en nature. Toutefois, les pensions servies par un débiteur établi ou domicilié en
+
+France métropolitaine à des personnes ayant leur domicile fiscal en Polynésie française, aux Iles Wallis et Futuna, dans les Terres australes et antarctiques
+
+françaises et en Nouvelle-Calédonie seront retenues à concurrence de 60 %.
+
+(3) La base est déterminée à partir de la colonne 3 comme en matière d’Impôt sur le revenu, soit en pratique :
+
+• Traitements et salaires : colonne 3 diminuée de la déduction normale de 10 % pour frais professionnels ;
+
+• Pensions et rentes viagères à titre gratuit : colonne 3 diminuée de l’abattement de 10 % ;
+
+• Rentes viagères à titre onéreux : à retenir dans les proportions ci-après, selon l’âge du bénéficiaire au moment de l’entrée en jouissance (moins
+
+de 50 ans) : 70 % ; (50 à 59 ans) : 50 % ; (60 à 69 ans) : 40 % ; (plus de 69 ans) : 30 %
+
+FRACTION DE LA SOMME EN EUROS
+
+col. 4 taxable au taux (4) de | Col. 7
+
+Col. 8 | MONTANT
+
+x 12 % (6) | x 20 % (6) | de la retenue | OBSERVATIONS
+
+12 % | 20 %
+
+(ou 8 %) | (ou 14,4 %) | (col. 9 + col. 10)
+
+0 % | (DOM : 8 %) | (DOM : 14,4 %)
+
+(5) | (5)
+
+6 | 7 | 8 | 9 | 10 | 11 | 12
+
+€ | € | € | € | € | €
+
+À reporter en page 1
+
+(4) Le taux de 12 % s’applique à la fraction de la base d’imposition comprise entre les sommes ci-après, selon la durée d’activité ou la période correspondant
+
+au paiement.
+
+Durée d’activité ou période à laquelle s’applique le paiement | Année | Trimestre | Mois * | Semaine * | Jour *
+
+Au-delà de | 17 275 € | 4 319 € | 1 440 € | 332 € | 55 €
+
+Taux de 12 % | jusqu’à | 50 112 € | 12 528 € | 4 176 € | 964 € | 161 €
+
+Taux de 20 % | au-delà de | 50 112 € | 12 528 € | 4 176 € | 964 € | 161 €
+
+Lorsque la durée d’activité ou la période correspondant au paiement diffère de celles visées ci-contre, Il convient d’utiliser le barème journalier pour les
+
+salaires et le barème hebdomadaire pour les pensions, toute journée à temps partiel ou toute fraction de semaine étant comptée pour une unité. La
+
+fraction de la base d’imposition inférieure au minimum ci-dessus est à ranger dans la colonne 6 « Taux 0 ». celle qui est supérieure au plafond d’application
+
+du taux de 12 % est taxable à 20 % (col. 8). Les sommes portées dans les colonnes 6 à 8 sont arrondies à l’euro supérieur s’agissant des limites des tranches
+
+annuelles du barème et à l’euro le plus proche s’agissant des limites infra annuelles.
+
+(5) Les taux de 12 % et 20 % sont ramenés à 8 % et 14,4 % dans les départements d’outre-mer (si l’activité y est exercée ou si le paiement des arrérages est
+
+opéré dans ces départements).
+
+(6) Les sommes calculées dans les colonnes 9 et 10 sont arrondies à l’euro le plus voisin. La retenue n’est pas effectuée si son montant pour un mois déterminé
+
+est inférieur à 8 € par salarié, pensionné ou crédirentier.
+
+(7) Pour plus de précisions sur les modalités d’imposition du gain net tiré de « management packages », il convient de se reporter au BOI-RSA-ES-20-60
+
+Retenues effectuées sur les rémunérations des prestations artistiques [art. 182 A et 182 A bis du CGI] ou sportives [art. 182 B-I-d du CGI] (1) et sur les revenus visés à l’article 182 B du CGI (2)
+
+ÉTAT | MONTANT BRUT | BASE | TAUX | MONTANT EN EUROS | MONTANT EN EUROS
+
+NOM ET PRÉNOMS OU RAISON SOCIALE
+
+ou territoire du | EN EUROS | EN EUROS | applicable | de la retenue | de la retenue
+
+et adresse complète du domicile fiscal ou du siège | domicile fiscal | des sommes | de la retenue | effectuée | effectuée | OBSERVATIONS
+
+(4)
+
+du bénéficiaire des revenus (adresse à l’étranger) | ou du siège | payées | (3) | (prestations artistiques | (autres revenus)
+
+aux bénéficiaires | ou sportives)
+
+1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+€ | € | % | € | €
+
+TOTAUX ...................
+
+À reporter en page 1 | À reporter en page 1
+
+(1) Sous réserve des conventions fiscales, la rémunération versée au titre d’une prestation artistique ou au titre d’une prestation sportive est soumise à une retenue à la source lorsque :
+
+- le débiteur de la rémunération exerce une activité en France, quel que soit le lieu de son domicile fiscal ou de son siège ;
+
+- la rémunération correspond à une prestation fournie en France, par un ou des artistes ou sportifs ou par une personne morale sous le couvert de laquelle le ou les artistes ou sportifs exercent leurs activités ou à une prestation utilisée en France, quel que
+
+soit le lieu où la prestation a été fournie :
+
+Ces dispositions concernent essentiellement les rémunérations des prestations matériellement exécutées en France par les artistes du spectacle et les sportifs ainsi que les rémunérations versées aux artistes-interprètes pour une prestation matériellement
+
+exécutée en France ou pour les enregistrements de leur interprétation, exécution ou présentation effectivement utilisés en France.
+
+(2) Les conventions fiscales prévoient selon la nature des revenus en cause :
+
+- une exonération d’impôt en France :dans ce cas, aucune retenue à la source n’est à effectuer par la partie versante ;
+
+- une limitation du taux de la retenue à appliquer : dans ce cas, il conviendra de retenir le taux prévu par la convention à appliquer compte tenu de la nature des revenus en cause ;
+
+- l’application du taux de droit commun.
+
+(3) La base de la retenue à la source pour les rémunérations versées au titre d’une prestation artistique visée à l’article 182 A bis est constituée du montant brut diminué d’un abattement de 10 %. La base de la retenue à la source des autres rémunérations
+
+(prestations sportives et autres revenus visés à l’article 182 B) est constituée de leur montant brut. La base de la retenue visée à l’article 182 B du CGI est déterminée sous déduction d’un abattement de 10 %, lorsque le bénéficiaire de ces sommes ou pro-
+
+duits est une personne morale ou un organisme dont les résultats ne sont pas imposés à l’impôt sur le revenu entre les mains d’un associé et dont le siège ou l’établissement stable dans le résultat duquel les sommes ou produits sont inclus est situé dans
+
+un État membre de l’Union européenne ou dans un autre État partie à l’accord sur l’Espace économique européen ayant conclu avec la France une convention d’assistance administrative en vue de lutter contre la fraude et l’évasion fiscales et n’étant pas
+
+non coopératif au sens de l’article 238-0 A du CGI.
+
+(4) Sous réserve des conventions fiscales, le taux de la retenue à la source est en principe fixé à 15 % pour les rémunérations des prestations artistiques et sportives et à 25 % pour les autres revenus visés à l’article 182 B.
+
+Les taux applicables aux revenus, autres que les salaires, visés aux a, b, c et d du l de l’article 182 B et du VI de l’article 182 A bis sont portés à 75 % lorsque le bénéficiaire est domicilié ou établi dans un État ou un territoire non coopératif au sens de l’article
+
+238-0 A du CGI. Ce taux majoré n’est pas appliqué si le débiteur apporte la preuve que les sommes payées en rémunération de prestations de toute nature ou de prestations sportives ou artistiques correspondent à des opérations réellement effectuées
+
+qui ont principalement un objet et un effet autres que de permettre leur localisation dans un État ou territoire non coopératif.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat r contenu Déclaration
+
+champ d'application TestDéclaration:
+  # Une redevance de 1 000,40 € à 25 %, une prestation artistique de 2 000
+  # € (base 1 800 €, 15 %), un salaire en métropole.
+  définition r égal à résultat de Déclaration avec {
+    -- année: 2026 -- trimestre: 2 -- payé_par_chèque: faux
+    -- lignes_page_3: [ LigneDeLaPage3 {
+         -- montant: 20 000 € -- base: 18 000 €
+         -- fraction_à_0: 17 275 € -- fraction_à_12: 725 €
+         -- fraction_à_20: 0 € -- outre_mer: faux } ]
+    -- lignes_page_4: [
+         LigneDeLaPage4 {
+           -- montant_brut: 1 000,40 € -- base: 1 000,40 € -- taux: 25 %
+           -- retenue: 250,10 € -- colonne: AutresRevenus };
+         LigneDeLaPage4 {
+           -- montant_brut: 2 000 € -- base: 1 800 € -- taux: 15 %
+           -- retenue: 270 € -- colonne: PrestationsArtistiquesOuSportives } ]
+  }
+  # 725 × 12 % = 87.
+  assertion r.total_colonne_11_page_3 = 87 €
+  assertion r.totaux_page_3.colonne_3 = 20 000 €
+  assertion r.total_colonne_6_page_4 = 270 €
+  assertion r.total_colonne_7_page_4 = 250 €
+  assertion r.totaux_page_4.colonne_3 = 3 000 €
+  assertion r.total_à_payer = 607 €
+  assertion r.date_limite = |2026-07-15|
+  assertion r.majoration_chèque = 0 €
+
+#[test]
+déclaration champ d'application TestOutreMerEtQuatrièmeTrimestre:
+  résultat r contenu Déclaration
+
+champ d'application TestOutreMerEtQuatrièmeTrimestre:
+  # DOM : 8 % et 14,4 %. 1 000 × 8 % = 80 ; 1 003 × 14,4 % = 144,43 -> 144.
+  définition r égal à résultat de Déclaration avec {
+    -- année: 2026 -- trimestre: 4 -- payé_par_chèque: vrai
+    -- lignes_page_3: [ LigneDeLaPage3 {
+         -- montant: 60 000 € -- base: 54 000 €
+         -- fraction_à_0: 0 € -- fraction_à_12: 1 000 €
+         -- fraction_à_20: 1 003 € -- outre_mer: vrai } ]
+    -- lignes_page_4: []
+  }
+  assertion r.total_colonne_11_page_3 = 224 €
+  assertion r.total_à_payer = 224 €
+  assertion r.date_limite = |2027-01-15|
+  # 0,2 % de 224 € = 0,45 € : la majoration minimum de 60 €.
+  assertion r.majoration_chèque = 60 €
+
+#[test]
+déclaration champ d'application TestGrandsMontants:
+  résultat r contenu Déclaration
+
+champ d'application TestGrandsMontants:
+  # 2^33 centimes de redevances à 25 % : 85 899 345,92 € x 25 % = 21 474
+  # 836,48 €, porté 21 474 836 € ; payé par chèque : 0,2 %.
+  définition r égal à résultat de Déclaration avec {
+    -- année: 2026 -- trimestre: 1 -- payé_par_chèque: vrai
+    -- lignes_page_3: []
+    -- lignes_page_4: [ LigneDeLaPage4 {
+         -- montant_brut: 85 899 345,92 € -- base: 85 899 345,92 €
+         -- taux: 25 % -- retenue: 21 474 836,48 €
+         -- colonne: AutresRevenus } ]
+  }
+  assertion r.totaux_page_4.colonne_3 = 85 899 346 €
+  assertion r.total_colonne_7_page_4 = 21 474 836 €
+  assertion r.total_à_payer = 21 474 836 €
+  assertion r.date_limite = |2026-04-15|
+  assertion r.majoration_chèque = 42 949,67 €
+
+#[test]
+déclaration champ d'application TestVide:
+  résultat r contenu Déclaration
+
+champ d'application TestVide:
+  définition r égal à résultat de Déclaration avec {
+    -- année: 2026 -- trimestre: 3 -- payé_par_chèque: vrai
+    -- lignes_page_3: [] -- lignes_page_4: [] }
+  assertion r.total_à_payer = 0 €
+  assertion r.majoration_chèque = 0 €
+  assertion r.date_limite = |2026-10-15|
+```

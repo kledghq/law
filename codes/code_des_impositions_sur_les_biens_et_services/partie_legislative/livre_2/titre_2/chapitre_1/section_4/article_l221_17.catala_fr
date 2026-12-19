@@ -1,0 +1,139 @@
+> Module Cibs_l221_17
+
+## Code des impositions sur les biens et services, article L221-17
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre I : CHAMP D'APPLICATION ; Section 4 : Intrants des opérations d'aval et lien direct_
+
+**Disparition d'un bien sans opération d'aval, à compter de 2027.** Le champ
+Disparition dit si le lien direct et immédiat d'un bien qui disparaît avec les
+opérations d'aval est réputé définitivement rompu : oui, sauf s'il est établi
+que la disparition résulte d'une destruction ou d'une perte qui n'est pas
+étrangère à l'exercice des activités économiques de l'assujetti, ou d'un vol.
+
+Lecture retenue. « qui n'est pas étrangère à l'exercice des activités
+économiques » qualifie la destruction comme la perte ; le vol établi suffit.
+Une disparition dont la cause n'est pas établie rompt le lien. Avant le
+1er janvier 2027, pas de règle (AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22117_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CauseDeLaDisparition:
+  -- Destruction
+  -- Perte
+  -- Vol
+  # Cause inconnue ou autre.
+  -- AutreCause
+
+déclaration champ d'application Disparition:
+  entrée date_appréciation contenu date
+  entrée cause contenu CauseDeLaDisparition
+  # La cause est établie (justifiée).
+  entrée cause_établie contenu booléen
+  # La destruction ou la perte n'est pas étrangère à l'exercice des
+  # activités économiques de l'assujetti.
+  entrée liée_aux_activités_économiques contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat lien_rompu contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22117_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525250
+
+Lorsqu'un bien disparaît sans faire l'objet d'une opération d'aval, le lien
+direct et immédiat mentionné à l'article L. 221-15 est réputé être
+définitivement rompu.
+
+Le premier alinéa n'est pas applicable lorsqu'il est établi que la disparition
+résulte d'une destruction ou d'une perte qui n'est pas étrangère à l'exercice
+des activités économiques de l'assujetti ou d'un vol.
+
+```catala
+champ d'application Disparition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl22117_2027_01_01
+
+  # « Le premier alinéa n'est pas applicable lorsqu'il est établi que la
+  # disparition résulte d'une destruction ou d'une perte qui n'est pas
+  # étrangère à l'exercice des activités économiques de l'assujetti ou d'un
+  # vol. »
+  définition lien_rompu égal à
+    applicable et non (cause_établie et
+      (selon cause sous forme
+       -- Destruction: liée_aux_activités_économiques
+       -- Perte: liée_aux_activités_économiques
+       -- Vol: vrai
+       -- AutreCause: faux))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDisparition:
+  résultat inconnue contenu Disparition
+  résultat vol contenu Disparition
+  résultat vol_non_établi contenu Disparition
+  résultat casse contenu Disparition
+  résultat perte_étrangère contenu Disparition
+  résultat avant contenu Disparition
+
+champ d'application TestDisparition:
+  définition inconnue égal à résultat de Disparition avec {
+    -- date_appréciation: |2027-01-01| -- cause: AutreCause
+    -- cause_établie: vrai -- liée_aux_activités_économiques: vrai }
+  définition vol égal à résultat de Disparition avec {
+    -- date_appréciation: |2027-03-01| -- cause: Vol
+    -- cause_établie: vrai -- liée_aux_activités_économiques: faux }
+  définition vol_non_établi égal à résultat de Disparition avec {
+    -- date_appréciation: |2027-03-01| -- cause: Vol
+    -- cause_établie: faux -- liée_aux_activités_économiques: vrai }
+  définition casse égal à résultat de Disparition avec {
+    -- date_appréciation: |2027-03-01| -- cause: Destruction
+    -- cause_établie: vrai -- liée_aux_activités_économiques: vrai }
+  définition perte_étrangère égal à résultat de Disparition avec {
+    -- date_appréciation: |2027-03-01| -- cause: Perte
+    -- cause_établie: vrai -- liée_aux_activités_économiques: faux }
+  définition avant égal à résultat de Disparition avec {
+    -- date_appréciation: |2026-12-31| -- cause: AutreCause
+    -- cause_établie: faux -- liée_aux_activités_économiques: faux }
+  assertion inconnue.lien_rompu
+  assertion non vol.lien_rompu
+  assertion vol_non_établi.lien_rompu
+  assertion non casse.lien_rompu
+  assertion perte_étrangère.lien_rompu
+  assertion non avant.applicable et non avant.lien_rompu
+```

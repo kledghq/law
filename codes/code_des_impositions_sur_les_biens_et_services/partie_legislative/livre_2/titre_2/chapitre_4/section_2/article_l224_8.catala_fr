@@ -1,0 +1,190 @@
+> Module Cibs_l224_8
+
+## Code des impositions sur les biens et services, article L224-8
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre IV : EXIGIBILITÉ ; Section 2 : Régularisations_
+
+**Régularisation de la déduction d'un bien ou service autre qu'un bien
+d'investissement, à compter de 2027.** Le champ ComplémentOuMinoration dit si
+un évènement rend exigible un complément ou une minoration du droit à
+déduction (1° à 4°) et en donne le montant : la taxe grevant le bien ou le
+service multipliée par la part déductible après l'évènement, moins la taxe
+déjà déduite ; positif, un complément de déduction ; négatif, une minoration
+(la taxe à reverser).
+
+Lectures retenues. Le texte dit quand le complément ou la minoration devient
+exigible, non leur montant : il est la différence entre la déduction que
+donne la nouvelle utilisation (part déductible fournie par l'appelant, selon
+les articles L223-2 et suivants) et celle déjà opérée. Lors d'une rupture du
+lien direct et immédiat (4°, ainsi la disparition de l'article L221-17), rien
+n'est plus déductible : la minoration est toute la taxe déduite. Avant le
+1er janvier 2027, pas de règle (AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2248_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Évènement:
+  # 1° : début de l'utilisation d'un bien non utilisé dès le fait générateur.
+  -- DébutDeLUtilisation
+  # 2°, a : début de l'utilisation en tant qu'intrant d'opérations ouvrant
+  # droit à déduction.
+  -- UtilisationOuvrantDroit
+  # 2°, b : début de l'utilisation en tant qu'intrant d'opérations n'ouvrant
+  # pas droit à déduction.
+  -- UtilisationNOuvrantPasDroit
+  # 3°, a : évolution des exclusions du droit à déduction.
+  -- ModificationDesExclusions
+  # 3°, b : début ou fin d'un régime particulier (L233-23, L234-22,
+  # L255-27).
+  -- RégimeParticulier
+  # 4° : rupture du lien direct et immédiat avec les opérations d'aval.
+  -- RuptureDuLien
+  # Un autre évènement.
+  -- AutreÉvènement
+
+déclaration champ d'application ComplémentOuMinoration:
+  entrée date_appréciation contenu date
+  entrée évènement contenu Évènement
+  # Taxe grevant le bien ou le service.
+  entrée taxe contenu argent
+  # Taxe déjà déduite.
+  entrée taxe_déduite contenu argent
+  # Part de la taxe déductible après l'évènement (0 à 1) ; sans effet lors
+  # d'une rupture du lien.
+  entrée part_déductible contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exigible contenu booléen
+  # Positif : complément de déduction ; négatif : minoration.
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2248_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525045
+
+Le complément ou la minoration de droit à déduction de la taxe grevant un bien
+ou service autre qu'un bien d'investissement devient également exigible lors
+de chacun des évènements suivants :
+
+1° Lorsque le bien n'est pas utilisé dès l'intervention du fait générateur du
+droit à déduction, au début de l'utilisation ;
+
+2° Lorsque l'utilisation du bien est modifiée, selon le cas :
+
+a) Au début de l'utilisation en tant qu'intrant d'opérations ouvrant droit à
+déduction de la taxe d'amont ;
+
+b) Au début de l'utilisation en tant qu'intrant d'opérations n'ouvrant pas
+droit à déduction de la taxe d'amont ;
+
+3° A la date à laquelle intervient :
+
+a) La modification du montant de taxe déductible en raison de l'évolution des
+dispositions de la section 6 du chapitre Ier du présent titre relative aux
+exclusions du droit à déduction ;
+
+b) Le début ou la fin de l'application d'un régime particulier dans les cas
+prévus par les articles L. 233-23, L. 234-22 et L. 255-27 ;
+
+4° Lors de toute rupture du lien direct et immédiat avec les opérations d'aval
+relevant des activités économiques de l'assujetti qui supporte la taxe.
+
+```catala
+champ d'application ComplémentOuMinoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl2248_2027_01_01
+
+  # 1° à 4° : les évènements qui rendent exigible le complément ou la
+  # minoration.
+  définition exigible égal à
+    applicable et non (évènement sous forme AutreÉvènement)
+
+  # 4° : après la rupture du lien, rien n'est déductible.
+  définition montant égal à
+    si non exigible alors 0 €
+    sinon
+      (selon évènement sous forme
+       -- RuptureDuLien: 0 € - taxe_déduite
+       -- n'importe quel: taxe * part_déductible - taxe_déduite)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComplémentOuMinoration:
+  résultat non_imposée contenu ComplémentOuMinoration
+  résultat partielle contenu ComplémentOuMinoration
+  résultat complément contenu ComplémentOuMinoration
+  résultat rupture contenu ComplémentOuMinoration
+  résultat autre contenu ComplémentOuMinoration
+  résultat avant contenu ComplémentOuMinoration
+  résultat grand contenu ComplémentOuMinoration
+
+champ d'application TestComplémentOuMinoration:
+  # 2°, b : 200 € de taxe déduite, le bien sert une opération exonérée.
+  définition non_imposée égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2027-01-01| -- évènement: UtilisationNOuvrantPasDroit
+    -- taxe: 200 € -- taxe_déduite: 200 € -- part_déductible: 0,0 }
+  assertion non_imposée.exigible et non_imposée.montant = -200 €
+  # Utilisation mixte : 40 % déductible.
+  définition partielle égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2027-06-30| -- évènement: UtilisationNOuvrantPasDroit
+    -- taxe: 200 € -- taxe_déduite: 200 € -- part_déductible: 0,4 }
+  assertion partielle.montant = -120 €
+  # 2°, a : un bien en stock non déduit sert une opération taxée.
+  définition complément égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2027-06-30| -- évènement: UtilisationOuvrantDroit
+    -- taxe: 200 € -- taxe_déduite: 0 € -- part_déductible: 1,0 }
+  assertion complément.montant = 200 €
+  définition rupture égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2027-06-30| -- évènement: RuptureDuLien
+    -- taxe: 200 € -- taxe_déduite: 150 € -- part_déductible: 1,0 }
+  assertion rupture.montant = -150 €
+  définition autre égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2027-06-30| -- évènement: AutreÉvènement
+    -- taxe: 200 € -- taxe_déduite: 200 € -- part_déductible: 0,0 }
+  assertion non autre.exigible et autre.montant = 0 €
+  définition avant égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2026-12-31| -- évènement: RuptureDuLien
+    -- taxe: 200 € -- taxe_déduite: 200 € -- part_déductible: 0,0 }
+  assertion non avant.applicable et avant.montant = 0 €
+  # 2^33 centimes déduits, lien rompu.
+  définition grand égal à résultat de ComplémentOuMinoration avec {
+    -- date_appréciation: |2027-06-30| -- évènement: RuptureDuLien
+    -- taxe: 85 899 345,92 € -- taxe_déduite: 85 899 345,92 €
+    -- part_déductible: 1,0 }
+  assertion grand.montant = -85 899 345,92 €
+```
