@@ -1,0 +1,150 @@
+name: law-watch
+
+# Every week, brings the law tree up to date with the law: rebuilds the LEGI
+# database from the DILA open data (sources/dila/fetch.sh: LEGI and JORF, the
+# full archive and every daily one since), rewrites the articles in Markdown
+# (law.py sync) and checks the articles in Catala against LEGI (law.py check:
+# a new version of an article written in Catala fails it).
+#
+# What changed goes to a pull request from the branch law/week-<date>, with a
+# report: the files changed, what law.py check found, and the article
+# versions whose text is only an image in the Journal officiel and still have
+# no PDF in sources/jo/ (scripts/facsimiles.py). When GitHub Actions may not
+# open pull requests in this repository, or when only the check has
+# something to say, the report goes to the issue "Law watch" instead.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Monday 05:17 UTC, after the DILA weekend archives
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: law-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      DATA: /mnt/legal
+      LEGI_ROOT: /mnt/legal/legi
+      JORF_ROOT: /mnt/legal/jorf
+      LEGI_DB: /mnt/legal/legi/legi.sqlite
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Tools (bsdtar as tar, sqlite3, rsync) and room on /mnt
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libarchive-tools sqlite3 rsync
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -sf "$(command -v bsdtar)" "$RUNNER_TEMP/bin/tar"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          sudo mkdir -p "$DATA" && sudo chown "$(id -u):$(id -g)" "$DATA"
+          df -h "$DATA"
+
+      - name: Archives of the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /mnt/legal/legi/full
+            /mnt/legal/legi/daily
+            /mnt/legal/jorf/full
+            /mnt/legal/jorf/daily
+          key: dila-archives-${{ github.run_id }}
+          restore-keys: dila-archives-
+
+      - name: Fetch LEGI and JORF from the DILA and build the database
+        run: sources/dila/fetch.sh
+
+      - name: Keep the archives for next week
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /mnt/legal/legi/full
+            /mnt/legal/legi/daily
+            /mnt/legal/jorf/full
+            /mnt/legal/jorf/daily
+          key: dila-archives-${{ github.run_id }}
+
+      - name: Sync the articles and check the tree
+        id: law
+        run: |
+          python3 -I scripts/law.py sync
+          set +e
+          python3 -I scripts/law.py check > "$RUNNER_TEMP/check.txt" 2>&1
+          echo "check=$?" >> "$GITHUB_OUTPUT"
+          set -e
+          cat "$RUNNER_TEMP/check.txt"
+          python3 -I scripts/facsimiles.py --markdown > "$RUNNER_TEMP/facsimiles.md"
+
+      - name: Pull request or issue with the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK: ${{ steps.law.outputs.check }}
+        run: |
+          set -eu
+          day="$(date -u +%F)"
+          last="$(ls "$LEGI_ROOT/daily" | tail -1)"
+          report="$RUNNER_TEMP/report.md"
+          changed="$(git status --porcelain | wc -l | tr -d ' ')"
+          {
+            echo "Law watch of $day: LEGI up to \`${last:-the full archive}\`."
+            echo
+            echo "## Files rewritten by law.py sync ($changed)"
+            echo
+            if [ "$changed" -gt 0 ]; then
+              echo '```'
+              git status --porcelain | sed 's/^...//' | head -200
+              [ "$changed" -le 200 ] || echo "... and $((changed - 200)) more"
+              echo '```'
+            else
+              echo "None."
+            fi
+            echo
+            echo "## law.py check"
+            echo
+            if [ "$CHECK" = 0 ]; then echo "Passes."; else
+              echo "Fails: a new version of an article in Catala, or a moved article, to bring in by hand."
+              echo
+              echo '```'
+              grep '^error:' "$RUNNER_TEMP/check.txt" | head -100 || true
+              echo '```'
+            fi
+            echo
+            echo "## Article versions only as an image in the JO"
+            echo
+            cat "$RUNNER_TEMP/facsimiles.md"
+            echo
+            echo "Save each PDF once as \`sources/jo/<id>.pdf\` (Légifrance, PDF of the JO issue)."
+          } > "$report"
+          head -c 60000 "$report" > "$report.cut"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$changed" -gt 0 ]; then
+            branch="law/week-$day"
+            git checkout -b "$branch"
+            git add -A
+            git commit -q -m "Law: LEGI up to ${last:-the full archive}" -m "Written by the law-watch workflow (sources/dila/fetch.sh, law.py sync)."
+            git push -f origin "$branch"
+            if gh pr create --base main --head "$branch" --title "Law watch $day" --body-file "$report.cut"; then
+              exit 0
+            fi
+            printf '\n\nBranch: %s (GitHub Actions may not open pull requests here).\n' "$branch" >> "$report.cut"
+          elif [ "$CHECK" = 0 ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          n="$(gh issue list --state open --search 'in:title "Law watch"' --json number --jq '.[0].number // empty')"
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file "$report.cut"
+          else
+            gh issue create --title "Law watch" --body-file "$report.cut"
+          fi
