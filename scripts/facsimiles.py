@@ -11,7 +11,7 @@ its PDF saved once, by hand, as sources/jo/<LEGIARTI or JORFARTI id>.pdf
 (from legifrance.gouv.fr, "Version PDF" of the JO issue named in the
 article). This lists the versions quoted in the tree (codes/, normes/,
 formulaires/...: every "### Version ... | <id>" heading) and says which ones
-have their PDF. Exit 0 either way: the weekly workflow puts the list in its
+have their PDF. Exit 0 either way: the law-watch workflow puts the list in its
 report.
 """
 

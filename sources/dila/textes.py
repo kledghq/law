@@ -23,6 +23,15 @@ TEXTES = os.path.join(ROOT, "textes")
 JORF_ROOT = os.environ.get("JORF_ROOT") or os.path.join(os.path.dirname(ROOT), "jorf")
 JORF_DUMP = os.path.join(JORF_ROOT, "full")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def archives_from(env, default):
+    """The archives to read: the newline-separated list in $env when it is set
+    (fetch.sh passes only the archives not applied yet), else default."""
+    v = os.environ.get(env)
+    if v is None:
+        return default
+    return [a for a in v.splitlines() if a.strip()]
 from legi import text_of  # noqa: E402
 
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -134,7 +143,7 @@ def extract(cids):
         if not row:
             sys.exit(f"unknown text {cid}: run titles first")
         dirs.append(row[0])
-    archives = sorted(glob.glob(os.path.join(ROOT, "full", "*.tar.gz"))) + sorted(glob.glob(os.path.join(ROOT, "daily", "*.tar.gz")))
+    archives = archives_from("LEGI_ARCHIVES", sorted(glob.glob(os.path.join(ROOT, "full", "*.tar.gz"))) + sorted(glob.glob(os.path.join(ROOT, "daily", "*.tar.gz"))))
     for a in archives:
         args = ["tar", "-xzf", a, "-C", TEXTES]
         for d in dirs:
@@ -155,14 +164,19 @@ def jorf(ids):
     """Copy JORF-only texts (version, struct, articles) from the JORF dump into ../textes/jorf/<id>/.
 
     The dump is the full archive then the daily ones after it (JORF_ROOT/full
-    and JORF_ROOT/daily), applied in order so a later archive wins."""
-    archives = sorted(glob.glob(os.path.join(JORF_DUMP, "*.tar.gz")))
-    if not archives:
+    and JORF_ROOT/daily), applied in order so a later archive wins. With
+    JORF_ARCHIVES set, only those archives are read, on top of the copies
+    already in ../textes/jorf (an update)."""
+    full = sorted(glob.glob(os.path.join(JORF_DUMP, "*.tar.gz")))
+    archives = archives_from("JORF_ARCHIVES", full[-1:] + sorted(glob.glob(os.path.join(JORF_ROOT, "daily", "*.tar.gz"))))
+    seed = os.path.join(TEXTES, "jorf")
+    if not archives and not os.path.isdir(seed):
         sys.exit(f"no JORF dump in {JORF_DUMP}")
-    archives = archives[-1:] + sorted(glob.glob(os.path.join(JORF_ROOT, "daily", "*.tar.gz")))
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         merged = os.path.join(tmp, "merged")
         os.makedirs(merged)
+        if os.path.isdir(seed):
+            subprocess.run(["cp", "-R", seed, os.path.join(merged, "seed")], check=True)
 
         def pull(patterns):
             for n, a in enumerate(archives):
@@ -173,10 +187,15 @@ def jorf(ids):
                     subprocess.run(["rsync", "-a", g + "/", merged + "/"], check=True)
                 subprocess.run(["rm", "-rf", part], check=True)
 
+        def newest(pattern):
+            # A copy from an archive read now wins over the one kept from before.
+            found = glob.glob(os.path.join(merged, pattern), recursive=True)
+            return sorted(found, key=lambda f: f.startswith(os.path.join(merged, "seed") + os.sep))
+
         pull([f"*/texte/{k}/*/{i}.xml" for i in ids for k in ("version", "struct")])
         arts = {}
         for i in ids:
-            s = glob.glob(os.path.join(merged, f"**/texte/struct/**/{i}.xml"), recursive=True)
+            s = newest(f"**/texte/struct/**/{i}.xml")
             if not s:
                 sys.exit(f"{i} not in the JORF dump")
             arts[i] = sorted(set(re.findall(r"JORFARTI\d{12}", open(s[0], encoding="utf-8").read())))
@@ -187,11 +206,11 @@ def jorf(ids):
             d = os.path.join(TEXTES, "jorf", i)
             for k in ("version", "struct"):
                 os.makedirs(os.path.join(d, "texte", k), exist_ok=True)
-                src = glob.glob(os.path.join(merged, f"**/texte/{k}/**/{i}.xml"), recursive=True)[0]
+                src = newest(f"**/texte/{k}/**/{i}.xml")[0]
                 subprocess.run(["cp", src, os.path.join(d, "texte", k, f"{i}.xml")], check=True)
             os.makedirs(os.path.join(d, "article"), exist_ok=True)
             for a in arts[i]:
-                src = glob.glob(os.path.join(merged, f"**/article/**/{a}.xml"), recursive=True)
+                src = newest(f"**/article/**/{a}.xml")
                 if src:
                     subprocess.run(["cp", src[0], os.path.join(d, "article", f"{a}.xml")], check=True)
     titles()

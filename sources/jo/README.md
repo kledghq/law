@@ -10,6 +10,6 @@ automated downloads, so each such PDF is saved here once, by hand:
 
 named after the article version that points to it. `python3 -I
 scripts/facsimiles.py` lists the versions held in the tree and says which
-ones still miss their PDF; the weekly law-watch workflow puts that list in
+ones still miss their PDF; the law-watch workflow puts that list in
 its report. A Catala rule written from an image quotes the PDF it was read
 from.
