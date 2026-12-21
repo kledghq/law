@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre II : Milieux physiques ; Titre II : Air et atmosphère ; Chapitre IX : Effet de serre ; Section 4 : Bilan des émissions de gaz à effet de serre et plan climat-énergie territorial_
 
-### Version à compter du 2026-01-01 | LEGIARTI000051732467
+### Version à compter du 2026-12-13 | LEGIARTI000055250216
 
 I. – La métropole de Lyon et les établissements publics de coopération
 intercommunale à fiscalité propre existant au 1er janvier 2015 et regroupant
@@ -31,7 +31,9 @@ l'établissement public ou de la métropole :
 
 1° Les objectifs stratégiques et opérationnels de cette collectivité publique
 afin d'atténuer le changement climatique, de le combattre efficacement et de
-s'y adapter, en cohérence avec les engagements internationaux de la France ;
+s'y adapter, en cohérence avec les engagements internationaux de la France et
+avec la trajectoire définie à l'article L. 229-3. Un décret en Conseil d'Etat
+en précise les modalités d'application ;
 
 2° Le programme d'actions à réaliser afin notamment d'améliorer l'efficacité
 énergétique, de développer de manière coordonnée des réseaux de distribution

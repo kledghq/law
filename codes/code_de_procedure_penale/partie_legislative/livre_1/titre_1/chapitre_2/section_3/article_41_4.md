@@ -2,14 +2,15 @@
 
 _Partie législative ; Livre Ier : De l'exercice de l'action publique et de l'instruction ; Titre Ier : Des autorités chargées de l'action publique et de l'instruction ; Chapitre II : Du ministère public ; Section 3 : Des attributions du procureur de la République_
 
-### Version du 2024-09-30 au 2029-01-01 | LEGIARTI000048442159
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055276766
 
 Au cours de l'enquête ou lorsqu'aucune juridiction n'a été saisie ou que la
 juridiction saisie a épuisé sa compétence sans avoir statué sur la restitution
 des objets placés sous main de justice, le procureur de la République ou le
 procureur général est compétent pour décider, d'office ou sur requête, de la
 restitution de ces objets lorsque la propriété n'en est pas sérieusement
-contestée.
+contestée. Cette décision est notifiée soit au requérant en cas de rejet de la
+demande, soit aux parties intéressées en cas de restitution.
 
 Par dérogation au premier alinéa, dans le cadre de crimes non élucidés,
 définis à l'article 706-106-1, la destruction des scellés est interdite
@@ -18,15 +19,18 @@ prescription de l'action publique.
 
 Il n'y a pas lieu à restitution lorsque celle-ci est de nature à créer un
 danger pour les personnes ou les biens, lorsque le bien saisi est l'instrument
-ou le produit direct ou indirect de l'infraction ou lorsqu'une disposition
-particulière prévoit la destruction des objets placés sous main de justice ;
-la décision de non-restitution prise pour l'un de ces motifs ou pour tout
-autre motif, même d'office, par le procureur de la République ou le procureur
-général peut être déférée par l'intéressé au premier président de la cour
-d'appel ou au conseiller désigné par lui, dans le délai d'un mois suivant sa
-notification, par déclaration au greffe du tribunal ou de la cour ou par
-lettre recommandée avec demande d'avis de réception ; ce recours est
-suspensif.
+ou le produit direct ou indirect de l'infraction, y compris en valeur, ou
+lorsqu'une disposition particulière prévoit la destruction des objets placés
+sous main de justice ; la décision de non-restitution prise pour l'un de ces
+motifs ou pour tout autre motif, même d'office, par le procureur de la
+République ou le procureur général peut être déférée par l'intéressé au
+premier président de la cour d'appel ou au magistrat du siège de la cour
+d'appel désigné par lui, dans le délai de dix jours suivant sa notification,
+par déclaration au greffe du tribunal ou de la cour ou par lettre recommandée
+avec demande d'avis de réception ; ce recours est suspensif.
+
+Une décision de non-restitution produit les mêmes effets qu'une décision de
+confiscation.
 
 Si la restitution n'a pas été demandée ou décidée dans un délai de six mois à
 compter de la décision de classement ou de la décision par laquelle la

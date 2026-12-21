@@ -2,10 +2,11 @@
 
 _Partie réglementaire ; PARTIE 5 : DISPOSITIONS ADMINISTRATIVES ET FINANCIÈRES ; LIVRE Ier : DISPOSITIONS DOMANIALES ; TITRE III : GESTION ET ADMINISTRATION ; Chapitre unique : Gestion et administration des infrastructures de la défense ; Section 2 : Compétence des autorités chargées de l'infrastructure_
 
-### Version à compter du 2020-10-01 | LEGIARTI000042063508
+### Version à compter du 2026-12-17 | LEGIARTI000055268264
 
-Les établissements du service d'infrastructure de la défense participent à la
-mise en œuvre de la politique immobilière en matière de constitution,
+Les services de l'immobilier et de l'infrastructure de défense
+territorialement compétents participent à la mise en œuvre de la politique
+immobilière et d'infrastructure de défense en matière de constitution,
 d'adaptation et d'inventaire permanent du domaine immobilier occupé par les
 formations militaires et autres organismes du ministère de la défense .
 

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre VII : Dispositions particulières aux départements d'outre-mer ainsi qu'à Mayotte et Saint-Pierre-et-Miquelon ; Chapitre Ier : Dispositions particulières aux départements d'outre-mer. ; Section 2 : Dispositions communes relatives à la protection des végétaux_
 
-### Version à compter du 2021-10-22 | LEGIARTI000044233691
+### Version à compter du 2026-12-19 | LEGIARTI000055287286
 
 Pour l'application en Guadeloupe, en Guyane, en Martinique, à La Réunion et à
 Mayotte des dispositions du titre préliminaire du présent livre :
@@ -17,20 +17,15 @@ mentionnés à l'article L. 251-2, ” ;
 2° A l'article L. 201-3, avant les mots : “ de l'article L. 251-3 ”, sont
 insérés les mots : “ du I ” ;
 
-3° L'article L. 201-4 est ainsi modifié :
+3° Le II de l'article L. 201-4 est remplacé par les dispositions suivantes :
 
-a) Le premier alinéa est remplacé par les dispositions suivantes :
+“II. - L'autorité administrative prend toutes les mesures de prévention, de
+surveillance ou de lutte relatives aux dangers phytosanitaires mentionnés aux
+1°, 2° et 5° du I de l'article L. 251-3. Elle peut prendre de telles mesures
+pour les dangers phytosanitaires mentionnés aux 3° et 6° du même I.
 
-“ I.-L'autorité administrative prend toutes mesures de prévention, de
-surveillance ou de lutte relatives aux dangers mentionnés au 3° du I et au 1°
-du II de l'article L. 201-1 et aux dangers phytosanitaires mentionnés aux 1°,
-2° et 5° du I de l'article L. 251-3. Elle peut prendre de telles mesures pour
-les dangers phytosanitaires mentionnés aux 3° et 6° de l'article L. 251-3. ” ;
-
-b) Le II est remplacé par les dispositions suivantes :
-
-“ II.-Les conditions dans lesquelles sont mises en œuvre les mesures relatives
-aux dangers phytosanitaires sont précisées par décret en Conseil d'Etat. ” ;
+Les conditions dans lesquelles sont mises en œuvre les mesures relatives aux
+dangers phytosanitaires sont précisées par décret en Conseil d'Etat.” ;
 
 4° L'article L. 201-5 est ainsi modifié :
 

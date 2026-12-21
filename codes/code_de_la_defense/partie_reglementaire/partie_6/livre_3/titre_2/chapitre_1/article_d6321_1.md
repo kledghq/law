@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE III : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA, EN POLYNÉSIE FRANÇAISE, EN NOUVELLE-CALÉDONIE ET DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES ; Titre II : DISPOSITIONS PARTICULIÈRES AUX ÎLES WALLIS ET FUTUNA ; Chapitre Ier : Dispositions générales_
 
-### Version à compter du 2024-10-03 | LEGIARTI000050300746
+### Version à compter du 2026-12-17 | LEGIARTI000055268340
 
 Pour l'application du présent code dans les îles Wallis et Futuna :
 
@@ -40,10 +40,7 @@ subdivision ;
 référence au directeur régional des finances publiques sont remplacées par la
 référence au directeur chargé de la direction locale des finances publiques ;
 
-11° La référence au directeur de l'établissement du service d'infrastructure
-de la défense et la référence à l'établissement du service d'infrastructure de
-la défense sont remplacées par la référence à la direction d'infrastructure de
-la défense ;
+11° (Abrogé) ;
 
 12° La référence à la commune est remplacée par la référence à la
 circonscription ;

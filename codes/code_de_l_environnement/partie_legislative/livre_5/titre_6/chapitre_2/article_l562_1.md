@@ -2,12 +2,15 @@
 
 _Partie législative ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre VI : Prévention des risques naturels ; Chapitre II : Plans de prévention des risques naturels prévisibles_
 
-### Version à compter du 2023-03-12 | LEGIARTI000047299303
+### Version à compter du 2026-12-13 | LEGIARTI000055250208
 
 I.-L'Etat élabore et met en application des plans de prévention des risques
 naturels prévisibles tels que les inondations, les mouvements de terrain, les
 avalanches, les incendies de forêt, les séismes, les éruptions volcaniques,
-les tempêtes ou les cyclones.
+les tempêtes ou les cyclones. Ces plans tiennent compte, lorsque les données
+disponibles le permettent, de la trajectoire définie à l'article L. 229-3. Un
+décret en Conseil d'Etat définit les modalités de prise en compte de cette
+trajectoire.
 
 II.-Ces plans ont pour objet, en tant que de besoin :
 

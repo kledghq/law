@@ -2,7 +2,7 @@
 
 _Partie législative ; Titre préliminaire : De l'action publique et de l'action civile ; Sous-titre III : Des droits des victimes_
 
-### Version du 2025-07-11 au 2029-01-01 | LEGIARTI000051876482
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055276772
 
 Les officiers et les agents de police judiciaire ou, sous leur contrôle, les
 assistants d'enquête informent par tout moyen les victimes de leur droit :
@@ -29,7 +29,9 @@ conditions définies par décret ;
 
 5° De saisir, le cas échéant, la commission d'indemnisation des victimes
 d'infraction, lorsqu'il s'agit d'une infraction mentionnée aux articles 706-3
-ou 706-14 du présent code ;
+ou 706-14 du présent code, ou l'Agence de gestion et de recouvrement des
+avoirs saisis et confisqués, dans les conditions définies à l'article 706-164
+;
 
 6° D'être informées sur les mesures de protection dont elles peuvent
 bénéficier, notamment les ordonnances de protection prévues au titre XIV du

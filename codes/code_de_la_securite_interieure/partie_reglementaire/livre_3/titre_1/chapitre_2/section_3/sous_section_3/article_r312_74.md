@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 3 : Injonctions préfectorales ; Sous-section 3 : Dessaisissement_
 
-### Version à compter du 2024-06-29 | LEGIARTI000049825541
+### Version à compter du 2026-12-17 | LEGIARTI000055267574
 
 Pour l'application de l'article L. 312-11, le détenteur se dessaisit de
 l'arme, des munitions ou de leurs éléments dans le délai de trois mois qui
@@ -10,9 +10,9 @@ suit la notification de la décision lui ordonnant de s'en dessaisir, selon
 l'une des modalités suivantes :
 
 1° Vente à un armurier ou à un particulier dans les conditions fixées aux
-articles R. 314-16, R. 314-17, R. 314-19 ou R. 314-20 ;
+articles R. 314-16, R. 314-17 ou R. 314-19 ;
 
-2° (Abrogé)
+2° (Abrogé) ;
 
 3° Destruction par un armurier dans les conditions fixées à l'article R.
 314-24 ;

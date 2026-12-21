@@ -2,17 +2,18 @@
 
 _Partie législative ; DEUXIÈME PARTIE : GESTION ; LIVRE II : BIENS RELEVANT DU DOMAINE PRIVÉ ; TITRE II : UTILISATION DU DOMAINE PRIVÉ ; Chapitre II : Dispositions particulières ; Section 1 : Location, mise à disposition et affectation ; Sous-section 2 : Domaine mobilier._
 
-### Version à compter du 2025-06-15 | LEGIARTI000051740511
+### Version à compter du 2026-12-18 | LEGIARTI000055276791
 
 Les biens mobiliers dont, à l'occasion d'une procédure pénale, la propriété a
 été transférée à l'Etat suite à une décision judiciaire définitive peuvent
 être affectés, à titre gratuit, dans les conditions déterminées par arrêté
 interministériel, aux services judiciaires ou à des services de police, des
-unités de gendarmerie, des formations de la marine nationale, des services de
-l'administration pénitentiaire, des établissements publics placés sous la
-tutelle du ministère de la justice, des services de l'administration des
-douanes ou des services de l'Office français de la biodiversité lorsque ces
-services ou unités effectuent des missions de police judiciaire.
+unités de gendarmerie, des formations de la marine nationale, des services
+placés sous l'autorité du ministre de la justice, des établissements publics
+placés sous la tutelle du ministère de la justice, des services de
+l'administration des douanes ou des services de l'Office français de la
+biodiversité lorsque ces services ou unités effectuent des missions de police
+judiciaire.
 
 Lorsque les mêmes biens n'ont pas été affectés à l'un des services mentionnés
 au premier alinéa, ils peuvent être affectés, à titre gratuit, à

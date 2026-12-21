@@ -1,4 +1,4 @@
-## Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services, article 2-3
+## Arrêté du 13 décembre 2022 constatant pour l'année 2023 les montants révisés des tarifs de certaines impositions sur les biens et services indexés sur un indice, une quantité ou toute autre variable, article 2-3
 
 _Chapitre Ier : Tarif normal de la fraction d'accise sur les énergies perçue sur les gaz naturels à usage combustible ; Section 2 : Produits autres que les charbons, les gaz naturels et l'électricité ; Sous-section 1 : Règles de conversion_
 

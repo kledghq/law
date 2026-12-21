@@ -2,12 +2,10 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre IV : Conservation, perte et transfert de propriété ; Section 3 : Transfert de propriété ; Sous-section 2 : Armes soumises à déclaration ou à enregistrement_
 
-### Version à compter du 2018-08-01 | LEGIARTI000037144549
+### Version à compter du 2026-12-17 | LEGIARTI000055267799
 
-Toute personne physique qui transfère à un armurier, ou à un particulier en
-présence d'un armurier ou par l'intermédiaire d'un courtier agréé la propriété
-d'une arme ou d'un élément d'arme de la catégorie C procède à une déclaration
-sur l'imprimé conforme au modèle fixé par l'arrêté prévu à l'article R. 311-6.
-
-Cette déclaration est transmise par l'armurier ou le courtier agréé au préfet
-du département du domicile du déclarant.
+Le transfert de la propriété d'une arme ou d'un élément d'arme de la catégorie
+C entre particuliers s'effectue par l'intermédiaire d'un professionnel
+mentionné à l'article L. 313-2 et titulaire d'une autorisation mentionnée à
+l'article L. 313-3. L'acquéreur de cette arme ou élément d'arme procède à une
+déclaration selon les modalités prévues à l'article R. 312-56.

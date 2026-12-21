@@ -2,9 +2,9 @@
 
 [Code rural et de la pêche maritime](../../../../README.md) › [Partie législative](../../../README.md) › [Livre II : Santé publique vétérinaire et protection des végétaux](../../README.md) › [Titre II : La lutte contre les maladies des animaux](../README.md)
 
-18 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Section 1 : Dispositions communes.](section_1/README.md): 8 articles
+- [Section 1 : Dispositions communes.](section_1/README.md): 9 articles
 - [Section 2 : Dispositions particulières](section_2/README.md): 10 articles

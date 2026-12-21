@@ -2,10 +2,10 @@
 
 [Code des douanes](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre Ier : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE Ier RELATIF AUX PRINCIPES GÉNÉRAUX ET À L'ACTION DE L'ADMINISTRATION DES DOUANES](chapitre_1/README.md): 2 articles
+- [Chapitre Ier : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE Ier RELATIF AUX PRINCIPES GÉNÉRAUX ET À L'ACTION DE L'ADMINISTRATION DES DOUANES](chapitre_1/README.md): 4 articles
 - [Chapitre V : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE V RELATIF AUX QUALIFICATIONS, AUX SANCTIONS ET À LA RESPONSABILITÉ](chapitre_5/README.md): 2 articles
 - [Chapitre VI : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE VI RELATIF AUX PROCÉDURES CONSÉCUTIVES AUX CONTRÔLES ET AUX CONSTATATIONS](chapitre_6/README.md): 7 articles

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE Ier : DISPOSITIONS GÉNÉRALES ; TITRE II : L'AUTORITÉ JUDICIAIRE ET LES PERSONNES CONCOURANT À L'EXÉCUTION ET AU RECOUVREMENT DES CRÉANCES ; Chapitre VI : Procédure de recouvrement des créances commerciales incontestées_
 
-### Version à compter du 2026-12-31 | LEGIARTI000055004587
+### Version à compter du 2026-12-19 | LEGIARTI000055004587
 
 A peine de nullité, le commandement de payer, auquel est joint une copie de la
 facture, contient, outre les mentions prévues à l'article L. 126-2 et la

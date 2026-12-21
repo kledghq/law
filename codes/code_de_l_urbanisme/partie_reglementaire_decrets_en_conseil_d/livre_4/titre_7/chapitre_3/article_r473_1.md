@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre VII : Dispositions diverses ; Chapitre III : Aménagements de domaine skiable_
 
-### Version à compter du 2007-10-01 | LEGIARTI000006820209
+### Version à compter du 2026-12-14 | LEGIARTI000055251364
 
 La demande d'autorisation d'aménagement des pistes de ski alpin est présentée
 par le maître d'ouvrage.
@@ -15,6 +15,3 @@ demande de la commune au préfet en vue de l'institution de la servitude prévue
 l'accord de chacun des propriétaires des terrains concernés par le projet ou
 un titre habilitant le maître de l'ouvrage à réaliser le projet sur le terrain
 et, le cas échéant, l'accord du gestionnaire du domaine public.
-
-Un arrêté des ministres chargés de l'urbanisme et du tourisme fixe le modèle
-de la demande d'autorisation d'aménagement des pistes de ski alpin.

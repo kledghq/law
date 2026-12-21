@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 1 : Prévention_
 
-### Version à compter du 2021-05-31 | LEGIARTI000043414764
+### Version du 2021-05-31 au 2027-01-01 | LEGIARTI000043414764
 
 Une autorisation d'usage à des fins thérapeutiques prend effet à la date à
 laquelle elle est notifiée. Toutefois, une autorisation peut prendre effet à
@@ -47,3 +47,26 @@ L'Agence française de lutte contre le dopage retire la décision d'autorisation
 qu'elle a prise et y substitue celle de l'Agence mondiale antidopage lorsque
 celle-ci, à l'issue de l'examen de la décision en cause, a statué dans un sens
 différent.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055290592
+
+Tout sportif, tout membre du personnel d'encadrement des sportifs, toute
+fédération sportive, tout organe, membre ou préposé d'une fédération sportive,
+tout organe ou préposé de l'Agence nationale du sport signale à l'Agence
+française de lutte contre le dopage tout manquement aux dispositions du
+présent chapitre dont il acquiert la connaissance.
+
+L'Agence française de lutte contre le dopage est informée des faits de dopage
+portés à la connaissance de l'administration.
+
+A cet effet, les personnes ayant informé l'Agence française de lutte contre le
+dopage de ces faits et manquements sont déliées des obligations de secret
+auxquelles elles sont professionnellement astreintes.
+
+Les organismes sportifs internationaux compétents pour diligenter ou effectuer
+les contrôles relatifs à la lutte contre le dopage lors des manifestations
+sportives internationales ainsi que les organisateurs de manifestations
+sportives nationales ou internationales et leurs préposés qui, dans l'exercice
+de leurs fonctions, acquièrent la connaissance de faits délictueux mentionnés
+aux articles L. 232-25 et L. 232-26 les signalent à l'autorité judiciaire
+compétente.

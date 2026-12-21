@@ -2,13 +2,13 @@
 
 _Partie législative ; Livre Ier : Dispositions communes ; Titre VII : Dispositions communes relatives aux contrôles et aux sanctions ; Chapitre II : Recherche et constatation des infractions ; Section 2 : Opérations de recherche et de constatation des infractions_
 
-### Version du 2024-06-26 au 2029-01-01 | LEGIARTI000049778733
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055276778
 
-I.- Lorsqu'ils les ont saisis, les fonctionnaires et agents mentionnés à
+I. - Lorsqu'ils les ont saisis, les fonctionnaires et agents mentionnés à
 l'article L. 172-4 peuvent procéder ou faire procéder à la destruction des
 végétaux et des animaux morts ou non viables.
 
-II.-Sur autorisation du procureur de la République délivrée par tout moyen,
+II. - Sur autorisation du procureur de la République délivrée par tout moyen,
 les fonctionnaires et agents mentionnés à l'article L. 172-4 peuvent procéder
 ou faire procéder au placement des animaux et végétaux viables saisis dans un
 lieu de dépôt prévu à cet effet.
@@ -28,10 +28,10 @@ des dispositions prévues à l'article 99-1 du code de procédure pénale ;
 
 4° Sur autorisation du procureur de la République, à la destruction des biens
 mentionnés au quatrième alinéa de l'article 41-5 du même code qui ne relèvent
-pas des 1°, 2° et 3° du présent II, dans les conditions prévues au cinquième
+pas des 1°, 2° et 3° du présent II, dans les conditions prévues au sixième
 alinéa de l'article 41-5 du code de procédure pénale.
 
-III.-Le placement, la remise dans le milieu naturel et la destruction sont
+III. - Le placement, la remise dans le milieu naturel et la destruction sont
 constatés par procès-verbal.
 
 ### Version à compter du 2029-01-01 | LEGIARTI000052848395

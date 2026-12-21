@@ -2,11 +2,11 @@
 
 [Code de la santé publique](../README.md)
 
-3555 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3556 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Cinquième partie : Produits de santé](partie_5/README.md): 559 articles
+- [Cinquième partie : Produits de santé](partie_5/README.md): 560 articles
 - [Première partie : Protection générale de la santé](partie_1/README.md): 1014 articles
 - [Deuxième partie : Santé de la famille, de la mère et de l'enfant](partie_2/README.md): 204 articles
 - [Troisième partie : Lutte contre les maladies et dépendances](partie_3/README.md): 480 articles

@@ -2,10 +2,10 @@
 
 _Partie réglementaire ; PARTIE 5 : DISPOSITIONS ADMINISTRATIVES ET FINANCIÈRES ; LIVRE Ier : DISPOSITIONS DOMANIALES ; TITRE III : GESTION ET ADMINISTRATION ; Chapitre unique : Gestion et administration des infrastructures de la défense ; Section 3 : Attributions du service d'infrastructure de la défense ; Sous-section 1 : Compétences en matière d'environnement_
 
-### Version à compter du 2017-03-01 | LEGIARTI000033934929
+### Version à compter du 2026-12-17 | LEGIARTI000055268269
 
-Le ministre de la défense définit la politique immobilière de la défense en
-matière d'environnement. Celle-ci met en œuvre les prescriptions résultant des
+Le ministre de la défense définit la politique de la défense en matière
+d'environnement. Celle-ci met en œuvre les prescriptions résultant des
 dispositions suivantes :
 
 1° Les articles R. 181-43, R. 181-45, R. 181-46, R. 181-53 et R. 181-54 ainsi
@@ -27,11 +27,15 @@ ou partiellement de terrains militaires ;
 5° L'article R. 1321-63 du code de la santé publique et les dispositions qui
 en découlent, en matière d'organisation, au sein des installations, services
 et organismes relevant du ministère de la défense, de la police des eaux
-destinées à la consommation humaine.
+destinées à la consommation humaine ;
+
+6° L'article R. 412-68 du code de l'environnement, en ce qui concerne les
+travaux de destruction de haie relevant du ministre de la défense, ou situés
+dans une enceinte placée sous l'autorité de celui-ci.
 
 Pour l'exercice des compétences prévues aux 2° à 4° et par délégation du
 ministre de la défense, les autorités militaires territorialement compétentes
-ont recours à l'établissement du service d'infrastructure de la défense
+ont recours au service de l'immobilier et de l'infrastructure de défense
 territorialement compétent pour l'instruction de ces dossiers et peuvent le
 solliciter pour assurer sa représentation auprès des services déconcentrés de
 l'Etat et des collectivités territoriales.

@@ -2,10 +2,10 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre III : Préparation extemporanée et vente au détail._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045405249
+### Version à compter du 2026-12-19 | LEGIARTI000055287728
 
-I.-Seuls peuvent préparer extemporanément, détenir en vue de leur cession aux
-utilisateurs et délivrer au détail, à titre gratuit ou onéreux, les
+I. - Seuls peuvent préparer extemporanément, détenir en vue de leur cession
+aux utilisateurs et délivrer au détail, à titre gratuit ou onéreux, les
 médicaments vétérinaires :
 
 1° Les pharmaciens titulaires d'une officine ;
@@ -31,7 +31,7 @@ pour les animaux relevant du ministère de la défense et ceux relevant d'autres
 ministères dont ils assurent personnellement, les soins et la surveillance
 sanitaire dans le cadre d'un protocole d'accord interministériel.
 
-II.-Le présent article n'est pas applicable à la détention en vue de la
+II. - Le I du présent article n'est pas applicable à la détention en vue de la
 cession aux utilisateurs ni à la délivrance au détail, à titre gratuit ou
 onéreux :
 
@@ -44,7 +44,7 @@ l'animal ;
 b) De médicaments vétérinaires soumis à enregistrement conformément à
 l'article L. 5141-5-1.
 
-III.-Un décret en Conseil d'Etat, pris après avis de l'Agence nationale de
+III. - Un décret en Conseil d'Etat, pris après avis de l'Agence nationale de
 sécurité sanitaire de l'alimentation, de l'environnement et du travail, fixe
 les conditions dans lesquelles les médicaments vétérinaires non soumis à
 ordonnance vétérinaire peuvent être vendus à distance en application de

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE III : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA, EN POLYNÉSIE FRANÇAISE, EN NOUVELLE-CALÉDONIE ET DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES ; Titre IV : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE ; Chapitre Ier : Dispositions générales_
 
-### Version à compter du 2021-04-14 | LEGIARTI000043359710
+### Version à compter du 2026-12-17 | LEGIARTI000055268324
 
 Pour l'application du présent code en Nouvelle Calédonie :
 
@@ -43,10 +43,7 @@ tribunal de première instance ;
 finances publiques est remplacée par la référence au directeur chargé de la
 direction locale des finances publiques ;
 
-12° La référence au directeur de l'établissement du service d'infrastructure
-de la défense et la référence à l'établissement du service d'infrastructure de
-la défense sont remplacées par la référence à la direction d'infrastructure de
-la défense ;
+12° (Abrogé) ;
 
 13° La référence à la préfecture est remplacée par la référence au siège du
 haut-commissaire de la République en Nouvelle-Calédonie.

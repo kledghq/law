@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE ; TITRE II : LES OBLIGATIONS DE SERVICE PUBLIC ET LA PROTECTION DES CONSOMMATEURS ; Chapitre II : La protection des consommateurs d'électricité et de gaz ; Section 2 : Aide en faveur des entreprises exposées à un risque significatif de fuite de carbone en raison des coûts du système d'échange de quotas d'émission de gaz à effet de serre répercutés sur les prix de l'électricité ; Sous-section 3 : Contrôles_
 
-### Version à compter du 2026-11-04 | LEGIARTI000055049208
+### Version à compter du 2026-11-04 | LEGIARTI000055271757
 
 Le préfet approuve le plan de performance énergétique dès lors que celui-ci
 inclut les investissements d'efficacité énergétique mentionnés au troisième
@@ -13,7 +13,9 @@ complémentaires et fixe le délai dans lequel ces éléments doivent être
 fournis. Dans ce cas, le plan est réputé approuvé à l'issue d'un délai de
 trois mois suivant la réponse de l'entreprise à la demande de justification
 et, au plus tard, le 31 mars de l'année civile suivant celle de sa
-présentation, à défaut de décision expresse du préfet. Il peut toutefois être
+présentation, ou, pour les plans de performance énergétique auxquels le délai
+du deuxième alinéa de l'article D. 122-21 est applicable, au plus tard le 31
+octobre 2027, à défaut de décision expresse du préfet. Il peut toutefois être
 dérogé à ce dernier délai dans les conditions prévues au troisième alinéa de
 l'article D. 122-27.
 

@@ -2,18 +2,18 @@
 
 _PARTIE RÉGLEMENTAIRE ; PREMIÈRE PARTIE : DISPOSITIONS COMMUNES ; LIVRE III : RÉGLEMENTATION SOCIALE DU TRANSPORT ; TITRE III : DISPOSITIONS APPLICABLES AUX SALARIÉS DES ENTREPRISES DE TRANSPORT ÉTABLIES HORS DE FRANCE ; Chapitre unique : Régime du cabotage_
 
-### Version à compter du 2023-01-01 | LEGIARTI000046477160
+### Version à compter du 2026-12-14 | LEGIARTI000055249321
 
-I.- (Abrogé)
+I. - (Abrogé)
 
-II.- Une copie de la déclaration mentionnée au I de l'article L. 1262-2-1 du
+II. - Une copie de la déclaration mentionnée au I de l'article L. 1262-2-1 du
 code du travail ou, selon le cas, un exemplaire de l'attestation mentionnée à
 l'article R. 1331-2 du présent code, en cours de validité est gardé à bord du
 moyen de transport avec lequel est assuré le service pour être présenté lors
 des contrôles, sur leur demande, aux autorités compétentes en application de
 l'article L. 8271-1-2 du code du travail.
 
-III.-Sont également détenus à bord du moyen de transport avec lequel est
+III. - Sont également détenus à bord du moyen de transport avec lequel est
 assuré le service, pour être présentés aux agents de contrôle mentionnés à
 l'article L. 8271-1-2 du même code :
 
@@ -30,17 +30,16 @@ copie traduite en langue française du contrat de travail temporaire mentionné
 à cet article et du contrat de mise à disposition mentionné à l'article L.
 1251-42 du même code.
 
-IV.-Pour l'application du 6° de l'article L. 1262-4 du code du travail, un
+IV. - Pour l'application du 6° de l'article L. 1262-4 du code du travail, un
 document faisant mention explicite de l'heure de début, de l'heure de fin et
 de la durée des différents travaux du salarié roulant est conservé à bord du
-moyen de transport avec lequel est assuré soit un transport routier de
-marchandises par un véhicule dont la masse maximale autorisée ne dépasse pas
-3,5 tonnes, soit un transport routier de voyageurs par un véhicule construit
-ou aménagé de façon permanente pour pouvoir assurer au maximum le transport de
-huit passagers en plus du conducteur. Ce document est présenté, sur leur
-demande, aux autorités compétentes en application de l'article L. 8271-1-2 du
-même code.
+véhicule non soumis au règlement (CE) n° 561/2006 du Parlement européen et du
+Conseil du 15 mars 2006 relatif à l'harmonisation de certaines dispositions de
+la législation sociale dans le domaine des transports par route, avec lequel
+est assuré un transport routier. Ce document est présenté, sur leur demande,
+aux autorités compétentes en application de l'article L. 8271-1-2 du même
+code.
 
-V.-Les documents détenus à bord du moyen de transport avec lequel est assuré
+V. - Les documents détenus à bord du moyen de transport avec lequel est assuré
 le service mentionnés au présent article sont présentés sur support papier ou
 sur support électronique.

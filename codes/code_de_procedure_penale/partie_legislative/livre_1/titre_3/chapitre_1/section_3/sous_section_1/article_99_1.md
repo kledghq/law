@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : De l'exercice de l'action publique et de l'instruction ; Titre III : Des juridictions d'instruction ; Chapitre Ier : Du juge d'instruction : juridiction d'instruction du premier degré ; Section 3 : Des transports, des perquisitions, des saisies et des interceptions de correspondances émises par la voie des télécommunications ; Sous-section 1 : Des transports, des perquisitions et des saisies_
 
-### Version du 2024-06-26 au 2029-01-01 | LEGIARTI000049778586
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277255
 
 Lorsque, au cours d'une procédure judiciaire ou des contrôles mentionnés à
 l'article L. 214-23 du code rural et de la pêche maritime, il a été procédé à
@@ -32,9 +32,9 @@ ordonner qu'il sera cédé à titre onéreux ou confié à un tiers ou qu'il ser
 procédé à son euthanasie.
 
 Cette ordonnance est notifiée au propriétaire s'il est connu, qui peut la
-déférer au premier président de la cour d'appel ou au conseiller désigné par
-lui dans les conditions prévues aux cinquième et sixième alinéas de l'article
-99.
+déférer au premier président de la cour d'appel ou au magistrat du siège de la
+cour d'appel désigné par lui dans les conditions prévues aux cinquième et
+sixième alinéas de l'article 99.
 
 Le produit de la vente de l'animal est consigné pendant une durée de cinq ans.
 Lorsque l'instance judiciaire qui a motivé la saisie se conclut par un

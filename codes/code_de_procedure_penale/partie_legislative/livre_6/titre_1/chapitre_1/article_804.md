@@ -2,14 +2,14 @@
 
 _Partie législative ; Livre VI : Dispositions relatives aux territoires d'outre mer, à la Nouvelle-Calédonie, à Mayotte et à la collectivité territoriale de Saint-Pierre-et-Miquelon. ; Titre Ier : Dispositions applicables en Nouvelle-Calédonie et dans les territoires de la Polynésie française et des îles Wallis-et-Futuna. ; Chapitre Ier : Dispositions générales_
 
-### Version du 2026-08-20 au 2029-01-01 | LEGIARTI000054726148
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277347
 
 Le présent code est applicable, dans sa rédaction résultant de la loi n°
-2026-798 du 18 août 2026 visant à offrir des réponses immédiates aux
-phénomènes troublant l'ordre public, la sécurité et la tranquillité de nos
-concitoyens, en Nouvelle-Calédonie, en Polynésie française et dans les îles
-Wallis et Futuna, sous réserve des adaptations prévues au présent titre et aux
-seules exceptions :
+2026-1185 du 16 décembre 2026 visant à améliorer les moyens d'action de
+l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à
+faciliter l'exercice des missions d'expert judiciaire, en Nouvelle-Calédonie,
+en Polynésie française et dans les îles Wallis et Futuna, sous réserve des
+adaptations prévues au présent titre et aux seules exceptions :
 
 1° Pour la Nouvelle-Calédonie et la Polynésie française, du cinquième alinéa
 de l'article 398 et des articles 529-3 à 529-6 et de l'article 706-157 lequel

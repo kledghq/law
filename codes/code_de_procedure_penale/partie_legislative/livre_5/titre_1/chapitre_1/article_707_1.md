@@ -2,16 +2,15 @@
 
 _Partie législative ; Livre V : Des procédures d'exécution ; Titre Ier : De l'exécution des sentences pénales ; Chapitre Ier : Dispositions générales_
 
-### Version du 2024-09-30 au 2029-01-01 | LEGIARTI000049779241
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277333
 
 Le ministère public et les parties poursuivent l'exécution de la sentence
 chacun en ce qui le concerne.
 
-Néanmoins, les poursuites pour le recouvrement des amendes et l'exécution des
-confiscations en valeur sont faites au nom du procureur de la République par
-le comptable public compétent ou, dans les cas où la confiscation en valeur
-s'exécute sur des biens préalablement saisis, par l'Agence de gestion et de
-recouvrement des avoirs saisis et confisqués.
+Néanmoins, les poursuites pour le recouvrement des amendes sont faites au nom
+du procureur de la République par le comptable public compétent ou, dans les
+cas où la confiscation en valeur s'exécute sur des biens préalablement saisis,
+par l'Agence de gestion et de recouvrement des avoirs saisis et confisqués.
 
 L'exécution des autres confiscations est réalisée au nom du procureur de la
 République par l'Agence de gestion et de recouvrement des avoirs saisis et

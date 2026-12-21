@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 1 : Dispositions générales ; Sous-section 2 : Armes soumises à autorisation ; Paragraphe 2 : Dépôt et instruction des demandes d'autorisation_
 
-### Version à compter du 2022-06-19 | LEGIARTI000045938525
+### Version à compter du 2026-12-17 | LEGIARTI000055267432
 
 Les demandes d'autorisation sont accompagnées des pièces complémentaires
 suivantes :
@@ -28,20 +28,19 @@ c) Le nombre des membres inscrits ;
 
 4° Pour les autorisations mentionnées au 2° de l'article R. 312-40 :
 
-a) Extrait d'acte de naissance avec mentions marginales datant de moins de
-trois mois ;
+a) Extrait d'acte de naissance avec mentions marginales ou certificat de
+non-inscription au répertoire civil et au répertoire civil annexe délivré par
+le service central d'état civil pour les personnes physiques majeures ou
+émancipées n'ayant pas d'acte de naissance français, datant de moins de trois
+mois ;
 
 b) Licence en cours de validité, d'une fédération sportive ayant reçu, au
 titre de l'article L. 131-14 du code du sport, délégation du ministre chargé
 des sports pour la pratique du tir. Cette licence dispense de la production du
-certificat médical prévu à l'article L. 312-6 du présent code lorsque :
-
--sa délivrance ou son renouvellement a nécessité la production d'un certificat
+certificat médical prévu à l'article L. 312-6 du présent code lorsque sa
+délivrance ou son renouvellement a nécessité la production d'un certificat
 médical datant de moins d'un an et mentionnant l'absence de contre-indication
 à la pratique du tir ;
-
--et qu'elle est tamponnée par un médecin ou accompagnée dudit certificat
-médical ;
 
 c) Avis favorable concernant l'acquisition et la détention d'armes à
 l'exclusion de leurs éléments, délivré par une fédération sportive ayant reçu,

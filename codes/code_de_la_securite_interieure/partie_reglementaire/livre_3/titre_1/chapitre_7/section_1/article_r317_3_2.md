@@ -2,12 +2,14 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre VII : Dispositions pénales ; Section 1 : Acquisition et détention_
 
-### Version à compter du 2022-02-10 | LEGIARTI000045148330
+### Version à compter du 2026-12-17 | LEGIARTI000055267855
 
 Est puni de l'amende prévue pour les contraventions de quatrième classe, le
 fait pour toute personne de proposer et d'organiser une séance de tir
 d'initiation à une personne qui n'est adhérente ni d'associations sportives
-agréées membres de la fédération française de tir, ni d'association affiliées
-à la fédération française de ball-trap et de tir à balle, ni d'une personne
-morale ayant pour objet statutaire la gestion de la chasse sans respecter les
-conditions fixées par l'article R. 312-43-1.
+agréées membres de la fédération française de tir, ni de personnes morales
+affiliées à la fédération française de ball-trap et de tir à balle, ni de
+personnes morales affiliées à la fédération française de ski ayant pour objet
+la pratique du biathlon, ni d'une personne morale ayant pour objet statutaire
+la gestion de la chasse sans respecter les conditions fixées par l'article R.
+312-43-1.

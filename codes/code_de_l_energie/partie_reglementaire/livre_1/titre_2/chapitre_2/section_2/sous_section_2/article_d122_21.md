@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE ; TITRE II : LES OBLIGATIONS DE SERVICE PUBLIC ET LA PROTECTION DES CONSOMMATEURS ; Chapitre II : La protection des consommateurs d'électricité et de gaz ; Section 2 : Aide en faveur des entreprises exposées à un risque significatif de fuite de carbone en raison des coûts du système d'échange de quotas d'émission de gaz à effet de serre répercutés sur les prix de l'électricité ; Sous-section 2 : Modalités de versement de l'aide et d'instruction des demandes_
 
-### Version à compter du 2026-02-22 | LEGIARTI000053534805
+### Version à compter du 2026-11-04 | LEGIARTI000055271719
 
 Les entreprises mentionnées à l'article D. 122-19 transmettent, avant le 30
 novembre de l'année au cours de laquelle elles ont présenté leur audit ou leur
@@ -18,11 +18,14 @@ obligations mentionnées aux troisième et quatrième alinéas du présent artic
 Le préfet informe l'Agence de services et de paiement de la transmission de ce
 plan.
 
-Par dérogation à l'alinéa précédent, les entreprises qui demandent le bénéfice
-de l'aide pour les coûts supportés au titre de l'année 2021 transmettent leur
-plan de performance énergétique avant le 30 novembre 2023. Ce plan s'appuie
-sur l'audit ou la revue énergétique mentionnés au premier alinéa de l'article
-D. 122-20, réalisé postérieurement au 1er janvier 2021.
+Par dérogation au premier alinéa, les entreprises qui ont transmis l'audit ou
+la revue énergétique dans le cadre de leur demande d'aide pour les coûts
+supportés au cours de l'année 2025 transmettent leur plan de performance
+énergétique, avant le 30 juin 2027. Ce plan s'appuie sur l'audit ou la revue
+énergétique mentionnée au troisième alinéa de l'article D. 122-20, réalisé
+postérieurement au 1er janvier 2025 et faisant apparaître les mentions des
+temps de retour sur investissement permettant d'identifier ceux ne dépassant
+pas trois ans.
 
 Les entreprises mentionnées aux deux alinéas précédents incluent au moins dans
 leur plan de performance énergétique les investissements d'efficacité
@@ -34,6 +37,5 @@ Les montants cumulés mentionnés à l'alinéa précédent sont présumés
 proportionnés à l'aide versée lorsqu'ils ne dépassent pas le montant de l'aide
 versée au titre des coûts supportés au cours de la première année de la
 période de référence, multiplié par le nombre d'années pendant lesquelles des
-coûts mentionnés au 1 du III de l'article L. 122-8 sont supportés sur la
-période de référence définie au I de l'article D. 122-23 à laquelle se
-rapporte le plan.
+coûts mentionnés au I de l'article D. 122-14 sont supportés sur la période de
+référence définie au I de l'article D. 122-23 à laquelle se rapporte le plan.

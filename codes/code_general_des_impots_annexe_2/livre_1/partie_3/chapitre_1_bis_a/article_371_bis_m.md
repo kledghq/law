@@ -14,10 +14,10 @@ bancaire ou par chèque selon les modalités cumulatives suivantes :
 1° Par apposition dans les locaux destinés à recevoir la clientèle, ainsi que
 dans les emplacements ou véhicules aménagés en vue d'effectuer des ventes ou
 des prestations de services, d'un document écrit et placé de manière à pouvoir
-être lu sans difficulté par cette clientèle reproduisant le texte suivant : "
-Client ou adhérent d'un viseur fiscal conventionné par l'administration
+être lu sans difficulté par cette clientèle reproduisant le texte suivant :
+"Client ou adhérent d'un viseur fiscal conventionné par l'administration
 fiscale acceptant à ce titre le règlement des honoraires par carte bancaire ou
-par chèques libellés à son nom " ;
+par chèques libellés à son nom" ;
 
 2° Par la reproduction dans la correspondance et sur les documents
 professionnels adressés ou remis aux clients du texte mentionné au 1° ; ce

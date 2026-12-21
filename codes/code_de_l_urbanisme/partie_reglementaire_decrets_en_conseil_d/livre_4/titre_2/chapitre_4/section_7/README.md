@@ -6,6 +6,6 @@
 
 ## Articles
 
-- [Article R*424-21](article_r_424_21.md)
+- [Article R424-21](article_r424_21.md)
 - [Article R*424-22](article_r_424_22.md)
 - [Article R*424-23](article_r_424_23.md)

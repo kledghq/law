@@ -2197,9 +2197,7 @@ Art. 135
 
 VIII. - A. - A modifié les dispositions suivantes :
 
-- LOI n°2025-127 du 14 février 2025
-
-Art. 125
+- LOI n°2025-127 du 14 février 2025 Art. 125
 
 B. - A modifié les dispositions suivantes :
 
@@ -2272,9 +2270,7 @@ Art. L332-4
 
 XVII. - A modifié les dispositions suivantes :
 
-- Code des impositions sur les biens et services
-
-Art. L312-107
+- Code des impositions sur les biens et servicesArt. L312-107
 
 XVIII. - A modifié les dispositions suivantes :
 

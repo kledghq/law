@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../README.md) › [Partie législative](../README.md)
 
-775 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+778 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -16,7 +16,7 @@
 - [Titre VII : De la récusation](titre_7/README.md): 9 articles
 - [Titre VIII : Du jugement des infractions commises à l'audience des cours et tribunaux](titre_8/README.md): 4 articles
 - [Titre IX : Des infractions commises hors du territoire de la République](titre_9/README.md): 17 articles
-- [Titre X : De l'entraide judiciaire internationale](titre_10/README.md): 284 articles
+- [Titre X : De l'entraide judiciaire internationale](titre_10/README.md): 285 articles
 - [Titre X bis : Du parquet européen](titre_10_bis/README.md): 30 articles
 - [Titre XI : Des crimes et des délits en matière militaire et des crimes et délits contre les intérêts fondamentaux de la nation](titre_11/README.md): 21 articles
 - [Titre XII : Des demandes présentées en vue d'être relevé des interdictions, déchéances, incapacités ou mesures de publication](titre_12/README.md): 2 articles
@@ -42,9 +42,10 @@
 - [Titre XXVI : De la procédure applicable en cas de pollution des eaux maritimes par rejets des navires](titre_26/README.md): 7 articles
 - [Titre XXVII : De la poursuite, de l'instruction et du jugement des infractions commises par des majeurs protégés](titre_27/README.md): 10 articles
 - [Titre XXVIII : De la procédure et des décisions d'irresponsabilité pénale pour cause de trouble mental](titre_28/README.md): 25 articles
-- [Titre XXIX : Des saisies spéciales](titre_29/README.md): 19 articles
+- [Titre XXIX : Des saisies spéciales](titre_29/README.md): 20 articles
 - [Titre XXX : De l'agence de gestion et de recouvrement des avoirs saisis et confisqués.](titre_30/README.md): 7 articles
 - [Titre XXXI : Des mesures conservatoires](titre_31/README.md): 1 article
+- [Titre XXXI BIS : DE LA CONFISCATION DE BIENS APPARTENANT À UNE PERSONNE CONDAMNÉE S'ÉTANT DÉLIBÉRÉMENT RENDUE INTROUVABLE](titre_31_bis/README.md): 1 article
 - [TITRE XXXII : DE LA PROCÉDURE APPLICABLE AUX INFRACTIONS RELATIVES À LA PROLIFÉRATION D'ARMES DE DESTRUCTION MASSIVE ET DE LEURS VECTEURS](titre_32/README.md): 8 articles
 - [Titre XXXIII : De la procédure applicable en cas d'accident collectif](titre_33/README.md): 7 articles
 - [Titre Ier bis : Des contumaces](titre_1_bis/README.md): 1 article

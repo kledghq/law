@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre III : Exploitation agricole ; Titre III : Politique d'installation et le contrôle des structures et de la production ; Chapitre préliminaire : Politique d'installation en agriculture ; Section 1 : Dispositions générales_
 
-### Version à compter du 2026-09-09 | LEGIARTI000054806005
+### Version à compter du 2026-12-12 | LEGIARTI000055234798
 
 I. - Le comité national de l'installation et de la transmission, instance de
 concertation placée auprès du ministre chargé de l'agriculture, propose,
@@ -117,8 +117,8 @@ maintien d'une agriculture paysanne ;
 32° Un représentant du réseau d'écoute, d'accompagnement et de gestion des
 incidents et des risques (REAGIR) ;
 
-33° Trois représentants des établissements affiliés au Crédit agricole, au
-Crédit mutuel, au Groupe Banques populaires et Caisses d'épargne, à raison
+33° Trois représentants des établissements affiliés au Crédit Agricole, au
+Crédit Mutuel, au Groupe Banques Populaires et Caisses d'Epargne, à raison
 d'un représentant pour chacun.
 
 III. - Le ministre chargé de l'agriculture nomme les membres mentionnés aux 3°
@@ -134,4 +134,4 @@ aux présidents l'inscription de points à l'ordre du jour.
 
 V. - Sous réserve des dispositions de la présente section, l'organisation et
 le fonctionnement du comité sont régis par les articles R. 133-3 à R.* 133-15
-du code des relations entre le public et d'administration.
+du code des relations entre le public et l'administration.

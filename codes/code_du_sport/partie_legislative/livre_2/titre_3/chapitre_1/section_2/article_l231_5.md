@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre Ier : Suivi médical des sportifs ; Section 2 : Rôle des fédérations sportives_
 
-### Version à compter du 2021-05-31 | LEGIARTI000043411351
+### Version du 2021-05-31 au 2027-01-01 | LEGIARTI000043411351
 
 Les fédérations sportives veillent à la santé de leurs licenciés et prennent à
 cet effet les dispositions nécessaires, notamment en ce qui concerne les
@@ -22,3 +22,10 @@ qui interviennent dans les fédérations sportives, les clubs, les
 établissements d'activités physiques et sportives et les écoles de sport
 comprennent des actions de prévention contre l'utilisation des substances et
 procédés dopants et des actions d'éducation contre le dopage.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055290522
+
+Les fédérations sportives veillent à la santé de leurs licenciés et prennent à
+cet effet les dispositions nécessaires, notamment en ce qui concerne les
+programmes d'entraînement et le calendrier des compétitions et manifestations
+sportives qu'elles organisent ou qu'elles autorisent.

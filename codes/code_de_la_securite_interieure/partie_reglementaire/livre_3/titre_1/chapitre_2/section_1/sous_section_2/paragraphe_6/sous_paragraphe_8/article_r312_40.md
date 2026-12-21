@@ -2,28 +2,31 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 1 : Dispositions générales ; Sous-section 2 : Armes soumises à autorisation ; Paragraphe 6 : Conditions particulières de délivrance d'autorisation ; Sous-paragraphe 8 : Tir sportif_
 
-### Version à compter du 2024-01-01 | LEGIARTI000047786772
+### Version à compter du 2026-12-17 | LEGIARTI000055267473
 
 Peuvent être autorisés pour la pratique du tir sportif à acquérir et à détenir
 des armes, munitions et leurs éléments des 3° bis et 7° de la rubrique 1 du I
 et des 1°, 2°, 4°, 5°, 9° et 10° du II de l'article R. 311-2 :
 
-1° Les associations sportives agréées membres d'une fédération sportive ayant
-reçu, du ministre chargé des sports au titre de l'article L. 131-14 du code du
-sport, délégation pour la pratique du tir, dans la limite :
+1° Les associations sportives agréées et les personnes morales mentionnées aux
+2° et 4° de l'article L. 131-3 du code du sport membres d'une fédération
+sportive ayant reçu, du ministre chargé des sports au titre de l'article L.
+131-14 du même code, délégation pour la pratique du tir, dans la limite :
 
-a) De 25 armes pour les associations qui comptent entre 15 et 199 adhérents ;
+a) De 25 armes pour les personnes morales qui comptent entre 15 et 199
+adhérents ;
 
-b) De 50 armes pour les associations qui comptent entre 200 et 499 adhérents ;
+b) De 50 armes pour les personnes morales qui comptent entre 200 et 499
+adhérents ;
 
-c) De 100 armes pour les associations qui comptent 500 adhérents ou plus.
+c) De 100 armes pour les personnes morales qui comptent 500 adhérents ou plus.
 
-Ces associations sont en outre autorisées à acquérir et à détenir, dans le
-cadre des quotas énoncés à l'alinéa précédent, des armes relevant du 11° de la
-rubrique 1 du I de l'article R. 311-2 ;
+Ces personnes morales sont en outre autorisées à acquérir et à détenir, dans
+le cadre des quotas énoncés à l'alinéa précédent, des armes relevant du 11° de
+la rubrique 1 du I de l'article R. 311-2 ;
 
 2° Les personnes majeures et les tireurs sélectionnés de moins de dix-huit ans
-participant à des compétitions internationales, membres des associations
+participant à des compétitions internationales, membres des personnes morales
 mentionnées au 1° du présent article, dans la limite de quinze armes.
 
 Les personnes âgées de douze ans au moins, ne participant pas à des
@@ -32,8 +35,8 @@ poing à percussion annulaire à un coup du 1° de la catégorie B, dans la limi
 de trois.
 
 Sauf dans le cadre des compétitions internationales, ces armes ne peuvent être
-utilisées que dans les stands de tir des associations mentionnées au 1° du
-présent article.
+utilisées que dans les stands de tir des personnes morales mentionnées au 1°
+du présent article.
 
 La fédération sportive ayant reçu du ministre chargé des sports au titre de
 l'article L. 131-14 du code du sport, délégation pour la pratique du tir

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre II : Des juridictions de jugement ; Titre II : Du jugement des délits ; Chapitre Ier : Du tribunal correctionnel ; Section 5 : Du jugement ; Paragraphe 1 : Dispositions générales_
 
-### Version du 2011-08-12 au 2029-01-01 | LEGIARTI000024497043
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277304
 
 Le jugement qui rejette une demande de restitution est susceptible d'appel de
 la part de la personne qui a formé cette demande.
@@ -10,5 +10,8 @@ la part de la personne qui a formé cette demande.
 Le jugement qui accorde la restitution est susceptible d'appel de la part du
 ministère public et de la part du prévenu, de la personne civilement
 responsable, ou de la partie civile à qui cette décision ferait grief.
+
+Le jugement qui refuse d'office la restitution est susceptible d'appel par le
+ministère public et par toute personne ayant des droits sur le bien.
 
 La cour ne peut être saisie qu'après que le tribunal a statué au fond.

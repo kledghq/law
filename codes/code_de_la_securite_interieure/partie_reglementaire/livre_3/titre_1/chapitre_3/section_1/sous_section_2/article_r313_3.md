@@ -2,12 +2,15 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre III : Commerce de détail ; Section 1 : Agrément d'armurier ; Sous-section 2 : Agrément d'armurier_
 
-### Version à compter du 2024-01-01 | LEGIARTI000047786843
+### Version à compter du 2026-12-17 | LEGIARTI000055267694
 
 Les documents suivants sont joints à la demande d'agrément :
 
 1° Un document établissant l'identité de l'intéressé ainsi qu'un extrait
-d'acte de naissance avec mentions marginales datant de moins de trois mois ;
+d'acte de naissance avec mentions marginales ou un certificat de
+non-inscription au répertoire civil et au répertoire civil annexe délivré par
+le service central d'état civil pour les personnes n'ayant pas d'acte de
+naissance français, datant de moins de trois mois ;
 
 2° Le cas échéant, un document établissant les compétences professionnelles de
 l'intéressé consistant en la copie :
@@ -17,10 +20,9 @@ délivré par un autre Etat membre de l'Union européenne ou par un autre Etat
 partie à l'accord sur l'Espace économique européen, sanctionnant une
 compétence professionnelle dans les métiers de l'armurerie ou de l'armement ;
 
-b) Soit d'un certificat de qualification professionnelle élaboré par la
-branche professionnelle de l'armurerie, agréé par arrêté du ministre de
-l'intérieur et correspondant aux activités auxquelles le demandeur entend se
-livrer ;
+b) Soit d'une certification professionnelle élaborée par la branche
+professionnelle de l'armurerie, agréé par arrêté du ministre de l'intérieur et
+correspondant aux activités auxquelles le demandeur entend se livrer ;
 
 c) Soit, pour le dirigeant de l'entreprise, d'un diplôme de niveau IV délivré
 par la France, par un autre Etat membre de l'Union européenne ou par un autre

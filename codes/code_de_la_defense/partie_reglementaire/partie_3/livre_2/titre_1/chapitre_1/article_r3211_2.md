@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE ; LIVRE II : LES FORCES ARMÉES ; TITRE Ier : COMPOSITION ; Chapitre unique : Organismes interarmées et formations rattachées_
 
-### Version à compter du 2017-05-06 | LEGIARTI000034589513
+### Version à compter du 2026-12-17 | LEGIARTI000055266058
 
 Les formations rattachées mentionnées à l'article L. 3211-1-1 sont :
 
@@ -10,7 +10,7 @@ Les formations rattachées mentionnées à l'article L. 3211-1-1 sont :
 
 2° La direction générale de l'armement ;
 
-3° Le service d'infrastructure de la défense ;
+3° La direction de l'immobilier et de l'infrastructure de défense ;
 
 4° Le service de la justice militaire ;
 

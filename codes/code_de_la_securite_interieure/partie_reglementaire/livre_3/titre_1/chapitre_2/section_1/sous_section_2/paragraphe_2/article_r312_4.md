@@ -2,14 +2,15 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 1 : Dispositions générales ; Sous-section 2 : Armes soumises à autorisation ; Paragraphe 2 : Dépôt et instruction des demandes d'autorisation_
 
-### Version à compter du 2022-02-10 | LEGIARTI000045148149
+### Version à compter du 2026-12-17 | LEGIARTI000055267415
 
 Dans tous les cas, les demandes d'autorisation doivent être accompagnées des
 pièces suivantes :
 
 1° Pièce justificative de l'identité du demandeur en cours de validité ;
 
-2° Pièces justificatives du domicile ou du lieu d'exercice de l'activité ;
+2° Pièces justificatives du domicile ou du lieu d'exercice de l'activité
+datant de moins d'un an ;
 
 3° Déclaration remplie lisiblement et signée faisant connaître le nombre des
 matériels de guerre et des armes détenues au moment de la demande, leurs

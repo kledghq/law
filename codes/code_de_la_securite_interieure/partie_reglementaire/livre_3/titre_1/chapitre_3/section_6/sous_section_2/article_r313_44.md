@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre III : Commerce de détail ; Section 6 : Fabrication et commerce des armes, munitions et leurs éléments des catégories A1 et B ; Sous-section 2 : Obligations des titulaires de l'autorisation_
 
-### Version à compter du 2022-02-10 | LEGIARTI000045148178
+### Version à compter du 2026-12-17 | LEGIARTI000055267754
 
 I. – Avant de céder à quelque titre que ce soit une arme, des munitions ou
 leurs éléments des catégories A1 et B à un demandeur autre que ceux mentionnés
@@ -22,11 +22,21 @@ II. – Le fabricant ou commerçant cédant est ensuite tenu :
 1° De procéder à la consultation du fichier national des interdits
 d'acquisition et de détention d'armes ;
 
-2° De compléter les volets n° 1 et 2 de l'autorisation ou du récépissé qui lui
+a) De compléter les volets n° 1 et 2 de l'autorisation ou du récépissé qui lui
 est présenté en inscrivant les indications qu'il lui incombe d'y porter ;
 
-3° D'inscrire la cession sur le registre spécial mentionné à l'article R.
+b) D'inscrire la cession sur le registre spécial mentionné à l'article R.
 313-40 ;
 
-4° De remettre à l'acquéreur le volet n° 1 et d'adresser le volet n° 2 à
-l'autorité administrative qui a reçu la demande.
+c) De remettre à l'acquéreur le volet n° 1 et d'adresser le volet n° 2 à
+l'autorité administrative qui a reçu la demande ;
+
+2° Lors de la cession d'une arme et munitions des catégories A1 et B à un
+demandeur tenu d'être titulaires d'un compte individualisé mentionné à
+l'article R. 312-91, de transférer ces armes et munitions sur le râtelier
+numérique du demandeur ;
+
+3° Lors de la cession d'élément d'arme des catégories A1 et B à tout demandeur
+et la cession d'une arme, d'un élément d'arme et de munitions des catégories
+A1 et B à un demandeur n'étant pas tenu d'être titulaire d'un compte
+individualisé mentionné à l'article R. 312-91 :

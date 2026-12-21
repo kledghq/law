@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 1 : Dispositions générales ; Sous-section 2 : Armes soumises à autorisation ; Paragraphe 7 : Acquisition et détention des systèmes d'alimentation et des munitions_
 
-### Version à compter du 2024-01-01 | LEGIARTI000047786750
+### Version à compter du 2026-12-17 | LEGIARTI000055267490
 
 L'autorisation d'acquisition et de détention d'une arme ou d'un élément d'arme
 permettant la conversion du calibre vaut autorisation d'acquisition et de
@@ -15,6 +15,6 @@ date de délivrance de celle-ci :
 
 1° 50 cartouches par arme au titre de l'article R. 312-39 ;
 
-2° 1 000 cartouches par arme au titre de l'article R. 312-30 ;
+2° (Abrogé) ;
 
-3° 3 000 cartouches par arme au titre du 2° de l'article R. 312-40 .
+3° 3 000 cartouches par arme au titre du 2° de l'article R. 312-40.

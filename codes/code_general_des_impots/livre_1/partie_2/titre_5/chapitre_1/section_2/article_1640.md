@@ -46,7 +46,7 @@ l'article L. 2113-5 du code général des collectivités territoriales sont
 maintenues dans les conditions suivantes :
 
 a) Pour leur durée et leur quotité lorsqu'elles sont prises en application des
-articles 1464 B, 1464 D, 1465,1465 A et 1465 B, des I, I quinquies A, I
+articles 1464 B, 1464 D, 1465, 1465 A et 1465 B, des I, I quinquies A, I
 quinquies B, I sexies et I septies de l'article 1466 A et des articles 1466 B,
 1466 B bis, 1466 D, 1466 E, 1466 F et 1478 bis du présent code et que ces
 dispositions sont en cours d'application ou sont applicables pour la première

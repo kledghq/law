@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE ; TITRE II : LES OBLIGATIONS DE SERVICE PUBLIC ET LA PROTECTION DES CONSOMMATEURS ; Chapitre II : La protection des consommateurs d'électricité et de gaz ; Section 2 : Aide en faveur des entreprises exposées à un risque significatif de fuite de carbone en raison des coûts du système d'échange de quotas d'émission de gaz à effet de serre répercutés sur les prix de l'électricité ; Sous-section 3 : Contrôles_
 
-### Version à compter du 2026-02-22 | LEGIARTI000053534817
+### Version à compter du 2026-11-04 | LEGIARTI000055271746
 
 I. - 1° Les périodes de références mentionnées au quatrième alinéa de
 l'article D. 122-21 correspondent aux aides versées :
@@ -40,7 +40,11 @@ présentation ;
 
 c. La moitié des investissements programmés par le plan doit avoir été
 effectivement mise en service avant le 30 novembre de la quatrième année
-civile suivant sa présentation.
+civile suivant sa présentation ;
+
+Par dérogation, pour les plans de performance énergétique auxquels le deuxième
+alinéa de l'article D. 122-21 s'applique, la présentation du plan est réputée
+avoir eu lieu en 2026 pour l'application du présent 2°.
 
 II. - Le respect des échéances et des seuils mentionnés au I fait l'objet
 d'une attestation délivrée par un auditeur énergétique ou de certification du

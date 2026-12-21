@@ -467,7 +467,7 @@ imposées dans les conditions de l'article 8.
 
 16° La société mentionnée au I de l'article L. 2111-3 du code des transports
 pour le produit de la majoration prévue à l'article L. 422-26-1 du code des
-impositions des biens et services qui lui est affecté selon les modalités
+impositions sur les biens et services qui lui est affecté selon les modalités
 prévues à l'article L. 2111-3-2 du code des transports.
 
 17° Les communautés professionnelles territoriales de santé dont le projet de

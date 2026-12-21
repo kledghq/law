@@ -2,12 +2,12 @@
 
 _Partie législative ; Livre Ier : Dispositions générales ; Titre III : Des peines ; Chapitre Ier : De la nature des peines ; Section 1 : Des peines applicables aux personnes physiques ; Sous-section 5 : Du contenu et des modalités d'application de certaines peines_
 
-### Version du 2024-06-26 au 2029-01-01 | LEGIARTI000049778726
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277283
 
 La peine complémentaire de confiscation est encourue dans les cas prévus par
 la loi ou le règlement. Elle est également encourue de plein droit pour les
 crimes et pour les délits punis d'une peine d'emprisonnement d'une durée
-supérieure à un an, à l'exception des délits de presse.
+supérieure ou égale à un an, à l'exception des délits de presse.
 
 Sous réserve du treizième alinéa, la confiscation porte sur tous les biens
 meubles ou immeubles, quelle qu'en soit la nature, divis ou indivis, ayant
@@ -86,7 +86,8 @@ d'un droit de propriété, elle ne peut être prononcée si cette personne dont 
 titre est connu ou qui a réclamé cette qualité au cours de la procédure n'a
 pas été mise en mesure de présenter ses observations sur la mesure de
 confiscation envisagée par la juridiction de jugement aux fins, notamment, de
-faire valoir le droit qu'elle revendique et sa bonne foi.
+faire valoir le droit qu'elle revendique et sa bonne foi. Cette personne est
+informée de la possibilité de se faire assister par un avocat.
 
 Les décisions de confiscation sont communiquées par tout moyen à l'Agence de
 gestion et de recouvrement des avoirs saisis et confisqués mentionnée à
@@ -105,7 +106,7 @@ constitutionnel n° 2024-869 DC du 20 juin 2024].
 La peine complémentaire de confiscation est encourue dans les cas prévus par
 la loi ou le règlement. Elle est également encourue de plein droit pour les
 crimes et pour les délits punis d'une peine d'emprisonnement d'une durée
-supérieure à un an, à l'exception des délits de presse.
+supérieure ou égale à un an, à l'exception des délits de presse.
 
 Sous réserve du treizième alinéa, la confiscation porte sur tous les biens
 meubles ou immeubles, quelle qu'en soit la nature, divis ou indivis, ayant
@@ -184,7 +185,8 @@ d'un droit de propriété, elle ne peut être prononcée si cette personne dont 
 titre est connu ou qui a réclamé cette qualité au cours de la procédure n'a
 pas été mise en mesure de présenter ses observations sur la mesure de
 confiscation envisagée par la juridiction de jugement aux fins, notamment, de
-faire valoir le droit qu'elle revendique et sa bonne foi.
+faire valoir le droit qu'elle revendique et sa bonne foi. Cette personne est
+informée de la possibilité de se faire assister par un avocat.
 
 Les décisions de confiscation sont communiquées par tout moyen à l'Agence de
 gestion et de recouvrement des avoirs saisis et confisqués mentionnée à

@@ -6,12 +6,12 @@
 
 ## Articles
 
+- [Article R425-24](article_r425_24.md)
 - [Article R425-29-1](article_r425_29_1.md)
 - [Article R425-29-2](article_r425_29_2.md)
 - [Article R425-29-3](article_r425_29_3.md)
 - [Article R425-29-4](article_r425_29_4.md)
 - [Article R*425-23](article_r_425_23.md)
-- [Article R*425-24](article_r_425_24.md)
 - [Article R*425-25](article_r_425_25.md)
 - [Article R*425-26](article_r_425_26.md)
 - [Article R*425-27](article_r_425_27.md)

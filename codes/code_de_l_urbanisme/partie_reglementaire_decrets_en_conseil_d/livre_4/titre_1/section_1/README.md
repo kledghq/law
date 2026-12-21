@@ -6,6 +6,6 @@
 
 ## Articles
 
+- [Article R410-3](article_r410_3.md)
 - [Article R*410-1](article_r_410_1.md)
 - [Article R*410-2](article_r_410_2.md)
-- [Article R*410-3](article_r_410_3.md)

@@ -2,10 +2,10 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre VI : Inspection._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045401361
+### Version à compter du 2026-12-19 | LEGIARTI000055287775
 
-Les agents mentionnés aux 2°, 3° et au 4° du I de l'article L. 5146-1 peuvent
-ordonner la dénaturation immédiate ou la destruction, par toute filière agréée
+Les agents mentionnés aux 1° à 4° du I de l'article L. 5146-1 peuvent ordonner
+la dénaturation immédiate ou la destruction, par toute filière agréée
 d'élimination, des produits suivants :
 
 1° Les médicaments vétérinaires périmés ou dépourvus de date de péremption

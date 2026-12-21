@@ -1,0 +1,25 @@
+## Code des transports, article R3312-58-2
+
+_PARTIE RÉGLEMENTAIRE ; TROISIÈME PARTIE : TRANSPORT ROUTIER ; LIVRE III : RÉGLEMENTATION DU TRAVAIL SPÉCIFIQUE AU TRANSPORT ROUTIER ; TITRE UNIQUE ; Chapitre II : Durée du travail des conducteurs de transport public routier ; Section 3 : Entreprises de transport routier de marchandises ; Sous-section 1 : Dispositions communes ; Paragraphe 4 : Documents relatifs au décompte de la durée du travail_
+
+### Version à compter du 2026-12-14 | LEGIARTI000055247816
+
+L'ensemble des moyens d'enregistrement de la durée de travail utilisés au
+cours des cinquante-six derniers jours et de la journée en cours est détenu à
+bord du moyen de transport avec lequel est assuré le service.
+
+L'employeur s'assure que les conducteurs utilisant le livret individuel de
+contrôle ou le tachygraphe numérique sont en mesure de présenter sans délai,
+sur requête des agents de contrôle habilités, les enregistrements ou données
+relatifs à leurs temps de travail correspondant à la journée en cours ainsi
+qu'aux cinquante-six jours précédents.
+
+Pour l'exercice de leurs compétences respectives, les agents mentionnés à
+l'article L. 3315-1 du présent code et au 4° de l'article L. 8271-1-2 du code
+du travail ont accès à l'ensemble des moyens d'enregistrement des temps de
+travail et des données qu'ils enregistrent.
+
+Les modalités de présentation du livret individuel de contrôle et des données
+collectées à partir de la carte de conducteur et du tachygraphe numérique à
+ces agents ainsi que les conditions dans lesquelles ils traitent les données
+sont définies par arrêté du ministre chargé des transports.

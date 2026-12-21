@@ -2,11 +2,9 @@
 
 _Partie réglementaire ; Livre V : Organismes professionnels agricoles ; Titre V : Groupements de producteurs et comités économiques agricoles ; Chapitre Ier : Organisations de producteurs ; Section 4 : Dispositions particulières aux organisations de producteurs dans le secteur des fruits et légumes ; Sous-section 1 : Procédure de reconnaissance_
 
-### Version à compter du 2020-06-14 | LEGIARTI000041992962
+### Version à compter du 2026-12-17 | LEGIARTI000055270207
 
-I.-La durée minimale d'adhésion des membres producteurs de l'organisation de
-producteurs ou de l'association d'organisations de producteurs est de cinq ans
-renouvelables.
+I. -
 
 Les membres de l'organisation ou de l'association de producteurs lui apportent
 la totalité du volume produit, à l'exception du lait cru destiné à la
@@ -26,13 +24,9 @@ de la production, des débouchés du lait collecté et des prix obtenus, des
 frais de gestion issus de ses activités ainsi que, le cas échéant, du suivi de
 l'application des contrats passés avec les acheteurs.
 
-II.-Le premier alinéa du I ne s'applique pas aux organisations de producteurs
-ou associations d'organisations de producteurs reconnues dans la catégorie des
-produits laitiers.
-
-III.-Les dispositions du présent article ne s'appliquent pas aux organisations
-de producteurs ou associations d'organisations de producteurs qui n'exercent
-pas une mission de planification de la production, d'optimisation des coûts de
-production, de mise en marché ou qui ne sont pas habilitées à négocier des
-contrats concernant l'offre de produits agricoles, au nom de ses membres, pour
-tout ou partie de leur production totale.
+II. - Les dispositions du présent article ne s'appliquent pas aux
+organisations de producteurs ou associations d'organisations de producteurs
+qui n'exercent pas une mission de planification de la production,
+d'optimisation des coûts de production, de mise en marché ou qui ne sont pas
+habilitées à négocier des contrats concernant l'offre de produits agricoles,
+au nom de ses membres, pour tout ou partie de leur production totale.

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre III : Commerce de détail ; Section 1 : Agrément d'armurier ; Sous-section 2 : Agrément d'armurier_
 
-### Version à compter du 2023-07-06 | LEGIARTI000047785776
+### Version à compter du 2026-12-17 | LEGIARTI000055267683
 
 Conformément aux dispositions du second alinéa de l'article L. 313-2 :
 
@@ -15,8 +15,7 @@ pour ces lanceurs, classés aux h et h bis de la catégorie D ;
 
 c) A l'installation de dispositifs fixes relevant du 8° de la catégorie B ;
 
-d) Aux ventes occasionnelles effectuées entre particuliers d'armes relevant
-des e, f ou g de la catégorie D ;
+d) (Abrogé) ;
 
 e) A la collecte et au recyclage des déchets issus de l'activité de tir dans
 le cadre de la filière à responsabilité élargie du producteur des articles de

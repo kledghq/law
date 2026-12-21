@@ -2,11 +2,11 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 1 : Dispositions générales ; Sous-section 3 : Armes soumises à déclaration ou à enregistrement ; Paragraphe 1 : Acquisition et détention des armes_
 
-### Version à compter du 2023-07-06 | LEGIARTI000047786798
+### Version à compter du 2026-12-17 | LEGIARTI000055267498
 
 L'acquisition par des personnes majeures des armes et leurs éléments de la
 catégorie C s'effectue dans les conditions prévues aux articles R. 312-53 à R.
-312-58-1.
+312-59.
 
 Les armes et leurs éléments des catégories C peuvent être détenus par des
 mineurs s'ils ont plus de seize ans, y sont autorisés par une personne

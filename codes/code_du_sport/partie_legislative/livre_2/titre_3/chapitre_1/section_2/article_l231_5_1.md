@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre Ier : Suivi médical des sportifs ; Section 2 : Rôle des fédérations sportives_
 
-### Version à compter du 2021-05-31 | LEGIARTI000043411354
+### Version du 2021-05-31 au 2027-01-01 | LEGIARTI000043411354
 
 Les fédérations sportives coopèrent en matière de lutte contre le dopage avec
 les fédérations internationales et les organisations nationales antidopage. A

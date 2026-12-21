@@ -2,13 +2,12 @@
 
 _Partie réglementaire ; Livre II : L'administration de l'éducation. ; Titre III : Les organismes collégiaux nationaux et locaux. ; Chapitre Ier : Le Conseil supérieur de l'éducation ; Section 1 : Le Conseil supérieur de l'éducation délibérant en matière consultative._
 
-### Version à compter du 2023-07-15 | LEGIARTI000047845411
+### Version à compter du 2026-12-14 | LEGIARTI000055251881
 
 Le Conseil supérieur de l'éducation est présidé par le ministre chargé de
 l'éducation ou son représentant, nommé par arrêté du ministre.
 
-Il se compose de quatre-vingt-dix-neuf membres répartis de la manière suivante
-:
+Il se compose de cent-sept membres répartis de la manière suivante :
 
 1° Quarante-neuf membres représentant les enseignants, les
 enseignants-chercheurs et les autres personnels de l'enseignement public ainsi
@@ -62,7 +61,7 @@ regard du nombre de leurs représentants désignés pour siéger avec voix
 consultative dans les commissions consultatives mixtes académiques dans les
 conditions prévues par l'article R. 914-10-23. ;
 
-2° Vingt membres représentant les usagers, à savoir :
+2° Vingt-huit membres représentant les usagers, à savoir :
 
 a) Neuf membres représentant les parents d'élèves de l'enseignement public,
 proposés par les associations de parents d'élèves de l'enseignement public ;
@@ -86,14 +85,42 @@ d) Un membre représentant les associations familiales, proposé par lesdites
 associations choisies par le ministre chargé de l'éducation parmi les plus
 représentatives ;
 
-e) Quatre membres représentant les élèves des lycées et les élèves des
+e) Douze membres représentant les élèves des lycées et les élèves des
 établissements régionaux d'enseignement adapté fréquentant les classes des
-niveaux correspondant à ceux des lycées, élus en leur sein par les
-représentants titulaires et premiers suppléants des délégués des élèves des
-lycées et des établissements régionaux d'enseignement adapté siégeant dans les
-conseils académiques de la vie lycéenne. L'élection a lieu par correspondance
-ou par vote électronique ; la répartition des sièges s'effectue selon le
-système du scrutin majoritaire binominal à un tour.
+niveaux correspondant à ceux des lycées, élus parmi et par les élèves
+titulaires et suppléants siégeant dans les conseils académiques de la vie
+lycéenne.
+
+Les membres sont élus, par correspondance ou par vote électronique, au scrutin
+de liste à un tour, avec attribution des sièges à la représentation
+proportionnelle suivant la règle du plus fort reste.
+
+Les électeurs sont répartis en deux collèges. Le premier collège comprend les
+élèves inscrits en voie professionnelle, qui élisent quatre représentants de
+la voie professionnelle. Le second collège comprend les élèves inscrits en
+voie générale ou technologique, qui élisent les huit autres représentants.
+
+Chaque liste est composée de binômes de candidats de sexe différent. Chaque
+nom de candidat titulaire est accompagné de deux noms de suppléant. Chaque
+candidat titulaire et ses suppléants sont du même sexe. Chacun des candidats
+et ses deux suppléants doivent comprendre parmi eux au moins un élève inscrit
+en classe de seconde ou de niveau équivalent.
+
+Chaque liste comporte au moins autant de candidats que la moitié du nombre de
+sièges à pourvoir au titre du collège considéré.
+
+Les sièges sont attribués dans l'ordre de présentation des binômes sur la
+liste.
+
+Les règles relatives aux conditions de présentation des candidatures ainsi
+qu'à la composition des collèges électoraux sont précisées par arrêté du
+ministre chargé de l'éducation, qui détermine également les modalités de
+déroulement de la campagne électorale et d'organisation de l'élection. Ces
+modalités sont fixées de manière à garantir la protection des données
+personnelles et le respect des principes fondamentaux qui commandent les
+opérations électorales, notamment le secret du scrutin, le caractère
+personnel, libre et anonyme du vote, la sincérité des opérations électorales
+et la surveillance effective du vote.
 
 3° Trente membres représentant les collectivités territoriales, les
 associations périscolaires et les grands intérêts culturels, éducatifs,
@@ -142,13 +169,6 @@ par le Conseil national de l'enseignement agricole.
 Des membres suppléants dont le nombre est égal au double de celui des
 titulaires, à l'exception du membre visé au 3° (cc) pour lequel il n'y a qu'un
 suppléant, sont désignés dans les mêmes conditions que les membres titulaires.
-
-Pour les membres visés au 2° (e), les déclarations de candidature comportent
-le nom de deux candidats à l'élection de membre titulaire et, pour chacun
-d'entre eux, de deux suppléants. Les deux candidats titulaires sont de sexe
-différent. Chaque candidat titulaire et ses suppléants sont du même sexe.
-Chacun des candidats et ses deux suppléants doivent comprendre parmi eux au
-moins un élève inscrit en classe de seconde ou de niveau équivalent.
 
 Les membres titulaires et les membres suppléants autres que ceux qui sont
 mentionnés au 1° (c) sont nommés par arrêté du ministre chargé de l'éducation.

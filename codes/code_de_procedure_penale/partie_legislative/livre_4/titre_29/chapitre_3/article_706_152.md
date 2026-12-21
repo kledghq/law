@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre IV : De quelques procédures particulières ; Titre XXIX : Des saisies spéciales ; Chapitre III : Des saisies immobilières_
 
-### Version du 2024-06-26 au 2029-01-01 | LEGIARTI000049778560
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277252
 
 La cession de l'immeuble conclue avant la publication de la décision de saisie
 pénale immobilière et publiée après cette publication à la conservation des
@@ -24,8 +24,8 @@ recouvrement des avoirs saisis et confisqués à l'aliéner par anticipation.
 Cette décision d'autorisation fait l'objet d'une ordonnance motivée. Elle est
 notifiée aux parties intéressées ainsi qu'aux tiers ayant des droits sur le
 bien, qui peuvent la déférer au premier président de la cour d'appel ou au
-conseiller désigné par lui dans les conditions prévues aux deux derniers
-alinéas de l'article 99.
+magistrat du siège de la cour d'appel désigné par lui dans les conditions
+prévues aux deux derniers alinéas de l'article 99.
 
 Le produit de la vente est consigné. En cas de non-lieu, de relaxe ou
 d'acquittement ou lorsque la peine de confiscation n'est pas prononcée, ce

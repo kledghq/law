@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE II : DISPOSITIONS APPLICABLES À SAINT-BARTHÉLEMY, À SAINT-MARTIN ET À SAINT-PIERRE-ET-MIQUELON ; Titre II : DISPOSITIONS PARTICULIÈRES À SAINT-BARTHÉLEMY ; Chapitre Ier : Dispositions générales_
 
-### Version à compter du 2024-10-03 | LEGIARTI000050300596
+### Version à compter du 2026-12-17 | LEGIARTI000055268358
 
 Pour l'application du présent code à Saint-Barthélemy :
 
@@ -30,9 +30,4 @@ du Gouvernement pour l'action de l'Etat en mer ;
 7° La référence à l'officier commandant la région de gendarmerie située au
 siège de la zone de défense et de sécurité est remplacée par la référence à
 l'officier commandant la gendarmerie au siège de la zone de défense et de
-sécurité ;
-
-8° La référence au directeur de l'établissement du service d'infrastructure de
-la défense et la référence à l'établissement du service d'infrastructure de la
-défense sont remplacées par la référence à la direction d'infrastructure de la
-défense.
+sécurité.

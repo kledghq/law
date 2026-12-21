@@ -6,6 +6,6 @@
 
 ## Articles
 
+- [Article R422-2](article_r422_2.md)
 - [Article R*422-1](article_r_422_1.md)
-- [Article R*422-2](article_r_422_2.md)
 - [Article R*422-2-1](article_r_422_2_1.md)

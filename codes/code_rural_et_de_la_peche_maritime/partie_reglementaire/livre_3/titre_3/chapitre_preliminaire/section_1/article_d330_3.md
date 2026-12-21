@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre III : Exploitation agricole ; Titre III : Politique d'installation et le contrôle des structures et de la production ; Chapitre préliminaire : Politique d'installation en agriculture ; Section 1 : Dispositions générales_
 
-### Version à compter du 2026-09-09 | LEGIARTI000054805996
+### Version à compter du 2026-12-12 | LEGIARTI000055234782
 
 I. - Le comité opérationnel départemental de l'installation et de la
 transmission, instance de concertation placée auprès du préfet de département,
@@ -68,8 +68,9 @@ ses membres, entendre toute personne extérieure dont l'audition est de nature
 à éclairer ses délibérations. Les personnes ainsi entendues ne participent pas
 au vote.
 
-Le comité se réunit au moins trois fois par an sur convocation de son
-président, qui fixe l'ordre du jour après consultation des membres.
+Le comité se réunit au moins deux fois par an et en tant que de besoin sur
+convocation de son président, qui fixe l'ordre du jour après consultation des
+membres.
 
 Les modalités d'organisation et de fonctionnement du comité sont précisées, en
 tant que de besoin, par le préfet de département.

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre V : L'assurance des risques de catastrophes naturelles._
 
-### Version à compter du 2026-05-28 | LEGIARTI000054141744
+### Version à compter du 2026-12-13 | LEGIARTI000055250340
 
 Les entreprises d'assurance doivent insérer dans les contrats mentionnés à
 l'article L. 125-1 une clause étendant leur garantie aux dommages visés au
@@ -22,7 +22,14 @@ Elle est couverte par une prime ou cotisation additionnelle, individualisée
 dans l'avis d'échéance du contrat visé à l'article L. 125-1 et calculée à
 partir d'un taux unique défini par arrêté pour chaque catégorie de contrat. Ce
 taux est appliqué au montant de la prime ou cotisation principale ou au
-montant des capitaux assurés, selon la catégorie de contrat.
+montant des capitaux assurés, selon la catégorie de contrat. Ce taux est
+revalorisé au moins tous les cinq ans, après avis de la caisse centrale de
+réassurance. La revalorisation intervient à compter du 1er janvier suivant
+l'expiration d'un délai de six mois après la publication de l'arrêté, selon
+des modalités définies par décret. Les personnes morales et les personnes
+mentionnées à l'article L. 526-22 du code de commerce peuvent bénéficier d'un
+taux différent de celui applicable aux contrats des autres personnes
+physiques.
 
 A compter de la réception de la déclaration du sinistre ou de la date de
 publication, lorsque celle-ci est postérieure, de la décision administrative
@@ -49,41 +56,46 @@ assurés, de l'usage et la taille des biens assurés. Pour les véhicules
 terrestres à moteur et les biens qui ne sont pas destinés à un usage
 professionnel, elles peuvent tenir compte des franchises applicables aux
 autres garanties portant sur des aléas naturels prévues dans les contrats
-mentionnés à l'article L. 125-1. Les franchises ne s'appliquent qu'une seule
-fois en cas de succession d'aléas naturels sur une période courte, selon des
-modalités définies par décret. Les franchises doivent également être
-mentionnées dans chaque document fourni par l'assureur et décrivant les
-conditions d'indemnisation. Ces conditions doivent être rappelées chaque année
-à l'assuré. Dans la limite du montant de la valeur de la chose assurée au
-moment du sinistre, les indemnisations dues à l'assuré au titre des sinistres
-liés aux mouvements de terrain différentiels consécutifs à la
-sécheresse-réhydratation des sols couvrent les travaux permettant un arrêt des
-désordres existants consécutifs à l'événement lorsque l'expertise constate une
-atteinte à la solidité du bâtiment ou un état du bien le rendant impropre à sa
-destination. Les contrats mentionnés à l'article L. 125-1, nonobstant toute
-stipulation contraire, sont réputés inclure une clause prévoyant l'obligation
-pour l'assuré de donner avis à l'assureur de tout sinistre de nature à
-entraîner la garantie mentionnée au même article L. 125-1, dès qu'il en a eu
-connaissance, et au plus tard trente jours après la publication de l'arrêté de
-reconnaissance de l'état de catastrophe naturelle. L'assureur communique à
-l'assuré le rapport d'expertise définitif relatif au sinistre déclaré. Dans le
-cas des sinistres causés par le phénomène de sécheresse-réhydratation des
-sols, l'assureur communique également à l'assuré un compte rendu des
-constatations effectuées lors de chaque visite. Pour ces sinistres,
-l'indemnité due par l'assureur doit être utilisée par l'assuré pour réparer
-les dommages consécutifs aux mouvements de terrain différentiels, sans que
-cette utilisation ne soit subordonnée à l'adoption préalable de l'arrêté
-mentionné au troisième alinéa de l'article L. 121-17. Un décret en Conseil
-d'Etat précise les modalités de mise en œuvre de cette obligation, les cas de
-dérogation et les conséquences de sa méconnaissance par l'assuré. La police
-d'assurance indique, pour les contrats souscrits par une personne physique et
-garantissant les dommages aux biens à usage d'habitation ou aux véhicules
-terrestres à moteur à usage non professionnel, la possibilité, en cas de
-litige relatif à l'application de la garantie catastrophe naturelle, de
-recourir à une contre-expertise. En cas de contestation de l'assuré auprès de
-l'assureur des conclusions du rapport d'expertise, l'assureur informe l'assuré
-de sa faculté de faire réaliser une contre-expertise dans les conditions
-prévues au contrat et de se faire assister par un expert de son choix.
+mentionnés à l'article L. 125-1 du présent code. Les franchises ne
+s'appliquent qu'une seule fois en cas de succession d'aléas naturels sur une
+période courte, selon des modalités définies par décret. Les franchises
+doivent également être mentionnées dans chaque document fourni par l'assureur
+et décrivant les conditions d'indemnisation. Ces conditions doivent être
+rappelées chaque année à l'assuré. Dans la limite du montant de la valeur de
+la chose assurée au moment du sinistre, les indemnisations dues à l'assuré au
+titre des sinistres liés aux mouvements de terrain différentiels consécutifs à
+la sécheresse-réhydratation des sols couvrent les travaux permettant un arrêt
+des désordres existants consécutifs à l'événement lorsque l'expertise constate
+une atteinte à la solidité du bâtiment ou un état du bien le rendant impropre
+à sa destination. Les contrats mentionnés à l'article L. 125-1, nonobstant
+toute stipulation contraire, sont réputés inclure une clause prévoyant
+l'obligation pour l'assuré de donner avis à l'assureur de tout sinistre de
+nature à entraîner la garantie mentionnée au même article L. 125-1, dès qu'il
+en a eu connaissance, et au plus tard trente jours après la publication de
+l'arrêté de reconnaissance de l'état de catastrophe naturelle. L'assureur
+communique à l'assuré le rapport d'expertise définitif relatif au sinistre
+déclaré. Dans le cas des sinistres causés par le phénomène de
+sécheresse-réhydratation des sols, l'assureur communique également à l'assuré
+un compte rendu des constatations effectuées lors de chaque visite. Pour ces
+sinistres, l'indemnité due par l'assureur doit être utilisée par l'assuré pour
+réparer les dommages consécutifs aux mouvements de terrain différentiels, sans
+que cette utilisation ne soit subordonnée à l'adoption préalable de l'arrêté
+mentionné au troisième alinéa de l'article L. 121-17. Si le montant des
+travaux de réparation permettant la remise en état effective du bien est
+supérieur à la valeur de la chose assurée au moment du sinistre ou si les
+dommages consécutifs aux mouvements de terrain différentiels rendent le
+terrain impropre à la réparation résiliente, cette obligation d'utilisation de
+l'indemnité ne s'applique pas. Un décret en Conseil d'Etat précise les
+modalités de mise en œuvre de cette obligation, les cas de dérogation et les
+conséquences de sa méconnaissance par l'assuré. La police d'assurance indique,
+pour les contrats souscrits par une personne physique et garantissant les
+dommages aux biens à usage d'habitation ou aux véhicules terrestres à moteur à
+usage non professionnel, la possibilité, en cas de litige relatif à
+l'application de la garantie catastrophe naturelle, de recourir à une
+contre-expertise. En cas de contestation de l'assuré auprès de l'assureur des
+conclusions du rapport d'expertise, l'assureur informe l'assuré de sa faculté
+de faire réaliser une contre-expertise dans les conditions prévues au contrat
+et de se faire assister par un expert de son choix.
 
 En tout état de cause, une provision sur les indemnités dues au titre de cette
 garantie doit être versée à l'assuré dans les deux mois qui suivent la date de

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre VII : Dispositions pénales ; Section 2 : Commerce de détail_
 
-### Version à compter du 2024-01-01 | LEGIARTI000047786915
+### Version à compter du 2026-12-17 | LEGIARTI000055267860
 
 Est puni de l'amende prévue pour les contraventions de la cinquième classe le
 fait pour toute personne d'exercer à titre individuel l'activité qui consiste
@@ -12,8 +12,8 @@ d'élément d'arme et de munitions, la négociation ou l'organisation
 d'opérations en vue de l'achat, de la vente, de la fourniture ou du transfert
 d'armes, de munitions ou de leurs éléments essentiels, ou de diriger ou gérer
 une personne morale exerçant cette activité, sans être titulaire de l'agrément
-prévu à l'article L. 313-1, lorsque celui-ci est exigé en vertu des
-dispositions des articles R. 313-1, R. 313-1-1 ou R. 313-20-1.
+prévu à l'article L. 313-2, lorsque celui-ci est exigé en vertu des
+dispositions des articles R. 313-1, R. 313-1-1 ou R. 313-20.
 
 La récidive de la contravention prévue au présent article est réprimée
 conformément aux articles 132-11 et 132-15 du code pénal.

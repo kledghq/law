@@ -2,11 +2,11 @@
 
 _Partie réglementaire ; PARTIE 5 : DISPOSITIONS ADMINISTRATIVES ET FINANCIÈRES ; LIVRE Ier : DISPOSITIONS DOMANIALES ; TITRE III : GESTION ET ADMINISTRATION ; Chapitre unique : Gestion et administration des infrastructures de la défense ; Section 3 : Attributions du service d'infrastructure de la défense ; Sous-section 3 : Compétences en matière d'urbanisme_
 
-### Version à compter du 2013-01-01 | LEGIARTI000026882413
+### Version à compter du 2026-12-17 | LEGIARTI000055268288
 
-Les établissements du service d'infrastructure de la défense participent à
-l'établissement des servitudes d'utilité publique suivantes, dont bénéficient
-les installations de défense :
+Les services de l'immobilier et de l'infrastructure de défense
+territorialement compétents participent à l'établissement des servitudes
+d'utilité publique suivantes, dont bénéficient les installations de défense :
 
 1° Polygones d'isolement créés en application des articles L. 5111-1 à L.
 5111-7 et autorisations de construction à l'intérieur des polygones

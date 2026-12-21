@@ -2,7 +2,7 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Titre VI : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE ; Chapitre III : DISPOSITIONS SPÉCIFIQUES RELATIVES AU LIVRE II_
 
-### Version à compter du 2026-12-11 | LEGIARTI000055230802
+### Version à compter du 2026-12-18 | LEGIARTI000055276082
 
 Sous réserve des adaptations prévues par le présent chapitre, les dispositions
 suivantes sont applicables en Polynésie française dans leur rédaction
@@ -30,6 +30,14 @@ R. 221-4 à R. 223-7
 R. 223-12 à R. 223-19
 
 Décret n° 2026-622 du 10 juillet 2026
+
+R. 223-20 à R. 223-27
+
+Décret n° 2026-1165 du 11 décembre 2026
+
+R. 223-28 à R. 223-36
+
+Décret n° 2026-1188 du 2026-1188
 
 R. 224 et R. 224 bis
 

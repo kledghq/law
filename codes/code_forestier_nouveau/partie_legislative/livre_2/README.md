@@ -2,12 +2,12 @@
 
 [Code forestier (nouveau)](../../README.md) › [Partie législative](../README.md)
 
-187 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+190 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [TITRE Ier : RÉGIME FORESTIER](titre_1/README.md): 52 articles
-- [TITRE II : OFFICE NATIONAL DES FORÊTS](titre_2/README.md): 22 articles
+- [TITRE II : OFFICE NATIONAL DES FORÊTS](titre_2/README.md): 25 articles
 - [TITRE III : GROUPEMENTS DE GESTION EN COMMUN DES BOIS ET FORÊTS DES COLLECTIVITÉS TERRITORIALES ET DE CERTAINES PERSONNES MORALES](titre_3/README.md): 19 articles
 - [TITRE IV : DROITS D'USAGE ET D'AFFOUAGE](titre_4/README.md): 26 articles
 - [TITRE V : FINANCEMENT DES ACTIONS DES COMMUNES FORESTIÈRES](titre_5/README.md): 2 articles

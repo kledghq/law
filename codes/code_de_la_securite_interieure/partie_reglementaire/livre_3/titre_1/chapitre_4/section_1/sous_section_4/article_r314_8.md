@@ -2,13 +2,12 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre IV : Conservation, perte et transfert de propriété ; Section 1 : Conservation ; Sous-section 4 : Tir sportif_
 
-### Version à compter du 2024-06-29 | LEGIARTI000049822755
+### Version à compter du 2026-12-17 | LEGIARTI000055267770
 
 Lorsque les armes ne sont pas utilisées, les fédérations sportives ayant reçu
-du ministre chargé des sports, au titre de l' article L. 131-14 du code du
-sport , délégation pour la pratique du tir et les associations sportives
-agréées pour la pratique du tir doivent prendre les mesures de sécurité
-suivantes :
+du ministre chargé des sports, au titre de l'article L. 131-14 du code du
+sport, délégation pour la pratique du tir et les personnes morales agréées
+pour la pratique du tir doivent prendre les mesures de sécurité suivantes :
 
 1° Les armes des catégories A et B sont conservées dans des coffres-forts ou
 des armoires fortes scellés dans les murs ou dans des chambres fortes. Elles
@@ -26,12 +25,28 @@ Les munitions sont conservées dans des conditions en interdisant l'accès
 libre.
 
 Les armes, munitions et leurs éléments sont conservés dans les installations
-de la fédération ou de l'association.
+de la fédération ou de la personne morale.
 
-Par dérogation à l'alinéa qui précède, les associations agréées pour la
-pratique du tir mentionnées au a du 1° de l'article R. 312-40 dont les
+Par dérogation à l'alinéa qui précède, les personnes morales agréées pour la
+pratique du tir mentionnées au 1° de l'article R. 312-40 dont les
 installations ne permettent pas de remplir les conditions de conservation
-fixées aux 1° et 2° du présent article peuvent conserver dix armes au plus
-dans un autre lieu, sous réserve que celui-ci respecte les dispositions des
-articles R. 314-3 ou R. 314-4. Seules les personnes responsables désignées par
-le président de l'association ont accès à ces armes.
+fixées aux 1° et 2° du présent article peuvent conserver des armes dans un
+autre lieudans la limite de cinquante armes et dans les conditions suivantes :
+
+a) Les armes peuvent être conservées chez des personnes membres de la personne
+morale, désignées par le responsable légal de la personne morale et sous sa
+responsabilité, dans un maximum de dix armes par personne ;
+
+b) Les personnes désignées par le représentant légal de la personne morale
+sont titulaires des autorisations ou titres requis pour la détention des armes
+concernées et les conservent dans les conditions prévues aux articles R. 314-2
+à R. 314-4 ;
+
+c) Le représentant légal de la personne morale informe la préfecture du lieu
+de détention des armes et tient un registre qui liste les armes conservées en
+indiquant leur catégorie, type, marque, modèle, calibre et numéro de série,
+ainsi que le nom et l'adresse de la personne qui les conserve. Ce registre est
+présenté sur demande des agents habilités de l'Etat.
+
+Seules les personnes responsables désignées par le représentant légal de la
+personne morale ont accès à ces armes.

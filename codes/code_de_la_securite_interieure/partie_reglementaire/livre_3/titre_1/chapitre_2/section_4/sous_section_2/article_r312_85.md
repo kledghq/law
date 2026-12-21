@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre II : Acquisition et détention ; Section 4 : Fichiers ; Sous-section 2 : Système d'information sur les armes (SIA)_
 
-### Version à compter du 2020-04-30 | LEGIARTI000041831546
+### Version à compter du 2026-12-17 | LEGIARTI000055267593
 
 Peuvent être enregistrées dans le traitement mentionné à l'article R. 312-84
 les catégories de données à caractère personnel et les informations suivantes
@@ -50,7 +50,7 @@ f) Nom, prénoms, nationalité, date et lieu de naissance du représentant léga
 
 g) Autres pièces justificatives nécessaires à l'acquisition et à la détention
 d'armes mentionnées aux articles L. 312-4, L. 312-6-2, R. 312-4, R. 312-5, R.
-312-25-1, R. 312-39-1, R. 312-58, R. 312-58-1 et R. 312-66-5.
+312-25-1, R. 312-39-1, R. 312-58, R. 312-59 et R. 312-66-5.
 
 II. − Données d'identification des armes et éléments d'armes :
 

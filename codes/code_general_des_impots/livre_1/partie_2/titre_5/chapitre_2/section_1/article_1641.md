@@ -39,7 +39,7 @@ II de l'article 1600 ;
 
 c) Taxe pour frais de chambres de métiers et de l'artisanat ;
 
-d) Taxe d'enlèvement des ordures ménagères sauf dans le cas prévu au h du A ;
+d) Taxe d'enlèvement des ordures ménagères, sauf dans le cas prévu au h du A ;
 
 e) (Abrogé).
 

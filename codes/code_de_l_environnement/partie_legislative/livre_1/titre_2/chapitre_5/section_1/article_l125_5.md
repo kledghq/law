@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Dispositions communes ; Titre II : Information et participation des citoyens ; Chapitre V : Autres modes d'information ; Section 1 : Dispositions relatives aux activités autres que les activités nucléaires_
 
-### Version à compter du 2025-01-01 | LEGIARTI000047810693
+### Version à compter du 2026-12-13 | LEGIARTI000055250296
 
 I. - Les acquéreurs ou locataires de biens immobiliers situés dans des zones
 couvertes par un plan de prévention des risques technologiques, par un plan de
@@ -11,11 +11,14 @@ naturels prévisibles, prescrit ou approuvé, dans des zones de sismicité ou
 dans des zones à potentiel radon définies par voie réglementaire ou dans une
 zone susceptible d'être atteinte par le recul du trait de côte définie en
 application des articles L. 121-22-2, L. 121-22-3, L. 121-22-6 et L. 121-22-7
-du code de l'urbanisme ou assujettis à des obligations de débroussaillement et
-de maintien en l'état débroussaillé résultant du titre III du livre Ier du
-code forestier, sont informés par le vendeur ou le bailleur de l'existence de
-ces risques ou de ces obligations. A cet effet, un état des risques,
-indiquant, le cas échéant, l'existence de ces obligations, est établi.
+du code de l'urbanisme ou dans des zones exposées au phénomène de mouvement de
+terrain différentiel consécutif à la sécheresse et à la réhydratation des sols
+mentionnées à l'article L. 132-4 du code de la construction et de l'habitation
+ou assujettis à des obligations de débroussaillement et de maintien en l'état
+débroussaillé résultant du titre III du livre Ier du code forestier, sont
+informés par le vendeur ou le bailleur de l'existence de ces risques ou de ces
+obligations. A cet effet, un état des risques, indiquant, le cas échéant,
+l'existence de ces obligations, est établi.
 
 I bis.-Toute annonce, quel que soit son support de diffusion, relative à la
 vente d'un bien immobilier devant faire l'objet d'un état des risques

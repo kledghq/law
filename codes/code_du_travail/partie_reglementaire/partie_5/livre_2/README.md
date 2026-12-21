@@ -2,9 +2,9 @@
 
 [Code du travail](../../../README.md) › [Partie réglementaire](../../README.md) › [Cinquième partie : L'emploi](../README.md)
 
-180 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+181 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre Ier : Travailleurs handicapés](titre_1/README.md): 141 articles, 8 in Catala
+- [Titre Ier : Travailleurs handicapés](titre_1/README.md): 142 articles, 8 in Catala
 - [Titre II : Travailleurs étrangers](titre_2/README.md): 39 articles

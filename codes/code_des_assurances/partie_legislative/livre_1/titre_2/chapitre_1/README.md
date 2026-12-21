@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre Ier : Le contrat](../../README.md) › [Titre II : Règles relatives aux assurances de dommages non maritimes](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -25,3 +25,4 @@
 - [Article L121-17](article_l121_17.md)
 - [Article L121-18](article_l121_18.md)
 - [Article L121-19](article_l121_19.md)
+- [Article L121-20](article_l121_20.md)

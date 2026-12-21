@@ -2,10 +2,11 @@
 
 _Partie Arrêtés ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV BIS : De certains tarifs réglementés ; Chapitre Ier : Fixation des tarifs ; Section 2 : Tarifs des huissiers de justice ; Sous-section 3 : Tarifs des formalités, requêtes et diligences_
 
-### Version à compter du 2025-03-15 | LEGIARTI000051327778
+### Version à compter du 2026-12-19 | LEGIARTI000055288637
 
-Les prestations figurant aux numéros 151 à 203 du tableau 3-3 donnent lieu à
-la perception par l'huissier de justice des émoluments suivants :
+Les prestations figurant aux numéros 151 à 203 et 208 à 239 du tableau 3-3
+donnent lieu à la perception par l'huissier de justice des émoluments suivants
+:
 
 Numéro de
 
@@ -356,3 +357,10 @@ Inventaire en cas de succession vacante
 Délivrance d'une copie de l'inventaire dressé en cas de succession vacante
 
 21,50 €
+
+239
+
+Requête en apposition de la formule exécutoire prévue aux articles L. 126-4 et
+R. 126-4 du code des procédures civiles d'exécution
+
+13,66 €

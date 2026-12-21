@@ -2,18 +2,19 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre VI : Acquisition et détention de certaines armes et munitions par des résidents d'un Etat membre de l'Union européenne et transfert de ces armes et munitions à destination ou en provenance d'un de ces Etats ; Section 6 : Exportation des armes à feu, munitions et leurs éléments des catégories A1, B, C et D ; Sous-section 2 : Autorisations d'exportation et dérogations_
 
-### Version à compter du 2024-06-29 | LEGIARTI000049822782
+### Version à compter du 2026-12-17 | LEGIARTI000055267838
 
-I. – Pour la mise en œuvre du 1 de l'article 9 du règlement du 14 mars 2012
+I. - Pour la mise en œuvre du 1 de l'article 9 du règlement du 14 mars 2012
 mentionné à l'article R. 316-38, la licence d'exportation n'est pas exigée
 pour les armes à feu, leurs éléments et leurs systèmes d'alimentation, ainsi
 que leurs munitions, dans la limite de 800 cartouches pour les chasseurs et 1
-200 cartouches pour les tireurs sportifs lorsqu'ils sont exportés
-temporairement en tant qu'effets personnels, par des chasseurs et des tireurs
-sportifs, sous réserve que ces personnes justifient des raisons de leur voyage
-à toute réquisition des autorités habilitées, notamment en présentant une
-invitation ou une autre preuve de leur activité de chasse ou de tir sportif
-dans le pays tiers de destination.
+200 cartouches pour les tireurs sportifs, tireurs de ball-trap ou biathlètes
+lorsqu'ils sont exportés temporairement en tant qu'effets personnels, par des
+chasseurs et des tireurs sportifs, tireurs de ball-trap ou biathlètes, sous
+réserve que ces personnes justifient des raisons de leur voyage à toute
+réquisition des autorités habilitées, notamment en présentant une invitation
+ou une autre preuve de leur activité de chasse, de biathlon, de ball-trap ou
+de tir sportif dans le pays tiers de destination.
 
 Parmi ces personnes :
 
@@ -33,13 +34,13 @@ douanier de l'Union européenne par la France présentent aux autorités
 habilitées la carte européenne d'arme à feu délivrée par les autorités de
 l'Etat membre dans lequel elles résident.
 
-II. – La licence d'exportation n'est pas exigée pour les armes à feu, le cas
+II. - La licence d'exportation n'est pas exigée pour les armes à feu, le cas
 échéant accompagnées de leurs éléments et de leurs systèmes d'alimentation,
 qui sont réexportées, en tant qu'effets personnels, par les chasseurs et les
 tireurs sportifs en suite d'admission temporaire dans le cadre d'activités de
-chasse ou de tir sportif, sous réserve que ces armes restent la propriété
-d'une personne établie hors du territoire douanier de l'Union et qu'elles
-soient réexportées à cette personne.
+chasse, de biathlon, de ball-trap ou de tir sportif, sous réserve que ces
+armes restent la propriété d'une personne établie hors du territoire douanier
+de l'Union et qu'elles soient réexportées à cette personne.
 
 Ce régime est prévu par le règlement (UE) 952/2013 du Parlement européen et du
 Conseil du 9 octobre 2013 établissant le code des douanes de l'Union.

@@ -2,18 +2,18 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : De quelques procédures particulières ; Titre XX : Du fichier national automatisé des empreintes génétiques et du service central de préservation des prélèvements biologiques_
 
-### Version à compter du 2021-10-31 | LEGIARTI000044278316
+### Version à compter du 2026-12-16 | LEGIARTI000055257365
 
 Sous réserve qu'il n'ait pas été procédé à leur effacement dans les conditions
 prévues aux articles R. 53-14-1 à R. 53-14-4, les données et informations sont
 conservées suivant les durées maximales détaillées aux alinéas suivants :
 
-1° Les données et informations relatives aux traces mentionnées aux 1° et 1°
-bis du I de l'article R. 53-10 sont conservées vingt-cinq ans à compter de la
-date d'enregistrement au fichier. Cette durée de conservation est portée à
-quarante ans lorsque les traces biologiques issues de personnes inconnues ont
-été recueillies dans le cadre d'une enquête ou d'une information relative à
-l'une des infractions figurant dans le tableau mentionné au 4° ;
+1° Les données et informations relatives aux traces mentionnées au 1° du I de
+l'article R. 53-10 sont conservées vingt-cinq ans à compter de la date
+d'enregistrement au fichier. Cette durée de conservation est portée à quarante
+ans lorsque les traces biologiques issues de personnes inconnues ont été
+recueillies dans le cadre d'une enquête ou d'une information relative à l'une
+des infractions figurant dans le tableau mentionné au 4° ;
 
 2° Les données et informations relatives aux personnes mentionnées au 2° du I
 de l'article R. 53-10 sont conservées quinze ans à compter de la date
@@ -40,64 +40,76 @@ le tableau ci-dessous :
 
 Infractions contre les personnes :
 
--crimes contre l'humanité (articles 211-1,211-2 et 212-1 à 212-3 du code
+- crimes contre l'humanité (articles 211-1,211-2 et 212-1 à 212-3 du code
 pénal)
 
--atteintes volontaires à la vie (articles 221-1 à 221-5 du code pénal)
+- atteintes volontaires à la vie (articles 221-1 à 221-5-1 et 221-5-6 du code
+pénal)
 
--tortures et actes de barbarie (articles 222-1 à 222-6 du code pénal)
+- tortures et actes de barbarie (articles 222-1 à 222-6 du code pénal)
 
--crimes et délits de violences volontaires (article
-222-7,222-8,222-9,222-10,222-14,222-14-1,222-15 du code pénal)
+- crimes et délits de violences volontaires (article
+222-7,222-8,222-9,222-10,222-14,222-14-1,222-15 et 222-18-4 du code pénal)
 
--viols (articles 222-23 à 222-26 du code pénal)
+- viols (articles 222-23 à 222-26-2 du code pénal)
 
--agressions sexuelles (articles 222-27 à 222-30 du code pénal)
+- agressions sexuelles (articles 222-27 à 222-30 du code pénal)
 
--trafic de stupéfiants (articles 222-34 à 222-39 du code pénal)
+- exhibition sexuelle (article 222-32 du code pénal)
 
--enlèvement et séquestration (articles 224-1 à 224-5 et 224-5-2 du code pénal)
+- trafic de stupéfiants (articles 222-34 à 222-39 du code pénal)
 
--détournement de tout moyen de transport (articles 224-6,224-6-1 et 224-7 du
+- enlèvement et séquestration (articles 224-1 à 224-5 et 224-5-2 du code
+pénal)
+
+- détournement de tout moyen de transport (articles 224-6,224-6-1 et 224-7 du
 code pénal)
 
--traite des êtres humains (articles 225-4-1 à 225-4-4 du code pénal)
+- traite des êtres humains (articles 225-4-1 à 225-4-4 du code pénal)
 
--proxénétisme (articles 225-5 à 225-10 du code pénal)
+- proxénétisme (articles 225-5 à 225-10 du code pénal)
 
--recours à la prostitution de mineurs ou de personnes vulnérables (articles
+- recours à la prostitution de mineurs ou de personnes vulnérables (articles
 225-12-1 et 225-12-2 du code pénal)
 
--mise en péril de mineurs (articles 227-22,227-22-1,227-23,227-24 à 227-27-2
-et 227-28-3 du code pénal)
+- voyeurisme aggravé (article 226-3-1 du code pénal)
+
+- mise en péril de mineurs (articles 227-22 à 227-27-2 et 227-28-3 du code
+pénal)
+
+- aide à l'entrée, à la circulation ou au séjour irréguliers d'un étranger
+(articles L. 823-3 et L. 823-3-1 du code de l'entrée et du séjour des
+étrangers et du droit d'asile) ;
 
 Infractions contre les biens :
 
--vol avec violences (article 311-6 du code pénal)
+- vol avec violences (article 311-6 du code pénal)
 
--crimes de vols (articles 311-7 à 311-9 et 311-10 du code pénal)
+- crimes de vols (articles 311-7 à 311-9 et 311-10 du code pénal)
 
--crimes d'extorsion (articles 312-3 à 312-6 et 312-7 du code pénal)
+- crimes d'extorsion (articles 312-3 à 312-6 et 312-7 du code pénal)
 
--destructions, dégradations, et détériorations dangereuses pour les personnes
+- destructions, dégradations, et détériorations dangereuses pour les personnes
 (articles 322-6,322-7 à 322-10 du code pénal)
 
 Crimes et délits contre la nation, l'Etat et la paix publique :
 
--trahison et espionnage (articles 411-2 à 411-11 du code pénal)
+- trahison et espionnage (articles 411-2 à 411-12 du code pénal)
 
--attentat et complot (articles 412-1 et 412-2 du code pénal)
+- attentat et complot (articles 412-1 et 412-2 du code pénal)
 
--mouvement insurrectionnel (articles 412-4 à 412-6 du code pénal)
+- mouvement insurrectionnel (articles 412-4 à 412-6 du code pénal)
 
--usurpation de commandement, levée de forces armées et provocation à s'armer
+- usurpation de commandement, levée de forces armées et provocation à s'armer
 illégalement (articles 412-7 et 412-8 du code pénal)
 
--actes de terrorisme (article 421-1 à 421-6 du code pénal)
+- actes de terrorisme (article 421-1 à 421-6 du code pénal)
 
--fausse monnaie (articles 442-1 et 442-2 du code pénal)
+- aide à l'évasion d'un détenu (article 434-33 du code pénal) ;
 
--participation à une association de malfaiteurs (article 450-1 du code pénal)
+- fausse monnaie (articles 442-1 et 442-2 du code pénal)
+
+- participation à une association de malfaiteurs (article 450-1 du code pénal)
 
 Crimes et délits de guerre (articles 461-2 à 461-31 du code pénal)
 
@@ -108,9 +120,9 @@ L. 2339-10, L. 2353-4 et L. 2353-13 du code de la défense ; articles L.
 
 ;
 
-5° Les données et informations relatives aux personnes mentionnées aux 3°, 4°
-et 5° du I et au III de l'article R. 53-10 sont conservées quarante ans à
-compter de la date d'enregistrement au fichier ;
+5° Les données et informations relatives aux personnes mentionnées aux 1° bis,
+3°, 4° et 5° du I, au I bis et au III de l'article R. 53-10 sont conservées
+quarante ans à compter de la date d'enregistrement au fichier ;
 
-6° Les résultats mentionnés à l'article R. 53-12 ne peuvent être conservés
-au-delà de vingt-cinq ans à compter de la date d'enregistrement au fichier.
+6° Les données et informations mentionnées à l'article R. 53-12 sont
+conservées vingt-cinq ans à compter de la date d'enregistrement au fichier.

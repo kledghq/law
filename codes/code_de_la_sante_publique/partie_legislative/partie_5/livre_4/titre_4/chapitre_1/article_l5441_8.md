@@ -2,16 +2,17 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre IV : Dispositions pénales ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Préparation industrielle et vente en gros._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045405421
+### Version à compter du 2026-12-19 | LEGIARTI000055287785
 
-I.-Est puni de cinq ans d'emprisonnement et de 375 000 euros d'amende le fait
-:
+I. - Est puni de cinq ans d'emprisonnement et de 375 000 euros d'amende le
+fait :
 
 1° De mettre sur le marché à titre gratuit ou onéreux un médicament
 vétérinaire soumis aux dispositions des articles 5 et 86 du règlement (UE)
-2019/6 du 11 décembre 2018 et des articles L. 5141-9 ou L. 5141-10 sans avoir
-préalablement obtenu l'autorisation de mise sur le marché, l'enregistrement ou
-l'autorisation temporaire d'utilisation prévus à ces articles ;
+2019/6 du 11 décembre 2018 et des articles L. 5141-5-1 ou L. 5141-10 sans
+avoir préalablement obtenu l'autorisation de mise sur le marché,
+l'enregistrement ou l'autorisation temporaire d'utilisation prévus à ces
+articles ;
 
 2° D'importer des médicaments vétérinaires sans avoir préalablement obtenu,
 selon le cas, l'autorisation d'importation mentionnée à l'article L. 5142-7,
@@ -29,7 +30,7 @@ des médicaments vétérinaires immunologiques en méconnaissance d'une décisio
 interdisant l'exercice de ces activités conformément au I de l'article 110 du
 règlement (UE) 2019/6 du 11 décembre 2018.
 
-II.-Les peines prévues au I sont portées à sept ans d'emprisonnement et 750
+II. - Les peines prévues au I sont portées à sept ans d'emprisonnement et 750
 000 € d'amende, lorsque les faits :
 
 1° Sont de nature à entraîner un risque grave pour la santé de l'homme, de

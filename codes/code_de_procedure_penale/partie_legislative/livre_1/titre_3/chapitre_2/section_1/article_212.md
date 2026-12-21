@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : De l'exercice de l'action publique et de l'instruction ; Titre III : Des juridictions d'instruction ; Chapitre II : De la chambre de l'instruction : juridiction d'instruction du second degré ; Section 1 : Dispositions générales_
 
-### Version du 2024-06-26 au 2029-01-01 | LEGIARTI000049778638
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277291
 
 Si la chambre de l'instruction estime que les faits ne constituent ni crime,
 ni délit, ni contravention ou si l'auteur est resté inconnu ou s'il n'existe
@@ -17,4 +17,4 @@ La chambre de l'instruction statue par le même arrêt sur la restitution des
 objets placés sous main de justice. Elle peut refuser la restitution lorsque
 celle-ci présente un danger pour les personnes ou les biens ou lorsque ces
 biens constituent l'instrument ou le produit direct ou indirect de
-l'infraction.
+l'infraction, y compris en valeur.

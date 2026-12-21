@@ -2,12 +2,12 @@
 
 [Code rural et de la pêche maritime](../../../README.md) › [Partie législative](../../README.md) › [Livre II : Santé publique vétérinaire et protection des végétaux](../README.md)
 
-116 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+121 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre préliminaire : Inspections et contrôles](chapitre_preliminaire/README.md): 8 articles
-- [Chapitre Ier : La surveillance biologique du territoire](chapitre_1/README.md): 16 articles
+- [Chapitre préliminaire : Inspections et contrôles](chapitre_preliminaire/README.md): 11 articles
+- [Chapitre Ier : La surveillance biologique du territoire](chapitre_1/README.md): 18 articles
 - [Chapitre II : Les groupements de défense contre les organismes nuisibles.](chapitre_2/README.md): 2 articles
 - [Chapitre III : Mise sur le marché des produits phytosanitaires](chapitre_3/README.md): 29 articles
 - [Chapitre IV : La distribution et l'application des produits phytosanitaires](chapitre_4/README.md): 26 articles

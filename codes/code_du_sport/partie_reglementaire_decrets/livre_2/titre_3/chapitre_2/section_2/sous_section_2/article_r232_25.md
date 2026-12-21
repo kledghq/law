@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 2 : Agence française de lutte contre le dopage ; Sous-section 2 : Statut des membres, agents et collaborateurs de l'agence_
 
-### Version à compter du 2023-12-25 | LEGIARTI000048665264
+### Version du 2023-12-25 au 2027-01-01 | LEGIARTI000048665264
 
 Les personnes collaborant occasionnellement aux travaux de l'agence, les
 experts et les personnalités qualifiées ne peuvent réaliser des travaux dans

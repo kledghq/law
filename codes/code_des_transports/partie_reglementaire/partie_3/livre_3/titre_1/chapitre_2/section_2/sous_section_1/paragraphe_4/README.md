@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../../README.md) › [TROISIÈME PARTIE : TRANSPORT ROUTIER](../../../../../../README.md) › [LIVRE III : RÉGLEMENTATION DU TRAVAIL SPÉCIFIQUE AU TRANSPORT ROUTIER](../../../../../README.md) › [TITRE UNIQUE](../../../../README.md) › [Chapitre II : Durée du travail des conducteurs de transport public routier](../../../README.md) › [Section 2 : Entreprises de transport routier de personnes](../../README.md) › [Sous-section 1 : Dispositions communes](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -17,3 +17,5 @@
 - [Article R3312-17](article_r3312_17.md)
 - [Article R3312-18](article_r3312_18.md)
 - [Article R3312-19](article_r3312_19.md)
+- [Article R3312-19-1](article_r3312_19_1.md)
+- [Article R3312-19-2](article_r3312_19_2.md)

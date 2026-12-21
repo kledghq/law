@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 1 : Prévention_
 
-### Version à compter du 2026-03-22 | LEGIARTI000053710410
+### Version du 2026-03-22 au 2027-01-01 | LEGIARTI000053710410
 
 Le sportif fait état de sa qualité lors de toute consultation médicale qui
 donne lieu à prescription.
@@ -60,3 +60,16 @@ application du code mondial antidopage, a statué dans un sens différent.
 
 Les conditions de délivrance des autorisations d'usage à des fins
 thérapeutiques sont fixées par décret.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055290599
+
+Pour l'exercice des missions de l'Agence française de lutte contre le dopage
+mentionnées à l'article L. 232-5, les services relevant du ministre chargé des
+sports, les établissements publics de formation mentionnés au premier alinéa
+de l'article L. 211-1, l'Agence nationale du sport, les fédérations sportives,
+les ligues professionnelles, les associations et sociétés sportives et les
+établissements d'activités physiques ou sportives lui communiquent toutes les
+informations relatives à la préparation, à l'organisation et au déroulement
+des entraînements, des manifestations et des compétitions sportives ainsi
+qu'aux sportifs et au personnel d'encadrement qui participent à ces
+entraînements, ces compétitions et ces manifestations.

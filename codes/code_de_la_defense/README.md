@@ -1,8 +1,8 @@
 # Code de la défense
 
-3431 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3432 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Partie réglementaire](partie_reglementaire/README.md): 2695 articles
+- [Partie réglementaire](partie_reglementaire/README.md): 2696 articles
 - [Partie législative](partie_legislative/README.md): 736 articles

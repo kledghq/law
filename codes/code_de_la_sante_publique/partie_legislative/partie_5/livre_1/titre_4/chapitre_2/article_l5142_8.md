@@ -2,7 +2,7 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre II : Préparation industrielle et vente en gros._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045405140
+### Version à compter du 2026-12-19 | LEGIARTI000055287722
 
 Sont déterminés, en tant que de besoin, par décret en Conseil d'Etat pris
 après avis de l'Agence nationale de sécurité sanitaire de l'alimentation, de
@@ -32,8 +32,7 @@ médicaments vétérinaires prévue à l'article L. 5142-7 ;
 doivent justifier les personnes qualifiées mentionnées aux articles L.
 5142-1-1 et L. 5142-1-2 ;
 
-7° Les modalités de présentation et le contenu des déclarations prévues aux
-articles L. 5142-1-3 à L. 5142-1-5 ;
+7° (Abrogé) ;
 
 8° Les modalités de présentation des demandes tendant à obtenir les
 autorisations de préparer les autovaccins prévues à l'article L. 5142-1-1 et

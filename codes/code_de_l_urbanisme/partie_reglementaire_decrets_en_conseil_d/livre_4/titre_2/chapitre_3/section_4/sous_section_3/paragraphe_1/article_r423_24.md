@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre II : Dispositions communes aux diverses autorisations et aux déclarations préalables ; Chapitre III : Dépôt et instruction des demandes de permis et des déclarations ; Section 4 : Délais d'instruction ; Sous-section 3 : Délais d'instruction particuliers ; Paragraphe 1 : Modification du délai d'instruction de droit commun_
 
-### Version à compter du 2026-04-17 | LEGIARTI000053903312
+### Version à compter du 2026-12-14 | LEGIARTI000055251185
 
 Le délai d'instruction de droit commun prévu par l'article R. 423-23 est
 majoré d'un mois :
@@ -12,7 +12,8 @@ V, à un régime d'autorisation ou à des prescriptions prévus par d'autres
 législations ou réglementations que le code de l'urbanisme ;
 
 b) Lorsque la décision nécessite une dérogation en application des 1° et 3°
-des articles L. 152-4 et L. 152-6 ;
+des articles L. 152-4, L. 152-5-1, L. 152-5-2, L. 152-6, L. 152-6-1, L.
+152-6-2, L. 152-6-4, L. 152-6-5, L. 152-6-7, L. 152-6-8 et L. 152-6-9 ;
 
 c) Lorsque le projet est situé dans le périmètre d'un site patrimonial
 remarquable ou dans les abords des monuments historiques ;

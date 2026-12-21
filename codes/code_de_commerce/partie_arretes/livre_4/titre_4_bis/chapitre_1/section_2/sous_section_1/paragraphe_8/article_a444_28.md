@@ -2,7 +2,7 @@
 
 _Partie Arrêtés ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV BIS : De certains tarifs réglementés ; Chapitre Ier : Fixation des tarifs ; Section 2 : Tarifs des huissiers de justice ; Sous-section 1 : Tarifs des actes ; Paragraphe 8 : Divers_
 
-### Version à compter du 2025-03-15 | LEGIARTI000051327766
+### Version à compter du 2026-12-19 | LEGIARTI000055288640
 
 Les prestations figurant aux numéros 113 à 126 du tableau 3-1 donnent lieu à
 la perception des émoluments suivants :
@@ -28,6 +28,20 @@ prévue à l'article L. 125-1 du code des procédures civiles d'exécution ou L.
 131-73 du code monétaire et financier.
 
 25,05 €
+
+113-1
+
+Commandement de payer prévu aux articles L. 126-2 et R. 126-2 du code des
+procédures civiles d'exécution
+
+31,74 €
+
+113-2
+
+Procès-verbal de non contestation prévu aux articles L. 126-3 et R. 126-3 du
+code des procédures civiles d'exécution
+
+22,77 €
 
 114
 

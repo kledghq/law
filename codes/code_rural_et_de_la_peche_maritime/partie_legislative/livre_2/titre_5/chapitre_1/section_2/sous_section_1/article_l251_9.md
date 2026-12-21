@@ -2,24 +2,19 @@
 
 _Partie législative ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre V : La protection des végétaux ; Chapitre Ier : La surveillance biologique du territoire ; Section 2 : Les mesures de protection contre les organismes nuisibles. ; Sous-section 1 : Obligations des propriétaires et détenteurs de végétaux, produits végétaux et autres objets_
 
-### Version à compter du 2019-12-14 | LEGIARTI000039329399
-
-Sauf cas d'urgence, la destruction de végétaux ne peut être exécutée qu'après
-constatation contradictoire de l'état des lieux, en présence du maire ou de
-son délégué, d'un agent habilité mentionné à l'article L. 250-3 et du
-propriétaire ou usager des terrains ou magasins ou de son représentant dûment
-appelés ; de cette opération, il est dressé procès-verbal signé des parties.
+### Version à compter du 2026-12-19 | LEGIARTI000055287239
 
 Les propriétaires ou détenteurs dont les végétaux, produits végétaux ou autres
 objets ont fait l'objet d'une mesure de destruction ordonnée par les agents
-habilités peuvent prétendre à une indemnisation selon des modalités
-déterminées par arrêté conjoint des ministres chargés de l'agriculture et de
-l'économie s'ils remplissent les deux conditions suivantes :
+habilités ou édictée en application du II de l'article L. 201-4 peuvent
+prétendre à une indemnisation selon des modalités déterminées par arrêté
+conjoint des ministres chargés de l'agriculture et de l'économie s'ils
+remplissent les deux conditions suivantes :
 
--avoir respecté les obligations d'information prévues aux deuxième et dernier
+- avoir respecté les obligations d'information prévues aux deuxième et dernier
 alinéas de l'article L. 201-7 ;
 
--avoir versé des cotisations au titre d'un mécanisme de solidarité pour ce
+- avoir versé des cotisations au titre d'un mécanisme de solidarité pour ce
 risque, dans des conditions fixées par décret, ou être assuré pour ce risque.
 
 Par dérogation à l'alinéa précédent, l'autorité administrative peut prendre en

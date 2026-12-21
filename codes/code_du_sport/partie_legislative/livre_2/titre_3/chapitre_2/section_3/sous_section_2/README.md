@@ -1,12 +1,20 @@
-# Sous-section 2 : Contrôles
+# Sous-section 2 : Autorisations d'usage à des fins thérapeutiques / Sous-section 2 : Contrôles
 
 [Code du sport](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../../README.md) › [Chapitre II : Lutte contre le dopage](../../README.md) › [Section 3 : Agissements interdits et contrôles](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
+- [Article L232-10-4](article_l232_10_4.md)
+- [Article L232-10-5](article_l232_10_5.md)
+- [Article L232-10-6](article_l232_10_6.md)
+- [Article L232-10-7](article_l232_10_7.md)
+- [Article L232-10-8](article_l232_10_8.md)
 - [Article L232-11](article_l232_11.md)
+- [Article L232-11-1](article_l232_11_1.md)
+- [Article L232-11-2](article_l232_11_2.md)
+- [Article L232-11-3](article_l232_11_3.md)
 - [Article L232-12](article_l232_12.md)
 - [Article L232-12-1](article_l232_12_1.md)
 - [Article L232-12-2](article_l232_12_2.md)
