@@ -157,6 +157,14 @@ describe('reassessment limits (LPF L169 to L186)', () => {
     expect(cfe.lastDay).toBe('2028-12-31')
   })
 
+  it('follows the versions of L174 of 2027 and 2030: CVAE until 2029, ten years with a hidden activity in each', () => {
+    const cvae2027 = applied(reassessmentLimit({ asOf: '2027-01-01', tax: 'cvae', periodEnd: '2026-01-01', hiddenActivity: true }))
+    expect(cvae2027).toMatchObject({ version: 'Lpfl174_2027_01_01', lastDay: '2036-12-31' })
+    expect(cvae2027.sources.map((s) => s.url)).toEqual([expect.stringContaining('LEGIARTI000055235113')])
+    expect(reassessmentLimit({ asOf: '2030-01-01', tax: 'cvae', periodEnd: '2029-01-01' }).applicable).toBe(false)
+    expect(applied(reassessmentLimit({ asOf: '2030-01-01', tax: 'cfe', periodEnd: '2029-01-01', hiddenActivity: true })).lastDay).toBe('2039-12-31')
+  })
+
   it('falls back on L186 for registration duties the deed hid', () => {
     const r = applied(reassessmentLimit({ asOf: '2026-12-19', tax: 'registration', periodEnd: '2024-02-10', dutiesRevealed: false }))
     expect(r.article).toBe('L186')

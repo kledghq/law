@@ -18,87 +18,125 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 29, 12, 29, 17, ["Livre des procédures fiscales, article L174"])
-const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 46, 12, 46, 20, ["Livre des procédures fiscales, article L174"])
-const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 47, 12, 47, 18, ["Livre des procédures fiscales, article L174"])
-const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 48, 12, 48, 24, ["Livre des procédures fiscales, article L174"])
-const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 56, 27, 56, 37, ["Texte applicable", "Livre des procédures fiscales, article L174"])
-const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 61, 22, 61, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
-const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 66, 22, 66, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
-const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 71, 22, 71, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
-const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 76, 22, 76, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
-const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 158, 5, 159, 57, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 162, 5, 169, 74, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 162, 11, 162, 16, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 177, 5, 179, 21, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 178, 16, 178, 21, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 182, 5, 182, 32, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 182, 5, 182, 71, ["Règles", "Livre des procédures fiscales, article L174"])
-const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 190, 12, 190, 17, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 194, 5, 195, 52, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 196, 3, 196, 40, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 202, 12, 202, 15, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 203, 12, 203, 24, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 204, 12, 204, 25, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 205, 12, 205, 19, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 206, 12, 206, 21, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 207, 12, 207, 20, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 210, 25, 212, 71, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 213, 3, 213, 25, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 214, 3, 214, 44, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 215, 34, 217, 71, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 218, 3, 218, 53, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 219, 35, 221, 71, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 222, 3, 222, 39, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 223, 29, 225, 71, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 226, 3, 226, 29, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 227, 31, 229, 71, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 230, 3, 230, 35, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 231, 30, 233, 71, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 234, 3, 234, 49, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 240, 12, 240, 20, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 241, 12, 241, 18, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 242, 12, 242, 20, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 243, 12, 243, 18, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 244, 12, 244, 20, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 245, 12, 245, 18, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 248, 30, 249, 50, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 250, 3, 250, 51, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 251, 28, 252, 50, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 253, 3, 253, 49, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 254, 30, 255, 50, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 256, 3, 256, 51, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 257, 28, 258, 50, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 259, 3, 259, 49, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 260, 30, 261, 50, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 262, 3, 262, 51, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 263, 28, 264, 50, ["Tests", "Livre des procédures fiscales, article L174"])
-const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 265, 3, 265, 49, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 46, 12, 46, 17, ["Livre des procédures fiscales, article L174"])
+const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 69, 12, 69, 20, ["Livre des procédures fiscales, article L174"])
+const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 70, 12, 70, 18, ["Livre des procédures fiscales, article L174"])
+const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 71, 12, 71, 24, ["Livre des procédures fiscales, article L174"])
+const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Livre des procédures fiscales, article L174"])
+const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 84, 22, 84, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
+const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 89, 22, 89, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
+const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 94, 22, 94, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
+const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 99, 22, 99, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
+const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 104, 22, 104, 40, ["Texte applicable", "Livre des procédures fiscales, article L174"])
+const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 212, 5, 213, 57, ["Règles", "Livre des procédures fiscales, article L174"])
+const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 217, 5, 235, 74, ["Règles", "Livre des procédures fiscales, article L174"])
+const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 217, 11, 217, 16, ["Règles", "Livre des procédures fiscales, article L174"])
+const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 243, 5, 243, 54, ["Règles", "Livre des procédures fiscales, article L174"])
+const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 246, 5, 246, 32, ["Règles", "Livre des procédures fiscales, article L174"])
+const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 246, 5, 246, 71, ["Règles", "Livre des procédures fiscales, article L174"])
+const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 254, 12, 254, 17, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 258, 5, 259, 52, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 260, 3, 260, 40, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 266, 12, 266, 15, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 267, 12, 267, 24, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 268, 12, 268, 25, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 269, 12, 269, 19, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 270, 12, 270, 34, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 271, 12, 271, 31, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 272, 12, 272, 31, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 273, 12, 273, 34, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 274, 12, 274, 21, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 275, 12, 275, 21, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 276, 12, 276, 20, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 277, 12, 277, 39, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 278, 12, 278, 31, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 281, 25, 283, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 284, 3, 284, 25, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 285, 3, 285, 44, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 286, 34, 288, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 289, 3, 289, 53, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 292, 35, 294, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 295, 3, 295, 39, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 296, 29, 298, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 299, 3, 299, 29, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 300, 3, 300, 48, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 301, 44, 303, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 304, 3, 304, 44, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 307, 41, 309, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 310, 3, 310, 45, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 311, 41, 313, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 314, 3, 314, 41, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 315, 3, 315, 60, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 316, 44, 318, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 319, 3, 319, 48, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 320, 31, 322, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 323, 3, 323, 31, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 324, 3, 324, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 325, 31, 327, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 328, 3, 328, 35, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P56 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 330, 30, 332, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P57 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 333, 3, 333, 30, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P58 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 334, 3, 334, 49, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P59 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 335, 49, 337, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P60 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 338, 3, 338, 49, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P61 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 339, 3, 339, 68, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P62 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 340, 41, 342, 71, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P63 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 343, 3, 343, 45, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P64 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 349, 12, 349, 20, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P65 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 350, 12, 350, 18, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P66 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 351, 12, 351, 20, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P67 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 352, 12, 352, 18, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P68 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 353, 12, 353, 20, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P69 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 354, 12, 354, 18, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P70 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 355, 12, 355, 20, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P71 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 356, 12, 356, 18, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P72 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 359, 30, 360, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P73 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 361, 3, 361, 51, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P74 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 362, 28, 363, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P75 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 364, 3, 364, 49, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P76 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 365, 30, 366, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P77 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 367, 3, 367, 51, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P78 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 368, 28, 369, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P79 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 370, 3, 370, 49, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P80 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 371, 30, 372, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P81 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 373, 3, 373, 51, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P82 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 374, 28, 375, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P83 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 376, 3, 376, 49, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P84 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 377, 30, 378, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P85 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 379, 3, 379, 51, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P86 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 380, 28, 381, 50, ["Tests", "Livre des procédures fiscales, article L174"])
+const $P87 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_4/section_1/ii/article_l174.catala_fr", 382, 3, 382, 49, ["Tests", "Livre des procédures fiscales, article L174"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
   | R.Enum<"Lpfl174_2010_01_01", R.Unit>
   | R.Enum<"Lpfl174_2023_01_01", R.Unit>
   | R.Enum<"Lpfl174_2026_06_27", R.Unit>
+  | R.Enum<"Lpfl174_2027_01_01", R.Unit>
   | R.Enum<"Lpfl174_2030_01_01", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
   Lpfl174_2010_01_01: (v: R.Unit): Texte => R.inj("Lpfl174_2010_01_01", v, 1),
   Lpfl174_2023_01_01: (v: R.Unit): Texte => R.inj("Lpfl174_2023_01_01", v, 2),
   Lpfl174_2026_06_27: (v: R.Unit): Texte => R.inj("Lpfl174_2026_06_27", v, 3),
-  Lpfl174_2030_01_01: (v: R.Unit): Texte => R.inj("Lpfl174_2030_01_01", v, 4),
+  Lpfl174_2027_01_01: (v: R.Unit): Texte => R.inj("Lpfl174_2027_01_01", v, 4),
+  Lpfl174_2030_01_01: (v: R.Unit): Texte => R.inj("Lpfl174_2030_01_01", v, 5),
 } as const
 
 export type Imposition =
   | R.Enum<"CotisationFonciereDesEntreprises", R.Unit>
   | R.Enum<"CotisationSurLaValeurAjouteeDesEntreprises", R.Unit>
   | R.Enum<"TaxeSurLaVacanceDesLocaux", R.Unit>
-  | R.Enum<"TaxeDHabitationSurLesResidencesSecondaires", R.Unit>;
+  | R.Enum<"TaxeDHabitationSurLesResidencesSecondaires", R.Unit>
+  | R.Enum<"TaxeAnnuelleSurLesLogementsVacants", R.Unit>
+  | R.Enum<"TaxeDHabitationSurLesLogementsVacants", R.Unit>;
 export const Imposition = {
   CotisationFonciereDesEntreprises: (v: R.Unit): Imposition => R.inj("CotisationFonciereDesEntreprises", v, 0),
   CotisationSurLaValeurAjouteeDesEntreprises: (v: R.Unit): Imposition => R.inj("CotisationSurLaValeurAjouteeDesEntreprises", v, 1),
   TaxeSurLaVacanceDesLocaux: (v: R.Unit): Imposition => R.inj("TaxeSurLaVacanceDesLocaux", v, 2),
   TaxeDHabitationSurLesResidencesSecondaires: (v: R.Unit): Imposition => R.inj("TaxeDHabitationSurLesResidencesSecondaires", v, 3),
+  TaxeAnnuelleSurLesLogementsVacants: (v: R.Unit): Imposition => R.inj("TaxeAnnuelleSurLesLogementsVacants", v, 4),
+  TaxeDHabitationSurLesLogementsVacants: (v: R.Unit): Imposition => R.inj("TaxeDHabitationSurLesLogementsVacants", v, 5),
 } as const
 
 export interface TexteApplicable {
@@ -120,8 +158,15 @@ export interface TestReprise {
   readonly cvaeOcculte: DroitDeReprise;
   readonly vacanceAvant: DroitDeReprise;
   readonly vacance: DroitDeReprise;
+  readonly logementsVacants2026: DroitDeReprise;
+  readonly locauxVacants2026: DroitDeReprise;
+  readonly locauxVacants2027: DroitDeReprise;
+  readonly logementsVacants2027: DroitDeReprise;
+  readonly cvae2029: DroitDeReprise;
   readonly cvae2030: DroitDeReprise;
   readonly cfe2030: DroitDeReprise;
+  readonly residencesSecondaires2030: DroitDeReprise;
+  readonly locauxVacants2030: DroitDeReprise;
 }
 
 export interface TestVersions {
@@ -131,6 +176,8 @@ export interface TestVersions {
   readonly jour1: Texte;
   readonly veille2: Texte;
   readonly jour2: Texte;
+  readonly veille3: Texte;
+  readonly jour3: Texte;
 }
 
 export interface TexteApplicableIn {
@@ -153,7 +200,7 @@ export interface TestRepriseIn {
 export interface TestVersionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -163,13 +210,25 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte11__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte111!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2030, 1, 1)) >= 0)) {
-    texte11__1 = R.present([R.inj("Lpfl174_2030_01_01", R.UNIT, 4), loc[8]] as const);
+    texte111 = R.present([R.inj("Lpfl174_2030_01_01", R.UNIT, 5), loc[9]] as const);
   } else {
-     texte11__1 = R.absent;
+     texte111 = R.absent;
+  }
+  if (texte111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
+      texte11__1 = R.present([R.inj("Lpfl174_2027_01_01", R.UNIT, 4), loc[8]] as const);
+    } else {
+       texte11__1 = R.absent;
+    }
+  }
+  else if (texte111.tag === "Present") {
+    x = texte111.value;
+    texte11__1 = R.present(x);
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 6, 27)) >= 0)) {
@@ -235,11 +294,12 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
   let arg!: any;
   let concerne1__1!: boolean;
   let concerne1__2!: boolean;
+  let concerne1__3!: boolean;
+  let concerne1__4!: boolean;
+  let concerne1__5!: boolean;
   let concerne__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let annees!: R.Integer;
   let annees__1!: R.Integer;
-  let annees1!: boolean;
-  let annees1__1!: Texte;
   let annees__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let dernierJour!: R.CDate;
   let dernierJour__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
@@ -249,9 +309,9 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
   activiteOcculteOuFlagrance = droitDeRepriseIn.activiteOcculteOuFlagranceIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[12]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -273,6 +333,12 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
     else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
       concerne1__1 = false;
     }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
     if (imposition.tag === "CotisationFonciereDesEntreprises") {
       concerne1__2 = false;
     }
@@ -283,6 +349,12 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
       concerne1__2 = false;
     }
     else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
       concerne1__2 = false;
     }
     concerne__1 = (concerne1__1 || concerne1__2);
@@ -300,6 +372,12 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
     else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
       concerne1__1 = false;
     }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
     if (imposition.tag === "CotisationFonciereDesEntreprises") {
       concerne1__2 = false;
     }
@@ -312,26 +390,222 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
     else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
       concerne1__2 = false;
     }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
     concerne__1 = (concerne1__1 || concerne1__2);
   }
   else if (concerne1.tag === "Lpfl174_2026_06_27") {
-    concerne__1 = true;
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__1 = true;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__2 = true;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__3 = true;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__3 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__4 = true;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__4 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__5 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__5 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__5 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__5 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__5 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__5 = true;
+    }
+    concerne__1 = (concerne1__1 || (concerne1__2 || (concerne1__3 || (concerne1__4 || concerne1__5))));
+  }
+  else if (concerne1.tag === "Lpfl174_2027_01_01") {
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__1 = true;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__2 = true;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__3 = true;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__3 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__3 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__4 = true;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__4 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__4 = false;
+    }
+    concerne__1 = (concerne1__1 || (concerne1__2 || (concerne1__3 || concerne1__4)));
   }
   else if (concerne1.tag === "Lpfl174_2030_01_01") {
     if (imposition.tag === "CotisationFonciereDesEntreprises") {
-      concerne__1 = true;
+      concerne1__1 = true;
     }
     else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
-      concerne__1 = false;
+      concerne1__1 = false;
     }
     else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
-      concerne__1 = false;
+      concerne1__1 = false;
     }
     else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
-      concerne__1 = false;
+      concerne1__1 = false;
     }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__1 = false;
+    }
+    if (imposition.tag === "CotisationFonciereDesEntreprises") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "CotisationSurLaValeurAjouteeDesEntreprises") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeSurLaVacanceDesLocaux") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesResidencesSecondaires") {
+      concerne1__2 = true;
+    }
+    else if (imposition.tag === "TaxeAnnuelleSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    else if (imposition.tag === "TaxeDHabitationSurLesLogementsVacants") {
+      concerne1__2 = false;
+    }
+    concerne__1 = (concerne1__1 || concerne1__2);
   }
-  concerne__2 = R.present([concerne__1, loc[10]] as const);
+  concerne__2 = R.present([concerne__1, loc[11]] as const);
   if (concerne__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -339,34 +613,12 @@ export function droitDeReprise(droitDeRepriseIn: DroitDeRepriseIn): DroitDeRepri
     arg = concerne__2.value;
     concerne = arg[0];
   }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    annees1__1 = arg[0];
-  }
-  if (annees1__1.tag === "AucunTexte") {
-    annees1 = false;
-  }
-  else if (annees1__1.tag === "Lpfl174_2010_01_01") {
-    annees1 = false;
-  }
-  else if (annees1__1.tag === "Lpfl174_2023_01_01") {
-    annees1 = false;
-  }
-  else if (annees1__1.tag === "Lpfl174_2026_06_27") {
-    annees1 = false;
-  }
-  else if (annees1__1.tag === "Lpfl174_2030_01_01") {
-    annees1 = true;
-  }
-  if ((activiteOcculteOuFlagrance && (!annees1))) {
+  if (activiteOcculteOuFlagrance) {
     annees__1 = BigInt(10);
   } else {
      annees__1 = BigInt(3);
   }
-  annees__2 = R.present([annees__1, loc[12]] as const);
+  annees__2 = R.present([annees__1, loc[13]] as const);
   if (annees__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -414,6 +666,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   else if (texte.tag === "Lpfl174_2026_06_27") {
     testAvant__1 = false;
   }
+  else if (texte.tag === "Lpfl174_2027_01_01") {
+    testAvant__1 = false;
+  }
   else if (texte.tag === "Lpfl174_2030_01_01") {
     testAvant__1 = false;
   }
@@ -442,17 +697,45 @@ export function testReprise(testRepriseIn: TestRepriseIn): TestReprise {
   let result__3!: DroitDeReprise;
   let result1__3!: DroitDeReprise;
   let vacance__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
-  let cvae2030!: DroitDeReprise;
+  let logementsVacants2026!: DroitDeReprise;
   let result__4!: DroitDeReprise;
   let result1__4!: DroitDeReprise;
-  let cvae2030__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
-  let cfe2030!: DroitDeReprise;
+  let logementsVacants2026__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let locauxVacants2026!: DroitDeReprise;
   let result__5!: DroitDeReprise;
   let result1__5!: DroitDeReprise;
+  let locauxVacants2026__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let locauxVacants2027!: DroitDeReprise;
+  let result__6!: DroitDeReprise;
+  let result1__6!: DroitDeReprise;
+  let locauxVacants2027__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let logementsVacants2027!: DroitDeReprise;
+  let result__7!: DroitDeReprise;
+  let result1__7!: DroitDeReprise;
+  let logementsVacants2027__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let cvae2029!: DroitDeReprise;
+  let result__8!: DroitDeReprise;
+  let result1__8!: DroitDeReprise;
+  let cvae2029__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let cvae2030!: DroitDeReprise;
+  let result__9!: DroitDeReprise;
+  let result1__9!: DroitDeReprise;
+  let cvae2030__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let cfe2030!: DroitDeReprise;
+  let result__10!: DroitDeReprise;
+  let result1__10!: DroitDeReprise;
   let cfe2030__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let residencesSecondaires2030!: DroitDeReprise;
+  let result__11!: DroitDeReprise;
+  let result1__11!: DroitDeReprise;
+  let residencesSecondaires2030__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
+  let locauxVacants2030!: DroitDeReprise;
+  let result__12!: DroitDeReprise;
+  let result1__12!: DroitDeReprise;
+  let locauxVacants2030__1!: R.Option<readonly [DroitDeReprise, R.SourcePosition]>;
   result = droitDeReprise({ dateAppreciationIn: R.date(2026, 12, 19), impositionIn: R.inj("CotisationFonciereDesEntreprises", R.UNIT, 0), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
   result1 = { concerne: result.concerne, annees: result.annees, dernierJour: result.dernierJour };
-  cfe__1 = R.present([result1, loc[25]] as const);
+  cfe__1 = R.present([result1, loc[32]] as const);
   if (cfe__1.tag === "Absent") {
     R.error("NoValue", loc[19]);
   }
@@ -462,7 +745,7 @@ export function testReprise(testRepriseIn: TestRepriseIn): TestReprise {
   }
   result__1 = droitDeReprise({ dateAppreciationIn: R.date(2022, 12, 31), impositionIn: R.inj("CotisationSurLaValeurAjouteeDesEntreprises", R.UNIT, 1), anneeImpositionIn: BigInt(2020), activiteOcculteOuFlagranceIn: true });
   result1__1 = { concerne: result__1.concerne, annees: result__1.annees, dernierJour: result__1.dernierJour };
-  cvaeOcculte__1 = R.present([result1__1, loc[28]] as const);
+  cvaeOcculte__1 = R.present([result1__1, loc[35]] as const);
   if (cvaeOcculte__1.tag === "Absent") {
     R.error("NoValue", loc[20]);
   }
@@ -470,9 +753,9 @@ export function testReprise(testRepriseIn: TestRepriseIn): TestReprise {
     arg = cvaeOcculte__1.value;
     cvaeOcculte = arg[0];
   }
-  result__2 = droitDeReprise({ dateAppreciationIn: R.date(2026, 6, 26), impositionIn: R.inj("TaxeSurLaVacanceDesLocaux", R.UNIT, 2), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
+  result__2 = droitDeReprise({ dateAppreciationIn: R.date(2026, 6, 26), impositionIn: R.inj("TaxeAnnuelleSurLesLogementsVacants", R.UNIT, 4), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
   result1__2 = { concerne: result__2.concerne, annees: result__2.annees, dernierJour: result__2.dernierJour };
-  vacanceAvant__1 = R.present([result1__2, loc[30]] as const);
+  vacanceAvant__1 = R.present([result1__2, loc[37]] as const);
   if (vacanceAvant__1.tag === "Absent") {
     R.error("NoValue", loc[21]);
   }
@@ -480,9 +763,9 @@ export function testReprise(testRepriseIn: TestRepriseIn): TestReprise {
     arg = vacanceAvant__1.value;
     vacanceAvant = arg[0];
   }
-  result__3 = droitDeReprise({ dateAppreciationIn: R.date(2026, 6, 27), impositionIn: R.inj("TaxeSurLaVacanceDesLocaux", R.UNIT, 2), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
+  result__3 = droitDeReprise({ dateAppreciationIn: R.date(2026, 6, 27), impositionIn: R.inj("TaxeAnnuelleSurLesLogementsVacants", R.UNIT, 4), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
   result1__3 = { concerne: result__3.concerne, annees: result__3.annees, dernierJour: result__3.dernierJour };
-  vacance__1 = R.present([result1__3, loc[32]] as const);
+  vacance__1 = R.present([result1__3, loc[39]] as const);
   if (vacance__1.tag === "Absent") {
     R.error("NoValue", loc[22]);
   }
@@ -490,55 +773,173 @@ export function testReprise(testRepriseIn: TestRepriseIn): TestReprise {
     arg = vacance__1.value;
     vacance = arg[0];
   }
-  result__4 = droitDeReprise({ dateAppreciationIn: R.date(2030, 1, 1), impositionIn: R.inj("CotisationSurLaValeurAjouteeDesEntreprises", R.UNIT, 1), anneeImpositionIn: BigInt(2027), activiteOcculteOuFlagranceIn: false });
+  result__4 = droitDeReprise({ dateAppreciationIn: R.date(2026, 12, 31), impositionIn: R.inj("TaxeDHabitationSurLesLogementsVacants", R.UNIT, 5), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
   result1__4 = { concerne: result__4.concerne, annees: result__4.annees, dernierJour: result__4.dernierJour };
-  cvae2030__1 = R.present([result1__4, loc[34]] as const);
-  if (cvae2030__1.tag === "Absent") {
+  logementsVacants2026__1 = R.present([result1__4, loc[42]] as const);
+  if (logementsVacants2026__1.tag === "Absent") {
     R.error("NoValue", loc[23]);
+  }
+  else if (logementsVacants2026__1.tag === "Present") {
+    arg = logementsVacants2026__1.value;
+    logementsVacants2026 = arg[0];
+  }
+  result__5 = droitDeReprise({ dateAppreciationIn: R.date(2026, 12, 31), impositionIn: R.inj("TaxeSurLaVacanceDesLocaux", R.UNIT, 2), anneeImpositionIn: BigInt(2025), activiteOcculteOuFlagranceIn: false });
+  result1__5 = { concerne: result__5.concerne, annees: result__5.annees, dernierJour: result__5.dernierJour };
+  locauxVacants2026__1 = R.present([result1__5, loc[44]] as const);
+  if (locauxVacants2026__1.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (locauxVacants2026__1.tag === "Present") {
+    arg = locauxVacants2026__1.value;
+    locauxVacants2026 = arg[0];
+  }
+  result__6 = droitDeReprise({ dateAppreciationIn: R.date(2027, 1, 1), impositionIn: R.inj("TaxeSurLaVacanceDesLocaux", R.UNIT, 2), anneeImpositionIn: BigInt(2027), activiteOcculteOuFlagranceIn: false });
+  result1__6 = { concerne: result__6.concerne, annees: result__6.annees, dernierJour: result__6.dernierJour };
+  locauxVacants2027__1 = R.present([result1__6, loc[46]] as const);
+  if (locauxVacants2027__1.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (locauxVacants2027__1.tag === "Present") {
+    arg = locauxVacants2027__1.value;
+    locauxVacants2027 = arg[0];
+  }
+  result__7 = droitDeReprise({ dateAppreciationIn: R.date(2027, 1, 1), impositionIn: R.inj("TaxeDHabitationSurLesLogementsVacants", R.UNIT, 5), anneeImpositionIn: BigInt(2026), activiteOcculteOuFlagranceIn: false });
+  result1__7 = { concerne: result__7.concerne, annees: result__7.annees, dernierJour: result__7.dernierJour };
+  logementsVacants2027__1 = R.present([result1__7, loc[49]] as const);
+  if (logementsVacants2027__1.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (logementsVacants2027__1.tag === "Present") {
+    arg = logementsVacants2027__1.value;
+    logementsVacants2027 = arg[0];
+  }
+  result__8 = droitDeReprise({ dateAppreciationIn: R.date(2029, 12, 31), impositionIn: R.inj("CotisationSurLaValeurAjouteeDesEntreprises", R.UNIT, 1), anneeImpositionIn: BigInt(2027), activiteOcculteOuFlagranceIn: true });
+  result1__8 = { concerne: result__8.concerne, annees: result__8.annees, dernierJour: result__8.dernierJour };
+  cvae2029__1 = R.present([result1__8, loc[51]] as const);
+  if (cvae2029__1.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (cvae2029__1.tag === "Present") {
+    arg = cvae2029__1.value;
+    cvae2029 = arg[0];
+  }
+  result__9 = droitDeReprise({ dateAppreciationIn: R.date(2030, 1, 1), impositionIn: R.inj("CotisationSurLaValeurAjouteeDesEntreprises", R.UNIT, 1), anneeImpositionIn: BigInt(2027), activiteOcculteOuFlagranceIn: false });
+  result1__9 = { concerne: result__9.concerne, annees: result__9.annees, dernierJour: result__9.dernierJour };
+  cvae2030__1 = R.present([result1__9, loc[54]] as const);
+  if (cvae2030__1.tag === "Absent") {
+    R.error("NoValue", loc[28]);
   }
   else if (cvae2030__1.tag === "Present") {
     arg = cvae2030__1.value;
     cvae2030 = arg[0];
   }
-  result__5 = droitDeReprise({ dateAppreciationIn: R.date(2030, 1, 1), impositionIn: R.inj("CotisationFonciereDesEntreprises", R.UNIT, 0), anneeImpositionIn: BigInt(2027), activiteOcculteOuFlagranceIn: true });
-  result1__5 = { concerne: result__5.concerne, annees: result__5.annees, dernierJour: result__5.dernierJour };
-  cfe2030__1 = R.present([result1__5, loc[36]] as const);
+  result__10 = droitDeReprise({ dateAppreciationIn: R.date(2030, 1, 1), impositionIn: R.inj("CotisationFonciereDesEntreprises", R.UNIT, 0), anneeImpositionIn: BigInt(2027), activiteOcculteOuFlagranceIn: true });
+  result1__10 = { concerne: result__10.concerne, annees: result__10.annees, dernierJour: result__10.dernierJour };
+  cfe2030__1 = R.present([result1__10, loc[56]] as const);
   if (cfe2030__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[29]);
   }
   else if (cfe2030__1.tag === "Present") {
     arg = cfe2030__1.value;
     cfe2030 = arg[0];
   }
+  result__11 = droitDeReprise({ dateAppreciationIn: R.date(2030, 1, 1), impositionIn: R.inj("TaxeDHabitationSurLesResidencesSecondaires", R.UNIT, 3), anneeImpositionIn: BigInt(2029), activiteOcculteOuFlagranceIn: false });
+  result1__11 = { concerne: result__11.concerne, annees: result__11.annees, dernierJour: result__11.dernierJour };
+  residencesSecondaires2030__1 = R.present([result1__11, loc[59]] as const);
+  if (residencesSecondaires2030__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (residencesSecondaires2030__1.tag === "Present") {
+    arg = residencesSecondaires2030__1.value;
+    residencesSecondaires2030 = arg[0];
+  }
+  result__12 = droitDeReprise({ dateAppreciationIn: R.date(2030, 1, 1), impositionIn: R.inj("TaxeSurLaVacanceDesLocaux", R.UNIT, 2), anneeImpositionIn: BigInt(2029), activiteOcculteOuFlagranceIn: false });
+  result1__12 = { concerne: result__12.concerne, annees: result__12.annees, dernierJour: result__12.dernierJour };
+  locauxVacants2030__1 = R.present([result1__12, loc[62]] as const);
+  if (locauxVacants2030__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (locauxVacants2030__1.tag === "Present") {
+    arg = locauxVacants2030__1.value;
+    locauxVacants2030 = arg[0];
+  }
   if ((!cfe.concerne)) {
     cfe;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(R.compareDate(cfe.dernierJour, R.date(2028, 12, 31)) === 0))) {
     cfe;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(R.compareDate(cvaeOcculte.dernierJour, R.date(2030, 12, 31)) === 0))) {
     cvaeOcculte;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(!vacanceAvant.concerne))) {
     vacanceAvant;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!vacance.concerne)) {
     vacance;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!(R.compareDate(vacance.dernierJour, R.date(2028, 12, 31)) === 0))) {
+    vacance;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!logementsVacants2026.concerne)) {
+    logementsVacants2026;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!(!locauxVacants2026.concerne))) {
+    locauxVacants2026;
+    R.error("AssertionFailed", loc[45]);
+  }
+  if ((!locauxVacants2027.concerne)) {
+    locauxVacants2027;
+    R.error("AssertionFailed", loc[47]);
+  }
+  if ((!(R.compareDate(locauxVacants2027.dernierJour, R.date(2030, 12, 31)) === 0))) {
+    locauxVacants2027;
+    R.error("AssertionFailed", loc[48]);
+  }
+  if ((!(!logementsVacants2027.concerne))) {
+    logementsVacants2027;
+    R.error("AssertionFailed", loc[50]);
+  }
+  if ((!cvae2029.concerne)) {
+    cvae2029;
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!(R.compareDate(cvae2029.dernierJour, R.date(2037, 12, 31)) === 0))) {
+    cvae2029;
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(!cvae2030.concerne))) {
     cvae2030;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[55]);
   }
-  if ((!(R.compareDate(cfe2030.dernierJour, R.date(2030, 12, 31)) === 0))) {
+  if ((!cfe2030.concerne)) {
     cfe2030;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[57]);
   }
-  return { cfe: cfe, cvaeOcculte: cvaeOcculte, vacanceAvant: vacanceAvant, vacance: vacance, cvae2030: cvae2030, cfe2030: cfe2030 };
+  if ((!(R.compareDate(cfe2030.dernierJour, R.date(2037, 12, 31)) === 0))) {
+    cfe2030;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!residencesSecondaires2030.concerne)) {
+    residencesSecondaires2030;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!(R.compareDate(residencesSecondaires2030.dernierJour, R.date(2032, 12, 31)) === 0))) {
+    residencesSecondaires2030;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(!locauxVacants2030.concerne))) {
+    locauxVacants2030;
+    R.error("AssertionFailed", loc[63]);
+  }
+  return { cfe: cfe, cvaeOcculte: cvaeOcculte, vacanceAvant: vacanceAvant, vacance: vacance, logementsVacants2026: logementsVacants2026, locauxVacants2026: locauxVacants2026, locauxVacants2027: locauxVacants2027, logementsVacants2027: logementsVacants2027, cvae2029: cvae2029, cvae2030: cvae2030, cfe2030: cfe2030, residencesSecondaires2030: residencesSecondaires2030, locauxVacants2030: locauxVacants2030 };
 }
 
 export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
@@ -567,17 +968,27 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   let result__5!: TexteApplicable;
   let result1__5!: TexteApplicable;
   let jour2__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let veille3!: Texte;
+  let result__6!: TexteApplicable;
+  let result1__6!: TexteApplicable;
+  let veille3__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let jour3!: Texte;
+  let result__7!: TexteApplicable;
+  let result1__7!: TexteApplicable;
+  let jour3__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let testVersions__1!: boolean;
   let testVersions__2!: boolean;
   let testVersions__3!: boolean;
   let testVersions__4!: boolean;
   let testVersions__5!: boolean;
   let testVersions__6!: boolean;
+  let testVersions__7!: boolean;
+  let testVersions__8!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2022, 12, 31) });
   result1 = { texte: result.texte };
-  veille0__1 = R.present([result1.texte, loc[44]] as const);
+  veille0__1 = R.present([result1.texte, loc[72]] as const);
   if (veille0__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[64]);
   }
   else if (veille0__1.tag === "Present") {
     arg = veille0__1.value;
@@ -585,9 +996,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2023, 1, 1) });
   result1__1 = { texte: result__1.texte };
-  jour0__1 = R.present([result1__1.texte, loc[46]] as const);
+  jour0__1 = R.present([result1__1.texte, loc[74]] as const);
   if (jour0__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[65]);
   }
   else if (jour0__1.tag === "Present") {
     arg = jour0__1.value;
@@ -595,9 +1006,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__2 = texteApplicable({ dateAppreciationIn: R.date(2026, 6, 26) });
   result1__2 = { texte: result__2.texte };
-  veille1__1 = R.present([result1__2.texte, loc[48]] as const);
+  veille1__1 = R.present([result1__2.texte, loc[76]] as const);
   if (veille1__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[66]);
   }
   else if (veille1__1.tag === "Present") {
     arg = veille1__1.value;
@@ -605,33 +1016,53 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__3 = texteApplicable({ dateAppreciationIn: R.date(2026, 6, 27) });
   result1__3 = { texte: result__3.texte };
-  jour1__1 = R.present([result1__3.texte, loc[50]] as const);
+  jour1__1 = R.present([result1__3.texte, loc[78]] as const);
   if (jour1__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[67]);
   }
   else if (jour1__1.tag === "Present") {
     arg = jour1__1.value;
     jour1 = arg[0];
   }
-  result__4 = texteApplicable({ dateAppreciationIn: R.date(2029, 12, 31) });
+  result__4 = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1__4 = { texte: result__4.texte };
-  veille2__1 = R.present([result1__4.texte, loc[52]] as const);
+  veille2__1 = R.present([result1__4.texte, loc[80]] as const);
   if (veille2__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[68]);
   }
   else if (veille2__1.tag === "Present") {
     arg = veille2__1.value;
     veille2 = arg[0];
   }
-  result__5 = texteApplicable({ dateAppreciationIn: R.date(2030, 1, 1) });
+  result__5 = texteApplicable({ dateAppreciationIn: R.date(2027, 1, 1) });
   result1__5 = { texte: result__5.texte };
-  jour2__1 = R.present([result1__5.texte, loc[54]] as const);
+  jour2__1 = R.present([result1__5.texte, loc[82]] as const);
   if (jour2__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[69]);
   }
   else if (jour2__1.tag === "Present") {
     arg = jour2__1.value;
     jour2 = arg[0];
+  }
+  result__6 = texteApplicable({ dateAppreciationIn: R.date(2029, 12, 31) });
+  result1__6 = { texte: result__6.texte };
+  veille3__1 = R.present([result1__6.texte, loc[84]] as const);
+  if (veille3__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (veille3__1.tag === "Present") {
+    arg = veille3__1.value;
+    veille3 = arg[0];
+  }
+  result__7 = texteApplicable({ dateAppreciationIn: R.date(2030, 1, 1) });
+  result1__7 = { texte: result__7.texte };
+  jour3__1 = R.present([result1__7.texte, loc[86]] as const);
+  if (jour3__1.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (jour3__1.tag === "Present") {
+    arg = jour3__1.value;
+    jour3 = arg[0];
   }
   if (veille0.tag === "AucunTexte") {
     testVersions__1 = false;
@@ -645,12 +1076,15 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   else if (veille0.tag === "Lpfl174_2026_06_27") {
     testVersions__1 = false;
   }
+  else if (veille0.tag === "Lpfl174_2027_01_01") {
+    testVersions__1 = false;
+  }
   else if (veille0.tag === "Lpfl174_2030_01_01") {
     testVersions__1 = false;
   }
   if ((!testVersions__1)) {
     veille0;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[73]);
   }
   if (jour0.tag === "AucunTexte") {
     testVersions__2 = false;
@@ -664,12 +1098,15 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   else if (jour0.tag === "Lpfl174_2026_06_27") {
     testVersions__2 = false;
   }
+  else if (jour0.tag === "Lpfl174_2027_01_01") {
+    testVersions__2 = false;
+  }
   else if (jour0.tag === "Lpfl174_2030_01_01") {
     testVersions__2 = false;
   }
   if ((!testVersions__2)) {
     jour0;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[75]);
   }
   if (veille1.tag === "AucunTexte") {
     testVersions__3 = false;
@@ -683,12 +1120,15 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   else if (veille1.tag === "Lpfl174_2026_06_27") {
     testVersions__3 = false;
   }
+  else if (veille1.tag === "Lpfl174_2027_01_01") {
+    testVersions__3 = false;
+  }
   else if (veille1.tag === "Lpfl174_2030_01_01") {
     testVersions__3 = false;
   }
   if ((!testVersions__3)) {
     veille1;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[77]);
   }
   if (jour1.tag === "AucunTexte") {
     testVersions__4 = false;
@@ -702,12 +1142,15 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   else if (jour1.tag === "Lpfl174_2026_06_27") {
     testVersions__4 = true;
   }
+  else if (jour1.tag === "Lpfl174_2027_01_01") {
+    testVersions__4 = false;
+  }
   else if (jour1.tag === "Lpfl174_2030_01_01") {
     testVersions__4 = false;
   }
   if ((!testVersions__4)) {
     jour1;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[79]);
   }
   if (veille2.tag === "AucunTexte") {
     testVersions__5 = false;
@@ -721,12 +1164,15 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   else if (veille2.tag === "Lpfl174_2026_06_27") {
     testVersions__5 = true;
   }
+  else if (veille2.tag === "Lpfl174_2027_01_01") {
+    testVersions__5 = false;
+  }
   else if (veille2.tag === "Lpfl174_2030_01_01") {
     testVersions__5 = false;
   }
   if ((!testVersions__5)) {
     veille2;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[81]);
   }
   if (jour2.tag === "AucunTexte") {
     testVersions__6 = false;
@@ -740,14 +1186,61 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   else if (jour2.tag === "Lpfl174_2026_06_27") {
     testVersions__6 = false;
   }
-  else if (jour2.tag === "Lpfl174_2030_01_01") {
+  else if (jour2.tag === "Lpfl174_2027_01_01") {
     testVersions__6 = true;
+  }
+  else if (jour2.tag === "Lpfl174_2030_01_01") {
+    testVersions__6 = false;
   }
   if ((!testVersions__6)) {
     jour2;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[83]);
   }
-  return { veille0: veille0, jour0: jour0, veille1: veille1, jour1: jour1, veille2: veille2, jour2: jour2 };
+  if (veille3.tag === "AucunTexte") {
+    testVersions__7 = false;
+  }
+  else if (veille3.tag === "Lpfl174_2010_01_01") {
+    testVersions__7 = false;
+  }
+  else if (veille3.tag === "Lpfl174_2023_01_01") {
+    testVersions__7 = false;
+  }
+  else if (veille3.tag === "Lpfl174_2026_06_27") {
+    testVersions__7 = false;
+  }
+  else if (veille3.tag === "Lpfl174_2027_01_01") {
+    testVersions__7 = true;
+  }
+  else if (veille3.tag === "Lpfl174_2030_01_01") {
+    testVersions__7 = false;
+  }
+  if ((!testVersions__7)) {
+    veille3;
+    R.error("AssertionFailed", loc[85]);
+  }
+  if (jour3.tag === "AucunTexte") {
+    testVersions__8 = false;
+  }
+  else if (jour3.tag === "Lpfl174_2010_01_01") {
+    testVersions__8 = false;
+  }
+  else if (jour3.tag === "Lpfl174_2023_01_01") {
+    testVersions__8 = false;
+  }
+  else if (jour3.tag === "Lpfl174_2026_06_27") {
+    testVersions__8 = false;
+  }
+  else if (jour3.tag === "Lpfl174_2027_01_01") {
+    testVersions__8 = false;
+  }
+  else if (jour3.tag === "Lpfl174_2030_01_01") {
+    testVersions__8 = true;
+  }
+  if ((!testVersions__8)) {
+    jour3;
+    R.error("AssertionFailed", loc[87]);
+  }
+  return { veille0: veille0, jour0: jour0, veille1: veille1, jour1: jour1, veille2: veille2, jour2: jour2, veille3: veille3, jour3: jour3 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -815,6 +1308,66 @@ export const __tests: Record<string, () => unknown> = {
       testReprise1;
       R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testReprise1.logementsVacants2026.concerne === true))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.logementsVacants2026.annees === BigInt(3)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.logementsVacants2026.dernierJour, R.date(2028, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.locauxVacants2026.concerne === false))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.locauxVacants2026.annees === BigInt(3)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.locauxVacants2026.dernierJour, R.date(2028, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.locauxVacants2027.concerne === true))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.locauxVacants2027.annees === BigInt(3)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.locauxVacants2027.dernierJour, R.date(2030, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.logementsVacants2027.concerne === false))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.logementsVacants2027.annees === BigInt(3)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.logementsVacants2027.dernierJour, R.date(2029, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.cvae2029.concerne === true))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.cvae2029.annees === BigInt(10)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.cvae2029.dernierJour, R.date(2037, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testReprise1.cvae2030.concerne === false))) {
       testReprise1;
       R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
@@ -831,11 +1384,35 @@ export const __tests: Record<string, () => unknown> = {
       testReprise1;
       R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testReprise1.cfe2030.annees === BigInt(3)))) {
+    if ((!(testReprise1.cfe2030.annees === BigInt(10)))) {
       testReprise1;
       R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
     }
-    if ((!(R.compareDate(testReprise1.cfe2030.dernierJour, R.date(2030, 12, 31)) === 0))) {
+    if ((!(R.compareDate(testReprise1.cfe2030.dernierJour, R.date(2037, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.residencesSecondaires2030.concerne === true))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.residencesSecondaires2030.annees === BigInt(3)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.residencesSecondaires2030.dernierJour, R.date(2032, 12, 31)) === 0))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.locauxVacants2030.concerne === false))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for concerné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReprise1.locauxVacants2030.annees === BigInt(3)))) {
+      testReprise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for années: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testReprise1.locauxVacants2030.dernierJour, R.date(2032, 12, 31)) === 0))) {
       testReprise1;
       R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
     }
@@ -846,29 +1423,37 @@ export const __tests: Record<string, () => unknown> = {
     let testVersions1!: TestVersions;
     let testVersionsTest!: TestVersions;
     testVersions1 = testVersions({  });
-    if ((!R.eq(loc[38], testVersions1.veille0, R.inj("Lpfl174_2010_01_01", R.UNIT, 1)))) {
+    if ((!R.eq(loc[64], testVersions1.veille0, R.inj("Lpfl174_2010_01_01", R.UNIT, 1)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[38], "Automatic test for veille_0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for veille_0: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[39], testVersions1.jour0, R.inj("Lpfl174_2023_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[65], testVersions1.jour0, R.inj("Lpfl174_2023_01_01", R.UNIT, 2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[39], "Automatic test for jour_0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for jour_0: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[40], testVersions1.veille1, R.inj("Lpfl174_2023_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[66], testVersions1.veille1, R.inj("Lpfl174_2023_01_01", R.UNIT, 2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[40], "Automatic test for veille_1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for veille_1: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[41], testVersions1.jour1, R.inj("Lpfl174_2026_06_27", R.UNIT, 3)))) {
+    if ((!R.eq(loc[67], testVersions1.jour1, R.inj("Lpfl174_2026_06_27", R.UNIT, 3)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[41], "Automatic test for jour_1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for jour_1: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[42], testVersions1.veille2, R.inj("Lpfl174_2026_06_27", R.UNIT, 3)))) {
+    if ((!R.eq(loc[68], testVersions1.veille2, R.inj("Lpfl174_2026_06_27", R.UNIT, 3)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[42], "Automatic test for veille_2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for veille_2: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[43], testVersions1.jour2, R.inj("Lpfl174_2030_01_01", R.UNIT, 4)))) {
+    if ((!R.eq(loc[69], testVersions1.jour2, R.inj("Lpfl174_2027_01_01", R.UNIT, 4)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[43], "Automatic test for jour_2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[69], "Automatic test for jour_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[70], testVersions1.veille3, R.inj("Lpfl174_2027_01_01", R.UNIT, 4)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[70], "Automatic test for veille_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[71], testVersions1.jour3, R.inj("Lpfl174_2030_01_01", R.UNIT, 5)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[71], "Automatic test for jour_3: inconsistency between interpreter and runtime detected");
     }
     testVersionsTest = testVersions1;
     return testVersionsTest;

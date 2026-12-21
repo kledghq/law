@@ -7,14 +7,30 @@ _Partie législative ; Première partie : Partie législative ; Titre II : Le co
 **Délai de reprise des impôts locaux des entreprises.** Le champ
 DroitDeReprise donne le dernier jour où l'administration peut réparer les
 omissions ou erreurs : l'expiration de la troisième année suivant celle au
-titre de laquelle l'imposition est due, pour la cotisation foncière des
-entreprises, la cotisation sur la valeur ajoutée des entreprises (jusqu'au
-31 décembre 2029) et, du 27 juin 2026 au 31 décembre 2029, la taxe sur la
-vacance des locaux d'habitation et la taxe d'habitation sur les résidences
-secondaires ; la fin de la dixième année en cas d'activité occulte ou de
-procès-verbal de flagrance fiscale dressé au titre d'une année postérieure
-(jusqu'au 31 décembre 2029). Rédactions en vigueur depuis le 1er janvier
-2010 ; avant, aucune règle.
+titre de laquelle l'imposition est due ; la fin de la dixième année en cas
+d'activité occulte ou de procès-verbal de flagrance fiscale dressé au titre
+d'une année postérieure (deuxième alinéa, dans toutes les rédactions). Les
+impositions visées :
+- rédactions du 1er janvier 2010 et du 1er janvier 2023 : la cotisation
+  foncière des entreprises et la cotisation sur la valeur ajoutée des
+  entreprises ;
+- rédaction du 27 juin 2026 (jusqu'au 31 décembre 2026) : en plus, la taxe
+  annuelle sur les logements vacants (article 232 du CGI), la taxe
+  d'habitation sur les résidences secondaires (article 1407) et la taxe
+  d'habitation sur les résidences secondaires afférente aux logements vacants
+  (article 1407 bis) ;
+- rédaction du 1er janvier 2027 (jusqu'au 31 décembre 2029) : la cotisation
+  foncière des entreprises, la cotisation sur la valeur ajoutée des
+  entreprises, la taxe sur la vacance des locaux d'habitation (article 1406
+  bis) et la taxe d'habitation sur les résidences secondaires ;
+- rédaction du 1er janvier 2030 : la cotisation foncière des entreprises et
+  la taxe d'habitation sur les résidences secondaires.
+
+Lecture retenue : la rédaction de 2030 vise aussi « la taxe du code général
+des impôts », sans dire laquelle ; aucune imposition n'est retenue pour ces
+mots. La taxe professionnelle, que les rédactions jusqu'à 2029 citent
+encore, n'est plus due. Rédactions en vigueur depuis le 1er janvier 2010 ;
+avant, aucune règle.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -22,6 +38,7 @@ déclaration énumération Texte:
   -- Lpfl174_2010_01_01
   -- Lpfl174_2023_01_01
   -- Lpfl174_2026_06_27
+  -- Lpfl174_2027_01_01
   -- Lpfl174_2030_01_01
 
 déclaration champ d'application TexteApplicable:
@@ -32,8 +49,14 @@ déclaration champ d'application TexteApplicable:
 déclaration énumération Imposition:
   -- CotisationFoncièreDesEntreprises
   -- CotisationSurLaValeurAjoutéeDesEntreprises
+  # Article 1406 bis du CGI.
   -- TaxeSurLaVacanceDesLocaux
+  # Article 1407 du CGI.
   -- TaxeDHabitationSurLesRésidencesSecondaires
+  # Article 232 du CGI.
+  -- TaxeAnnuelleSurLesLogementsVacants
+  # Article 1407 bis du CGI.
+  -- TaxeDHabitationSurLesLogementsVacants
 
 déclaration champ d'application DroitDeReprise:
   entrée date_appréciation contenu date
@@ -72,6 +95,11 @@ champ d'application TexteApplicable:
 
   étiquette version_4
   exception version_3
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Lpfl174_2027_01_01
+
+  étiquette version_5
+  exception version_4
   définition texte sous condition date_appréciation >= |2030-01-01|
   conséquence égal à Lpfl174_2030_01_01
 ```
@@ -112,7 +140,30 @@ tenu de souscrire et soit n'a pas fait connaître son activité à l'organisme
 mentionné au deuxième alinéa de l'article L. 123-33 du code de commerce, soit
 s'est livré à une activité illicite.
 
-### Version du 2026-06-27 au 2030-01-01 | LEGIARTI000054334492
+### Version du 2026-06-27 au 2027-01-01 | LEGIARTI000054334492
+
+Par dérogation à l'article L. 173, les omissions ou les erreurs concernant la
+taxe annuelle sur les logements vacants mentionnée à l'article 232 du code
+général des impôts, la taxe d'habitation sur les résidences secondaires
+mentionnée à l'article 1407 du même code, la taxe d'habitation sur les
+résidences secondaires afférente aux logements vacants mentionnée à l'article
+1407 bis dudit code, la taxe professionnelle, la cotisation foncière des
+entreprises et la cotisation sur la valeur ajoutée des entreprises peuvent
+être réparées par l'administration jusqu'à l'expiration de la troisième année
+suivant celle au titre de laquelle l'imposition est due.
+
+Par exception aux dispositions du premier alinéa, le droit de reprise de
+l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
+titre de laquelle l'imposition est due lorsque l'administration a dressé un
+procès-verbal de flagrance fiscale dans les conditions prévues à l'article L.
+16-0 BA au titre d'une année postérieure ou lorsque le contribuable exerce une
+activité occulte. L'activité occulte est réputée exercée lorsque le
+contribuable n'a pas déposé dans le délai légal les déclarations qu'il était
+tenu de souscrire et soit n'a pas fait connaître son activité à l'organisme
+mentionné au deuxième alinéa de l'article L. 123-33 du code de commerce, soit
+s'est livré à une activité illicite.
+
+### Version du 2027-01-01 au 2030-01-01 | LEGIARTI000055235113
 
 Par dérogation à l'article L. 173, les omissions ou les erreurs concernant la
 taxe sur la vacance des locaux d'habitation mentionnée à l'article 1406 bis du
@@ -135,9 +186,12 @@ s'est livré à une activité illicite.
 
 ### Version à compter du 2030-01-01 | LEGIARTI000046901234
 
-Les omissions ou les erreurs concernant la cotisation foncière des entreprises
-peuvent être réparées par l'administration jusqu'à l'expiration de la
-troisième année suivant celle au titre de laquelle l'imposition est due.
+Par dérogation à l'article L. 173, les omissions ou les erreurs concernant la
+taxe du code général des impôts, la taxe d'habitation sur les résidences
+secondaires mentionnée à l'article 1407 du même code, la cotisation foncière
+des entreprises peuvent être réparées par l'administration jusqu'à
+l'expiration de la troisième année suivant celle au titre de laquelle
+l'imposition est due.
 
 Par exception aux dispositions du premier alinéa, le droit de reprise de
 l'administration s'exerce jusqu'à la fin de la dixième année qui suit celle au
@@ -158,12 +212,24 @@ champ d'application DroitDeReprise:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
+  # Premier alinéa : les impositions que chaque rédaction énumère.
   définition concerné égal à
     selon texte sous forme
     -- AucunTexte: faux
+    -- Lpfl174_2026_06_27:
+      imposition sous forme CotisationFoncièreDesEntreprises
+      ou imposition sous forme CotisationSurLaValeurAjoutéeDesEntreprises
+      ou imposition sous forme TaxeAnnuelleSurLesLogementsVacants
+      ou imposition sous forme TaxeDHabitationSurLesRésidencesSecondaires
+      ou imposition sous forme TaxeDHabitationSurLesLogementsVacants
+    -- Lpfl174_2027_01_01:
+      imposition sous forme CotisationFoncièreDesEntreprises
+      ou imposition sous forme CotisationSurLaValeurAjoutéeDesEntreprises
+      ou imposition sous forme TaxeSurLaVacanceDesLocaux
+      ou imposition sous forme TaxeDHabitationSurLesRésidencesSecondaires
     -- Lpfl174_2030_01_01:
       imposition sous forme CotisationFoncièreDesEntreprises
-    -- Lpfl174_2026_06_27: vrai
+      ou imposition sous forme TaxeDHabitationSurLesRésidencesSecondaires
     -- n'importe quel:
       imposition sous forme CotisationFoncièreDesEntreprises
       ou imposition sous forme CotisationSurLaValeurAjoutéeDesEntreprises
@@ -172,11 +238,9 @@ champ d'application DroitDeReprise:
   # laquelle l'imposition est due » ; « jusqu'à la fin de la dixième année
   # [...] lorsque l'administration a dressé un procès-verbal de flagrance
   # fiscale [...] ou lorsque le contribuable exerce une activité occulte »
-  # (jusqu'au 31 décembre 2029).
+  # (deuxième alinéa de chaque rédaction).
   définition années égal à
-    si activité_occulte_ou_flagrance
-       et non (texte sous forme Lpfl174_2030_01_01)
-    alors 10 sinon 3
+    si activité_occulte_ou_flagrance alors 10 sinon 3
 
   définition dernier_jour égal à
     Date.depuis_année_mois_jour de (année_imposition + années), 12, 31
@@ -203,8 +267,15 @@ déclaration champ d'application TestReprise:
   résultat cvae_occulte contenu DroitDeReprise
   résultat vacance_avant contenu DroitDeReprise
   résultat vacance contenu DroitDeReprise
+  résultat logements_vacants_2026 contenu DroitDeReprise
+  résultat locaux_vacants_2026 contenu DroitDeReprise
+  résultat locaux_vacants_2027 contenu DroitDeReprise
+  résultat logements_vacants_2027 contenu DroitDeReprise
+  résultat cvae_2029 contenu DroitDeReprise
   résultat cvae_2030 contenu DroitDeReprise
   résultat cfe_2030 contenu DroitDeReprise
+  résultat résidences_secondaires_2030 contenu DroitDeReprise
+  résultat locaux_vacants_2030 contenu DroitDeReprise
 
 champ d'application TestReprise:
   définition cfe égal à résultat de DroitDeReprise avec {
@@ -216,22 +287,60 @@ champ d'application TestReprise:
     -- date_appréciation: |2022-12-31| -- imposition: CotisationSurLaValeurAjoutéeDesEntreprises
     -- année_imposition: 2020 -- activité_occulte_ou_flagrance: vrai }
   assertion cvae_occulte.dernier_jour = |2030-12-31|
+  # Taxe annuelle sur les logements vacants (article 232) : visée du 27 juin
+  # au 31 décembre 2026.
   définition vacance_avant égal à résultat de DroitDeReprise avec {
-    -- date_appréciation: |2026-06-26| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- date_appréciation: |2026-06-26| -- imposition: TaxeAnnuelleSurLesLogementsVacants
     -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
   assertion non vacance_avant.concerné
   définition vacance égal à résultat de DroitDeReprise avec {
-    -- date_appréciation: |2026-06-27| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- date_appréciation: |2026-06-27| -- imposition: TaxeAnnuelleSurLesLogementsVacants
     -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
   assertion vacance.concerné
+  assertion vacance.dernier_jour = |2028-12-31|
+  définition logements_vacants_2026 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-31| -- imposition: TaxeDHabitationSurLesLogementsVacants
+    -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
+  assertion logements_vacants_2026.concerné
+  # Taxe sur la vacance des locaux d'habitation (article 1406 bis) : visée
+  # du 1er janvier 2027 au 31 décembre 2029.
+  définition locaux_vacants_2026 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2026-12-31| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- année_imposition: 2025 -- activité_occulte_ou_flagrance: faux }
+  assertion non locaux_vacants_2026.concerné
+  définition locaux_vacants_2027 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2027-01-01| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- année_imposition: 2027 -- activité_occulte_ou_flagrance: faux }
+  assertion locaux_vacants_2027.concerné
+  assertion locaux_vacants_2027.dernier_jour = |2030-12-31|
+  définition logements_vacants_2027 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2027-01-01| -- imposition: TaxeDHabitationSurLesLogementsVacants
+    -- année_imposition: 2026 -- activité_occulte_ou_flagrance: faux }
+  assertion non logements_vacants_2027.concerné
+  définition cvae_2029 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2029-12-31| -- imposition: CotisationSurLaValeurAjoutéeDesEntreprises
+    -- année_imposition: 2027 -- activité_occulte_ou_flagrance: vrai }
+  assertion cvae_2029.concerné
+  assertion cvae_2029.dernier_jour = |2037-12-31|
   définition cvae_2030 égal à résultat de DroitDeReprise avec {
     -- date_appréciation: |2030-01-01| -- imposition: CotisationSurLaValeurAjoutéeDesEntreprises
     -- année_imposition: 2027 -- activité_occulte_ou_flagrance: faux }
   assertion non cvae_2030.concerné
+  # Rédaction de 2030 : le deuxième alinéa (dixième année) demeure.
   définition cfe_2030 égal à résultat de DroitDeReprise avec {
     -- date_appréciation: |2030-01-01| -- imposition: CotisationFoncièreDesEntreprises
     -- année_imposition: 2027 -- activité_occulte_ou_flagrance: vrai }
-  assertion cfe_2030.dernier_jour = |2030-12-31|
+  assertion cfe_2030.concerné
+  assertion cfe_2030.dernier_jour = |2037-12-31|
+  définition résidences_secondaires_2030 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2030-01-01| -- imposition: TaxeDHabitationSurLesRésidencesSecondaires
+    -- année_imposition: 2029 -- activité_occulte_ou_flagrance: faux }
+  assertion résidences_secondaires_2030.concerné
+  assertion résidences_secondaires_2030.dernier_jour = |2032-12-31|
+  définition locaux_vacants_2030 égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: |2030-01-01| -- imposition: TaxeSurLaVacanceDesLocaux
+    -- année_imposition: 2029 -- activité_occulte_ou_flagrance: faux }
+  assertion non locaux_vacants_2030.concerné
 ```
 
 ```catala
@@ -243,6 +352,8 @@ déclaration champ d'application TestVersions:
   résultat jour_1 contenu Texte
   résultat veille_2 contenu Texte
   résultat jour_2 contenu Texte
+  résultat veille_3 contenu Texte
+  résultat jour_3 contenu Texte
 
 champ d'application TestVersions:
   définition veille_0 égal à (résultat de TexteApplicable avec
@@ -258,9 +369,15 @@ champ d'application TestVersions:
     { -- date_appréciation: |2026-06-27| }).texte
   assertion jour_1 sous forme Lpfl174_2026_06_27
   définition veille_2 égal à (résultat de TexteApplicable avec
-    { -- date_appréciation: |2029-12-31| }).texte
+    { -- date_appréciation: |2026-12-31| }).texte
   assertion veille_2 sous forme Lpfl174_2026_06_27
   définition jour_2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2027-01-01| }).texte
+  assertion jour_2 sous forme Lpfl174_2027_01_01
+  définition veille_3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2029-12-31| }).texte
+  assertion veille_3 sous forme Lpfl174_2027_01_01
+  définition jour_3 égal à (résultat de TexteApplicable avec
     { -- date_appréciation: |2030-01-01| }).texte
-  assertion jour_2 sous forme Lpfl174_2030_01_01
+  assertion jour_3 sous forme Lpfl174_2030_01_01
 ```

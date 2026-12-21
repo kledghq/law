@@ -85,11 +85,11 @@ déclaration champ d'application TaxeAdditionnelleCvae:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2014-01-01|
   conséquence égal à Cgi1600_2014_01_01
 
@@ -599,7 +599,7 @@ Son taux est égal à 9,23 %.
 
 [...]
 
-### Version du 2027-01-01 au 2028-01-01 | LEGIARTI000049534935
+### Version du 2027-01-01 au 2028-01-01 | LEGIARTI000055235535
 
 [...]
 
@@ -612,7 +612,7 @@ Son taux est égal à 9,23 %.
 
 [...]
 
-### Version du 2028-01-01 au 2029-01-01 | LEGIARTI000051242816
+### Version du 2028-01-01 au 2029-01-01 | LEGIARTI000055235690
 
 [...]
 
