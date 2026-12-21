@@ -2,9 +2,9 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre IV : Dispositions pénales ; Titre IV : Médicaments vétérinaires ; Chapitre II : Préparation extemporanée et vente au détail._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045405497
+### Version à compter du 2026-12-19 | LEGIARTI000055287801
 
-I.-Est puni de deux ans d'emprisonnement et de 150 000 euros d'amende :
+I. - Est puni de deux ans d'emprisonnement et de 150 000 euros d'amende :
 
 1° Le fait, pour toute personne, de prescrire des médicaments vétérinaires ou
 des aliments médicamenteux à des animaux auxquels elle ne donne pas
@@ -72,21 +72,25 @@ ou des aliments médicamenteux :
 
 a) Dont les substances pharmacologiquement actives :
 
--ne sont pas autorisées à leur être administrées, en vertu du paragraphe 4 de
+- ne sont pas autorisées à leur être administrées, en vertu du paragraphe 4 de
 l'article 113 ou du paragraphe 6 de l'article 114 du règlement (UE) 2019/6 du
 11 décembre 2018 ;
 
--et, s'agissant des équidés non exclus de la consommation humaine, ne figurent
-pas sur la liste des substances qui sont essentielles pour le traitement des
-équidés, prévue au paragraphe 5 de l'article 115 du règlement (UE) 2019/6 du
-11 décembre 2018 ;
+- et, s'agissant des équidés non exclus de la consommation humaine, ne
+figurent pas sur la liste des substances qui sont essentielles pour le
+traitement des équidés, prévue au paragraphe 5 de l'article 115 du règlement
+(UE) 2019/6 du 11 décembre 2018 ;
 
 b) Sans respect des temps d'attente :
 
--fixés par l'autorisation de mise sur le marché du médicament ;
+- fixés par l'autorisation de mise sur le marché du médicament ;
 
--ou prévus par l'article 115 du règlement (UE) 2019/6 du 11 décembre 2018, en
+- ou prévus par l'article 115 du règlement (UE) 2019/6 du 11 décembre 2018, en
 cas d'usage en dehors des termes de cette autorisation.
+
+11° Le fait d'utiliser des médicaments contenant des antimicrobiens en
+méconnaissance des paragraphes 3 à 7 de l'article 107 du règlement (UE) 2019/6
+du 11 décembre 2018.
 
 Les peines sont portées à cinq ans d'emprisonnement et à 750 000 euros
 d'amende lorsque les délits prévus au présent I :
@@ -98,7 +102,7 @@ d'amende lorsque les délits prévus au présent I :
 3° Concernent des médicaments vétérinaires contenant des substances classées
 psychotropes.
 
-II.-Est puni de cinq ans d'emprisonnement et de 375 000 € d'amende le fait
+II. - Est puni de cinq ans d'emprisonnement et de 375 000 € d'amende le fait
 pour toute personne de ne pas respecter les conditions d'importation, de
 fabrication, d'acquisition, de détention, de délivrance, de vente ou de
 cession à titre gratuit des substances mentionnées à l'article L. 5144-1,
@@ -119,11 +123,11 @@ présent code ou des vétérinaires ;
 du présent II ont été commis sur un réseau de télécommunication à destination
 d'un public non déterminé.
 
-III.-La tentative des délits prévus aux I et II du présent article est punie
+III. - La tentative des délits prévus aux I et II du présent article est punie
 des mêmes peines.
 
-IV.-Pour les infractions pénales mentionnées au présent article, les personnes
-physiques encourent également les peines complémentaires suivantes :
+IV. - Pour les infractions pénales mentionnées au présent article, les
+personnes physiques encourent également les peines complémentaires suivantes :
 
 1° L'affichage ou la diffusion de la décision prononcée, dans les conditions
 prévues à l'article 131-35 du code pénal ;
@@ -141,7 +145,7 @@ prévues à l'article 131-27 du même code ;
 l'infraction ou de la chose qui en est l'objet ou le produit, en application
 de l'article 131-21 du même code.
 
-V.-Les personnes morales déclarées responsables pénalement, dans les
+V. - Les personnes morales déclarées responsables pénalement, dans les
 conditions prévues par l'article 121-2 du code pénal, des infractions définies
 au présent chapitre encourent, outre l'amende suivant les modalités prévues
 par l'article 131-38 du code pénal, les peines prévues aux 2° à 9° de

@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 3 : Agissements interdits et contrôles ; Sous-section 1 : Agissements interdits_
 
-### Version à compter du 2026-03-22 | LEGIARTI000053710701
+### Version du 2026-03-22 au 2027-01-01 | LEGIARTI000053710701
 
 I. - Est interdite la présence, dans l'échantillon d'un sportif, des
 substances figurant sur la liste des interdictions mentionnée au dernier
@@ -44,3 +44,48 @@ La liste des interdictions mentionnées au présent article est la liste
 convention internationale mentionnée à l'article L. 230-2 ou de tout autre
 accord ultérieur qui aurait le même objet et qui s'y substituerait. Elle est
 publiée au Journal officiel de la République française.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055291017
+
+I. - Est interdite la présence, dans l'échantillon d'un sportif, des
+substances figurant sur la liste des interdictions mentionnée au dernier
+alinéa du présent article, de leurs métabolites ou de leurs marqueurs. Il
+incombe à chaque sportif de s'assurer qu'aucune substance interdite ne pénètre
+dans son organisme.
+
+La violation de l'interdiction mentionnée à l'alinéa précédent est établie par
+la présence, dans un échantillon fourni par le sportif, d'une substance
+interdite, de ses métabolites ou de ses marqueurs, sans qu'il y ait lieu de
+faire la preuve que l'usage de cette substance a revêtu un caractère
+intentionnel ou a résulté d'une faute ou d'une négligence du sportif.
+
+II. - Il est interdit à tout sportif :
+
+1° De posséder en compétition, sans justification acceptable, une ou plusieurs
+des substances ou méthodes interdites en compétition figurant sur la liste des
+interdictions mentionnée au dernier alinéa du présent article ;
+
+2° De posséder hors compétition, sans justification acceptable, une ou
+plusieurs des substances ou méthodes interdites hors compétition figurant sur
+la liste des interdictions mentionnée au dernier alinéa du présent article ;
+
+3° De faire usage ou de tenter de faire usage d'une ou de plusieurs des
+substances ou méthodes interdites figurant sur la liste des interdictions
+mentionnée au dernier alinéa du présent article.
+
+La violation de l'interdiction mentionnée à l'alinéa précédent est établie
+sans qu'il y ait lieu de faire la preuve que l'usage ou la tentative d'usage
+de ces substances ou méthodes a revêtu un caractère intentionnel ou a résulté
+d'une faute ou d'une négligence du sportif.
+
+Les violations des règles antidopage prévues au présent article ne sont pas
+constituées lorsque les faits sont compatibles avec une autorisation d'usage à
+des fins thérapeutiques.
+
+La liste des interdictions mentionnées au présent article est la liste
+énumérant les substances et méthodes spécifiées, les substances et méthodes
+non spécifiées et les substances d'abus interdites, en compétition ou en
+permanence, élaborée en application de la convention internationale mentionnée
+à l'article L. 230-2 ou de tout autre accord ultérieur qui aurait le même
+objet et qui s'y substituerait. Elle est publiée au Journal officiel de la
+République française.

@@ -6,8 +6,8 @@
 
 ## Articles
 
+- [Article R423-20](article_r423_20.md)
 - [Article R423-21](article_r423_21.md)
 - [Article R423-21-1](article_r423_21_1.md)
 - [Article R*423-19](article_r_423_19.md)
-- [Article R*423-20](article_r_423_20.md)
 - [Article R*423-22](article_r_423_22.md)

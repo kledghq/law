@@ -12,7 +12,7 @@ lorsqu'il est hébergé en internat dans un lycée situé dans une académie aut
 que celle du domicile de ses représentants légaux, l'adresse du lieu
 d'hébergement à l'internat est également prise en compte comme adresse de
 référence du candidat pour l'application du V de l'article L. 612-3 du code de
-l'éducation .
+l'éducation.
 
 Le changement de domicile du candidat peut être pris en compte :
 

@@ -2,13 +2,13 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre IV : Dispositions pénales ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Préparation industrielle et vente en gros._
 
-### Version à compter du 2008-07-20 | LEGIARTI000019227560
+### Version à compter du 2026-12-19 | LEGIARTI000055287782
 
-Le fait pour un promoteur, soit dans le délai de deux mois précédant l'essai
-clinique, soit lorsqu'une modification substantielle de l'essai intervient, de
-ne pas transmettre à l'agence les informations réglementairement prescrites et
-relatives à l'expérimentation des médicaments est puni de deux ans
-d'emprisonnement et de 30 000 euros d'amende.
+Le fait pour un promoteur d'effectuer des essais cliniques sans avoir obtenu
+l'approbation prévue à l'article 9 du règlement (UE) 2019/6 du 11 décembre
+2018 ou l'autorisation de procéder à une modification substantielle de la
+procédure d'essai approuvée est puni de deux ans d'emprisonnement et de 30 000
+euros d'amende.
 
 Est puni des mêmes peines le fait pour un promoteur de ne pas respecter la
 décision de l'agence de s'opposer à la mise en œuvre ou à la modification de

@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : BOIS ET FORÊTS RELEVANT DU RÉGIME FORESTIER ; TITRE Ier : RÉGIME FORESTIER ; Chapitre Ier : Champ d'application_
 
-### Version à compter du 2012-07-01 | LEGIARTI000025246542
+### Version à compter du 2026-12-19 | LEGIARTI000055286366
 
 I. – Relèvent du régime forestier, constitué des dispositions du présent
 livre, et sont administrés conformément à celui-ci :
@@ -16,8 +16,8 @@ suivantes, ou sur lesquels elles ont des droits de propriété indivis, et
 auxquels ce régime a été rendu applicable dans les conditions prévues à
 l'article L. 214-3 :
 
-a) Les régions, la collectivité territoriale de Corse, les départements, les
-communes ou leurs groupements, les sections de communes ;
+a) Les collectivités territoriales, leurs groupements et les sections de
+communes ;
 
 b) Les établissements publics ;
 

@@ -1,0 +1,28 @@
+## Code de l'urbanisme, article R442-5
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre IV : Dispositions propres aux aménagements ; Chapitre II : Dispositions propres aux lotissements ; Section 2 : Contenu de la demande_
+
+### Version à compter du 2026-12-14 | LEGIARTI000055251299
+
+Un projet architectural, paysager et environnemental est joint à la demande.
+Il tient lieu du projet d'aménagement mentionné au b de l'article R*441-2.
+
+Il comporte, outre les pièces mentionnées aux articles R*441-2 à R*441-8 :
+
+a) Deux vues et coupes faisant apparaître la situation du projet dans le
+profil du terrain naturel ;
+
+b) Deux documents photographiques permettant de situer le terrain
+respectivement dans l'environnement proche et, sauf si le demandeur justifie
+qu'aucune photographie de loin n'est possible, dans le paysage lointain. Les
+points et les angles des prises de vue sont reportés sur le plan de situation
+et le plan de masse ;
+
+c) Le programme et les plans des travaux d'aménagement indiquant les
+caractéristiques des ouvrages à réaliser, le tracé des voies, l'emplacement
+des réseaux et les modalités de raccordement aux bâtiments qui seront édifiés
+par les acquéreurs de lots ainsi que les dispositions prises pour la collecte
+des déchets et pour la gestion des eaux pluviales ;
+
+d) Un document graphique faisant apparaître une ou plusieurs hypothèses
+d'implantation des bâtiments.

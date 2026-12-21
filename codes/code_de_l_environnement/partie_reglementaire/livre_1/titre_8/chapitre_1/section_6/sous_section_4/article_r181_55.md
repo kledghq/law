@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre Ier : Dispositions communes ; Titre VIII : Procédures administratives ; Chapitre unique : Autorisation environnementale ; Section 6 : Dispositions particulières à certaines catégories de projets ; Sous-section 4 : Installations relevant du ministre de la défense ou soumises à des règles de protection du secret de la défense nationale_
 
-### Version à compter du 2024-10-22 | LEGIARTI000049913698
+### Version à compter du 2026-12-17 | LEGIARTI000055266142
 
 I. - Par dérogation aux dispositions du présent chapitre, pour les projets
 relevant de l'article L. 217-2 et L. 217-3 ou de l'article L. 517-1,
@@ -33,3 +33,14 @@ IV. - Les dispositions du 2° de l'article R. 181-12 prévoyant la faculté
 d'adresser à l'administration les dossiers de demande d'autorisation
 environnementale par télé-procédure ne s'appliquent pas aux projets régis par
 le présent article.
+
+V. - Le ministre de la défense délègue les pouvoirs qu'il tient des
+dispositions du présent article, à l'exception de la désignation du service
+coordonnateur, à une autorité désignée par arrêté, satisfaisant aux conditions
+de l'article 9 bis de la directive 2014/52/UE du Parlement européen et du
+Conseil du 16 avril 2014 modifiant la directive 2011/92/UE concernant
+l'évaluation des incidences de certains projets publics et privés sur
+l'environnement.
+
+Cette autorité peut déléguer sa signature aux personnes placées sous son
+autorité.

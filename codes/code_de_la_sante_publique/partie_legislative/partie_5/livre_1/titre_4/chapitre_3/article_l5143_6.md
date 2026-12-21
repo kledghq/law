@@ -2,7 +2,7 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre III : Préparation extemporanée et vente au détail._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045405208
+### Version à compter du 2026-12-19 | LEGIARTI000055287738
 
 Les groupements reconnus de producteurs, les groupements professionnels
 agricoles dont l'action concourt à l'organisation de la production animale et
@@ -18,16 +18,16 @@ vétérinaire.
 
 Toutefois, ces groupements peuvent également acheter en gros et détenir ceux
 des médicaments vétérinaires subordonnés à la présentation d'une ordonnance
-vétérinaire contenant des substances qui figurent sur une liste arrêtée
-conjointement par les ministres chargés de l'agriculture et de la santé et sur
-proposition de l'Agence nationale chargée de la sécurité sanitaire de
-l'alimentation, de l'environnement et du travail et qui sont nécessaires à la
-mise en oeuvre des programmes sanitaires d'élevage visés à l'article L.
-5143-7. Cette liste ne peut comprendre de substances antimicrobiennes. Ces
-produits sont délivrés aux adhérents au programme sanitaire d'élevage du
-groupement sur présentation d'une ordonnance du vétérinaire du groupement, qui
-revêt la forme d'une prescription détaillée, adaptant aux caractéristiques
-propres de chaque élevage, le programme sanitaire agréé.
+vétérinaire contenant des substances qui figurent sur une liste fixée par
+décision du directeur général de l'Agence nationale chargée de la sécurité
+sanitaire de l'alimentation, de l'environnement et du travail et qui sont
+nécessaires à la mise en oeuvre des programmes sanitaires d'élevage visés à
+l'article L. 5143-7. Cette liste ne peut comprendre de substances
+antimicrobiennes. Ces produits sont délivrés aux adhérents au programme
+sanitaire d'élevage du groupement sur présentation d'une ordonnance du
+vétérinaire du groupement, qui revêt la forme d'une prescription détaillée,
+adaptant aux caractéristiques propres de chaque élevage, le programme
+sanitaire agréé.
 
 Ils peuvent également acheter aux établissements agréés pour la fabrication ou
 la distribution d'aliments médicamenteux et détenir les aliments médicamenteux

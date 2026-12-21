@@ -5,7 +5,7 @@ _Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Imposi
 ### Version à compter du 2026-02-21 | LEGIARTI000053546048
 
 I. - Les contribuables peuvent réclamer contre leur omission au rôle dans le
-délai prévu à l'article R. 196-2 du livre des procédures fiscales.
+délai prévu à l'article R.* 196-2 du livre des procédures fiscales.
 
 II. - Lorsque, au titre d'une année, une cotisation de taxe d'habitation sur
 les résidences secondaires a été établie au nom d'une personne autre que le

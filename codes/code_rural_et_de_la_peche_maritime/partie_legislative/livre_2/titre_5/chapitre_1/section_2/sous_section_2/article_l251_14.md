@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre V : La protection des végétaux ; Chapitre Ier : La surveillance biologique du territoire ; Section 2 : Les mesures de protection contre les organismes nuisibles. ; Sous-section 2 : Certifications officielles, contrôles officiels et autres activités officielles_
 
-### Version à compter du 2019-12-14 | LEGIARTI000039329473
+### Version à compter du 2026-12-19 | LEGIARTI000055287248
 
 En application du règlement (UE) 2016/2031 du 26 octobre 2016, dans le cadre
 des contrôles officiels sur les végétaux, produits végétaux et autres objets
@@ -13,12 +13,18 @@ ou susceptible de l'être conformément à l'article 29 de ce règlement, ou
 lorsque des végétaux, produits végétaux ou autres objets ne respectent pas les
 exigences fixées par le même règlement ou les actes délégués, actes
 d'exécution ou dispositions nationales pris pour son application, les agents
-habilités par l'autorité administrative peuvent ordonner la destruction, la
-consignation, le retrait ou le rappel de tout ou partie du lot ou toutes
-autres mesures qu'ils jugent appropriées pour s'assurer du respect de ces
-exigences dans un délai qu'ils déterminent. Le cas échéant, ils peuvent
-annuler et retirer le passeport phytosanitaire de l'unité commerciale
-concernée.
+habilités à procéder à l'inspection et au contrôle du respect des dispositions
+mentionnées au I de l'article L. 250-1 ou par l'autorité administrative
+peuvent ordonner la destruction, la consignation, le retrait ou le rappel de
+tout ou partie du lot ou toutes autres mesures qu'ils jugent appropriées pour
+s'assurer du respect de ces exigences dans un délai qu'ils déterminent. Le cas
+échéant, ils peuvent annuler et retirer le passeport phytosanitaire de l'unité
+commerciale concernée.
+
+Ils peuvent également ordonner toutes mesures qu'ils jugent appropriées
+lorsque les véhicules, machines ou matériaux d'emballage mentionnés au
+paragraphe 1 de l'article 59 du règlement (UE) 2016/2031 du 26 octobre 2016 ne
+respectent pas les exigences prévues par ce paragraphe.
 
 En cas d'inexécution des mesures dans les délais prescrits, les agents
 habilités font procéder à la destruction d'office du lot aux frais du

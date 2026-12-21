@@ -1,6 +1,6 @@
 # Codes
 
-Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
@@ -99,7 +99,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_756253/README.md): 1 article, 1 in Catala
 - [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_821890/README.md): 1 article, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 3 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 106 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7268 articles, 106 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -107,16 +107,16 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code de l'artisanat](code_de_l_artisanat/README.md): 393 articles
 - [Code de l'aviation civile](code_de_l_aviation_civile/README.md): 46 articles
 - [Code de l'éducation](code_de_l_education/README.md): 5056 articles
-- [Code de l'énergie](code_de_l_energie/README.md): 3224 articles
+- [Code de l'énergie](code_de_l_energie/README.md): 3225 articles
 - [Code de l'entrée et du séjour des étrangers et du droit d'asile](code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md): 2508 articles, 3 in Catala
-- [Code de l'environnement](code_de_l_environnement/README.md): 7285 articles, 2 in Catala
+- [Code de l'environnement](code_de_l_environnement/README.md): 7284 articles, 2 in Catala
 - [Code de l'expropriation pour cause d'utilité publique](code_de_l_expropriation_pour_cause_d_utilite_publique/README.md): 372 articles
 - [Code de l'organisation judiciaire](code_de_l_organisation_judiciaire/README.md): 1022 articles
-- [Code de l'urbanisme](code_de_l_urbanisme/README.md): 2458 articles
+- [Code de l'urbanisme](code_de_l_urbanisme/README.md): 2460 articles
 - [Code de la commande publique](code_de_la_commande_publique/README.md): 1811 articles
 - [Code de la consommation](code_de_la_consommation/README.md): 2092 articles
 - [Code de la construction et de l'habitation](code_de_la_construction_et_de_l_habitation/README.md): 4143 articles, 4 in Catala
-- [Code de la défense](code_de_la_defense/README.md): 3431 articles
+- [Code de la défense](code_de_la_defense/README.md): 3432 articles
 - [Code de la famille et de l'aide sociale](code_de_la_famille_et_de_l_aide_sociale/README.md): 12 articles
 - [Code de la justice pénale des mineurs](code_de_la_justice_penale_des_mineurs/README.md): 566 articles
 - [Code de la Légion d'honneur, de la Médaille militaire et de l'ordre national du Mérite](code_de_la_legion_d_honneur_de_la_medaille_militaire_et_de_l_ordre_national_du_merite/README.md): 230 articles
@@ -124,16 +124,16 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code de la propriété intellectuelle](code_de_la_propriete_intellectuelle/README.md): 1901 articles
 - [Code de la recherche](code_de_la_recherche/README.md): 1027 articles
 - [Code de la route](code_de_la_route/README.md): 1174 articles
-- [Code de la santé publique](code_de_la_sante_publique/README.md): 13697 articles
+- [Code de la santé publique](code_de_la_sante_publique/README.md): 13698 articles
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
 - [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 61 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
 - [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles, 1 in Catala
-- [Code de procédure pénale](code_de_procedure_penale/README.md): 8817 articles
-- [Code des assurances](code_des_assurances/README.md): 2402 articles
+- [Code de procédure pénale](code_de_procedure_penale/README.md): 8822 articles
+- [Code des assurances](code_des_assurances/README.md): 2405 articles
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
-- [Code des douanes](code_des_douanes/README.md): 1428 articles
+- [Code des douanes](code_des_douanes/README.md): 1451 articles
 - [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 133 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
@@ -144,7 +144,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code des postes et des communications électroniques](code_des_postes_et_des_communications_electroniques/README.md): 736 articles
 - [Code des procédures civiles d'exécution](code_des_procedures_civiles_d_execution/README.md): 768 articles
 - [Code des relations entre le public et l'administration](code_des_relations_entre_le_public_et_l_administration/README.md): 476 articles, 1 in Catala
-- [Code des transports](code_des_transports/README.md): 9282 articles
+- [Code des transports](code_des_transports/README.md): 9288 articles
 - [Code disciplinaire et pénal de la marine marchande](code_disciplinaire_et_penal_de_la_marine_marchande/README.md): 7 articles
 - [Code du cinéma et de l'image animée](code_du_cinema_et_de_l_image_animee/README.md): 2064 articles
 - [Code du domaine de l'Etat](code_du_domaine_de_l_etat/README.md): 473 articles
@@ -152,12 +152,12 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code du domaine public fluvial et de la navigation intérieure](code_du_domaine_public_fluvial_et_de_la_navigation_interieure/README.md): 1 article
 - [Code du patrimoine](code_du_patrimoine/README.md): 1647 articles
 - [Code du service national](code_du_service_national/README.md): 624 articles
-- [Code du sport](code_du_sport/README.md): 1915 articles
+- [Code du sport](code_du_sport/README.md): 1918 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 73 in Catala
+- [Code du travail](code_du_travail/README.md): 11626 articles, 73 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
-- [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles
+- [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1383 articles
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
@@ -170,9 +170,9 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 4 in Catala
 - [Code pénal](code_penal/README.md): 1302 articles, 1 in Catala
-- [Code pénitentiaire](code_penitentiaire/README.md): 1877 articles
+- [Code pénitentiaire](code_penitentiaire/README.md): 1894 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
-- [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
+- [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9881 articles
 - [Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002](textes_non_codifies/decrets/decret_2001_1069/README.md): 0 article
 - [Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003](textes_non_codifies/decrets/decret_2002_1374/README.md): 3 articles, 1 in Catala
 - [Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004](textes_non_codifies/decrets/decret_2003_1159/README.md): 0 article
@@ -203,7 +203,7 @@ Articles in force on 2026-12-19 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2025_1228/README.md): 4 articles, 1 in Catala
 - [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
 - [Décret n° 2026-677 du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/decrets/decret_2026_677/README.md): 19 articles
-- [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 24 in Catala
+- [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 926 articles, 24 in Catala
 - [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1).](textes_non_codifies/lois/loi_2004_575/README.md): 86 articles, 1 in Catala
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles

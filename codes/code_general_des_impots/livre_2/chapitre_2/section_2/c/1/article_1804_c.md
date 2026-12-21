@@ -15,9 +15,7 @@ sûretés prévues par le présent code en matière de contributions indirectes.
 
 La méconnaissance de l'obligation prévue à l'article 1698 D entraîne
 l'application d'une majoration de 0,2 % du montant des sommes dont le
-versement a été effectué selon un autre moyen de paiement. Cette majoration
-est recouvrée selon les procédures et sous le bénéfice des sûretés prévues par
-le présent code en matière de contributions indirectes.
+versement a été effectué selon un autre moyen de paiement.
 
 Pour le recouvrement, cette majoration est régie par les dispositions du livre
 II du code général des impôts et du livre des procédures fiscales qui sont
@@ -27,9 +25,7 @@ applicables aux contributions indirectes.
 
 La méconnaissance de l'obligation prévue à l'article 1698 D entraîne
 l'application d'une majoration de 0,2 % du montant des sommes dont le
-versement a été effectué selon un autre moyen de paiement. Cette majoration
-est recouvrée selon les procédures et sous le bénéfice des sûretés prévues par
-le présent code en matière de contributions indirectes.
+versement a été effectué selon un autre moyen de paiement.
 
 Pour le recouvrement, cette majoration est régie par les dispositions du livre
 II du code général des impôts et du livre des procédures fiscales qui sont

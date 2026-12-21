@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre II : L'administration de l'éducation. ; Titre V : Dispositions spécifiques à Saint-Pierre-et-Miquelon. ; Chapitre VII : Nouvelle-Calédonie_
 
-### Version à compter du 2026-01-31 | LEGIARTI000053421256
+### Version à compter du 2026-12-14 | LEGIARTI000055251895
 
 I.-Sont applicables en Nouvelle-Calédonie, sous réserve des adaptations
 prévues au II, les dispositions des articles mentionnés dans la colonne de
@@ -45,7 +45,7 @@ Résultant du décret n° 2013-1230 du 23 décembre 2013
 
 R. 231-2
 
-Résultant du décret n° 2023-595 du 13 juillet 2023
+Résultant du décret n° 2026-1166 du 11 décembre 2026
 
 R. 231-3
 
@@ -53,7 +53,7 @@ Résultant du décret n° 2004-703 du 13 juillet 2004
 
 R. 231-4
 
-Résultant du décret n° 2023-595 du 13 juillet 2023
+Résultant du décret n° 2026-1166 du 11 décembre 2026
 
 R. 231-5 à R. 231-8
 
@@ -73,7 +73,7 @@ Résultant du décret n° 2004-703 du 13 juillet 2004
 
 R. 231-16
 
-Résultant du décret n° 2023-595 du 13 juillet 2023
+Résultant du décret n° 2026-1166 du 11 décembre 2026
 
 R. 232-23 et R. 232-23-1
 

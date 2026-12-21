@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 4 : LE PERSONNEL MILITAIRE ; LIVRE Ier : STATUT GÉNÉRAL DES MILITAIRES ; TITRE V : FORMATION DES MILITAIRES ; Chapitre II : Enseignement militaire supérieur ; Section 1 : Organisation générale_
 
-### Version à compter du 2021-07-02 | LEGIARTI000043824315
+### Version à compter du 2026-12-17 | LEGIARTI000055268252
 
 Dans l'armée de terre, la marine et l'armée de l'air et de l'espace,
 l'enseignement militaire supérieur des premier et deuxième degrés relève du
@@ -11,7 +11,7 @@ enseignement relève du délégué général pour l'armement.
 
 Le directeur général de la gendarmerie nationale, le directeur central du
 service de santé des armées, le directeur du service de l'énergie
-opérationnelle, le directeur central du service d'infrastructure de la
+opérationnelle, le directeur de l'immobilier et de l'infrastructure de
 défense, le directeur central du service du commissariat des armées et, pour
 le service de la justice militaire, le directeur des affaires juridiques
 peuvent être chargés de diriger l'enseignement conduisant à l'acquisition de

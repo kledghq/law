@@ -2,10 +2,11 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Dispositions générales._
 
-### Version à compter du 2022-03-25 | LEGIARTI000045405063
+### Version à compter du 2026-12-19 | LEGIARTI000055287691
 
-L'entreprise titulaire de l'autorisation de mise sur le marché informe
-l'Agence nationale chargée de la sécurité sanitaire de l'alimentation, de
+L'entreprise titulaire de l'autorisation de mise sur le marché ou d'une
+autorisation octroyée conformément à l'article L. 5141-10 informe l'Agence
+nationale chargée de la sécurité sanitaire de l'alimentation, de
 l'environnement et du travail, au préalable ou en cas d'urgence de manière
 concomitante, de toute action qu'elle engage pour suspendre la
 commercialisation, retirer du marché ou retirer un lot déterminé ainsi que de
@@ -13,7 +14,7 @@ tout risque de rupture de stock d'un médicament vétérinaire susceptible
 d'induire un risque pour la santé humaine, la santé ou le bien-être des
 animaux.
 
-Les modalités selon lesquelles s'effectuent les déclarations prévues à
-l'article 58 du règlement (UE) 2019/6 du 11 décembre 2018 sont fixées par
-décision du directeur général de l'Agence nationale de sécurité sanitaire de
-l'alimentation, de l'environnement et du travail.
+Les modalités selon lesquelles s'effectuent les déclarations prévues au
+premier alinéa sont fixées par décision du directeur général de l'Agence
+nationale de sécurité sanitaire de l'alimentation, de l'environnement et du
+travail.

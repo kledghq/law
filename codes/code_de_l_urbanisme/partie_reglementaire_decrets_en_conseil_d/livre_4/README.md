@@ -2,12 +2,12 @@
 
 [Code de l'urbanisme](../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../README.md)
 
-426 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+428 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Titre Ier : Certificat d'urbanisme](titre_1/README.md): 23 articles
-- [Titre II : Dispositions communes aux diverses autorisations et aux déclarations préalables](titre_2/README.md): 228 articles
+- [Titre II : Dispositions communes aux diverses autorisations et aux déclarations préalables](titre_2/README.md): 230 articles
 - [Titre III : Dispositions propres aux constructions](titre_3/README.md): 55 articles
 - [Titre IV : Dispositions propres aux aménagements](titre_4/README.md): 55 articles
 - [Titre V : Dispositions propres aux démolitions](titre_5/README.md): 10 articles

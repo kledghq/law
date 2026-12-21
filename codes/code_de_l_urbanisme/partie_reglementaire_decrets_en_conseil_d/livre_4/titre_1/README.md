@@ -6,7 +6,7 @@
 
 ## Subdivisions
 
-- [Section 3 : Décision](section_3/README.md): 12 articles
 - [Section 1 : Présentation, dépôt et transmission de la demande](section_1/README.md): 3 articles
+- [Section 3 : Décision](section_3/README.md): 12 articles
 - [Section 2 : Instruction de la demande](section_2/README.md): 7 articles
 - [Section 4 : Modèles nationaux de demande et de décision](section_4/README.md): 1 article

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 4 : LE PERSONNEL MILITAIRE ; LIVRE Ier : STATUT GÉNÉRAL DES MILITAIRES ; TITRE II : DROITS ET OBLIGATIONS ; Chapitre IV : Organismes consultatifs et de concertation ; Section 2 : Conseils de la fonction militaire_
 
-### Version à compter du 2021-07-02 | LEGIARTI000043824321
+### Version à compter du 2026-12-17 | LEGIARTI000055266075
 
 Les conseils de la fonction militaire, instances nationales de concertation,
 représentent les militaires gérés par chacune des forces armées et formations
@@ -28,5 +28,5 @@ Les neuf conseils de la fonction militaire sont :
 
 8° Le conseil de la fonction militaire du service du commissariat des armées ;
 
-9° Le conseil de la fonction militaire du service d'infrastructure de la
-défense.
+9° Le conseil de la fonction militaire de la direction de l'immobilier et de
+l'infrastructure de défense.

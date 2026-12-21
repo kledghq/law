@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../README.md) › [Partie législative](../../README.md) › [Livre II : Milieux physiques](../README.md)
 
-209 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+208 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -14,7 +14,7 @@
 - [Chapitre VI : Contrôles et sanctions](chapitre_6/README.md): 8 articles
 - [Chapitre VII : Dispositions particulières aux pollutions causées par des substances radioactives](chapitre_7/README.md): 1 article
 - [Chapitre VIII : Dispositions diverses](chapitre_8/README.md): 6 articles
-- [Chapitre IX : Effet de serre](chapitre_9/README.md): 116 articles
+- [Chapitre IX : Effet de serre](chapitre_9/README.md): 115 articles
 
 ## Articles
 

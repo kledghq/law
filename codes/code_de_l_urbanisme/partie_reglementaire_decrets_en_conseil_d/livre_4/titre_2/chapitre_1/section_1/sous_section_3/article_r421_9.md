@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre II : Dispositions communes aux diverses autorisations et aux déclarations préalables ; Chapitre Ier : Champ d'application ; Section 1 : Dispositions applicables aux constructions nouvelles ; Sous-section 3 : Constructions nouvelles soumises à déclaration préalable_
 
-### Version à compter du 2024-11-16 | LEGIARTI000050497051
+### Version à compter du 2026-12-14 | LEGIARTI000055251061
 
 En dehors du périmètre des sites patrimoniaux remarquables, des abords des
 monuments historiques et des sites classés ou en instance de classement, les
@@ -34,7 +34,7 @@ c) Les constructions répondant aux critères cumulatifs suivants :
 Toutefois, ces dispositions ne sont applicables ni aux éoliennes, ni aux
 ouvrages de production d'électricité à partir de l'énergie solaire installés
 au sol, ni aux ombrières intégrant un procédé de production d'énergies
-renouvelables, ni aux antennes-relais de radiotéléphonie mobile ;
+renouvelables ;
 
 d) Les ouvrages et accessoires des lignes de distribution d'énergie électrique
 dont la tension est inférieure à soixante-trois mille volts ;
@@ -64,5 +64,5 @@ carrés ;
 j) Les antennes-relais de radiotéléphonie mobile et leurs systèmes d'accroche,
 quelle que soit leur hauteur, et les locaux ou installations techniques
 nécessaires à leur fonctionnement dès lors que ces locaux ou installations
-techniques ont une surface de plancher et une emprise au sol supérieures à 5
-m2 et inférieures ou égales à 20 m2.
+techniques ont une surface de plancher et une emprise au sol inférieures ou
+égales à 20 m2.

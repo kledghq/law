@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre VI : Contrôle de la conformité des travaux ; Chapitre II : Achèvement des travaux de construction ou d'aménagement_
 
-### Version à compter du 2021-07-01 | LEGIARTI000043840954
+### Version à compter du 2026-12-14 | LEGIARTI000055251337
 
 Le récolement est obligatoire :
 
@@ -26,7 +26,7 @@ d'hébergement ;
 
 c) Lorsqu'il s'agit de travaux réalisés soit à l'intérieur d'un espace ayant
 vocation à être classé dans le cœur d'un futur parc national dont la création
-a été prise en considération en application de l'article R. 331-4 du code de
+a été prise en considération en application de l'article R. 331-5 du code de
 l'environnement, soit à l'intérieur du cœur d'un parc national délimité en
 application de l'article L. 331-2 du même code, soit à l'intérieur d'une
 réserve naturelle créée en application de l'article L. 332-1 du même code ;

@@ -87,11 +87,7 @@ applicables aux taxes sur les biens et services.
 
 III. – Par dérogation aux dispositions du I :
 
-1. Sont constatées, poursuivies et sanctionnées comme en matière de
-contributions indirectes les infractions aux obligations imposées en vertu du
-I de l'article 268 ter et du III de l'article 298 bis, en vue du contrôle des
-opérations d'importation, d'achat, de vente, de commission et de courtage
-portant sur les animaux vivants de boucherie et de charcuterie.
+1. (Abrogé).
 
 2. En cas de non-respect de l'un des engagements prévus à l'article 1137, les
 infractions sont constatées par des procès-verbaux dressés par les agents du

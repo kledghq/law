@@ -2,12 +2,12 @@
 
 [Code de l'énergie](../README.md)
 
-2006 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2007 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ](livre_3/README.md): 699 articles
-- [LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE](livre_1/README.md): 412 articles
+- [LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE](livre_1/README.md): 413 articles
 - [LIVRE II : LA MAÎTRISE DE LA DEMANDE D'ÉNERGIE ET LE DÉVELOPPEMENT DES ÉNERGIES RENOUVELABLES](livre_2/README.md): 219 articles
 - [LIVRE IV : LES DISPOSITIONS RELATIVES AU GAZ](livre_4/README.md): 405 articles
 - [LIVRE V : LES DISPOSITIONS RELATIVES À L'UTILISATION DE L'ÉNERGIE HYDRAULIQUE](livre_5/README.md): 94 articles

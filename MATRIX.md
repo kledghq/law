@@ -17,21 +17,21 @@ Articles: files of the text held here. The other columns count the articles Kled
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2417 | 90 | 227 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7273 | 45 | 112 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7274 | 45 | 112 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 78 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 133 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 21 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7482 | 7 | 67 | 0 | 0 |
-| [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 73 | 0 | 0 |
+| [Code du travail](codes/code_du_travail/README.md) | 11626 | 5 | 73 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 3 | 0 | 0 |
-| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 24 | 0 | 0 |
+| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 926 | 3 | 24 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 11 | 0 | 0 |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 14 | 0 | 0 |
 | [Code de l'entrée et du séjour des étrangers et du droit d'asile](codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md) | 2508 | 0 | 3 | 0 | 0 |
-| [Code de l'environnement](codes/code_de_l_environnement/README.md) | 7285 | 0 | 2 | 0 | 0 |
+| [Code de l'environnement](codes/code_de_l_environnement/README.md) | 7284 | 0 | 2 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 4 | 0 | 0 |
 | [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
-| [Code des douanes](codes/code_des_douanes/README.md) | 1431 | 0 | 3 | 0 | 0 |
+| [Code des douanes](codes/code_des_douanes/README.md) | 1454 | 0 | 3 | 0 | 0 |
 | [Code des relations entre le public et l'administration](codes/code_des_relations_entre_le_public_et_l_administration/README.md) | 476 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 0 | 4 | 0 | 0 |
@@ -352,7 +352,7 @@ after (book IV, titles X to XII): 931-1 to 947-xx no longer exist. Kledg cites
 the former numbers here.
 
 - `PCG art. 931-1`: `lib/accounting/account-code.ts`
-- `PCG art. 932-1`: `lib/accounting/create-account.service.ts`, `lib/annexe/fixed-asset-forms.ts`, `lib/budgets/prefixes.ts` and 15 more
+- `PCG art. 932-1`: `lib/accounting/create-account.service.ts`, `lib/annexe/fixed-asset-forms.ts`, `lib/budgets/prefixes.ts` and 16 more
 - `PCG art. 933-1`: `lib/invoices/post-invoice.service.ts`
 - `PCG art. 934-1`: `lib/approval/equity.ts`, `lib/approval/get-approval.service.ts`
 - `PCG art. 941-12`: `lib/accounting/fiscal-year-closure/closing-entries.ts`, `lib/accounting/result-allocation/compute.ts`

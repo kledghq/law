@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre IV : Dispositions applicables en Polynésie française_
 
-### Version à compter du 2024-06-29 | LEGIARTI000049825170
+### Version à compter du 2026-12-17 | LEGIARTI000055267869
 
 Pour l'application des dispositions du titre Ier énumérées à l'article R.
 344-1 en Polynésie française :
@@ -36,7 +36,7 @@ propriétaires à chasser sur leurs terres." ;
 
 3° L'article R. 312-2 est ainsi rédigé :
 
-" Art. R. 312-2 .-Les autorisations et agréments mentionnés aux articles R.
+" Art. R. 312-2 . - Les autorisations et agréments mentionnés aux articles R.
 312-25-1, R. 312-26, R. 312-27, R. 312-30, R. 312-31, R. 312-39, R. 312-39-1,
 R. 312-40, R. 312-44, R. 312-44-1 et R. 312-65, sont délivrées ou retirées,
 dans chaque cas, par le haut-commissaire de la République en Polynésie
@@ -135,8 +135,8 @@ c) Au dernier alinéa, les mots : "le préfet du département où les intéress�
 exercent leurs fonctions" sont remplacés par les mots : "le haut-commissaire
 de la République en Polynésie française" ;
 
-16° Aux articles R. 312-26 , les mots : "les théâtres nationaux" sont
-remplacés par les mots : "les établissements publics de spectacle" ;
+16° Aux articles R. 312-26, les mots : "les théâtres nationaux" sont remplacés
+par les mots : "les établissements publics de spectacle" ;
 
 17° A l'article R. 312-34, les mots : "le préfet du département du lieu où
 l'expert exerce son activité" et les mots : "le préfet du département du lieu
@@ -145,7 +145,7 @@ de la République en Polynésie française" ;
 
 18° L'article R. 312-36 est ainsi rédigé :
 
-"Art. R. 312-36.-L'expert informe le haut-commissaire de la République en
+"Art. R. 312-36. - L'expert informe le haut-commissaire de la République en
 Polynésie française en cas de changement du lieu de son activité et, le cas
 échéant, le représentant de l'Etat dans le département de métropole ou
 d'outre-mer ou dans la collectivité d'outre-mer de son nouveau domicile dans
@@ -172,17 +172,17 @@ application des dispositions applicables localement ;
 21° (Supprimé) ;
 
 22° A l'article R. 312-43-1, au premier alinéa du I après les mots : “,
-d'associations affiliées à la fédération française de ball-trap et de tir à
-balle ” sont ajoutés les mots : “, ou d'une fédération sportive territoriale
-compétente en ce domaine en application des dispositions applicables
-localement ” ;
+affiliées à la fédération française de tir, la fédération française de ski ou
+la fédération française de ball-trap et de tir à balle ” sont ajoutés les mots
+: “, ou d'une fédération sportive territoriale compétente en ce domaine en
+application des dispositions applicables localement ” ;
 
 23° (supprimé) ;
 
 24° A l'article R. 312-52 :
 
-a) Au premier alinéa, les mots : "aux articles R. 312-53 à R. 312-58-1" sont
-remplacés par les mots : "aux articles R. 312-54 à R. 312-58-1 et au 25° de
+a) Au premier alinéa, les mots : "aux articles R. 312-53 à R. 312-59" sont
+remplacés par les mots : "aux articles R. 312-54 à R. 312-59 et au 25° de
 l'article R. 344-3" ;
 
 b) Le deuxième alinéa est ainsi rédigé :
@@ -210,7 +210,7 @@ remplacés par les mots : "selon la réglementation localement applicable." ;
 
 25° L'article R. 312-53 est ainsi rédigé :
 
-"Art. R. 312-53.-L'acquisition par des personnes majeures des armes et de
+"Art. R. 312-53. - L'acquisition par des personnes majeures des armes et de
 leurs éléments de la catégorie C est subordonnée à la présentation :
 
 "1° D'un permis de chasser délivré sur le territoire de la République ou à
@@ -252,28 +252,44 @@ européenne ou vers un pays tiers." ;
 
 28° (Abrogé) ;
 
-29° Le premier alinéa de l'article R. 312-56 est remplacé par les dispositions
-suivantes :
+29° Au premier alinéa de l'article R. 312-56, les mots : “Toute personne
+physique qui acquiert en France auprès d'un armurier, ou d'un particulier en
+présence d'un armurier ou par l'intermédiaire d'un courtier agréé,” sont
+remplacés par les mots : “Toute personne physique qui acquiert en Polynésie
+française, auprès d'un armurier ou d'un particulier en présence d'un
+armurier,” et aux troisième et quatrième alinéas les mots : “ou le courtier
+agréé” sont supprimés ;
 
-"Toute personne physique qui acquiert en Polynésie française, auprès d'un
-armurier ou d'un particulier en présence d'un armurier, une arme ou un élément
-d'arme de la catégorie C procède à une déclaration sur l'imprimé conforme au
-modèle fixé par l'arrêté prévu à l'article R. 311-6." ;
+30° L'article R. 312-58 est ainsi modifié :
 
-30° A l'article R. 312-58, les mots : “ préfet du département dans lequel se
-trouve situé le siège de l'association, de l'entreprise, ou du lieu d'élection
-de domicile, au sens de l' article L. 264-1 du code de l'action sociale et des
-familles ” et les mots : “ préfet du département du lieu d'exercice de
-l'activité pour laquelle cette arme ou cet élément d'arme est susceptible
-d'être utilisé ” sont remplacés par les mots : “ haut-commissaire de la
-République en Polynésie française ” ;
+a) Au 2°, les mots : “Les théâtres nationaux ainsi que lesˮ sont remplacés par
+le mot : “Lesˮ ;
 
-31° A l'article R. 312-58-1, les mots : “ ainsi que les théâtres nationaux ”
-sont supprimés ;
+b) Au 3°, les mots : “préfet du département du lieu d'implantation du siège
+socialˮ sont remplacés par les mots : “haut-commissaire de la République en
+Polynésie françaiseˮ ;
+
+31° L'article R. 312-59 est ainsi modifié :
+
+a) Au premier alinéa, les mots : “auprès d'un particulier en présence d'un
+armurier ou auprès d'un armurier ou par l'intermédiaire d'un courtier agréé”
+sont remplacés par les mots : “auprès d'un armurier ou d'un particulier en
+présence d'un armurier” ;
+
+b) Au premier alinéa du 1°, les mots : “ou au courtier agréé” sont supprimés ;
+
+c) Au a du 2°, les mots : “ou le courtier agréé” sont supprimés ;
+
+d) Au b du 2°, les mots : “ou le courtier agréé” sont supprimés et les mots :
+“au préfet du département dans lequel se trouve situé le siège de
+l'association, de l'entreprise, ou du lieu d'élection de domicile, au sens de
+l'article L. 264-1 du code de l'action sociale et des familles, de
+l'exploitant du stand de tir forain” sont remplacés par les mots : “au
+haut-commissaire de la République en Polynésie française” ;
 
 32° L'article R. 312-60 est ainsi rédigé :
 
-"Art. R. 312-60.-L'acquisition de munitions et éléments de munition classés
+"Art. R. 312-60. - L'acquisition de munitions et éléments de munition classés
 dans le 8° de la catégorie C se fait sur présentation :
 
 "1° D'un permis de chasser délivré sur le territoire de la République ou à
@@ -354,18 +370,18 @@ l'éducation," ;
 
 b) Le b du 2° est ainsi rédigé :
 
-“b) Soit d'un certificat de qualification professionnelle élaboré par la
-branche professionnelle de l'armurerie, agréé par le haut-commissaire de la
+“b) Soit d'une certification professionnelle élaborée par la branche
+professionnelle de l'armurerie, agréée par le haut-commissaire de la
 République en Polynésie française et correspondant aux activités auxquelles le
 demandeur entend se livrer ;ˮ
 
 37° A l'article R. 313-4, le II est ainsi rédigé :
 
-“II. - Les certificats de qualification professionnelle sont élaborés,
-délivrés et agréés dans les conditions suivantes : ils sont élaborés et
-délivrés par la branche professionnelle et agréés, pour une durée maximale de
-cinq ans, par le haut-commissaire de la République en Polynésie française au
-regard d'un cahier des charges qu'il définit.
+“II. - Les certifications professionnelles sont élaborées, délivrées et
+agréées dans les conditions suivantes : elles sont élaborées et délivrées par
+la branche professionnelle et agréées, pour une durée maximale de cinq ans,
+par le haut-commissaire de la République en Polynésie française au regard d'un
+cahier des charges qu'il définit.
 
 "L'agrément peut être retiré dans les mêmes formes si la formation dispensée
 ne respecte pas le cahier des charges." ;
@@ -457,13 +473,10 @@ n° 2015-130 du 5 février 2015 modifiant certaines dispositions du code de la
 sécurité intérieure (partie réglementaire) relatives aux armes et munitions en
 Polynésie française et en Nouvelle-Calédonie" ;
 
-47° Le premier alinéa de l'article R. 314-19 est remplacé par les alinéas
-suivants :
+46° bis Aux a et b du I et au premier alinéa du II de l'article R. 314-17, les
+mots : “ou le courtier agrééˮ sont supprimés ;
 
-"Toute personne physique qui transfère en Polynésie française à un armurier,
-ou à un particulier en présence d'un armurier, la propriété d'une arme ou d'un
-élément d'arme de la catégorie C procède à une déclaration sur l'imprimé
-conforme au modèle fixé par l'arrêté prévu à l'article R. 311-6 " ;
+47° (Abrogé) ;
 
 48° A l'article R. 315-2 :
 
@@ -475,12 +488,20 @@ b) Au 3°, après les mots : "pour la pratique du tir", sont ajoutés les mots :
 "ou par une fédération sportive territoriale compétente en ce domaine en
 application des dispositions applicables localement," ;
 
-c) Il est ajouté un 4° ainsi rédigé :
+c) Au 5°, après les mots : “du ball-trapˮ sont insérés les mots : “ou de la
+fédération sportive territoriale compétente en ce domaine en application des
+dispositions applicables localement,ˮ ;
 
-"4° L'adhésion à une association de chasse ou l'autorisation de propriétaires
+d) Au 6°, après les mots : “du biathlonˮ sont insérés les mots : “ou de la
+fédération sportive territoriale compétente en ce domaine en application des
+dispositions applicables localement,ˮ ;
+
+e) Il est ajouté un 7° ainsi rédigé :
+
+“7° L'adhésion à une association de chasse ou l'autorisation de propriétaires
 à chasser sur leurs terres vaut titre de port et de transport légitimes des
 armes, éléments d'armes et munitions de catégorie C, destinés à être utilisés
-en action de chasse ou pour toute activité qui y est liée." ;
+en action de chasse ou pour toute activité qui y est liée ;
 
 49° A l'article R. 315-6, les mots : "en France" sont remplacés par les mots :
 "en Polynésie française" ;
@@ -493,31 +514,31 @@ supprimés ;
 52° Le III de l'article R. 316-29 est remplacé par les dispositions suivantes
 :
 
-“ III.-Lorsque l'importation des armes, munitions et leurs éléments mentionnés
-au I est à destination de la Polynésie française, les personnes mentionnées au
-II présentent une demande d'autorisation d'importation auprès du
-haut-commissaire de la République en Polynésie française, par écrit ou, le cas
-échéant, sous format électronique. Les modalités de présentation de cette
+“ III. - Lorsque l'importation des armes, munitions et leurs éléments
+mentionnés au I est à destination de la Polynésie française, les personnes
+mentionnées au II présentent une demande d'autorisation d'importation auprès
+du haut-commissaire de la République en Polynésie française, par écrit ou, le
+cas échéant, sous format électronique. Les modalités de présentation de cette
 demande sont définies par arrêté du haut-commissaire de la République en
 Polynésie française ”.
 
-“ IV.-Lorsque la demande d'autorisation concerne des armes, munitions et leurs
-éléments mentionnés au I destinés à être transbordés dans les ports ou les
-aérodromes de France, elle est établie comme une autorisation de transit
+“ IV. - Lorsque la demande d'autorisation concerne des armes, munitions et
+leurs éléments mentionnés au I destinés à être transbordés dans les ports ou
+les aérodromes de France, elle est établie comme une autorisation de transit
 mentionnée à l'article R. 316-51 ”.
 
 53° Les I et III de l'article R. 316-30 sont remplacés par les dispositions
 suivantes :
 
-“ I.-Les autorisations d'importation mentionnées au II de l'article R. 316-29
-sont accordées par le chef du service des autorisations de mouvements
+“ I. - Les autorisations d'importation mentionnées au II de l'article R.
+316-29 sont accordées par le chef du service des autorisations de mouvements
 internationaux d'armes après avis favorable, en fonction de leurs attributions
 respectives, du ministre de l'intérieur ou du ministre des affaires
 étrangères, et les autorisations d'importation mentionnées au III de l'article
 R. 316-29 sont accordées par le haut-commissaire de la République en Polynésie
 française.
 
-“ III.-Les autorisations d'importation d'armes, de munitions et de leurs
+“ III. - Les autorisations d'importation d'armes, de munitions et de leurs
 éléments destinés au ministère de la défense, au ministère de l'intérieur et
 au chef du service des autorisations de mouvements internationaux d'armes sont
 délivrées sur simple demande adressée :
@@ -530,7 +551,7 @@ sont mentionnées au III de l'article R. 316-29. ” ;
 
 54° L'article R. 316-35 est remplacé par les dispositions suivantes :
 
-“ Art. R. 316-35.-I.-L'autorisation d'importation peut être suspendue,
+“ Art. R. 316-35. - I. - L'autorisation d'importation peut être suspendue,
 modifiée, abrogée ou retirée, pour l'un des motifs mentionnés au IV de
 l'article L. 2335-1 du code de la défense :
 
@@ -545,11 +566,11 @@ autorisations mentionnées au III de l'article R. 316-29.
 “ En cas d'urgence, l'autorisation d'importation peut être suspendue sans
 délai.
 
-“ II.-La modification, l'abrogation ou le retrait de l'autorisation
+“ II. - La modification, l'abrogation ou le retrait de l'autorisation
 d'importation ne peut intervenir qu'après que le titulaire de l'autorisation a
 été mis à même de faire valoir ses observations, dans un délai de quinze
-jours, selon les modalités prévues aux articles L. 121-1 , L. 121-2 et L.
-122-1 du code des relations entre le public et l'administration.
+jours, selon les modalités prévues aux articles L. 121-1, L. 121-2 et L. 122-1
+du code des relations entre le public et l'administration.
 
 “ La décision portant suspension, modification, abrogation ou retrait de
 l'autorisation d'importation est notifiée au titulaire par le chef du service
@@ -560,8 +581,8 @@ l'article R. 316-29. ” ;
 
 55° L'article R. 316-41 est remplacé par les dispositions suivantes :
 
-“ Art. R. 316-41.-L'autorisation d'exportation mentionnée au I de l'article R.
-316-40 est sollicitée auprès du chef du service des autorisations de
+“ Art. R. 316-41. - L'autorisation d'exportation mentionnée au I de l'article
+R. 316-40 est sollicitée auprès du chef du service des autorisations de
 mouvements internationaux d'armes par écrit ou, le cas échéant, par voie
 électronique. Les caractéristiques du formulaire de demande d'autorisation, la
 liste des pièces à fournir et les conditions techniques et financières à
@@ -602,8 +623,9 @@ règlement ;
 
 57° L'article R. 316-48 est remplacé par les dispositions suivantes :
 
-“ Art. R. 316-48.-I.-La licence d'exportation est suspendue, modifiée, abrogée
-ou retirée, lorsque les conditions d'octroi ne sont pas ou plus satisfaites :
+“ Art. R. 316-48. - I. - La licence d'exportation est suspendue, modifiée,
+abrogée ou retirée, lorsque les conditions d'octroi ne sont pas ou plus
+satisfaites :
 
 “ 1° Par le chef du service des autorisations de mouvements internationaux
 d'armes après avis favorable, en fonction de leurs attributions respectives,
@@ -624,10 +646,10 @@ délai.
 “ La modification, l'abrogation ou le retrait de la licence d'exportation ne
 peut intervenir qu'après que le titulaire de l'autorisation a été mis à même
 de faire valoir ses observations, dans un délai de quinze jours, selon les
-modalités prévues aux articles L. 121-1 , L. 121-2 et L. 122-1 du code des
+modalités prévues aux articles L. 121-1, L. 121-2 et L. 122-1 du code des
 relations entre le public et l'administration.
 
-“ II.-La licence d'exportation peut être suspendue, modifiée, abrogée ou
+“ II. - La licence d'exportation peut être suspendue, modifiée, abrogée ou
 retirée dans les mêmes conditions que celles définies au I, pour des raisons
 de respect des engagements internationaux de la France ou de protection des
 intérêts essentiels d'ordre public ou de sécurité nationale.
@@ -638,10 +660,10 @@ délai.
 “ La modification, l'abrogation ou le retrait de la licence d'exportation ne
 peut intervenir qu'après que le titulaire de l'autorisation a été mis à même
 de faire valoir ses observations, dans un délai de quinze jours, selon les
-modalités prévues aux articles L. 121-1 , L. 121-2 et L. 122-1 du code des
+modalités prévues aux articles L. 121-1, L. 121-2 et L. 122-1 du code des
 relations entre le public et l'administration.
 
-“ III.-Lorsque les décisions de suspension, de modification, de retrait et
+“ III. - Lorsque les décisions de suspension, de modification, de retrait et
 d'abrogation sont prises par le chef du service des autorisations de
 mouvements internationaux d'armes, ces décisions, ainsi que l'appréciation
 finale des autorités françaises au terme de la période de suspension, sont
@@ -652,10 +674,11 @@ des affaires étrangères. ” ;
 ajoutés les mots : “ ou d'une fédération sportive territoriale compétente en
 ce domaine en application des dispositions applicables localement, " ;
 
-58° bis Au 2° de l'article R. 317-3-2, après les mots : “ fédération française
-de ball-trap et de tir à balle ˮ, sont ajoutés les mots : “ ou d'une
-fédération sportive territoriale compétente en ce domaine en application des
-dispositions applicables localement.
+58° bis A l'article R. 317-3-2, après les mots : “ni de personnes morales
+affiliées à la fédération française de ski ayant pour objet la pratique du
+biathlon sont insérés les mots : “ni d'une fédération sportive territoriale
+compétente en ce domaine en application des dispositions applicables
+localementˮ ;
 
 59° A l'article R. 317-6 et au 1° de l'article R. 317-7, après les mots : "en
 cours de validité" sont ajoutés les mots : "ou de l'adhésion à une association

@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../README.md)
 
-294 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+293 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,7 +12,7 @@
 - [Titre XV : De la poursuite, de l'instruction et du jugement des actes de terrorisme](titre_15/README.md): 58 articles
 - [Titre XVII : De la poursuite, de l'instruction et du jugement des infractions en matière de proxénétisme ou de recours à la prostitution des mineurs](titre_17/README.md): 2 articles
 - [Titre XIX : De la procédure applicable aux infractions de nature sexuelle et aux mineurs victimes](titre_19/README.md): 72 articles
-- [Titre XX : Du fichier national automatisé des empreintes génétiques et du service central de préservation des prélèvements biologiques](titre_20/README.md): 23 articles
+- [Titre XX : Du fichier national automatisé des empreintes génétiques et du service central de préservation des prélèvements biologiques](titre_20/README.md): 22 articles
 - [Titre XX bis : Du répertoire des données à caractère personnel collectées dans le cadre des procédures judiciaires dénommé "Redex"](titre_20_bis/README.md): 25 articles
 - [Titre XXI : De la protection des témoins](titre_21/README.md): 11 articles
 - [Titre XXI bis : Des collaborateurs de justice](titre_21_bis/README.md): 5 articles

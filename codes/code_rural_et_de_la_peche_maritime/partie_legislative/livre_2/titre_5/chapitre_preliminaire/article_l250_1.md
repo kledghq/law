@@ -2,14 +2,15 @@
 
 _Partie législative ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre V : La protection des végétaux ; Chapitre préliminaire : Inspections et contrôles_
 
-### Version à compter du 2021-12-17 | LEGIARTI000044504431
+### Version à compter du 2026-12-19 | LEGIARTI000055287189
 
-I.-Les dispositions du présent chapitre s'appliquent, sans préjudice des
+I. - Les dispositions du présent chapitre s'appliquent, sans préjudice des
 dispositions spécifiques prévues par les chapitres Ier à VIII du présent
 titre, à la recherche et à la constatation des manquements aux dispositions
-prévues par le droit de l'Union européenne, le présent titre, le titre III du
-livre V du code de l'environnement et les textes réglementaires pris pour leur
-application, dans les domaines :
+prévues par le droit de l'Union européenne, le II de l'article L. 201-4 du
+présent code, le présent titre, le titre III du livre V du code de
+l'environnement et les textes réglementaires pris pour leur application, dans
+les domaines :
 
 1° De la dissémination dans l'environnement d'organismes végétaux
 génétiquement modifiés ;
@@ -35,7 +36,7 @@ distribution par le producteur primaire ;
 
 7° De la culture des variétés rendues tolérantes aux herbicides.
 
-II.-Les dispositions du présent chapitre s'appliquent également aux autres
-activités officielles au sens du règlement (UE) 2017/625 du 15 décembre 2017,
+II. - Les dispositions du présent chapitre s'appliquent également aux autres
+activités officielles au sens du règlement (UE) 2017/625 du 15 mars 2017,
 notamment celles réalisées dans le cadre de la surveillance biologique du
 territoire définie à l'article L. 251-1.

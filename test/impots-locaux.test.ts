@@ -285,6 +285,11 @@ describe('cvaeChamberTax (art. 1600, III)', () => {
     expect(applied(cvaeChamberTax({ year: 2024, cvaeCents: eur(1_234.56) })).taxCents).toBe(eur(113.95))
   })
 
+  it('cites the versions of 2027 and 2028 in force since the DILA replaced them', () => {
+    expect(applied(cvaeChamberTax({ year: 2027, cvaeCents: eur(10_000) })).sources.map((s) => s.url)).toEqual([expect.stringContaining('LEGIARTI000055235535')])
+    expect(applied(cvaeChamberTax({ year: 2028, cvaeCents: eur(10_000) })).sources.map((s) => s.url)).toEqual([expect.stringContaining('LEGIARTI000055235690')])
+  })
+
   it('gives no rate from 2015 to 2019, and no rule before 2014 nor from 2030', () => {
     expect(applied(cvaeChamberTax({ year: 2017, cvaeCents: eur(10_000) }))).toMatchObject({ rateSetByLaw: false, ratePercent: null, taxCents: null })
     expect(cvaeChamberTax({ year: 2013, cvaeCents: eur(10_000) }).applicable).toBe(false)

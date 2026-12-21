@@ -2,10 +2,10 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre V bis : Mesures de police administrative ; Section 2 : Autres mesures de police administrative_
 
-### Version à compter du 2022-03-25 | LEGIARTI000045401327
+### Version à compter du 2026-12-19 | LEGIARTI000055287754
 
 Lorsqu'un manquement aux règles de détention, de prescription, de délivrance
-ou d'utilisation des médicaments vétérinaires prévues au présent chapitre est
+ou d'utilisation des médicaments vétérinaires prévues au présent titre est
 constaté, et sauf urgence, l'autorité administrative met en demeure
 l'intéressé de satisfaire à ces obligations dans un délai qu'elle détermine.
 Elle l'invite à présenter ses observations écrites ou orales dans le même

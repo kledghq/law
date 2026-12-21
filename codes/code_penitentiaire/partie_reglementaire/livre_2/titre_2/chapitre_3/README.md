@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../README.md) › [Livre II : DÉTENTION EN ÉTABLISSEMENT PÉNITENTIAIRE](../../README.md) › [Titre II : MAINTIEN DE LA SECURITE](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+36 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -10,3 +10,5 @@
 - [Section 3 : Répertoire des personnes détenues particulièrement signalées](section_3/README.md): 1 article
 - [Section 1 : Dispositifs techniques](section_1/README.md): 7 articles
 - [Section 4 : Caméras individuelles](section_4/README.md): 8 articles
+- [Section 5 : Caméras embarquées](section_5/README.md): 8 articles
+- [Section 6 : Caméras installées sur des aéronefs](section_6/README.md): 9 articles

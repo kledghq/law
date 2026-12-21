@@ -6,7 +6,7 @@ _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôt
 
 Les vaisseaux servant au transport des alcools dénaturés par le procédé
 général doivent porter, gravés ou peints en caractère d'au moins 3 centimètres
-de hauteur, les mots " alcool dénaturé ". Ces mots sont également inscrits sur
+de hauteur, les mots "alcool dénaturé". Ces mots sont également inscrits sur
 les étiquettes des bouteilles. Les caractéristiques des emballages utilisés
 pour la détention et la commercialisation des alcools dénaturés renfermant de
 l'alcool méthylique et des étiquettes à apposer sur ces emballages sont fixées

@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Première partie : Partie législative](../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../README.md) › [Chapitre III : Le secret professionnel en matière fiscale](../../README.md) › [Section II : Dérogations à la règle du secret professionnel](../README.md)
 
-70 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+71 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -58,6 +58,7 @@
 - [Article L135 ZA](article_l135_za.md)
 - [Article L135 ZAA](article_l135_zaa.md)
 - [Article L135 ZB](article_l135_zb.md)
+- [Article L135 ZBA](article_l135_zba.md)
 - [Article L135 ZC](article_l135_zc.md)
 - [Article L135 ZD](article_l135_zd.md)
 - [Article L135 ZE](article_l135_ze.md)

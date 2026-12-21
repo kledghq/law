@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 3 : Agissements interdits et contrôles ; Sous-section 1 : Agissements interdits_
 
-### Version à compter du 2026-03-22 | LEGIARTI000053710667
+### Version du 2026-03-22 au 2027-01-01 | LEGIARTI000053710667
 
 Il est interdit :
 
@@ -51,3 +51,29 @@ contrôle du dopage.
 Les interdictions prévues au présent article ne s'appliquent pas lorsque sont
 en cause des substances et méthodes pour lesquelles le sportif dispose d'une
 autorisation d'usage à des fins thérapeutiques.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055291029
+
+Il est interdit :
+
+1° A tout sportif ou toute autre personne d'administrer ou de tenter
+d'administrer aux sportifs une ou plusieurs substances ou méthodes figurant
+sur la liste des interdictions mentionnées à l'article L. 232-9.
+
+2° A tout membre du personnel d'encadrement du sportif de posséder en
+compétition, sans justification acceptable, aux fins d'usage par un sportif,
+une ou plusieurs des substances ou méthodes interdites en compétition figurant
+sur la liste des interdictions mentionnée au dernier alinéa de l'article L.
+232-9, ou de posséder hors compétition, sans justification acceptable, aux
+fins d'usage par un sportif, une ou plusieurs des substances ou méthodes
+interdites hors compétition figurant sur la même liste.
+
+3° A tout sportif ou toute autre personne de se livrer ou tenter de se livrer
+à un trafic.
+
+4° A toute personne de falsifier ou tenter de falsifier tout élément du
+contrôle du dopage.
+
+Les violations des règles antidopage prévues aux 1° et 2° du présent article
+ne sont pas constituées lorsque les faits sont compatibles avec une
+autorisation d'usage à des fins thérapeutiques délivrée au sportif.

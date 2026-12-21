@@ -2,13 +2,12 @@
 
 _Partie législative ; Livre II : Les produits ; Titre Ier : Les instruments financiers ; Chapitre IV : Placements collectifs ; Section 2 : FIA ; Sous-section 5 : Organismes de titrisation ; Paragraphe 2 : Dispositions particulières aux organismes de titrisation ou aux compartiments d'organismes de titrisation supportant des risques d'assurance_
 
-### Version à compter du 2013-07-28 | LEGIARTI000027785267
+### Version à compter du 2026-12-13 | LEGIARTI000055250397
 
-La création d'un organisme de titrisation ou d'un compartiment d'organisme de
-titrisation relevant du présent paragraphe ou la transformation d'un organisme
-ou compartiment existant en organisme de titrisation relevant du présent
-paragraphe est soumise à l'agrément de l'Autorité de contrôle prudentiel et de
-résolution.
+I. - La création d'un organisme de titrisation relevant du présent paragraphe
+ou la transformation d'un organisme existant en organisme de titrisation
+relevant du présent paragraphe est soumise à l'agrément de l'Autorité de
+contrôle prudentiel et de résolution.
 
 Pour délivrer l'agrément, l'Autorité de contrôle prudentiel et de résolution
 vérifie que :
@@ -26,5 +25,11 @@ L'Autorité de contrôle prudentiel et de résolution peut, par décision motiv�
 retirer son agrément à la demande de l'organisme ou si celui-ci ne remplit
 plus les conditions auxquelles était subordonné son agrément.
 
-Les modalités d'application du présent article sont précisées par décret en
-Conseil d'Etat.
+II. - La création d'un compartiment, au sein d'un organisme de titrisation
+préalablement agréé, pour toute nouvelle transaction ou tout nouveau programme
+de couverture est soumise à une notification préalable à l'Autorité de
+contrôle prudentiel et de résolution, qui peut s'y opposer.
+
+III. - Les modalités d'application du présent article, notamment les modalités
+de délivrance de l'agrément mentionné au I et de la notification préalable
+mentionnée au II, sont précisées par décret en Conseil d'Etat.

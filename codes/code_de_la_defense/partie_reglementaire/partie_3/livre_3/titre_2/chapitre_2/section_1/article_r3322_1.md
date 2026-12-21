@@ -2,18 +2,18 @@
 
 _Partie réglementaire ; PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE ; LIVRE III : ORGANISMES CONSULTATIFS ; TITRE II : LES CONSEILS SUPERIEURS DE L'ARMEE DE TERRE, DE LA MARINE, DE L'ARMEE DE L'AIR ET DE LA GENDARMERIE ; Chapitre II : Les conseils supérieurs de formation rattachée ; Section 1 : Attributions_
 
-### Version à compter du 2017-05-06 | LEGIARTI000034690968
+### Version à compter du 2026-12-17 | LEGIARTI000055266063
 
 Les conseils supérieurs de formations rattachées sont :
 
 1° Le conseil supérieur de l'armement ;
 
-2° Le conseil supérieur du service d'infrastructure de la défense.
+2° Le conseil supérieur de l'infrastructure de défense.
 
 Ils sont consultés par le ministre de la défense :
 
-a) Pour l'avancement aux grades d'officier général de l'armement et du service
-d'infrastructure de la défense ;
+a) Pour l'avancement aux grades d'officier général de l'armement et du corps
+des ingénieurs militaires d'infrastructure de la défense ;
 
 b) Dans les cas prévus aux articles L. 4141-2 et L. 4141-3 pour l'application
 aux officiers généraux de certaines mesures d'ordre individuel.

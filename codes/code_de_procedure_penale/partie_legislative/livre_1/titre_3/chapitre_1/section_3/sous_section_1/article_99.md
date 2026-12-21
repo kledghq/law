@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : De l'exercice de l'action publique et de l'instruction ; Titre III : Des juridictions d'instruction ; Chapitre Ier : Du juge d'instruction : juridiction d'instruction du premier degré ; Section 3 : Des transports, des perquisitions, des saisies et des interceptions de correspondances émises par la voie des télécommunications ; Sous-section 1 : Des transports, des perquisitions et des saisies_
 
-### Version du 2024-06-26 au 2029-01-01 | LEGIARTI000049778595
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277247
 
 Au cours de l'information, le juge d'instruction est compétent pour décider de
 la restitution des objets placés sous main de justice.
@@ -23,19 +23,19 @@ objets placés sous main de justice dont la propriété n'est pas contestée.
 Il n'y a pas lieu à restitution lorsque celle-ci est de nature à faire
 obstacle à la manifestation de la vérité ou à la sauvegarde des droits des
 parties, lorsque le bien saisi est l'instrument ou le produit direct ou
-indirect de l'infraction ou lorsqu'elle présente un danger pour les personnes
-ou les biens. Elle peut être refusée lorsque la confiscation de l'objet est
-prévue par la loi.
+indirect de l'infraction, y compris en valeur, ou lorsqu'elle présente un
+danger pour les personnes ou les biens. Elle peut être refusée lorsque la
+confiscation de l'objet est prévue par la loi.
 
 L'ordonnance du juge d'instruction mentionnée au deuxième alinéa du présent
 article est notifiée soit au requérant en cas de rejet de la demande, soit au
 ministère public et à toute autre partie intéressée en cas de décision de
 restitution. Elle peut être déférée au premier président de la cour d'appel ou
-au conseiller désigné par lui, sur simple requête déposée au greffe du
-tribunal, dans le délai et selon les modalités prévus par le quatrième alinéa
-de l'article 186. Ce délai est suspensif.
+au magistrat du siège de la cour d'appel désigné par lui, sur simple requête
+déposée au greffe du tribunal, dans le délai et selon les modalités prévus par
+le quatrième alinéa de l'article 186. Ce délai est suspensif.
 
 Le tiers peut, au même titre que les parties, être entendu par le premier
-président de la cour d'appel ou le conseiller désigné par lui en ses
-observations, mais il ne peut prétendre à la mise à sa disposition de la
-procédure.
+président de la cour d'appel ou le magistrat du siège de la cour d'appel
+désigné par lui en ses observations, mais il ne peut prétendre à la mise à sa
+disposition de la procédure.

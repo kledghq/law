@@ -2,11 +2,11 @@
 
 [Code de procédure pénale](../../README.md) › [Partie législative](../README.md)
 
-422 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+424 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre Ier : De l'exécution des sentences pénales](titre_1/README.md): 91 articles
+- [Titre Ier : De l'exécution des sentences pénales](titre_1/README.md): 93 articles
 - [Titre Ier bis : De la contrainte pénale](titre_1_bis/README.md): 8 articles
 - [Titre II : De la détention](titre_2/README.md): 144 articles
 - [Titre III : De la libération conditionnelle](titre_3/README.md): 13 articles

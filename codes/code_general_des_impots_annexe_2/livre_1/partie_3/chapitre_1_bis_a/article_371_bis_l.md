@@ -48,7 +48,7 @@ lettre de mission avec un professionnel de l'expertise comptable ;
 f) En cas de signature d'une première lettre de mission avec un professionnel
 de l'expertise comptable avant la clôture de l'exercice comptable pour les
 contribuables franchissant les limites de chiffre d'affaires des régimes
-définis aux articles 50-0,64 bis et 102 ter du code général des impôts.
+définis aux articles 50-0, 64 bis et 102 ter du code général des impôts.
 
 Les déclarations de résultats des clients ou adhérents mentionnés au premier
 alinéa sont accompagnées d'une attestation fournie par le professionnel de

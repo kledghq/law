@@ -2,17 +2,17 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre III : Commerce de détail ; Section 6 : Fabrication et commerce des armes, munitions et leurs éléments des catégories A1 et B ; Sous-section 1 : Autorisation de fabrication et de commerce_
 
-### Version à compter du 2018-08-01 | LEGIARTI000037144462
+### Version à compter du 2026-12-17 | LEGIARTI000055267739
 
-I. – L'autorisation ne peut être accordée :
+I. - L'autorisation ne peut être accordée :
 
 1° Aux personnes :
 
-a) Qui font l'objet d'une mesure de protection juridique en application de l'
-article 425 du code civil ;
+a) Qui font l'objet d'une mesure de protection juridique en application de
+l'article 425 du code civil ;
 
 b) Qui ont fait ou font l'objet d'une admission en soins psychiatriques en
-application de l' article 706-135 du code de procédure pénale ;
+application de l'article 706-135 du code de procédure pénale ;
 
 c) Qui ont été ou sont hospitalisées sans leur consentement en raison de
 troubles mentaux ;
@@ -24,7 +24,9 @@ e) Qui ont fait ou font l'objet d'une décision d'interdiction d'acquisition et
 de détention d'armes devenue définitive ;
 
 f) Qui ont fait ou font l'objet d'une interdiction d'exercer une activité
-commerciale ;
+commerciale ou dont la fonction ou la profession est incompatible avec toute
+activité de caractère commercial, qu'elle soit exercée directement ou par
+personnes interposées ;
 
 g) Qui ont fait ou font l'objet dans un Etat autre que la France de mesures
 équivalentes à celles définies aux a à f.
@@ -52,7 +54,7 @@ ressortissants d'un Etat membre de l'Union européenne ou d'un autre Etat
 partie à l'accord sur l'Espace économique européen. L'Etat peut subordonner
 l'octroi des autorisations à la forme nominative des actions.
 
-II. – L'autorisation peut être refusée lorsque le demandeur ou une personne
+II. - L'autorisation peut être refusée lorsque le demandeur ou une personne
 appartenant aux organes de surveillance dans la société ou le groupement
 d'intérêt économique demandeur ou y exerçant une fonction d'administrateur, de
 gérance ou de direction a été condamné à une peine d'emprisonnement avec ou
@@ -61,7 +63,7 @@ casier judiciaire ou dans un document équivalent pour les ressortissants d'un
 Etat membre de l'Union européenne ou d'un autre Etat partie à l'accord sur
 l'Espace économique européen.
 
-III. – A titre exceptionnel, le ministre de l'intérieur peut, pour des raisons
+III. - A titre exceptionnel, le ministre de l'intérieur peut, pour des raisons
 de sécurité nationale, accorder des autorisations dérogeant aux conditions
 définies au b et au c du 2° du I.
 

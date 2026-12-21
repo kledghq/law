@@ -147,7 +147,7 @@ exercice ultérieur, les sommes réintégrées sont réputées provenir par prio
 de la dotation la plus récemment pratiquée.
 
 La taxe est constatée annuellement dans les conditions prévues à l'article L.
-161-1 du code des impositions sur les biens et services
+161-1 du code des impositions sur les biens et services.
 
 La taxe est acquittée lors du dépôt de la déclaration. Elle est recouvrée dans
 les conditions prévues par les dispositions du livre II du présent code et du

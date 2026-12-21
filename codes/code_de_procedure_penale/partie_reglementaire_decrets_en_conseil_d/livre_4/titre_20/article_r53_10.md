@@ -2,9 +2,9 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : De quelques procédures particulières ; Titre XX : Du fichier national automatisé des empreintes génétiques et du service central de préservation des prélèvements biologiques_
 
-### Version à compter du 2021-10-31 | LEGIARTI000044278210
+### Version à compter du 2026-12-16 | LEGIARTI000055257308
 
-I.-Sur décision de l'officier de police judiciaire, agissant soit d'office,
+I. - Sur décision de l'officier de police judiciaire, agissant soit d'office,
 soit à la demande du procureur de la République ou du juge d'instruction, font
 l'objet d'un enregistrement au fichier les résultats des analyses
 d'identification par empreintes génétiques :
@@ -16,7 +16,7 @@ l'article 706-55 ;
 
 1° bis Des traces biologiques issues de personnes inconnues, recueillies dans
 le cadre d'une enquête ou d'une information pour recherche des causes de la
-mort ou d'une disparition prévue par les articles 74,74-1 et 80-4 ;
+mort ou d'une disparition prévue par les articles 74, 74-1 et 80-4 ;
 
 2° Des échantillons biologiques prélevés dans le cadre d'une enquête
 préliminaire, d'une enquête pour crime ou délit flagrant, ou d'une information
@@ -42,7 +42,10 @@ articles 74-1 et 80-4. En cas d'impossibilité ou de refus de prélèvement
 d'échantillons biologiques sur la mère ou sur le père biologique, des
 prélèvements peuvent également être réalisés, avec leur accord, sur les
 collatéraux aux deuxième et troisième degrés de la personne disparue, au sens
-de l'article 743 du code civil.
+de l'article 743 du code civil. Lorsque des échantillons biologiques ont été
+prélevés sur des descendants de la personne disparue, de tels échantillons
+peuvent également être prélevés, avec son accord, sur le deuxième parent
+biologique de ces descendants.
 
 Dans les cas prévus au 5°, l'accord des personnes est recueilli par
 procès-verbal. Les personnes intéressées précisent également, par une mention
@@ -52,11 +55,38 @@ enregistrées dans le fichier ainsi que celles susceptibles d'être comparées
 dans le fichier en application du troisième alinéa de l'article 706-54, à
 l'exception des traces mentionnées aux 1° et 1° bis du I. En l'absence d'une
 telle autorisation, ces empreintes ne peuvent être comparées qu'avec celles
-enregistrées au titre des 3° et 4° du I et des 1°, 2° et 3° du III.
+enregistrées au titre des 3° et 4° du I, du 1° du I bis et des 1°, 2° et 3° du
+III.
 
-II.-Sur décision, selon le cas, du procureur de la République ou du procureur
-général, font l'objet d'un enregistrement au fichier les résultats des
+Par dérogation au premier alinéa, les empreintes génétiques mentionnées aux 1°
+et 1° bis peuvent faire l'objet d'une comparaison sans enregistrement.
+
+I bis. ‒ Sur décision, selon le cas, du procureur de la République ou du juge
+d'instruction, font l'objet d'un enregistrement au fichier les résultats des
 analyses d'identification par empreintes génétiques :
+
+1° Des traces ou échantillons biologiques issus ou susceptibles d'être issus
+des victimes d'un crime mentionné à l'article 706-106-1 ;
+
+2° Des échantillons biologiques prélevés, avec leur accord, sur les ascendants
+ou descendants d'une victime d'un crime mentionné à l'article 706-106-1. En
+cas d'impossibilité ou de refus de prélèvement d'échantillons biologiques sur
+la mère ou sur le père biologique, des prélèvements peuvent également être
+réalisés, avec leur accord, sur les collatéraux aux deuxième et troisième
+degrés de la victime, au sens de l'article 743 du code civil. Lorsque des
+échantillons biologiques ont été prélevés sur des descendants de la victime,
+de tels échantillons peuvent également être prélevés, avec son accord, sur le
+deuxième parent biologique de ces descendants.
+
+Dans les cas prévus au 2°, l'accord des personnes est recueilli par
+procès-verbal. Les comparaisons réalisées ne peuvent pas conduire à un
+rapprochement avec leurs propres empreintes génétiques, la recherche ayant
+pour seul objet de faire apparaître des rapprochements potentiels avec celles
+de la victime.
+
+II. - Sur décision, selon le cas, du procureur de la République ou du
+procureur général, font l'objet d'un enregistrement au fichier les résultats
+des analyses d'identification par empreintes génétiques :
 
 1° Des échantillons biologiques prélevés sur des personnes définitivement
 déclarées coupables de l'une des infractions mentionnées à l'article 706-55 ;
@@ -64,9 +94,9 @@ déclarées coupables de l'une des infractions mentionnées à l'article 706-55 
 2° Des échantillons biologiques prélevés sur des personnes poursuivies pour
 l'une des infractions mentionnées à l'article 706-55 ayant fait l'objet d'une
 décision définitive d'irresponsabilité pénale en application des articles
-706-120,706-125,706-129,706-133 ou 706-134.
+706-120,706-125,706-129, 706-133 ou 706-134.
 
-III.-Sur décision du procureur de la République, prise en application des
+III. - Sur décision du procureur de la République, prise en application des
 dispositions du sixième alinéa de l'article 706-54, font l'objet dans le
 fichier d'un enregistrement distinct de ceux mentionnés aux I et II, les
 résultats des analyses d'identification par empreintes génétiques :
@@ -90,20 +120,23 @@ d'impossibilité ou de refus de prélèvement d'échantillons biologiques sur la
 mère ou sur le père biologique, des prélèvements peuvent également être
 réalisés, avec leur accord, sur les collatéraux aux deuxième et troisième
 degrés de la victime de catastrophe naturelle ou de la personne disparue, au
-sens de l'article 743 du code civil.
+sens de l'article 743 du code civil. Lorsque des échantillons biologiques ont
+été prélevés sur des descendants de la victime ou de la personne disparue, de
+tels échantillons peuvent également être prélevés, avec son accord, sur le
+deuxième parent biologique de ces descendants.
 
 Dans les cas prévus au 4°, l'accord des personnes est recueilli par écrit. Les
 personnes intéressées précisent également, par une mention expresse, qu'elles
 autorisent la comparaison entre leur empreinte génétique et celles mentionnées
-aux 3° et 4° du I et aux 1° à 3° du III. Les services et unités de police ou
-de gendarmerie compétents conservent les documents écrits dans lesquels sont
-exprimés l'accord et l'autorisation et en adressent copie dans chaque cas au
-procureur de la République qui les a saisis.
+aux 3° et 4° du I, au 1° du I bis et aux 1° à 3° du III. Les services et
+unités de police ou de gendarmerie compétents conservent les documents écrits
+dans lesquels sont exprimés l'accord et l'autorisation et en adressent copie
+dans chaque cas au procureur de la République qui les a saisis.
 
 Les données mentionnées aux 1°, 2° et 3° font l'objet d'une comparaison avec
-celles mentionnées aux 3° à 5° du I et au III du présent article.
+celles mentionnées aux 3° à 5° du I, au I bis et au III du présent article.
 
-IV.-Le procureur de la République, ou après avis de ce magistrat, le juge
+IV. - Le procureur de la République, ou après avis de ce magistrat, le juge
 d'instruction peut, lorsque les nécessités d'une enquête ou d'une information
 concernant l'un des crimes prévus à l'article 706-55 l'exigent, requérir le
 service gestionnaire du fichier afin qu'il procède à une comparaison entre

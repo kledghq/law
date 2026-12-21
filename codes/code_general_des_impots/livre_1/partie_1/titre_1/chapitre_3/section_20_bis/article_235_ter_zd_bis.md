@@ -109,4 +109,4 @@ transmission des ordres mentionnée au II du présent article.
 La taxe est acquittée lors du dépôt de la déclaration.
 
 VII. – L'article L. 180-1 du code des impositions sur les biens et services
-est applicable à la taxe
+est applicable à la taxe.

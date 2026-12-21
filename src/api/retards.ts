@@ -606,7 +606,8 @@ const NON_RESIDENT_WITHHOLDING_DOCTRINE: LawSource = { label: 'BOI-CF-PGR-10-20,
 const L174_SOURCES: Versions<L174.Texte> = {
   Lpfl174_2010_01_01: [art('LPF, art. L174 (version 2010-2022)', 'LEGIARTI000021641196')],
   Lpfl174_2023_01_01: [art('LPF, art. L174 (version 2023-2026)', 'LEGIARTI000038595830')],
-  Lpfl174_2026_06_27: [art('LPF, art. L174', 'LEGIARTI000054334492')],
+  Lpfl174_2026_06_27: [art('LPF, art. L174 (version June-December 2026)', 'LEGIARTI000054334492')],
+  Lpfl174_2027_01_01: [art('LPF, art. L174', 'LEGIARTI000055235113')],
   Lpfl174_2030_01_01: [art('LPF, art. L174 (version from 2030)', 'LEGIARTI000046901234')],
 }
 

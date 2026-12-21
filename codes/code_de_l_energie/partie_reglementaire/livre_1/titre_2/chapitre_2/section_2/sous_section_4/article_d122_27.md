@@ -2,22 +2,31 @@
 
 _Partie réglementaire ; LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE ; TITRE II : LES OBLIGATIONS DE SERVICE PUBLIC ET LA PROTECTION DES CONSOMMATEURS ; Chapitre II : La protection des consommateurs d'électricité et de gaz ; Section 2 : Aide en faveur des entreprises exposées à un risque significatif de fuite de carbone en raison des coûts du système d'échange de quotas d'émission de gaz à effet de serre répercutés sur les prix de l'électricité ; Sous-section 4 : Détermination des conséquences en cas de non-respect des conditions d'attribution de l'aide (Article R. 122-27)_
 
-### Version à compter du 2026-11-04 | LEGIARTI000055048938
+### Version à compter du 2026-11-04 | LEGIARTI000055271766
 
 Une entreprise n'ayant pas communiqué un audit ou une revue, ou une mise à
 jour de cet audit ou de cette revue dans les conditions prévues à l'article D.
 122-20 ne peut bénéficier de l'aide prévue à l'article L. 122-8 et restitue,
-le cas échéant, le montant de l'avance prévue au IX bis de l'article L. 122-8
-qui lui a été versée. Dans le cas où une entreprise qui devait présenter une
-mise à jour de l'audit ou de la revue avant le 31 mars 2023 ne l'a pas fait,
-elle restitue également le montant de l'aide versée au titre des coûts
-supportés en 2021.
+le cas échéant, le montant de l'avance qui lui a été versée. Dans le cas où
+une entreprise qui devait présenter une mise à jour de l'audit ou de la revue
+avant le 31 mars 2023 ne l'a pas fait, elle restitue également le montant de
+l'aide versée au titre des coûts supportés en 2021. Dans le cas où une
+entreprise qui devait présenter une mise à jour de l'audit ou de la revue
+avant le 30 juin 2027 ne l'a pas fait, elle restitue également le montant de
+l'aide versée au titre des coûts supportés en 2025.
 
 Une entreprise dont le plan de performance énergétique n'a pas été approuvé
 par le préfet ne peut bénéficier de l'aide prévue à l'article L. 122-8 et
 restitue, le cas échéant, les montants d'aide et d'avance qui lui ont été
 versés au titre des coûts supportés pendant la période de référence définie au
-I de l'article D. 122-23 à laquelle se rapporte le plan.
+I de l'article D. 122-23 à laquelle se rapporte le plan. Par dérogation, une
+entreprise peut bénéficier de l'aide au titre des coûts supportés en 2026
+avant la transmission et l'approbation du plan par le préfet de région. Si le
+plan n'est pas transmis par l'entreprise à l'échéance prévue par l'article D.
+122-21 ou si celui-ci est rejeté par le préfet de région, elle restitue les
+montants d'aide et d'avance qui lui ont été versés au titre des coûts
+supportés pendant la période de référence définie au I de l'article D. 122-23
+à laquelle se rapporte le plan.
 
 Par dérogation à l'alinéa précédent, les remboursements qui y sont mentionnés
 peuvent ne pas être demandés et l'aide peut être versée sur décision du préfet
@@ -54,3 +63,8 @@ d'une retenue sur l'aide et, le cas échéant, sur l'avance versées. Si ce
 montant n'est pas suffisant, le reliquat restant dû fait l'objet d'un
 remboursement par l'entreprise avant le 1er juillet de l'année où cette
 insuffisance est constatée.
+
+Par dérogation aux alinéas précédents, pour les plans de performance
+énergétique pour lesquels le délai du deuxième alinéa de l'article D. 122-21
+est applicable, la date du 31 mars de l'année qui suit la présentation du plan
+mentionnée au même alinéa est remplacée par le 31 octobre 2027.

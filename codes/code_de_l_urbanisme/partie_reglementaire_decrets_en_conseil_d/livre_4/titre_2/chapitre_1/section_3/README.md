@@ -6,8 +6,8 @@
 
 ## Subdivisions
 
-- [Sous-section 2 : Travaux, installations et aménagements soumis à déclaration préalable](sous_section_2/README.md): 5 articles
 - [Sous-section 1 : Travaux, installations et aménagements soumis à permis d'aménager](sous_section_1/README.md): 4 articles
+- [Sous-section 2 : Travaux, installations et aménagements soumis à déclaration préalable](sous_section_2/README.md): 5 articles
 
 ## Articles
 

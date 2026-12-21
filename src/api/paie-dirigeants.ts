@@ -103,6 +103,7 @@ const IDS: Record<string, Record<string, string>> = {
     Securitesocialed6213_2022_12_10: 'LEGIARTI000046714732',
     Securitesocialed6213_2024_07_07: 'LEGIARTI000049904537',
     Securitesocialed6213_2026_11_04: 'LEGIARTI000055052937',
+    Securitesocialed6213_2026_12_17: 'LEGIARTI000055271346',
   },
   d633_2: {
     Securitesocialed6332_2016_01_01: 'LEGIARTI000031799409',

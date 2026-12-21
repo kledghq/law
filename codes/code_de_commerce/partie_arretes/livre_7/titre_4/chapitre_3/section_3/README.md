@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie Arrêtés](../../../../README.md) › [LIVRE VII : Des juridictions commerciales et de l'organisation du commerce.](../../../README.md) › [TITRE IV : Du greffe du tribunal de commerce.](../../README.md) › [Chapitre III : Des conditions d'exercice](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -14,7 +14,7 @@
 - [Sous-section 6 : Prestations diverses](sous_section_6/README.md): 1 article
 - [Sous-section 7 : Procédures de liquidation hors sauvegarde et redressement judiciaires](sous_section_7/README.md): 1 article
 - [Sous-section 8 : Procédure de redressement professionnel](sous_section_8/README.md): 1 article
-- [Sous-section 9 : Transmissions](sous_section_9/README.md): 1 article
+- [Sous-section 9 : Procédure de recouvrement des créances commerciales incontestées / Sous-section 9 : Transmissions](sous_section_9/README.md): 2 articles
 - [Sous-section 10 : Remboursement des frais et débours](sous_section_10/README.md): 1 article
 
 ## Articles

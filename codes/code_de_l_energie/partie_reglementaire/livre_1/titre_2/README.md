@@ -2,10 +2,10 @@
 
 [Code de l'énergie](../../../README.md) › [Partie réglementaire](../../README.md) › [LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE](../README.md)
 
-125 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+126 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Chapitre Ier : Les obligations de service public assignées aux entreprises du secteur de l'électricité et du gaz](chapitre_1/README.md): 65 articles
-- [Chapitre II : La protection des consommateurs d'électricité et de gaz](chapitre_2/README.md): 33 articles
+- [Chapitre II : La protection des consommateurs d'électricité et de gaz](chapitre_2/README.md): 34 articles
 - [Chapitre IV : La protection des consommateurs en situation de précarité énergétique](chapitre_4/README.md): 27 articles

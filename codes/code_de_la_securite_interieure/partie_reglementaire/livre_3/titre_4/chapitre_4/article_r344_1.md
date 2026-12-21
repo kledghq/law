@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre IV : Dispositions applicables en Polynésie française_
 
-### Version à compter du 2026-12-11 | LEGIARTI000055231389
+### Version à compter du 2026-12-17 | LEGIARTI000055268685
 
 Outre celles des sections 1 et 2 du présent chapitre, sont applicables en
 Polynésie française, sous réserve des adaptations prévues aux articles R.
@@ -16,13 +16,13 @@ DANS LEUR RÉDACTION
 
 Au titre Ier
 
-R. 311-1 et R. 311-2
+R. 311-1
 
 Résultant du décret n° 2025-894 du 5 septembre 2025
 
-R. 311-3
+R. 311-2 et R. 311-3
 
-Résultant du décret n° 2024-615 du 27 juin 2024
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 311-3-1
 
@@ -34,7 +34,7 @@ Résultant du décret n° 2022-144 du 8 février 2022
 
 R. 311-4
 
-Résultant du décret n° 2022-144 du 8 février 2022
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 311-4-1
 
@@ -68,13 +68,9 @@ R. 312-3
 
 Résultant du décret n° 2018-542 du 29 juin 2018
 
-R. 312-4
+R. 312-4 et R. 312-5
 
-Résultant du décret n° 2022-144 du 8 février 2022
-
-R. 312-5
-
-Résultant du décret n° 2022-901 du 17 juin 2022
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-6 à R. 312-8
 
@@ -164,9 +160,13 @@ Résultant du décret n° 2022-901 du 17 juin 2022
 
 R. 312-31 à R. 312-33
 
-Résultant du décret n° 2018-542 du 29 juin 2018
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
-R. 312-34 et R. 312-35
+R. 312-34
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 312-35
 
 Résultant du décret n° 2014-1253 du 27 octobre 2014
 
@@ -178,13 +178,21 @@ R. 312-39
 
 Résultant du décret n° 2018-542 du 29 juin 2018
 
-R. 312-39-1 à R. 312-42
+R. 312-39-1
+
+Résultant du décret n° 2023-557 du 3 juillet 2023
+
+R. 312-40
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 312-41-1 et R. 312-42
 
 Résultant du décret n° 2023-557 du 3 juillet 2023
 
 R. 312-43-1
 
-Résultant du décret n° 2022-144 du 8 février 2022
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-44
 
@@ -192,7 +200,7 @@ Résultant du décret n° 2014-1253 du 27 octobre 2014
 
 R. 312-44-1
 
-Résultant du décret n° 2018-542 du 29 juin 2018
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-45
 
@@ -208,7 +216,7 @@ du décret n° 2014-1253 du 27 octobre 2014
 
 R. 312-47
 
-Résultant du décret n° 2023-557 du 3 juillet 2023
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-47-1
 
@@ -220,7 +228,7 @@ Résultant du décret n° 2018-542 du 29 juin 2018
 
 R. 312-50
 
-Résultant du décret n° 2018-542 du 29 juin 2018
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-51 et R. 312-51-1
 
@@ -228,27 +236,31 @@ Résultant du décret n° 2024-615 du 27 juin 2024
 
 R. 312-52
 
-Résultant du décret n° 2023-557 du 3 juillet 2023
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-53
 
 Résultant du décret n° 2022-144 du 8 février 2022
 
-R. 312-54 à R. 312-56
+R. 312-54
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 312-55 et R. 312-55-1
 
 Résultant du décret n° 2024-615 du 27 juin 2024
+
+R. 312-56
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-57
 
 Résultant du décret n° 2014-1253 du 27 octobre 2014
 
-R. 312-58
+R. 312-58 et R. 312-59
 
-Résultant du décret n° 2022-144 du 8 février 2022
-
-R. 312-58-1
-
-Résultant du décret n° 2024-615 du 27 juin 2024
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-60
 
@@ -269,6 +281,10 @@ Résultant du décret n° 2023-557 du 3 juillet 2023
 R. 312-63
 
 Résultant du décret n° 2018-542 du 29 juin 2022
+
+R. 312-64
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-65
 
@@ -330,9 +346,13 @@ R. 312-73
 
 Résultant du décret n° 2018-542 du 29 juin 2018
 
-R. 312-73-1 et R. 312-74
+R. 312-73-1
 
 Résultant du décret n° 2024-615 du 27 juin 2024
+
+R. 312-74
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-75 et R. 312-76
 
@@ -362,9 +382,13 @@ R. 312-82, R. 312-83
 
 Résultant du décret n° 2014-1253 du 27 octobre 2014
 
-R. 312-84 et R. 312-85
+R. 312-84
 
 Résultant du décret n° 2020-487 du 28 avril 2020
+
+R. 312-85
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-86
 
@@ -382,17 +406,25 @@ R. 312-89 et R. 312-90
 
 Résultant du décret n° 2020-487 du 28 avril 2020
 
-R. 312-91 à R. 312-93
+R. 312-91 et R. 312-92
 
 Résultant du décret n° 2024-615 du 27 juin 2024
+
+R. 312-93 et R. 312-94
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-1A à R. 313-1F
 
 Résultant du décret n° 2023-557 du 3 juillet 2023
 
-R. 313-1 et R. 313-1-1
+R. 313-1
 
 Résultant du décret n° 2023-557 du 3 juillet 2023
+
+R. 313-1-1
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-2
 
@@ -400,13 +432,17 @@ Résultant du décret n° 2018-542 du 29 juin 2018
 
 R. 313-3
 
-Résultant du décret n° 2023-557 du 3 juillet 2023
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-3-1
 
 Résultant du décret n° 2020-486 du 28 avril 2020
 
-R. 313-4 et R. 313-4-1
+R. 313-4
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 313-4-1
 
 Résultant du décret n° 2023-557 du 3 juillet 2023
 
@@ -470,13 +506,17 @@ R. 313-18 et R. 313-19
 
 Résultant du décret n° 2018-542 du 29 juin 2018
 
-R. 313-20 et R. 313-20-1
+R. 313-20
 
-Résultant du décret n° 2023-557 du 3 juillet 2023
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
-R. 313-21 à R. 313-23
+R. 313-21 et R. 313-22
 
 Résultant du décret n° 2022-144 du 8 février 2022
+
+R. 313-23
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-24 à R. 313-35
 
@@ -500,7 +540,7 @@ Résultant du décret n° 2018-1195 du 20 décembre 2018
 
 R. 313-29
 
-Résultant du décret n° 2018-542 du 29 juin 2018
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-29-1
 
@@ -512,7 +552,7 @@ Résultant du décret n° 2017-909 du 9 mai 2017
 
 R. 313-33
 
-Résultant du décret n° 2023-557 du 3 juillet 2023
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-33-1
 
@@ -556,7 +596,7 @@ Résultant du décret n° 2022-144 du 8 février 2022
 
 R. 313-44
 
-Résultant du décret n° 2022-144 du 8 février 2022
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 313-45 et R. 313-46
 
@@ -596,7 +636,7 @@ Résultant du décret n° 2018-542 du 29 juin 2018
 
 R. 314-8
 
-Résultant du décret n° 2024-615 du 27 juin 2024
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 314-9 à R. 314-12
 
@@ -606,17 +646,33 @@ R. 314-13
 
 Résultant du décret n° 2014-1253 du 27 octobre 2014
 
-R. 314-14 à R. 314-20
+R. 314-14 et R. 314-15
 
 Résultant du décret n° 2018-542 du 29 juin 2018
+
+R. 314-16 et R. 314-17
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 314-18
+
+Résultant du décret n° 2018-542 du 29 juin 2018
+
+R. 314-19
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 314-21 à R. 314-24
 
 Résultant du décret n° 2022-144 du 8 février 2022
 
-R. 315-1 et R.315-2
+R. 315-1
 
 Résultant du décret n° 2018-542 du 29 juin 2018
+
+R. 315-2
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 315-3
 
@@ -624,7 +680,7 @@ Résultant du décret n° 2022-144 du 8 février 2022
 
 R. 315-4
 
-Résultant du décret n° 2018-542 du 29 juin 2018
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 315-5
 
@@ -722,7 +778,11 @@ R. 316-45
 
 Résultant du décret n° 2017-909 du 9 mai 2017
 
-R. 316-46 et R. 316-47
+R. 316-46
+
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 316-47
 
 Résultant du décret n° 2024-615 du 27 juin 2024
 
@@ -746,13 +806,17 @@ R. 317-2
 
 Résultant du décret n° 2014-1253 du 27 octobre 2014
 
-R. 317-3 à R. 317-3-1
+R. 317-3
 
-Résultant du décret n° 2018-542 du 29 juin 2018
+Résultant du décret n° 2026-1175 du 14 décembre 2026
+
+R. 317-3-1
+
+Résultant du décret n° 2022-144 du 8 février 2022
 
 R. 317-3-2
 
-Résultant du décret n° 2022-144 du 8 février 2022
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 317-4
 
@@ -780,7 +844,7 @@ Résultant du décret n° 2022-144 du 8 février 2022
 
 R. 317-9
 
-Résultant du décret n° 2023-557 du 3 juillet 2023
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 317-9-1
 

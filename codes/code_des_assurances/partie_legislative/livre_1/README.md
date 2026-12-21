@@ -2,11 +2,11 @@
 
 [Code des assurances](../../README.md) › [Partie législative](../README.md)
 
-375 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+377 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre II : Règles relatives aux assurances de dommages non maritimes](titre_2/README.md): 77 articles
+- [Titre II : Règles relatives aux assurances de dommages non maritimes](titre_2/README.md): 79 articles
 - [Titre Ier : Règles communes aux assurances de dommages non maritimes et aux assurances de personnes](titre_1/README.md): 51 articles
 - [Titre III : Règles relatives aux assurances de personnes et aux opérations de capitalisation](titre_3/README.md): 68 articles
 - [Titre IV : Les assurances de groupe](titre_4/README.md): 35 articles

@@ -2,7 +2,7 @@
 
 _Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Dispositions générales._
 
-### Version à compter du 2023-03-11 | LEGIARTI000047291490
+### Version à compter du 2026-12-19 | LEGIARTI000055287694
 
 Sont déterminées, en tant que de besoin, par décret en Conseil d'Etat :
 
@@ -59,7 +59,8 @@ prévues aux articles 73,76 et 79 du règlement (UE) 2019/6 du 11 décembre 2018
 et des médicaments à usage humain utilisés au titre du 3° de l'article L.
 5143-4 ;
 
-11° (Abrogé) ;
+11° Les règles relatives à l'étiquetage, à la notice et à la dénomination des
+médicaments vétérinaires mentionnés à l'article L. 5141-5-1 ;
 
 12° Les modalités d'application du présent titre en Guadeloupe, en Guyane, en
 Martinique, à La Réunion, à Mayotte et à Saint-Barthélemy et à Saint-Martin ;

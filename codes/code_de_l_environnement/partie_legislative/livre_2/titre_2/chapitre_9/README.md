@@ -2,11 +2,11 @@
 
 [Code de l'environnement](../../../../README.md) › [Partie législative](../../../README.md) › [Livre II : Milieux physiques](../../README.md) › [Titre II : Air et atmosphère](../README.md)
 
-116 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+115 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Section 1 : Observatoire national sur les effets du réchauffement climatique](section_1/README.md): 3 articles
+- [Section 1 : Observatoire national sur les effets du réchauffement climatique](section_1/README.md): 2 articles
 - [Section 2 : Quotas d'émission de gaz à effet de serre](section_2/README.md): 26 articles
 - [Section 3 : Mise en oeuvre des activités de projet prévues par le protocole fait à Kyoto le 11 décembre 1997 à la convention-cadre des Nations unies sur les changements climatiques du 9 mai 1992](section_3/README.md): 7 articles
 - [Section 4 : Bilan des émissions de gaz à effet de serre et plan climat-énergie territorial](section_4/README.md): 3 articles

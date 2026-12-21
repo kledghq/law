@@ -6,7 +6,7 @@
 
 ## Articles
 
+- [Article R421-22](article_r421_22.md)
 - [Article R*421-19](article_r_421_19.md)
 - [Article R*421-20](article_r_421_20.md)
 - [Article R*421-21](article_r_421_21.md)
-- [Article R*421-22](article_r_421_22.md)

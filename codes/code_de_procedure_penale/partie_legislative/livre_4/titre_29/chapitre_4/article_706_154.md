@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre IV : De quelques procédures particulières ; Titre XXIX : Des saisies spéciales ; Chapitre IV : Des saisies portant sur certains biens ou droits mobiliers incorporels_
 
-### Version du 2024-12-30 au 2029-01-01 | LEGIARTI000050370849
+### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055277267
 
 Par dérogation à l'article 706-153, l'officier de police judiciaire peut être
 autorisé, par tout moyen, par le procureur de la République ou par le juge
@@ -15,16 +15,27 @@ d'instruction se prononce par ordonnance motivée sur le maintien ou la
 mainlevée de la saisie dans un délai de dix jours à compter de sa réalisation,
 y compris si la juridiction de jugement est saisie.
 
-L'ordonnance prise en application du premier alinéa est notifiée au ministère
-public, au titulaire du compte ou au propriétaire de crypto-actifs et, s'ils
-sont connus, aux tiers ayant des droits sur ce compte ou ce crypto-actif, qui
-peuvent la déférer à la chambre de l'instruction par déclaration au greffe du
-tribunal dans un délai de dix jours à compter de la notification de
-l'ordonnance. Cet appel n'est pas suspensif. L'appelant ne peut prétendre dans
-ce cadre qu'à la mise à disposition des seules pièces de la procédure se
-rapportant à la saisie qu'il conteste. S'ils ne sont pas appelants, le
-titulaire du compte et les tiers peuvent néanmoins être entendus par la
-chambre de l'instruction, sans toutefois pouvoir prétendre à la mise à
+Si la saisie porte sur des crypto-actifs mentionnés au même article L.
+54-10-1, à l'exclusion de ceux comportant une fonction d'anonymisation
+intégrée, l'ordonnance prise en application du premier alinéa du présent
+article emporte remise de ces biens à l'Agence de gestion et de recouvrement
+des avoirs saisis et confisqués aux fins de vente avant jugement. Dans ce cas,
+le produit de la vente est consigné. En cas d'infirmation de l'ordonnance à la
+suite de l'appel formé contre celle-ci, de non-lieu ou de relaxe ou lorsque la
+peine de confiscation n'est pas prononcée, ce produit est restitué au
+propriétaire du bien s'il en fait la demande, sauf si le bien a fait l'objet
+d'une décision de non-restitution.
+
+L'ordonnance prise en application du même premier alinéa est notifiée au
+ministère public, au titulaire du compte ou au propriétaire de crypto-actifs
+et, s'ils sont connus, aux tiers ayant des droits sur ce compte ou ce
+crypto-actif, qui peuvent la déférer à la chambre de l'instruction par
+déclaration au greffe du tribunal dans un délai de dix jours à compter de la
+notification de l'ordonnance. Cet appel n'est pas suspensif. L'appelant ne
+peut prétendre dans ce cadre qu'à la mise à disposition des seules pièces de
+la procédure se rapportant à la saisie qu'il conteste. S'ils ne sont pas
+appelants, le titulaire du compte et les tiers peuvent néanmoins être entendus
+par la chambre de l'instruction, sans toutefois pouvoir prétendre à la mise à
 disposition de la procédure.
 
 Lorsque la saisie porte sur une somme d'argent versée sur un compte ouvert

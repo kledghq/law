@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Dispositions générales. ; Titre III : Chauffage, fourniture d'eau et ravalement des immeubles - Lutte contre les termites. ; Chapitre II : Ravalement des immeubles. ; Section 4 : Risques liés aux sols argileux_
 
-### Version à compter du 2021-07-01 | LEGIARTI000041565667
+### Version à compter du 2026-12-13 | LEGIARTI000055250288
 
 Avant la conclusion de tout contrat ayant pour objet des travaux de
 construction ou la maîtrise d'œuvre d'un ou de plusieurs immeubles à usage
@@ -13,8 +13,7 @@ l'article 1792-1 du code civil.
 
 Lorsque cette étude n'est pas annexée au titre de propriété du terrain, il
 appartient au maître d'ouvrage de fournir lui-même une étude géotechnique
-préalable équivalente ou une étude géotechnique prenant en compte
-l'implantation et les caractéristiques du bâtiment.
+équivalente.
 
 Les contrats prévus au premier alinéa précisent que les constructeurs ont reçu
 un exemplaire de l'étude géotechnique fournie par le maître d'ouvrage et, le

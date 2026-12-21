@@ -2,23 +2,22 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre Ier : De l'exercice de l'action publique et de l'instruction ; Titre IV : Dispositions communes ; Chapitre II : Des fichiers de police judiciaire ; Section 4 : Du fichier automatisé des empreintes digitales_
 
-### Version à compter du 2024-04-26 | LEGIARTI000049468543
+### Version à compter du 2026-12-16 | LEGIARTI000055257282
 
 Conformément aux dispositions de l'article L. 235-1 du code de la sécurité
 intérieure, les empreintes digitales et palmaires et informations enregistrées
-dans le fichier, à l'exclusion de celles mentionnées aux 8° et 9° du I de
-l'article R. 40-38-2, peuvent être consultées, en vue de faire l'objet de
+dans le fichier peuvent être consultées, en vue de faire l'objet de
 comparaisons, au profit des agents d'organismes de coopération internationale
 en matière de police judiciaire ou par les agents des services de police ou de
 justice d'États étrangers, aux fins et dans les conditions prévues :
 
-1° Par la décision 2008/615/ JAI du Conseil du 23 juin 2008 relative à
-l'approfondissement de la coopération transfrontalière, notamment en vue de
-lutter contre le terrorisme et la criminalité transfrontalière ;
+1° Par le règlement (UE) 2024/982 du 13 mars 2024 relatif à la consultation et
+l'échange automatisé de données dans le cadre de la coopération policière
+(règlement Prüm II) ;
 
 2° Par tout acte pris en application du titre V de la troisième partie du
 traité sur le fonctionnement de l'Union européenne et poursuivant des buts
-analogues, en tout ou partie, à ceux de la décision mentionnée au 1° ;
+analogues, en tout ou partie, à ceux du règlement mentionné au 1° ;
 
 3° Par tout engagement liant, aux fins et dans les conditions définies à
 l'article L. 235-1 du code de la sécurité intérieure, la France à des

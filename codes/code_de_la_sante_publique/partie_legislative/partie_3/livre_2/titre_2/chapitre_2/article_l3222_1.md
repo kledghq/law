@@ -41,8 +41,8 @@ I.-Le directeur général de l'agence régionale de santé autorise, après avis
 représentant de l'Etat dans le département concerné, un ou plusieurs
 établissements autorisés en psychiatrie chargés d'assurer les soins
 psychiatriques sans consentement, en application des chapitres II à IV du
-titre Ier du présent livre ou de l' article L. 6323-2 du code de procédure
-pénale .
+titre Ier du présent livre ou de l'article L. 6323-2 du code de procédure
+pénale.
 
 II.-La zone géographique dans laquelle l'établissement de santé ainsi autorisé
 exerce ces missions est définie, en tenant compte des modalités d'organisation

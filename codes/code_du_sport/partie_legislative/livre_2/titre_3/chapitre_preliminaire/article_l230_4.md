@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre préliminaire_
 
-### Version à compter du 2021-05-31 | LEGIARTI000043411332
+### Version du 2021-05-31 au 2027-01-01 | LEGIARTI000043411332
 
 Constitue une aide substantielle pour l'application de la section 4 du
 chapitre II du présent titre le fait pour une personne de :

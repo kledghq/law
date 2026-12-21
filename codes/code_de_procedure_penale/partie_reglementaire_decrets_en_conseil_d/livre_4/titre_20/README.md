@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../README.md) › [Livre IV : De quelques procédures particulières](../README.md)
 
-23 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -22,7 +22,6 @@
 - [Article R53-17](article_r53_17.md)
 - [Article R53-18](article_r53_18.md)
 - [Article R53-18-1](article_r53_18_1.md)
-- [Article R53-19](article_r53_19.md)
 - [Article R53-19-1](article_r53_19_1.md)
 - [Article R53-19-2](article_r53_19_2.md)
 - [Article R53-20](article_r53_20.md)

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre V : L'assurance des risques de catastrophes naturelles._
 
-### Version à compter du 2024-01-01 | LEGIARTI000047109084
+### Version à compter du 2026-12-13 | LEGIARTI000055250325
 
 Les contrats d'assurance, souscrits par toute personne physique ou morale
 autre que l'Etat et garantissant les dommages d'incendie ou tous autres
@@ -33,6 +33,51 @@ anormale d'un agent naturel ou également, pour les mouvements de terrain
 différentiels consécutifs à la sécheresse et à la réhydratation des sols, la
 succession anormale d'événements de sécheresse d'ampleur significative. Les
 modalités de prise en charge de ces frais sont fixées par décret.
+
+Sont également considérés comme des effets des catastrophes naturelles, au
+sens du présent chapitre, et pris en charge par le régime de garantie associé,
+pour une durée de cinq ans à partir de la date de fin de réalisation des
+travaux, les dommages matériels directs résultant de mesures de réparation
+n'ayant pas inclus de reprise en sous-œuvre lorsqu'il est établi qu'elles
+n'ont pas mis fin au dommage en raison de leur caractère insuffisant, lorsque
+ces mesures :
+
+1° Avaient pour objet de réparer des dommages matériels directs non assurables
+ayant eu pour cause déterminante des mouvements de terrain différentiels
+consécutifs à la sécheresse et à la réhydratation des sols, dans les deux cas
+mentionnés au troisième alinéa, et ayant fait l'objet d'une indemnisation à la
+suite d'un arrêté ministériel de reconnaissance de l'état de catastrophe
+naturelle ;
+
+2° Et ont inclus des travaux minimaux visant au maintien de la teneur
+hygrométrique des sols au droit des fondations, figurant dans une liste
+déterminée par arrêté des ministres chargés de la construction, de la
+prévention des risques naturels et de l'économie.
+
+La responsabilité contractuelle, quasi contractuelle ou délictuelle de la
+personne réalisant l'expertise mentionnée à l'article L. 125-4-1 ne peut être
+recherchée si :
+
+a) Cette expertise a recommandé la mise en place de mesures de réparation en
+application du quatrième alinéa du présent article ;
+
+b) A compter du 1er janvier 2028, la personne morale réalisant l'expertise
+dispose d'une qualification définie par voie réglementaire.
+
+L'entreprise d'assurance qui garantissait, au jour du sinistre initial, les
+dommages mentionnés au troisième alinéa couvre au titre de ce même sinistre
+les dommages matériels directs résultant de l'insuffisance des mesures de
+réparation définies au quatrième alinéa. A compter du 1er janvier 2028, la
+personne morale réalisant l'expertise visant à établir le lien de causalité
+entre l'apparition des nouveaux dommages et le sinistre initial dispose d'une
+qualification définie par voie réglementaire.
+
+L'expertise mentionnée à l'article L. 125-4-1, lorsqu'elle porte sur un bien
+ayant subi des dommages causés par les mouvements de terrain différentiels
+consécutifs à la sécheresse et à la réhydratation des sols, recommande des
+travaux minimaux visant au maintien de la teneur hygrométrique des sols au
+droit des fondations et figurant dans la liste mentionnée au 2° du présent
+article, sauf si ces travaux ont déjà été réalisés.
 
 L'état de catastrophe naturelle est constaté par arrêté interministériel qui
 détermine les zones et les périodes où s'est située la catastrophe ainsi que

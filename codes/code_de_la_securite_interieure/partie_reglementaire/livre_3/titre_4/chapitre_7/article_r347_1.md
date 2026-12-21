@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre VII : Dispositions applicables dans les Terres australes et antarctiques françaises_
 
-### Version à compter du 2025-09-07 | LEGIARTI000052208511
+### Version à compter du 2026-12-17 | LEGIARTI000055268111
 
 A. - Sont applicables dans les Terres australes et antarctiques françaises les
 dispositions du présent livre mentionnées dans la colonne de gauche du tableau
@@ -13,7 +13,7 @@ Au titre Ier
 
 R. 311-2
 
-Résultant du décret n° 2025-894 du 5 septembre 2025
+Résultant du décret n° 2026-1175 du 14 décembre 2026
 
 R. 312-22
 

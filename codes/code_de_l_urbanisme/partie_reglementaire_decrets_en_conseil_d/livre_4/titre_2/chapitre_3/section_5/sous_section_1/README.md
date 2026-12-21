@@ -6,9 +6,9 @@
 
 ## Articles
 
+- [Article R423-41](article_r423_41.md)
 - [Article R*423-38](article_r_423_38.md)
 - [Article R*423-38-1](article_r_423_38_1.md)
 - [Article R*423-39](article_r_423_39.md)
 - [Article R*423-40](article_r_423_40.md)
-- [Article R*423-41](article_r_423_41.md)
 - [Article R*423-41-1](article_r_423_41_1.md)

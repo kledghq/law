@@ -7,6 +7,12 @@ _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs 
 **What this article computes.** Le champ CotisationIndemnitésJournalières
 calcule la cotisation qui finance les indemnités journalières des
 travailleurs indépendants (article L. 621-2) :
+- rédaction du 17 décembre 2026 (I) : 0,50 % pour les artisans et
+  commerçants, 0,40 % pour les professions libérales, mêmes limites et même
+  assiette minimale qu'en 2024. Le décret n° 2026-1179 (article 14) ne
+  l'applique qu'aux cotisations dues au titre des périodes courant à compter
+  du 1er janvier 2027 ; pour les périodes antérieures, la règle de 2024
+  reste appliquée ;
 - rédactions du 7 juillet 2024 et du 4 novembre 2026 (I) : 0,50 % pour les
   artisans et commerçants (article L. 631-1, dont les gérants majoritaires),
   sur l'assiette de cotisations dans la limite de cinq plafonds annuels de la
@@ -40,6 +46,7 @@ déclaration énumération Texte:
   -- Securitesocialed6213_2022_12_10
   -- Securitesocialed6213_2024_07_07
   -- Securitesocialed6213_2026_11_04
+  -- Securitesocialed6213_2026_12_17
 
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
@@ -59,6 +66,7 @@ déclaration champ d'application CotisationIndemnitésJournalières:
   # Plafond annuel de la sécurité sociale en vigueur au 1er janvier.
   entrée plafond contenu argent
   interne texte contenu Texte
+  interne règle_2027 contenu booléen
   interne règle_2024 contenu booléen
   interne règle_2021 contenu booléen
   résultat prévue contenu booléen
@@ -71,11 +79,11 @@ déclaration champ d'application CotisationIndemnitésJournalières:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2018-01-01|
   conséquence égal à Securitesocialed6213_2018_01_01
 
@@ -103,6 +111,11 @@ champ d'application TexteApplicable:
   exception version_5
   définition texte sous condition date_appréciation >= |2026-11-04|
   conséquence égal à Securitesocialed6213_2026_11_04
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-12-17|
+  conséquence égal à Securitesocialed6213_2026_12_17
 ```
 
 ### Version du 2018-01-01 au 2020-05-25 | LEGIARTI000036469693
@@ -326,10 +339,42 @@ précédant celle au titre de laquelle ladite cotisation est due. Cette
 renonciation, adressée à l'organisme mentionné à l'article L. 213-1, prend
 effet au 1er janvier de l'année suivante.
 
-### Version à compter du 2026-11-04 | LEGIARTI000055052937
+### Version du 2026-11-04 au 2026-12-17 | LEGIARTI000055052937
 
 I. - Le taux de la cotisation prévue à l'article L. 621-2 est fixé à 0,50 %
 pour les travailleurs indépendants mentionnés à l'article L. 631-1 et à 0,30 %
+pour ceux mentionnés à l'article L. 640-1. Cette cotisation est assise sur
+l'assiette de cotisations définie aux articles L. 131-6 à L. 131-6-2 pour la
+part de cette assiette n'excédant pas cinq fois le plafond annuel prévu au
+premier alinéa de l'article L. 241-3 en vigueur au 1er janvier de l'année au
+titre de laquelle la cotisation est due pour les travailleurs indépendants
+mentionnés à l'article L. 631-1 et trois fois ce même plafond pour ceux
+mentionnés à l'article L. 640-1.
+
+La cotisation prévue au premier alinéa, y compris celle due au titre des
+première et deuxième années d'activité, ne peut être calculée sur une assiette
+inférieure à 40 % de la valeur annuelle du plafond de la sécurité sociale
+mentionné au premier alinéa de l'article L. 241-3.
+
+II. - Les personnes relevant de l'article L. 161-22 sont assujetties à la
+cotisation prévue au dernier alinéa de l'article L. 621-2.
+
+Les personnes mentionnées à l'article L. 640-1 bénéficiaires d'une pension
+d'invalidité servie par les régimes prévus à l'article L. 644-2 peuvent, sur
+demande, ne pas être assujetties à la cotisation prévue au deuxième alinéa de
+l'article L. 621-2. Aucun droit aux prestations prévues à l'article L. 622-1
+ne leur est dans ce cas ouvert. Cette demande doit être adressée à l'organisme
+mentionné à l'article L. 213-1 dans les trois mois suivant la date de prise
+d'effet de la pension. Elle est renouvelée tacitement chaque année, sauf
+renonciation demandée par le bénéficiaire avant le 31 octobre de l'année
+précédant celle au titre de laquelle ladite cotisation est due. Cette
+renonciation, adressée à l'organisme mentionné à l'article L. 213-1, prend
+effet au 1er janvier de l'année suivante.
+
+### Version à compter du 2026-12-17 | LEGIARTI000055271346
+
+I. - Le taux de la cotisation prévue à l'article L. 621-2 est fixé à 0,50 %
+pour les travailleurs indépendants mentionnés à l'article L. 631-1 et à 0,40 %
 pour ceux mentionnés à l'article L. 640-1. Cette cotisation est assise sur
 l'assiette de cotisations définie aux articles L. 131-6 à L. 131-6-2 pour la
 part de cette assiette n'excédant pas cinq fois le plafond annuel prévu au
@@ -363,11 +408,18 @@ champ d'application CotisationIndemnitésJournalières:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  # Décret n° 2026-1179, article 14 : cotisations dues au titre des périodes
+  # courant à compter du 1er janvier 2027.
+  définition règle_2027 égal à
+    texte sous forme Securitesocialed6213_2026_12_17
+    et date_appréciation >= |2027-01-01|
   # Décret n° 2024-688, article 6 : périodes courant à compter du 1er janvier
-  # 2025.
+  # 2025. La rédaction du 17 décembre 2026 laisse la règle de 2024 aux
+  # périodes antérieures au 1er janvier 2027.
   définition règle_2024 égal à
     (texte sous forme Securitesocialed6213_2024_07_07
-     ou texte sous forme Securitesocialed6213_2026_11_04)
+     ou texte sous forme Securitesocialed6213_2026_11_04
+     ou (texte sous forme Securitesocialed6213_2026_12_17 et non règle_2027))
     et date_appréciation >= |2025-01-01|
   définition règle_2021 égal à
     texte sous forme Securitesocialed6213_2021_06_14
@@ -376,15 +428,22 @@ champ d'application CotisationIndemnitésJournalières:
         et non règle_2024)
 
   définition prévue égal à
-    règle_2024 ou (règle_2021 et catégorie sous forme ProfessionLibérale)
+    règle_2027 ou règle_2024
+    ou (règle_2021 et catégorie sous forme ProfessionLibérale)
 
   définition taux égal à 0,0
-  # III des rédactions de 2021 et 2022 ; I des rédactions de 2024 et 2026 pour
-  # les professions libérales : 0,30 %.
+  # III des rédactions de 2021 et 2022 ; I des rédactions de 2024 et 2026,
+  # périodes antérieures à 2027, pour les professions libérales : 0,30 %.
   exception
   définition taux sous condition
-    prévue et catégorie sous forme ProfessionLibérale
+    prévue et non règle_2027 et catégorie sous forme ProfessionLibérale
   conséquence égal à 0,003
+  # I de la rédaction du 17 décembre 2026, pour les périodes courant à
+  # compter du 1er janvier 2027 : 0,40 % pour les professions libérales.
+  exception
+  définition taux sous condition
+    règle_2027 et catégorie sous forme ProfessionLibérale
+  conséquence égal à 0,004
   # I des rédactions de 2024 et 2026 pour les artisans et commerçants : 0,50 %.
   exception
   définition taux sous condition
@@ -478,6 +537,56 @@ champ d'application TestLibéral2026:
   }
   assertion r.assiette_retenue = 144 180 €
   assertion r.cotisation = 432,54 €
+
+#[test]
+déclaration champ d'application TestLibéral2027:
+  résultat veille contenu CotisationIndemnitésJournalières
+  résultat r contenu CotisationIndemnitésJournalières
+  résultat artisan contenu CotisationIndemnitésJournalières
+
+champ d'application TestLibéral2027:
+  # Rédaction du 17 décembre 2026, période de 2026 : 0,30 %.
+  définition veille égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2026-12-31|
+    -- catégorie: ProfessionLibérale
+    -- assiette: 200 000 €
+    -- plafond: 48 060 €
+  }
+  assertion veille.prévue
+  assertion veille.taux = 0,003
+  assertion veille.cotisation = 432,54 €
+  # Période de 2027 : 0,40 % dans la limite de trois plafonds.
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2027-06-30|
+    -- catégorie: ProfessionLibérale
+    -- assiette: 200 000 €
+    -- plafond: 48 060 €
+  }
+  assertion r.prévue
+  assertion r.taux = 0,004
+  assertion r.assiette_retenue = 144 180 €
+  assertion r.cotisation = 576,72 €
+  définition artisan égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2027-06-30|
+    -- catégorie: ArtisanCommerçant
+    -- assiette: 44 400 €
+    -- plafond: 48 060 €
+  }
+  assertion artisan.taux = 0,005
+  assertion artisan.cotisation = 222 €
+
+#[test]
+déclaration champ d'application TestVersion2026:
+  résultat veille contenu Texte
+  résultat le_jour contenu Texte
+
+champ d'application TestVersion2026:
+  définition veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-12-16| }).texte
+  assertion veille sous forme Securitesocialed6213_2026_11_04
+  définition le_jour égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-12-17| }).texte
+  assertion le_jour sous forme Securitesocialed6213_2026_12_17
 
 #[test]
 déclaration champ d'application TestArtisan2024:

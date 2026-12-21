@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE III : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA, EN POLYNÉSIE FRANÇAISE, EN NOUVELLE-CALÉDONIE ET DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES ; Titre V : DISPOSITIONS PARTICULIÈRES AUX TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES ; Chapitre Ier : Dispositions générales_
 
-### Version à compter du 2021-04-14 | LEGIARTI000043359740
+### Version à compter du 2026-12-17 | LEGIARTI000055268316
 
 Pour l'application du présent code dans les Terres australes et antarctiques
 françaises :
@@ -31,10 +31,7 @@ siège de la zone de défense et de sécurité est remplacée par la référence
 l'officier commandant la gendarmerie située au siège de la zone de défense et
 de sécurité ;
 
-9° La référence au directeur de l'établissement du service d'infrastructure de
-la défense et la référence à l'établissement du service d'infrastructure de la
-défense sont remplacées par la référence à la direction d'infrastructure de la
-défense ;
+9° (Abrogé) ;
 
 10° La référence à la préfecture est remplacée par la référence au siège de
 l'administrateur supérieur des Terres australes et antarctiques françaises.

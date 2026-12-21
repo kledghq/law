@@ -18,9 +18,7 @@ Art. L422-22-1
 
 A modifié les dispositions suivantes :
 
-- Code des impositions sur les biens et services
-
-Art. L422-25-1
+- Code des impositions sur les biens et services Art. L422-25-1
 
 A modifié les dispositions suivantes :
 

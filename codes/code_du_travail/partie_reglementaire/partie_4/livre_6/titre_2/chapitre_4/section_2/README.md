@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../README.md) › [Livre VI : Institutions et organismes de prévention](../../../README.md) › [TITRE II : SERVICES DE SANTÉ AU TRAVAIL](../../README.md) › [Chapitre IV : Actions du médecin du travail](../README.md)
 
-53 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+54 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -14,4 +14,4 @@
 - [Sous-section 6 : Déroulement des examens médicaux.](sous_section_6/README.md): 9 articles
 - [Sous-section 7 : Déclaration d'inaptitude.](sous_section_7/README.md): 3 articles
 - [Sous-section 8 : Contestation des avis médicaux d'aptitude ou d'inaptitude.](sous_section_8/README.md): 3 articles
-- [Sous-section 9 : Dossier médical en santé au travail](sous_section_9/README.md): 7 articles
+- [Sous-section 9 : Dossier médical en santé au travail](sous_section_9/README.md): 8 articles

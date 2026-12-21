@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Des procédures d'exécution](../../README.md) › [Titre Ier : De l'exécution des sentences pénales](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -20,6 +20,8 @@
 - [Article 709-1-1](article_709_1_1.md)
 - [Article 709-1-2](article_709_1_2.md)
 - [Article 709-1-3](article_709_1_3.md)
+- [Article 709-1-4](article_709_1_4.md)
+- [Article 709-1-5](article_709_1_5.md)
 - [Article 709-2](article_709_2.md)
 - [Article 710](article_710.md)
 - [Article 710-1](article_710_1.md)

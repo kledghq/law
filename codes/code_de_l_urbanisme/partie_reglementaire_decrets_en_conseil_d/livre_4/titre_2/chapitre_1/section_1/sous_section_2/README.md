@@ -6,9 +6,9 @@
 
 ## Articles
 
+- [Article R421-2](article_r421_2.md)
 - [Article R421-5](article_r421_5.md)
 - [Article R421-5-1](article_r421_5_1.md)
-- [Article R*421-2](article_r_421_2.md)
 - [Article R*421-3](article_r_421_3.md)
 - [Article R*421-4](article_r_421_4.md)
 - [Article R*421-6](article_r_421_6.md)

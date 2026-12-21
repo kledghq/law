@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE II : DISPOSITIONS APPLICABLES À SAINT-BARTHÉLEMY, À SAINT-MARTIN ET À SAINT-PIERRE-ET-MIQUELON ; Titre IV : DISPOSITIONS PARTICULIÈRES À SAINT-PIERRE-ET-MIQUELON ; Chapitre Ier : Dispositions générales_
 
-### Version à compter du 2021-04-14 | LEGIARTI000043359474
+### Version à compter du 2026-12-17 | LEGIARTI000055268345
 
 Pour l'application du présent code à Saint-Pierre-et-Miquelon :
 
@@ -23,9 +23,4 @@ la référence au directeur de l'équipement ;
 
 6° La référence au directeur départemental ou, le cas échéant, régional des
 finances publiques est remplacée par la référence au directeur chargé de la
-direction locale des finances publiques de Saint-Pierre-et-Miquelon ;
-
-7° La référence au directeur de l'établissement du service d'infrastructure de
-la défense et la référence à l'établissement du service d'infrastructure de la
-défense sont remplacées par la référence à la direction d'infrastructure de la
-défense.
+direction locale des finances publiques de Saint-Pierre-et-Miquelon.

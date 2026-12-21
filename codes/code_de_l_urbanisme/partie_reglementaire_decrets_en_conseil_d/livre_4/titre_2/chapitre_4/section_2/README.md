@@ -6,10 +6,10 @@
 
 ## Articles
 
+- [Article R424-5](article_r424_5.md)
 - [Article R424-5-1](article_r424_5_1.md)
 - [Article R424-5-2](article_r424_5_2.md)
 - [Article R424-6-1](article_r424_6_1.md)
-- [Article R*424-5](article_r_424_5.md)
 - [Article R*424-6](article_r_424_6.md)
 - [Article R*424-7](article_r_424_7.md)
 - [Article R*424-8](article_r_424_8.md)

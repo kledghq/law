@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre III : Exploitation agricole ; Titre III : Politique d'installation et le contrôle des structures et de la production ; Chapitre préliminaire : Politique d'installation en agriculture ; Section 1 : Dispositions générales_
 
-### Version à compter du 2026-09-09 | LEGIARTI000054806000
+### Version à compter du 2026-12-12 | LEGIARTI000055234789
 
 I. - Le comité régional de l'installation et de la transmission, instance
 consultative placée auprès du préfet de région, ou, en Corse, le comité
@@ -74,6 +74,10 @@ quatre représentants des chambres territoriales ou départementales
 d'agriculture pour les régions comportant six départements ou moins, ou six
 représentants pour les autres régions ;
 
+En Ile-de-France, quatre représentants de la chambre d'agriculture de région ;
+
+En Corse, deux représentants de la chambre d'agriculture de région ;
+
 7° Un représentant de la direction régionale ou interrégionale de l'Agence de
 services et de paiement du ressort ou, en Corse, de l'office du développement
 agricole et rural de Corse ;
@@ -115,8 +119,8 @@ entrepreneurs du vivant ;
 
 21° Un représentant de la Section régionale des fermiers et métayers ;
 
-22° Trois représentants des établissements affiliés au Crédit agricole, au
-Crédit mutuel, au Groupe Banques populaires et Caisses d'épargne, à raison
+22° Trois représentants des établissements affiliés au Crédit Agricole, au
+Crédit Mutuel, au Groupe Banques Populaires et Caisses d'Epargne, à raison
 d'un représentant pour chacun.
 
 III. - Le préfet de région nomme pour une durée de trois ans renouvelable les
@@ -132,4 +136,4 @@ aux présidents l'inscription de points à l'ordre du jour.
 
 V. - Sous réserve des dispositions de la présente section, l'organisation et
 le fonctionnement du comité sont régis par les articles R. 133-3 à R.* 133-15
-du code des relations entre le public et d'administration.
+du code des relations entre le public et l'administration.

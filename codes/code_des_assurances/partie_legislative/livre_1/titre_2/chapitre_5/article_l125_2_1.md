@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre V : L'assurance des risques de catastrophes naturelles._
 
-### Version à compter du 2025-01-01 | LEGIARTI000047108290
+### Version à compter du 2026-12-13 | LEGIARTI000055250331
 
 Pour les dommages directs non assurables ayant eu pour cause déterminante des
 mouvements de terrain différentiels consécutifs à la sécheresse et à la
@@ -11,3 +11,11 @@ l'article L. 125-1, un décret en Conseil d'Etat précise les obligations
 incombant aux experts désignés par les assureurs dans la conduite de
 l'expertise mentionnée à l'article L. 125-2, le contenu du rapport d'expertise
 ainsi que les modalités et délais d'élaboration de l'expertise.
+
+Pour les dommages couverts au titre de la garantie mentionnée au même article
+L. 125-2, un décret en Conseil d'Etat précise les obligations incombant, d'une
+part, aux experts désignés par les assureurs dans la conduite de l'expertise
+mentionnée audit article L. 125-2, le contenu du rapport d'expertise ainsi que
+les modalités et les délais d'élaboration de l'expertise et, d'autre part, aux
+experts désignés par les assurés dans la conduite de la contre-expertise
+mentionnée au même article L. 125-2.

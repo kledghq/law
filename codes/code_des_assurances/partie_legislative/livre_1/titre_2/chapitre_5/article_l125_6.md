@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre V : L'assurance des risques de catastrophes naturelles._
 
-### Version à compter du 2026-05-28 | LEGIARTI000054141795
+### Version à compter du 2026-12-13 | LEGIARTI000055250380
 
 Dans les terrains classés inconstructibles par un plan de prévention des
 risques naturels prévisibles approuvé dans les conditions fixées par les
@@ -35,16 +35,17 @@ montants maxima sont déterminés par arrêté, par catégorie de contrat.
 Lorsqu'un assuré s'est vu refuser par une entreprise d'assurance, en raison de
 l'importance du risque de catastrophes naturelles auquel il est soumis, la
 souscription d'un des contrats mentionnés à l'article L. 125-1 du présent
-code, il peut saisir le bureau central de tarification, qui impose à
-l'entreprise d'assurance concernée la souscription du contrat demandé
-comprenant la garantie contre les effets des catastrophes naturelles. Le refus
-de souscription par l'entreprise d'assurance mentionne la possibilité de
-saisir le bureau central de tarification et précise les modalités de saisine
-de celui-ci. Lorsque le risque présente une importance ou des caractéristiques
-particulières, le bureau central de tarification peut demander à l'assuré de
-lui présenter, dans les mêmes conditions, un ou plusieurs autres assureurs
-afin de répartir le risque entre eux. Le bureau central de tarification statue
-dans un délai de trois mois sur les demandes qui lui sont adressées.
+code, il peut saisir, notamment par voie électronique, le bureau central de
+tarification, qui impose à l'entreprise d'assurance concernée la souscription
+du contrat demandé comprenant la garantie contre les effets des catastrophes
+naturelles. Le refus de souscription par l'entreprise d'assurance mentionne la
+possibilité de saisir le bureau central de tarification et précise les
+modalités de saisine de celui-ci. Lorsque le risque présente une importance ou
+des caractéristiques particulières, le bureau central de tarification peut
+demander à l'assuré de lui présenter, dans les mêmes conditions, un ou
+plusieurs autres assureurs afin de répartir le risque entre eux. Le bureau
+central de tarification statue dans un délai de trois mois sur les demandes
+qui lui sont adressées.
 
 Toute entreprise d'assurance ayant maintenu son refus de garantir un assuré
 dans les conditions fixées par le bureau central de tarification est
@@ -63,3 +64,8 @@ leur paraissent injustifiées eu égard au comportement de l'assuré ou à
 l'absence de toute mesure de précaution de nature à réduire la vulnérabilité
 de ce bien ou de cette activité. Le bureau central de tarification fixe des
 abattements spéciaux dans les conditions prévues au cinquième alinéa.
+
+Un décret détermine les collèges du bureau central de tarification pour
+lesquels un second contrat comprenant les mesures de prévention obligatoires
+mentionnées au 4° du II de l'article L. 562-1 du code de l'environnement est
+obligatoirement proposé au souscripteur.

@@ -2,11 +2,11 @@
 
 [Code de procédure pénale](../../../README.md) › [Partie législative](../../README.md) › [Livre Ier : De l'exercice de l'action publique et de l'instruction](../README.md)
 
-96 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+97 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre Ier : De la police judiciaire](chapitre_1/README.md): 44 articles
+- [Chapitre Ier : De la police judiciaire](chapitre_1/README.md): 45 articles
 - [Chapitre Ier bis : Des attributions du garde des sceaux, ministre de la justice](chapitre_1_bis/README.md): 1 article
 - [Chapitre II : Du ministère public](chapitre_2/README.md): 41 articles
 - [Chapitre III : Du juge d'instruction](chapitre_3/README.md): 5 articles

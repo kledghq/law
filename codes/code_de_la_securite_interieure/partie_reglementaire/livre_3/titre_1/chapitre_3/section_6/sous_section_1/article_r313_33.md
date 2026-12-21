@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre III : Commerce de détail ; Section 6 : Fabrication et commerce des armes, munitions et leurs éléments des catégories A1 et B ; Sous-section 1 : Autorisation de fabrication et de commerce_
 
-### Version à compter du 2024-01-01 | LEGIARTI000047786904
+### Version à compter du 2026-12-17 | LEGIARTI000055267750
 
 A la demande d'autorisation sont joints les renseignements suivants :
 
@@ -25,10 +25,12 @@ en cas de constitution avec capital, renseignements concernant la nationalité
 des titulaires des parts de capital et la part du capital détenue par les
 titulaires français ;
 
-5° Un extrait d'acte de naissance avec mentions marginales datant de moins de
-trois mois pour le demandeur et pour chacune des personnes exerçant, dans la
-société ou le groupement d'intérêt économique demandeur, une fonction de
-direction ou de gérance ;
+5° Un extrait d'acte de naissance avec mentions marginales ou un certificat de
+non-inscription au répertoire civil et au répertoire civil annexe délivré par
+le service central d'état civil pour les personnes n'ayant pas d'acte de
+naissance français, datant de moins de trois mois pour le demandeur et pour
+chacune des personnes exerçant, dans la société ou le groupement d'intérêt
+économique demandeur, une fonction de direction ou de gérance ;
 
 6° Le cas échéant, nature des fabrications exécutées pour les services de
 l'Etat et indication sommaire de leur importance ;
@@ -43,10 +45,9 @@ délivré par un autre Etat membre de l'Union européenne ou par un autre Etat
 partie à l'accord sur l'Espace économique européen, sanctionnant une
 compétence professionnelle dans les métiers de l'armurerie ou de l'armement ;
 
-b) Soit d'un certificat de qualification professionnelle élaboré par la
-branche professionnelle de l'armurerie, agréé par arrêté du ministre de
-l'intérieur et correspondant aux activités auxquelles le demandeur entend se
-livrer ;
+b) Soit d'une certification professionnelle élaborée par la branche
+professionnelle de l'armurerie, agréée par arrêté du ministre de l'intérieur
+et correspondant aux activités auxquelles le demandeur entend se livrer ;
 
 c) Soit, pour le dirigeant de l'entreprise, d'un diplôme de niveau IV délivré
 par la France, par un autre Etat membre de l'Union européenne ou par un autre
@@ -56,7 +57,7 @@ métiers de l'armurerie.
 
 Dans ce cas, chacun des établissements de l'entreprise doit comporter dans son
 personnel au moins un salarié titulaire de l'un des diplômes, titres ou
-certificats de qualification mentionnés aux alinéas précédents ;
+certification professionnelle mentionnée aux alinéas précédents ;
 
 d) Soit, pour le commerce autre que de détail, de l'un des documents visés au
 a, b ou c ou de tout document justifiant d'une expérience professionnelle d'au

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE Ier : DISPOSITIONS GÉNÉRALES ; TITRE II : L'AUTORITÉ JUDICIAIRE ET LES PERSONNES CONCOURANT À L'EXÉCUTION ET AU RECOUVREMENT DES CRÉANCES ; Chapitre VI : Procédure de recouvrement des créances commerciales incontestées_
 
-### Version à compter du 2026-12-31 | LEGIARTI000055004567
+### Version à compter du 2026-12-19 | LEGIARTI000055004567
 
 Dès réception de l'opposition, le greffier convoque les parties à l'audience
 par lettre recommandée avec demande d'avis de réception ou par voie

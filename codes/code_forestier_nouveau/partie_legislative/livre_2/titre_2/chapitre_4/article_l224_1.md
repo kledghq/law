@@ -2,14 +2,20 @@
 
 _Partie législative ; LIVRE II : BOIS ET FORÊTS RELEVANT DU RÉGIME FORESTIER ; TITRE II : OFFICE NATIONAL DES FORÊTS ; Chapitre IV : Frais de garderie et d'administration_
 
-### Version à compter du 2012-07-01 | LEGIARTI000025246754
+### Version à compter du 2026-12-19 | LEGIARTI000055286387
 
-Moyennant les perceptions ordonnées par la loi pour indemniser l'Office
-national des forêts des frais de garderie et d'administration des bois et
-forêts relevant du régime forestier, toutes les opérations de conservation et
-de régie dans les bois et forêts des collectivités et autres personnes morales
-définies au 2° du I de l'article L. 211-1 sont faites, sans aucun frais, par
-l'établissement public.
+Les collectivités territoriales et autres personnes morales mentionnées au 2°
+du I de l'article L. 211-1 versent à l'Office national des forêts :
+
+1° Une contribution aux frais de garderie et d'administration, dont le taux et
+l'assiette sont définis à l'article L. 224-3 ;
+
+2° Une contribution additionnelle, dont le tarif et l'assiette sont définis à
+l'article L. 224-4.
+
+Aucune autre rétribution ne peut être réclamée par l'Office national des
+forêts à ces collectivités territoriales et à ces personnes morales, au titre
+de sa mission de mise en œuvre du régime forestier.
 
 Les poursuites dans l'intérêt de ces collectivités et autres personnes morales
 pour délits ou contraventions commis dans leurs bois et forêts, ainsi que la

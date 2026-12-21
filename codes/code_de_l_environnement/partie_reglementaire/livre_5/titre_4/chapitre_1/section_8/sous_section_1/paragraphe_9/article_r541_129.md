@@ -15,6 +15,7 @@ l'autorité administrative de ces observations.
 Lorsque le censeur d'Etat communique des observations sur le projet de plan
 d'actions correctives, l'éco-organisme élabore, dans un délai d'un mois à
 compter de leur réception, le plan en tenant compte de ces observations et le
-met en œuvre en conséquence. Il met à disposition du public sur son site
-internet une synthèse des conclusions de ces documents, en retirant les
-informations relevant d'un secret protégé par la loi.
+met en œuvre en conséquence. Il communique le rapport d'autocontrôle et le
+plan d'actions correctives à l'autorité administrative. Il met à disposition
+du public sur son site internet une synthèse des conclusions de ces documents,
+en retirant les informations relevant d'un secret protégé par la loi.

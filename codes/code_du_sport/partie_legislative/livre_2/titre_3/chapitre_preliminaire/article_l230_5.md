@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre préliminaire_
 
-### Version à compter du 2021-05-31 | LEGIARTI000043411338
+### Version du 2021-05-31 au 2027-01-01 | LEGIARTI000043411338
 
 Pour l'application de la section 4 du chapitre II du présent titre, la
 tentative de commission d'une violation des règles relatives à la lutte contre

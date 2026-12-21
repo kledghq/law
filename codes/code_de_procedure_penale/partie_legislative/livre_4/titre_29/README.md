@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../README.md) › [Partie législative](../../README.md) › [Livre IV : De quelques procédures particulières](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -16,3 +16,4 @@
 
 - [Article 706-141](article_706_141.md)
 - [Article 706-141-1](article_706_141_1.md)
+- [Article 706-141-2](article_706_141_2.md)

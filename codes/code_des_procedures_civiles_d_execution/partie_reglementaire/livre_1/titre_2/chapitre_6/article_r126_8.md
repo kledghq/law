@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; LIVRE Ier : DISPOSITIONS GÉNÉRALES ; TITRE II : L'AUTORITÉ JUDICIAIRE ET LES PERSONNES CONCOURANT À L'EXÉCUTION ET AU RECOUVREMENT DES CRÉANCES ; Chapitre VI : Procédure de recouvrement des créances commerciales incontestées_
 
-### Version à compter du 2026-12-31 | LEGIARTI000055004569
+### Version à compter du 2026-12-19 | LEGIARTI000055004569
 
 Le débiteur peut former opposition auprès du greffe ayant rendu le titre
 exécutoire par voie électronique dans les conditions prévues par les articles
