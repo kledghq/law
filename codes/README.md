@@ -5,7 +5,7 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
 - [Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013](textes_non_codifies/arretes/arrete_2012_12_12_805244/README.md): 2 articles, 1 in Catala
-- [Arrêté du 13 décembre 2022 constatant pour l'année 2023 les montants révisés des tarifs de certaines impositions sur les biens et services indexés sur un indice, une quantité ou toute autre variable](textes_non_codifies/arretes/arrete_2022_12_13_820130/README.md): 48 articles, 3 in Catala
+- [Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services](textes_non_codifies/arretes/arrete_2022_12_13_820130/README.md): 48 articles, 3 in Catala
 - [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2025 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2025_12_15_165408/README.md): 3 articles, 1 in Catala
 - [Arrêté du 15 juin 2020 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2020_06_15_007291/README.md): 3 articles, 1 in Catala
@@ -204,6 +204,7 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
 - [Décret n° 2026-677 du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/decrets/decret_2026_677/README.md): 19 articles
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 926 articles, 24 in Catala
+- [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1).](textes_non_codifies/lois/loi_2004_575/README.md): 86 articles, 1 in Catala
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
 - [LOI n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008](textes_non_codifies/lois/loi_2008_1443/README.md): 154 articles, 1 in Catala
@@ -219,6 +220,5 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
 - [Loi n° 51-711 du 7 juin 1951 sur l'obligation, la coordination et le secret en matière de statistiques.](textes_non_codifies/lois/loi_51_711/README.md): 13 articles
 - [Loi n° 72-657 du 13 juillet 1972 instituant des mesures en faveur de certaines catégories de commerçants et artisans âgés](textes_non_codifies/lois/loi_72_657/README.md): 6 articles, 2 in Catala
-- [Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles, 1 in Catala
 - [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles, 1 in Catala
