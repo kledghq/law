@@ -2,8 +2,9 @@ name: publish
 
 # Publishes @kledg/law to npm when a tag `vX.Y.Z` is pushed: the typed API
 # and the TypeScript generated from the articles in Catala (src/), built to
-# dist/. The generated code must be up to date (test/manifest.test.ts) and
-# the tag must match package.json.
+# dist/. The CI (ci.yml) must pass first, which checks among others that the
+# generated code is up to date (test/manifest.test.ts), and the tag must match
+# package.json.
 #
 # Publishing uses npm trusted publishing (OIDC): no npm token is stored. The
 # package's settings on npmjs.com must list this repository and this workflow
@@ -24,9 +25,18 @@ permissions:
   contents: read
   id-token: write
 
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   publish:
+    needs: ci
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
 
@@ -47,9 +57,6 @@ jobs:
         run: |
           v="$(node -p 'require("./package.json").version')"
           [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "Tag ${GITHUB_REF_NAME} but package.json says $v"; exit 1; }
-
-      - run: pnpm typecheck
-      - run: pnpm test
 
       - name: Build and check the package
         run: |

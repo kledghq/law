@@ -1,0 +1,108 @@
+name: ci
+
+# Checks every pull request and every push to main; publish.yml runs it too
+# before publishing. Three jobs, and `ci`, which is green only when they all
+# are (the one to require in the branch protection of main):
+#
+# - typescript: the npm package. The tests include test/manifest.test.ts, which
+#   checks that src/generated and manifest.json match the Catala sources.
+# - law: the checks of the law tree that need neither Docker nor the source
+#   databases (LEGI, KALI, the PDF lines of the ANC and of the forms).
+# - workflows: actionlint on .github/workflows.
+#
+# Stay local, because they need more than the repository: the Catala build
+# (scripts/generate.sh, in Docker), the full law.py check (LEGI: law-watch.yml
+# runs it twice a week), normes.py, formulaires.py and accords.py check (the
+# source PDFs and KALI) and kledg.py check (a checkout of Kledg).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      - name: Build and pack the package
+        run: |
+          pnpm build
+          npm pack --dry-run
+          node --input-type=module -e '
+            const L = await import(process.cwd() + "/dist/index.js");
+            const r = L.maxPaymentDueDate({ asOf: "2026-01-10" });
+            if (!r.applicable) process.exit(1);
+            console.log("package loads:", r.version, r.maxDueDate);
+          '
+
+  law:
+    name: Law tree
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The scripts compile
+        run: python3 -m compileall -q scripts
+
+      - name: Every article in Catala has its module and its text
+        run: python3 -I scripts/law.py check --structure-only
+
+      - name: Support by profile is up to date
+        run: python3 -I scripts/support.py check
+
+      - name: OpenFisca parameters match the pinned openfisca-france
+        run: |
+          scripts/openfisca-checkout.sh
+          python3 -I scripts/openfisca.py check
+
+  workflows:
+    name: Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color
+
+  ci:
+    name: ci
+    if: always()
+    needs: [typescript, law, workflows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
