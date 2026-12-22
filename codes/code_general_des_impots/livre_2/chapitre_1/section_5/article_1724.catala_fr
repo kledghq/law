@@ -15,8 +15,8 @@ Lectures retenues : l'arrondi porte sur le décompte de chaque impôt ou taxe
 (second alinéa), c'est-à-dire sur le total dû au titre de cet impôt, et non
 sur chacune des lignes qui le composent ; une somme à recevoir est positive
 ou nulle (pour un montant négatif, l'arrondi de Catala compte la fraction de
-0,50 pour 1 en valeur absolue). Avant le 31 mars 2002, Kledg ne tient pas de
-règle : TexteApplicable donne AucunTexte et ArrondiEuro n'a pas de valeur.
+0,50 pour 1 en valeur absolue). Avant le 31 mars 2002, aucune règle n'est
+tenue : TexteApplicable donne AucunTexte et ArrondiEuro n'a pas de valeur.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -39,11 +39,11 @@ déclaration champ d'application ArrondiEuro:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2002-03-31|
   conséquence égal à Cgi1724_2002_03_31
 

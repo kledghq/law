@@ -47,11 +47,11 @@ déclaration champ d'application Centralisation:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2007-03-27|
   conséquence égal à Ccomr123176_2007_03_27
 ```

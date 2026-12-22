@@ -13,7 +13,7 @@ décembre 2026 dans la base LEGI de la DILA :
   factures périodiques change.
 
 La date d'appréciation est la date d'émission de la facture. Avant le 26
-avril 2019, Kledg ne tient pas de règle.
+avril 2019, aucune règle n'est tenue.
 
 Le champ DélaiMaximalPaiement donne l'échéance la plus tardive permise par
 la règle générale.
@@ -36,8 +36,8 @@ de mois » expressément stipulés se lisent selon la lecture la plus tardive
 admise (échéance_règle_générale). Laissé à l'appréciation : l'« abus
 manifeste à l'égard du créancier », qui écarte les quarante-cinq jours fin
 de mois. Un délai plus long reste licite dans les cas que la loi prévoit
-(article L441-11 pour certains secteurs, L441-12 pour l'export) : Kledg
-avertit, il ne refuse pas.
+(article L441-11 pour certains secteurs, L441-12 pour l'export) : un
+dépassement appelle un avertissement, pas un refus.
 
 Le champ TauxPénalitésRetard donne le taux des pénalités de retard du II
 pour un jour de retard : le taux fixé par les conditions de règlement, qui ne
@@ -145,11 +145,11 @@ déclaration champ d'application MajorationDuTauxSupplétif:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette ccom_2019
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2019-04-26|
   conséquence égal à Ccom2019
 

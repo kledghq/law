@@ -41,13 +41,13 @@ déclaration champ d'application AvantageOutilsNtic:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   # Article 10 : « applicable aux cotisations et contributions dues au titre
   # des périodes d'activité courant à compter du 1er février 2025 ».
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2025-02-01|
   conséquence égal à Arrete202502252540245_2025_02_28
 ```

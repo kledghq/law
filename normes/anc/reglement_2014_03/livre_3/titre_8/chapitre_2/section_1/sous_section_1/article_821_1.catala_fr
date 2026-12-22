@@ -288,12 +288,12 @@ déclaration rubrique_du_poste contenu Rubrique
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   # Règlement ANC n° 2022-06, article 27 : exercices ouverts à compter du
   # 1er janvier 2025.
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Consolidation2026
 

@@ -5,8 +5,8 @@
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu_
 
 **What this article computes.** Le champ ImpôtBarème calcule l'impôt sur le
-revenu d'un foyer par le barème progressif, pour ce que le simulateur de
-rémunération de Kledg en utilise :
+revenu d'un foyer par le barème progressif, pour ce qu'un simulateur de
+rémunération en utilise :
 - I, 1 : le barème par part de quotient familial (limites des tranches et
   taux de chaque rédaction ; 14 % puis 11 % pour la première tranche imposée,
   30 %, 41 % et 45 % ensuite) ;
@@ -86,11 +86,11 @@ déclaration champ d'application ImpôtBarème:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2018-12-31|
   conséquence égal à Cgi197_2018_12_31
 

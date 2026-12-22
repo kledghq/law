@@ -100,11 +100,11 @@ déclaration champ d'application CsgDéductibleParRevenu:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2018-12-27|
   conséquence égal à Cgi154quinquies_2018_12_27
 

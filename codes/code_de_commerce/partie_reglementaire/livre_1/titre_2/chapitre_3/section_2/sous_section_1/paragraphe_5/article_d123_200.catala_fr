@@ -42,8 +42,8 @@ transitoire, peut se lire comme applicable aux comptes établis après le
 seuils des moyennes entreprises : le résultat `moyenne` est alors absent.
 
 Le texte définit aussi le total du bilan, le chiffre d'affaires net et le
-nombre moyen de salariés : Kledg les lit dans ses comptes (et demande
-l'effectif), ce champ d'application ne donne que les seuils.
+nombre moyen de salariés : ils viennent des comptes de la société (et
+de son effectif déclaré), ce champ d'application ne donne que les seuils.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -76,11 +76,11 @@ déclaration champ d'application Seuils:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette ccom_2014
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2014-02-20|
   conséquence égal à Ccom2014
 

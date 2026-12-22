@@ -275,7 +275,7 @@ const $P203 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 64, 5, 65, 58,
 const $P204 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 66, 3, 66, 54, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P205 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 67, 3, 67, 66, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P206 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 68, 3, 68, 80, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P207 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 72, 12, 72, 17, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P207 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 72, 12, 72, 20, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P208 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 73, 12, 73, 29, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P209 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 78, 5, 85, 30, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P210 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 87, 5, 88, 58, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
@@ -285,7 +285,7 @@ const $P213 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 110, 12, 110, 
 const $P214 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 113, 23, 114, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P215 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 118, 12, 118, 13, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P216 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 121, 23, 122, 43, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
-const $P217 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 123, 3, 123, 20, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
+const $P217 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 123, 3, 123, 23, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P218 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 124, 3, 124, 46, ["Impôt sur les sociétés : code général des impôts, article 219", "Comparaisons avec OpenFisca"])
 const $P219 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 137, 12, 137, 15, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
 const $P220 = R.pos("openfisca/openfisca_comparaisons.catala_fr", 138, 12, 138, 19, ["Barèmes de cotisations : un exemple", "Comparaisons avec OpenFisca"])
@@ -570,7 +570,7 @@ export interface ComparaisonImpotSocietes {
 }
 
 export interface PlafondChiffreAffaires {
-  readonly kledg: boolean;
+  readonly conforme: boolean;
   readonly plafondOpenfisca: R.Money;
 }
 
@@ -886,10 +886,10 @@ export function comparaisonImpotSocietes(comparaisonImpotSocietesIn: Comparaison
 
 export function plafondChiffreAffaires(plafondChiffreAffairesIn: PlafondChiffreAffairesIn): PlafondChiffreAffaires {
   let dateAppreciation!: R.CDate;
-  let kledg!: boolean;
+  let conforme!: boolean;
   let result!: cgi219.ImpotSurLesSocietes;
   let result1!: cgi219.ImpotSurLesSocietes;
-  let kledg__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let conforme__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let arg!: any;
   let plafondOpenfisca!: R.Money;
   let result__1!: openfiscaTaxationSocietes.ImpotSocietePlafondCaTauxReduit;
@@ -898,13 +898,13 @@ export function plafondChiffreAffaires(plafondChiffreAffairesIn: PlafondChiffreA
   dateAppreciation = plafondChiffreAffairesIn.dateAppreciationIn;
   result = cgi219.impotSurLesSocietes({ dateAppreciationIn: dateAppreciation, beneficeImposableIn: BigInt(10000000), chiffreAffairesIn: BigInt(900000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
   result1 = { tauxNormal: result.tauxNormal, tauxReduit: result.tauxReduit, plafondBeneficeDouzeMois: result.plafondBeneficeDouzeMois, plafondChiffreAffaires: result.plafondChiffreAffaires, beneficeArrondi: result.beneficeArrondi, chiffreAffairesDouzeMois: result.chiffreAffairesDouzeMois, tauxReduitApplicable: result.tauxReduitApplicable, plafondTauxReduit: result.plafondTauxReduit, baseTauxReduit: result.baseTauxReduit, baseTauxNormal: result.baseTauxNormal, impotTauxReduit: result.impotTauxReduit, impotTauxNormal: result.impotTauxNormal, impot: result.impot };
-  kledg__1 = R.present([result1.tauxReduitApplicable, loc[209]] as const);
-  if (kledg__1.tag === "Absent") {
+  conforme__1 = R.present([result1.tauxReduitApplicable, loc[209]] as const);
+  if (conforme__1.tag === "Absent") {
     R.error("NoValue", loc[207]);
   }
-  else if (kledg__1.tag === "Present") {
-    arg = kledg__1.value;
-    kledg = arg[0];
+  else if (conforme__1.tag === "Present") {
+    arg = conforme__1.value;
+    conforme = arg[0];
   }
   result__1 = openfiscaTaxationSocietes.impotSocietePlafondCaTauxReduit({ dateAppreciationIn: dateAppreciation });
   result1__1 = { valeur: result__1.valeur };
@@ -916,7 +916,7 @@ export function plafondChiffreAffaires(plafondChiffreAffairesIn: PlafondChiffreA
     arg = plafondOpenfisca__1.value;
     plafondOpenfisca = arg[0];
   }
-  return { kledg: kledg, plafondOpenfisca: plafondOpenfisca };
+  return { conforme: conforme, plafondOpenfisca: plafondOpenfisca };
 }
 
 export function testImpotSocietes2023(testImpotSocietes2023In: TestImpotSocietes2023In): TestImpotSocietes2023 {
@@ -964,7 +964,7 @@ export function testPlafondChiffreAffaires2026(testPlafondChiffreAffaires2026In:
   let p__1!: R.Option<readonly [PlafondChiffreAffaires, R.SourcePosition]>;
   let arg!: readonly [PlafondChiffreAffaires, R.SourcePosition];
   result = plafondChiffreAffaires({ dateAppreciationIn: R.date(2026, 12, 31) });
-  result1 = { kledg: result.kledg, plafondOpenfisca: result.plafondOpenfisca };
+  result1 = { conforme: result.conforme, plafondOpenfisca: result.plafondOpenfisca };
   p__1 = R.present([result1, loc[216]] as const);
   if (p__1.tag === "Absent") {
     R.error("NoValue", loc[215]);
@@ -973,7 +973,7 @@ export function testPlafondChiffreAffaires2026(testPlafondChiffreAffaires2026In:
     arg = p__1.value;
     p = arg[0];
   }
-  if ((!p.kledg)) {
+  if ((!p.conforme)) {
     p;
     R.error("AssertionFailed", loc[217]);
   }
@@ -3067,9 +3067,9 @@ export const __tests: Record<string, () => unknown> = {
     let testPlafondChiffreAffaires20261!: TestPlafondChiffreAffaires2026;
     let testPlafondChiffreAffaires2026Test!: TestPlafondChiffreAffaires2026;
     testPlafondChiffreAffaires20261 = testPlafondChiffreAffaires2026({  });
-    if ((!(testPlafondChiffreAffaires20261.p.kledg === true))) {
+    if ((!(testPlafondChiffreAffaires20261.p.conforme === true))) {
       testPlafondChiffreAffaires20261;
-      R.error("AssertionFailed", loc[207], "Automatic test for kledg: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[207], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafondChiffreAffaires20261.p.plafondOpenfisca === BigInt(763000000)))) {
       testPlafondChiffreAffaires20261;

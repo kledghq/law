@@ -22,8 +22,8 @@ loué, ou appartenant à un salarié dont l'entreprise prend en charge les
 frais), le tarif annuel (L. 421-120 à L. 421-122 et L. 421-135, modules
 Cibs_l421_120, Cibs_l421_121, Cibs_l421_122 et Cibs_l421_135), la moyenne
 pondérée de l'article L. 421-108 quand plusieurs tarifs se succèdent dans
-l'année et la minoration de 15 000 € de l'article L. 421-111. Kledg ne calcule pas ces taxes : il réintègre seulement la
-charge du compte 63514.
+l'année et la minoration de 15 000 € de l'article L. 421-111. Ces taxes ne sont pas calculées ici : seule la charge du compte 63514
+est réintégrée.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -52,11 +52,11 @@ déclaration champ d'application MontantTaxe:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2022-01-01|
   conséquence égal à Cibsl421107_2022_01_01
 ```

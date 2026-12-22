@@ -68,11 +68,11 @@ déclaration champ d'application DéclarationAnnuelle:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1979
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |1979-07-01|
   conséquence égal à Cgian2242sexies_1979_07_01
 

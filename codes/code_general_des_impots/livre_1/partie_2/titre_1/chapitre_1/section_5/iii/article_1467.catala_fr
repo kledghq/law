@@ -23,7 +23,7 @@ Reste à l'appréciation : les valeurs locatives elles-mêmes, que seul l'avis
 d'imposition donne (règles de la taxe foncière), les biens exclus (1° et 2°),
 la période de référence et les réductions de base d'autres articles (moitié
 de la base l'année suivant la création, article 1478 ; base minimum, article
-1647 D). Kledg ne calcule pas cette base.
+1647 D). Cette base n'est pas calculée ici.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -53,11 +53,11 @@ déclaration champ d'application BaseImposition:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2011-01-01|
   conséquence égal à Cgi1467_2011_01_01
 

@@ -30,8 +30,8 @@ au moins ») ; la réserve « atteint » le dixième quand dix fois la réserve
 vaut au moins le capital. Le texte dit seulement que le prélèvement cesse
 d'être obligatoire quand la réserve atteint le dixième : le champ donne à la
 fois le vingtième entier et le complément qui suffit à atteindre le dixième,
-et retient le plus petit des deux comme dotation minimale, lecture que Kledg
-applique. Laissé à l'appréciation : toute dotation plus forte décidée par les associés
+et retient le plus petit des deux comme dotation minimale, lecture retenue
+ici. Laissé à l'appréciation : toute dotation plus forte décidée par les associés
 ou les statuts.
 
 ```catala-metadata
@@ -44,7 +44,7 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-# Formes de société que Kledg tient.
+# Formes de société que ce module distingue.
 déclaration énumération FormeSociale:
   -- SociétéÀResponsabilitéLimitée
   -- EntrepriseUnipersonnelleÀResponsabilitéLimitée
@@ -99,11 +99,11 @@ déclaration champ d'application RéserveLégale:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2000-09-21|
   conséquence égal à Ccoml23210_2000_09_21
 

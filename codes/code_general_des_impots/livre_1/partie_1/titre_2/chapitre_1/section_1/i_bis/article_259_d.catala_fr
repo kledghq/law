@@ -82,11 +82,11 @@ déclaration champ d'application LieuServiceNumérique:
 # Les rédactions LEGIARTI000041471091 (2021-01-01, jamais entrée en vigueur)
 # n'ont pas d'étiquette.
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2010-01-01|
   conséquence égal à Cgi259d_2010_01_01
 

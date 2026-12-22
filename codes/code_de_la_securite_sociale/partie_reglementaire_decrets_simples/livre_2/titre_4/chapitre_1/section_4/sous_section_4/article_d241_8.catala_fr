@@ -43,11 +43,11 @@ déclaration champ d'application RéductionMensuelle:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2012-09-24|
   conséquence égal à Securitesocialed2418_2012_09_24
 
