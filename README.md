@@ -92,7 +92,7 @@ and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
 not quote its text; `formulaires.py implement` turns a part into Catala
 (module `Ca3_2026_cadre_b`).
 
-`formulaires.py coverage` writes [FORMULAIRES.md](FORMULAIRES.md): for every
+`formulaires.py coverage` writes [FORMULAIRES.md](reports/FORMULAIRES.md): for every
 form, millésime and part, the boxes printed on the form (their codes) and
 whether the Catala computes or describes them, with totals per form; the
 rule is in [formulaires/README.md](formulaires/README.md#coverage), and
@@ -160,6 +160,39 @@ ceiling, which `openfisca_comparaisons.catala_fr` covers instead.
 
 ## Layout
 
+The law, laid out like its source, with the rules in Catala next to the text:
+
+```
+codes/          the 76 French codes and texts outside the codes, every article in force (law.py sync)
+normes/         accounting standards of the ANC (normes.py)
+formulaires/    tax and social forms, by millésime (formulaires.py)
+accords/        agreements of the social partners and other social texts (accords.py)
+bofip/          doctrine of the tax administration in force (bofip.py), text only
+eu/             EU texts, the VAT directive (eu.py), text only
+openfisca/      OpenFisca parameters as Catala, for comparison tests only (openfisca.py)
+sources/        where each source comes from, and the JO facsimiles
+```
+
+The package, the tooling and what Kledg covers:
+
+```
+src/            the npm package: api/ (typed functions) and generated/ (from the Catala, do not edit)
+test/           interpreter results, API tests, manifest check
+scripts/        sync, check and generate: one script per source, generate.sh, run.sh
+support/        company profiles, dimensions and obligations (input of support.py)
+reports/        what Kledg covers: inventory, matrix, support by profile (reports/README.md)
+vendor/         openfisca-france, as a git submodule
+.github/        CI, law watch, npm publish
+manifest.json   compiler commit, hash of every source and output
+clerk.toml      Catala build: includes modules/ and openfisca/
+```
+
+Derived, not in git: `modules/` (one link per article in Catala, `law.py
+links`), `_build/` (Catala), `dist/` (npm build), `docs/site/` (`pnpm
+reference`).
+
+An article in Catala, in the tree of its code:
+
 ```
 codes/
   README.md                              the 76 codes (generated)
@@ -184,21 +217,6 @@ codes/
   code_de_commerce/
     partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/
       article_l441_10.catala_fr          payment terms
-src/
-  index.ts                               the API: typed functions, cents and yyyy-mm-dd
-  api/                                   one file per area (tva, impot-societes, commerce, comptabilite, formulaires)
-  generated/                             one file per article module, and the Catala stdlib
-test/                                    interpreter results, API tests, manifest check
-scripts/
-  law.py                                 sync, implement, where, check
-  normes.py                              sync, implement, check (ANC regulations)
-  formulaires.py                         sync, implement, check (tax forms)
-  accords.py                             sync, implement, check (agreements of the social partners)
-  run.sh                                 run an article's tests with the interpreter
-  generate.sh                            articles in Catala -> src/generated, manifest.json
-modules/                                 derived, not in git: one link per article in Catala (law.py links)
-clerk.toml                               includes modules/
-manifest.json                            compiler commit, hash of every source and output
 ```
 
 ## Conventions
@@ -301,13 +319,13 @@ the new version, add tests on both sides of the date.
 
 ## Gaps found in Kledg
 
-[GAPS.md](GAPS.md) lists the differences between Kledg's code and the texts
+[GAPS.md](reports/GAPS.md) lists the differences between Kledg's code and the texts
 found while writing them in Catala: what, where in Kledg, the source and the
 severity.
 
 ## Kledg compatibility matrix
 
-[MATRIX.md](MATRIX.md) lists every article Kledg's code cites (codes and ANC
+[MATRIX.md](reports/MATRIX.md) lists every article Kledg's code cites (codes and ANC
 regulations, the PCG included), where Kledg cites it, and whether it is in
 Catala here, a candidate (it computes a threshold, a rate, a date, an amount
 or a yes or no from facts), partly computable, or not suited (a definition, a
@@ -315,30 +333,30 @@ procedure, a form). It also gives the coverage of each text, and lists
 Kledg's citations that point to a former PCG number, to a version no longer
 in force, or to no article. `python3 -I scripts/kledg.py matrix` writes it
 from a Kledg checkout (`KLEDG_REPO`, default `../kledg`) and the
-classification in `kledg-matrix.json`, the one file to edit by hand.
+classification in `reports/kledg-matrix.json`, the one file to edit by hand.
 
 ## Inventory of Kledg's rules
 
-[INVENTORY.md](INVENTORY.md) lists every rule Kledg applies from a text, an
+[INVENTORY.md](reports/INVENTORY.md) lists every rule Kledg applies from a text, an
 ANC/PCG norm or a DGFiP form, cited or not (a hard-coded threshold, rate,
 account, date, deadline or form box counts), where it is decided in Kledg
 (`lib/`, `app/`, `components/`, the MCP tools), its source, and whether
-Kledg calls `@kledg/law` for it. `inventory.json` is the file to edit;
+Kledg calls `@kledg/law` for it. `reports/inventory.json` is the file to edit;
 `python3 -I scripts/kledg.py inventory` writes INVENTORY.md from it, and
 `kledg.py inventory-check` fails when a row marked `calls` no longer
 imports the function it names from `@kledg/law`.
 
 ## Support by company profile
 
-[SUPPORT.md](SUPPORT.md) answers "does Kledg cover this company?". A
+[SUPPORT.md](reports/SUPPORT.md) answers "does Kledg cover this company?". A
 profile (`support/profiles.json`) fixes some facts about a company, such
 as its legal form and the tax on its profit, among the dimensions of
-`support/dimensions.json`. A row of `inventory.json` may say which
+`support/dimensions.json`. A row of `reports/inventory.json` may say which
 profiles it concerns with `applies`, e.g. `{"form": ["@sarl-plural"]}`
 for a majority rule of the SARL; a row without it concerns every profile.
 For each profile and domain, SUPPORT.md counts the rules that apply and
 how many are settled. `python3 -I scripts/support.py build` writes
-SUPPORT.md and `support.json` (the same matrix, for Kledg to read);
+SUPPORT.md and `reports/support.json` (the same matrix, for Kledg to read);
 `support.py check` fails when a tag is unknown or either file is stale.
 Domains are tagged one at a time; `support/profiles.json` lists the
 domains done, and SUPPORT.md marks the others with *.
@@ -366,8 +384,8 @@ The typed API and the generated code are published as
 without the OpenFisca modules, which only the audit uses). It depends on
 [`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime).
 To release: bump `version` in `package.json`, commit, and push a tag
-`vX.Y.Z`; the `publish` workflow checks that the generated code is up to
-date, runs the tests and publishes.
+`vX.Y.Z`; the `publish` workflow runs the CI, checks that the tag matches and
+publishes.
 
 ## Requirements
 
@@ -383,8 +401,36 @@ date, runs the tests and publishes.
   pinned in `package.json`; `manifest.json` records the version it was
   generated for, and the tests check that the installed one matches.
 
-CI can run `pnpm typecheck`, `pnpm test` (which checks the manifest) and
-`law.py check --structure-only` without Docker or LEGI.
+## CI
+
+Every pull request and every push to `main` runs `.github/workflows/ci.yml`:
+
+- **TypeScript**: `pnpm typecheck`, `pnpm test` (which checks that
+  `src/generated` and `manifest.json` match the Catala sources), the build of
+  the package and `npm pack`.
+- **Law tree**: the checks that need neither Docker nor the source databases:
+  the scripts compile, `law.py check --structure-only`, `support.py check`,
+  and `openfisca.py check` against the pinned openfisca-france.
+- **Workflows**: actionlint on `.github/workflows`.
+
+The `ci` job is green only when all of them are: it is the check to require
+on `main`. Two other workflows:
+
+- `law-watch.yml`, every Monday and Thursday: downloads the new LEGI and JORF
+  archives of the DILA, runs `law.py sync` and the full `law.py check`, and
+  opens a pull request on `law/watch` with the changes (or the issue "Law
+  watch" when an article in Catala no longer matches the law).
+- `publish.yml`, on a tag `vX.Y.Z`: runs the CI, then publishes
+  `@kledg/law` to npm.
+
+Some checks stay local, because they need more than the repository: the
+Catala build (`scripts/generate.sh`, in Docker), `normes.py`, `formulaires.py`
+and `accords.py check` (the source PDFs and KALI, under `~/legal-data`) and
+`kledg.py check` (a checkout of Kledg, `KLEDG_REPO`). Run them before pushing
+a change to the Catala, a form or the reports.
+
+Dependabot keeps the actions of the workflows up to date
+(`.github/dependabot.yml`); npm dependencies are bumped by hand.
 
 ## Sources and licences
 

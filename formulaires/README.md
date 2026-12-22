@@ -5,7 +5,7 @@ part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.
 
 ## Coverage
 
-[FORMULAIRES.md](../FORMULAIRES.md) lists, for every form, millésime and part, the boxes
+[FORMULAIRES.md](../reports/FORMULAIRES.md) lists, for every form, millésime and part, the boxes
 printed on the form and whether the Catala of the part computes or describes them
 (`formulaires.py coverage` writes it, `formulaires.py check` fails when it is stale).
 

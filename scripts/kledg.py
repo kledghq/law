@@ -52,8 +52,9 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KLEDG = os.environ.get("KLEDG_REPO", os.path.join(os.path.dirname(ROOT), "kledg"))
-STATUS_FILE = os.path.join(ROOT, "kledg-matrix.json")
-OUT = os.path.join(ROOT, "MATRIX.md")
+REPORTS = os.path.join(ROOT, "reports")
+STATUS_FILE = os.path.join(REPORTS, "kledg-matrix.json")
+OUT = os.path.join(REPORTS, "MATRIX.md")
 LEGI = os.environ.get("LEGI_DB", os.path.expanduser("~/legal-data/legi/legi.sqlite"))
 SOURCE_DIRS = ("lib", "app", "components")
 STATUSES = {
@@ -273,7 +274,7 @@ def matrix():
     for folder in sorted(totals, key=lambda f: (-totals[f][1], f)):
         n, c, d, k, q = totals[folder]
         if c or d or folder.startswith("normes/"):
-            lines.append(f"| [{readme_title(folder)}]({folder}{'/README.md' if os.path.exists(os.path.join(ROOT, folder, 'README.md')) else ''}) | {n} | {c} | {d} | {k} | {q} |")
+            lines.append(f"| [{readme_title(folder)}](../{folder}{'/README.md' if os.path.exists(os.path.join(ROOT, folder, 'README.md')) else ''}) | {n} | {c} | {d} | {k} | {q} |")
     rest = sum(1 for f in totals if not totals[f][1] and not totals[f][2] and not f.startswith("normes/"))
     lines += ["", f"Every ANC regulation held here is listed; {rest} other codes hold articles Kledg", "does not cite.", ""]
 
@@ -290,7 +291,7 @@ def matrix():
         info = status.get(f"{key[0]}|{key[1]}", {})
         files = sorted(cited[key])
         where = ", ".join(f"`{f}`" for f in files[:3]) + (f" and {len(files) - 3} more" if len(files) > 3 else "")
-        lines.append(f"| {short(key[0])} | [{key[1]}]({by_num[key]}) | {STATUSES[s]} | {info.get('kledg', '')} | {where} | {info.get('note', '')} |")
+        lines.append(f"| {short(key[0])} | [{key[1]}](../{by_num[key]}) | {STATUSES[s]} | {info.get('kledg', '')} | {where} | {info.get('note', '')} |")
     def where(files):
         return ", ".join(f"`{f}`" for f in sorted(files)[:3]) + (f" and {len(files) - 3} more" if len(files) > 3 else "")
 
@@ -319,8 +320,8 @@ def matrix():
     return "\n".join(lines) + "\n"
 
 
-RULES_FILE = os.path.join(ROOT, "kledg-rules.json")
-COVERAGE = os.path.join(ROOT, "COVERAGE.md")
+RULES_FILE = os.path.join(REPORTS, "kledg-rules.json")
+COVERAGE = os.path.join(REPORTS, "COVERAGE.md")
 # Names of constants that hold a legal value: a rate, a threshold, a ceiling, a day count, a scale.
 RULE_NAME = re.compile(r"(RATE|_BP\b|BP_|THRESHOLD|CEILING|CAP\b|_CAP_|MINIMUM|MAXIMUM|PERCENT|_DAYS?\b|DAYS_|MONTHS?\b|PLAFOND|SEUIL|SMIC|PASS\b|PASS_|LIMIT|ABATEMENT|ALLOWANCE|SCALE|BRACKET|TARIFF|DEADLINE|COEFFICIENT|_CENTS\b|FRANCHISE|DECOTE|QUOTA|SHARE)")
 # Names that hold a legal value whatever the file: a weaker name (a day count, a limit) counts only in a file that cites a text.
@@ -482,8 +483,8 @@ def coverage():
     return "\n".join(out) + "\n"
 
 
-INVENTORY_JSON = os.path.join(ROOT, "inventory.json")
-INVENTORY_MD = os.path.join(ROOT, "INVENTORY.md")
+INVENTORY_JSON = os.path.join(REPORTS, "inventory.json")
+INVENTORY_MD = os.path.join(REPORTS, "INVENTORY.md")
 INV_DOMAINS = [
     ("accounting", "Accounting (PCG)"),
     ("fec", "Bookkeeping and FEC"),
