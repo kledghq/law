@@ -1,4 +1,4 @@
-# Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services
+# Arrêté du 13 décembre 2022 constatant pour l'année 2023 les montants révisés des tarifs de certaines impositions sur les biens et services indexés sur un indice, une quantité ou toute autre variable
 
 48 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
