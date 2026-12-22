@@ -31,7 +31,7 @@ of value (text, a list) is left out and counted.
 
 The modules are data, not law: the law of an article stays in codes/, written
 from LEGI. openfisca/openfisca_comparaisons.catala_fr (written by hand) checks articles
-in Catala against these modules, so a difference between Kledg and OpenFisca
+in Catala against these modules, so a difference between these rules and OpenFisca
 fails the tests.
 """
 import argparse

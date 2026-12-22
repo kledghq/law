@@ -5,7 +5,7 @@
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 5 : Dispositions communes_
 
 **What this article computes.** Le champ TauxContribution donne le taux de la
-CSG pour ce que Kledg calcule de la rémunération et des dividendes d'un
+CSG sur la rémunération et les dividendes d'un
 dirigeant : 9,2 % sur les revenus d'activité (I, 1°), et sur les produits de
 placement de l'article L. 136-7, dont les dividendes, 9,2 % jusqu'en 2025 puis
 10,6 % (I, 2°, loi n° 2025-1403 du 30 décembre 2025, article 12), sauf les
@@ -100,11 +100,11 @@ déclaration champ d'application ContributionSocialeGénéralisée:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2019-01-01|
   conséquence égal à Securitesocialel1368_2019_01_01
 

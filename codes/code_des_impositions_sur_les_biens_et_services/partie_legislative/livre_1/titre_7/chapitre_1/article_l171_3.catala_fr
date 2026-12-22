@@ -18,7 +18,7 @@ depuis le 1er janvier 2022 (LEGIARTI000044604065), vérifiée le 13 décembre
 Lectures retenues : seul le renvoi à l'article 1724 (arrondi des montants
 acquittés) est écrit ; les prélèvements de l'article 1724 bis et les
 montants minimaux de perception de l'article 1724 A ne le sont pas. Avant le
-1er janvier 2022, Kledg ne tient pas de règle.
+1er janvier 2022, aucune règle n'est tenue.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -41,11 +41,11 @@ déclaration champ d'application ArrondiMontantAcquitté:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2022-01-01|
   conséquence égal à Cibsl1713_2022_01_01
 

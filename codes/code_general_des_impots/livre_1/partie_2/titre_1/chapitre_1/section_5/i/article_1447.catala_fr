@@ -21,8 +21,8 @@ période de référence, arrondies au centime le plus proche.
 
 Reste à l'appréciation : le caractère habituel, professionnel et non salarié
 de toute autre activité (I, premier alinéa), les organismes sans but
-lucratif du II et les règles de territorialité du III. Kledg laisse
-l'utilisateur dire si la société doit la CFE.
+lucratif du II et les règles de territorialité du III. Savoir si la
+société doit la CFE reste une donnée d'entrée.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -56,11 +56,11 @@ déclaration champ d'application LocationImmeublesNus:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2011-01-01|
   conséquence égal à Cgi1447_2011_01_01
 

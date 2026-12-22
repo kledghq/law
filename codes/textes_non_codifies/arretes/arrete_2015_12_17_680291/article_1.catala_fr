@@ -38,11 +38,11 @@ déclaration champ d'application PlafondSécuritéSociale:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2015-12-25|
   conséquence égal à Arrete201512176802911_2015_12_25
 ```

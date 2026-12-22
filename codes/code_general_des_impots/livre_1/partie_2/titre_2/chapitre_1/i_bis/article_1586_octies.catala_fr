@@ -27,7 +27,7 @@ ligne n'est pas dans cet article.
 
 Reste à l'appréciation : le redevable (I), la répartition de la valeur
 ajoutée entre les communes d'après les effectifs et les valeurs locatives
-(III), que Kledg ne calcule pas.
+(III), qui n'est pas calculée ici.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -64,11 +64,11 @@ déclaration champ d'application DélaiÉvénement:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2014-01-01|
   conséquence égal à Cgi1586octies_2014_01_01
 

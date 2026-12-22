@@ -89,11 +89,11 @@ déclaration champ d'application RapportDeGestion:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2018-08-12|
   conséquence égal à Ccoml2321_2018_08_12
 

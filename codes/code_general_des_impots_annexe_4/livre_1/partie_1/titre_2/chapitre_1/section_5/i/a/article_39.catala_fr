@@ -76,11 +76,11 @@ déclaration champ d'application JourLimite:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2012-02-23|
   conséquence égal à Cgian439_2012_02_23
 

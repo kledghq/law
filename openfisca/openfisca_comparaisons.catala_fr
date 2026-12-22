@@ -22,9 +22,9 @@
 ## Comparaisons avec OpenFisca
 
 Écrit à la main (scripts/openfisca.py ne le récrit pas). Chaque test
-compare une règle de Kledg, écrite depuis le texte de la loi (codes/), aux
+compare une règle de ce dépôt, écrite depuis le texte de la loi (codes/), aux
 paramètres d'OpenFisca (openfisca/). Une différence fait échouer le test :
-soit la règle de Kledg est fausse, soit OpenFisca n'est pas à jour, et la
+soit la règle de ce dépôt est fausse, soit OpenFisca n'est pas à jour, et la
 différence est alors écrite ici comme différence connue, avec sa source.
 
 ### Impôt sur les sociétés : code général des impôts, article 219
@@ -69,12 +69,12 @@ champ d'application ComparaisonImpôtSociétés:
 
 déclaration champ d'application PlafondChiffreAffaires:
   entrée date_appréciation contenu date
-  résultat kledg contenu booléen
+  résultat conforme contenu booléen
   résultat plafond_openfisca contenu argent
 
 champ d'application PlafondChiffreAffaires:
   # Chiffre d'affaires de 9 000 000 € : sous le plafond de l'article 219.
-  définition kledg égal à
+  définition conforme égal à
     (résultat de Cgi_219.ImpôtSurLesSociétés avec {
       -- date_appréciation: date_appréciation
       -- bénéfice_imposable: 100 000 €
@@ -120,7 +120,7 @@ déclaration champ d'application TestPlafondChiffreAffaires2026:
 champ d'application TestPlafondChiffreAffaires2026:
   définition p égal à résultat de PlafondChiffreAffaires avec
     { -- date_appréciation: |2026-12-31| }
-  assertion p.kledg
+  assertion p.conforme
   assertion p.plafond_openfisca = 7 630 000 €
 ```
 

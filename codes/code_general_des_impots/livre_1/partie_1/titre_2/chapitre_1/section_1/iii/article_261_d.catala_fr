@@ -76,11 +76,11 @@ déclaration champ d'application LocationMeublée:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2010-03-11|
   conséquence égal à Cgi261d_2010_03_11
 

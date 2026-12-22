@@ -63,7 +63,7 @@ rapporté à sa durée, ou un autre pour une simulation, dont le choix lui
 revient. Le taux réduit s'applique quand l'appelant le dit (conditions du b).
 
 La date d'appréciation est celle de la clôture de l'exercice. Avant le 1er
-janvier 2023, Kledg ne tient pas de règle.
+janvier 2023, aucune règle n'est tenue.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -249,11 +249,11 @@ déclaration champ d'application ImpôtAuPlafond:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette cgi_219_2023
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2023-01-01|
   conséquence égal à Cgi219_2023
 

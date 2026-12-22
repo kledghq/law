@@ -313,8 +313,8 @@ def module_skeleton(code, num, rows):
             live[r[1]] = r
     live = [live[k] for k in sorted(live)]
     ctors = "\n".join(f"  -- {tag(r[1])}" for r in live)
-    picker = ["champ d'application TexteApplicable:", "  étiquette avant_kledg", "  définition texte égal à AucunTexte"]
-    previous = "avant_kledg"
+    picker = ["champ d'application TexteApplicable:", "  étiquette avant_premiere_version", "  définition texte égal à AucunTexte"]
+    previous = "avant_premiere_version"
     for i, r in enumerate(live):
         label = f"version_{i + 1}"
         picker += ["", f"  étiquette {label}", f"  exception {previous}",
