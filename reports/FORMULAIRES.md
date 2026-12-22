@@ -4,53 +4,53 @@ For every form, millésime and part, the boxes printed on the form and whether t
 Catala of the part computes or describes them. Written by
 `python3 -I scripts/formulaires.py coverage`; `formulaires.py check` fails when it is
 stale. The rule (what counts as a box, when it is covered) is in
-[formulaires/README.md](formulaires/README.md#coverage).
+[formulaires/README.md](../formulaires/README.md#coverage).
 
 Total: 4028 of 4067 boxes (99 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
-| [10443 (BPF)](formulaires/dgefp/10443/2026/README.md) | 2026 | 5 of 5 | 19 | 19 | 100 |
-| [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2026/README.md) | 2026 | 1 of 1 | 25 | 25 | 100 |
-| [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2025/README.md) | 2025 | 1 of 1 | 25 | 25 | 100 |
-| [1329-DEF](formulaires/dgfip/1329_def/2025/README.md) | 2025 | 1 of 1 | 45 | 45 | 100 |
-| [1329-DEF](formulaires/dgfip/1329_def/2024/README.md) | 2024 | 1 of 1 | 45 | 45 | 100 |
-| [1330-CVAE-SD](formulaires/dgfip/1330_cvae_sd/2026/README.md) | 2026 | 1 of 1 | 13 | 13 | 100 |
-| [1330-CVAE-SD](formulaires/dgfip/1330_cvae_sd/2025/README.md) | 2025 | 1 of 1 | 13 | 13 | 100 |
-| [1447-C-SD](formulaires/dgfip/1447_c_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
-| [1447-C-SD](formulaires/dgfip/1447_c_sd/2025/README.md) | 2025 | 1 of 1 | 26 | 26 | 100 |
-| [1447-M-SD](formulaires/dgfip/1447_m_sd/2026/README.md) | 2026 | 1 of 1 | 30 | 30 | 100 |
-| [1447-M-SD](formulaires/dgfip/1447_m_sd/2025/README.md) | 2025 | 1 of 1 | 30 | 30 | 100 |
-| [2033-SD](formulaires/dgfip/2033_sd/2026/README.md) | 2026 | 8 of 8 | 334 | 334 | 100 |
-| [2033-SD](formulaires/dgfip/2033_sd/2025/README.md) | 2025 | 8 of 8 | 333 | 333 | 100 |
-| [2039-SD](formulaires/dgfip/2039_sd/2027/README.md) | 2027 | 1 of 1 | 20 | 20 | 100 |
-| [2050-LIASSE](formulaires/dgfip/2050_liasse/2026/README.md) | 2026 | 20 of 20 | 835 | 835 | 100 |
-| [2050-LIASSE](formulaires/dgfip/2050_liasse/2025/README.md) | 2025 | 20 of 20 | 843 | 843 | 100 |
-| [2065-SD](formulaires/dgfip/2065_sd/2026/README.md) | 2026 | 2 of 2 | 0 | 0 | – |
-| [2065-SD](formulaires/dgfip/2065_sd/2025/README.md) | 2025 | 2 of 2 | 0 | 0 | – |
-| [2067-SD](formulaires/dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 14 | 100 |
-| [2069-A-SD](formulaires/dgfip/2069_a_sd/2026/README.md) | 2026 | 1 of 1 | 138 | 99 | 71 |
-| [2069-RCI-SD](formulaires/dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
-| [2494-SD](formulaires/dgfip/2494_sd/2026/README.md) | 2026 | 1 of 1 | 3 | 3 | 100 |
-| [2502-SD](formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
-| [2502-SD](formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
-| [2561](formulaires/dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 83 | 100 |
-| [2571-SD](formulaires/dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 23 | 100 |
-| [2571-SD](formulaires/dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 22 | 100 |
-| [2572-SD](formulaires/dgfip/2572_sd/2026/README.md) | 2026 | 1 of 1 | 102 | 102 | 100 |
-| [2572-SD](formulaires/dgfip/2572_sd/2025/README.md) | 2025 | 1 of 1 | 83 | 83 | 100 |
-| [2573-SD](formulaires/dgfip/2573_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
-| [2777-SD](formulaires/dgfip/2777_sd/2026/README.md) | 2026 | 1 of 1 | 78 | 78 | 100 |
-| [3310-A-SD](formulaires/dgfip/3310_a_sd/2026/README.md) | 2026 | 1 of 1 | 96 | 96 | 100 |
-| [3310-A-SD](formulaires/dgfip/3310_a_sd/2025/README.md) | 2025 | 1 of 1 | 96 | 96 | 100 |
-| [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2026/README.md) | 2026 | 3 of 3 | 104 | 104 | 100 |
-| [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2025/README.md) | 2025 | 3 of 3 | 104 | 104 | 100 |
-| [3514-SD](formulaires/dgfip/3514_sd/2015/README.md) | 2015 | 1 of 1 | 8 | 8 | 100 |
-| [3517-S-SD](formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 9 of 9 | 155 | 155 | 100 |
-| [3517-S-SD](formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 9 of 9 | 164 | 164 | 100 |
-| [3519-SD](formulaires/dgfip/3519_sd/2017/README.md) | 2017 | 1 of 1 | 0 | 0 | – |
-| [DAS2-T-SD](formulaires/dgfip/das2_t_sd/2026/README.md) | 2026 | 1 of 1 | 0 | 0 | – |
-| [DAS2-T-SD](formulaires/dgfip/das2_t_sd/2025/README.md) | 2025 | 1 of 1 | 0 | 0 | – |
+| [10443 (BPF)](../formulaires/dgefp/10443/2026/README.md) | 2026 | 5 of 5 | 19 | 19 | 100 |
+| [1329-AC-SD](../formulaires/dgfip/1329_ac_sd/2026/README.md) | 2026 | 1 of 1 | 25 | 25 | 100 |
+| [1329-AC-SD](../formulaires/dgfip/1329_ac_sd/2025/README.md) | 2025 | 1 of 1 | 25 | 25 | 100 |
+| [1329-DEF](../formulaires/dgfip/1329_def/2025/README.md) | 2025 | 1 of 1 | 45 | 45 | 100 |
+| [1329-DEF](../formulaires/dgfip/1329_def/2024/README.md) | 2024 | 1 of 1 | 45 | 45 | 100 |
+| [1330-CVAE-SD](../formulaires/dgfip/1330_cvae_sd/2026/README.md) | 2026 | 1 of 1 | 13 | 13 | 100 |
+| [1330-CVAE-SD](../formulaires/dgfip/1330_cvae_sd/2025/README.md) | 2025 | 1 of 1 | 13 | 13 | 100 |
+| [1447-C-SD](../formulaires/dgfip/1447_c_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
+| [1447-C-SD](../formulaires/dgfip/1447_c_sd/2025/README.md) | 2025 | 1 of 1 | 26 | 26 | 100 |
+| [1447-M-SD](../formulaires/dgfip/1447_m_sd/2026/README.md) | 2026 | 1 of 1 | 30 | 30 | 100 |
+| [1447-M-SD](../formulaires/dgfip/1447_m_sd/2025/README.md) | 2025 | 1 of 1 | 30 | 30 | 100 |
+| [2033-SD](../formulaires/dgfip/2033_sd/2026/README.md) | 2026 | 8 of 8 | 334 | 334 | 100 |
+| [2033-SD](../formulaires/dgfip/2033_sd/2025/README.md) | 2025 | 8 of 8 | 333 | 333 | 100 |
+| [2039-SD](../formulaires/dgfip/2039_sd/2027/README.md) | 2027 | 1 of 1 | 20 | 20 | 100 |
+| [2050-LIASSE](../formulaires/dgfip/2050_liasse/2026/README.md) | 2026 | 20 of 20 | 835 | 835 | 100 |
+| [2050-LIASSE](../formulaires/dgfip/2050_liasse/2025/README.md) | 2025 | 20 of 20 | 843 | 843 | 100 |
+| [2065-SD](../formulaires/dgfip/2065_sd/2026/README.md) | 2026 | 2 of 2 | 0 | 0 | – |
+| [2065-SD](../formulaires/dgfip/2065_sd/2025/README.md) | 2025 | 2 of 2 | 0 | 0 | – |
+| [2067-SD](../formulaires/dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 14 | 100 |
+| [2069-A-SD](../formulaires/dgfip/2069_a_sd/2026/README.md) | 2026 | 1 of 1 | 138 | 99 | 71 |
+| [2069-RCI-SD](../formulaires/dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
+| [2494-SD](../formulaires/dgfip/2494_sd/2026/README.md) | 2026 | 1 of 1 | 3 | 3 | 100 |
+| [2502-SD](../formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
+| [2502-SD](../formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
+| [2561](../formulaires/dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 83 | 100 |
+| [2571-SD](../formulaires/dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 23 | 100 |
+| [2571-SD](../formulaires/dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 22 | 100 |
+| [2572-SD](../formulaires/dgfip/2572_sd/2026/README.md) | 2026 | 1 of 1 | 102 | 102 | 100 |
+| [2572-SD](../formulaires/dgfip/2572_sd/2025/README.md) | 2025 | 1 of 1 | 83 | 83 | 100 |
+| [2573-SD](../formulaires/dgfip/2573_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
+| [2777-SD](../formulaires/dgfip/2777_sd/2026/README.md) | 2026 | 1 of 1 | 78 | 78 | 100 |
+| [3310-A-SD](../formulaires/dgfip/3310_a_sd/2026/README.md) | 2026 | 1 of 1 | 96 | 96 | 100 |
+| [3310-A-SD](../formulaires/dgfip/3310_a_sd/2025/README.md) | 2025 | 1 of 1 | 96 | 96 | 100 |
+| [3310-CA3-SD](../formulaires/dgfip/3310_ca3_sd/2026/README.md) | 2026 | 3 of 3 | 104 | 104 | 100 |
+| [3310-CA3-SD](../formulaires/dgfip/3310_ca3_sd/2025/README.md) | 2025 | 3 of 3 | 104 | 104 | 100 |
+| [3514-SD](../formulaires/dgfip/3514_sd/2015/README.md) | 2015 | 1 of 1 | 8 | 8 | 100 |
+| [3517-S-SD](../formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 9 of 9 | 155 | 155 | 100 |
+| [3517-S-SD](../formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 9 of 9 | 164 | 164 | 100 |
+| [3519-SD](../formulaires/dgfip/3519_sd/2017/README.md) | 2017 | 1 of 1 | 0 | 0 | – |
+| [DAS2-T-SD](../formulaires/dgfip/das2_t_sd/2026/README.md) | 2026 | 1 of 1 | 0 | 0 | – |
+| [DAS2-T-SD](../formulaires/dgfip/das2_t_sd/2025/README.md) | 2025 | 1 of 1 | 0 | 0 | – |
 
 ## By part
 

@@ -1,0 +1,11 @@
+# The actions of the workflows. npm dependencies are bumped by hand: the
+# Catala runtime must match the compiler that generated src/generated.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

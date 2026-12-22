@@ -897,7 +897,7 @@ def plan():
     top = ["# Formulaires", "", "Tax forms of the DGFiP, one folder per form and millésime, one file per",
            "part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.", "",
            "## Coverage", "",
-           "[FORMULAIRES.md](../FORMULAIRES.md) lists, for every form, millésime and part, the boxes",
+           "[FORMULAIRES.md](../reports/FORMULAIRES.md) lists, for every form, millésime and part, the boxes",
            "printed on the form and whether the Catala of the part computes or describes them",
            "(`formulaires.py coverage` writes it, `formulaires.py check` fails when it is stale).", "",
            "- **A box** is a code or a number printed in the rows of the form (the section",
@@ -1157,7 +1157,7 @@ def coverage():
     return out
 
 
-COVERAGE_MD = os.path.join(ROOT, "FORMULAIRES.md")
+COVERAGE_MD = os.path.join(ROOT, "reports", "FORMULAIRES.md")
 
 
 def coverage_text():
@@ -1177,12 +1177,12 @@ def coverage_text():
            "Catala of the part computes or describes them. Written by",
            "`python3 -I scripts/formulaires.py coverage`; `formulaires.py check` fails when it is",
            "stale. The rule (what counts as a box, when it is covered) is in",
-           "[formulaires/README.md](formulaires/README.md#coverage).", "",
+           "[formulaires/README.md](../formulaires/README.md#coverage).", "",
            f"Total: {tc} of {tb} boxes ({100 * tc // tb if tb else 0} %).", "",
            "| Form | Millésime | Parts in Catala | Boxes | In Catala | % |",
            "|---|---|---|---|---|---|"]
     for (name, year, d), (np_, nc, b, c) in sorted(per_form.items(), key=lambda kv: (kv[0][0], -kv[0][1])):
-        out.append(f"| [{name}](formulaires/{d}/README.md) | {year} | {nc} of {np_} | {b} | {c} | "
+        out.append(f"| [{name}](../formulaires/{d}/README.md) | {year} | {nc} of {np_} | {b} | {c} | "
                    f"{100 * c // b if b else '–'} |")
     out += ["", "## By part", ""]
     last = None

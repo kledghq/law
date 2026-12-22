@@ -30,9 +30,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIMENSIONS = os.path.join(ROOT, "support", "dimensions.json")
 PROFILES = os.path.join(ROOT, "support", "profiles.json")
-INVENTORY = os.path.join(ROOT, "inventory.json")
-SUPPORT_MD = os.path.join(ROOT, "SUPPORT.md")
-SUPPORT_JSON = os.path.join(ROOT, "support.json")
+INVENTORY = os.path.join(ROOT, "reports", "inventory.json")
+SUPPORT_MD = os.path.join(ROOT, "reports", "SUPPORT.md")
+SUPPORT_JSON = os.path.join(ROOT, "reports", "support.json")
 OBLIGATIONS = os.path.join(ROOT, "support", "obligations")
 ISSUES = os.path.join(ROOT, "support", "issues")
 SASU_IS = {"form": "SASU", "profitTax": "IS"}
