@@ -22,7 +22,7 @@ OpenFisca, in `test/openfisca/`) are only compared with, never copied.
 
 ## Set up
 
-See [Requirements](README.md#requirements). In short: Node 20 or later and
+See [Development](docs/development.md#requirements). In short: Node 20 or later and
 pnpm, Python 3 (standard library only), Docker with the image of the
 [Catala fork](https://github.com/kledghq/catala) to compile the Catala, and,
 for the checks against the sources, the databases under `~/legal-data`.
@@ -32,7 +32,7 @@ the tests and the scripts: the CI runs what needs neither.
 ## Make a change
 
 1. Branch from `main`.
-2. For an article in Catala, follow [Adding an article](README.md#adding-an-article):
+2. For an article in Catala, follow [Writing rules](docs/writing-rules.md#adding-an-article):
    `law.py implement`, the code under each version, tests on both sides of
    every date, `scripts/run.sh`, then `scripts/generate.sh`.
 3. Run the checks that apply to your change:
@@ -44,7 +44,7 @@ the tests and the scripts: the CI runs what needs neither.
    ```
 
    and `normes.py`, `formulaires.py` or `accords.py check` when you touch
-   those texts (see [CI](README.md#ci) for what the CI runs and what stays
+   those texts (see [CI](docs/development.md#ci) for what the CI runs and what stays
    local).
 4. Open a pull request: say what changed, the source, and how you checked it.
    Never edit `src/generated/`, `manifest.json` or a generated `.md` by hand:
@@ -56,7 +56,7 @@ the tests and the scripts: the CI runs what needs neither.
   comments are in French, like the law; scripts, TypeScript and the docs are
   in English.
 - Every rule is dated: a new version of an article is a new section, never
-  an edit of the old one ([Conventions](README.md#conventions)).
+  an edit of the old one ([Conventions](docs/conventions.md)).
 - Amounts are integer cents, dates `yyyy-mm-dd`, rates as decimals.
 - Commit messages are short and in the imperative: `CGI 219: rates from 2026`.
 - Public API changes follow semantic versioning and go in

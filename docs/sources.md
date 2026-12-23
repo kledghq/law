@@ -1,0 +1,117 @@
+# The texts and their sources
+
+Beyond the codes, the same layout holds every other text French tax and
+accounting law rests on:
+
+| Folder | Texts | Source | Script |
+|---|---|---|---|
+| `codes/textes_non_codifies/` | Laws, ordinances, decrees and orders outside the codes that apps rely on, including orders published only in the Journal officiel | LEGI and JORF (DILA) | `law.py sync` |
+| `normes/anc/` | Accounting standards of the ANC: the consolidated collections and every regulation since 2018 as published | ANC | `normes.py sync` |
+| `bofip/` | The tax administration's doctrine in force (BOFiP-Impôts), 6 363 documents | data.economie.gouv.fr, bofip-vigueur | `bofip.py sync` |
+| `eu/` | EU VAT directive 2006/112/CE, consolidated, with its versions to come (2027, 2030) | Publications Office (Cellar) | `eu.py sync` |
+| `accords/` | Collective agreements and texts of the social partners that set payroll rates: the AGIRC-ARRCO agreement and the prévoyance des cadres agreement of 17 November 2017, the conventions d'assurance chômage of 2017 and 2024, the règlement annexed to décret n° 2019-797, the Agirc-Arrco circular 2019-1-DRJ and the circulars of the parameters of the year (APEC contribution), the decisions of the AGS on its rate | KALI and LEGI (DILA); PDF and pages of Unédic, Agirc-Arrco and AGS | `accords.py sync` |
+
+Each script has a `check` that compares the folder with its source.
+
+### Accounting standards (normes/)
+
+The accounting standards of the Autorité des normes comptables (ANC) are not
+in LEGI. `normes/anc/` holds them, laid out the same way: one folder per
+heading (Livre, Titre, Chapitre, Section...), one `article_<n>.md` per
+article in force, from the ANC's consolidated versions:
+
+| Folder | Text | In force on |
+|---|---|---|
+| `reglement_2014_03` | Plan comptable général (PCG), with the ANC's commentary | 2026-01-01 |
+| `reglement_2014_07` | Banking sector | 2025-01-01 |
+| `reglement_2015_11` | Insurance | 2025-01-01 |
+| `reglement_2020_01` | Consolidated accounts | 2026-01-01 |
+| `recueil_gestion_actifs` | Asset management (2020-07, 2021-09, 2016-02, 2016-03, 2024-06) | 2026-01-01 |
+| `recueil_secteur_non_lucratif` | Nonprofit sector (2018-06 and the regulations for specific entities) | 2026-01-01 |
+| `reglement_2026_01` to `_05` | Regulations of 2026 amending the texts above, as published | |
+
+Each article file gives the ANC file and page it comes from. The ANC's
+commentary (doctrine, not binding: blue in its collections) follows the
+article under its own heading, "Commentaires de l'ANC". Tables become
+Markdown tables, rebuilt from the position of each cell on the page; a table
+whose headers span several lines (some models of financial statements) is
+best read on the page cited. The 2026
+regulations are not yet folded into the consolidated texts; each README
+lists those that amend it.
+
+`scripts/anc_lines.sh` extracts the PDF files (macOS, PDFKit), and
+`python3 -I scripts/normes.py sync` writes `normes/`; `normes.py check`
+fails when it differs, or when the words of an article are not those of its
+lines in the PDF, in the same order. An article of `normes/` turns into
+Catala with `normes.py implement` (see [Writing rules](writing-rules.md)); its `.catala_fr`
+must quote the regulation's text word for word, which `normes.py check`
+verifies. The modules are named `Pcg_214_13` for the PCG.
+
+### Tax forms (formulaires/)
+
+The forms of the DGFiP Kledg fills, laid out like the codes: one folder per
+form and millésime (`formulaires/dgfip/3310_ca3_sd/2026/`), one file per part
+of the form (a cadre, or a section of the notice that applies to the whole
+form). Each file holds the lines printed on the form for that part (" | "
+between the cells of a row, without the dotted fields), then the text of
+its notice. A form's arithmetic is not law: its source is the form and its
+notice, which the parts in Catala quote word for word.
+
+The PDF files come from impots.gouv.fr (URLs in `scripts/formulaires.py`)
+and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
+`ANC_DIR=~/legal-data/impots scripts/anc_lines.sh` turns them into lines.
+`python3 -I scripts/formulaires.py sync` writes `formulaires/`;
+`formulaires.py check` fails when it differs, or when a part in Catala does
+not quote its text; `formulaires.py implement` turns a part into Catala
+(module `Ca3_2026_cadre_b`).
+
+`formulaires.py coverage` writes [formulaires/COVERAGE.md](../formulaires/COVERAGE.md): for every
+form, millésime and part, the boxes printed on the form (their codes) and
+whether the Catala computes or describes them, with totals per form; the
+rule is in [formulaires/README.md](../formulaires/README.md#coverage), and
+`formulaires.py check` fails when the file is stale.
+
+Held: 3310-CA3-SD 2026 (cerfa n° 10963*31, notice n° 50449#29), cadre B and
+the rounding rule in Catala (`ca3Totals`).
+
+### Agreements and texts of the social partners (accords/)
+
+Rates of payroll contributions set outside the codes: unemployment
+insurance, AGS, AGIRC-ARRCO, APEC, prévoyance des cadres. `scripts/accords.py`
+lists each text and the articles held. Texts in KALI (the agreements, the
+convention d'assurance chômage of 2024) or LEGI (the règlement of 2019) are
+read from the DILA dumps (`~/legal-data/kali`, `~/legal-data/legi`); the
+others (the convention of 2017, the Agirc-Arrco circulars, the communiqués of
+the AGS) from the documents of their issuer under
+`~/legal-data/accords/{raw,text}`, PDF turned into text by
+`scripts/macos/pdf_text.swift`. `python3 -I scripts/accords.py sync` writes
+`accords/` (one `.md` per article, its versions with their dates);
+`accords.py check` fails when it differs from the source or when an article
+in Catala does not quote its text; `accords.py implement accords/.../article_N.md`
+starts the article in Catala, as `law.py implement` does. `law.py check`
+also checks that no module outside `test/openfisca/` uses an `Openfisca_*`
+module, and that no file of `src/api` imports one.
+
+### Sources and licences
+
+The accounting standards in `normes/` are reproduced from the Autorité des
+normes comptables (www.anc.gouv.fr), as its legal notice allows: source,
+title and date named in every file, text not altered, and the ANC's
+commentary kept apart from the regulation.
+
+- The text of the law under `codes/` comes from the LEGI database of the
+  Direction de l'information légale et administrative (DILA), published at
+  [echanges.dila.gouv.fr/OPENDATA/LEGI](https://echanges.dila.gouv.fr/OPENDATA/LEGI/)
+  under the [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+  The official text is the one published on
+  [Légifrance](https://www.legifrance.gouv.fr); each version heading gives its
+  LEGIARTI id (`https://www.legifrance.gouv.fr/codes/article_lc/<id>`).
+- The tax forms under `formulaires/` and their notices are public
+  information of the DGFiP, reused as the Code des relations entre le public
+  et l'administration allows (art. L321-1 and L322-1): text not altered,
+  source (impots.gouv.fr, form and notice numbers) and date named in every
+  file.
+- Everything else (Catala code, scripts, TypeScript) is under the
+  [GNU AGPL 3.0](../LICENSE).
+- This repository is not legal advice. Rules are checked against the text
+  but may hold errors: report them in an issue.

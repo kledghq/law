@@ -21,15 +21,20 @@ const camel = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/^./, (
 
 // ---------------------------------------------------------------- modules
 
+// Every article in Catala, found in the tree of the law (not through
+// modules/, which law.py links writes and git does not hold), and the
+// OpenFisca comparison modules.
 function moduleFiles() {
   const files = []
-  for (const dir of ['modules', 'test/openfisca']) {
-    for (const f of fs.readdirSync(path.join(root, dir))) {
-      if (!f.endsWith('.catala_fr')) continue
-      files.push(fs.realpathSync(path.join(root, dir, f)))
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) walk(p)
+      else if (e.name.endsWith('.catala_fr')) files.push(p)
     }
   }
-  return [...new Set(files)].sort()
+  for (const dir of ['codes', 'normes', 'formulaires', 'accords', 'test/openfisca']) walk(path.join(root, dir))
+  return files.sort()
 }
 
 const KEYWORDS = [
