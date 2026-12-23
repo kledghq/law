@@ -8,6 +8,8 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.48.0 - 2026-12-23
+
 ### Added
 
 - One subpath export per domain: `@kledg/law/tva`, `/impot-societes`,
