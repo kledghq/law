@@ -16,7 +16,7 @@ imposable : aucun texte n'en admet la déduction (l'article 154 quinquies du
 code général des impôts ne vise que la contribution de l'article L. 136-1).
 
 Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
-proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux égal.
+proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux égal.
 
 ```catala-metadata
 déclaration énumération Texte:

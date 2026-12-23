@@ -18,7 +18,7 @@ en vigueur le 31 décembre 2023 ne donne de taux qu'« à compter du 1er janvier
 L'assiette plafonnée est une entrée (article R. 242-2). Le texte ne fixe pas
 d'arrondi : chaque cotisation est au centime le plus proche ; l'arrondi à
 l'euro des montants déclarés est à l'article L. 133-10. Comparé à OpenFisca
-(openfisca/openfisca_comparaisons.catala_fr) : mêmes taux en 2019, 2024 et 2026.
+(test/openfisca/openfisca_comparaisons.catala_fr) : mêmes taux en 2019, 2024 et 2026.
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -116,28 +116,28 @@ the AGS) from the documents of their issuer under
 `accords.py check` fails when it differs from the source or when an article
 in Catala does not quote its text; `accords.py implement accords/.../article_N.md`
 starts the article in Catala, as `law.py implement` does. `law.py check`
-also checks that no module outside `openfisca/` uses an `Openfisca_*`
+also checks that no module outside `test/openfisca/` uses an `Openfisca_*`
 module, and that no file of `src/api` imports one.
 
-## OpenFisca parameters (openfisca/)
+## OpenFisca parameters (test/openfisca/)
 
 A bridge from [OpenFisca](https://github.com/openfisca/openfisca-france)
 (AGPL-3.0): its parameters (rates, thresholds, scales of marginal rates, by
 date, with their references) as Catala modules, one per OpenFisca folder,
 one scope per parameter. Imported so far: VAT (`taxation_indirecte/tva`),
 corporate taxes (`taxation_societes`) and social contributions
-(`prelevements_sociaux`, one module per subfolder); `openfisca/README.md`
+(`prelevements_sociaux`, one module per subfolder); `test/openfisca/README.md`
 lists the modules and the OpenFisca commit.
 
 They are OpenFisca's data, not the law: an article in Catala in `codes/` is
 still written from its LEGI text; no law module and no API function reads them.
-`openfisca/openfisca_comparaisons.catala_fr`, written by hand, checks
+`test/openfisca/openfisca_comparaisons.catala_fr`, written by hand, checks
 articles against them in `#[test]` scopes; a difference fails the tests, or
 is written there as a known difference with its source (OpenFisca still has
 7 630 000 € as the turnover ceiling of the reduced corporate tax rate, CGI
 219 says 10 million euros since 2023).
 
-`python3 -I scripts/openfisca.py sync` writes `openfisca/` from
+`python3 -I scripts/openfisca.py sync` writes `test/openfisca/` from
 openfisca-france, the git submodule `vendor/openfisca-france`, pinned to the
 commit the modules were written from; `openfisca.py check` fails when they
 differ. `scripts/openfisca-checkout.sh` checks it out with only
@@ -150,7 +150,7 @@ francs.
 `openfisca.py audit` reads LEGI (`~/legal-data/legi/legi.sqlite`): for each
 parameter whose references cite a code article, it looks for the value in
 force in the current version of that article, and writes
-`openfisca/AUDIT.md`. A value missing from the article is a candidate gap;
+`test/openfisca/AUDIT.md`. A value missing from the article is a candidate gap;
 once the article is read, the conclusion goes in `REVIEWED` in the script and
 shows in the report. Two gaps are confirmed so far: the basic pension rate of
 the liberal professions (D642-3, 8,73 % since 2024) and the employer
@@ -169,7 +169,6 @@ formulaires/    tax and social forms, by millésime (formulaires.py)
 accords/        agreements of the social partners and other social texts (accords.py)
 bofip/          doctrine of the tax administration in force (bofip.py), text only
 eu/             EU texts, the VAT directive (eu.py), text only
-openfisca/      OpenFisca parameters as Catala, for comparison tests only (openfisca.py)
 sources/        where each source comes from, and the JO facsimiles
 ```
 
@@ -177,14 +176,15 @@ The package, the tooling and what Kledg covers:
 
 ```
 src/            the npm package: api/ (typed functions) and generated/ (from the Catala, do not edit)
-test/           interpreter results, API tests, manifest check
+test/           interpreter results, API tests, manifest check; openfisca/: OpenFisca
+                parameters as Catala, for comparison tests only (openfisca.py)
 scripts/        sync, check and generate: one script per source, generate.sh, run.sh
 support/        company profiles, dimensions and obligations (input of support.py)
 reports/        what Kledg covers: inventory, matrix, support by profile (reports/README.md)
 vendor/         openfisca-france, as a git submodule
 .github/        CI, law watch, npm publish
 manifest.json   compiler commit, hash of every source and output
-clerk.toml      Catala build: includes modules/ and openfisca/
+clerk.toml      Catala build: includes modules/ and test/openfisca/
 ```
 
 Derived, not in git: `modules/` (one link per article in Catala, `law.py

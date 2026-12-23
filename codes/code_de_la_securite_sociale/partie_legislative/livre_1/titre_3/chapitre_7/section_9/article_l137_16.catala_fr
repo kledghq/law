@@ -31,7 +31,7 @@ le 31 décembre 2020 le versement unilatéral n'a pas de taux propre : 20 %.
 Une dispense temporaire non codifiée de forfait social sur ces abondements
 (années 2021 et suivantes) n'a pas été cherchée dans LEGI et n'est pas
 écrite ici. Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
-proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : les quatre taux sont égaux.
+proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : les quatre taux sont égaux.
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -39,7 +39,7 @@ le cumul depuis le 1er janvier pour une régularisation comme celle du II de
 l'article R. 242-2 ; le texte ne dit pas sur quelle période apprécier les
 quatre plafonds). Le texte ne fixe pas d'arrondi : la réduction est au
 centime le plus proche. Le II (assiettes forfaitaires) n'est pas écrit.
-Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : même assiette abattue.
+Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : même assiette abattue.
 
 ```catala-metadata
 déclaration énumération Texte:

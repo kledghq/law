@@ -23,7 +23,7 @@ effectif est alors celui que cet article retient. Le maintien, après 2019,
 des dispenses en cours à cette date relève d'une disposition transitoire non
 codifiée, qui n'est pas écrite ici. L'institution du versement et son taux
 sont locaux (articles L. 2333-66 et L. 2333-67) ; l'Île-de-France relève des
-articles L. 2531-2 et suivants, non écrits. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) :
+articles L. 2531-2 et suivants, non écrits. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) :
 même seuil de onze salariés.
 
 ```catala-metadata

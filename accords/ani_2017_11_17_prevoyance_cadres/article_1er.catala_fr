@@ -13,7 +13,7 @@ La rémunération et le plafond de la période sont des entrées ; le montant es
 arrondi au centime. Avant le 1er janvier 2019, date d'entrée en vigueur de
 l'accord (article 4), pas de règle.
 
-Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : même taux à
+Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : même taux à
 compter de 2019.
 
 ```catala-metadata

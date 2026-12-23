@@ -15,7 +15,7 @@ elle vient de Securite_sociale_l241_2_1. Une seule rédaction depuis le 8 mars
 2018. La cotisation supplémentaire d'Alsace-Moselle n'est pas ici.
 
 Le texte ne fixe pas d'arrondi : chaque cotisation est au centime le plus
-proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux de 13 % égal.
+proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux de 13 % égal.
 
 ```catala-metadata
 déclaration énumération Texte:

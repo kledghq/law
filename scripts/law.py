@@ -659,19 +659,19 @@ def held_articles(db, errors):
 
 
 def check_openfisca_use(errors):
-    """OpenFisca is only compared with: no article module outside openfisca/
+    """OpenFisca is only compared with: no article module outside test/openfisca/
     uses an Openfisca_* module, no function of src/api imports one."""
     for f in catala_articles(normes=True):
         for i, line in enumerate(open(f), 1):
             if re.match(r"^>\s*Usage de Openfisca_", line):
-                errors.append(f"{rel(f)}:{i}: uses an OpenFisca module (OpenFisca is for comparisons in openfisca/ only)")
+                errors.append(f"{rel(f)}:{i}: uses an OpenFisca module (OpenFisca is for comparisons in test/openfisca/ only)")
     api = os.path.join(ROOT, "src", "api")
     for name in sorted(os.listdir(api)) if os.path.isdir(api) else []:
         if not name.endswith(".ts"):
             continue
         for i, line in enumerate(open(os.path.join(api, name)), 1):
             if re.search(r"""from\s+['"]\.\./generated/Openfisca_""", line) or re.search(r"""import\(['"]\.\./generated/Openfisca_""", line):
-                errors.append(f"src/api/{name}:{i}: imports an OpenFisca module (OpenFisca is for comparisons in openfisca/ only)")
+                errors.append(f"src/api/{name}:{i}: imports an OpenFisca module (OpenFisca is for comparisons in test/openfisca/ only)")
 
 
 def cmd_check(args):

@@ -44,7 +44,7 @@ seuils revalorisés chaque année), l'écrêtement de l'article L. 136-1-2 qui
 empêche de ramener une allocation sous le SMIC brut, les taux des revenus du
 patrimoine et des placements (I, 2° et 3°, IV). Le texte ne fixe pas
 d'arrondi : la contribution est au centime le plus proche. Comparé à
-OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux global d'activité égal.
+OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux global d'activité égal.
 
 ```catala-metadata
 déclaration énumération Texte:

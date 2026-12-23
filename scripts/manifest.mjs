@@ -1,6 +1,6 @@
 // manifest.json: the compiler commit, the runtime package the generated code
 // was compiled for, and the SHA-256 of every Catala source (the articles in
-// Catala of codes/, normes/, formulaires/ and accords/, and the modules of openfisca/) and generated file (src/generated).
+// Catala of codes/, normes/, formulaires/ and accords/, and the modules of test/openfisca/) and generated file (src/generated).
 // `write` records it (scripts/generate.sh); test/manifest.test.ts checks it,
 // so a source edited without regenerating, or a generated file edited by
 // hand, fails the tests.
@@ -21,7 +21,7 @@ export function computeManifest() {
   const files = {}
   // Articles in Catala: every .catala_fr next to its text (the rest is text).
   const articles = ['codes', 'normes', 'formulaires', 'accords'].flatMap((d) => walk(d, '.catala_fr')).sort()
-  for (const f of [...articles, ...walk('openfisca', '.catala_fr'), ...walk('src/generated', '.ts')]) {
+  for (const f of [...articles, ...walk('test/openfisca', '.catala_fr'), ...walk('src/generated', '.ts')]) {
     files[f] = createHash('sha256').update(readFileSync(join(root, f))).digest('hex')
   }
   return files

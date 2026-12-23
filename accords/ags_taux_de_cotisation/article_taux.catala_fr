@@ -16,7 +16,7 @@ entrant dans l'assiette des contributions d'assurance chômage. Le taux réduit
 des entreprises de travail temporaire (circulaire de 2017) n'est pas tenu.
 Avant le 1er juillet 2017, pas de règle.
 
-Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : mêmes taux
+Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : mêmes taux
 jusqu'au 30 juin 2024 ; à compter du 1er juillet 2024, OpenFisca garde 0,20 %.
 
 ```catala-metadata

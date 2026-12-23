@@ -17,7 +17,7 @@ l'article L. 3122-4 du code du travail (1 607 aussi), puis celui du troisième
 alinéa de l'article L. 3121-41 ; les règles sont les mêmes. Avant 2012, pas de
 règle (les arrêtés annuels fixaient chaque valeur).
 
-Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : valeurs annuelle et horaire égales de 2019 à
+Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : valeurs annuelle et horaire égales de 2019 à
 2025 ; pour 2026, OpenFisca garde une valeur horaire de 29 € alors que
 4 005 € x 12 / 1 607 = 29,91 €, soit 30 €.
 
