@@ -13,7 +13,7 @@ name: ci
 # Stay local, because they need more than the repository: the Catala build
 # (scripts/generate.sh, in Docker), the full law.py check (LEGI: law-watch.yml
 # runs it twice a week), normes.py, formulaires.py and accords.py check (the
-# source PDFs and KALI) and kledg.py check (a checkout of Kledg).
+# source PDFs and KALI).
 
 on:
   pull_request:
@@ -73,9 +73,6 @@ jobs:
 
       - name: Every article in Catala has its module and its text
         run: python3 -I scripts/law.py check --structure-only
-
-      - name: Support by profile is up to date
-        run: python3 -I scripts/support.py check
 
       - name: OpenFisca parameters match the pinned openfisca-france
         run: |
