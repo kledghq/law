@@ -8,7 +8,8 @@ name: publish
 #
 # Publishing uses npm trusted publishing (OIDC): no npm token is stored. The
 # package's settings on npmjs.com must list this repository and this workflow
-# file as its trusted publisher.
+# file as its trusted publisher. So it runs only in kledghq/law: in a fork,
+# a tag skips both jobs instead of failing.
 
 on:
   push:
@@ -31,9 +32,11 @@ concurrency:
 
 jobs:
   ci:
+    if: github.repository == 'kledghq/law'
     uses: ./.github/workflows/ci.yml
 
   publish:
+    if: github.repository == 'kledghq/law'
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 15

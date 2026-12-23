@@ -17,6 +17,9 @@ name: law-watch
 # The first run, and the first after the DILA publishes a new full archive,
 # builds the tree from the full archives: about two hours. The others take
 # minutes. GitHub drops a cache unused for 7 days: two runs a week keep it.
+#
+# It runs only in kledghq/law: a fork has neither its secrets nor its issue,
+# so there the job is skipped rather than failing twice a week.
 
 on:
   schedule:
@@ -34,6 +37,7 @@ concurrency:
 
 jobs:
   watch:
+    if: github.repository == 'kledghq/law'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
