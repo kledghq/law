@@ -23,7 +23,7 @@
 
 Écrit à la main (scripts/openfisca.py ne le récrit pas). Chaque test
 compare une règle de ce dépôt, écrite depuis le texte de la loi (codes/), aux
-paramètres d'OpenFisca (openfisca/). Une différence fait échouer le test :
+paramètres d'OpenFisca (test/openfisca/). Une différence fait échouer le test :
 soit la règle de ce dépôt est fausse, soit OpenFisca n'est pas à jour, et la
 différence est alors écrite ici comme différence connue, avec sa source.
 

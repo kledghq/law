@@ -19,7 +19,7 @@ Le texte ne fixe pas d'arrondi : chaque part est au centime le plus proche,
 calculée séparément (la somme des deux parts peut différer d'un centime de la
 contribution calculée au taux entier ; le texte ne dit pas laquelle ajuster).
 Un taux que le I ne nomme pas donne zéro point déductible. Comparé à
-OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : 6,8 et 2,4 points égaux.
+OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : 6,8 et 2,4 points égaux.
 
 Lecture retenue pour les champs ajoutés ci-dessous :
 

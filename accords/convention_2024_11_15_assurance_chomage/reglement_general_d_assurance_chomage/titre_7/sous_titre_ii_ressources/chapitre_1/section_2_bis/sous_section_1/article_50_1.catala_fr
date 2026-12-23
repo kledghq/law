@@ -17,7 +17,7 @@ règlement annexé au décret n° 2019-797 (4,05 %) reste applicable. Les
 dérogations (ouvriers dockers occasionnels, 4,50 %) et la modulation des
 articles 50-2 à 51 (bonus-malus) ne sont pas tenues.
 
-Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : même taux.
+Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : même taux.
 
 ```catala-metadata
 déclaration énumération Texte:

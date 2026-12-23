@@ -18,7 +18,7 @@ selon l'article L. 130-1 du code de la sécurité sociale. L'assiette plafonnée
 est une entrée (article R. 242-2 du même code). Le texte ne fixe pas
 d'arrondi : la contribution est au centime le plus proche. De janvier à août
 2019 la contribution était à l'article L. 834-1 du code de la sécurité
-sociale, qui n'est pas écrit ici. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : mêmes taux.
+sociale, qui n'est pas écrit ici. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : mêmes taux.
 
 ```catala-metadata
 déclaration énumération Texte:

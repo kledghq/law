@@ -14,7 +14,7 @@ l'article D. 241-3-2, abrogé. Le taux des travailleurs indépendants (article
 D. 613-1) n'est pas ici.
 
 Le texte ne fixe pas d'arrondi : la cotisation est au centime le plus proche.
-Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux égal.
+Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux égal.
 
 ```catala-metadata
 déclaration énumération Texte:

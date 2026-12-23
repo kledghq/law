@@ -12,7 +12,7 @@ rédaction, depuis le 1er janvier 2021 ; avant cette date la contribution
 n'est pas écrit ici.
 
 Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
-proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux égal.
+proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux égal.
 
 ```catala-metadata
 déclaration énumération Texte:

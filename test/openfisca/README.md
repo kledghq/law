@@ -6,8 +6,9 @@ one scope per parameter. Written by `python3 -I scripts/openfisca.py sync`
 (except openfisca_comparaisons.catala_fr, written by hand): do not edit.
 
 Values in force from 2002-03-31. These are OpenFisca's data, not the text of the
-law: an article in Catala (codes/) may use them as a starting point, and
-`openfisca_comparaisons.catala_fr` checks articles against them.
+law, and only for comparison: an article in Catala is written from its official
+text, and no article module and no API function may use them (law.py check
+fails). `openfisca_comparaisons.catala_fr` checks articles against them.
 
 | Module | OpenFisca folder | Parameters | Left out |
 |---|---|---|---|

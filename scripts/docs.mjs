@@ -1,7 +1,7 @@
 // Reference site of the law package: pnpm reference, written to docs/site.
 //
 // - catala/<Module>.html: one page per Catala module (codes/, normes/,
-//   formulaires/, openfisca/), the text of the law and the rules interleaved
+//   formulaires/, test/openfisca/), the text of the law and the rules interleaved
 //   as in the source, with the scopes (inputs, outputs and their types),
 //   the versions held (linked to Légifrance), the tests, the TypeScript
 //   function the module compiles to and the API functions that call it;
@@ -23,7 +23,7 @@ const camel = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/^./, (
 
 function moduleFiles() {
   const files = []
-  for (const dir of ['modules', 'openfisca']) {
+  for (const dir of ['modules', 'test/openfisca']) {
     for (const f of fs.readdirSync(path.join(root, dir))) {
       if (!f.endsWith('.catala_fr')) continue
       files.push(fs.realpathSync(path.join(root, dir, f)))
@@ -193,7 +193,7 @@ function group(mod) {
   if (r.startsWith('normes/')) return 'Normes comptables (ANC)'
   if (r.startsWith('formulaires/')) return 'Formulaires DGFiP'
   if (r.startsWith('accords/')) return 'Accords et textes paritaires'
-  if (r.startsWith('openfisca/')) return 'Paramètres OpenFisca'
+  if (r.startsWith('test/openfisca/')) return 'Paramètres OpenFisca'
   return 'Autres'
 }
 

@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """A bridge from OpenFisca to Catala: the parameters of openfisca-france
 (rates, thresholds and scales, with their dates and references) written as
-Catala modules in openfisca/, one module per OpenFisca folder.
+Catala modules in test/openfisca/, one module per OpenFisca folder.
 
-  openfisca.py sync      write openfisca/ from the OpenFisca parameters
-  openfisca.py check     check openfisca/ is what sync writes
+  openfisca.py sync      write test/openfisca/ from the OpenFisca parameters
+  openfisca.py check     check test/openfisca/ is what sync writes
   openfisca.py audit     compare each parameter with the article it cites, in
                          LEGI (~/legal-data/legi/legi.sqlite or LEGI_DB), and
-                         write openfisca/AUDIT.md
+                         write test/openfisca/AUDIT.md
 
 The parameters come from openfisca-france, the submodule
 vendor/openfisca-france (scripts/openfisca-checkout.sh checks out only
 openfisca_france/parameters, which is all this reads; OPENFISCA_DIR for
 another checkout), at the commit this repository pins, also written in
-openfisca/README.md. Each parameter becomes a
+test/openfisca/README.md. Each parameter becomes a
 scope named after it, with its values by date in a table and in Catala:
 
 - a value (a rate, an amount): scope with input date_appréciation and
@@ -30,7 +30,7 @@ keeps amounts in francs under the same unit. A parameter with another kind
 of value (text, a list) is left out and counted.
 
 The modules are data, not law: the law of an article stays in codes/, written
-from LEGI. openfisca/openfisca_comparaisons.catala_fr (written by hand) checks articles
+from LEGI. test/openfisca/openfisca_comparaisons.catala_fr (written by hand) checks articles
 in Catala against these modules, so a difference between these rules and OpenFisca
 fails the tests.
 """
@@ -45,13 +45,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from law import ascii_slug  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "openfisca")
+OUT = os.path.join(ROOT, "test", "openfisca")
 REPO = os.environ.get("OPENFISCA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "openfisca-france"))
 PARAMS = os.path.join(REPO, "openfisca_france", "parameters")
 # OpenFisca changes amounts from francs to euros on 2002-03-31 (it cites
 # regulation (EC) 974/98, article 14): earlier amounts are in francs.
 SINCE = "2002-03-31"
-# Files of openfisca/ that sync leaves alone: written by hand, or by audit.
+# Files of test/openfisca/ that sync leaves alone: written by hand, or by audit.
 HAND_WRITTEN = {"openfisca_comparaisons.catala_fr", "AUDIT.md"}
 LEGI_DB = os.environ.get("LEGI_DB", os.path.expanduser("~/legal-data/legi/legi.sqlite"))
 
@@ -342,8 +342,9 @@ def plan():
               "one scope per parameter. Written by `python3 -I scripts/openfisca.py sync`",
               "(except openfisca_comparaisons.catala_fr, written by hand): do not edit.", "",
               f"Values in force from {SINCE}. These are OpenFisca's data, not the text of the",
-              "law: an article in Catala (codes/) may use them as a starting point, and",
-              "`openfisca_comparaisons.catala_fr` checks articles against them.", "",
+              "law, and only for comparison: an article in Catala is written from its official",
+              "text, and no article module and no API function may use them (law.py check",
+              "fails). `openfisca_comparaisons.catala_fr` checks articles against them.", "",
               "| Module | OpenFisca folder | Parameters | Left out |", "|---|---|---|---|"]
     readme += [f"| [{m}]({m.lower()}.catala_fr) | `{f}` | {n} | {s} |" for m, f, n, s in summary]
     out[os.path.join(OUT, "README.md")] = "\n".join(readme) + "\n"
@@ -403,9 +404,9 @@ def fmt(x):
 # of date; the others explain why the figure is not in the article.
 REVIEWED = [
     (r"\.ret_pl\.assurance_vieillesse\.sous_1_pss$",
-     "Gap: D642-3, 1°, sets 8,73 % in its version in force since 2024-07-07 (LEGIARTI000049904651); 8,23 % before. Reported: openfisca/openfisca-france#2861."),
+     "Gap: D642-3, 1°, sets 8,73 % in its version in force since 2024-07-07 (LEGIARTI000049904651); 8,23 % before. Reported: test/openfisca/openfisca-france#2861."),
     (r"\.taux_attributions_gratuites_options$",
-     "Gap: L137-13, II, 2°, sets 30 % in its version in force since 2025-03-01 (LEGIARTI000051284578); 20 % from 2018. Reported: openfisca/openfisca-france#2862."),
+     "Gap: L137-13, II, 2°, sets 30 % in its version in force since 2025-03-01 (LEGIARTI000051284578); 20 % from 2018. Reported: test/openfisca/openfisca-france#2862."),
     (r"\.taxsal\.taux_maj$",
      "Not a gap: OpenFisca holds the increase over the 4,25 % rate (4,25 + 9,35 = 13,60 %, CGI 231, 2 bis)."),
     (r"\.csg\..*\bimposable\b",
@@ -519,7 +520,7 @@ def cmd_audit(args):
         out.append(f"| `{r['param']}` | {', '.join(fmt(x) for x in r['values'])} {r['unit']} ({r['since']}) | {art(r)} |")
     open(os.path.join(OUT, "AUDIT.md"), "w").write("\n".join(out) + "\n")
     print(f"{len(rows)} parameters cite a code article: {len(by['absent'])} absent, {len(by['no figure'])} with no figure of that kind, {len(by['found'])} found")
-    print("written openfisca/AUDIT.md")
+    print("written test/openfisca/AUDIT.md")
 
 
 def existing():
@@ -558,7 +559,7 @@ def main():
     sub = a.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
     sub.add_parser("check").set_defaults(fn=cmd_check)
-    au = sub.add_parser("audit", help="write openfisca/AUDIT.md: each parameter against the article it cites in LEGI")
+    au = sub.add_parser("audit", help="write test/openfisca/AUDIT.md: each parameter against the article it cites in LEGI")
     au.add_argument("--date", help="the date of the values and texts compared (default: today)")
     au.set_defaults(fn=cmd_audit)
     args = a.parse_args()
