@@ -36,7 +36,10 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib.files import differs  # noqa: E402
+from lib.paths import ROOT, rel  # noqa: E402
+
 ARTICLE = os.path.join(ROOT, "normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr")
 TS = os.path.join(ROOT, "src/api/pcg-plan-de-comptes.ts")
 BEGIN = "```catala\n# Comptes de la liste"
@@ -246,7 +249,7 @@ def parse_2019(text):
     flow = re.sub(r"Classe \d : [^0-9]*?(?=\d{2})|61/62 - Autres charges externes", " ", flow)
     marks = list(ACCOUNT_2019.finditer(flow))
     out = []
-    for m, nxt in zip(marks, marks[1:] + [None]):
+    for m, nxt in zip(marks, marks[1:] + [None], strict=True):
         label = flow[m.end():nxt.start() if nxt else len(flow)].strip()
         out.append((m.group(1), label))
     numbers = [n for n, _ in out]
@@ -256,7 +259,6 @@ def parse_2019(text):
 
 
 def catala_block_2019(accounts):
-    numbers = [a[0] for a in accounts]
     after = [n for n, _, _, _ in accounts]
     before = [n for n, _, _, new in accounts if not new]
     it = lambda xs: [n for n in xs if dict((a[0], a[2]) for a in accounts)[n] == "I"]
@@ -316,14 +318,14 @@ def main():
     a.add_argument("cmd", choices=["sync", "check"])
     cmd = a.parse_args().cmd
     article, article_2019, ts, n = wanted()
-    stale = [(p, c) for p, c in [(ARTICLE, article), (ARTICLE_2019, article_2019), (TS, ts)] if not os.path.exists(p) or open(p).read() != c]
+    stale = [(p, c) for p, c in [(ARTICLE, article), (ARTICLE_2019, article_2019), (TS, ts)] if differs(p, c)]
     if cmd == "sync":
         for p, c in stale:
             open(p, "w").write(c)
         print(f"pcg_comptes: {n} accounts, {len(stale)} files written")
         return
     for p, _ in stale:
-        print("error:", os.path.relpath(p, ROOT), "is not what pcg_comptes.py sync writes from the text of article 1121-1")
+        print("error:", rel(p), "is not what pcg_comptes.py sync writes from the text of article 1121-1")
     print(f"pcg_comptes: {n} accounts read from article 1121-1")
     sys.exit(1 if stale else 0)
 

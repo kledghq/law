@@ -26,9 +26,11 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import normes  # noqa: E402  (blocks, wrap, right_margin, Line, unquoted)
+import normes  # noqa: E402  (blocks, wrap, right_margin, unquoted)
+from lib.files import files_under, out_of_sync, write_changed  # noqa: E402
+from lib.paths import ROOT, rel  # noqa: E402
+from lib.pdflines import Line, read_tsv  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORMS = os.path.join(ROOT, "formulaires")
 IMPOTS_DIR = os.environ.get("IMPOTS_DIR", os.path.expanduser("~/legal-data/impots"))
 
@@ -787,13 +789,7 @@ def read_lines(name):
     path = os.path.join(IMPOTS_DIR, "lines", name + ".tsv")
     if not os.path.exists(path):
         sys.exit(f"{path} missing: put the PDF in {IMPOTS_DIR}/pdf and run ANC_DIR={IMPOTS_DIR} scripts/anc_lines.sh")
-    out = []
-    for raw in open(path, encoding="utf-8"):
-        f = raw.rstrip("\n").split("\t", 8)
-        page, cls, bold, size, x0, top, x1, bottom, text = f
-        text = re.sub(r"[  ]", " ", text).strip()
-        out.append(normes.Line(int(page), cls, bold == "1", float(size), float(x0), float(top), float(x1), float(bottom), text))
-    return out
+    return read_tsv(path)
 
 
 def unrotate(lines, rotated):
@@ -820,7 +816,7 @@ def unrotate(lines, rotated):
         for run in runs:
             text = " ".join(w.text for w in run)
             # Turned a quarter: the column becomes the row, the height the position along it.
-            out.append(normes.Line(page, run[0].cls, run[0].bold, run[0].size, 1000 - run[0].bottom, x,
+            out.append(Line(page, run[0].cls, run[0].bold, run[0].size, 1000 - run[0].bottom, x,
                                    1000 - run[-1].top, x + 8, text))
     return out
 
@@ -1163,7 +1159,7 @@ COVERAGE_MD = os.path.join(ROOT, "formulaires", "COVERAGE.md")
 def coverage_text():
     rows = coverage()
     per_form = {}
-    for src, part, boxes, covered, in_catala in rows:
+    for src, _part, boxes, covered, in_catala in rows:
         k = (src["name"], src["year"], src["dir"])
         t = per_form.setdefault(k, [0, 0, 0, 0])
         t[0] += 1
@@ -1216,21 +1212,13 @@ def cmd_coverage(args):
 
 
 def existing():
-    out = []
-    for d, _, fs in os.walk(FORMS):
-        out += [os.path.join(d, f) for f in fs if f.endswith(".md")]
-    return out
+    """The .md files sync owns: every one under formulaires/ but COVERAGE.md (coverage writes it)."""
+    return [p for p in files_under(FORMS, ".md") if p != COVERAGE_MD]
 
 
 def cmd_sync(args):
     want, _ = plan()
-    n = 0
-    for p, text in want.items():
-        if not os.path.exists(p) or open(p, encoding="utf-8").read() != text:
-            os.makedirs(os.path.dirname(p), exist_ok=True)
-            with open(p, "w", encoding="utf-8") as h:
-                h.write(text)
-            n += 1
+    n = write_changed(want)
     gone = [p for p in existing() if p not in want]
     for p in gone:
         os.remove(p)
@@ -1239,14 +1227,13 @@ def cmd_sync(args):
 
 def cmd_check(args):
     want, quotes = plan()
-    bad = [p for p, t in want.items() if not os.path.exists(p) or open(p, encoding="utf-8").read() != t]
-    bad += [p for p in existing() if p not in want]
+    bad = out_of_sync(want, existing())
     for p in bad[:20]:
-        print("error:", os.path.relpath(p, ROOT), "is not what sync writes")
+        print("error:", rel(p), "is not what sync writes")
     for p, body in sorted(quotes.items()):
         for para in normes.unquoted(p, body):
             bad.append(p)
-            print("error:", os.path.relpath(p, ROOT), "does not quote:", para[:80])
+            print("error:", rel(p), "does not quote:", para[:80])
     if not os.path.exists(COVERAGE_MD) or open(COVERAGE_MD, encoding="utf-8").read() != coverage_text():
         bad.append(COVERAGE_MD)
         print("error: formulaires/COVERAGE.md is stale: run formulaires.py coverage")

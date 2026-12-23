@@ -10,7 +10,7 @@ Markdown file per article, with the text of the regulation in force.
 
 The ANC regulations are not in LEGI: the source is the ANC's own consolidated
 texts (www.anc.gouv.fr), as PDF files in ~/legal-data/anc/pdf (or ANC_DIR).
-scripts/anc_lines.swift turns each PDF into lines tagged with their colour,
+scripts/anc_lines.sh (macos/anc_lines.swift) turns each PDF into lines tagged with their colour,
 ~/legal-data/anc/lines/<file>.tsv: in the ANC collections (recueils), black
 text is the regulation, blue text is the ANC's commentary (doctrine, not
 binding), grey is page furniture. Each line also has its box on the page:
@@ -33,9 +33,13 @@ import sys
 import textwrap
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from law import ascii_slug, folder_name, natural  # noqa: E402
+from law import folder_name  # noqa: E402
+from lib import markdown  # noqa: E402
+from lib.files import files_under, out_of_sync, remove_empty_dirs, write_changed  # noqa: E402
+from lib.paths import ROOT, rel  # noqa: E402
+from lib.pdflines import read_tsv  # noqa: E402
+from lib.text import ascii_slug  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NORMES = os.path.join(ROOT, "normes")
 ANC_DIR = os.environ.get("ANC_DIR", os.path.expanduser("~/legal-data/anc"))
 
@@ -200,8 +204,8 @@ SOURCES.append({
 })
 # The other regulations from 2018, as published (most amend a regulation
 # above, whose consolidated version already includes them): one entry each
-# in anc_reglements.json, written from the first page of their PDF.
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "anc_reglements.json"), encoding="utf-8") as _f:
+# in data/anc_reglements.json, written from the first page of their PDF.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "anc_reglements.json"), encoding="utf-8") as _f:
     SOURCES.extend(json.load(_f))
 
 KINDS = ["partie", "tome", "livre", "titre", "chapitre", "section", "sous-section", "paragraphe", "sous-paragraphe"]
@@ -219,24 +223,11 @@ BULLET = re.compile(r"^(?:[•▪◦·o]\s|[-–—]\s|\(?[0-9a-z]{1,3}[)°.]\s|
 ACCOUNT = re.compile(r"^(?:\d{2,8}\s+[A-ZÉÈÀÂÎÔ«(]|CLASSE \d)")
 
 
-# A line of the PDF: its box (x0, top, x1, bottom) in points from the page's
-# top left. Several lines with the same top are the cells of a table row.
-Line = collections.namedtuple("Line", "page cls bold size x0 top x1 bottom text")
-
-
 def read_lines(name):
     path = os.path.join(ANC_DIR, "lines", name + ".tsv")
     if not os.path.exists(path):
         sys.exit(f"{path} missing: run scripts/anc_lines.sh first (PDF files from www.anc.gouv.fr in ANC_DIR/pdf)")
-    out = []
-    for raw in open(path, encoding="utf-8"):
-        f = raw.rstrip("\n").split("\t", 8)
-        if len(f) < 9:
-            sys.exit(f"{path} is from an older scripts/anc_lines.sh (no positions): run it again")
-        page, cls, bold, size, x0, top, x1, bottom, text = f
-        text = re.sub(r"[\u00a0\u202f]", " ", text).strip()
-        out.append(Line(int(page), cls, bold == "1", float(size), float(x0), float(top), float(x1), float(bottom), text))
-    return out
+    return read_tsv(path)
 
 
 def article_num(s):
@@ -353,7 +344,7 @@ def table(block):
             i = max(range(len(cols)), key=lambda i: overlap(c, cols[i]))
             cells[i] = (cells[i] + " " + c.text).strip()
         grid.append([c.replace("|", "\\|") for c in cells])
-    return "\n".join(["| " + " | ".join(grid[0]) + " |", "|" + "---|" * len(cols)] + ["| " + " | ".join(r) + " |" for r in grid[1:]])
+    return markdown.table(grid)
 
 
 def blocks(lines, right):
@@ -582,26 +573,16 @@ def unquoted(path, body):
 
 
 def existing():
-    found = set()
-    for d, _, fs in os.walk(NORMES):
-        found |= {os.path.join(d, f) for f in fs if f.endswith(".md")}
-    return found
+    return set(files_under(NORMES, ".md"))
 
 
 def cmd_sync(args):
     want, summary, altered = plan(SOURCES)
-    written = 0
-    for p, c in want.items():
-        if not os.path.exists(p) or open(p).read() != c:
-            os.makedirs(os.path.dirname(p), exist_ok=True)
-            open(p, "w").write(c)
-            written += 1
+    written = write_changed(want)
     removed = existing() - set(want)
     for p in removed:
         os.remove(p)
-    for d, _, _ in sorted(os.walk(NORMES), key=lambda x: -len(x[0])):
-        if not os.listdir(d):
-            os.rmdir(d)
+    remove_empty_dirs(NORMES)
     for src, n, rep, com, left in summary:
         print(f"{src['folder']}: {n} articles, {rep} repealed left out, {com} with commentary, {len(left)} lines outside any article")
     for a in altered:
@@ -625,7 +606,7 @@ def cmd_implement(args):
         sys.exit("give the article_<number>.md of an article under normes/")
     out = md[:-3] + ".catala_fr"
     if os.path.exists(out):
-        sys.exit(f"{os.path.relpath(out, ROOT)} exists")
+        sys.exit(f"{rel(out)} exists")
     num = os.path.basename(md)[len("article_"):-3]
     name = f"{module_prefix(md)}_{num}"
     text = open(md).read().rstrip()
@@ -655,19 +636,19 @@ champ d'application À_écrire:
     body += "\n### Tests\n"
     open(out, "w").write(body)
     os.remove(md)
-    print(os.path.relpath(out, ROOT))
+    print(rel(out))
     print("Next: declare the scopes, write the code and the #[test] scopes; then normes.py sync and law.py sync (modules/ links).")
 
 
 def cmd_check(args):
     want, _, altered = plan(SOURCES)
-    stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c] + sorted(existing() - set(want))
+    stale = out_of_sync(want, existing())
     for p in stale[:20]:
-        print("error:", os.path.relpath(p, ROOT), "is not what sync writes")
+        print("error:", rel(p), "is not what sync writes")
     for p, body in sorted(IN_CATALA.items()):
         for para in unquoted(p, body):
             stale.append(p)
-            print("error:", os.path.relpath(p, ROOT), "does not quote:", para[:80])
+            print("error:", rel(p), "does not quote:", para[:80])
     for a in altered:
         print("error: words of", a, "differ from its PDF lines")
     print(f"normes: {len(want)} files compared with the ANC texts, the words of each article with its PDF lines; {len(IN_CATALA)} articles in Catala quote their text")

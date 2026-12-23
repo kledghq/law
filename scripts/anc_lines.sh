@@ -7,7 +7,7 @@
 set -eu
 dir=${ANC_DIR:-$HOME/legal-data/anc}
 bin=$(mktemp -d)/anc_lines
-swiftc -O "$(dirname "$0")/anc_lines.swift" -o "$bin"
+swiftc -O "$(dirname "$0")/macos/anc_lines.swift" -o "$bin"
 mkdir -p "$dir/lines"
 for f in "$dir"/pdf/*.pdf; do
   "$bin" "$f" "$dir/lines/$(basename "$f" .pdf).tsv"

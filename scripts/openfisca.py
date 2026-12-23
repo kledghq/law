@@ -42,9 +42,10 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from law import ascii_slug  # noqa: E402
+from lib.files import out_of_sync, write_changed  # noqa: E402
+from lib.paths import LEGI_DB, ROOT, rel  # noqa: E402
+from lib.text import ascii_slug  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "test", "openfisca")
 REPO = os.environ.get("OPENFISCA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "openfisca-france"))
 PARAMS = os.path.join(REPO, "openfisca_france", "parameters")
@@ -53,7 +54,6 @@ PARAMS = os.path.join(REPO, "openfisca_france", "parameters")
 SINCE = "2002-03-31"
 # Files of test/openfisca/ that sync leaves alone: written by hand, or by audit.
 HAND_WRITTEN = {"openfisca_comparaisons.catala_fr", "AUDIT.md"}
-LEGI_DB = os.environ.get("LEGI_DB", os.path.expanduser("~/legal-data/legi/legi.sqlite"))
 
 # OpenFisca folder -> module. prelevements_sociaux: one module per subfolder.
 GROUPS = [
@@ -430,7 +430,7 @@ def audit_rows(today):
     folders, data_of, _ = sources()
     rows = []
     for folder, mod, _ in folders:
-        for pname, path, data in params(folder, data_of):
+        for pname, _path, data in params(folder, data_of):
             meta = data.get("metadata") or {}
             ids = sorted(set(re.findall(r"LEGIARTI\d{12}", json.dumps(meta.get("reference") or {}))))
             keys = {db.execute("select code, num from art where id = ?", (i,)).fetchone() for i in ids} | title_articles(meta)
@@ -532,24 +532,20 @@ def existing():
 def cmd_sync(args):
     want, summary = plan()
     os.makedirs(OUT, exist_ok=True)
-    written = 0
-    for p, c in want.items():
-        if not os.path.exists(p) or open(p).read() != c:
-            open(p, "w").write(c)
-            written += 1
+    written = write_changed(want)
     removed = existing() - set(want)
     for p in removed:
         os.remove(p)
-    for m, f, n, s in summary:
+    for m, _f, n, s in summary:
         print(f"{m}: {n} parameters, {s} left out")
     print(f"{written} files written, {len(removed)} removed")
 
 
 def cmd_check(args):
     want, _ = plan()
-    stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c] + sorted(existing() - set(want))
+    stale = out_of_sync(want, existing())
     for p in stale[:20]:
-        print("error:", os.path.relpath(p, ROOT), "is not what sync writes")
+        print("error:", rel(p), "is not what sync writes")
     print(f"openfisca: {len(want)} files compared with the OpenFisca parameters")
     sys.exit(1 if stale else 0)
 

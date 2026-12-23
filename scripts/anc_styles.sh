@@ -8,7 +8,7 @@
 set -eu
 dir=${ANC_DIR:-$HOME/legal-data/anc}
 bin=$(mktemp -d)/anc_styles
-swiftc -O "$(dirname "$0")/anc_styles.swift" -o "$bin"
+swiftc -O "$(dirname "$0")/macos/anc_styles.swift" -o "$bin"
 mkdir -p "$dir/styles"
 for f in PCG--1er-janvier-2026 PCG_2019; do
   "$bin" "$dir/pdf/$f.pdf" "$dir/styles/$f.tsv"

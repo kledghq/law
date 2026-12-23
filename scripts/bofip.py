@@ -15,14 +15,17 @@ item is a pointer to a change already in the doctrine.
 BOFiP is doctrine, not law: it binds the administration toward taxpayers
 (LPF L80 A), not the courts. A Catala rule that relies on it says so.
 """
-import html
 import json
 import os
 import re
 import sys
 from html.parser import HTMLParser
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import markdown  # noqa: E402
+from lib.files import files_under, write_changed  # noqa: E402
+from lib.paths import ROOT  # noqa: E402
+
 BOFIP = os.path.join(ROOT, "bofip")
 SRC = os.environ.get("BOFIP_JSON", os.path.expanduser("~/legal-data/bofip/raw/bofip-vigueur.json"))
 HEADER = "Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit."
@@ -121,9 +124,7 @@ class Markdown(HTMLParser):
                 w = max(len(r) for r in rows)
                 rows = [r + [""] * (w - len(r)) for r in rows]
                 q = "> " * self.quote
-                self.out.append("\n".join([q + "| " + " | ".join(rows[0]) + " |",
-                                           q + "|" + "---|" * w]
-                                          + [q + "| " + " | ".join(r) + " |" for r in rows[1:]]))
+                self.out.append(markdown.table(rows, q))
             self.table = None
         elif tag in ("strong", "b"):
             self.text("**")
@@ -200,24 +201,13 @@ def plan():
 
 
 def existing():
-    out = {}
-    for d, _, fs in os.walk(BOFIP):
-        for f in fs:
-            if f.endswith(".md"):
-                out[os.path.relpath(os.path.join(d, f), BOFIP)] = os.path.join(d, f)
-    return out
+    """{path under bofip/: path} of every .md file."""
+    return {os.path.relpath(p, BOFIP): p for p in files_under(BOFIP, ".md")}
 
 
 def sync():
     files, have = plan(), existing()
-    written = 0
-    for rel, content in files.items():
-        p = os.path.join(BOFIP, rel)
-        if rel in have and open(p, encoding="utf-8").read() == content:
-            continue
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "w", encoding="utf-8").write(content)
-        written += 1
+    written = write_changed({os.path.join(BOFIP, rel): content for rel, content in files.items()})
     removed = 0
     for rel, p in have.items():
         if rel not in files:

@@ -111,7 +111,7 @@ read from the DILA dumps (`~/legal-data/kali`, `~/legal-data/legi`); the
 others (the convention of 2017, the Agirc-Arrco circulars, the communiqués of
 the AGS) from the documents of their issuer under
 `~/legal-data/accords/{raw,text}`, PDF turned into text by
-`scripts/pdf_text.swift`. `python3 -I scripts/accords.py sync` writes
+`scripts/macos/pdf_text.swift`. `python3 -I scripts/accords.py sync` writes
 `accords/` (one `.md` per article, its versions with their dates);
 `accords.py check` fails when it differs from the source or when an article
 in Catala does not quote its text; `accords.py implement accords/.../article_N.md`
