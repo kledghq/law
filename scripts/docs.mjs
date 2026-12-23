@@ -94,10 +94,12 @@ function parseModule(file) {
 function apiFunctions() {
   const fns = []
   const dir = path.join(root, 'src', 'api')
-  // common.ts holds the helpers the API files share, not rules.
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.ts') && x !== 'common.ts').sort()) {
+  // One folder per domain (tva/, paie/...); commun/ holds the helpers the API
+  // files share, not rules, and each index.ts only re-exports its domain.
+  const files = fs.readdirSync(dir, { recursive: true }).map((x) => x.split(path.sep).join('/'))
+  for (const f of files.filter((x) => x.endsWith('.ts') && !x.startsWith('commun/') && path.posix.basename(x) !== 'index.ts').sort()) {
     const src = fs.readFileSync(path.join(dir, f), 'utf8')
-    const aliases = Object.fromEntries([...src.matchAll(/import \* as (\w+) from '\.\.\/generated\/(\w+)\.js'/g)].map((m) => [m[1], m[2]]))
+    const aliases = Object.fromEntries([...src.matchAll(/import \* as (\w+) from '(?:\.\.\/)+generated\/(\w+)\.js'/g)].map((m) => [m[1], m[2]]))
     const parts = src.split(/\n(?=(?:\/\*\*[\s\S]*?\*\/\n)?export function )/)
     for (const p of parts) {
       const m = p.match(/(?:\/\*\*([\s\S]*?)\*\/\n)?export function (\w+)/)
