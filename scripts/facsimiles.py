@@ -21,7 +21,9 @@ import re
 import sqlite3
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib.paths import LEGI_DB, ROOT, rel  # noqa: E402
+
 SKIP = {"node_modules", "_build", "_targets", "vendor", "dist", "modules", ".git", "src", "test"}
 HEADING = re.compile(r"^###\s.*\|\s*((?:LEGI|JORF)ARTI\d{12})\s*$", re.M)
 # The sentence the DILA puts in place of an image, with the address of the PDF.
@@ -36,13 +38,13 @@ def held_ids():
             if f.endswith((".md", ".catala_fr")):
                 p = os.path.join(dirpath, f)
                 for i in HEADING.findall(open(p, encoding="utf-8").read()):
-                    ids.setdefault(i, os.path.relpath(p, ROOT))
+                    ids.setdefault(i, rel(p))
     return ids
 
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("--legi", default=os.environ.get("LEGI_DB", os.path.expanduser("~/legal-data/legi/legi.sqlite")))
+    a.add_argument("--legi", default=LEGI_DB)
     a.add_argument("--markdown", action="store_true")
     args = a.parse_args()
     if not os.path.exists(args.legi):

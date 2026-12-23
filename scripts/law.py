@@ -55,12 +55,13 @@ import os
 import re
 import sqlite3
 import sys
-import textwrap
-import unicodedata
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib.files import files_under, module_of, out_of_sync, remove_empty_dirs, write_changed  # noqa: E402
+from lib.paths import LEGI_DB, ROOT, rel  # noqa: E402
+from lib.text import ascii_slug, fill, natural, norm  # noqa: E402
+
 CODES = os.path.join(ROOT, "codes")
-DEFAULT_LEGI = os.path.expanduser("~/legal-data/legi/legi.sqlite")
 OPEN_END = "2999-01-01"
 
 # LEGI code alias -> (folder, name). These keep the folders and names given
@@ -92,11 +93,6 @@ ORDINALS = {
 }
 SUFFIXES = {"bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "nonies", "decies", "a", "b", "c", "d", "e", "f", "g", "h"}
 ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
-
-
-def ascii_slug(s):
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
 
 
 def roman(tok):
@@ -169,15 +165,6 @@ def place(code, path, num, ext=".md"):
 
 # ---------------------------------------------------------------- helpers
 
-def rel(p):
-    return os.path.relpath(p, ROOT)
-
-
-def norm(s):
-    s = s.replace("’", "'").replace(" ", " ").replace(" ", " ")
-    return re.sub(r"\s+", " ", s).strip()
-
-
 _catala = None
 
 
@@ -191,9 +178,8 @@ def catala_articles(normes=False):
     if _catala is None:
         out = {"codes": [], "normes": [], "formulaires": [], "accords": []}
         for top in out:
-            for d, _, fs in os.walk(os.path.join(ROOT, top)):
-                out[top] += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
-        _catala = {k: sorted(v) for k, v in out.items()}
+            out[top] = files_under(os.path.join(ROOT, top), ".catala_fr")
+        _catala = out
     return _catala["codes"] + (_catala["normes"] + _catala["formulaires"] + _catala["accords"] if normes else [])
 
 
@@ -256,8 +242,7 @@ def article_content(code, num, rows):
     for art_id, debut, fin, _, body in rows:
         dates = f"à compter du {debut}" if fin == OPEN_END else f"du {debut} au {fin}"
         lines += ["", f"### Version {dates} | {art_id}", ""]
-        paras = [re.sub(r"[ \t\r]+", " ", p).strip() for p in (body or "").split("\n") if p.strip()]
-        lines.append("\n\n".join(textwrap.fill(p, 78, break_long_words=False, break_on_hyphens=False) for p in paras))
+        lines.append(fill(body))
     return "\n".join(lines) + "\n"
 
 
@@ -302,7 +287,10 @@ def module_skeleton(code, num, rows):
     """An article module that compiles: declarations, version picker, the
     text of each version, an empty Tests section."""
     name = module_name(code, num)
-    tag = lambda debut: f"{ascii_slug(code).capitalize().replace('_', '')}{ascii_slug(num).replace('_', '')}_{debut.replace('-', '_')}"
+
+    def tag(debut):
+        return f"{ascii_slug(code).capitalize().replace('_', '')}{ascii_slug(num).replace('_', '')}_{debut.replace('-', '_')}"
+
     head, versions = article_content(code, num, rows).split("\n### Version", 1)
     # A version that never applied (it ends on or before its start, "mort-né")
     # keeps its text below but gets no constructor; of versions starting the
@@ -418,7 +406,7 @@ def plan(db, today, codes):
                 out[f] = article_content(code, num, rs)
             # folders on the way
             parent = root
-            for seg, name in zip(segments(path), [folder_name(x) for x in segments(path)]):
+            for seg, name in zip(segments(path), [folder_name(x) for x in segments(path)], strict=True):
                 child = os.path.join(parent, name)
                 folder(parent)["dirs"].add(child)
                 folder(child)["titles"].add(seg)
@@ -497,10 +485,7 @@ def plan(db, today, codes):
 
 def generated_files():
     """Files sync owns: every .md under codes/."""
-    found = []
-    for d, _, fs in os.walk(CODES):
-        found += [os.path.join(d, f) for f in fs if f.endswith(".md")]
-    return set(found)
+    return set(files_under(CODES, ".md"))
 
 
 def write_links():
@@ -529,19 +514,13 @@ def cmd_sync(args):
     db = db_open(args.legi)
     today = args.date or datetime.date.today().isoformat()
     want = plan(db, today, sync_codes(db, args))
-    written = removed = 0
-    for p, content in want.items():
-        if not os.path.exists(p) or open(p).read() != content:
-            os.makedirs(os.path.dirname(p), exist_ok=True)
-            open(p, "w").write(content)
-            written += 1
+    written = write_changed(want)
+    removed = 0
     for p in generated_files() - set(want):
         os.remove(p)
         removed += 1
     write_links()
-    for d, dirs, fs in sorted(os.walk(CODES), key=lambda x: -len(x[0])):
-        if not os.listdir(d):
-            os.rmdir(d)
+    remove_empty_dirs(CODES)
     n = sum(1 for p in want if os.path.basename(p) != "README.md" and p.endswith(".md")) - 1
     print(f"{n} articles in Markdown, {len(implemented(db))} in Catala; {written} files written, {removed} removed")
 
@@ -550,11 +529,7 @@ def cmd_sync(args):
 
 def modules():
     """{article file: module name} for every article in Catala: codes, ANC regulations, tax forms, accords."""
-    found = {}
-    for f in catala_articles(normes=True):
-        m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
-        found[f] = m.group(1) if m else None
-    return found
+    return {f: module_of(f) for f in catala_articles(normes=True)}
 
 
 def check_structure(errors):
@@ -687,8 +662,7 @@ def cmd_check(args):
         held = held_articles(db, errors)
         print(f"law text: {sum(len(v[2]) for v in held.values())} versions of {len(held)} articles in Catala checked against LEGI")
         want = plan(db, args.date or datetime.date.today().isoformat(), sync_codes(db, args))
-        stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c]
-        stale += sorted(generated_files() - set(want))
+        stale = out_of_sync(want, generated_files())
         for p in stale[:20]:
             errors.append(f"{rel(p)}: not what sync writes (run law.py sync)")
         if len(stale) > 20:
@@ -699,15 +673,11 @@ def cmd_check(args):
     sys.exit(1 if errors else 0)
 
 
-def natural(s):
-    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
-
-
 # ---------------------------------------------------------------- main
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("--legi", default=os.environ.get("LEGI_DB", DEFAULT_LEGI))
+    a.add_argument("--legi", default=LEGI_DB)
     a.add_argument("--date", help="day the law is read on (default: today)")
     sub = a.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("implement")

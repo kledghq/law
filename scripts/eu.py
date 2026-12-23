@@ -23,7 +23,11 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import markdown  # noqa: E402
+from lib.files import files_under, write_changed  # noqa: E402
+from lib.paths import ROOT  # noqa: E402
+
 EU = os.path.join(ROOT, "eu")
 RAW = os.environ.get("EU_DIR", os.path.expanduser("~/legal-data/eu/raw"))
 HEADER = "Written by `python3 -I scripts/eu.py sync` from the consolidated texts of the Publications Office: do not edit."
@@ -75,8 +79,7 @@ def blocks(e, indent=0):
             if rows:
                 w = max(len(r) for r in rows)
                 rows = [r + [""] * (w - len(r)) for r in rows]
-                out.append("\n".join(["| " + " | ".join(rows[0]) + " |", "|" + "---|" * w]
-                                     + ["| " + " | ".join(r) + " |" for r in rows[1:]]))
+                out.append(markdown.table(rows))
             continue
         if "grid-list" in k:
             cols = [x for x in c if x.tag == X + "div"]
@@ -192,7 +195,6 @@ def plan():
                 a["heading"], a["crumbs"] = heading, crumbs
                 if not a["versions"] or a["versions"][-1][1] != text:
                     a["versions"].append((d, text))
-            present = {rel for rel, *_ in parse(f)} if False else None
         dates = [d for d, _ in vs]
         for rel in order:
             a = arts[rel]
@@ -233,24 +235,14 @@ def fetch():
 
 
 def existing():
-    out = {}
-    for d, _, fs in os.walk(EU):
-        for f in fs:
-            if f.endswith(".md"):
-                out[os.path.relpath(os.path.join(d, f), EU)] = os.path.join(d, f)
-    return out
+    """{path under eu/: path} of every .md file."""
+    return {os.path.relpath(p, EU): p for p in files_under(EU, ".md")}
 
 
 def sync():
     files, have = plan(), existing()
-    written = removed = 0
-    for rel, content in files.items():
-        p = os.path.join(EU, rel)
-        if rel in have and open(p, encoding="utf-8").read() == content:
-            continue
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "w", encoding="utf-8").write(content)
-        written += 1
+    written = write_changed({os.path.join(EU, rel): content for rel, content in files.items()})
+    removed = 0
     for rel, p in have.items():
         if rel not in files:
             os.remove(p)

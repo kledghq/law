@@ -9,7 +9,8 @@ name: ci
 #   manifest.json match the Catala sources. The built package is loaded by
 #   each of its subpath exports.
 # - law: the checks of the law tree that need neither Docker nor the source
-#   databases (LEGI, KALI, the PDF lines of the ANC and of the forms).
+#   databases (LEGI, KALI, the PDF lines of the ANC and of the forms), and the
+#   lint (ruff, configured in pyproject.toml) and unit tests of scripts/.
 # - workflows: actionlint on .github/workflows.
 #
 # Stay local, because they need more than the repository: the Catala build
@@ -86,6 +87,12 @@ jobs:
 
       - name: The scripts compile
         run: python3 -m compileall -q scripts
+
+      - name: Lint the scripts
+        run: pipx run ruff==0.17.8 check scripts
+
+      - name: Unit tests of the scripts
+        run: python3 -m unittest discover -s scripts/tests
 
       - name: Every article in Catala has its module and its text
         run: python3 -I scripts/law.py check --structure-only

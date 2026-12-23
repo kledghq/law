@@ -9,7 +9,7 @@ text of every version.
   accords.py implement accords/.../article_35.md
                          turn an article into an article in Catala
   accords.py text        extract the text of the downloaded documents
-                         (raw/*.pdf with scripts/pdf_text.swift, raw/*.html)
+                         (raw/*.pdf with scripts/macos/pdf_text.swift, raw/*.html)
 
 Three kinds of sources, all official:
 
@@ -51,13 +51,14 @@ import os
 import re
 import subprocess
 import sys
-import textwrap
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from law import ascii_slug, folder_name, natural, norm, segments  # noqa: E402
+from law import folder_name, segments  # noqa: E402
+from lib.files import files_under, module_of, out_of_sync, remove_empty_dirs, write_changed  # noqa: E402
+from lib.paths import ROOT, rel  # noqa: E402
+from lib.text import ascii_slug, fill, natural, norm  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACCORDS = os.path.join(ROOT, "accords")
 KALI_DIR = os.environ.get("KALI_DIR", os.path.expanduser("~/legal-data/kali/x"))
 LEGI_TEXTES = os.environ.get("LEGI_TEXTES", os.path.expanduser("~/legal-data/legi/textes"))
@@ -439,11 +440,6 @@ def place(a, ext):
     return os.path.join(*folders), f"article_{ascii_slug(a['num'])}{ext}"
 
 
-def fill(body):
-    paras = [re.sub(r"[ \t\r]+", " ", p).strip() for p in (body or "").split("\n") if p.strip()]
-    return "\n\n".join(textwrap.fill(p, 78, break_long_words=False, break_on_hyphens=False) for p in paras)
-
-
 def heading(v):
     dates = f"à compter du {v['debut']}" if v["fin"] == OPEN_END else f"du {v['debut']} au {v['fin']}"
     return f"### Version {dates} | {v['id']}"
@@ -467,15 +463,7 @@ def article_content(a):
 
 
 def catala_files():
-    out = []
-    for d, _, fs in os.walk(ACCORDS):
-        out += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
-    return sorted(out)
-
-
-def module_of(path):
-    m = re.match(r"^> Module (\S+)$", open(path).readline().strip())
-    return m.group(1) if m else None
+    return files_under(ACCORDS, ".catala_fr")
 
 
 def plan():
@@ -534,14 +522,7 @@ def plan():
 
 
 def generated_files():
-    found = []
-    for d, _, fs in os.walk(ACCORDS):
-        found += [os.path.join(d, f) for f in fs if f.endswith(".md")]
-    return set(found)
-
-
-def rel(p):
-    return os.path.relpath(p, ROOT)
+    return set(files_under(ACCORDS, ".md"))
 
 
 # ---------------------------------------------------------------- commands
@@ -550,13 +531,8 @@ def cmd_sync(args):
     want = plan()
     for p in generated_files() - set(want):
         os.remove(p)
-    for p, c in want.items():
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        if not os.path.exists(p) or open(p).read() != c:
-            open(p, "w").write(c)
-    for d, _, _ in sorted(os.walk(ACCORDS), key=lambda x: -len(x[0])):
-        if not os.listdir(d):
-            os.rmdir(d)
+    write_changed(want)
+    remove_empty_dirs(ACCORDS)
     print(f"accords: {len(want)} files")
 
 
@@ -705,9 +681,7 @@ def cmd_check(args):
     errors = []
     n = check_catala(errors)
     want = plan()
-    stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c]
-    stale += sorted(generated_files() - set(want))
-    for p in stale:
+    for p in out_of_sync(want, generated_files()):
         errors.append(f"{rel(p)}: not what sync writes (run accords.py sync)")
     print(f"accords: {len(catala_files())} articles in Catala, {n} versions checked; {len(want)} files compared with the sources")
     for e in errors:
@@ -726,7 +700,7 @@ def cmd_text(args):
         if ext == ".pdf":
             if tool is None:
                 tool = os.path.join(out, ".pdf_text")
-                subprocess.run(["swiftc", "-O", os.path.join(ROOT, "scripts", "pdf_text.swift"), "-o", tool], check=True)
+                subprocess.run(["swiftc", "-O", os.path.join(ROOT, "scripts", "macos", "pdf_text.swift"), "-o", tool], check=True)
             subprocess.run([tool, os.path.join(raw, f), dest], check=True, stderr=subprocess.DEVNULL)
         elif ext == ".html":
             s = open(os.path.join(raw, f), encoding="utf-8").read()
