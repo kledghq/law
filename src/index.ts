@@ -4,7 +4,7 @@
  * TypeScript (src/generated) by the TypeScript backend of the Catala fork,
  * https://github.com/kledghq/catala (branch typescript-backend). Regenerate
  * with scripts/generate.sh; never edit generated/ by hand (the manifest test
- * fails). The whole workflow: README.md.
+ * fails). The whole workflow: docs/ and CONTRIBUTING.md.
  *
  * The typed API over the compiled rules:
  *
