@@ -365,8 +365,9 @@ on `main`. Two other workflows:
   archives of the DILA, runs `law.py sync` and the full `law.py check`, and
   opens a pull request on `law/watch` with the changes (or the issue "Law
   watch" when an article in Catala no longer matches the law).
-- `publish.yml`, on a tag `vX.Y.Z`: runs the CI, then publishes
-  `@kledg/law` to npm.
+- `publish.yml`, on a tag `vX.Y.Z`: runs the CI, checks that CHANGELOG.md
+  has a section for the version, publishes `@kledg/law` to npm and creates
+  the GitHub release from that section.
 
 Some checks stay local, because they need more than the repository: the
 Catala build (`scripts/generate.sh`, in Docker), `normes.py`, `formulaires.py`

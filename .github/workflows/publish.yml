@@ -9,7 +9,10 @@ name: publish
 # Publishing uses npm trusted publishing (OIDC): no npm token is stored. The
 # package's settings on npmjs.com must list this repository and this workflow
 # file as its trusted publisher. So it runs only in kledghq/law: in a fork,
-# a tag skips both jobs instead of failing.
+# a tag skips every job instead of failing.
+#
+# CHANGELOG.md must have a section for the version: once published, the tag
+# gets a GitHub release with that section as its notes.
 
 on:
   push:
@@ -61,6 +64,11 @@ jobs:
           v="$(node -p 'require("./package.json").version')"
           [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "Tag ${GITHUB_REF_NAME} but package.json says $v"; exit 1; }
 
+      - name: CHANGELOG.md has a section for the version
+        run: |
+          v="$(node -p 'require("./package.json").version')"
+          scripts/changelog-section.sh "$v" > /dev/null
+
       - name: Build and check the package
         run: |
           pnpm build
@@ -75,3 +83,20 @@ jobs:
       - name: Publish
         if: github.ref_type == 'tag' || inputs.dry_run == false
         run: npm publish --provenance
+
+  release:
+    if: github.repository == 'kledghq/law' && github.ref_type == 'tag'
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: GitHub release from the CHANGELOG.md section
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/changelog-section.sh "${GITHUB_REF_NAME#v}" > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

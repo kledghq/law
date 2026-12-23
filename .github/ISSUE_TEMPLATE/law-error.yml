@@ -1,0 +1,44 @@
+name: Law error
+description: A rule does not match the text of the law
+labels: [law-error]
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Article
+      description: The text and the article, e.g. CGI art. 219, CSS L241-6, PCG art. 214-13.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: The day the rule is applied for (asOf), yyyy-mm-dd.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What the package returns
+      description: The function called, its input and its result.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the law says
+      description: The expected result, quoting the text.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to Légifrance, the Journal officiel, the ANC regulation or the form notice.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of @kledg/law

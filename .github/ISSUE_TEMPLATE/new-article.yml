@@ -1,0 +1,27 @@
+name: New article in Catala
+description: Ask for, or announce, an article to write in Catala
+labels: [new-article]
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Article
+      description: The text and the article, e.g. CGI art. 39 C.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What it should compute
+      description: The inputs, the result, and the dates it should cover.
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who writes it
+      options:
+        - I will write it
+        - I am asking for it
+    validations:
+      required: true
