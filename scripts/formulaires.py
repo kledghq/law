@@ -1187,7 +1187,7 @@ def coverage_text():
             out += [f"### {src['name']} {src['year']}", ""]
             last = src["dir"]
         state = "in Catala" if in_catala else "text only"
-        rel = f"formulaires/{src['dir']}/article_{part['num']}.{'catala_fr' if in_catala else 'md'}"
+        rel = f"{src['dir']}/article_{part['num']}.{'catala_fr' if in_catala else 'md'}"
         out.append(f"- [{part['label']}]({rel}) ({state}): {len(covered)} of {len(boxes)} boxes")
         if boxes:
             yes = [b for b in boxes if b in covered]
