@@ -4,8 +4,10 @@ name: ci
 # before publishing. Three jobs, and `ci`, which is green only when they all
 # are (the one to require in the branch protection of main):
 #
-# - typescript: the npm package. The tests include test/manifest.test.ts, which
-#   checks that src/generated and manifest.json match the Catala sources.
+# - typescript: the npm package. The tests include
+#   test/package/manifest.test.ts, which checks that src/generated and
+#   manifest.json match the Catala sources. The built package is loaded by
+#   each of its subpath exports.
 # - law: the checks of the law tree that need neither Docker nor the source
 #   databases (LEGI, KALI, the PDF lines of the ANC and of the forms).
 # - workflows: actionlint on .github/workflows.
@@ -59,6 +61,20 @@ jobs:
             const r = L.maxPaymentDueDate({ asOf: "2026-01-10" });
             if (!r.applicable) process.exit(1);
             console.log("package loads:", r.version, r.maxDueDate);
+          '
+
+      # Each subpath of "exports" is imported by the package name: from the
+      # repository root, node resolves @kledg/law to this package (self-reference).
+      - name: Every subpath export loads
+        run: |
+          node --input-type=module -e '
+            const pkg = JSON.parse(await (await import("node:fs/promises")).readFile("package.json", "utf8"));
+            for (const sub of Object.keys(pkg.exports)) {
+              const name = "@kledg/law" + sub.slice(1);
+              const n = Object.keys(await import(name)).length;
+              if (n === 0) throw new Error(name + " exports nothing");
+              console.log(name, n);
+            }
           '
 
   law:
