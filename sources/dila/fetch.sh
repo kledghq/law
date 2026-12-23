@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build and update the LEGI database the scripts read (law.py, kledg.py...)
+# Build and update the LEGI database the scripts read (law.py, openfisca.py audit...)
 # from the DILA open data only: https://echanges.dila.gouv.fr/OPENDATA, no
 # Légifrance site, no account. Run by .github/workflows/law-watch.yml, and by
 # hand:
