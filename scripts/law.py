@@ -641,12 +641,15 @@ def check_openfisca_use(errors):
             if re.match(r"^>\s*Usage de Openfisca_", line):
                 errors.append(f"{rel(f)}:{i}: uses an OpenFisca module (OpenFisca is for comparisons in test/openfisca/ only)")
     api = os.path.join(ROOT, "src", "api")
-    for name in sorted(os.listdir(api)) if os.path.isdir(api) else []:
-        if not name.endswith(".ts"):
-            continue
-        for i, line in enumerate(open(os.path.join(api, name)), 1):
-            if re.search(r"""from\s+['"]\.\./generated/Openfisca_""", line) or re.search(r"""import\(['"]\.\./generated/Openfisca_""", line):
-                errors.append(f"src/api/{name}:{i}: imports an OpenFisca module (OpenFisca is for comparisons in test/openfisca/ only)")
+    openfisca = re.compile(r"""(?:from\s+|import\(\s*)['"](?:\.\.?/)+(?:[\w-]+/)*generated/Openfisca_""")
+    for d, _, names in sorted(os.walk(api)):
+        for name in sorted(names):
+            if not name.endswith(".ts"):
+                continue
+            path = os.path.join(d, name)
+            for i, line in enumerate(open(path), 1):
+                if openfisca.search(line):
+                    errors.append(f"{rel(path)}:{i}: imports an OpenFisca module (OpenFisca is for comparisons in test/openfisca/ only)")
 
 
 def cmd_check(args):
