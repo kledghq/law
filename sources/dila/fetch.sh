@@ -59,7 +59,10 @@ jorf_listing="$(listing JORF)"
 legi_full="$(full "$legi_listing" legi)"
 jorf_full="$(full "$jorf_listing" jorf)"
 [ -n "$legi_full" ] && [ -n "$jorf_full" ] || { echo "no full archive in $BASE/LEGI/ or $BASE/JORF/" >&2; exit 1; }
-want="legi=$legi_full jorf=$jorf_full tracked=$(cksum < "$HERE/tracked.tsv" | cut -d' ' -f1)"
+# tree: the layout of LEGI_ROOT. Raise it when the way the archives are
+# applied changes, so the next run builds the tree again (2: the deletions of
+# the daily archives apply to the uncodified texts too).
+want="tree=2 legi=$legi_full jorf=$jorf_full tracked=$(cksum < "$HERE/tracked.tsv" | cut -d' ' -f1)"
 
 mkdir -p "$LEGI_ROOT/full" "$LEGI_ROOT/daily" "$JORF_ROOT/full" "$JORF_ROOT/daily"
 if [ -f "$STATE" ] && [ "$(cat "$STATE")" = "$want" ] && [ -d "$LEGI_ROOT/codes" ]; then
