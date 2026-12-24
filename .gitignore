@@ -1,9 +1,14 @@
+# Dependencies
 node_modules
+
+# Build outputs: the Catala build, its module links, the npm build and the
+# reference site
 _build/
 _targets/
-__pycache__/
-dist/
-docs/site/
 modules/
+dist/
+_site/
+
+# Local
 .claude/
 .law-tools/

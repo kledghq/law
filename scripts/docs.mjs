@@ -1,4 +1,4 @@
-// Reference site of the law package: pnpm reference, written to docs/site.
+// Reference site of the law package: pnpm reference, written to _site.
 //
 // - catala/<Module>.html: one page per Catala module (codes/, normes/,
 //   formulaires/, test/openfisca/), the text of the law and the rules interleaved
@@ -13,7 +13,7 @@ import path from 'node:path'
 import { marked } from 'marked'
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
-const out = path.join(root, 'docs', 'site')
+const out = path.join(root, '_site')
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -229,4 +229,4 @@ const fns = apiFunctions()
 for (const m of mods) fs.writeFileSync(path.join(out, 'catala', `${m.name}.html`), modulePage(m, fns.filter((f) => f.modules.includes(m.name))))
 fs.writeFileSync(path.join(out, 'index.html'), indexPage(mods, fns))
 execFileSync(path.join(root, 'node_modules', '.bin', 'typedoc'), ['--entryPoints', 'src/index.ts', '--out', path.join(out, 'api'), '--tsconfig', 'tsconfig.build.json', '--name', `@kledg/law ${pkg.version}`, '--readme', 'none', '--excludeExternals', '--logLevel', 'Warn'], { cwd: root, stdio: 'inherit' })
-console.log(`docs/site: ${mods.length} Catala modules, ${fns.length} API functions`)
+console.log(`_site: ${mods.length} Catala modules, ${fns.length} API functions`)

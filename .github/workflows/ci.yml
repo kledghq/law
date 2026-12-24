@@ -2,7 +2,7 @@ name: ci
 
 # Checks every pull request and every push to main; publish.yml runs it too
 # before publishing. Three jobs, and `ci`, which is green only when they all
-# are (the one to require in the branch protection of main):
+# are:
 #
 # - typescript: the npm package. The tests include
 #   test/package/manifest.test.ts, which checks that src/generated and

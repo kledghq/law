@@ -22,10 +22,12 @@ scripts/        build: generate.sh, run.sh, catala.sh, links.mjs (modules/),
 .github/        CI, one watch per source (watch-<source>.yml, _watch.yml), npm publish
 manifest.json   compiler commit, hash of every source and output
 clerk.toml      Catala build: includes modules/ and test/openfisca/
+.gitattributes  the files written by a tool, folded by GitHub in pull requests
+.editorconfig   whitespace rules
 ```
 
 Derived, not in git: `modules/` (one link per article in Catala,
-`scripts/links.mjs`), `_build/` (Catala), `dist/` (npm build), `docs/site/` (`pnpm
+`scripts/links.mjs`), `_build/` (Catala), `dist/` (npm build), `_site/` (`pnpm
 reference`).
 
 The tools that read the official sources (download, `sync`, `check`,

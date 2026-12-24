@@ -46,4 +46,4 @@ package-wide tests and `test/transverse/` those that span several domains.
 
 ## Reference site
 
-`pnpm reference` writes a static reference site to `docs/site` (not committed): one page per Catala module, with the law text and the rules interleaved, its scopes and their types, the versions held (linked to Légifrance), its tests, the TypeScript function it compiles to and the API functions that call it; and the TypeScript API by TypeDoc.
+`pnpm reference` writes a static reference site to `_site` (not committed): one page per Catala module, with the law text and the rules interleaved, its scopes and their types, the versions held (linked to Légifrance), its tests, the TypeScript function it compiles to and the API functions that call it; and the TypeScript API by TypeDoc.
