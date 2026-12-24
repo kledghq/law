@@ -1,4 +1,4 @@
-## Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat, article 5
+## Décret n° 95-85 du 26 janvier 1995 relatif à la taxe sur les surfaces commerciales, article 5
 
 __
 

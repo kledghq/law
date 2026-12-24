@@ -180,7 +180,6 @@ Articles in force on 2026-12-24 or later. Written by `python3 -I scripts/law.py 
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
 - [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles, 2 in Catala
 - [Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements](textes_non_codifies/decrets/decret_85_1073/README.md): 3 articles, 2 in Catala
-- [Décret n°95-85 du 26 janvier 1995 relatif à la taxe d'aide au commerce et à l'artisanat](textes_non_codifies/decrets/decret_95_85/README.md): 6 articles, 2 in Catala
 - [Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique](textes_non_codifies/decrets/decret_2008_1354/README.md): 5 articles, 1 in Catala
 - [Décret n° 2008-1394 du 19 décembre 2008 portant fixation du plafond de la sécurité sociale pour 2009](textes_non_codifies/decrets/decret_2008_1394/README.md): 0 article
 - [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala
@@ -201,7 +200,9 @@ Articles in force on 2026-12-24 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2024-688 du 5 juillet 2024 fixant les modalités de calcul des cotisations et contributions sociales des travailleurs indépendants](textes_non_codifies/decrets/decret_2024_688/README.md): 7 articles
 - [Décret n° 2024-951 du 23 octobre 2024 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2024_951/README.md): 3 articles, 1 in Catala
 - [Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2025_1228/README.md): 4 articles, 1 in Catala
+- [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
 - [Décret n° 2026-677 du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/decrets/decret_2026_677/README.md): 19 articles
+- [Décret n° 95-85 du 26 janvier 1995 relatif à la taxe sur les surfaces commerciales](textes_non_codifies/decrets/decret_95_85/README.md): 6 articles, 2 in Catala
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 926 articles, 24 in Catala
 - [Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1).](textes_non_codifies/lois/loi_2004_575/README.md): 86 articles, 1 in Catala
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
