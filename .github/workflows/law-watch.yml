@@ -145,7 +145,16 @@ jobs:
             git checkout -B "$branch"
             git add -A
             git commit -q -m "Law: LEGI up to ${last:-the full archive}" -m "Written by the law-watch workflow (sources/dila/fetch.sh, law.py sync)."
-            git push -f origin "$branch"
+            # The branch starts again from main each run. Moving the old
+            # branch onto it would also carry the workflow files changed on
+            # main since, which the token of GitHub Actions may not push
+            # (no workflows permission): delete it first, then push it anew.
+            # Deleting the branch closes its pull request; a new one opens
+            # below with this run's report.
+            if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+              git push origin --delete "$branch"
+            fi
+            git push origin "$branch"
             pr="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')"
             if [ -n "$pr" ]; then
               gh pr edit "$pr" --title "Law watch $day" --body-file "$report.cut"
