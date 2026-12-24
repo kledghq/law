@@ -45,7 +45,7 @@ jobs:
       JORF_ROOT: /home/runner/legal/jorf
       LEGI_DB: /home/runner/legal/legi/legi.sqlite
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Tools (bsdtar as tar, sqlite3, rsync) and disk room
         run: |
@@ -60,7 +60,7 @@ jobs:
           df -h "$LEGI_ROOT"
 
       - name: The tree of the last run
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             /home/runner/legal/legi/codes
@@ -75,7 +75,7 @@ jobs:
         run: sources/dila/fetch.sh
 
       - name: Keep the tree for the next run
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             /home/runner/legal/legi/codes
