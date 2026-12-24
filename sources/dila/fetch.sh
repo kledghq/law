@@ -98,7 +98,7 @@ legi_ids="$(awk -F'\t' '$1 == "legi" { print $2 }' "$HERE/tracked.tsv")"
 [ -z "$jorf_ids" ] || "$PY" -I "$HERE/textes.py" jorf $jorf_ids >/dev/null
 "$PY" -I "$HERE/textes.py" titles
 # shellcheck disable=SC2086
-[ -z "$legi_ids" ] || "$PY" -I "$HERE/textes.py" extract $legi_ids >/dev/null
+[ -z "$legi_ids" ] || "$PY" -I "$HERE/textes.py" extract $legi_ids
 
 # Done: remember what was applied and drop the archives.
 for f in $new_legi; do echo "$f" >> "$LEGI_ROOT/applied.txt"; rm -f "$LEGI_ROOT/daily/$f"; done
