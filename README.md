@@ -39,15 +39,16 @@ import { corporateTax } from '@kledg/law/impot-societes'
 
 const is = corporateTax({
   asOf: '2026-12-31',            // closing day of the exercice
-  taxableProfitCents: 10_000_000,
+  taxableProfitCents: 10_000_000, // 100 000 €
   turnoverCents: 50_000_000,
   length: { months: 12 },
   capitalFullyPaidUp: true,
   heldByNaturalPersons75: true,
 })
 // is.applicable === true, is.version === 'Cgi219_2026'
-// is.reducedTaxCents === 637_500 (15 % up to 42 500 €), is.normalTaxCents === 1_437_500
-// is.sources[0].url: CGI art. 219 on Légifrance
+// is.reducedTaxCents === 637_500 (15 % up to 42 500 €)
+// is.normalTaxCents === 1_437_500 (25 % above), is.taxCents === 2_075_000
+// is.sources[0]: { label: 'CGI, art. 219, I', url: Légifrance, LEGIARTI000053542939 }
 ```
 
 Every function takes the day it applies on (`asOf`) and returns
@@ -57,6 +58,52 @@ a guess. The API is grouped by domain (`tva`, `impot-societes`, `paie`,
 subpath or from `@kledg/law`: see [the npm package](docs/package.md) and the
 reference site, one page per Catala module with the law and the rules
 interleaved.
+
+### From the Catala to the function
+
+There are two layers, and only the second is the API.
+
+**1. The code generated from the Catala** (`src/generated/<Module>.ts`, not
+exported). Its names come from the Catala, mechanically. The article 219 of
+the CGI, in
+[`codes/code_general_des_impots/.../article_219.catala_fr`](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr),
+declares:
+
+```catala
+> Module Cgi_219
+
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi219_2023
+  -- Cgi219_2026
+
+déclaration champ d'application ImpôtSurLesSociétés:
+  entrée date_appréciation contenu date
+  entrée bénéfice_imposable contenu argent
+  ...
+  résultat impôt_taux_réduit contenu argent
+```
+
+and compiles to:
+
+| Catala | Generated TypeScript |
+| --- | --- |
+| `> Module Cgi_219` | `src/generated/Cgi_219.ts` |
+| scope `ImpôtSurLesSociétés` | function `impotSurLesSocietes(input)`: camelCase, accents dropped |
+| `entrée bénéfice_imposable` | input field `beneficeImposableIn` (suffix `In`) |
+| `résultat impôt_taux_réduit` | result field `impotTauxReduit` |
+| enumeration `Texte`, case `Cgi219_2026` | `Texte`, a value with `tag: 'Cgi219_2026'` |
+| `argent`, `date`, `décimal` | values of `@kledg/catala-runtime` (`Money`, a bigint of cents; `CDate`; `Decimal`) |
+
+**2. The API** (`src/api/<domain>/`), written by hand on top of it, in
+English, with plain types: cents as integers, days as `yyyy-mm-dd` strings.
+`corporateTax` (in
+[`src/api/impot-societes/impot-societes.ts`](src/api/impot-societes/impot-societes.ts))
+asks `texteApplicable` which version of the article applies on `asOf`,
+returns `{ applicable: false }` when none does, calls
+`impotSurLesSocietes`, turns the amounts back into cents and adds the
+version and its source. Its name is chosen, not derived: only `version`
+carries a Catala name, the case of `Texte` that applied.
 
 ## Documentation
 
