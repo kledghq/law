@@ -105,7 +105,12 @@ export function exemptOvertimeNet(input: { asOf: string; overtimeGrossCents: num
 // Deadline of the DSN (CSS art. R133-14, R243-6)
 
 const R243_6_IDS: Versions<Payment.Texte> = { Securitesocialer2436_2018_01_01: 'LEGIARTI000034668597' }
-const R133_14_IDS: Versions<Dsn.Texte> = { Securitesocialer13314_2024_01_01: 'LEGIARTI000048863743', Securitesocialer13314_2026_07_01: 'LEGIARTI000054167679' }
+const R133_14_IDS: Versions<Dsn.Texte> = {
+  Securitesocialer13314_2024_01_01: 'LEGIARTI000048863743',
+  Securitesocialer13314_2026_07_01: 'LEGIARTI000054167679',
+  Securitesocialer13314_2026_12_23: 'LEGIARTI000055315251',
+  Securitesocialer13314_2027_07_01: 'LEGIARTI000055315451',
+}
 
 export interface DsnDeadlineInput {
   /** Any day of the month of the pay declared (the period of work). */
@@ -169,7 +174,14 @@ function headcount(n: number): R.Integer {
 // arrêté du 2 juillet 2013, art. 1)
 
 const EVENT_DELAY_IDS: Versions<EventDelay.Texte> = { Arrete201307026834221_2013_07_11: 'LEGIARTI000027684779' }
-const R133_13_IDS: Versions<Dsn.Texte> = { Securitesocialer13314_2024_01_01: 'LEGIARTI000048863811', Securitesocialer13314_2026_07_01: 'LEGIARTI000054167711' }
+// R133-13 by the rédaction of R133-14 in force: its version of 2026-07-01
+// still applies after R133-14's of 2026-12-23 and 2027-07-01.
+const R133_13_IDS: Versions<Dsn.Texte> = {
+  Securitesocialer13314_2024_01_01: 'LEGIARTI000048863811',
+  Securitesocialer13314_2026_07_01: 'LEGIARTI000054167711',
+  Securitesocialer13314_2026_12_23: 'LEGIARTI000054167711',
+  Securitesocialer13314_2027_07_01: 'LEGIARTI000054167711',
+}
 const EVENT_DELAY_LABEL = 'Arrêté du 2 juillet 2013 fixant le délai de transmission des événements dans le cadre de la déclaration sociale nominative, art. 1'
 
 /** The employer's data that the monthly DSN deadline depends on. */

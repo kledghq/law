@@ -8,6 +8,28 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+### Added
+
+- CSS art. R133-14: the rédactions of 2026-12-23 and 2027-07-01 (décret
+  n° 2026-1214 du 21 décembre 2026). The DSN deadlines are the same;
+  `dsnDeadline` and the event deadlines now cite these versions from those
+  dates.
+
+### Changed
+
+- The law tree follows LEGI up to `LEGI_20261223-220122.tar.gz`.
+
+### Fixed
+
+- The DILA tree: the folder deletions of the daily archives
+  (`liste_suppression_legi_dossier.dat`) now apply to the uncodified texts.
+  A text moved from `TNC_non_vigueur` to `TNC_en_vigueur` when it comes into
+  force (the décret n° 2026-1082, SMIC) no longer loses its articles in the
+  law-watch run. A text with several version files takes the title of the
+  last one on every system.
+- law-watch pushes `law/watch` anew from main, so a change of the workflows
+  on main no longer stops the push.
+
 ## 0.48.0 - 2026-12-23
 
 ### Added
