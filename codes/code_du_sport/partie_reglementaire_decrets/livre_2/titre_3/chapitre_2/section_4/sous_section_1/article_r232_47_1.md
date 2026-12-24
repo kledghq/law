@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043907206
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043907206
 
 Le sportif se présente au contrôle dans les conditions prévues par la
 notification qui lui a été transmise.

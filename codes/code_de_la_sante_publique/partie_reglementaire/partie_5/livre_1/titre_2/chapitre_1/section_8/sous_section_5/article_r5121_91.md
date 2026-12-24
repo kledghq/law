@@ -2,22 +2,32 @@
 
 _Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre Ier : Dispositions générales ; Section 8 : Médicaments soumis à prescription restreinte ; Sous-section 5 : Médicaments à prescription réservée à certains médecins spécialistes._
 
-### Version à compter du 2004-08-08 | LEGIARTI000006914836
+### Version à compter du 2026-12-24 | LEGIARTI000055326697
 
 Le classement dans la catégorie des médicaments à prescription réservée à
-certains médecins spécialistes a les effets suivants :
+certains médecins a les effets suivants :
 
-1° La prescription ou la prescription initiale du médicament est réservée aux
-médecins auxquels a été reconnue une qualification de spécialiste dans les
-conditions prévues par le décret n° 2004-252 du 19 mars 2004 relatif aux
-conditions dans lesquelles les docteurs en médecine peuvent obtenir une
-qualification de spécialiste ;
+1° La prescription ou la prescription initiale du médicament est réservée, en
+fonction de la spécialité ou des compétences complémentaires requises pour le
+prescrire, à certains des médecins suivants :
+
+a) Les médecins auxquels a été reconnue une qualification de spécialiste
+conformément au règlement de qualification des médecins ;
+
+b) Les médecins titulaires d'un diplôme d'études spécialisées complémentaires
+;
+
+c) Les médecins ayant validé une option mentionnée à l'article R. 632-21 du
+code de l'éducation ou une formation spécialisée transversale mentionnée à
+l'article R. 632-22 du même code ;
+
+d) Les médecins titulaires d'un droit d'exercice complémentaire mentionné à
+l'article R. 4131-30 du présent code ;
 
 2° Dans l'hypothèse où seule la prescription initiale du médicament est
-réservée à certains médecins spécialistes, le traitement peut, après la
-première prescription, être renouvelé par tout médecin dans les conditions de
-droit commun. L'ordonnance de renouvellement, lorsqu'elle est rédigée par un
-prescripteur autre que ceux qui sont autorisés à effectuer la première
-prescription, reprend les mentions de l'ordonnance initiale. En cas de
-nécessité, elle peut comporter une modification de la posologie ou de la durée
-du traitement.
+réservée à ces médecins, le traitement peut, après la première prescription,
+être renouvelé par tout médecin dans les conditions de droit commun.
+L'ordonnance de renouvellement, lorsqu'elle est rédigée par un prescripteur
+autre que ceux qui sont autorisés à effectuer la première prescription,
+reprend les mentions de l'ordonnance initiale. En cas de nécessité, elle peut
+comporter une modification de la posologie ou de la durée du traitement.

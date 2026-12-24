@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 3 : Autorisations d'usage à des fins thérapeutiques_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043907168
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043907168
 
 Les opérations de contrôle sont diligentées, dans le respect du programme
 national annuel de contrôle défini par le collège, par le directeur du

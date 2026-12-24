@@ -2,11 +2,11 @@
 
 [Code rural et de la pêche maritime](../../README.md) › [Partie réglementaire](../README.md)
 
-1157 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1160 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre III : Les accords interprofessionnels agricoles](titre_3/README.md): 72 articles
+- [Titre III : Les accords interprofessionnels agricoles](titre_3/README.md): 75 articles
 - [Titre Ier : Dispositions générales](titre_1/README.md): 283 articles
 - [Titre II : Les organismes d'intervention](titre_2/README.md): 76 articles
 - [Titre IV : La valorisation des produits agricoles, forestiers ou alimentaires et des produits de la mer](titre_4/README.md): 223 articles

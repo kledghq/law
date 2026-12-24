@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Septième partie : Dispositions particulières à certaines professions et activités ; Livre Ier : Journalistes professionnels, professions du spectacle, de la publicité et de la mode ; Titre II : Professions du spectacle, de la publicité et de la mode ; Chapitre II : Entreprises de spectacles vivants ; Section 3 : Guichet unique pour le spectacle vivant_
 
-### Version à compter du 2024-07-01 | LEGIARTI000049816490
+### Version à compter du 2026-12-23 | LEGIARTI000055315204
 
 La déclaration unique et simplifiée permet de satisfaire :
 
@@ -17,7 +17,7 @@ sécurité sociale ;
 c) Articles L. 1221-10 et L. 1221-11, relatifs à la déclaration préalable à
 l'embauche ;
 
-d) Article R. 1234-9, relatif à l'attestation d'assurance chômage ;
+d) Article R. 1234-9, relatif au document d'assurance chômage ;
 
 e) Article L. 4622-6, relatif aux dépenses afférentes aux services de santé au
 travail ;
@@ -35,7 +35,7 @@ d'aptitude ;
 
 i) Articles R. 5422-5 et R. 5422-6, relatifs à l'obligation d'assurance contre
 le risque de privation d'emploi et à l'obligation pour l'employeur d'adresser
-à l'opérateur France Travail des déclarations (1) ;
+à l'opérateur France Travail des déclarations ;
 
 j) Article D. 7121-40, relatif à l'affiliation à la caisse de congés payés des
 artistes du spectacle ;

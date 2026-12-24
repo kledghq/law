@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre IV : Expertise médicale - Contentieux - Pénalités ; Chapitre 7 : Pénalités ; Section 1 : Dispositions générales ; Sous-section 5 bis : Pénalités financières prononcées à l'égard des centres de santé_
 
-### Version à compter du 2023-04-29 | LEGIARTI000047502404
+### Version à compter du 2026-12-20 | LEGIARTI000055306948
 
 Peuvent faire l'objet d'une pénalité les centres de santé :
 
@@ -33,9 +33,9 @@ toute demande de pièce justificative, d'information, d'accès à une
 information, ou à une convocation, émanant d'un organisme d'assurance maladie
 ou du service du contrôle médical, dès lors que la demande est nécessaire à
 l'exercice du contrôle, de l'enquête ou de la mise sous accord préalable
-prévus aux articles L. 315-1, L. 114-9 à L. 114-21 et L. 162-1-17. La pénalité
-est, le cas échéant, prononcée sans préjudice de celles éventuellement dues au
-titre des faits dont la personne en cause tentait d'empêcher le contrôle ;
+prévus aux articles L. 315-1 et L. 114-9 à L. 114-21. La pénalité est, le cas
+échéant, prononcée sans préjudice de celles éventuellement dues au titre des
+faits dont la personne en cause tentait d'empêcher le contrôle ;
 
 4° N'ayant pas respecté les formalités administratives de facturation,
 notamment les formalités prévues à la section 4 du chapitre Ier du titre VI du

@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Cinquième partie : L'emploi ; Livre III : Service public de l'emploi et placement ; Titre Ier : Le service public de l'emploi ; Chapitre II : Placement et accompagnement des demandeurs d'emploi. ; Section 4 : Système d'information concernant les demandeurs d'emploi et les salariés_
 
-### Version à compter du 2025-01-01 | LEGIARTI000050943179
+### Version à compter du 2026-12-23 | LEGIARTI000055315173
 
 Peuvent être enregistrées dans le traitement mentionné à l'article R. 5312-38,
 dans la mesure où elles sont nécessaires à la poursuite des finalités
@@ -16,13 +16,13 @@ a) Les données d'identification et de contacts ;
 b) Les données relatives aux refus de contrats à durée indéterminée en
 application des articles L. 1243-11-1 et L. 1251-33-1 ;
 
-c) Les données de la déclaration sociale nominative nécessaires à l'édition de
-l'attestation d'employeur mentionnée à l'article R. 1234-9, au relevé de
-mission de travail temporaire mentionné à l'article L. 1251-46, au
-recouvrement des contributions des employeurs, à la proposition du contrat de
-sécurisation professionnelle, au développement d'une expertise sur l'évolution
-des emplois, des parcours professionnels et des compétences et à l'évaluation
-des résultats des actions d'accompagnement ;
+c) Les données de la déclaration sociale nominative nécessaires à la
+réalisation des formalités prévues à l'article R. 1234-9, au relevé de mission
+de travail temporaire mentionné à l'article L. 1251-46, au recouvrement des
+contributions des employeurs, à la proposition du contrat de sécurisation
+professionnelle, au développement d'une expertise sur l'évolution des emplois,
+des parcours professionnels et des compétences et à l'évaluation des résultats
+des actions d'accompagnement ;
 
 d) Les données relatives au compte personnel de formation ;
 

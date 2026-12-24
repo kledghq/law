@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 2 : Traitement de données relatif aux procès-verbaux de contrôle_
 
-### Version à compter du 2023-12-25 | LEGIARTI000048663644
+### Version du 2023-12-25 au 2027-01-01 | LEGIARTI000048663644
 
 Sont seuls habilités à enregistrer ou modifier les données mentionnées à
 l'article R. 232-58-1 le directeur du département des contrôles de l'Agence

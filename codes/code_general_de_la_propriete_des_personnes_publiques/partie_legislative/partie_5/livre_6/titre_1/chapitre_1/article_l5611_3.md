@@ -2,7 +2,7 @@
 
 _Partie législative ; CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE VI : DISPOSITIONS RELATIVES À LA POLYNÉSIE FRANÇAISE ; TITRE Ier : DISPOSITIONS GÉNÉRALES ; Chapitre unique_
 
-### Version à compter du 2025-06-15 | LEGIARTI000051750364
+### Version à compter du 2026-12-18 | LEGIARTI000055276936
 
 Sous la seule réserve des adaptations prévues par le présent livre et sauf
 mention contraire dans le tableau ci-après, les dispositions suivantes sont
@@ -50,8 +50,9 @@ L. 2141-3,
 
 L. 2222-9
 
-Résultant de la loi n° 2025-532 du 13 juin 2025 visant à sortir la France du
-piège du narcotrafic
+Résultant de la loi n° 2026-1185 du 16 décembre 2026 visant à améliorer les
+moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et
+confisqués et à faciliter l'exercice des missions d'expert judiciaire
 
 L. 2311-1, L. 2312-1 et L. 2321-3
 

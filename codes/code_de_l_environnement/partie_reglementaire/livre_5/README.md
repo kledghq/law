@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../README.md) › [Partie réglementaire](../README.md)
 
-2049 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2052 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,7 +12,7 @@
 - [Titre III : Organismes génétiquement modifiés](titre_3/README.md): 119 articles
 - [Titre IV : Déchets](titre_4/README.md): 703 articles
 - [Titre V : Dispositions particulières à certains ouvrages ou certaines installations](titre_5/README.md): 233 articles
-- [Titre VI : Prévention des risques naturels](titre_6/README.md): 124 articles
+- [Titre VI : Prévention des risques naturels](titre_6/README.md): 127 articles
 - [Titre VII : Prévention des nuisances sonores](titre_7/README.md): 121 articles
 - [Titre IX : La sécurité nucléaire et les installations nucléaires de base](titre_9/README.md): 292 articles
 - [Titre VIII : Protection du cadre de vie](titre_8/README.md): 110 articles

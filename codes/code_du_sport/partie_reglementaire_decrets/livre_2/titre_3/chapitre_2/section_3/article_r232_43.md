@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 3 : Autorisations d'usage à des fins thérapeutiques_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043907175
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043907175
 
 Les échantillons sont transmis au laboratoire auquel il a été fait appel sous
 une forme respectant l'anonymat.

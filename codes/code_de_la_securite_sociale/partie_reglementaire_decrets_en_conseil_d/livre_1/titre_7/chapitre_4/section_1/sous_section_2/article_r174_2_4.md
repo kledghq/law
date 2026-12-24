@@ -2,12 +2,12 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VII : Coordination entre les régimes - Prise en charge de certaines dépenses par les régimes ; Chapitre 4 : Prise en charge par les régimes d'assurance maladie des dépenses afférentes aux soins médicaux dispensés dans certains établissements ; Section 1 : Frais d'hospitalisation afférents aux soins dispensés dans les établissements de santé mentionnés aux a, b et de l'article L. 162-22-6 et à l'article L. 162-22-16 ; Sous-section 2 : Frais d'hospitalisation afférents aux activités de médecine, chirurgie, obstétrique et odontologie_
 
-### Version à compter du 2025-01-01 | LEGIARTI000050942470
+### Version à compter du 2026-12-20 | LEGIARTI000055307012
 
 En cas d'accord de paiement, la caisse de paiement unique paie à
 l'établissement, dans un délai de douze jours ouvrés à compter de la réception
 de la facture, pour le compte de la caisse gestionnaire, l'intégralité de la
-part des prestations mentionnées à l'article L. 174-2-1 prise en charge par le
+part des prestations mentionnées à l'article L. 162-27 prise en charge par le
 régime obligatoire d'assurance maladie dont relève la caisse gestionnaire.
 
 La caisse de paiement unique paie les sommes dues au titre de chaque facture

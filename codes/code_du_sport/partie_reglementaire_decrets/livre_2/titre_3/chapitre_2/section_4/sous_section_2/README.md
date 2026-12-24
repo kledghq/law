@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../../README.md) › [Partie réglementaire - Décrets](../../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../../README.md) › [Chapitre II : Lutte contre le dopage](../../README.md) › [Section 4 : Contrôles / Section 4 : Sanctions administratives](../README.md)
 
-20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -25,4 +25,5 @@
 - [Article R232-97](article_r232_97.md)
 - [Article R232-98](article_r232_98.md)
 - [Article R232-98-1](article_r232_98_1.md)
+- [Article R232-98-1-1](article_r232_98_1_1.md)
 - [Article R232-98-2](article_r232_98_2.md)

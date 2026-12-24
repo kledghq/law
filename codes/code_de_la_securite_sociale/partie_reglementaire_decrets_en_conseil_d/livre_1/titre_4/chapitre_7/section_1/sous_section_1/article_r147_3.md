@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre IV : Expertise médicale - Contentieux - Pénalités ; Chapitre 7 : Pénalités ; Section 1 : Dispositions générales ; Sous-section 1 : Dispositions communes_
 
-### Version à compter du 2025-01-01 | LEGIARTI000050942587
+### Version à compter du 2026-12-20 | LEGIARTI000055306887
 
 I.-La commission mentionnée à l'article L. 114-17-2 constituée au sein de
 l'organisme local d'assurance maladie compétent pour prononcer la pénalité est
@@ -63,7 +63,7 @@ personnel ou direct à l'affaire qui est examinée ou lorsqu'ils font l'objet
 d'une plainte déposée par un organisme d'assurance maladie, d'une action
 devant une juridiction ordinale à l'initiative d'un organisme d'assurance
 maladie, d'une procédure conventionnelle, d'une pénalité ou d'une mise sous
-accord préalable prévue aux articles L. 162-1-15 et L. 162-1-17.
+accord préalable en application de l'article L. 162-1-15.
 
 Des suppléants en nombre égal au nombre de titulaires sont désignés dans les
 mêmes conditions que ceux-ci. Ils siègent lorsque les membres titulaires dont

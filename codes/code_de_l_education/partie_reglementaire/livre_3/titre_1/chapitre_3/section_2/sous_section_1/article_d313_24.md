@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre III : L'organisation des enseignements scolaires. ; Titre Ier : L'organisation générale des enseignements. ; Chapitre III : L'information et l'orientation. ; Section 2 : L'Office national d'information sur les enseignements et les professions ; Sous-section 1 : Organisation administrative._
 
-### Version à compter du 2023-07-15 | LEGIARTI000047843359
+### Version du 2023-07-15 au 2027-01-01 | LEGIARTI000047843359
 
 Dans chaque région académique, une direction territoriale de l'Office national
 d'information sur les enseignements et les professions est dirigée par un

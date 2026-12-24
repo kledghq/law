@@ -2,11 +2,14 @@
 
 [Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../../README.md) › [Titre VII : Coordination entre les régimes - Prise en charge de certaines dépenses par les régimes](../../../README.md) › [Chapitre 4 : Prise en charge par les régimes d'assurance maladie des dépenses afférentes aux soins médicaux dispensés dans certains établissements](../../README.md) › [Section 1 : Frais d'hospitalisation afférents aux soins dispensés dans les établissements de santé mentionnés aux a, b et de l'article L. 162-22-6 et à l'article L. 162-22-16](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article R174-2-1](article_r174_2_1.md)
+- [Article R174-2-1-1](article_r174_2_1_1.md)
+- [Article R174-2-1-2](article_r174_2_1_2.md)
+- [Article R174-2-1-3](article_r174_2_1_3.md)
 - [Article R174-2-2](article_r174_2_2.md)
 - [Article R174-2-3](article_r174_2_3.md)
 - [Article R174-2-4](article_r174_2_4.md)

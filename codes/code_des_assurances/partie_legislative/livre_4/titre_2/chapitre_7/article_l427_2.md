@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre IV : Organisations et régimes particuliers d'assurance ; Titre II : Le fonds de garantie ; Chapitre VII : Fonds de mutualisation des risques résultant d'émeutes_
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548367
+### Version à compter du 2027-01-01 | LEGIARTI000053548367
 
 Une contribution de solidarité est versée par les entreprises d'assurance à
 l'entité désignée en application du premier alinéa de l'article L. 427-3.

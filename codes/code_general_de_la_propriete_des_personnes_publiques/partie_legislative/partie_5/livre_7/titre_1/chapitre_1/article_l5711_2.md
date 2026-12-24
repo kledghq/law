@@ -2,7 +2,7 @@
 
 _Partie législative ; CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE VII : DISPOSITIONS RELATIVES AUX ÎLES WALLIS ET FUTUNA ; TITRE Ier : DISPOSITIONS GÉNÉRALES ; Chapitre unique_
 
-### Version à compter du 2026-08-19 | LEGIARTI000054705268
+### Version à compter du 2026-12-18 | LEGIARTI000055276802
 
 Sous la seule réserve des adaptations prévues par le présent livre et sauf
 mention contraire dans le tableau ci-après, les dispositions suivantes sont
@@ -43,8 +43,9 @@ intéressant la défense
 
 L. 2222-9
 
-Résultant de la loi n° 2025-532 du 13 juin 2025 visant à sortir la France du
-piège du narcotrafic
+Résultant de la loi n° 2026-1185 du 16 décembre 2026 visant à améliorer les
+moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et
+confisqués et à faciliter l'exercice des missions d'expert judiciaire
 
 L. 2222-10
 

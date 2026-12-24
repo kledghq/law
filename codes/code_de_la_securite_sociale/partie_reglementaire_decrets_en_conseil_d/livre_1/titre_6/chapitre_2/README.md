@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../README.md)
 
-284 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+283 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,7 +12,7 @@
 - [Section 2 : Chirurgiens-dentistes, sages-femmes et auxiliaires médicaux](section_2/README.md): 15 articles
 - [Section 3 : Directeurs de laboratoire.](section_3/README.md): 1 article
 - [Section 4 : Pharmaciens, entreprises pharmaceutiques](section_4/README.md): 12 articles
-- [Section 5 : Etablissements de soins.](section_5/README.md): 99 articles
+- [Section 5 : Etablissements de soins.](section_5/README.md): 98 articles
 - [Section 6 : Actions expérimentales](section_6/README.md): 19 articles
 - [Section 7 : Tarification des soins et agrément des appareils.](section_7/README.md): 5 articles
 - [Section 7 bis : Haut Conseil des nomenclatures](section_7_bis/README.md): 6 articles

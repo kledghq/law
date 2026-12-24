@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043896901
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043896901
 
 Une notification du contrôle est remise au sportif désigné pour être contrôlé
 par la personne chargée du contrôle ou par l'escorte prévue à l'article R.

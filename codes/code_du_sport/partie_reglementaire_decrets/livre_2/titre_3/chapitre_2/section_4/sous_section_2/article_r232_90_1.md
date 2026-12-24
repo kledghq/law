@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Sanctions administratives ; Sous-section 2 : Procédure disciplinaire devant l'Agence française de lutte contre le dopage_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043898235
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043898235
 
 I.-Lorsque la notification des griefs lui a été transmise, le président de la
 commission des sanctions attribue l'affaire, selon sa nature et sa complexité
@@ -26,3 +26,16 @@ président de la formation appelée à se prononcer.
 La formation désignée de la commission des sanctions statue à la majorité des
 membres présents. En cas de partage égal des voix, celle du président de la
 formation est prépondérante.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055291421
+
+I. - Lorsque la notification des griefs lui a été transmise, le président de
+la commission des sanctions attribue l'affaire dans les conditions prévues au
+I de l'article R. 232-12-1.
+
+Lorsqu'elle est composée d'un membre unique, celui-ci exerce les attributions
+confiées par la présente sous-section au président de la formation.
+
+II. - Un ou plusieurs agents de l'agence assurent le secrétariat de la
+commission des sanctions. Ils exercent ces fonctions sous la seule autorité du
+président de la formation appelée à se prononcer.

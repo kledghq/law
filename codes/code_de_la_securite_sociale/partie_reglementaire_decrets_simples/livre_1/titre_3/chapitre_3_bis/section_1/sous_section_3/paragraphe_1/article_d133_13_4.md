@@ -2,11 +2,11 @@
 
 _Partie réglementaire - Décrets simples ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 3 bis : Modernisation et simplification du recouvrement des cotisations ; Section 1 : Modernisation et simplification des formalités au regard des entreprises ; Sous-section 3 : Dispositifs simplifiés de déclaration et de recouvrement de cotisations et contributions sociales ; Paragraphe 1 : Dispositions générales_
 
-### Version à compter du 2026-07-01 | LEGIARTI000054167831
+### Version à compter du 2026-12-23 | LEGIARTI000055313668
 
-I.-Les employeurs, mentionnés aux 1° à 9° de l'article L. 133-5-6, soumis aux
-obligations mentionnées au 1° ou au 2° du II déclarent à l'organisme mentionné
-à l'article L. 133-5-10 :
+I. - Les employeurs, mentionnés aux 1° à 9° de l'article L. 133-5-6, soumis
+aux obligations mentionnées au 1° ou au 2° du II déclarent à l'organisme
+mentionné à l'article L. 133-5-10 :
 
 1° Le début et la fin de l'arrêt de travail pour cause d'accident ou de
 maladie d'origine professionnelle ou non professionnelle, de congé de
@@ -22,7 +22,7 @@ a) les nom et prénoms du salarié concerné ;
 b) les données correspondant à l'arrêt de travail ou à la fin du contrat de
 travail et mentionnées aux k et l du 3° du V de l'article R. 133-14.
 
-II.-La transmission de ces déclarations permet de satisfaire aux obligations
+II. - La transmission de ces déclarations permet de satisfaire aux obligations
 suivantes :
 
 1° L'établissement de l'attestation mentionnée aux articles R. 323-10 et R.
@@ -32,5 +32,6 @@ maternité et paternité ou le salaire journalier servant au calcul des
 indemnités journalières dues au titre du risque accident du travail et
 maladies professionnelles ;
 
-2° La fourniture des éléments couverts par l'attestation mentionnée au premier
-alinéa de l'article R. 1234-9 du code du travail .
+2° La fourniture des informations, conformément à l'article R. 1234-9 du code
+du travail, relatives aux droits du salarié aux prestations mentionnées à
+l'article L. 5421-2 du code du travail.

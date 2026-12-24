@@ -2,11 +2,14 @@
 
 [Code du sport](../../../../../README.md) › [Partie réglementaire - Décrets](../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../README.md) › [Chapitre II : Lutte contre le dopage](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+52 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Sous-section 1 : Organisation des contrôles](sous_section_1/README.md): 2 articles
+- [Sous-section 2 : Les autorisations d'usage à des fins thérapeutiques.](sous_section_2/README.md): 13 articles
+- [Sous-Section 4 - Traitement automatisé de données à caractère personnel visant à mettre en œuvre l'établissement du profil biologique des sportifs mentionnés à l'article L. 232-15](sous_section_4/README.md): 9 articles
+- [Sous-section 1 : Organisation des contrôles](sous_section_1/README.md): 5 articles
+- [Sous-section 3 : Traitement automatisé de données à caractère personnel dénommé "autorisations d'usage à des fins thérapeutiques délivrées aux sportifs"](sous_section_3/README.md): 8 articles
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 4 : Transport, analyse et conservation des échantillons_
 
-### Version à compter du 2023-12-25 | LEGIARTI000048665217
+### Version du 2023-12-25 au 2027-01-01 | LEGIARTI000048665217
 
 La conservation des échantillons après leur analyse par le laboratoire auquel
 il a été fait appel par l'Agence française de lutte contre le dopage en

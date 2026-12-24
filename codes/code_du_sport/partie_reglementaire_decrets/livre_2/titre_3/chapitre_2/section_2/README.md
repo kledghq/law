@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../README.md) › [Partie réglementaire - Décrets](../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../README.md) › [Chapitre II : Lutte contre le dopage](../README.md)
 
-40 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+47 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,3 +12,4 @@
 - [Sous-section 5 : Transmission de documents par voie électronique](sous_section_5/README.md): 2 articles
 - [Sous-section 6 : Education contre le dopage](sous_section_6/README.md): 4 articles
 - [Sous-section 7 : Respect de leurs obligations par les fédérations sportives](sous_section_7/README.md): 3 articles
+- [Sous-section 8 : Traitement automatisé de données à caractère personnel visant à mettre en œuvre le dispositif de caméras individuelles mentionnées à l'article L. 232-12](sous_section_8/README.md): 7 articles

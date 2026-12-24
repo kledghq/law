@@ -2,9 +2,9 @@
 
 [Code du sport](../../../README.md) › [Partie réglementaire - Décrets](../../README.md) › [LIVRE II : ACTEURS DU SPORT](../README.md)
 
-186 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+234 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Chapitre Ier : Suivi médical des sportifs](chapitre_1/README.md): 12 articles
-- [Chapitre II : Lutte contre le dopage](chapitre_2/README.md): 174 articles
+- [Chapitre II : Lutte contre le dopage](chapitre_2/README.md): 222 articles

@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2019-04-15 | LEGIARTI000038386137
+### Version du 2019-04-15 au 2027-01-01 | LEGIARTI000038386137
 
 La personne physique ou morale responsable des lieux mentionnés à l'article L.
 232-13-1 met des locaux appropriés à la disposition de la personne chargée du

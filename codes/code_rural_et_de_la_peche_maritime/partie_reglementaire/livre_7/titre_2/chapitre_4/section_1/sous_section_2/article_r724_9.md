@@ -2,12 +2,13 @@
 
 _Partie réglementaire ; Livre VII : Dispositions sociales ; Titre II : Organisation générale des régimes de protection sociale des professions agricoles ; Chapitre IV : Contrôles ; Section 1 : Contrôle par l'administration et les agents habilités ; Sous-section 2 : Contrôle par les agents des caisses de mutualité sociale agricole et les autres agents habilités._
 
-### Version à compter du 2026-01-01 | LEGIARTI000053220414
+### Version à compter du 2026-12-21 | LEGIARTI000055307751
 
-Les dispositions des articles R. 243-59 à R. 243-59-10 du code de la sécurité
-sociale sont applicables aux contrôles effectués en application de l'article
-L. 724-7 du présent code auprès des cotisants mentionnés à l'article L.
-724-11, sous réserve des adaptations particulières suivantes :
+Les dispositions des articles R. 243-59 à R. 243-59-10 et R. 243-60-2 à R.
+243-60-5 du code de la sécurité sociale sont applicables aux contrôles
+effectués en application de l'article L. 724-7 du présent code auprès des
+cotisants mentionnés à l'article L. 724-11, sous réserve des adaptations
+particulières suivantes :
 
 1° Pour l'application de l'article R. 243-59 :
 
