@@ -76,8 +76,19 @@ def alias_of(nature, num, date, cid):
 def titles():
     db = db_open()
     db.execute("DELETE FROM texte")
-    n = 0
+    # A text may have several version files (one per consolidated version,
+    # LEGITEXT...): keep the one that starts last, then the one filed in
+    # force, whatever order the file system lists them in, so the title and
+    # the folder do not depend on it.
+    best = {}
     for f in glob.iglob(os.path.join(TEXTES, "**/texte/version/*.xml"), recursive=True):
+        r = ET.parse(f).getroot()
+        cid = r.findtext("META/META_SPEC/META_TEXTE_CHRONICLE/CID")
+        key = (r.findtext("META/META_SPEC/META_TEXTE_VERSION/DATE_DEBUT") or "", "/TNC_en_vigueur/" in f, f)
+        if cid not in best or key > best[cid][0]:
+            best[cid] = (key, f)
+    n = 0
+    for _, f in best.values():
         r = ET.parse(f).getroot()
         c = r.find("META/META_SPEC/META_TEXTE_CHRONICLE")
         v = r.find("META/META_SPEC/META_TEXTE_VERSION")
@@ -93,7 +104,7 @@ def titles():
             debut, etat = c.findtext("DATE_PUBLI") or date, "JORF"
         db.execute("INSERT OR REPLACE INTO texte VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                    (cid, m.group(1) if m else "", nature, num, c.findtext("NOR") or "", date,
-                    (v.findtext("TITRE") or "").strip(), (v.findtext("TITREFULL") or "").strip(),
+                    " ".join((v.findtext("TITRE") or "").split()), " ".join((v.findtext("TITREFULL") or "").split()),
                     etat, debut, v.findtext("DATE_FIN") or "",
                     os.path.relpath(d, TEXTES), alias_of(nature, num, date, cid)))
         n += 1
