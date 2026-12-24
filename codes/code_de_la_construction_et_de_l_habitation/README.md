@@ -1,6 +1,6 @@
 # Code de la construction et de l'habitation
 
-4143 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4143 articles, 4 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

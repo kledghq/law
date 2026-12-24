@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE VII : SÉCURITÉ CIVILE](../../../../README.md) › [TITRE II : ACTEURS DE LA SÉCURITÉ CIVILE](../../../README.md) › [Chapitre III : Sapeurs-pompiers](../../README.md) › [Section 2 : Promotions à titre exceptionnel](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

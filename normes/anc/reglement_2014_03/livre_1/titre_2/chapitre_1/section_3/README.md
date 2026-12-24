@@ -1,6 +1,6 @@
 # Section 3 : Evaluation des actifs à la date d’entrée dans le patrimoine
 
-35 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+35 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

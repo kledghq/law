@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE III : De certaines formes de ventes et des clauses d'exclusivité.](../../README.md) › [TITRE II : Des ventes aux enchères publiques.](../README.md)
 
-39 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+39 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [Livre V : CARRIÈRE ET PARCOURS PROFESSIONNEL](../../../../README.md) › [Titre II : APPRÉCIATION DE LA VALEUR PROFESSIONNELLE, PROMOTION INTERNE ET AVANCEMENT](../../../README.md) › [Chapitre II : Avancement](../../README.md) › [Section 2 : Avancement d'échelon](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

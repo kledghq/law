@@ -1,6 +1,6 @@
 # BOFiP, TVA / TVA
 
-50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+50 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000189](boi_annx_000189.md): ANNEXE - TVA - Articulation des franchises « avocat », « auteur/artiste » et « autres opérations »
 - [BOI-ANNX-000190](boi_annx_000190.md): ANNEXE - TVA - Fourniture de logement dans les terrains de camping et locations d'emplacements sur les terrains de camping-caravaning classés

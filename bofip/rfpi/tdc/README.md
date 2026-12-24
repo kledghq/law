@@ -1,6 +1,6 @@
 # BOFiP, RFPI / TDC
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000097](boi_annx_000097.md): ANNEXE - RFPI - Taxes sur les cessions à titre onéreux de terrains nus devenus constructibles - Coefficients d’érosion monétaire
 - [BOI-RFPI-TDC](boi_rfpi_tdc.md): RFPI - Taxe forfaitaire sur les cessions de terrains nus devenus constructibles

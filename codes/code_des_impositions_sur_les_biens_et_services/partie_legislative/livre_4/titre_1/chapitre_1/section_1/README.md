@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre IV : AUTRES IMPOSITIONS SECTORIELLES](../../../README.md) › [Titre Ier : DISPOSITIONS GÉNÉRALES](../../README.md) › [Chapitre unique : ÉLÉMENTS TAXABLES ET TERRITOIRES](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

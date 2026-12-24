@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../README.md) › [Titre VIII : Dispositions applicables dans les îles Wallis et Futuna, à Mayotte, en Polynésie française et en Nouvelle-Calédonie](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

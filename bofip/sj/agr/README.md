@@ -1,6 +1,6 @@
 # BOFiP, SJ / AGR
 
-32 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+32 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-SJ-AGR](boi_sj_agr.md): SJ : Mesures fiscales soumises à agrément préalable
 - [BOI-SJ-AGR-10](boi_sj_agr_10.md): SJ - Mesures fiscales soumises à agrément préalable - Dispositions communes : Procédure, compétence, retrait et déchéance de l'agrément

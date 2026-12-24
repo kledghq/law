@@ -1,6 +1,6 @@
 # Section 3 : Informations relatives aux opérations inscrites au compte de résultat
 
-11 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

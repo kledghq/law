@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../README.md) › [Partie réglementaire - Décrets](../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../README.md) › [TITRE IV : LUTTE CONTRE LE DOPAGE ANIMAL](../../README.md) › [Chapitre unique](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

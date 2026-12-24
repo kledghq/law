@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre VII : Régimes divers - Dispositions diverses](../../../../README.md) › [Titre 6 : Français résidant à l'étranger - Travailleurs migrants](../../../README.md) › [Chapitre 1er : Travailleurs salariés détachés à l'étranger](../../README.md) › [Section 3 : Travailleurs assujettis à un régime spécial de sécurité sociale](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

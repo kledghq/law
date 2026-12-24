@@ -1,6 +1,6 @@
 # BOFiP, RES / BA
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-BA](boi_res_ba.md): RES - Bénéfices agricoles
 - [BOI-RES-BA-000012](boi_res_ba_000012.md): RES - Bénéfices agricoles - Liquidation - Modalités d'articulation des régimes optionnels d'étalement des revenus exceptionnels et de la moyenne triennale

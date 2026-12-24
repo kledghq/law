@@ -1,6 +1,6 @@
 # Chapitre 3 : Règles de comptabilisation et d’évaluation des actifs et passifs
 
-42 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+42 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

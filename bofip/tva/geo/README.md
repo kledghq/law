@@ -1,6 +1,6 @@
 # BOFiP, TVA / GEO
 
-10 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+10 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TVA-GEO](boi_tva_geo.md): TVA - Régimes territoriaux
 - [BOI-TVA-GEO-10](boi_tva_geo_10.md): TVA - Régimes territoriaux - Régime de la Corse

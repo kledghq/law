@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE IX : Dispositions relatives à l'outre-mer.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

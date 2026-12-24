@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../README.md)
 
-387 articles, 35 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+387 articles, 35 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

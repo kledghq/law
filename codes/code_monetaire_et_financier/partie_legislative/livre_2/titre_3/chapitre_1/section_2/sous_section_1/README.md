@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre II : Les produits](../../../../README.md) › [Titre III : Dispositions pénales](../../../README.md) › [Chapitre Ier : Infractions relatives aux instruments financiers](../../README.md) › [Section 2 : Infractions relatives aux placements collectifs](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

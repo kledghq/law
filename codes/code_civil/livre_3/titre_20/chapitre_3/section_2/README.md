@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../README.md) › [Titre XX : De la prescription et de la possession.](../../README.md) › [Chapitre III : Des causes qui empêchent la prescription.](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

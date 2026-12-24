@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [6E PARTIE : PROCÉDURES PARTICULIÈRES](../../../../README.md) › [Livre IER : PROCÉDURES PÉNALES EUROPÉENNES](../../../README.md) › [Titre V : COOPÉRATION POUR L'EXÉCUTION DES PEINES](../../README.md) › [Chapitre 2 : Coopération pour l'exécution des condamnations et des décisions de probation](../README.md)
 
-27 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+27 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

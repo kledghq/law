@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre V : Prévention des pollutions, des risques et des nuisances](../../../../README.md) › [Titre V : Dispositions particulières à certains ouvrages ou certaines installations](../../../README.md) › [Chapitre IV : Sécurité des réseaux souterrains, aériens ou subaquatiques de transport ou de distribution](../../README.md) › [Section 1 : Guichet unique](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

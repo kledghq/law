@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : Du commerce en général.](../../../README.md) › [TITRE III : Des courtiers, des commissionnaires, des transporteurs et des agents commerciaux.](../../README.md) › [Chapitre Ier : Des courtiers.](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

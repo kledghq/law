@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : L'organisation des enseignements scolaires.](../../../README.md) › [Titre V : Les enseignements pour les enfants et adolescents handicapés.](../../README.md) › [Chapitre Ier : Scolarité.](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

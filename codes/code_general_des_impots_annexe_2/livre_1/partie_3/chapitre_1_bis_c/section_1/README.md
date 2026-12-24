@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe II](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Troisième partie : Dispositions communes aux première et deuxième parties](../../README.md) › [Chapitre Ier bis C : modalités de mise en place et de fonctionnement des commissions départementales des valeurs locatives des locaux professionnels et des commissions départementales des impôts directs locaux](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

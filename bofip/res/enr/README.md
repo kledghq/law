@@ -1,6 +1,6 @@
 # BOFiP, RES / ENR
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-ENR](boi_res_enr.md): RES - Enregistrement
 - [BOI-RES-ENR-000006](boi_res_enr_000006.md): RES - Enregistrement - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Droit de partage - Règles applicables lors de la dissolution des sociétés de financement de l'industrie cinématographique et de l'audiovisuel (SOFICA)

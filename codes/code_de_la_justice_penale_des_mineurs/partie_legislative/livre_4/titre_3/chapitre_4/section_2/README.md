@@ -2,7 +2,7 @@
 
 [Code de la justice pénale des mineurs](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE IV : DE LA PROCÉDURE PRÉALABLE AU JUGEMENT](../../../README.md) › [TITRE III : DE L'INFORMATION JUDICIAIRE](../../README.md) › [Chapitre IV : Du règlement de l'information judiciaire](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

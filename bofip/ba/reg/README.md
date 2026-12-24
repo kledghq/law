@@ -1,6 +1,6 @@
 # BOFiP, BA / REG
 
-19 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+19 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-REG](boi_ba_reg.md): BA - Régimes d’imposition
 - [BOI-BA-REG-10](boi_ba_reg_10.md): BA - Régimes d’imposition - Limites d’application et recettes à prendre en compte pour la détermination des différents régimes d’imposition

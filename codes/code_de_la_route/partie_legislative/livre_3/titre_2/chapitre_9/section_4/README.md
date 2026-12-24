@@ -2,7 +2,7 @@
 
 [Code de la route](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre 3 : Le véhicule](../../../README.md) › [Titre 2 : Dispositions administratives](../../README.md) › [Chapitre 9 : Surveillance du marché des véhicules à moteur](../README.md)
 
-21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+21 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

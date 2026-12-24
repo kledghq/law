@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../../README.md) › [LIVRE V : DISPOSITIONS PARTICULIÈRES](../../../../README.md) › [TITRE III : COMMUNES DE LA RÉGION D'ÎLE-DE-FRANCE](../../../README.md) › [CHAPITRE Ier : Dispositions financières.](../../README.md) › [Section 2 : Fonds de solidarité des communes de la région d'Ile-de-France](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

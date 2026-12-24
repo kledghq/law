@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre II : Milieux physiques](../../../../README.md) › [Titre Ier : Eau et milieux aquatiques](../../../README.md) › [Chapitre IX : Politiques pour les milieux marins](../../README.md) › [Section 1 : Gestion intégrée de la mer et du littoral](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

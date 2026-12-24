@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre III : Dispositions particulières à certaines matières](../../../README.md) › [Titre IV : Les obligations et les contrats.](../../README.md) › [Chapitre I : Les procédures d'injonction / Chapitre Ier : La procédure européenne de règlement des petits litiges.](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

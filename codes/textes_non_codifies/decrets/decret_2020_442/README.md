@@ -1,6 +1,6 @@
 # Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes
 
-14 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # BOFiP, BNC / CESS
 
-14 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+14 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BNC-CESS](boi_bnc_cess.md): BNC - Cession ou cessation d'activité
 - [BOI-BNC-CESS-10](boi_bnc_cess_10.md): BNC - Cession ou cessation d'activité - Imposition immédiate des bénéfices

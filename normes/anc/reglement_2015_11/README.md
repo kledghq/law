@@ -1,6 +1,6 @@
 # Règlement ANC n° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d'assurance
 
-317 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+317 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Consolidated version in force on 2025-01-01, from the ANC: [Assurance-Recueil-2025.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/Assurance-Recueil-2025.pdf).
 317 articles in force, 0 repealed articles left out, 4 with commentary.

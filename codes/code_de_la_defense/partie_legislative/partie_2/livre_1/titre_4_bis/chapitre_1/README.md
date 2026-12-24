@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../README.md) › [Partie législative](../../../../README.md) › [PARTIE 2 : RÉGIMES JURIDIQUES DE DÉFENSE](../../../README.md) › [LIVRE Ier : RÉGIMES D'APPLICATION EXCEPTIONNELLE](../../README.md) › [TITRE IV bis : ÉTAT D'ALERTE DE SÉCURITÉ NATIONALE](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

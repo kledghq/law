@@ -1,6 +1,6 @@
 # Tome II : Règlements applicables à des activités ou des entités du secteur non lucratif, avec renvois au règlement ANC n° 2018-06
 
-54 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+54 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE](../../../../../README.md) › [LIVRE Ier : LA DIRECTION DE LA DÉFENSE](../../../../README.md) › [TITRE III : LE PREMIER MINISTRE](../../../README.md) › [Chapitre II : Organismes relevant du Premier ministre](../../README.md) › [Section 2 : Institut des hautes études de la défense nationale](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'artisanat](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : INSTITUTIONS DU SECTEUR DES MÉTIERS ET DE L'ARTISANAT](../../../README.md) › [Titre II : CHAMBRES DE MÉTIERS ET DE L'ARTISANAT DE RÉGION](../../README.md) › [Chapitre Ier : Organisation et attributions](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Tome I : Règlement ANC n° 2018-06 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif (Livres I à V)
 
-126 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+126 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

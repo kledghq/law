@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VI : LES DISPOSITIONS RELATIVES AU PETROLE](../../../README.md) › [TITRE IV : LE RAFFINAGE ET LE STOCKAGE](../../README.md) › [Chapitre Ier : Le raffinage et les produits pétroliers](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

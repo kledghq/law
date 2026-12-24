@@ -1,6 +1,6 @@
 # BOFiP, BIC / CHAMP
 
-103 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+103 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-CHAMP](boi_bic_champ.md): BIC - Champ d'application
 - [BOI-BIC-CHAMP-10](boi_bic_champ_10.md): BIC - Champ d'application et territorialité - Revenus imposables par nature

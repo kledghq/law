@@ -2,7 +2,7 @@
 
 [Code des juridictions financières](../../../README.md) › [Partie réglementaire](../../README.md) › [LIVRE II : Les chambres régionales et territoriales des comptes](../README.md)
 
-177 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+177 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

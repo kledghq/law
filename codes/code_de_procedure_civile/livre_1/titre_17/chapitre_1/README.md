@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../README.md) › [Titre XVII : Délais, actes d'huissier de justice et notifications.](../README.md)
 
-10 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

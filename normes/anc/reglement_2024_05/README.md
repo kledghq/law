@@ -1,6 +1,6 @@
 # Règlement ANC n° 2024-05 du 3 octobre 2024 modifiant le règlement ANC N° 2020-01 du 9 octobre 2020 relatif aux comptes consolidés
 
-24 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+24 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Text as published (homologué par arrêté du 20 décembre 2024 publié au Journal officiel du 24 décembre 2024), from the ANC: [ANC_2024-05.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2024/R2024_05/REGLT_2024_05_JO.pdf).
 24 articles in force, 0 repealed articles left out, 0 with commentary.

@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Les entreprises.](../../../README.md) › [Titre Ier : Dispositions générales et contrôle de l'Etat.](../../README.md) › [Chapitre unique](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../../../README.md) › [LIVRE Ier : ORGANISATION DE LA COMMUNE](../../../../../README.md) › [TITRE II : ORGANES DE LA COMMUNE](../../../../README.md) › [CHAPITRE III : Conditions d'exercice des mandats municipaux](../../../README.md) › [Section 1 : Garanties accordées aux titulaires de mandats municipaux](../../README.md) › [Sous-section 1 : Garanties accordées dans l'exercice du mandat](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'artisanat](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : DISPOSITIONS PARTICULIÈRES RELATIVES À L'OUTRE-MER](../../README.md) › [Titre II : DISPOSITIONS PARTICULIÈRES À SAINT-BARTHÉLEMY, À SAINT-MARTIN ET À SAINT-PIERRE-ET-MIQUELON](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

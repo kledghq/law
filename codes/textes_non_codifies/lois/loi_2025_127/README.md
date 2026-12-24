@@ -1,6 +1,6 @@
 # LOI n° 2025-127 du 14 février 2025 de finances pour 2025
 
-199 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+199 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

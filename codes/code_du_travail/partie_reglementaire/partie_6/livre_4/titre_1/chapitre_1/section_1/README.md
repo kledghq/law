@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../README.md) › [Livre IV : Validation des acquis de l'expérience](../../../README.md) › [Titre Ier : Objet de la validation des acquis de l'expérience et régime juridique](../../README.md) › [Chapitre Ier : Objet de la validation des acquis de l'expérience](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

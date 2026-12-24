@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE II : LA MAÎTRISE DE LA DEMANDE D'ÉNERGIE ET LE DÉVELOPPEMENT DES ÉNERGIES RENOUVELABLES](../../README.md) › [TITRE II : LES CERTIFICATS D'ÉCONOMIES D'ÉNERGIE](../README.md)
 
-38 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+38 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

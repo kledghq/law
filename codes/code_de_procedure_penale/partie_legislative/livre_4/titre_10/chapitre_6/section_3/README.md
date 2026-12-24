@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : De quelques procédures particulières](../../../README.md) › [Titre X : De l'entraide judiciaire internationale](../../README.md) › [Chapitre VI : De l'exécution des décisions de contrôle judiciaire au sein des Etats membres de l'Union européenne en application de la décision-cadre du Conseil de l'Union européenne du 23 octobre 2009](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

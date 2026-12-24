@@ -1,6 +1,6 @@
 # BOFiP, IS / IS
 
-49 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+49 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000157](boi_annx_000157.md): ANNEXE - INT - Liste des États ou territoires avec lesquels la France a conclu une convention fiscale lui offrant la possibilité d’imposer effectivement les bénéfices des établissements stables situés dans l’autre État (liste à jour au 1er novembre 2006)
 - [BOI-ANNX-000161](boi_annx_000161.md): Fiche de calcul pour les opérations réalisées avant le 1er janvier 2007

@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../README.md) › [Partie législative](../../../README.md) › [Livre III : Exploitation agricole](../../README.md) › [Titre VII : Dispositions particulières à l'outre-mer](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

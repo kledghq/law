@@ -1,6 +1,6 @@
 # BOFiP, CAD / REM
 
-16 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+16 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CAD-REM](boi_cad_rem.md): CAD – Remaniement du plan cadastral
 - [BOI-CAD-REM-10](boi_cad_rem_10.md): CAD – Remaniement du plan cadastral en France de l'intérieur

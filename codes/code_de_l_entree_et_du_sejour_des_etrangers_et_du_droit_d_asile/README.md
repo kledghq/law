@@ -1,6 +1,6 @@
 # Code de l'entrée et du séjour des étrangers et du droit d'asile
 
-2508 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2508 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

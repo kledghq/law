@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : Dispositions générales.](../../../README.md) › [Titre Ier : Construction des bâtiments.](../../README.md) › [Chapitre III : Autres règles applicables aux bâtiments](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

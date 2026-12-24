@@ -1,6 +1,6 @@
 # Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV)
 
-258 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+258 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE VII : Des juridictions commerciales et de l'organisation du commerce.](../../../README.md) › [TITRE V : De l'équipement commercial.](../../README.md) › [Chapitre II : De l'autorisation commerciale](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

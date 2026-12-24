@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../README.md) › [Partie législative](../../../README.md) › [Livre VI : Production et marchés](../../README.md) › [Titre II : Les organismes d'intervention](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

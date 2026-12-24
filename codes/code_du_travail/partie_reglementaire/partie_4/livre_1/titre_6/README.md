@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../README.md) › [Livre Ier : Dispositions générales](../README.md)
 
-60 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+60 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

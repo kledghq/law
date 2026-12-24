@@ -1,6 +1,6 @@
 # Règlement ANC n° 2022-06 du 4 novembre 2022 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général
 
-27 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+27 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Text as published (homologué par arrêté du 26 décembre 2023 publié au Journal officiel du 30 décembre 2023), from the ANC: [ANC_2022-06.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2022/R2022_06/R2022_06.pdf).
 27 articles in force, 0 repealed articles left out, 0 with commentary.

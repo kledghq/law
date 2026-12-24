@@ -1,6 +1,6 @@
 # Chapitre 4 : Dispositions relatives aux instruments financiers à terme et aux titres
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

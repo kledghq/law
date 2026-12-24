@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../../README.md) › [LIVRE IER : LE NAVIRE](../../../../README.md) › [TITRE II : RÉGIMES DE RESPONSABILITÉ ET OBLIGATIONS D'ASSURANCE](../../../README.md) › [Chapitre III : Obligation d'assurance](../../README.md) › [Section 2 : Organismes agréés pour la délivrance de certificat d'assurance couvrant des risques particuliers](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

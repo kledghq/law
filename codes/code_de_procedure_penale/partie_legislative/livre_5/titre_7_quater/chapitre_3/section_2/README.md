@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre V : Des procédures d'exécution](../../../README.md) › [Titre VII quater : De l'exécution des condamnations et des décisions de probation en application de la décision-cadre du conseil de l'Union européenne du 27 novembre 2008](../../README.md) › [Chapitre III : Dispositions relatives à la reconnaissance et au suivi sur le territoire de la République des condamnations et des décisions de probation prononcées par les autorités compétentes des autres Etats membres de l'Union européenne](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

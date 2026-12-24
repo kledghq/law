@@ -2,7 +2,7 @@
 
 [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](../../../README.md) › [DEUXIÈME PARTIE : DISPOSITIONS RELATIVES AUX RECETTES ET À L'ÉQUILIBRE GÉNÉRAL DE LA SÉCURITÉ SOCIALE POUR L'EXERCICE 2024](../../README.md) › [Titre Ier : DISPOSITIONS RELATIVES AUX RECETTES, AU RECOUVREMENT ET À LA TRÉSORERIE](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, TVA / LIQ
 
-43 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+43 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000481](boi_annx_000481.md): ANNEXE - TVA - Taux applicables aux opérations relevant du service public de gestion des déchets
 - [BOI-ANNX-000495](boi_annx_000495.md): ANNEXE - TVA - Tableau récapitulatif des taux applicables pour les ventes à emporter ou à livrer de produits alimentaires préparés en vue d’une consommation immédiate, en fonction des produits et des situations

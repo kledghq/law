@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre III : DROITS ET OBLIGATIONS DES PERSONNES DÉTENUES](../../../../README.md) › [Titre III : PROTECTION DES BIENS ET AIDE MATÉRIELLE](../../../README.md) › [Chapitre II : VALEURS PÉCUNIAIRES ET NON PÉCUNIAIRES](../../README.md) › [Section 3 : Valeurs non pécuniaires](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

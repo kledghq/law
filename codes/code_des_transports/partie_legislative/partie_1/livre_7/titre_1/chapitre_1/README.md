@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../README.md) › [LIVRE VII : AUTRES DISPOSITIONS GÉNÉRALES](../../README.md) › [TITRE IER : GARANTIES APPLICABLES AUX VISITES EFFECTUÉES DANS LE CADRE DE MISSIONS DE POLICE ADMINISTRATIVE](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../README.md) › [Titre Ier : Des successions](../../../README.md) › [Chapitre VIII : Du partage.](../../README.md) › [Section 5 : Des actions en nullité du partage ou en complément de part](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

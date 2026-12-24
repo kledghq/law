@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre II : Préemption et réserves foncières](../../../README.md) › [Titre Ier : Droits de préemption](../../README.md) › [Chapitre VIII : Droit de préemption pour la préservation des ressources en eau destinées à la consommation humaine](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

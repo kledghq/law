@@ -1,6 +1,6 @@
 # Titre II : Comptes annuels de l’Association de Gestion du Fonds Paritaire Nationale (AGFPN) (Règl. ANC n° 2016-01)
 
-6 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

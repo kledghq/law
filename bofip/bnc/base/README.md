@@ -1,6 +1,6 @@
 # BOFiP, BNC / BASE
 
-51 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+51 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BNC-BASE](boi_bnc_base.md): BNC - Base d'imposition
 - [BOI-BNC-BASE-10](boi_bnc_base_10.md): BNC - Base d'imposition - Règles de détermination du bénéfice imposable

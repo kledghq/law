@@ -1,6 +1,6 @@
 # BOFiP, PAT / IFI
 
-69 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+69 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-PAT-IFI](boi_pat_ifi.md): PAT - Impôt sur la fortune immobilière
 - [BOI-PAT-IFI-10](boi_pat_ifi_10.md): PAT - IFI - Champ d'application

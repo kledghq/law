@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Deuxième partie : Partie réglementaire, décrets](../../../README.md) › [Titre IV : Le recouvrement de l'impôt](../../README.md) › [Chapitre premier : Les procédures de recouvrement](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

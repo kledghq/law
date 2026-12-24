@@ -2,7 +2,7 @@
 
 [Code des communes de la Nouvelle-Calédonie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : ORGANISATION COMMUNALE](../../../README.md) › [TITRE III : POLICE](../../README.md) › [Chapitre Ier : Dispositions générales](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

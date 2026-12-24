@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Professions de santé](../../../../../README.md) › [Livre III : Auxiliaires médicaux](../../../../README.md) › [Titre VIII : Dispositions communes et compétences respectives de l'Etat et de la région](../../../README.md) › [Chapitre Ier : Dispositions diverses applicables aux auxiliaires médicaux](../../README.md) › [Section 3 : Sociétés d'exercice libéral constituées par des professionnels relevant des titres Ier, II, IV et VII du présent livre](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

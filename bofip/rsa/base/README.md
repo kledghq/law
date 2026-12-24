@@ -1,6 +1,6 @@
 # BOFiP, RSA / BASE
 
-25 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+25 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RSA-BASE](boi_rsa_base.md): RSA - Base d'imposition des traitements, salaires et revenus assimilés
 - [BOI-RSA-BASE-10](boi_rsa_base_10.md): RSA - Base d'imposition des traitements, salaires et revenus assimilés - Règles de détermination du revenu imposable

@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../README.md) › [Partie législative](../../../README.md) › [Cinquième partie : L'emploi](../../README.md) › [Livre II : Dispositions applicables à certaines catégories de travailleurs](../README.md)
 
-61 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+61 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

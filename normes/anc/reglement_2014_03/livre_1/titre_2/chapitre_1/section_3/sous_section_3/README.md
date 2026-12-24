@@ -1,6 +1,6 @@
 # Sous-section 3 : Coût d’entrée des immobilisations incorporelles
 
-8 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

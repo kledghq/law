@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Deuxième partie : Partie réglementaire, décrets](../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../README.md) › [Chapitre III : Le secret professionnel en matière fiscale](../../README.md) › [Section I : Portée et limites de la règle du secret professionnel](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

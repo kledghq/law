@@ -2,7 +2,7 @@
 
 [Code de justice administrative](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre V : Le référé](../../../README.md) › [Titre V : Dispositions diverses et particulières à certains contentieux](../../README.md) › [Chapitre Ier : Le référé en matière de passation de contrats et marchés](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

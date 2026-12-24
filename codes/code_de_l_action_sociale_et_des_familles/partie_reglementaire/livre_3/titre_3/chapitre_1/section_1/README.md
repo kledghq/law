@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : Action sociale et médico-sociale mise en oeuvre par des établissements et des services](../../../README.md) › [Titre III : Dispositions communes aux établissements soumis à autorisation et à déclaration](../../README.md) › [Chapitre unique](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code du service national](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier](../../../README.md) › [TITRE Ier bis : Dispositions relatives au service civique.](../../README.md) › [Chapitre II : L'engagement et le volontariat de service civique.](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

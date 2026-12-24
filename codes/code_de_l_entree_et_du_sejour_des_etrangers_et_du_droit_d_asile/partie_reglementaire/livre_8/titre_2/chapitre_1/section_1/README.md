@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VIII : CONTRÔLES ET SANCTIONS](../../../README.md) › [Titre II : SANCTIONS](../../README.md) › [Chapitre I : MÉCONNAISSANCE DES OBLIGATIONS RELATIVES À L'ENTRÉE EN FRANCE](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

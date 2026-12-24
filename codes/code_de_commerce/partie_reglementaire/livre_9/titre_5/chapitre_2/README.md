@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE IX : Dispositions relatives à l'outre-mer.](../../README.md) › [TITRE V : Dispositions applicables dans les îles Wallis et Futuna.](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

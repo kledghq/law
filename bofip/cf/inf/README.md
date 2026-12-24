@@ -1,6 +1,6 @@
 # BOFiP, CF / INF
 
-50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+50 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-INF](boi_cf_inf.md): CF - Infractions et sanctions
 - [BOI-CF-INF-10](boi_cf_inf_10.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts

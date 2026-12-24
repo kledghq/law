@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../../README.md) › [LIVRE II : LES PRINCIPES DIRECTEURS DE L'ORGANISATION DES TRANSPORTS](../../../README.md) › [TITRE II : L'ORGANISATION DES SERVICES DE TRANSPORT PUBLIC DE PERSONNES](../../README.md) › [Chapitre II : La continuité du service en cas de perturbation prévisible de trafic](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

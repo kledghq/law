@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../README.md) › [Livre IV : PRINCIPES D'ORGANISATION ET DE GESTION DES RESSOURCES HUMAINES](../README.md)
 
-273 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+273 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

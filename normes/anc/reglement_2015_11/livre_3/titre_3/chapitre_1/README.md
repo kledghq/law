@@ -1,6 +1,6 @@
 # Chapitre I : Comptes de capitaux ou fonds propres, autres fonds mutualistes, emprunts et dettes assimilées (Classe 1)
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

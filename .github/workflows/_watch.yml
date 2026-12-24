@@ -1,0 +1,214 @@
+name: watch
+
+# The part every watch shares, called by each watch-<source>.yml: brings one
+# part of the law tree up to date with its official source, checks the
+# articles in Catala against it, and reports.
+#
+#   1. Checks out this repository and kledghq/law-tools (in .law-tools).
+#   2. Runs `setup` (tools, folders, env through $GITHUB_ENV), restores
+#      `cache` if given, runs `fetch` (downloads the source), saves the cache.
+#   3. Runs `sync` (rewrites the tree), then `check` (its exit code says
+#      whether an article in Catala no longer matches its source), then
+#      `notes` (Markdown added to the report, optional).
+#   4. Changes go to the pull request of the branch watch/<source>, started
+#      again from main on each run, with the report. With no change and a
+#      failing check, or when GitHub Actions may not open pull requests here,
+#      the report goes to the issue "Watch: <title>" instead.
+#
+# The commands run from the root of this repository, with LAW_REPO (this
+# repository) and LAW_TOOLS (the tools) set: a script of the tools is
+# "$LAW_TOOLS/sync/law.py", a fetch "$LAW_TOOLS/sources/legi/fetch.sh".
+#
+# Pull requests opened with the token of GitHub Actions do not start the CI:
+# to merge one, merge its branch into a branch of your own and open the pull
+# request from there.
+
+on:
+  workflow_call:
+    inputs:
+      source:
+        description: Short name of the source, for the branch watch/<source>.
+        required: true
+        type: string
+      title:
+        description: Name of the source in titles and reports.
+        required: true
+        type: string
+      runs-on:
+        description: The runner (macos-latest for the sources read with PDFKit).
+        type: string
+        default: ubuntu-latest
+      timeout-minutes:
+        type: number
+        default: 60
+      setup:
+        description: Commands that prepare the runner.
+        type: string
+        default: ""
+      cache:
+        description: Paths kept from one run to the next (one per line), or empty.
+        type: string
+        default: ""
+      fetch:
+        description: Commands that download the source.
+        required: true
+        type: string
+      sync:
+        description: Commands that rewrite the tree from the source.
+        required: true
+        type: string
+      check:
+        description: Command that checks the tree and the Catala against the source.
+        required: true
+        type: string
+      notes:
+        description: Command that prints Markdown added to the report, or empty.
+        type: string
+        default: ""
+      version:
+        description: Command that prints the version of the source the run reached.
+        type: string
+        default: "echo latest"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The tools
+        uses: actions/checkout@v7
+        with:
+          repository: kledghq/law-tools
+          path: .law-tools
+
+      - name: Environment
+        run: |
+          echo "LAW_REPO=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          echo "LAW_TOOLS=$GITHUB_WORKSPACE/.law-tools" >> "$GITHUB_ENV"
+          echo "tools: $(git -C .law-tools rev-parse --short HEAD)"
+
+      - name: Setup
+        if: inputs.setup != ''
+        run: ${{ inputs.setup }}
+
+      - name: The source as the last run left it
+        if: inputs.cache != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ inputs.cache }}
+          key: watch-${{ inputs.source }}-${{ github.run_id }}
+          restore-keys: watch-${{ inputs.source }}-
+
+      - name: Fetch the source
+        run: ${{ inputs.fetch }}
+
+      - name: Keep the source for the next run
+        if: inputs.cache != ''
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ inputs.cache }}
+          key: watch-${{ inputs.source }}-${{ github.run_id }}
+
+      - name: Sync the tree
+        run: ${{ inputs.sync }}
+
+      - name: Check the tree and the Catala
+        id: check
+        env:
+          CHECK_CMD: ${{ inputs.check }}
+        run: |
+          set +e
+          sh -c "$CHECK_CMD" > "$RUNNER_TEMP/check.txt" 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          set -e
+          cat "$RUNNER_TEMP/check.txt"
+
+      - name: Notes
+        if: inputs.notes != ''
+        env:
+          NOTES_CMD: ${{ inputs.notes }}
+        run: sh -c "$NOTES_CMD" > "$RUNNER_TEMP/notes.md"
+
+      - name: Pull request or issue with the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK: ${{ steps.check.outputs.status }}
+          SOURCE: ${{ inputs.source }}
+          TITLE: ${{ inputs.title }}
+          VERSION_CMD: ${{ inputs.version }}
+        run: |
+          set -eu
+          git -C "$LAW_TOOLS" rev-parse HEAD > /dev/null
+          day="$(date -u +%F)"
+          version="$(sh -c "$VERSION_CMD")"
+          tools="$(git -C "$LAW_TOOLS" rev-parse --short HEAD)"
+          report="$RUNNER_TEMP/report.md"
+          changed="$(git status --porcelain -- . ':!.law-tools' | wc -l | tr -d ' ')"
+          {
+            echo "Watch of $TITLE, $day: $version (kledghq/law-tools@$tools)."
+            echo
+            echo "## Files rewritten ($changed)"
+            echo
+            if [ "$changed" -gt 0 ]; then
+              echo '```'
+              git status --porcelain -- . ':!.law-tools' | sed 's/^...//' | head -200
+              [ "$changed" -le 200 ] || echo "... and $((changed - 200)) more"
+              echo '```'
+            else
+              echo "None."
+            fi
+            echo
+            echo "## Check"
+            echo
+            if [ "$CHECK" = 0 ]; then echo "Passes."; else
+              echo "Fails: an article in Catala no longer matches its source, to bring in by hand."
+              echo
+              echo '```'
+              grep '^error:' "$RUNNER_TEMP/check.txt" | head -100 || tail -50 "$RUNNER_TEMP/check.txt"
+              echo '```'
+            fi
+            if [ -s "$RUNNER_TEMP/notes.md" ]; then
+              echo
+              cat "$RUNNER_TEMP/notes.md"
+            fi
+          } > "$report"
+          head -c 60000 "$report" > "$report.cut"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="watch/$SOURCE"
+          if [ "$changed" -gt 0 ]; then
+            git checkout -B "$branch"
+            git add -A -- . ':!.law-tools'
+            git commit -q -m "$TITLE: $version" -m "Written by the watch of $TITLE (kledghq/law-tools@$tools)."
+            # The branch starts again from main each run. Moving the old
+            # branch onto it would also carry the workflow files changed on
+            # main since, which the token of GitHub Actions may not push (no
+            # workflows permission): delete it first, then push it anew. That
+            # closes its pull request; a new one opens below.
+            if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+              git push origin --delete "$branch"
+            fi
+            git push origin "$branch"
+            if gh pr create --base main --head "$branch" --title "Watch $TITLE $day" --body-file "$report.cut"; then
+              exit 0
+            fi
+            printf '\n\nBranch: %s (GitHub Actions may not open pull requests here).\n' "$branch" >> "$report.cut"
+          elif [ "$CHECK" = 0 ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          issue="Watch: $TITLE"
+          n="$(gh issue list --state open --search "in:title \"$issue\"" --json number,title --jq ".[] | select(.title == \"$issue\") | .number" | head -1)"
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file "$report.cut"
+          else
+            gh issue create --title "$issue" --body-file "$report.cut"
+          fi

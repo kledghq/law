@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre II : Milieux physiques](../../../../README.md) › [Titre II : Air et atmosphère](../../../README.md) › [Chapitre IX : Effet de serre](../../README.md) › [Section 4 : Bilan des émissions de gaz à effet de serre et plan climat-énergie territorial](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

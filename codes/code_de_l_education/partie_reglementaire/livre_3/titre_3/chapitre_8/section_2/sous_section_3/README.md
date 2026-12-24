@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : L'organisation des enseignements scolaires.](../../../../README.md) › [Titre III : Les enseignements du second degré.](../../../README.md) › [Chapitre VIII : Autres diplômes et titres.](../../README.md) › [Section 2 : Le diplôme " un des meilleurs ouvriers de France "](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

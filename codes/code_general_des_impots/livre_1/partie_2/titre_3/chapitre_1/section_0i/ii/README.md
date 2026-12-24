@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes](../../../../README.md) › [Titre III : Impositions perçues au profit de certains établissements publics et d'organismes divers](../../../README.md) › [Chapitre premier : Impôts directs et taxes assimilées](../../README.md) › [Section 0I : Contributions et prélèvements perçus au profit d'organismes divers concourant au financement de la protection sociale et au remboursement de la dette sociale](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

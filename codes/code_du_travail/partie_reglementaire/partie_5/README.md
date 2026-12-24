@@ -2,7 +2,7 @@
 
 [Code du travail](../../README.md) › [Partie réglementaire](../README.md)
 
-1123 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1123 articles, 8 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

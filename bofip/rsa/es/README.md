@@ -1,6 +1,6 @@
 # BOFiP, RSA / ES
 
-34 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+34 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RSA-ES](boi_rsa_es.md): RSA - Épargne salariale et actionnariat salarié
 - [BOI-RSA-ES-10](boi_rsa_es_10.md): RSA - Épargne salariale et actionnariat salarié - Épargne salariale

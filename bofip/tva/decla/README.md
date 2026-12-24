@@ -1,6 +1,6 @@
 # BOFiP, TVA / DECLA
 
-96 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+96 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000036](boi_bareme_000036.md): BAREME - TVA - Seuils de chiffres d’affaires relatifs au régime simplifié de déclaration
 - [BOI-LETTRE-000206](boi_lettre_000206.md): LETTRE - TVA - Option pour le régime de consolidation au sein d’un groupe du paiement de la taxe sur la valeur ajoutée et des taxes assimilées

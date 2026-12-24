@@ -1,6 +1,6 @@
 # BOFiP, TPS / TA
 
-6 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+6 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TPS-TA](boi_tps_ta.md): TPS - Taxe d'apprentissage et contribution supplémentaire à l'apprentissage
 - [BOI-TPS-TA-10](boi_tps_ta_10.md): TPS - Taxe d'apprentissage - Champ d'application et territorialité

@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre VI : TEMPS DE TRAVAIL ET CONGÉS](../../../README.md) › [Titre Ier : TEMPS DE TRAVAIL](../../README.md) › [Chapitre III : Emplois permanents à temps non complet](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

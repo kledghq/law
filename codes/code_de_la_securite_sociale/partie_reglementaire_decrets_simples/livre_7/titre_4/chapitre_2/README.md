@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets simples](../../../README.md) › [Livre VII : Régimes divers - Dispositions diverses](../../README.md) › [Titre IV : Assurance personnelle - Assurance volontaire](../README.md)
 
-37 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+37 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

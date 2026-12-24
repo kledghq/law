@@ -2,7 +2,7 @@
 
 [Code de l'expropriation pour cause d'utilité publique](../../../../../README.md) › [Partie réglementaire nouvelle](../../../../README.md) › [LIVRE III : INDEMNISATION](../../../README.md) › [TITRE Ier : DISPOSITIONS GÉNÉRALES](../../README.md) › [Chapitre Ier : Procédure](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

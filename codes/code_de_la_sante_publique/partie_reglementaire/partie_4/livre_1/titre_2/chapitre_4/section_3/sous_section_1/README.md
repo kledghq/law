@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Professions de santé](../../../../../README.md) › [Livre Ier : Professions médicales](../../../../README.md) › [Titre II : Organisation des professions médicales](../../../README.md) › [Chapitre IV : Chambres disciplinaires de première instance et conseils régionaux et interrégionaux](../../README.md) › [Section 3 : Suspension temporaire du droit d'exercer](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

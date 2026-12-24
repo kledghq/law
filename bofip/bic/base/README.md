@@ -1,6 +1,6 @@
 # BOFiP, BIC / BASE
 
-53 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+53 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-BASE](boi_bic_base.md): BIC - Base d'imposition
 - [BOI-BIC-BASE-10](boi_bic_base_10.md): BIC - Base d'imposition - Définition du résultat imposable

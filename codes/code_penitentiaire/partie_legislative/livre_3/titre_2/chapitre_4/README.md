@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [Livre III : DROITS ET OBLIGATIONS DES PERSONNES DÉTENUES](../../README.md) › [Titre II : HYGIÈNE, SANTÉ ET PROTECTION SOCIALE](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

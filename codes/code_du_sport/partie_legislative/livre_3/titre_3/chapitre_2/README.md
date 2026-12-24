@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE III : PRATIQUE SPORTIVE](../../README.md) › [TITRE III : MANIFESTATIONS SPORTIVES](../README.md)
 
-32 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+32 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

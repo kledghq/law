@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../README.md) › [Partie législative](../../README.md) › [DEUXIÈME PARTIE : LA COMMUNE](../README.md)
 
-247 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+247 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

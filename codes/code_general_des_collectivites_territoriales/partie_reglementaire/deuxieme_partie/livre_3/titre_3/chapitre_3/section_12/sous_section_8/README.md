@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../../README.md) › [LIVRE III : FINANCES COMMUNALES](../../../../README.md) › [TITRE III : RECETTES](../../../README.md) › [CHAPITRE III : Taxes, redevances ou versements non prévus par le code général des impôts](../../README.md) › [Section 12 : Redevance de stationnement des véhicules sur voirie / Section 12 : Redevance due pour occupation du domaine public par les ouvrages de distribution d'eau et d'assainissement](../README.md)
 
-70 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+70 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

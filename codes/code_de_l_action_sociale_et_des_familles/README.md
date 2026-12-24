@@ -1,6 +1,6 @@
 # Code de l'action sociale et des familles
 
-3717 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3717 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

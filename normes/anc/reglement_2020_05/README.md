@@ -1,6 +1,6 @@
 # Règlement ANC n° 2020-05 du 24 juillet 2020 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général modifié
 
-9 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Text as published (homologué par arrêté du 29 décembre 2020 publié au Journal Officiel du 31 décembre 2020), from the ANC: [ANC_2020-05.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2020/Reglt_2020_05/Reglt_2020_05_PSAN.pdf).
 9 articles in force, 0 repealed articles left out, 0 with commentary.

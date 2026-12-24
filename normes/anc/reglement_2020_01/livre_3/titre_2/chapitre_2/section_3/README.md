@@ -1,6 +1,6 @@
 # Section 3 : Méthodes spécifiques de la combinaison
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

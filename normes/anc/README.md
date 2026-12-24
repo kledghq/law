@@ -1,6 +1,6 @@
 # Autorité des normes comptables
 
-3226 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3226 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Regulations of the Autorité des normes comptables, consolidated by the ANC.
 Their text is not in LEGI: the source is the ANC's own consolidated version.

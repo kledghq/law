@@ -2,7 +2,7 @@
 
 [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](../../README.md) › [PREMIÈRE PARTIE : CONDITIONS GÉNÉRALES DE L'ÉQUILIBRE FINANCIER](../README.md)
 
-146 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+146 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

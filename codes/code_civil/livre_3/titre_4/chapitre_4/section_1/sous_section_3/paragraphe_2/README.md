@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../../README.md) › [Titre IV : Des engagements qui se forment sans convention](../../../../README.md) › [Chapitre IV : L'extinction de l'obligation](../../../README.md) › [Section 1 : Le paiement](../../README.md) › [Sous-section 3 : La mise en demeure](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

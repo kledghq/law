@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : Dispositions sociales](../../../../README.md) › [Titre II : Organisation générale des régimes de protection sociale des professions agricoles](../../../README.md) › [Chapitre IV : Contrôles](../../README.md) › [Section 1 : Contrôle par l'administration et les agents habilités](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie législative](../../../../README.md) › [SIXIÈME PARTIE : COLLECTIVITÉS D'OUTRE-MER RÉGIES PAR L'ARTICLE 74 DE LA CONSTITUTION](../../../README.md) › [LIVRE III : SAINT-MARTIN](../../README.md) › [TITRE IV : RÉGIME JURIDIQUE DES ACTES PRIS PAR LES AUTORITÉS DE LA COLLECTIVITÉ ET RELATIONS ENTRE L'ÉTAT ET LA COLLECTIVITÉ](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE Ier : PRINCIPES GÉNÉRAUX ET ORGANISATION DE LA SÉCURITÉ INTÉRIEURE](../../README.md) › [TITRE Ier : PRINCIPES GÉNÉRAUX DE LA SÉCURITÉ INTÉRIEURE](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code du domaine de l'Etat](../../../../README.md) › [Partie réglementaire - Arrêtés](../../../README.md) › [Livre II : Administration des biens domaniaux](../../README.md) › [Titre Ier : Domaine public](../README.md)
 
-20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

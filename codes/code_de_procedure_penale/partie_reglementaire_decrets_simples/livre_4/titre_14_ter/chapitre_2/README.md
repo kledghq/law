@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../README.md) › [Partie réglementaire - Décrets simples](../../../README.md) › [Livre IV : De quelques procédures particulières](../../README.md) › [Titre XIV Ter : De la prise en charge des frais de voyage, de l'indemnité de comparution et de l'indemnité journalière de séjour lors d'un procès pénal à l'étranger](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../../README.md) › [LIVRE VI : REGISTRE INTERNATIONAL FRANÇAIS](../../../../README.md) › [TITRE II : LES RELATIONS DU TRAVAIL](../../../README.md) › [Chapitre III : Durée du travail et salaire](../../README.md) › [Section 1 : Durée, repos et congés annuels](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

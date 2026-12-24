@@ -4,7 +4,7 @@
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005679895
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Subdivisions
 

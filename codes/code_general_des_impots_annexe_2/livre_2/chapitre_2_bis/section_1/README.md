@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe II](../../../README.md) › [Livre II : Recouvrement de l'impôt](../../README.md) › [Chapitre II bis : Sûretés et privilèges](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

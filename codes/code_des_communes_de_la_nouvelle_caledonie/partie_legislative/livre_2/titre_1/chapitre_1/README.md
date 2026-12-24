@@ -2,7 +2,7 @@
 
 [Code des communes de la Nouvelle-Calédonie](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE II : FINANCES COMMUNALES](../../README.md) › [TITRE Ier : BUDGET](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

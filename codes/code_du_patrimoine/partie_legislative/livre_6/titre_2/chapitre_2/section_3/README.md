@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VI : MONUMENTS HISTORIQUES, SITES ET ESPACES PROTÉGÉS](../../../README.md) › [TITRE II : MONUMENTS HISTORIQUES](../../README.md) › [Chapitre 2 : Objets mobiliers](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

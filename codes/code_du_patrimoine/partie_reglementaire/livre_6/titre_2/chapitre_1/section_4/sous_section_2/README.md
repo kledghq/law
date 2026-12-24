@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE VI : MONUMENTS HISTORIQUES, SITES ET ESPACES PROTÉGÉS](../../../../README.md) › [TITRE II : MONUMENTS HISTORIQUES](../../../README.md) › [Chapitre Ier : Immeubles](../../README.md) › [Section 4 : Dispositions relatives aux immeubles adossés aux immeubles classés et aux immeubles situés dans le champ de visibilité des immeubles classés ou inscrits](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

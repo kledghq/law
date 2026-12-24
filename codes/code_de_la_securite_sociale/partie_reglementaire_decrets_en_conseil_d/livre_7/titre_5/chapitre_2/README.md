@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre VII : Régimes divers - Dispositions diverses](../../README.md) › [Titre V : Départements d'outre-mer](../README.md)
 
-35 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+35 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

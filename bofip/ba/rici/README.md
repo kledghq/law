@@ -1,6 +1,6 @@
 # BOFiP, BA / RICI
 
-17 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+17 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-RICI](boi_ba_rici.md): BA - Réductions et crédits d'impôt
 - [BOI-BA-RICI-10](boi_ba_rici_10.md): BA - Réductions et crédits d’impôt - Réductions d’impôt

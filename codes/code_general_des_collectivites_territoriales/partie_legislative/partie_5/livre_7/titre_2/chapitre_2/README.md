@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie législative](../../../../README.md) › [CINQUIÈME PARTIE : LA COOPÉRATION LOCALE](../../../README.md) › [LIVRE VII : SYNDICAT MIXTE](../../README.md) › [TITRE II : SYNDICAT MIXTE ASSOCIANT DES COLLECTIVITÉS TERRITORIALES, DES GROUPEMENTS DE COLLECTIVITÉS TERRITORIALES ET D'AUTRES PERSONNES MORALES DE DROIT PUBLIC](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

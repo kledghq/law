@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../README.md) › [Partie législative](../../README.md) › [Livre IX : Dispositions relatives à la protection sociale complémentaire et supplémentaire des salariés et non salariés et aux institutions à caractère paritaire](../README.md)
 
-21 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+21 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

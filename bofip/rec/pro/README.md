@@ -1,6 +1,6 @@
 # BOFiP, REC / PRO
 
-19 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+19 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-PRO](boi_rec_pro.md): REC - Paiement des impositions des professionnels
 - [BOI-REC-PRO-10](boi_rec_pro_10.md): REC – Paiement des impositions des professionnels - Impositions auto-liquidées

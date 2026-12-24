@@ -2,7 +2,7 @@
 
 [Code du cinéma et de l'image animée](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre II : Professions et activités](../../README.md) › [Titre IV : Dispositions diverses](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

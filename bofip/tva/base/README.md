@@ -1,6 +1,6 @@
 # BOFiP, TVA / BASE
 
-32 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+32 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TVA-BASE](boi_tva_base.md): TVA - Base d'imposition
 - [BOI-TVA-BASE-10](boi_tva_base_10.md): TVA - Règles de détermination de la base d'imposition

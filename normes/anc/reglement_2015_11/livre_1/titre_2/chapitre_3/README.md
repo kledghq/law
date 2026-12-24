@@ -1,6 +1,6 @@
 # Chapitre III : Modalités de comptabilisation et d’évaluation des dépréciations
 
-19 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+19 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../README.md) › [Titre XX : De la prescription et de la possession.](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

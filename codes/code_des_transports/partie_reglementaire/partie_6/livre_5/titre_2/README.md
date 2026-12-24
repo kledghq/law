@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../README.md) › [Livre V : LE PERSONNEL NAVIGANT](../README.md)
 
-156 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+156 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

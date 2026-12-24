@@ -2,7 +2,7 @@
 
 [Code du sport](../../../README.md) › [ANNEXES](../../README.md) › [Annexes partie réglementaire - Arrêtés](../README.md)
 
-34 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+34 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

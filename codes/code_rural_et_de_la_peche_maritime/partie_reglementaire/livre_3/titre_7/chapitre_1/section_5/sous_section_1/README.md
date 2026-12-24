@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : Exploitation agricole](../../../../README.md) › [Titre VII : Dispositions particulières à l'outre-mer](../../../README.md) › [Chapitre Ier : Guadeloupe, Guyane, Martinique, La Réunion, Saint-Barthélemy, Saint-Martin et Saint-Pierre-et-Miquelon](../../README.md) › [Section 5 : Groupement d'intérêt économique et environnemental](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Chapitre 8 : Dispositions spécifiques : conditions de transfert entre catégories, règles d'affectation entre plusieurs catégories
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, CAD / DIFF
 
-16 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+16 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CAD-DIFF](boi_cad_diff.md): CAD - Descriptif, usage et diffusion de la documentation cadastrale
 - [BOI-CAD-DIFF-10](boi_cad_diff_10.md): CAD - Descriptif, usage et diffusion de la documentation cadastrale - Documentation cadastrale

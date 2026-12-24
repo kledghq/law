@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../README.md) › [Titre XIII : Du mandat](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

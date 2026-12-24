@@ -2,7 +2,7 @@
 
 [Code du travail](../../../README.md) › [Partie réglementaire](../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../README.md)
 
-187 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+187 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

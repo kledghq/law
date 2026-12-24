@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre II : Différentes formes d'aide et d'action sociales](../../../../README.md) › [Titre II : Enfance](../../../README.md) › [Chapitre IV : Pupilles de l'Etat](../../README.md) › [Section 1 : Organes chargés de la tutelle](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

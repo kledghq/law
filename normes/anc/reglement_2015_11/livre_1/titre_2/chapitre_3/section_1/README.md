@@ -1,6 +1,6 @@
 # Section 1 : Modalités de comptabilisation et d’évaluation des dépréciations des titres relevant de l’article R.343-9 du code des assurances
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

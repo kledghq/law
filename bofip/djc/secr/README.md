@@ -1,6 +1,6 @@
 # BOFiP, DJC / SECR
 
-14 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+14 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-DJC-SECR](boi_djc_secr.md): DJC - Secret fiscal
 - [BOI-DJC-SECR-10](boi_djc_secr_10.md): DJC – Secret fiscal – Secret professionnel

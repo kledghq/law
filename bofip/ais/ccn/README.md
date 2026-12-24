@@ -1,6 +1,6 @@
 # BOFiP, AIS / CCN
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-AIS-CCN](boi_ais_ccn.md): AIS - Culture, communication et numérique
 - [BOI-AIS-CCN-30](boi_ais_ccn_30.md): AIS - Culture, communication et numérique - Taxes portant sur l'utilisation finale des réseaux de communications électroniques

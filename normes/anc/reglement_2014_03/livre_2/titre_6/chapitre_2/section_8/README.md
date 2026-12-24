@@ -1,6 +1,6 @@
 # Section 8 : Dispositions relatives aux instruments financiers à terme et aux opérations de couverture
 
-17 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

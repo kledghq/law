@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre Ier : Dispositions générales](../../../../../README.md) › [Titre II : Compétences](../../../../README.md) › [Chapitre III : Organisation administrative](../../../README.md) › [Section 2 : Centre communal ou intercommunal d'action sociale](../../README.md) › [Sous-section 5 : Dispositions relatives au centre d'action sociale de la ville de Paris](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

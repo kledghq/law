@@ -1,6 +1,6 @@
 # BOFiP, PAT / TPC
 
-10 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+10 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-PAT-TPC](boi_pat_tpc.md): PAT - Taxe sur la valeur venale des immeubles des entités juridiques
 - [BOI-PAT-TPC-10](boi_pat_tpc_10.md): PAT - Taxe sur la valeur venale des immeubles des entités juridiques – Champ d'application de la taxe

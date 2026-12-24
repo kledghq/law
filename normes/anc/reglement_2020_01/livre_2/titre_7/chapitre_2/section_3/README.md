@@ -1,6 +1,6 @@
 # Section 3 : Conversion des comptes d’entités établissant leurs comptes en monnaies étrangères
 
-7 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

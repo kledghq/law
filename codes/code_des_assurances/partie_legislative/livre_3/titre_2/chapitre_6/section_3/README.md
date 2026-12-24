@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Les entreprises.](../../../README.md) › [Titre II : Régime administratif.](../../README.md) › [Chapitre VI : Liquidation.](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

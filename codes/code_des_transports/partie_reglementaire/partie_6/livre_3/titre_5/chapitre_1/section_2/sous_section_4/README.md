@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../../../../README.md) › [Livre III : LES AÉRODROMES](../../../../README.md) › [Titre V : SUJÉTIONS AUX ABORDS DES AÉRODROMES](../../../README.md) › [Chapitre Ier : Servitudes aéronautiques](../../README.md) › [Section 2 : Servitudes aéronautiques de dégagement](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

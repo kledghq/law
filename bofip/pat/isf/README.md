@@ -1,6 +1,6 @@
 # BOFiP, PAT / ISF
 
-100 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+100 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-PAT-ISF](boi_pat_isf.md): PAT - Impôt de solidarité sur la fortune
 - [BOI-PAT-ISF-10](boi_pat_isf_10.md): PAT - Impôt de solidarité sur la fortune - Fait générateur - Annualité de l'imposition

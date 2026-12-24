@@ -1,6 +1,6 @@
 # BOFiP, ENR / AVS
 
-50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+50 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-AVS](boi_enr_avs.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés
 - [BOI-ENR-AVS-10](boi_enr_avs_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Constitution des sociétés et assimilés

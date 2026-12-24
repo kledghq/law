@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../README.md) › [Partie législative](../../../../README.md) › [Quatrième partie : Professions de santé](../../../README.md) › [Livre Ier : Professions médicales](../../README.md) › [Titre VI : Dispositions pénales](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

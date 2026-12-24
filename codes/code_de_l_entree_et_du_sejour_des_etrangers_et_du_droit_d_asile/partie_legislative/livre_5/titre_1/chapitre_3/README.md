@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : DROIT D'ASILE ET AUTRES PROTECTIONS INTERNATIONALES](../../README.md) › [Titre I : CONDITIONS D'OCTROI DE L'ASILE](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

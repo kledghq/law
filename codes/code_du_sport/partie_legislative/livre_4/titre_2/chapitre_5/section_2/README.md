@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE IV : DISPOSITIONS DIVERSES](../../../README.md) › [TITRE II : DISPOSITIONS APPLICABLES À L'OUTRE-MER](../../README.md) › [Chapitre V : Dispositions applicables en Nouvelle-Calédonie.](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

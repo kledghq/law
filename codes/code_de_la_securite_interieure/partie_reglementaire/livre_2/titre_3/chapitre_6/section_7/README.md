@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE II : ORDRE ET SÉCURITÉ PUBLICS](../../../README.md) › [TITRE III : TRAITEMENTS AUTOMATISÉS DE DONNÉES PERSONNELLES ET ENQUÊTES ADMINISTRATIVES](../../README.md) › [Chapitre VI : Autres traitements automatisés de données personnelles](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

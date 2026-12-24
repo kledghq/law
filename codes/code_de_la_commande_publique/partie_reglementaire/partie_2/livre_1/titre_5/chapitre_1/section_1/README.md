@@ -2,7 +2,7 @@
 
 [Code de la commande publique](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [DEUXIÈME PARTIE : MARCHÉS PUBLICS](../../../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../../../README.md) › [Titre V : PHASE D'OFFRE](../../README.md) › [Chapitre Ier : PRÉSENTATION ET CONTENU DES OFFRES](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

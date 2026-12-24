@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre VI : Production et marchés](../../../../README.md) › [Titre IV : La valorisation des produits agricoles, forestiers ou alimentaires et des produits de la mer](../../../README.md) › [Chapitre Ier : Les modes de valorisation de la qualité et de l'origine](../../README.md) › [Section 2 : Les mentions valorisantes](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses](../../../README.md) › [Titre II : Organismes nationaux](../../README.md) › [Chapitre 5 : Agence centrale des organismes de sécurité sociale](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

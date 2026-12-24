@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre II : DÉTENTION EN ÉTABLISSEMENT PÉNITENTIAIRE](../../../README.md) › [Titre III : RÉGIME DISCIPLINAIRE DES PERSONNES DÉTENUES](../../README.md) › [Chapitre V : EXÉCUTION DES SANCTIONS DISCIPLINAIRES](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Arrêté du 2 juillet 2013 fixant le délai de transmission des événements dans le cadre de la déclaration sociale nominative
 
-2 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

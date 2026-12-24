@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../README.md) › [Titre XX : Les commissions rogatoires.](../../README.md) › [Chapitre II : Les commissions rogatoires internationales.](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

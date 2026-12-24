@@ -1,6 +1,6 @@
 # Titre I : Comptabilisation des contrats de réassurance dite « finite » et des contrats de réassurance purement financière
 
-8 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

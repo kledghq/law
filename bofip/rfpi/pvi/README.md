@@ -1,6 +1,6 @@
 # BOFiP, RFPI / PVI
 
-32 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+32 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RFPI-PVI](boi_rfpi_pvi.md): RFPI - Plus-values immobilières
 - [BOI-RFPI-PVI-10](boi_rfpi_pvi_10.md): RFPI - Plus-values immobilières - Champ d'application

@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre V : Dispositions applicables à Mayotte](../../../README.md) › [Titre IV : Dispositions relatives à l'immatriculation des immeubles et aux droits sur les immeubles.](../../README.md) › [Chapitre Ier : Du régime de l'immatriculation des immeubles](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

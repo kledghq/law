@@ -2,7 +2,7 @@
 
 [Code pénal](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : Des crimes et délits contre la nation, l'Etat et la paix publique](../../README.md) › [Titre II : Du terrorisme](../README.md)
 
-16 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+16 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

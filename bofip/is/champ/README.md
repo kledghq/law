@@ -1,6 +1,6 @@
 # BOFiP, IS / CHAMP
 
-86 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+86 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-BASE-20-30-40](boi_is_base_20_30_40.md): IS - Base d’imposition - Plus-values et moins-values - Régimes particuliers applicables aux plus-values ou moins-values réalisées par les sociétés passibles de l’impôt sur les sociétés - Régime d’exonération des plus-values et profits se rapportant à des indemnités perçues en cas d’abattage d’animaux sur ordre de l’administration
 - [BOI-IS-CHAMP](boi_is_champ.md): IS - Champ d'application et territorialité

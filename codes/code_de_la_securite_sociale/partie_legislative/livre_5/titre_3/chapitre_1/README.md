@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Prestations familiales et prestations assimilées](../../README.md) › [Titre III : Prestation d'accueil du jeune enfant](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

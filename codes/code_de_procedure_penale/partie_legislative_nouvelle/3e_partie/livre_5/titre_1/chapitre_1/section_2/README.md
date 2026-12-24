@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [3E PARTIE : INVESTIGATIONS ET MESURES DE SÛRETÉ PRÉ-SENTENCIELLES](../../../../README.md) › [Livre V : DISPOSITIONS COMMUNES À L'ENQUÊTE ET À L'INSTRUCTION](../../../README.md) › [Titre IER : INVESTIGATIONS GÉNÉRALES](../../README.md) › [Chapitre 1er : Transports, constatations ou recours aux informateurs](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

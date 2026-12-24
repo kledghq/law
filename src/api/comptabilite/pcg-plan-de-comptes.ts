@@ -2,7 +2,7 @@
  * The list of accounts of the PCG (règlement ANC n° 2014-03, article
  * 1121-1), ANC consolidation of 1 January 2026: each number with its label
  * as the text gives it, in the order of the text. Written by
- * `python3 -I scripts/pcg_comptes.py sync` from the article in Catala
+ * `python3 -I law-tools/sync/pcg_comptes.py sync` from the article in Catala
  * (normes/.../article_1121_1.catala_fr), whose module Pcg_1121_1 holds the
  * same numbers: do not edit.
  */

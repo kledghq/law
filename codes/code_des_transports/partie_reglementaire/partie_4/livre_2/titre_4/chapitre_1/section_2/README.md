@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL](../../../../README.md) › [LIVRE II : NAVIGATION INTÉRIEURE](../../../README.md) › [TITRE IV : POLICE DE LA NAVIGATION INTÉRIEURE](../../README.md) › [Chapitre Ier : Règlements de police](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

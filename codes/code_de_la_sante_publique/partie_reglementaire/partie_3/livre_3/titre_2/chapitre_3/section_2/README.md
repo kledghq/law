@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Troisième partie : Lutte contre les maladies et dépendances](../../../../README.md) › [Livre III : Lutte contre l'alcoolisme](../../../README.md) › [Titre II : Boissons](../../README.md) › [Chapitre III : Publicité des boissons](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

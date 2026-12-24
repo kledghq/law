@@ -1,6 +1,6 @@
 # BOFiP, DJC / COVID
 
-9 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+9 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-DJC-COVID19](boi_djc_covid19.md): DJC - COVID19 - Mesures fiscales spécifiques et adaptation des délais de procédures administratives et juridictionnelles et des formalités en période de crise sanitaire COVID19
 - [BOI-DJC-COVID19-10](boi_djc_covid19_10.md): DJC - COVID19 - Mesures fiscales spécifiques en période de crise sanitaire COVID19

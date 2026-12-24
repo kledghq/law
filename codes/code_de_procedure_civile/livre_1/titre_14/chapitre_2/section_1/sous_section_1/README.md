@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../../README.md) › [Titre XIV : Le jugement.](../../../README.md) › [Chapitre II : Dispositions spéciales.](../../README.md) › [Section I : Les jugements sur le fond.](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

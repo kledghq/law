@@ -1,6 +1,6 @@
 # Tome 3 : Sociétés d’épargne forestière (SEF) et groupements forestiers d’investissement (GFI) (règlement ANC n° 2024-06)
 
-34 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+34 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

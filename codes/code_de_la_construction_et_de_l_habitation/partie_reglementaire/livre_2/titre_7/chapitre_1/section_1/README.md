@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre II : Statut des constructeurs.](../../../README.md) › [Titre VII : Protection de l'acquéreur immobilier.](../../README.md) › [Chapitre unique : Conditions d'établissement du dossier de diagnostic technique.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

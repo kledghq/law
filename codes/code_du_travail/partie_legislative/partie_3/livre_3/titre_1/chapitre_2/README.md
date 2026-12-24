@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie législative](../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../README.md) › [LIVRE III : INTÉRESSEMENT, PARTICIPATION ET ÉPARGNE SALARIALE](../../README.md) › [Titre Ier : Intéressement](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

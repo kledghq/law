@@ -2,7 +2,7 @@
 
 [Code des pensions militaires d'invalidité et des victimes de guerre](../../../../../README.md) › [Partie réglementaire (nouvelle)](../../../../README.md) › [Livre Ier : LE DROIT À PENSION](../../../README.md) › [Titre III : ALLOCATIONS ET MAJORATIONS](../../README.md) › [Chapitre Ier : Allocations spéciales aux grands invalides](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

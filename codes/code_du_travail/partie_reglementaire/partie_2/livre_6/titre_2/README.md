@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../README.md) › [Livre VI : Dispositions relatives à l'outre-mer](../README.md)
 
-30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

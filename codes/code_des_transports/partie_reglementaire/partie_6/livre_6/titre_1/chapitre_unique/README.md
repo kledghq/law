@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../../README.md) › [Livre VI : FORMATION AÉRONAUTIQUE AMATEURS](../../README.md) › [Titre Ier : AÉRO CLUBS ET FÉDÉRATIONS](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

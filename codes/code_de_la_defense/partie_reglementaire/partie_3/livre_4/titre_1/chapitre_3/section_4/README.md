@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE](../../../../README.md) › [LIVRE IV : ÉTABLISSEMENTS PUBLICS](../../../README.md) › [TITRE Ier : ÉTABLISSEMENTS PUBLICS À CARACTÈRE ADMINISTRATIF](../../README.md) › [Chapitre III : Organismes scientifiques et culturels](../README.md)
 
-27 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+27 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

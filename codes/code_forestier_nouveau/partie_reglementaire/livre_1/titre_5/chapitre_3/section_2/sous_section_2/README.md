@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE Ier : DISPOSITIONS COMMUNES À TOUS LES BOIS ET FORÊTS](../../../../README.md) › [TITRE V : MISE EN VALEUR DES FORÊTS](../../../README.md) › [Chapitre III : Commercialisation des matériels forestiers de reproduction](../../README.md) › [Section 2 : Conditions de commercialisation et de garantie de qualité des matériels forestiers de reproduction et admission des matériels de base](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

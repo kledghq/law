@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre Ier : Aménagement et équipement de l'espace rural](../../../../README.md) › [Titre VII : Les experts fonciers et agricoles et les experts forestiers](../../../README.md) › [Chapitre I : Le Conseil national de l'expertise foncière, agricole et forestière](../../README.md) › [Section 2 : Liste des experts fonciers et agricoles et des experts forestiers.](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

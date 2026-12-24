@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE](../../../../../README.md) › [LIVRE Ier : L'ADMINISTRATION CENTRALE](../../../../README.md) › [TITRE II : ORGANISMES ET AUTORITÉS MILITAIRES](../../../README.md) › [Chapitre Ier : Les états-majors](../../README.md) › [Section 3 : Les chefs d'état-major de l'armée de terre, de la marine et de l'armée de l'air](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

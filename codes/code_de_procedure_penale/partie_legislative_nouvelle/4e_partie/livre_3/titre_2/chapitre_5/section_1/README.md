@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [4E PARTIE : RÉPONSES PÉNALES](../../../../README.md) › [Livre III : JUGEMENT DES CRIMES](../../../README.md) › [Titre II : JUGEMENT AU PREMIER DEGRÉ PAR LA COUR D'ASSISES](../../README.md) › [Chapitre 5 : Délibérations de la cour d'assises](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

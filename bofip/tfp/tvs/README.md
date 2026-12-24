@@ -1,6 +1,6 @@
 # BOFiP, TFP / TVS
 
-9 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+9 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TFP-TVS](boi_tfp_tvs.md): TFP - Taxe sur les véhicules de sociétés
 - [BOI-TFP-TVS-10](boi_tfp_tvs_10.md): TFP - Taxe sur les véhicules de sociétés - Champ d'application

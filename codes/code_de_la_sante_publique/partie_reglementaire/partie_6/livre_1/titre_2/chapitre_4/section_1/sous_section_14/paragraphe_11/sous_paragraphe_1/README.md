@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../../README.md) › [Sixième partie : Etablissements et services de santé](../../../../../../../README.md) › [Livre Ier : Etablissements de santé](../../../../../../README.md) › [Titre II : Equipement sanitaire](../../../../../README.md) › [Chapitre IV : Conditions techniques de fonctionnement](../../../../README.md) › [Section 1 : Activités de soins](../../../README.md) › [Sous-section 14 : Soins de suite et de réadaptation.](../../README.md) › [Paragraphe 11 : Conditions particulières à la prise en charge spécialisée des affections liées aux conduites addictives.](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

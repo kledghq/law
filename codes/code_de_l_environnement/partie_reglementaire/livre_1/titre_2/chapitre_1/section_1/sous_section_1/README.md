@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre Ier : Dispositions communes](../../../../README.md) › [Titre II : Information et participation des citoyens](../../../README.md) › [Chapitre Ier : Débat public relatif aux opérations d'aménagement.](../../README.md) › [Section 1 : Organisation du débat public](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

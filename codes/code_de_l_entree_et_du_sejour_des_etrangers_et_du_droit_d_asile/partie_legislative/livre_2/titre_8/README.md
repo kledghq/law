@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../README.md) › [Partie législative](../../README.md) › [Livre II : DISPOSITIONS APPLICABLES AUX CITOYENS DE L'UNION EUROPÉENNE ET AUX MEMBRES DE LEUR FAMILLE](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

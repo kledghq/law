@@ -2,7 +2,7 @@
 
 [Code de la propriété intellectuelle](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre V : Les dessins et modèles](../README.md)
 
-46 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+46 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

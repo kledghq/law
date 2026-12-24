@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie législative](../../../../README.md) › [QUATRIÈME PARTIE : LA RÉGION](../../../README.md) › [LIVRE II : ATTRIBUTIONS DE LA RÉGION](../../README.md) › [TITRE III : COMPÉTENCES DU PRÉSIDENT DU CONSEIL RÉGIONAL](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

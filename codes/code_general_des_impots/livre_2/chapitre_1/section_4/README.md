@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../README.md) › [Livre II : Recouvrement de l'impôt](../../README.md) › [Chapitre premier : Paiement de l'impôt](../README.md)
 
-24 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

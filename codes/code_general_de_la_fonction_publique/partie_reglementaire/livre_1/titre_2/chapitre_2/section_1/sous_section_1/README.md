@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre Ier : DROITS, OBLIGATIONS ET PROTECTIONS](../../../../README.md) › [Titre II : OBLIGATIONS](../../../README.md) › [Chapitre II : PRÉVENTION DES CONFLITS D'INTÉRÊTS ET D'INFRACTIONS PÉNALES](../../README.md) › [Section 1 : Déclarations d'intérêts](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

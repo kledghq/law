@@ -1,6 +1,6 @@
 # Section 4 : Plans d’options d’achat ou de souscription d’actions et plans d’attribution d’actions gratuites aux salariés
 
-17 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

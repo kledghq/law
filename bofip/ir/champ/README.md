@@ -1,6 +1,6 @@
 # BOFiP, IR / CHAMP
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IR-CHAMP](boi_ir_champ.md): IR - Champ d'application et territorialité
 - [BOI-IR-CHAMP-10](boi_ir_champ_10.md): IR - Champ d'application et territorialité - Personnes imposables et domicile fiscal

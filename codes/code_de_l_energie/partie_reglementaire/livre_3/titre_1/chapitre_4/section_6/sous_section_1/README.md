@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ](../../../../README.md) › [TITRE Ier : LA PRODUCTION](../../../README.md) › [Chapitre IV : Les dispositions particulières à l'électricité produite à partir d'énergies renouvelables](../../README.md) › [Section 6 : Dispositions spécifiques à la production d'électricité à partir d'installations agrivoltaïques](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

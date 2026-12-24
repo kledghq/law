@@ -2,7 +2,7 @@
 
 [Code des relations entre le public et l'administration](../../../../../README.md) › [Livre Ier : LES ÉCHANGES AVEC L'ADMINISTRATION](../../../../README.md) › [Titre III : L'ASSOCIATION DU PUBLIC AUX DÉCISIONS PRISES PAR L'ADMINISTRATION](../../../README.md) › [Chapitre IV : Enquêtes publiques](../../README.md) › [Section 2 : Ouverture de l'enquête](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

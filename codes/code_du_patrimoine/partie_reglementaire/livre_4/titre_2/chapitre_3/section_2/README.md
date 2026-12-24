@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE IV : MUSÉES](../../../README.md) › [TITRE II : MUSÉES NATIONAUX](../../README.md) › [Chapitre III : Statut des collections des musées nationaux](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : Exploitation agricole](../../../README.md) › [Titre II : Différentes formes juridiques de l'exploitation agricole](../../README.md) › [Chapitre Ier : Exploitation familiale à responsabilité personnelle](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

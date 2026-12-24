@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../README.md) › [Livre IV : De quelques procédures particulières](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

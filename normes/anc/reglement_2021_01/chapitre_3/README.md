@@ -1,6 +1,6 @@
 # Chapitre 3 : Traitement comptable des fusions et opérations assimilées des coopératives agricoles et des unions de coopératives agricoles
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

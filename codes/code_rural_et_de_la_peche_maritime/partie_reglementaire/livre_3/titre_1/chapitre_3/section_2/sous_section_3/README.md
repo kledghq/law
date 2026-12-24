@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : Exploitation agricole](../../../../README.md) › [Titre Ier : Dispositions générales](../../../README.md) › [Chapitre III : Instruments](../../README.md) › [Section 2 : Centre national pour l'aménagement des structures des exploitations agricoles](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

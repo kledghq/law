@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE Ier : DISPOSITIONS COMMUNES À TOUS LES BOIS ET FORÊTS](../../README.md) › [TITRE III : DÉFENSE ET LUTTE CONTRE LES INCENDIES DE FORÊT](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

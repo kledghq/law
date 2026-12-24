@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../../README.md) › [Titre III : Les formations de santé](../../README.md) › [Chapitre VI : Les autres formations de santé](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

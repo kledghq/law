@@ -1,6 +1,6 @@
 # Chapitre 1 : Périmètre des comptes d’ensemble
 
-11 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

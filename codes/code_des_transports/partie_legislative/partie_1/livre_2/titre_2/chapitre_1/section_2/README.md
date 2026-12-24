@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../../README.md) › [LIVRE II : LES PRINCIPES DIRECTEURS DE L'ORGANISATION DES TRANSPORTS](../../../README.md) › [TITRE II : L'ORGANISATION DES SERVICES DE TRANSPORT PUBLIC DE PERSONNES](../../README.md) › [Chapitre Ier : Principes généraux](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../../../README.md) › [Titre VII : COMMISSIONS CONSULTATIVES PARITAIRES](../../../../README.md) › [Chapitre II : COMMISSIONS CONSULTATIVES PARITAIRES DANS LA FONCTION PUBLIQUE TERRITORIALE](../../../README.md) › [Section 2 : Composition](../../README.md) › [Sous-section 4 : Durée du mandat et cessation des fonctions](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

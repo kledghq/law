@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [5E PARTIE : PROCÉDURES D'EXÉCUTION ET D'APPLICATION DES PEINES](../../../../README.md) › [Livre IER : DISPOSITIONS GÉNÉRALES](../../../README.md) › [Titre III : PROCÉDURE APPLICABLE DEVANT LES JURIDICTIONS DE L'APPLICATION DES PEINES](../../README.md) › [Chapitre 3 : Dispositions communes](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

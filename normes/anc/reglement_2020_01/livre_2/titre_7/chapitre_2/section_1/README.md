@@ -1,6 +1,6 @@
 # Section 1 : Traitements comptables particuliers à certains postes d’actif et de passif
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

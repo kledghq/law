@@ -1,6 +1,6 @@
 # Chapitre 1 : Dispositions applicables aux opérations de cessions d’éléments d’actifs et aux opérations de titrisation comptabilisées avant le 1er janvier 1994
 
-15 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

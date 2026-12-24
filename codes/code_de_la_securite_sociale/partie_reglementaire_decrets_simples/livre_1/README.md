@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../README.md) › [Partie réglementaire - Décrets simples](../README.md)
 
-438 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+438 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

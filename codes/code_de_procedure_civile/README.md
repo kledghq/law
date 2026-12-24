@@ -1,6 +1,6 @@
 # Code de procédure civile
 
-2099 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2099 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

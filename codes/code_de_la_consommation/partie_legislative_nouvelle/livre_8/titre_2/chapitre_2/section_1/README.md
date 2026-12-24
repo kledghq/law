@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../../README.md) › [Partie législative nouvelle](../../../../README.md) › [Livre VIII : ASSOCIATIONS AGRÉÉES DE DÉFENSE DES CONSOMMATEURS ET INSTITUTIONS DE LA CONSOMMATION](../../../README.md) › [Titre II : INSTITUTIONS DE LA CONSOMMATION](../../README.md) › [Chapitre II : Institut national de la consommation](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie Arrêtés](../../../README.md) › [LIVRE III : De certaines formes de ventes et des clauses d'exclusivité.](../../README.md) › [TITRE Ier : Des liquidations, des ventes au déballage, des soldes et des ventes en magasins d'usine.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

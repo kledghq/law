@@ -2,7 +2,7 @@
 
 [Code du cinéma et de l'image animée](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre IV : Contrôles et sanctions](../../README.md) › [Titre II : Sanctions administratives](../README.md)
 
-18 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+18 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

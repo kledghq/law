@@ -2,7 +2,7 @@
 
 [Code pénal](../README.md)
 
-158 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+158 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

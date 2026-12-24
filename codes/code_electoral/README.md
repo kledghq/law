@@ -1,6 +1,6 @@
 # Code électoral
 
-1255 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1255 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

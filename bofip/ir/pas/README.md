@@ -1,6 +1,6 @@
 # BOFiP, IR / PAS
 
-62 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+62 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000473](boi_annx_000473.md): ANNEXE - IR - Prélèvement à la source de l'impôt sur le revenu - Synthèse des règles de territorialité en droit interne
 - [BOI-BAREME-000037](boi_bareme_000037.md): BAREME - IR - Prélèvement à la source de l’impôt sur le revenu - Grilles des taux par défaut et montant de l’abattement pour les contrats courts

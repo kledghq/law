@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../README.md) › [Partie législative](../../../README.md) › [Livre 6 : Régimes des travailleurs non salariés](../../README.md) › [Titre 5 : Dispositions communes à l'assurance maladie, maternité et à l'assurance vieillesse](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

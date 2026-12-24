@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes](../../../README.md) › [Titre V : Dispositions communes aux Titres I à III bis](../../README.md) › [Chapitre premier : Fixation des taux à retenir pour le calcul des impositions directes locales](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

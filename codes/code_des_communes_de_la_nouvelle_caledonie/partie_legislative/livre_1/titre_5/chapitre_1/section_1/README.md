@@ -2,7 +2,7 @@
 
 [Code des communes de la Nouvelle-Calédonie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : ORGANISATION COMMUNALE](../../../README.md) › [TITRE V : INTÉRÊTS PROPRES À CERTAINES CATÉGORIES D'HABITANTS](../../README.md) › [Chapitre Ier : Section de communes](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

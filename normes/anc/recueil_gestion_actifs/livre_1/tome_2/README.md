@@ -1,6 +1,6 @@
 # Tome 2 : Organismes de placement collectif immobilier (règlement ANC n° 2021-09 modifié)
 
-97 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+97 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

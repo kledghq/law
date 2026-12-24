@@ -2,7 +2,7 @@
 
 [Code de justice administrative](../../../../README.md) › [Partie législative](../../../README.md) › [Livre Ier : Le Conseil d'Etat](../../README.md) › [Titre III : Dispositions statutaires](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

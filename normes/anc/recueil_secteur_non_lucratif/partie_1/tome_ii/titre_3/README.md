@@ -1,6 +1,6 @@
 # Titre III : Comptes annuels des organismes paritaires de la formation professionnelle et de France Compétences (Règl. ANC n° 2019-03)
 
-20 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

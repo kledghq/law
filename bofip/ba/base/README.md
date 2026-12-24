@@ -1,6 +1,6 @@
 # BOFiP, BA / BASE
 
-74 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+74 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-BASE](boi_ba_base.md): BA - Base d'imposition
 - [BOI-BA-BASE-10](boi_ba_base_10.md): BA - Base d'imposition - Régime du bénéfice forfaitaire agricole

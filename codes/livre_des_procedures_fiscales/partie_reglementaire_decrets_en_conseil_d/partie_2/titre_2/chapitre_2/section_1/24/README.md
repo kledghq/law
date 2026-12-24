@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Deuxième partie : Partie réglementaire, décrets](../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../README.md) › [Chapitre II : Le droit de communication](../../README.md) › [Section I : Conditions d'exercice du droit de communication](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

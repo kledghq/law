@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../../README.md) › [Titre V : Du contrat de mariage et des régimes matrimoniaux](../../../../README.md) › [Chapitre II : Du régime en communauté](../../../README.md) › [Première partie : De la communauté légale](../../README.md) › [Section 1 : De ce qui compose la communauté activement et passivement](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

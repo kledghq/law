@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ](../../../../README.md) › [TITRE IV : L'ACCÈS ET LE RACCORDEMENT AUX RÉSEAUX](../../../README.md) › [Chapitre Ier : L'accès aux réseaux](../../README.md) › [Section 3 : Réduction de tarif d'utilisation du réseau public de transport accordée aux sites fortement consommateurs d'électricité](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Section 7 : Cantons « plan d’épargne retraite (PER) » relevant des articles L142-4 et L142- 7 du code des assurances
 
-9 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

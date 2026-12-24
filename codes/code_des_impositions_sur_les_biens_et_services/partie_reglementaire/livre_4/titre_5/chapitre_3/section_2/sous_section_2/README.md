@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre IV : DISPOSITIFS SECTORIELS](../../../../README.md) › [Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE](../../../README.md) › [Chapitre III : UTILISATION FINALE DES RÉSEAUX DE COMMUNICATIONS ÉLECTRONIQUES](../../README.md) › [Section 2 : Taxe sur les services de télévision](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

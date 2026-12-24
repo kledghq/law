@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../../../README.md) › [Partie législative nouvelle](../../../../../README.md) › [Livre II : FORMATION ET ÉXECUTION DES CONTRATS](../../../../README.md) › [Titre IV : SANCTIONS](../../../README.md) › [Chapitre Ier : Conditions générales des contrats](../../README.md) › [Section 4 : Obligation de conformité au contrat](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

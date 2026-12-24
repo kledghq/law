@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IV : Habitations à loyer modéré](../../../../README.md) › [Titre III : Dispositions financières.](../../../README.md) › [Chapitre Ier : Prêts et concours financiers divers aux organismes d'habitations à loyer modéré.](../../README.md) › [Section 1 : Prêts et subventions de l'Etat.](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

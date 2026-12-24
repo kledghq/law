@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre 6 : Régimes des travailleurs non salariés](../../../README.md) › [Titre 1 : Régime social des indépendants](../../README.md) › [Chapitre 3 : Champ d'application et prestations d'assurance maladie](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, RSA / RSA
 
-23 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+23 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000040](boi_annx_000040.md): ANNEXE - RSA - Fiche de calcul de l'abattement et des montants à déclarer sur la déclaration 2042 C (cas spécifique des marins pêcheurs)
 - [BOI-ANNX-000054](boi_annx_000054.md): ANNEXE - RSA - Tableau synthétique du régime fiscal des pensions perçues par les fonctionnaires civils, les militaires et leurs ayants droit en cas d'invalidité

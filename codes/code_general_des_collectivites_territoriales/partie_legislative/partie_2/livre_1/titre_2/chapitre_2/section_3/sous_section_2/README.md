@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [DEUXIÈME PARTIE : LA COMMUNE](../../../../../README.md) › [LIVRE Ier : ORGANISATION DE LA COMMUNE](../../../../README.md) › [TITRE II : ORGANES DE LA COMMUNE](../../../README.md) › [CHAPITRE II : Le maire et les adjoints](../../README.md) › [Section 3 : Attributions](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

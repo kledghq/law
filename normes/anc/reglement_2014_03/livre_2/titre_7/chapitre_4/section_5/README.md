@@ -1,6 +1,6 @@
 # Section 5 : Traitement du boni et du mali de fusion
 
-10 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de la recherche](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : LES ÉTABLISSEMENTS ET ORGANISMES DE RECHERCHE](../../../README.md) › [Titre III : LES ÉTABLISSEMENTS PUBLICS À CARACTÈRE INDUSTRIEL ET COMMERCIAL](../../README.md) › [Chapitre III : ÉTABLISSEMENTS DE RECHERCHE DANS LE DOMAINE DES RESSOURCES ET DES MILIEUX NATURELS](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

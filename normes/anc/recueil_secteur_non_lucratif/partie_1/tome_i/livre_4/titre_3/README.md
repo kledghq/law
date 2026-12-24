@@ -1,6 +1,6 @@
 # Titre III : Contenu de l’annexe
 
-43 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+43 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../README.md) › [Partie réglementaire nouvelle](../../../README.md) › [Livre VI : RÈGLEMENT DES LITIGES](../../README.md) › [Titre III : COMPÉTENCE DU JUGE](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

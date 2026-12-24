@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../README.md) › [PARTIE LÉGISLATIVE](../README.md)
 
-857 articles, 44 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+857 articles, 44 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

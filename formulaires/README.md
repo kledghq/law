@@ -1,7 +1,7 @@
 # Formulaires
 
 Tax forms of the DGFiP, one folder per form and millésime, one file per
-part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.
+part (cadre). Written by `python3 -I law-tools/sync/formulaires.py sync`: do not edit.
 
 ## Coverage
 
@@ -17,7 +17,7 @@ printed on the form and whether the Catala of the part computes or describes the
   totals (`(II)`, `VI`), the box of another form printed beside (2561: `2TS`, of the
   2042). In a row that holds a line code, the 4-digit code of the same line (CA3:
   `08 ... | 0207`) or its 2-digit case (2572: `I-A05 ... | 15`) is not counted
-  again. Some forms have their own rule (`BOXES` in `scripts/formulaires.py`): 2039
+  again. Some forms have their own rule (`BOXES` in `law-tools/sync/formulaires.py`): 2039
   numbers its lines 1 to 20 at the end of the row, the BPF letters and numbers its
   lines, 2059-A has lines 13 to 20 under a grid without codes. Forms that print
   no codes (2067, 2573, 2069-RCI) list their boxes by their printed label: the

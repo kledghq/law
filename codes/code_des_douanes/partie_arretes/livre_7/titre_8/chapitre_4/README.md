@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../README.md) › [Partie Arrêtés](../../../README.md) › [Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [Titre VIII : DISPOSITIONS APPLICABLES DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

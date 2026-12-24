@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre V : Prévention des pollutions, des risques et des nuisances](../../../README.md) › [Titre préliminaire : Conseil supérieur de la prévention des risques technologiques](../../README.md) › [Chapitre Ier : Enquêtes techniques](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

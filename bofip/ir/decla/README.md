@@ -1,6 +1,6 @@
 # BOFiP, IR / DECLA
 
-7 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+7 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IR-DECLA](boi_ir_decla.md): IR – Obligations déclaratives
 - [BOI-IR-DECLA-10](boi_ir_decla_10.md): IR – Etablissement de l'impôt - Lieu d'imposition

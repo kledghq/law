@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie législative ancienne](../../../../README.md) › [Livre III : Placement et emploi](../../../README.md) › [Titre II : Emploi](../../README.md) › [Chapitre III : Dispositions régissant l'emploi de certaines catégories de travailleurs](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

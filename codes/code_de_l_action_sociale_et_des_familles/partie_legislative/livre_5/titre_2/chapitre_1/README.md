@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Dispositions particulières applicables à certaines parties du territoire](../../README.md) › [Titre II : Départements d'outre-mer](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de justice administrative](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre Ier : Le Conseil d'Etat](../../README.md) › [Titre II : Organisation et fonctionnement](../README.md)
 
-31 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+31 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

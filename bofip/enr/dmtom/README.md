@@ -1,6 +1,6 @@
 # BOFiP, ENR / DMTOM
 
-29 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+29 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-DMTOM](boi_enr_dmtom.md): ENR - Mutations de propriété à titre onéreux de meubles
 - [BOI-ENR-DMTOM-10](boi_enr_dmtom_10.md): ENR - Mutations de propriété à titre onéreux de meubles - Cessions de fonds de commerce et de clientèles, conventions assimilées

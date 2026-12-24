@@ -1,6 +1,6 @@
 # BOFiP, TVA / DED
 
-51 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+51 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TVA-DED](boi_tva_ded.md): TVA - Droits à déduction
 - [BOI-TVA-DED-10](boi_tva_ded_10.md): TVA - Droits à déduction - Principes généraux

@@ -2,7 +2,7 @@
 
 [Code des postes et des communications électroniques](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [LIVRE III : Autres services, dispositions communes et finales](../../../../README.md) › [TITRE Ier : Autres services](../../../README.md) › [Chapitre II : Service d'identification électronique](../../README.md) › [Section 3 : Cahier des charges du moyen d'identification électronique présumé fiable](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

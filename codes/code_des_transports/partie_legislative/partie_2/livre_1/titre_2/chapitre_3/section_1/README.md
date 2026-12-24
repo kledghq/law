@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [DEUXIÈME PARTIE : TRANSPORT FERROVIAIRE OU GUIDÉ](../../../../README.md) › [LIVRE IER : SYSTÈME DE TRANSPORT FERROVIAIRE OU GUIDÉ](../../../README.md) › [TITRE II : EXPLOITATION](../../README.md) › [Chapitre III : Gestion opérationnelle de l'infrastructure](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

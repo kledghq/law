@@ -1,6 +1,6 @@
 # BOFiP, DJC / OA
 
-50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+50 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000403](boi_annx_000403.md): ANNEXE - DJC - Tableau des ratios et autres éléments caractérisant la situation financière et économique des industriels, commerçants ou artisans adhérant à un centre de gestion agréé (Arrêté du 4 février 1985)
 - [BOI-DJC-LETTRE-000258](boi_djc_lettre_000258.md): Bulletin de transfert d'adhérents ou de clients à la suite de la cessation d'activité d'un organisme de gestion agréé ou d'un professionnel de l'expertise comptable conventionné viseur fiscal

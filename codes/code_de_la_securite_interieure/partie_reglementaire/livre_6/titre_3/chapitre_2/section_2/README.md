@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ](../../../README.md) › [TITRE III : CONSEIL NATIONAL DES ACTIVITÉS PRIVÉES DE SÉCURITÉ](../../README.md) › [Chapitre II : Missions et fonctionnement du Conseil national des activités privées de sécurité](../README.md)
 
-16 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+16 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

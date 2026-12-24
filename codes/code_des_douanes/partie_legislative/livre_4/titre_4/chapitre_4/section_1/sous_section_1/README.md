@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../../../README.md) › [Titre IV : POUVOIRS DE CONSTATATION](../../../README.md) › [Chapitre IV : FORCE PROBANTE ET VOIES DE RECOURS](../../README.md) › [Section 1 : Force probante des procès-verbaux](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

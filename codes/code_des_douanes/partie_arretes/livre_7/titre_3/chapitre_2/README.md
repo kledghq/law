@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../README.md) › [Partie Arrêtés](../../../README.md) › [Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [Titre III : DISPOSITIONS APPLICABLES À SAINT-MARTIN](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

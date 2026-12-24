@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../../../README.md) › [LIVRE VI : DISPOSITIONS FINANCIÈRES ET COMPTABLES](../../../../../README.md) › [TITRE Ier](../../../../README.md) › [CHAPITRE IV : Compensation des transferts de compétences](../../../README.md) › [Section 1 : Dispositions générales](../../README.md) › [Sous-section 2 : Modalités d'établissement de statistiques (R)](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

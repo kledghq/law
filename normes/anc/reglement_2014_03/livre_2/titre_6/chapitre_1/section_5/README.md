@@ -1,6 +1,6 @@
 # Section 5 : Quotas d’émission de gaz à effet de serre et unités assimilées
 
-21 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+21 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

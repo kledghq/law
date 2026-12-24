@@ -21,7 +21,7 @@
 
 ## Comparaisons avec OpenFisca
 
-Écrit à la main (scripts/openfisca.py ne le récrit pas). Chaque test
+Écrit à la main (law-tools/sync/openfisca.py ne le récrit pas). Chaque test
 compare une règle de ce dépôt, écrite depuis le texte de la loi (codes/), aux
 paramètres d'OpenFisca (test/openfisca/). Une différence fait échouer le test :
 soit la règle de ce dépôt est fausse, soit OpenFisca n'est pas à jour, et la
@@ -129,7 +129,7 @@ champ d'application TestPlafondChiffreAffaires2026:
 La cotisation salariale d'assurance vieillesse plafonnée, pour un salaire
 mensuel de deux plafonds de la sécurité sociale en 2026 : seule la part
 sous le plafond (4 005 € par mois selon OpenFisca) est soumise, à 6,90 %.
-Ce test vérifie la lecture des barèmes par scripts/openfisca.py, pas la loi.
+Ce test vérifie la lecture des barèmes par law-tools/sync/openfisca.py, pas la loi.
 
 ```catala
 #[test]

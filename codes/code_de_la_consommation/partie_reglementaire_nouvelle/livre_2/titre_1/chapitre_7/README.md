@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../README.md) › [Partie réglementaire nouvelle](../../../README.md) › [Livre II : FORMATION ET EXÉCUTION DES CONTRATS](../../README.md) › [Titre Ier : CONDITIONS GÉNÉRALES DES CONTRATS](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

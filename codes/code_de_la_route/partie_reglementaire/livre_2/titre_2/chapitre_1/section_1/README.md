@@ -2,7 +2,7 @@
 
 [Code de la route](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre II : Le conducteur.](../../../README.md) › [Titre II : Permis de conduire.](../../README.md) › [Chapitre Ier : Délivrance et catégories.](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

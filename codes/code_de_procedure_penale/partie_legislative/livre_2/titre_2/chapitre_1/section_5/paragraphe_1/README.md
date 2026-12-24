@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre II : Des juridictions de jugement](../../../../README.md) › [Titre II : Du jugement des délits](../../../README.md) › [Chapitre Ier : Du tribunal correctionnel](../../README.md) › [Section 5 : Du jugement](../README.md)
 
-31 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+31 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

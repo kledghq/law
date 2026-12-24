@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre III : Aménagement foncier](../../README.md) › [Section 2 : Concessions d'aménagement](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

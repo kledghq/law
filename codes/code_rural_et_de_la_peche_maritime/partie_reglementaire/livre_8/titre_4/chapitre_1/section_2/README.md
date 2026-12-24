@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VIII : Enseignement, formation professionnelle et développement agricoles, recherche agronomique](../../../README.md) › [Titre IV : Dispositions particulières à Mayotte](../../README.md) › [Chapitre Ier : Guadeloupe, Guyane, Martinique, La Réunion et Mayotte](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

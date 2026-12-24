@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../README.md) › [Livre V : Les voies d'exécution](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

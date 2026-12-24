@@ -2,7 +2,7 @@
 
 [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](../../../README.md) › [TROISIÈME PARTIE : DISPOSITIONS RELATIVES AUX DÉPENSES POUR L'EXERCICE 2024](../../README.md) › [Titre IER : DISPOSITIONS RELATIVES AUX DÉPENSES](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

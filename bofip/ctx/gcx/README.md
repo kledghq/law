@@ -1,6 +1,6 @@
 # BOFiP, CTX / GCX
 
-23 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+23 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-GCX](boi_ctx_gcx.md): CTX – La juridiction gracieuse
 - [BOI-CTX-GCX-10](boi_ctx_gcx_10.md): CTX – La juridiction gracieuse - Demandes gracieuses de transaction, modération ou remise

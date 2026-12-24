@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../README.md) › [Partie législative](../../README.md) › [Livre III : PAIEMENT ET RECOUVREMENT DES DROITS ET DES CRÉANCES](../README.md)
 
-41 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+41 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

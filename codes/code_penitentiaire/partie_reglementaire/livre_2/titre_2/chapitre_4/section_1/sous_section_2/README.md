@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre II : DÉTENTION EN ÉTABLISSEMENT PÉNITENTIAIRE](../../../../README.md) › [Titre II : MAINTIEN DE LA SECURITE](../../../README.md) › [Chapitre IV : PRISE EN CHARGE DANS DES QUARTIERS SPÉCIFIQUES](../../README.md) › [Section 1 : Quartiers spécifiques](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

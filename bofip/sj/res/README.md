@@ -1,6 +1,6 @@
 # BOFiP, SJ / RES
 
-29 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+29 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-SJ-RES](boi_sj_res.md): SJ - Garantie contre les changements de position de l'administration fiscale
 - [BOI-SJ-RES-10](boi_sj_res_10.md): SJ - Garantie contre les changements de position de l’administration fiscale - Garantie contre les changements de doctrine et procédures de rescrit fiscal

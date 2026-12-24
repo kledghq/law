@@ -1,6 +1,6 @@
 # Chapitre II : Particularités des mutuelles et unions relevant du code de la mutualité
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

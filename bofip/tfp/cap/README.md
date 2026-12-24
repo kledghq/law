@@ -1,6 +1,6 @@
 # BOFiP, TFP / CAP
 
-3 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+3 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TFP-CAP](boi_tfp_cap.md): TFP - Contribution à l'audiovisuel public due par les professionnels
 - [BOI-TFP-CAP-10](boi_tfp_cap_10.md): TFP - Contribution à l'audiovisuel public due par les professionnels - Champ d’application

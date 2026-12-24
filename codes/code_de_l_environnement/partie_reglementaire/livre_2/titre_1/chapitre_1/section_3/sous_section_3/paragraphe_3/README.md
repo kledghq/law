@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre II : Milieux physiques](../../../../../README.md) › [Titre Ier : Eau et milieux aquatiques](../../../../README.md) › [Chapitre Ier : Régime général et gestion de la ressource](../../../README.md) › [Section 3 : Zones soumises à des contraintes environnementales](../../README.md) › [Sous-section 3 : Zones vulnérables aux pollutions par les nitrates](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

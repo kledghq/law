@@ -1,6 +1,6 @@
 # BOFiP, IF / TU
 
-37 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+37 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IF-TU](boi_if_tu.md): IF - Taxes d’urbanisme
 - [BOI-IF-TU-10](boi_if_tu_10.md): IF - Taxes d’urbanisme - Taxe d’aménagement

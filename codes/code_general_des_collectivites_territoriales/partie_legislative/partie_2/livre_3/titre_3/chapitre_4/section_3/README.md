@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [DEUXIÈME PARTIE : LA COMMUNE](../../../../README.md) › [LIVRE III : FINANCES COMMUNALES](../../../README.md) › [TITRE III : RECETTES](../../README.md) › [CHAPITRE IV : Dotations et autres recettes réparties par le comité des finances locales](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

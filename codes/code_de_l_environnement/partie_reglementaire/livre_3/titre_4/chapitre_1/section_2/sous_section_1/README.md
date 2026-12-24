@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : Espaces naturels](../../../../README.md) › [Titre IV : Sites](../../../README.md) › [Chapitre Ier : Sites inscrits et classés](../../README.md) › [Section 2 : Organismes](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../README.md) › [Livre II : Dispositions particulières à chaque juridiction.](../../README.md) › [Titre V : Dispositions particulières au tribunal paritaire de baux ruraux.](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

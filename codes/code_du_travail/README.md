@@ -1,6 +1,6 @@
 # Code du travail
 
-11595 articles, 73 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11595 articles, 73 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

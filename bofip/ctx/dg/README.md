@@ -1,6 +1,6 @@
 # BOFiP, CTX / DG
 
-36 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+36 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-DG](boi_ctx_dg.md): CTX - Contentieux de l'assiette de l'impôt - Dispositions générales
 - [BOI-CTX-DG-10](boi_ctx_dg_10.md): CTX - Contentieux de l'assiette de l'impôt – Introduction générale

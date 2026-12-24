@@ -2,7 +2,7 @@
 
 [Code de l'expropriation pour cause d'utilité publique](../../README.md) › [Partie réglementaire nouvelle](../README.md)
 
-61 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+61 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

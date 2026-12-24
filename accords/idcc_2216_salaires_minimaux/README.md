@@ -4,7 +4,7 @@ Grille des salaires minima conventionnels hiérarchiques par niveau, fixée par 
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635085
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

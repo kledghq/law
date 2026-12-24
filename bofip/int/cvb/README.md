@@ -1,6 +1,6 @@
 # BOFiP, INT / CVB
 
-229 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+229 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-INT-CVB](boi_int_cvb.md): INT - Conventions bilatérales
 - [BOI-INT-CVB-ALB](boi_int_cvb_alb.md): INT - Convention fiscale entre la France et l'Albanie

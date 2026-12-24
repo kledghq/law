@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre III : DROITS ET OBLIGATIONS DES PERSONNES DÉTENUES](../../../README.md) › [Titre Ier : ACCÈS AU DROIT](../../README.md) › [Chapitre Ier : ACCÈS À L'INFORMATION](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

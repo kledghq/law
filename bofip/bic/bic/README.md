@@ -1,6 +1,6 @@
 # BOFiP, BIC / BIC
 
-57 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+57 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000112](boi_annx_000112.md): ANNEXE - BIC - Obligations comptables des commerçants soumis au régime réel simplifié
 - [BOI-ANNX-000114](boi_annx_000114.md): ANNEXE - BIC - Détermination de l'intangibilité du bilan d'ouverture en fonction de la nature de l'erreur ou de l'omission

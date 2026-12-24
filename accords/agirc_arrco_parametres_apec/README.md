@@ -4,7 +4,7 @@ La cotisation des cadres à l'Association pour l'emploi des cadres est recouvré
 
 Source : https://www.agirc-arrco.fr/
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

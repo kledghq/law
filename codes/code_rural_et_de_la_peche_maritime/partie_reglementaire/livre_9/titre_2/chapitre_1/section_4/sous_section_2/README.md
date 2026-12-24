@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IX : Pêche maritime et aquaculture marine](../../../../README.md) › [Titre II : Conservation et gestion des ressources halieutiques](../../../README.md) › [Chapitre Ier : Dispositions générales](../../README.md) › [Section 4 : Répartition et gestion collective des possibilités de pêche](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

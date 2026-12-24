@@ -1,6 +1,6 @@
 # BOFiP, RFPI / SPEC
 
-54 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+54 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000017](boi_bareme_000017.md): BAREME - RFPI - IR - Investissement immobilier locatif - Plafonds de loyer et de ressources pour l’année 2026
 - [BOI-RFPI-SPEC](boi_rfpi_spec.md): RFPI - Revenus fonciers - Régimes spéciaux

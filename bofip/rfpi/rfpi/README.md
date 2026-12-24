@@ -1,6 +1,6 @@
 # BOFiP, RFPI / RFPI
 
-27 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+27 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000093](boi_annx_000093.md): ANNEXE - RFPI - IR - Tableau synthétique du régime dérogatoire applicable aux propriétaires d'immeubles classés ou inscrits au titre des monuments historiques et d'immeubles labellisés Fondation du patrimoine
 - [BOI-ANNX-000095](boi_annx_000095.md): ANNEXE - RFPI - Tableaux récapitulatifs des obligations déclaratives

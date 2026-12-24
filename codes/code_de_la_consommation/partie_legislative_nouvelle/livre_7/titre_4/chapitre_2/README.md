@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../README.md) › [Partie législative nouvelle](../../../README.md) › [Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT](../../README.md) › [Titre IV : RÉTABLISSEMENT PERSONNEL](../README.md)
 
-25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # Chapitre 3 : Comptabilisation des dépôts faisant l’objet d’une centralisation auprès du fonds d’épargne de la Caisse des dépôts et consignations
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

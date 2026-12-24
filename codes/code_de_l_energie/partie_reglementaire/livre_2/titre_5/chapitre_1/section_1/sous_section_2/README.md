@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE II : LA MAÎTRISE DE LA DEMANDE D'ÉNERGIE ET LE DÉVELOPPEMENT DES ÉNERGIES RENOUVELABLES](../../../../README.md) › [TITRE V : LES MESURES PARTICULIÈRES AUX VÉHICULES](../../../README.md) › [Chapitre unique](../../README.md) › [Section unique : Aides à l'achat ou à la location de véhicules automobiles peu polluants](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

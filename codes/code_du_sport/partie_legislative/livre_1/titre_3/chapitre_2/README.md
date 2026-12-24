@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE Ier : ORGANISATION DES ACTIVITÉS PHYSIQUES ET SPORTIVES](../../README.md) › [TITRE III : FÉDÉRATIONS SPORTIVES ET LIGUES PROFESSIONNELLES](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

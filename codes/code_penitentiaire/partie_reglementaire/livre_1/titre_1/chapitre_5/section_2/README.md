@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre Ier : SERVICE PUBLIC PÉNITENTIAIRE](../../../README.md) › [Titre Ier : ACTEURS](../../README.md) › [Chapitre V : ACTEURS DE LA PRISE EN CHARGE DE LA SANTÉ DES PERSONNES DÉTENUES](../README.md)
 
-25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

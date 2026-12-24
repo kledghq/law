@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE](../../../../README.md) › [TITRE IV : LE RÔLE DE L'ÉTAT](../../../README.md) › [Chapitre IV : L'organisation de la recherche en matière d'énergie](../../README.md) › [Section 2 : IFP Énergies nouvelles et l’École nationale supérieure du pétrole et des moteurs](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

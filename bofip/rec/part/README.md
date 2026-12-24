@@ -1,6 +1,6 @@
 # BOFiP, REC / PART
 
-13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+13 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-PART](boi_rec_part.md): REC - Mise en recouvrement et paiement des impôts des particuliers
 - [BOI-REC-PART-10](boi_rec_part_10.md): REC - Mise en recouvrement et paiement des impôts des particuliers - Impositions établies par voie de rôle

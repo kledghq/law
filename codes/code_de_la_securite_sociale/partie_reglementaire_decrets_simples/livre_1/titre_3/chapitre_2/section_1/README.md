@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../README.md) › [Titre III : Dispositions communes relatives au financement](../../README.md) › [Chapitre 2 : Prise en charge par l'Etat des dépenses exposées par les organismes au titre de l'interruption volontaire de grossesse](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

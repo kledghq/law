@@ -1,6 +1,6 @@
 # Livre II : Opérations particulières
 
-202 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+202 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

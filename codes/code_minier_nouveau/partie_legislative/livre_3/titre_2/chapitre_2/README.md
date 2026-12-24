@@ -2,7 +2,7 @@
 
 [Code minier (nouveau)](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [LIVRE III : RÉGIME LÉGAL DES CARRIÈRES](../../README.md) › [TITRE II : LA RECHERCHE DANS LES ZONES SPÉCIALES DE CARRIÈRES](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

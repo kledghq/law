@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../README.md) › [LIVRE V : DISPOSITIONS COMMUNES AUX INFRASTRUCTURES, AUX ÉQUIPEMENTS ET AUX MATÉRIELS](../../README.md) › [TITRE IER : DISPOSITIONS GÉNÉRALES](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

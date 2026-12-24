@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../../README.md) › [LIVRE III : LES PORTS MARITIMES](../../../../README.md) › [TITRE IER : ORGANISATION DES PORTS MARITIMES](../../../README.md) › [Chapitre III : Ports autonomes](../../README.md) › [Section 1 : Création et circonscription](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

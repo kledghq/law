@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../../README.md) › [2E PARTIE : ACTEURS DE LA PROCÉDURE PÉNALE](../../../../../README.md) › [Livre II : POLICE JUDICIAIRE](../../../../README.md) › [Titre II : POLICE NATIONALE ET GENDARMERIE NATIONALE](../../../README.md) › [Chapitre 1er : Dispositions générales](../../README.md) › [Section 3 : Identification par un numéro d'immatriculation administrative](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

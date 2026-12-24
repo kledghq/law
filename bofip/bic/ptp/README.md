@@ -1,6 +1,6 @@
 # BOFiP, BIC / PTP
 
-26 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+26 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-PTP](boi_bic_ptp.md): BIC - Intéressement et participation
 - [BOI-BIC-PTP-10](boi_bic_ptp_10.md): BIC - Intéressement et participation - Participation des salariés aux résultats de l'entreprise

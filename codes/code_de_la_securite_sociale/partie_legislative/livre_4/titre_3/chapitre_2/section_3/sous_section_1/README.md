@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches)](../../../../README.md) › [Titre III : Prestations](../../../README.md) › [Chapitre 2 : Prestations en nature](../../README.md) › [Section 3 : Réadaptation fonctionnelle, rééducation professionnelle et reclassement](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

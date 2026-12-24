@@ -1,6 +1,6 @@
 # BOFiP, REC / SOLID
 
-21 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+21 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-SOLID](boi_rec_solid.md): REC - Solidarités diverses et actions patrimoniales
 - [BOI-REC-SOLID-10](boi_rec_solid_10.md): REC - Solidarités diverses et actions patrimoniales - actions contre les dirigeants et les tiers

@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre II : Préemption et réserves foncières](../../../../README.md) › [Titre Ier : Droits de préemption](../../../README.md) › [Chapitre III : Dispositions communes au droit de préemption urbain, aux zones d'aménagement différé et aux périmètres provisoires](../../README.md) › [Section 2 : Procédure de préemption](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

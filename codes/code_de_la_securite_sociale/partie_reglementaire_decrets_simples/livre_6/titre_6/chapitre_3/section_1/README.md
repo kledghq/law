@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../README.md) › [Livre 6 : Régimes des travailleurs non-salariés](../../../README.md) › [Titre VI : Dispositions applicables aux conjoints associés et aux conjoints collaborateurs](../../README.md) › [Chapitre 3 : Prestations](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

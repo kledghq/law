@@ -1,6 +1,6 @@
 # Règlement ANC n° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif
 
-108 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+108 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Text as published (homologué par arrêté du 26 décembre 2018 publié au Journal Officiel du 30 décembre 2018), from the ANC: [ANC_2018-06.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2018/Reglt_2018_06/Reglt_2018-06_Association.pdf).
 108 articles in force, 0 repealed articles left out, 0 with commentary.

@@ -2,7 +2,7 @@
 
 [Code du service national](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE II](../../README.md) › [TITRE Ier : Définition et principes du service national](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

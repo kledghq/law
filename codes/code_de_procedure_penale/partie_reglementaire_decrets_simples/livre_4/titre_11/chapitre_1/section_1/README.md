@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../README.md) › [Livre IV : De quelques procédures particulières](../../../README.md) › [Titre XI](../../README.md) › [Chapitre Ier : Des signalements au procureur européen délégué et de l'exercice de sa compétence](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

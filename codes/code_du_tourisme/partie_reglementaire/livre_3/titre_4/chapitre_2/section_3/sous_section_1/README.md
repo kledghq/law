@@ -2,7 +2,7 @@
 
 [Code du tourisme](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS.](../../../../README.md) › [TITRE IV : AMÉNAGEMENTS ET RÉGLEMENTATION DES ESPACES À VOCATION TOURISTIQUE.](../../../README.md) › [Chapitre II : Montagne.](../../README.md) › [Section 3 : Remontées mécaniques, pistes de ski et tapis roulants.](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

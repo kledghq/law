@@ -2,7 +2,7 @@
 
 [Code du tourisme](../../README.md) › [Partie réglementaire](../README.md)
 
-57 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+57 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

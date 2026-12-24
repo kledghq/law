@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre Ier : Des personnes](../../../README.md) › [Titre II : Des actes de l'état civil](../../README.md) › [Chapitre II : Des actes de naissance.](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, RPPM / PVBMC
 
-10 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+10 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RPPM-PVBMC](boi_rppm_pvbmc.md): RPPM - Plus-values sur biens meubles et taxe forfaitaire sur les objets précieux
 - [BOI-RPPM-PVBMC-10](boi_rppm_pvbmc_10.md): RPPM - Plus-values sur biens meubles et taxe forfaitaire sur les objets précieux - Cession de biens meubles

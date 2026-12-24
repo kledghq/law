@@ -2,7 +2,7 @@
 
 [Code du service national](../../README.md) › [Partie législative](../README.md)
 
-97 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+97 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de la justice pénale des mineurs](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VI : L'APPLICATION ET L'EXÉCUTION DES MESURES ÉDUCATIVES ET DES PEINES](../../../README.md) › [Titre I : DE L'APPLICATION DES MESURES EDUCATIVES ET DES PEINES](../../README.md) › [Chapitre I : DES JURIDICTIONS DE L'APPLICATION DES MESURES ÉDUCATIVES ET DES PEINES](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

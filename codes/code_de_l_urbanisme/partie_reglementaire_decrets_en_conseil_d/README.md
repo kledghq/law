@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../README.md)
 
-1246 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1246 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # Chapitre III : Dispositions spécifiques relatives aux fondations et aux fonds de dotation
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre IV : AIDE À LA RÉINSERTION DES PERSONNES DÉTENUES](../../../README.md) › [Titre II : PRÉPARATION DE LA SORTIE DE DÉTENTION](../../README.md) › [Chapitre III : DÉCISIONS RELATIVES AUX AMÉNAGEMENTS DE PEINE](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

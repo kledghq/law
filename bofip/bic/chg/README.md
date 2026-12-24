@@ -1,6 +1,6 @@
 # BOFiP, BIC / CHG
 
-85 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+85 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-CHG](boi_bic_chg.md): BIC - Frais et charges
 - [BOI-BIC-CHG-10](boi_bic_chg_10.md): BIC - Frais et charges - Conditions générales de déduction des frais et charges

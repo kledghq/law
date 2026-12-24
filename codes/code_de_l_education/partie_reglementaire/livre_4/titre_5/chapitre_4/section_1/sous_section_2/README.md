@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IV : Les établissements d'enseignement scolaire.](../../../../README.md) › [Titre V : Les établissements français d'enseignement à l'étranger.](../../../README.md) › [Chapitre IV : Les établissements d'enseignement français en Principauté d'Andorre.](../../README.md) › [Section 1 : Dispositions relatives aux établissements d'enseignement du premier degré.](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

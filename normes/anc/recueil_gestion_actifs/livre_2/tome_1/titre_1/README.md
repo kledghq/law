@@ -1,6 +1,6 @@
 # Titre I : Champ d’application, principes et définitions
 
-79 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+79 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

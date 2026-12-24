@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../README.md) › [Partie réglementaire - Décrets](../../../README.md) › [LIVRE III : PRATIQUE SPORTIVE](../../README.md) › [TITRE II : OBLIGATIONS LIÉES AUX ACTIVITÉS SPORTIVES](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

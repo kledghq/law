@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../../README.md) › [PARTIE LÉGISLATIVE](../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../README.md)
 
-559 articles, 35 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+559 articles, 35 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

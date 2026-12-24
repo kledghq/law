@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre IV : PRINCIPES D'ORGANISATION ET DE GESTION DES RESSOURCES HUMAINES](../../../README.md) › [Titre VI : DISPOSITIONS PARTICULIÈRES RELATIVES À L'OUTRE-MER](../../README.md) › [Chapitre II : DISPOSITIONS PARTICULIÉRES AUX ÎLES WALLIS ET FUTUNA, À LA POLYNÉSIE FRANÇAISE, À LA NOUVELLE-CALÉDONIE ET AUX TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

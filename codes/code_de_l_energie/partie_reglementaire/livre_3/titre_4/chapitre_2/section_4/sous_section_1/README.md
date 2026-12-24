@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ](../../../../README.md) › [TITRE IV : L'ACCÈS ET LE RACCORDEMENT AUX RÉSEAUX](../../../README.md) › [Chapitre II : Le raccordement aux réseaux](../../README.md) › [Section 4 : Autres raccordements aux réseaux publics d'électricité / Section 4 : Règles complémentaires applicables pour le raccordement aux réseaux publics d'électricité du territoire métropolitain continental](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

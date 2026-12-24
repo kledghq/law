@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [TROISIEME PARTIE : LE DÉPARTEMENT](../../../../../README.md) › [LIVRE Ier : ORGANISATION DU DÉPARTEMENT](../../../../README.md) › [TITRE II : ORGANES DU DÉPARTEMENT](../../../README.md) › [CHAPITRE III : Conditions d'exercice des mandats départementaux](../../README.md) › [Section 3 : Remboursement de frais](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

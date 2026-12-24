@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [2E PARTIE : ACTEURS DE LA PROCÉDURE PÉNALE](../../../../README.md) › [Livre IER : AUTORITÉS JUDICIAIRES](../../../README.md) › [Titre III : JURIDICTIONS DU SECOND DEGRÉ](../../README.md) › [Chapitre 1er : Chambre des investigations et des libertés](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

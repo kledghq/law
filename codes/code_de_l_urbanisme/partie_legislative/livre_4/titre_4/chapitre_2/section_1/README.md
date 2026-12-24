@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Régime applicable aux constructions, aménagements et démolitions](../../../README.md) › [Titre IV : Dispositions propres aux aménagements](../../README.md) › [Chapitre II : Dispositions applicables aux lotissements](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

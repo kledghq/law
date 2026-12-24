@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : Organisations et régimes particuliers d'assurance](../../README.md) › [Titre IV : Régimes particuliers d'assurance](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

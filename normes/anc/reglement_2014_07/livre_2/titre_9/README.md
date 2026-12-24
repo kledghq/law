@@ -1,6 +1,6 @@
 # Titre 9 : Comptabilisation des actifs donnés en garantie dans le cadre de contrats de garantie financière assortis d'un droit de réutilisation pour les établissements de crédit, les sociétés de financement et entreprises d’investissement habilités
 
-12 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

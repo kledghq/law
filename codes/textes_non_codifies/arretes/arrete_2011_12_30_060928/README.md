@@ -1,6 +1,6 @@
 # Arrêté du 30 décembre 2011 portant fixation du plafond de la sécurité sociale pour 2012
 
-3 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

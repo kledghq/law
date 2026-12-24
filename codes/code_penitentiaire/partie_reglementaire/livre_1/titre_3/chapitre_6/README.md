@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../README.md) › [Livre Ier : SERVICE PUBLIC PÉNITENTIAIRE](../../README.md) › [Titre III : CONTRÔLE ET ÉVALUATION DES ÉTABLISSEMENTS ET SERVICES PÉNITENTIAIRES](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

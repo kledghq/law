@@ -12,7 +12,13 @@ set -eu
 . "$(dirname "$0")/catala.sh"
 out=$root/src/generated
 
-python3 -I "$root/scripts/law.py" check --structure-only >/dev/null
+# The structure of the articles in Catala, with kledghq/law-tools when it is
+# checked out (the CI runs it on every pull request in any case).
+if LAW_TOOLS_QUIET=1 "$root/scripts/tools.sh" --found; then
+  "$root/scripts/tools.sh" law.py check --structure-only >/dev/null
+else
+  echo "kledghq/law-tools not found: the structure check is left to the CI" >&2
+fi
 rm -rf "$out"
 mkdir -p "$out"
 

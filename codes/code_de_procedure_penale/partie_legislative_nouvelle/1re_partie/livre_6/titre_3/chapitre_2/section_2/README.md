@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [1RE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [Livre VI : MISE EN ŒUVRE DES PROCÉDURES](../../../README.md) › [Titre III : TRANSMISSIONS INTERVENANT AU COURS DE LA PROCÉDURE PÉNALE](../../README.md) › [Chapitre 2 : Transmissions par voie électronique](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

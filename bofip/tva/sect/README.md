@@ -1,6 +1,6 @@
 # BOFiP, TVA / SECT
 
-108 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+108 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000484](boi_annx_000484.md): ANNEXE - TVA - Taux de TVA applicables aux produits d’origine agricole, de la pêche, de la pisciculture et de l’aviculture
 - [BOI-TVA-SECT](boi_tva_sect.md): TVA - Régimes sectoriels

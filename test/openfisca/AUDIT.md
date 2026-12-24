@@ -1,6 +1,6 @@
 # Audit of the OpenFisca parameters against LEGI
 
-Written by `python3 -I scripts/openfisca.py audit --date 2026-12-11`: do not edit.
+Written by `python3 -I law-tools/sync/openfisca.py audit --date 2026-12-11`: do not edit.
 
 For each imported parameter whose references cite a code article, its value
 in force on 2026-12-11 (a rate in percent, an amount in euros; for a scale, each
@@ -24,7 +24,7 @@ number) is not audited.
 
 ## Absent from the cited articles
 
-Review: the conclusion of a reading of the article (REVIEWED in scripts/openfisca.py); empty: not read yet.
+Review: the conclusion of a reading of the article (REVIEWED in law-tools/sync/openfisca.py); empty: not read yet.
 
 | Parameter | OpenFisca value (since) | Figures of the articles | Articles | Review |
 |---|---|---|---|---|

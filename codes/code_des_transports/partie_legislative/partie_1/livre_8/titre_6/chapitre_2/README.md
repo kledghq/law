@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../README.md) › [LIVRE VIII : DISPOSITIONS PROPRES À L'OUTRE-MER](../../README.md) › [TITRE VI : NOUVELLE-CALÉDONIE](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

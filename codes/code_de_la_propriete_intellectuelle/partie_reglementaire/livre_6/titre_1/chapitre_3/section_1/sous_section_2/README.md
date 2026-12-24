@@ -2,7 +2,7 @@
 
 [Code de la propriété intellectuelle](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VI : Protection des inventions et des connaissances techniques](../../../../README.md) › [Titre Ier : Brevets d'invention](../../../README.md) › [Chapitre III : Droits attachés aux brevets](../../README.md) › [Section 1 : Droits d'exploitation](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

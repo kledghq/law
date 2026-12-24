@@ -4,7 +4,7 @@ Le conseil d'administration de l'Association pour la gestion du régime de garan
 
 Source : https://www.ags-garantie-salaires.org/a-la-une/communiques-de-presse
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

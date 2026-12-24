@@ -2,7 +2,7 @@
 
 [Code de la voirie routière](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [TITRE IV : Voirie communale.](../../../README.md) › [Chapitre unique](../../README.md) › [Section 1 : Emprise du domaine public routier communal.](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

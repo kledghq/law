@@ -1,6 +1,6 @@
 # BOFiP, CAD / CAD
 
-31 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+31 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000373](boi_annx_000373.md): ANNEXE - CAD - Table de correspondance - Département – Projection CC 9 zones
 - [BOI-ANNX-000379](boi_annx_000379.md): ANNEXE - CAD - Déroulement des travaux d'aménagement fonciers ruraux

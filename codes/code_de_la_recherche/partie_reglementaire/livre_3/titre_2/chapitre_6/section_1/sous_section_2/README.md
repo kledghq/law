@@ -2,7 +2,7 @@
 
 [Code de la recherche](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : LES ÉTABLISSEMENTS ET ORGANISMES DE RECHERCHE](../../../../README.md) › [Titre II : LES ÉTABLISSEMENTS PUBLICS À CARACTÈRE ADMINISTRATIF](../../../README.md) › [Chapitre VI : ÉTABLISSEMENTS DE RECHERCHE EN SCIENCES EXACTES ET TECHNOLOGIE](../../README.md) › [Section unique : Institut national de recherche en informatique et en automatique (INRIA)](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

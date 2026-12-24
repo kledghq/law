@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE VII : SÉCURITÉ CIVILE](../../../README.md) › [TITRE II BIS : FORMATIONS AUX PREMIERS SECOURS](../../README.md) › [Chapitre Ier : Autorisations de prestation de formation aux premiers secours](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

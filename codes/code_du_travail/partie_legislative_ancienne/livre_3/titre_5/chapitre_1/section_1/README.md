@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie législative ancienne](../../../../README.md) › [Livre III : Placement et emploi](../../../README.md) › [Titre V : TRAVAILLEURS PRIVES D'EMPLOI](../../README.md) › [Chapitre Ier : GARANTIES DE RESSOURCES DES TRAVAILLEURS PRIVES D'EMPLOI](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Livre IV : Établissement et publicité des comptes consolidés
 
-17 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

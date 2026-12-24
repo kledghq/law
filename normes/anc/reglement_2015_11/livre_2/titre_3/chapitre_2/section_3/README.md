@@ -1,6 +1,6 @@
 # Section 3 : Plan d’épargne retraite populaire (PERP) ne relevant pas des articles L.134-1 du code des assurances ou de la branche 26
 
-10 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

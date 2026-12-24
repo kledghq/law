@@ -2,7 +2,7 @@
 
 [Code de la recherche](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : L'ORGANISATION GÉNÉRALE DE LA RECHERCHE ET DU DÉVELOPPEMENT TECHNOLOGIQUE](../../../README.md) › [TITRE Ier : ORIENTATION DE LA RECHERCHE ET DU DÉVELOPPEMENT TECHNOLOGIQUE](../../README.md) › [Chapitre IV : Evaluation et contrôle de la recherche et du développement technologique.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

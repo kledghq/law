@@ -1,6 +1,6 @@
 # Sous-section 2 : Fait générateur de l’obligation et conditions d’existence d’un passif
 
-9 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

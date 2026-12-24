@@ -1,6 +1,6 @@
 # BOFiP, IR / DOMIC
 
-18 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+18 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000043](boi_bareme_000043.md): BAREME - IR - Tarif de la retenue à la source applicable aux traitements, salaires, pensions et rentes viagères servis à des non-résidents
 - [BOI-IR-DOMIC](boi_ir_domic.md): IR – Situations particulières liées au domicile

@@ -1,6 +1,6 @@
 # Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019
 
-2 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

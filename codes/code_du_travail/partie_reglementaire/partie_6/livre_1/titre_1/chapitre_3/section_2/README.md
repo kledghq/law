@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../README.md) › [Livre Ier : Principes généraux et organisation institutionnelle de la formation professionnelle](../../../README.md) › [Titre Ier : Principes généraux](../../README.md) › [Chapitre III : Socle de connaissances et de compétences professionnelles](../README.md)
 
-29 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+29 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

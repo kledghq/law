@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : De quelques procédures particulières](../../../README.md) › [Titre XXV : De la procédure applicable à la criminalité et à la délinquance organisées](../../README.md) › [Chapitre II : Procédure](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

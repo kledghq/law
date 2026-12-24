@@ -1,6 +1,6 @@
 # BOFiP, RPPM / RCM
 
-154 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+154 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000451](boi_annx_000451.md): ANNEXE - RPPM - Modèle de registre pour les opérations en capital se rapportant aux bons de caisse, bons du Trésor et assimilés et bons ou contrats de capitalisation
 - [BOI-FORM-000037](boi_form_000037.md): FORMULAIRE - RPPM - Demande d'exonération de retenue à la source sur les revenus distribués versés à des organismes de placement collectif de valeurs mobilières (OPCVM) et certains FIA étrangers (CGI, art. 119 bis, 2)

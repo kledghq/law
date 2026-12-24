@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../../../README.md) › [Livre III : Les institutions représentatives du personnel](../../../README.md) › [Titre Ier : Délégué du personnel](../../README.md) › [Chapitre IV : Nombre, élection et mandat](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

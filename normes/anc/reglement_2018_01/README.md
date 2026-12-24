@@ -1,6 +1,6 @@
 # Règlement ANC n° 2018-01 du 20 avril 2018 modifiant le règlement ANC N°2014-03 relatif au plan comptable général
 
-23 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+23 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Text as published (homologué par arrêté du 8 octobre 2018 publié au Journal Officiel du 9 octobre 2018), from the ANC: [ANC_2018-01.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2018/REGLT_2018_01_PCG.pdf).
 23 articles in force, 0 repealed articles left out, 0 with commentary.

@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../README.md) › [Partie législative](../../../README.md) › [Livre I : DISPOSITIONS GÉNÉRALES](../../README.md) › [Titre V : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, CAD / INFO
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CAD-INFO](boi_cad_info.md): CAD – Informatisation du plan cadastral
 - [BOI-CAD-INFO-10](boi_cad_info_10.md): CAD - Informatisation du plan cadastral - Politique conventionnelle menée par la direction générale des Finances publiques

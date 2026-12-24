@@ -1,6 +1,6 @@
 # BOFiP-Impôts, doctrine in force
 
-6372 documents of the Bulletin officiel des finances publiques - Impôts, from the data.economie.gouv.fr dataset bofip-vigueur (Licence Ouverte). Doctrine binds the administration (LPF L80 A), not the courts. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+6372 documents of the Bulletin officiel des finances publiques - Impôts, from the data.economie.gouv.fr dataset bofip-vigueur (Licence Ouverte). Doctrine binds the administration (LPF L80 A), not the courts. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - **AIS**: [ais](ais/ais/README.md) (1), [ccn](ais/ccn/README.md) (4), [mob](ais/mob/README.md) (15)
 - **ANNEXES**: [general](annexes/general/README.md) (1)

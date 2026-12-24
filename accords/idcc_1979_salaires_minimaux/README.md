@@ -4,7 +4,7 @@ Grille des salaires minima horaires bruts par niveau et échelon, fixée par les
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635534
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

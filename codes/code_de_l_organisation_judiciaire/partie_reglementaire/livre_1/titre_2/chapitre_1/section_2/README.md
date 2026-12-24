@@ -2,7 +2,7 @@
 
 [Code de l'organisation judiciaire](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE IER : DISPOSITIONS COMMUNES AUX JURIDICTIONS JUDICIAIRES](../../../README.md) › [TITRE II : REGLES GENERALES D'ORGANISATION ET DE FONCTIONNEMENT](../../README.md) › [Chapitre Ier : Les juges](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../README.md) › [Partie législative](../README.md)
 
-536 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+536 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

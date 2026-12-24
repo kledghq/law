@@ -1,6 +1,6 @@
 # Section 2 : Méthodes comptables, changements de méthodes comptables, estimations comptables, changements d’estimation et corrections d’erreurs
 
-6 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

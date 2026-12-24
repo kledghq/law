@@ -1,6 +1,6 @@
 # BOFiP, IF / IF
 
-32 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+32 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000229](boi_annx_000229.md): ANNEXE - IF - Exonérations et abattements de CFE sur ou sauf délibération
 - [BOI-ANNX-000233](boi_annx_000233.md): ANNEXE - IF - Appréciation des critères relatifs à l'effectif, au montant du chiffre d'affaires ou de total de bilan, au volume de dépenses de recherche et à la composition de la détention du capital pour l'établissement de la CFE des jeunes entreprises universitaires ou innovantes

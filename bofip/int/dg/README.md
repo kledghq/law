@@ -1,6 +1,6 @@
 # BOFiP, INT / DG
 
-50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+50 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000480](boi_annx_000480.md): ANNEXE - INT - Tableau récapitulatif des sanctions applicables en fonction du critère d’inscription sur la liste des Etats et territoires non coopératifs
 - [BOI-ANNX-000483](boi_annx_000483.md): ANNEXE - INT - Liste des conventions fiscales conclues par la France en vigueur au 30 juin 2024 et disposant d’une clause d’arbitrage

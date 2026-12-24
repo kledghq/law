@@ -1,6 +1,6 @@
 # Tome 1 : Organismes de titrisation (règlement ANC N° 2016-02 modifié)
 
-104 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+104 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

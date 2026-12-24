@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../README.md) › [Livre II : Dispositions particulières à chaque juridiction.](../../README.md) › [Titre III : Dispositions particulières au tribunal de commerce.](../README.md)
 
-22 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

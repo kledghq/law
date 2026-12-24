@@ -2,7 +2,7 @@
 
 [Code de l'organisation judiciaire](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE IV : LA COUR DE CASSATION](../../../README.md) › [TITRE III : FONCTIONNEMENT](../../README.md) › [Chapitre Ier : Les chambres de la cour](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Aménagement foncier](../../../README.md) › [Titre II : Organismes d'exécution](../../README.md) › [Chapitre I : Etablissements publics fonciers et d'aménagement.](../README.md)
 
-25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

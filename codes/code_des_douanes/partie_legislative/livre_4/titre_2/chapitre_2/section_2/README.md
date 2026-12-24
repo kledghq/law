@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../../README.md) › [Titre II : POUVOIRS DE CONTRÔLE](../../README.md) › [Chapitre II : DROIT DE VISITE DES MARCHANDISES, DES MOYENS DE TRANSPORT, DES PERSONNES ET DES NAVIRES](../README.md)
 
-18 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+18 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

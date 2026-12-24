@@ -1,6 +1,6 @@
 # BOFiP, IR / BASE
 
-36 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+36 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IR-BASE](boi_ir_base.md): IR - Base d'imposition
 - [BOI-IR-BASE-10](boi_ir_base_10.md): IR - Base d'imposition - Détermination du revenu brut global

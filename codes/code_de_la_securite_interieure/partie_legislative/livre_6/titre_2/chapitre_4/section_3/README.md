@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ](../../../README.md) › [TITRE II : ACTIVITÉS DES AGENCES DE RECHERCHES PRIVÉES](../../README.md) › [Chapitre IV : Dispositions pénales](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

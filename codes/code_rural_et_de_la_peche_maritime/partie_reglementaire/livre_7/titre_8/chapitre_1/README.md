@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre VII : Dispositions sociales](../../README.md) › [Titre VIII : Dispositions relatives à l'outre-mer](../README.md)
 
-113 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+113 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

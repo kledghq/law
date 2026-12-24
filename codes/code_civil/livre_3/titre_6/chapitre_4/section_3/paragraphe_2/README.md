@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../README.md) › [Titre VI : De la vente](../../../README.md) › [Chapitre IV : Des obligations du vendeur](../../README.md) › [Section 3 : De la garantie.](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

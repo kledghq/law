@@ -1,6 +1,6 @@
 # Section 4 : Sommes distribuables des fonds monétaires à valeur liquidative constante de dette publique ou fonds à valeur liquidative constante de dette publique (ou CNAV)
 
-1 article. Written by `python3 -I scripts/normes.py sync`: do not edit.
+1 article. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

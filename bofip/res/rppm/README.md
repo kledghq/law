@@ -1,6 +1,6 @@
 # BOFiP, RES / RPPM
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-RPPM](boi_res_rppm.md): RES - Revenus et profits du patrimoine mobilier
 - [BOI-RES-RPPM-000049](boi_res_rppm_000049.md): RES - Revenus et profits du patrimoine mobilier - Revenus de capitaux mobiliers, gains et profits assimilés - Exonération de certains produits de placement financiers effectués en France par les organisations internationales et les États souverains - Exonération au profit d'entités dont les titres sont déposés auprès d'un établissement bancaire situé dans l'Union européenne

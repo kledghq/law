@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre II : Dispositions particulières à chaque juridiction.](../../../README.md) › [Titre VII : Dispositions particulières à la Cour de cassation.](../../README.md) › [Chapitre V : Dispositions diverses](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

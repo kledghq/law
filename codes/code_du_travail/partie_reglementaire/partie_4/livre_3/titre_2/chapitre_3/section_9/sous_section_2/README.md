@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../../README.md) › [Livre III : Equipements de travail et moyens de protection](../../../../README.md) › [Titre II : Utilisation des équipements de travail et des moyens de protection](../../../README.md) › [Chapitre III : Mesures d'organisation et conditions d'utilisation des équipements de travail et des équipements de protection individuelle](../../README.md) › [Section 9 : Dispositions particulières pour l'utilisation des équipements de protection individuelle](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Titre III : Règles de comptabilisation des capitaux propres ou fonds propres ou fonds mutualistes
 
-9 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

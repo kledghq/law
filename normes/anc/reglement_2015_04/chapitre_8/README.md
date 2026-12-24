@@ -1,6 +1,6 @@
 # Chapitre 8 : Les opérations réalisées au moyen d’un bail réel solidaire par les organismes de logement social agréés organismes de foncier solidaire
 
-7 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

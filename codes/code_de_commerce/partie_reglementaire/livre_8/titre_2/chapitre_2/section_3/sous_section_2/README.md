@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE VIII : De quelques professions réglementées.](../../../../README.md) › [TITRE II : Des commissaires aux comptes.](../../../README.md) › [Chapitre II : Du statut des commissaires aux comptes](../../README.md) › [Section 3 : De la responsabilité civile.](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

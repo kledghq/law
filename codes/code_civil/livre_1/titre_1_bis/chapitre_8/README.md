@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre Ier : Des personnes](../../README.md) › [Titre Ier bis : De la nationalité française](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

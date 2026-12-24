@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES](../../README.md) › [TITRE II : JEUX DE HASARD, CASINOS, LOTERIES](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

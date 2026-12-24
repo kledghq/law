@@ -2,7 +2,7 @@
 
 [Code des postes et des communications électroniques](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE Ier : Le service postal](../../README.md) › [TITRE Ier : Dispositions générales](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

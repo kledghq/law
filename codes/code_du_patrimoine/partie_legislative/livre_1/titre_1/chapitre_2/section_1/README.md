@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : DISPOSITIONS COMMUNES À L'ENSEMBLE DU PATRIMOINE CULTUREL](../../../README.md) › [TITRE Ier : PROTECTION DES BIENS CULTURELS](../../README.md) › [Chapitre 2 : Restitution des biens culturels](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

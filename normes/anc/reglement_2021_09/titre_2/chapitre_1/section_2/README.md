@@ -1,6 +1,6 @@
 # Section 2 : Comptabilisation et évaluation des parts et actions d’entités dont l’actif est principalement constitué de biens immobiliers
 
-6 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

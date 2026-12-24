@@ -1,6 +1,6 @@
 # BOFiP, RES / RFPI
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-RFPI](boi_res_rfpi.md): RES - Revenus fonciers et profits du patrimoine immobilier
 - [BOI-RES-RFPI-000078](boi_res_rfpi_000078.md): RES - Revenus fonciers et profits du patrimoine immobilier - Plus-values de cession d'immeubles ou de droits relatifs à un immeuble - Appréciation du délai « normal » d’inoccupation du bien avant sa vente, en cas de sinistre ayant rendu le logement inhabitable

@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE Ier : DISPOSITIONS COMMUNES À TOUS LES BOIS ET FORÊTS](../../../README.md) › [TITRE VI : DISPOSITIONS PÉNALES](../../README.md) › [Chapitre III : Infractions communes à tous les bois et forêts](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

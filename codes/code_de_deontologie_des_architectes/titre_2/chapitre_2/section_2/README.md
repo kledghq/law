@@ -2,7 +2,7 @@
 
 [Code de déontologie des architectes](../../../README.md) › [TITRE II : Devoirs professionnels](../../README.md) › [CHAPITRE II : Règles particulières à chacun des modes d'exercice](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

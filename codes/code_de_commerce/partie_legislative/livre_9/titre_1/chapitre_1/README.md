@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE IX : Dispositions relatives à l'outre-mer.](../../README.md) › [TITRE Ier : Dispositions spécifiques à Saint-Pierre-et-Miquelon.](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

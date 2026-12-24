@@ -1,6 +1,6 @@
 # BOFiP, BNC / BNC
 
-10 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+10 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000107](boi_annx_000107.md): ANNEXE - BNC - Coefficients de réévaluation des immobilisations amortissables
 - [BOI-ANNX-000108](boi_annx_000108.md): ANNEXE - BNC - Calcul des droits de mutation à titre gratuit déductibles

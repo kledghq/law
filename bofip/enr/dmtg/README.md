@@ -1,6 +1,6 @@
 # BOFiP, ENR / DMTG
 
-102 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+102 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-DMTG](boi_enr_dmtg.md): ENR - Mutations à titre gratuit de meubles ou d'immeubles
 - [BOI-ENR-DMTG-10](boi_enr_dmtg_10.md): ENR - Mutations à titre gratuit - Successions

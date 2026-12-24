@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE VIII : De quelques professions réglementées.](../../../../README.md) › [TITRE Ier : Des administrateurs judiciaires, mandataires judiciaires et experts en diagnostic d'entreprise.](../../../README.md) › [Chapitre Ier : Des administrateurs judiciaires.](../../README.md) › [Section 2 : De la surveillance, de l'inspection et de la discipline.](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

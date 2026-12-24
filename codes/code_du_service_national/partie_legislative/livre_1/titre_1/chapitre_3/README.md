@@ -2,7 +2,7 @@
 
 [Code du service national](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE Ier](../../README.md) › [TITRE Ier : Dispositions générales relatives au service national](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

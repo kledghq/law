@@ -2,7 +2,7 @@
 
 [Code des postes et des communications électroniques](../../README.md) › [Partie législative](../README.md)
 
-38 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+38 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

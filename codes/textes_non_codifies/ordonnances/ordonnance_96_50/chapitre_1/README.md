@@ -2,7 +2,7 @@
 
 [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

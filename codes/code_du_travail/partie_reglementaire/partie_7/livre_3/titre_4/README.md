@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Septième partie : Dispositions particulières à certaines professions et activités](../../README.md) › [Livre III : Voyageurs, représentants ou placiers, gérants de succursales et conjoints salariés du chef d'entreprise](../README.md)
 
-160 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+160 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

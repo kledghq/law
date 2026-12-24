@@ -1,6 +1,6 @@
 # BOFiP, RPPM / RPPM
 
-23 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+23 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000071](boi_annx_000071.md): ANNEXE - RPPM - IS - Liste des impôts équivalents à l'impôt sur les sociétés français pour différents pays dont les membres de l'Union européenne et de l'Espace économique européen
 - [BOI-ANNX-000072](boi_annx_000072.md): ANNEXE - RPPM - Tableau récapitulatif des conséquences fiscales des retraits d'espèces ou de titres, des rachats de contrats ou de la clôture d'un PEA

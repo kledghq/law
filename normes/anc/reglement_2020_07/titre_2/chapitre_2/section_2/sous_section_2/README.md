@@ -1,6 +1,6 @@
 # Sous-section 2 : Comptabilisation de la différence d’estimation entre la valeur liquidative et la valeur comptable du passif de financement
 
-2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

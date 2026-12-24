@@ -1,6 +1,6 @@
 # BOFiP, IS / AUT
 
-16 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+16 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-AUT](boi_is_aut.md): IS - Contributions et impositions liées à l’IS
 - [BOI-IS-AUT-10](boi_is_aut_10.md): IS - Contribution sociale sur l'IS

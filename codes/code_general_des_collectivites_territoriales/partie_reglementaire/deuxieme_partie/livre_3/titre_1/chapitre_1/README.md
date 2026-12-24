@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../README.md) › [LIVRE III : FINANCES COMMUNALES](../../README.md) › [TITRE Ier : BUDGET ET COMPTES](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

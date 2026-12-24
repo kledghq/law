@@ -2,7 +2,7 @@
 
 [Code pénal](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre IV bis : Des crimes et des délits de guerre](../../../../README.md) › [Chapitre Ier : Des différents crimes et délits de guerre](../../../README.md) › [Section 2 : Des crimes et délits de guerre communs aux conflits armés internationaux et non internationaux](../../README.md) › [Sous-section 1 : Des atteintes à la personne humaine perpétrées lors d'un conflit armé international ou non international](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

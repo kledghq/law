@@ -136,7 +136,7 @@ function salesDigits(number: string): { racineIn: bigint; subdivisionIn: bigint 
  * ("Bons de souscription d'actions", "Emprunts et dettes assimilées").
  * `optional` and `minimalPlan` follow the type the ANC's PDF prints the
  * account in (italics: optional; normal: the minimal plan), read by
- * scripts/anc_styles.sh. For fiscal years opened before 2025, see
+ * law-tools/sync/anc_styles.sh. For fiscal years opened before 2025, see
  * `pcgAccountBefore2025`. A number that is not all digits, or starts with 0, is
  * never in the list; its leading digits still give its parent.
  */

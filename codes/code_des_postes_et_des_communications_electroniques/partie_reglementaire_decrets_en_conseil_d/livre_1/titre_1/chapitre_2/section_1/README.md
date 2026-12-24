@@ -2,7 +2,7 @@
 
 [Code des postes et des communications électroniques](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [LIVRE Ier : Le service postal](../../../README.md) › [TITRE Ier : Dispositions générales](../../README.md) › [Chapitre II : La régulation des activités postales.](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

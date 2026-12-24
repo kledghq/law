@@ -1,6 +1,6 @@
 # BOFiP, BA / BA
 
-17 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+17 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000098](boi_annx_000098.md): BA - Liste des zones sinistrées (sécheresse été 2009)
 - [BOI-ANNX-000099](boi_annx_000099.md): ANNEXE - BA - Aléas climatiques ayant affecté l'exploitation reconnus par une autorité administrative

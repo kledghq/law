@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../../README.md) › [Titre VII : Les formations dans les autres établissements d'enseignement supérieur](../../README.md) › [Chapitre II : L'enseignement de l'architecture](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

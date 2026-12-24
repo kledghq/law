@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VI : Des difficultés des entreprises.](../../../README.md) › [TITRE IV : De la liquidation judiciaire.](../../README.md) › [Chapitre II : De la réalisation de l'actif.](../README.md)
 
-18 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+18 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

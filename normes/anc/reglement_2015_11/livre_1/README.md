@@ -1,6 +1,6 @@
 # Livre I : principes généraux applicables aux différents postes des documents de synthèse
 
-87 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+87 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

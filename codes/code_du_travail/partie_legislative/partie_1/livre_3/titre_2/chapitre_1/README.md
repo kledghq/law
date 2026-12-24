@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie législative](../../../../README.md) › [Première partie : Les relations individuelles de travail](../../../README.md) › [Livre III : Le règlement intérieur et le droit disciplinaire](../../README.md) › [Titre II : Règlement intérieur](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

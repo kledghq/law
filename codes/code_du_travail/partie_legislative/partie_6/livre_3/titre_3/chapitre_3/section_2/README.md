@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../README.md) › [Livre III : La formation professionnelle continue](../../../README.md) › [Titre III : Financement de la formation professionnelle continue](../../README.md) › [Chapitre III : Organismes paritaires agréés pour la prise en charge du congé individuel de formation](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

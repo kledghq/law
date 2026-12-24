@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../../../README.md) › [Livre II : LA CIRCULATION AÉRIENNE](../../../README.md) › [Titre IER : DROIT DE CIRCULATION](../../README.md) › [Chapitre III : Règles relatives à la navigation aérienne et à la météorologie](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

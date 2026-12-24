@@ -1,6 +1,6 @@
 # BOFiP, DJC / DJC
 
-30 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+30 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000401](boi_annx_000401.md): ANNEXE - DJC - Texte de la charte des bonnes pratiques des organismes agréés
 - [BOI-ANNX-000402](boi_annx_000402.md): ANNEXE - DJC - Arrêté du 4 février 1985 relatif aux ratios et autres éléments caractérisant la situation économique des entreprises industrielles, commerciales et artisanales adhérant à un centre de gestion agréé

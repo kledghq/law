@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Professions de santé](../../../../../README.md) › [Livre II : Professions de la pharmacie](../../../../README.md) › [Titre Ier : Monopole des pharmaciens](../../../README.md) › [Chapitre Ier : Dispositions générales](../../README.md) › [Section 6 : Autorisation des établissements ou organismes exerçant des activités portant sur les préparations de thérapie génique et sur les préparations de thérapie cellulaire xénogénique.](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

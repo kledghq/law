@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre Ier : Des personnes](../../../README.md) › [Titre IX : De l'autorité parentale](../../README.md) › [Chapitre II : De l'autorité parentale relativement aux biens de l'enfant](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

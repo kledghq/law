@@ -1,6 +1,6 @@
 # BOFiP, RSA / CHAMP
 
-54 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+54 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RSA-CHAMP](boi_rsa_champ.md): RSA - Champ d'application
 - [BOI-RSA-CHAMP-10](boi_rsa_champ_10.md): RSA – Champ d'application – Définition des revenus imposables

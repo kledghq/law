@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Livre II : Les produits](../../../../../README.md) › [Titre II : Les produits d'épargne](../../../../README.md) › [Chapitre IV : Plans d'épargne retraite](../../../README.md) › [Section 3 : Le plan d'épargne retraite individuel](../../README.md) › [Sous-section 3 : Le plan d'épargne retraite individuel donnant lieu à l'adhésion à un contrat d'assurance de groupe](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

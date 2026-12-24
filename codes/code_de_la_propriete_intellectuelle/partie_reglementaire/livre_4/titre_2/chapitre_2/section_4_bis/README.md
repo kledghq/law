@@ -2,7 +2,7 @@
 
 [Code de la propriété intellectuelle](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : Organisation administrative et professionnelle](../../../README.md) › [Titre II : Qualification en propriété industrielle](../../README.md) › [Chapitre II : Conditions d'exercice de la profession de conseil en propriété industrielle](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

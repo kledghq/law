@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../README.md) › [Titre Ier : Dispositions liminaires.](../../README.md) › [Chapitre Ier : Les principes directeurs du procès.](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

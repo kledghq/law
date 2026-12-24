@@ -1,6 +1,6 @@
 # BOFiP, TVA / CHAMP
 
-127 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+127 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000215](boi_annx_000215.md): ANNEXE - TVA - Liste des compagnies aériennes françaises réputées remplir les conditions du 4° du II de l’article 262 du CGI et pouvoir bénéficier de la dispense d’attestation auprès de leurs fournisseurs
 - [BOI-ANNX-000479](boi_annx_000479.md): Annexe - TVA - Liste indicative des produits exclus du régime suspensif

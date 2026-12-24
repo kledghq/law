@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../README.md) › [Partie réglementaire](../../README.md) › [LIVRE V : ARCHÉOLOGIE](../README.md)
 
-103 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+103 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

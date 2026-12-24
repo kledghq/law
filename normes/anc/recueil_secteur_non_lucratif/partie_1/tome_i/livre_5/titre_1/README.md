@@ -1,6 +1,6 @@
 # Titre I : Les adaptations relatives à des associations, fondations ou fonds de dotation ayant des spécificités
 
-18 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+18 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

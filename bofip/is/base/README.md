@@ -1,6 +1,6 @@
 # BOFiP, IS / BASE
 
-133 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+133 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-FORM-000025](boi_form_000025.md): FORMULAIRE - IS - Modèle de l'état annexe à la déclaration annuelle à remplir en cas d'investissement par le FCPR dans une entité d'investissement dont les droits sont retenus pour l'appréciation du quota de 50 %
 - [BOI-FORM-000035](boi_form_000035.md): FORMULAIRE - IS - Etat de suivi des plus et moins values fiscales constatées lors du transfert de titres du portefeuille (article 219, I a ter du code général des impôts)

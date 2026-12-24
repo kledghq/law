@@ -1,6 +1,6 @@
 # BOFiP, IS / FUS
 
-57 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+57 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-FUS](boi_is_fus.md): IS - Fusions et opérations assimilées
 - [BOI-IS-FUS-10](boi_is_fus_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés

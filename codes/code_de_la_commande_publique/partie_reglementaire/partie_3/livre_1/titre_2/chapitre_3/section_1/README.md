@@ -2,7 +2,7 @@
 
 [Code de la commande publique](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../../../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../../../README.md) › [Titre II : PROCÉDURE DE PASSATION](../../README.md) › [Chapitre III : PHASE DE CANDIDATURE](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

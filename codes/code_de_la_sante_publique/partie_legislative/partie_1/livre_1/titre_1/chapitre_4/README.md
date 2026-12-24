@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../README.md) › [Partie législative](../../../../README.md) › [Première partie : Protection générale de la santé](../../../README.md) › [Livre Ier : Protection des personnes en matière de santé](../../README.md) › [Titre Ier : Droits des personnes malades et des usagers du système de santé](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

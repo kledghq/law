@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../../../README.md) › [Titre II : POUVOIRS DE CONTRÔLE](../../../README.md) › [Chapitre V : RECOURS À DES PERSONNES QUALIFIÉES ET PRÉLÈVEMENT D'ÉCHANTILLONS](../../README.md) › [Section 2 : Prélèvement d'échantillons](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

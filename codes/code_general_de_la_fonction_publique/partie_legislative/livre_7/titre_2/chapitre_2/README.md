@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [Livre VII : RÉMUNÉRATION ET ACTION SOCIALE](../../README.md) › [Titre II : AVANTAGES DIVERS ET PRISE EN CHARGE DE FRAIS](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

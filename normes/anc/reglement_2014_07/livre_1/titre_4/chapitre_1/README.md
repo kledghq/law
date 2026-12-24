@@ -1,6 +1,6 @@
 # Chapitre 1 : Établissements de monnaie électronique dont la seule activité est l’émission et la gestion de monnaie électronique
 
-1 article. Written by `python3 -I scripts/normes.py sync`: do not edit.
+1 article. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

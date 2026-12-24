@@ -1,6 +1,6 @@
 # LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024
 
-117 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+117 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : Dispositions générales](../../../README.md) › [Titre IV : Institutions](../../README.md) › [Chapitre VII : Conseil national pour l'accès aux origines personnelles](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

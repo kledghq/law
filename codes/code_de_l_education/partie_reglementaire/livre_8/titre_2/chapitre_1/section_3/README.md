@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VIII : La vie universitaire](../../../README.md) › [Titre II : Les aides aux étudiants et les œuvres universitaires](../../README.md) › [Chapitre Ier : Les aides aux étudiants](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

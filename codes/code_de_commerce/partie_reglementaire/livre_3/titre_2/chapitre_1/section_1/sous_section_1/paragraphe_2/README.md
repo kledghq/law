@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [LIVRE III : De certaines formes de ventes et des clauses d'exclusivité.](../../../../../README.md) › [TITRE II : Des ventes aux enchères publiques.](../../../../README.md) › [Chapitre Ier : Des ventes volontaires de meubles aux enchères publiques.](../../../README.md) › [Section 1 : Dispositions générales.](../../README.md) › [Sous-section 1 : Les sociétés de ventes volontaires de meubles aux enchères publiques.](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE VIII : De quelques professions réglementées.](../../../README.md) › [TITRE II : Des commissaires aux comptes.](../../README.md) › [Chapitre préliminaire : Dispositions générales](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

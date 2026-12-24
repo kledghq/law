@@ -1,6 +1,6 @@
 # Titre V : Comptabilisation des opérations de fusion et opérations assimilées dans les comptes annuels d’une SPPICAV absorbante ou bénéficiaire des apports
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

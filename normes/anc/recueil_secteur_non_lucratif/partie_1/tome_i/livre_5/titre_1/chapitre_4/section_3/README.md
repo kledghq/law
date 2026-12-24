@@ -1,6 +1,6 @@
 # Section 3 : Informations complémentaires dans l’annexe sur les activités en relation avec l’exercice public d’un culte
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

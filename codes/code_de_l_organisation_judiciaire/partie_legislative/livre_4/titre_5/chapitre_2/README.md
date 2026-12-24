@@ -2,7 +2,7 @@
 
 [Code de l'organisation judiciaire](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE IV : LA COUR DE CASSATION](../../README.md) › [TITRE V : JURIDICTIONS ET COMMISSIONS PLACÉES AUPRÈS DE LA COUR DE CASSATION](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

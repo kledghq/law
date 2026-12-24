@@ -1,6 +1,6 @@
 # BOFiP, TCA / FIN
 
-10 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+10 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000467](boi_annx_000467.md): ANNEXE - TCA - Taxe sur les transactions financières - Liste des sociétés françaises dont la capitalisation boursière dépasse un milliard d’euros
 - [BOI-TCA-FIN](boi_tca_fin.md): TCA - Taxe sur les transactions financières

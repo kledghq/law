@@ -1,6 +1,6 @@
 # BOFiP, CF / CF
 
-30 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+30 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000036](boi_annx_000036.md): ANNEXE - CF - Composition de la commission départementale des impôts directs et des taxes sur le chiffre d'affaires
 - [BOI-ANNX-000265](boi_annx_000265.md): Accord entre les autorités compétentes de France et de Suède en matière d'assistance administrative

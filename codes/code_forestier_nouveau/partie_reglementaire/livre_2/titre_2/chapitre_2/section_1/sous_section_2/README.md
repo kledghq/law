@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE II : BOIS ET FORÊTS RELEVANT DU RÉGIME FORESTIER](../../../../README.md) › [TITRE II : OFFICE NATIONAL DES FORÊTS](../../../README.md) › [Chapitre II : Organisation](../../README.md) › [Section 1 : Conseil d'administration](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

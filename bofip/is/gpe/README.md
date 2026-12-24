@@ -1,6 +1,6 @@
 # BOFiP, IS / GPE
 
-89 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+89 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-GPE](boi_is_gpe.md): IS - Régime fiscal des groupes de sociétés
 - [BOI-IS-GPE-10](boi_is_gpe_10.md): IS - Régime fiscal des groupes de sociétés - Formation du groupe

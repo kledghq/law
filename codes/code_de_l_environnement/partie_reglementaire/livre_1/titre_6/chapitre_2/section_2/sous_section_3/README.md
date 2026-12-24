@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre Ier : Dispositions communes](../../../../README.md) › [Titre VI : Prévention et réparation de certains dommages causés à l'environnement](../../../README.md) › [Chapitre II : Régime de responsabilité](../../README.md) › [Section 2 : Mesures de prévention ou de réparation des dommages](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

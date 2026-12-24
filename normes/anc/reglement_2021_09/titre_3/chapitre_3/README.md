@@ -1,6 +1,6 @@
 # Chapitre 3 : Présentation de l’annexe des comptes annuels des OPCI
 
-28 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+28 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

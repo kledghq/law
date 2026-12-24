@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE II : ORDRE ET SÉCURITÉ PUBLICS](../../../README.md) › [TITRE IV : CAMÉRAS MOBILES](../../README.md) › [Chapitre II : Caméras installées sur des aéronefs](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

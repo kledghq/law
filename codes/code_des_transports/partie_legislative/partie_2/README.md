@@ -2,7 +2,7 @@
 
 [Code des transports](../../README.md) › [PARTIE LÉGISLATIVE](../README.md)
 
-346 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+346 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

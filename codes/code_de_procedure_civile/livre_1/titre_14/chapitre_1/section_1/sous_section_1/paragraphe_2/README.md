@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../../../README.md) › [Titre XIV : Le jugement.](../../../../README.md) › [Chapitre Ier : Dispositions générales.](../../../README.md) › [Section I : Les débats, le délibéré et le jugement.](../../README.md) › [Sous-section I : Les débats.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

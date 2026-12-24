@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../README.md) › [TITRE IV : Dispositions pénales.](../README.md)
 
-3 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

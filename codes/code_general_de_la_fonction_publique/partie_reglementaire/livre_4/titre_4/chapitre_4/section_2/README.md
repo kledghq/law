@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre IV : PRINCIPES D'ORGANISATION ET DE GESTION DES RESSOURCES HUMAINES](../../../README.md) › [Titre IV : RÉORGANISATION DE SERVICES, D'ÉTABLISSEMENTS OU DE COLLECTIVITÉS](../../README.md) › [Chapitre IV : SITUATION DES AGENTS HOSPITALIERS EN CAS DE TRANSFERT OU DE REGROUPEMENT D'ACTIVITÉS À CARACTÈRE SANITAIRE OU SOCIAL](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

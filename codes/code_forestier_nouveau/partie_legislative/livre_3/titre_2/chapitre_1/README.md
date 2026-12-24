@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE III : BOIS ET FORÊTS DES PARTICULIERS](../../README.md) › [TITRE II : INSTITUTIONS INTERVENANT DANS LA MISE EN VALEUR DES BOIS ET FORÊTS DES PARTICULIERS](../README.md)
 
-16 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+16 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

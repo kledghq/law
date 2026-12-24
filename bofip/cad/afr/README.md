@@ -1,6 +1,6 @@
 # BOFiP, CAD / AFR
 
-15 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+15 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CAD-AFR](boi_cad_afr.md): CAD - Aménagements fonciers ruraux
 - [BOI-CAD-AFR-10](boi_cad_afr_10.md): CAD - Aménagements fonciers ruraux - Caractéristiques des différents modes d'aménagement foncier

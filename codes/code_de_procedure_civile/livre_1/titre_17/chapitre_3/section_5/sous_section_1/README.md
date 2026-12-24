@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../../README.md) › [Titre XVII : Délais, actes d'huissier de justice et notifications.](../../../README.md) › [Chapitre III : La forme des notifications.](../../README.md) › [Section V : Règles particulières aux notifications internationales.](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
