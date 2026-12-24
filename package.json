@@ -8,6 +8,18 @@
     "url": "git+https://github.com/kledghq/law.git"
   },
   "homepage": "https://github.com/kledghq/law",
+  "bugs": {
+    "url": "https://github.com/kledghq/law/issues"
+  },
+  "keywords": [
+    "catala",
+    "law-as-code",
+    "france",
+    "tax",
+    "vat",
+    "payroll",
+    "accounting"
+  ],
   "type": "module",
   "exports": {
     ".": {

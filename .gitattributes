@@ -1,0 +1,19 @@
+# Files written by a tool, not by hand: GitHub folds them in pull requests
+# and leaves them out of the language statistics.
+
+# From the Catala (scripts/generate.sh)
+src/generated/** linguist-generated
+manifest.json linguist-generated
+
+# The text of the law, from the official sources (kledghq/law-tools)
+codes/**/*.md linguist-generated
+normes/**/*.md linguist-generated
+formulaires/**/*.md linguist-generated
+accords/**/*.md linguist-generated
+bofip/** linguist-generated
+eu/** linguist-generated
+
+# OpenFisca parameters as Catala, for the comparison tests
+test/openfisca/** linguist-generated
+
+pnpm-lock.yaml linguist-generated

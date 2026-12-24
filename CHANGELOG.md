@@ -19,6 +19,11 @@ and as a GitHub release from its section of this file.
 - The law watch is one workflow per source, `watch-<source>.yml`, sharing
   `_watch.yml`; `watch-legi.yml` replaces `law-watch.yml` (branch
   `watch/legi`, issue "Watch: LEGI").
+- `pnpm reference` writes the reference site to `_site/` (was `docs/site/`),
+  so `docs/` holds only documentation. `.gitattributes` marks the files
+  written by a tool (the text of the law, `src/generated/`, `manifest.json`)
+  as generated, so GitHub folds them in pull requests; `.editorconfig` sets
+  the whitespace rules. `package.json` has `bugs` and `keywords`.
 
 ## 0.49.0 - 2026-12-24
 
