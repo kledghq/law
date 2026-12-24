@@ -8,6 +8,8 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.49.0 - 2026-12-24
+
 ### Added
 
 - CSS art. R133-14: the rédactions of 2026-12-23 and 2027-07-01 (décret
