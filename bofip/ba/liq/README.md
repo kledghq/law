@@ -1,6 +1,6 @@
 # BOFiP, BA / LIQ
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-LIQ](boi_ba_liq.md): BA - Liquidation
 - [BOI-BA-LIQ-10](boi_ba_liq_10.md): BA - Liquidation - Etalement des revenus exceptionnels et système du quotient

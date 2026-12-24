@@ -1,6 +1,6 @@
 # BOFiP, CTX / ADM
 
-45 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+45 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-ADM](boi_ctx_adm.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant les juridictions de l'ordre administratif
 - [BOI-CTX-ADM-10](boi_ctx_adm_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif

@@ -2,7 +2,7 @@
 
 [Code de la propriété intellectuelle](../README.md)
 
-887 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+887 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

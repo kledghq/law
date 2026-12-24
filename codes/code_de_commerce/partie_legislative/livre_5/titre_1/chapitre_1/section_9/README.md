@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE V : Des effets de commerce et des garanties.](../../../README.md) › [TITRE Ier : Des effets de commerce.](../../README.md) › [Chapitre Ier : De la lettre de change](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

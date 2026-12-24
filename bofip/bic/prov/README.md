@@ -1,6 +1,6 @@
 # BOFiP, BIC / PROV
 
-72 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+72 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-PROV](boi_bic_prov.md): BIC – Provisions
 - [BOI-BIC-PROV-10](boi_bic_prov_10.md): BIC – Provisions – Définition et caractères distinctifs des provisions

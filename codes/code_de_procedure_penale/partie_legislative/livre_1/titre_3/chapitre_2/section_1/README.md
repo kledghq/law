@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : De l'exercice de l'action publique et de l'instruction](../../../README.md) › [Titre III : Des juridictions d'instruction](../../README.md) › [Chapitre II : De la chambre de l'instruction : juridiction d'instruction du second degré](../README.md)
 
-33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+33 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

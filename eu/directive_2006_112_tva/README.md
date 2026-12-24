@@ -1,6 +1,6 @@
 # Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée
 
-485 articles and annexes, consolidated versions of 2025-04-14, 2027-01-01, 2030-07-01 (CELEX 02006L0112). Only the texts published in the Official Journal are authentic. Written by `python3 -I scripts/eu.py sync` from the consolidated texts of the Publications Office: do not edit.
+485 articles and annexes, consolidated versions of 2025-04-14, 2027-01-01, 2030-07-01 (CELEX 02006L0112). Only the texts published in the Official Journal are authentic. Written by `python3 -I law-tools/sync/eu.py sync` from the consolidated texts of the Publications Office: do not edit.
 
 - [Article premier](titre_i/article_1.md)
 - [Article 2](titre_i/article_2.md)

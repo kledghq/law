@@ -1,6 +1,6 @@
 # BOFiP, CF / COM
 
-29 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+29 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-COM](boi_cf_com.md): CF - Droit de communication et procédures de recherche et de lutte contre la fraude
 - [BOI-CF-COM-10](boi_cf_com_10.md): CF - Droit de communication et procédures de recherche et de lutte contre la fraude - Droit de communication

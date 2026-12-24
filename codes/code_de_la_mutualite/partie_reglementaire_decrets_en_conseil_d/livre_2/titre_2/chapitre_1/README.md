@@ -2,7 +2,7 @@
 
 [Code de la mutualité](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre II : Mutuelles et unions pratiquant des opérations d'assurance et de capitalisation.](../../README.md) › [Titre II : Opération des mutuelles et des unions.](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

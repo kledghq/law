@@ -1,6 +1,6 @@
 # BOFiP, CVAE / BASE
 
-9 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+9 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CVAE-BASE](boi_cvae_base.md): CVAE - Base d'imposition
 - [BOI-CVAE-BASE-10](boi_cvae_base_10.md): CVAE – Modalités d'imposition – Règles générales de détermination de la valeur ajoutée

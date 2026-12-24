@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre IV : AUTRES IMPOSITIONS SECTORIELLES](../../../README.md) › [Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE](../../README.md) › [Chapitre IV : PUBLICITÉ](../README.md)
 
-10 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

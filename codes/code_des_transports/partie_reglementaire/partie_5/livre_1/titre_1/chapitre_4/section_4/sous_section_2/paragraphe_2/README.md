@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../../../README.md) › [LIVRE IER : LE NAVIRE](../../../../../README.md) › [TITRE IER : STATUT DES NAVIRES](../../../../README.md) › [Chapitre IV : Régime de propriété des navires](../../../README.md) › [Section 4 : Saisie](../../README.md) › [Sous-section 2 : Saisie-exécution](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

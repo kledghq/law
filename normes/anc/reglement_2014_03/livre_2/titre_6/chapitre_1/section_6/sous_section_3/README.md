@@ -1,6 +1,6 @@
 # Sous-section 3 : Modèle économique « Economies d’énergie » (réservé aux « obligés ») § 1 - Traitement comptable des obligations d’économies d’énergie
 
-14 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code des juridictions financières](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : La Cour des comptes](../../../README.md) › [TITRE IV : Procédure](../../README.md) › [CHAPITRE III : Dispositions relatives aux procédures applicables en matière non juridictionnelle](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

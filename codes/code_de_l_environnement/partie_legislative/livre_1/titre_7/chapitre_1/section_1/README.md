@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : Dispositions communes](../../../README.md) › [Titre VII : Dispositions communes relatives aux contrôles et aux sanctions](../../README.md) › [Chapitre Ier : Contrôles administratifs et mesures de police administrative](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

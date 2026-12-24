@@ -2,7 +2,7 @@
 
 [Code des communes de la Nouvelle-Calédonie](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE Ier : ORGANISATION COMMUNALE](../../../../README.md) › [TITRE II : ORGANES DE LA COMMUNE](../../../README.md) › [Chapitre Ier : Conseil municipal](../../README.md) › [Section 5 : Garanties accordées aux membres des conseils municipaux](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

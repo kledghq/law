@@ -1,6 +1,6 @@
 # Section 4 : Informations au titre des transactions non conclues aux conditions normales de marché
 
-2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

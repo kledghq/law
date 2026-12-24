@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../README.md) › [Partie législative](../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS GÉNÉRALES](../../README.md) › [LIVRE Ier : PRINCIPES GÉNÉRAUX DE LA DÉCENTRALISATION](../README.md)
 
-68 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+68 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

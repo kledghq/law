@@ -1,6 +1,6 @@
 # BOFiP, CF / CMSS
 
-22 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+22 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-CMSS](boi_cf_cmss.md): CF - Commissions administratives des impôts
 - [BOI-CF-CMSS-10](boi_cf_cmss_10.md): CF - Commissions administratives des impôts - Commission communale des impôts directs

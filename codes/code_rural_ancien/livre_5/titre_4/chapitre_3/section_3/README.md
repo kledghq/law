@@ -2,7 +2,7 @@
 
 [Code rural (ancien)](../../../../README.md) › [Livre V : Crédit agricole](../../../README.md) › [Titre IV : Dispositions diverses](../../README.md) › [Chapitre III : Prêts aux anciens prisonniers et déportés, combattants volontaires de la résistance, réfractaires, anciens combattants d'Indochine et de Corée](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

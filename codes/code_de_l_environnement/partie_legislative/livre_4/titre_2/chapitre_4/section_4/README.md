@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Faune et flore](../../../README.md) › [Titre II : Chasse](../../README.md) › [Chapitre IV : Exercice de la chasse](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

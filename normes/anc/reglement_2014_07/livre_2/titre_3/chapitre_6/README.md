@@ -1,6 +1,6 @@
 # Chapitre 6 : Dispositions applicables aux cessions, prêts ou emprunts de titres ainsi qu’aux souscriptions à l’émission des titres
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

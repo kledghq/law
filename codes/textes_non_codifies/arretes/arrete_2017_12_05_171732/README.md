@@ -1,6 +1,6 @@
 # Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018
 
-2 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

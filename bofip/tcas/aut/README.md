@@ -1,6 +1,6 @@
 # BOFiP, TCAS / AUT
 
-9 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+9 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TCAS-AUT](boi_tcas_aut.md): TCAS - Taxes assimilées
 - [BOI-TCAS-AUT-10](boi_tcas_aut_10.md): TCAS - Taxes assimilées - Contributions alimentant le fonds commun des accidents du travail agricole

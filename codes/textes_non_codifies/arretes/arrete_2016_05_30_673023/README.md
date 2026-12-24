@@ -1,6 +1,6 @@
 # Arrêté du 30 mai 2016 relatif à l'allégement des obligations de publicité des comptes annuels des petites entreprises
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

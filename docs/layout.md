@@ -9,25 +9,30 @@ formulaires/    tax and social forms, by millésime (formulaires.py)
 accords/        agreements of the social partners and other social texts (accords.py)
 bofip/          doctrine of the tax administration in force (bofip.py), text only
 eu/             EU texts, the VAT directive (eu.py), text only
-sources/        where each source comes from, and the JO facsimiles
 ```
 
-The package and the tooling:
+The package and its build:
 
 ```
 src/            the npm package: api/ (typed functions) and generated/ (from the Catala, do not edit)
 test/           interpreter results, API tests, manifest check; openfisca/: OpenFisca
                 parameters as Catala, for comparison tests only (openfisca.py)
-scripts/        sync, check and generate: one script per source, generate.sh, run.sh
-vendor/         openfisca-france, as a git submodule
-.github/        CI, law watch, npm publish
+scripts/        build: generate.sh, run.sh, catala.sh, links.mjs (modules/),
+                manifest.mjs, docs.mjs, changelog-section.sh; tools.sh runs a tool
+.github/        CI, one watch per source (watch-<source>.yml, _watch.yml), npm publish
 manifest.json   compiler commit, hash of every source and output
 clerk.toml      Catala build: includes modules/ and test/openfisca/
 ```
 
-Derived, not in git: `modules/` (one link per article in Catala, `law.py
-links`), `_build/` (Catala), `dist/` (npm build), `docs/site/` (`pnpm
+Derived, not in git: `modules/` (one link per article in Catala,
+`scripts/links.mjs`), `_build/` (Catala), `dist/` (npm build), `docs/site/` (`pnpm
 reference`).
+
+The tools that read the official sources (download, `sync`, `check`,
+`implement`) are in [kledghq/law-tools](https://github.com/kledghq/law-tools),
+with the JO facsimiles and openfisca-france: check it out next to this
+repository, and `scripts/tools.sh <script> ...` runs one of its scripts on
+this checkout.
 
 An article in Catala, in the tree of its code:
 

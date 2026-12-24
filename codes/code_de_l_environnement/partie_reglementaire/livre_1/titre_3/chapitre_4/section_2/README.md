@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre Ier : Dispositions communes](../../../README.md) › [Titre III : Institutions](../../README.md) › [Chapitre IV : Institutions relatives au développement durable](../README.md)
 
-31 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+31 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

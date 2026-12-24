@@ -2,7 +2,7 @@
 
 [Code de la route](../../../../README.md) › [Partie législative](../../../README.md) › [Livre 2 : Le conducteur](../../README.md) › [Titre 1er : Enseignement de la conduite et de la sécurité routière](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

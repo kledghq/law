@@ -1,6 +1,6 @@
 # Code pénal
 
-1302 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1302 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

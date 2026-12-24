@@ -2,7 +2,7 @@
 
 [Code du tourisme](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS](../../../../README.md) › [TITRE Ier : HÔTELS, RESTAURANTS, CAFÉS ET DÉBITS DE BOISSONS](../../../README.md) › [Chapitre 1er : Hôtels](../../README.md) › [Section 1 : Autorisation d'exploitation](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

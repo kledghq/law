@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../README.md) › [Partie Arrêtés](../../../../../README.md) › [LIVRE VI : Des difficultés des entreprises.](../../../../README.md) › [TITRE VI : Des dispositions générales de procédure.](../../../README.md) › [Chapitre III : Des frais de procedure](../../README.md) › [Section 2 : De la rémunération de l'administrateur judiciaire, du commissaire à l'exécution du plan, du mandataire judiciaire et du liquidateur](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

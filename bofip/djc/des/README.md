@@ -1,6 +1,6 @@
 # BOFiP, DJC / DES
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-DJC-DES](boi_djc_des.md): DJC - Comptes bancaires inactifs et contrats d'assurance-vie en déshérence
 - [BOI-DJC-DES-10](boi_djc_des_10.md): DJC - Comptes bancaires inactifs et contrats d'assurance-vie en déshérence - Conditions et modalités de dépôt des sommes et avoirs à la Caisse des dépôts et consignations

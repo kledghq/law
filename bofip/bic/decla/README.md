@@ -1,6 +1,6 @@
 # BOFiP, BIC / DECLA
 
-56 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+56 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-DECLA](boi_bic_decla.md): BIC - Régimes d'imposition et obligations déclaratives
 - [BOI-BIC-DECLA-10](boi_bic_decla_10.md): BIC - Régimes d'imposition et obligations déclaratives - Champ d'application des différents régimes d'imposition

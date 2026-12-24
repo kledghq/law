@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre II : Des biens et des différentes modifications de la propriété](../../README.md) › [Titre III : De l'usufruit, de l'usage et de l'habitation](../README.md)
 
-47 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+47 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

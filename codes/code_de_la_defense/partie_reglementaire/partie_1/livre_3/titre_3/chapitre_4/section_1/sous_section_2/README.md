@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE](../../../../../README.md) › [LIVRE III : MISE EN ŒUVRE DE LA DÉFENSE NON MILITAIRE](../../../../README.md) › [TITRE III : DÉFENSE ÉCONOMIQUE](../../../README.md) › [Chapitre IV : Postes et communications électroniques](../../README.md) › [Section 1 : Organisation des communications électroniques](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Les entreprises.](../../../README.md) › [Titre Ier : Dispositions générales et contrôle de l'Etat.](../../README.md) › [Chapitre II : Mesures de prévention et de gestion des crises](../README.md)
 
-38 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+38 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

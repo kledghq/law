@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE VIII : De quelques professions réglementées.](../README.md)
 
-154 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+154 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code des relations entre le public et l'administration](../../../../README.md) › [Livre III : L'ACCÈS AUX DOCUMENTS ADMINISTRATIFS ET LA RÉUTILISATION DES INFORMATIONS PUBLIQUES](../../../README.md) › [Titre IV : LA COMMISSION D'ACCÈS AUX DOCUMENTS ADMINISTRATIFS](../../README.md) › [Chapitre III : Procédures applicables devant la Commission d'accès aux documents administratifs](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

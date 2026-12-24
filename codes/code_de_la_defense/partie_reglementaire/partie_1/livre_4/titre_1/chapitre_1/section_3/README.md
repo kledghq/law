@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE](../../../../README.md) › [LIVRE IV : MISE EN ŒUVRE DE LA DÉFENSE MILITAIRE](../../../README.md) › [TITRE Ier : ENGAGEMENT DES FORCES NUCLÉAIRES](../../README.md) › [Chapitre unique](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

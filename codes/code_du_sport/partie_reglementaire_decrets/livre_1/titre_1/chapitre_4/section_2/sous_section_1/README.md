@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../../README.md) › [Partie réglementaire - Décrets](../../../../../README.md) › [LIVRE Ier : ORGANISATION DES ACTIVITÉS PHYSIQUES ET SPORTIVES](../../../../README.md) › [TITRE Ier : PERSONNES PUBLIQUES](../../../README.md) › [Chapitre IV : Groupements d'intérêt public](../../README.md) › [Section 2 : Organisation administrative](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

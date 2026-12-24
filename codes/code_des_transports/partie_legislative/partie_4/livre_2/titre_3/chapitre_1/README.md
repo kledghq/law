@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL](../../../README.md) › [LIVRE II : NAVIGATION INTÉRIEURE](../../README.md) › [TITRE III : CERTIFICATS DE CAPACITE POUR LA CONDUITE DES BATEAUX](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

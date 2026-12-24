@@ -1,6 +1,6 @@
 # Section 2 : Les legs, donations entre vifs et assurances-vie
 
-13 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

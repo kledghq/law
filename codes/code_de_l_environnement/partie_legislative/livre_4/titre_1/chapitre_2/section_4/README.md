@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Faune et flore](../../../README.md) › [Titre Ier : Protection de la faune et de la flore](../../README.md) › [Chapitre II : Activités soumises à autorisation](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'organisation judiciaire](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE II : JURIDICTIONS DU PREMIER DEGRE](../../README.md) › [TITRE V : LES JURIDICTIONS DES MINEURS](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

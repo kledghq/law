@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [4E PARTIE : RÉPONSES PÉNALES](../../../../README.md) › [Livre II : RÉPONSES PÉNALES AUTRES QUE LE JUGEMENT](../../../README.md) › [Titre IER : RÉPONSES N'ÉTEIGNANT PAS L'ACTION PÉNALE](../../README.md) › [Chapitre unique : Mesures alternatives aux poursuites](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

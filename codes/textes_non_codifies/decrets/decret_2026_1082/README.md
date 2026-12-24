@@ -1,6 +1,6 @@
 # Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance
 
-3 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

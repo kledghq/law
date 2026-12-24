@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre Ier : Le contrat](../../README.md) › [Titre Ier : Règles communes aux assurances de dommages non maritimes et aux assurances de personnes](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

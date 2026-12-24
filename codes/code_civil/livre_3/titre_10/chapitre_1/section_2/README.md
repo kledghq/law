@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../README.md) › [Titre X : Du prêt](../../README.md) › [Chapitre Ier : Du prêt à usage, ou commodat](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

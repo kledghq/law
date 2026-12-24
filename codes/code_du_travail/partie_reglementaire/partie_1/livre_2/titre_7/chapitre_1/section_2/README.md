@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Première partie : Les relations individuelles de travail](../../../../README.md) › [Livre II : Le contrat de travail](../../../README.md) › [Titre VII : Chèques et titres simplifiés de travail](../../README.md) › [Chapitre Ier : Chèque emploi-service universel](../README.md)
 
-22 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

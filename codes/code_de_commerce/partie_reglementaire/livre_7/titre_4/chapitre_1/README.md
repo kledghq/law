@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE VII : Des juridictions commerciales et de l'organisation du commerce.](../../README.md) › [TITRE IV : Du greffe du tribunal de commerce.](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

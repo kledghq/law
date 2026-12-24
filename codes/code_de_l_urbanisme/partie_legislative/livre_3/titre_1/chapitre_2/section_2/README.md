@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Aménagement foncier](../../../README.md) › [Titre Ier : Opérations d'aménagement](../../README.md) › [Chapitre II : Rénovation urbaine.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

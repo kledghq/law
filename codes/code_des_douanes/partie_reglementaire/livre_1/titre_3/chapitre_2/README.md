@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre Ier : PRINCIPES GÉNÉRAUX ET ACTION DE L'ADMINISTRATION DES DOUANES](../../README.md) › [Titre III : ORGANISATION DE L'ADMINISTRATION DES DOUANES](../README.md)
 
-20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

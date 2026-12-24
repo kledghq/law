@@ -2,7 +2,7 @@
 
 [Code de justice administrative](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre IV : L'introduction de l'instance de premier ressort](../../README.md) › [Titre Ier : La requête introductive d'instance](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

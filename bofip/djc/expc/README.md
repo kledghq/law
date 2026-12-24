@@ -1,6 +1,6 @@
 # BOFiP, DJC / EXPC
 
-27 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+27 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000482](boi_annx_000482.md): ANNEXE - DJC - Organismes de gestion agréés - Tableau de financement des entreprises
 - [BOI-DJC-EXPC](boi_djc_expc.md): DJC - Les professionnels de l'expertise comptable (EXPC)

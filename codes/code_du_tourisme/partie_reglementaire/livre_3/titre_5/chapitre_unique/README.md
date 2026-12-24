@@ -2,7 +2,7 @@
 
 [Code du tourisme](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS.](../../README.md) › [TITRE V : DISPOSITIONS RELATIVES À LA CORSE.](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

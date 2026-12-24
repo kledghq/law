@@ -1,6 +1,6 @@
 # Section 3 : Compte d’emploi annuel des ressources collectées auprès du public conforme à la loi n° 91-772 du 7 août 1991
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

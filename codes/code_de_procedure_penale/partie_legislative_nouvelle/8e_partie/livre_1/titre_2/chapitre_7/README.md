@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie législative (nouvelle)](../../../../README.md) › [8E PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../../README.md) › [Livre IER : DISPOSITIONS PARTICULIÈRES AUX COLLECTIVITÉS RÉGIES PAR L'ARTICLE 73 DE LA CONSTITUTION](../../README.md) › [Titre II : DISPOSITIONS PARTICULIÈRES À MAYOTTE](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

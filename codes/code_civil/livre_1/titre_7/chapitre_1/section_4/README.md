@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre Ier : Des personnes](../../../README.md) › [Titre VII : De la filiation](../../README.md) › [Chapitre Ier : Dispositions générales](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

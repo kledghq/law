@@ -2,7 +2,7 @@
 
 ## OpenFisca : Prélèvements sociaux : contributions assises specifiquement accessoires salaire
 
-Paramètres d'openfisca-france, dossier `prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire`, commit f86d4d0a9f, écrits par `python3 -I law-tools/sync/openfisca.py sync` : ne pas modifier.
 Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
 de la loi : chaque paramètre cite ses sources.
 

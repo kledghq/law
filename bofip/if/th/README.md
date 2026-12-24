@@ -1,6 +1,6 @@
 # BOFiP, IF / TH
 
-53 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+53 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IF-TH](boi_if_th.md): Impôts Fonciers (IF) - Taxe d'habitation (TH)
 - [BOI-IF-TH-10](boi_if_th_10.md): IF - TH - Champ d'application et territorialité

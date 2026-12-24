@@ -2,7 +2,7 @@
 
 [Code de la justice pénale des mineurs](../../../README.md) › [Partie législative](../../README.md) › [LIVRE Ier : DES MESURES ÉDUCATIVES ET DES PEINES](../README.md)
 
-29 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+29 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Huitième partie : Contrôle de l'application de la législation du travail](../../../../README.md) › [Livre Ier : Inspection du travail](../../../README.md) › [Titre Ier : Compétences et moyens d'intervention](../../README.md) › [Chapitre V : Sanctions administratives](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

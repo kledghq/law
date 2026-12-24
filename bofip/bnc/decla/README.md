@@ -1,6 +1,6 @@
 # BOFiP, BNC / DECLA
 
-12 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+12 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BNC-DECLA](boi_bnc_decla.md): BNC - Régimes d'imposition et obligations déclaratives
 - [BOI-BNC-DECLA-10](boi_bnc_decla_10.md): BNC - Régimes d’imposition et obligations déclaratives - Régime de la déclaration contrôlée

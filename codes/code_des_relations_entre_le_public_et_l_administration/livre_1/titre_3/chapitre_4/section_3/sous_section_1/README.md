@@ -2,7 +2,7 @@
 
 [Code des relations entre le public et l'administration](../../../../../README.md) › [Livre Ier : LES ÉCHANGES AVEC L'ADMINISTRATION](../../../../README.md) › [Titre III : L'ASSOCIATION DU PUBLIC AUX DÉCISIONS PRISES PAR L'ADMINISTRATION](../../../README.md) › [Chapitre IV : Enquêtes publiques](../../README.md) › [Section 3 : Désignation et indemnisation du commissaire enquêteur ou des membres de la commission d'enquête](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

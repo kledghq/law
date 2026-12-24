@@ -1,6 +1,6 @@
 # BOFiP, TCA / PJC
 
-15 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+15 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TCA-PJC](boi_tca_pjc.md): TCA - Prélèvements sur les jeux de casinos
 - [BOI-TCA-PJC-10](boi_tca_pjc_10.md): TCA - PJC - Prélèvements opérés sur les produits des jeux

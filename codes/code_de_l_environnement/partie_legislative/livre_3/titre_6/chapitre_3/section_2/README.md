@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Espaces naturels](../../../README.md) › [Titre VI : Accès à la nature](../../README.md) › [Chapitre III : Autres modes d'accès](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

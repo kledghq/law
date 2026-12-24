@@ -2,7 +2,7 @@
 
 [Code des pensions militaires d'invalidité et des victimes de guerre](../../../../../README.md) › [Partie législative (nouvelle)](../../../../README.md) › [Livre Ier : LE DROIT À PENSION](../../../README.md) › [Titre IV : DROITS DES AYANTS CAUSE](../../README.md) › [Chapitre Ier : Ayants cause des militaires](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

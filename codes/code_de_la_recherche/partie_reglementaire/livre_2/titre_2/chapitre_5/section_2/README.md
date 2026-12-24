@@ -2,7 +2,7 @@
 
 [Code de la recherche](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre II : L'EXERCICE DES ACTIVITÉS DE RECHERCHE](../../../README.md) › [Titre II : LA RECHERCHE EN MÉDECINE ET BIOLOGIE HUMAINE](../../README.md) › [Chapitre V : LES TRAITEMENTS DE DONNÉES À CARACTÈRE PERSONNEL](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

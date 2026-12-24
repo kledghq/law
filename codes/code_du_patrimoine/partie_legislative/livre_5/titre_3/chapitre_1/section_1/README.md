@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE V : ARCHÉOLOGIE](../../../README.md) › [TITRE III : FOUILLES ARCHÉOLOGIQUES PROGRAMMÉES ET DÉCOUVERTES FORTUITES](../../README.md) › [Chapitre 1er : Archéologie terrestre et subaquatique](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'expropriation pour cause d'utilité publique](../../../../README.md) › [Partie réglementaire nouvelle](../../../README.md) › [LIVRE IV : SUITES DE L'EXPROPRIATION](../../README.md) › [TITRE II : DROITS DES EXPROPRIÉS APRÈS L'EXPROPRIATION](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

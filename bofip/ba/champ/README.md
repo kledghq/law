@@ -1,6 +1,6 @@
 # BOFiP, BA / CHAMP
 
-13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+13 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-CHAMP](boi_ba_champ.md): BA - Champ d'application
 - [BOI-BA-CHAMP-10](boi_ba_champ_10.md): BA - Champ d'application - Revenus imposables

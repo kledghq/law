@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre Ier : DROITS, OBLIGATIONS ET PROTECTIONS](../../../README.md) › [Titre III : PROTECTIONS ET GARANTIES](../../README.md) › [Chapitre II : ÉGALITÉ PROFESSIONNELLE ENTRE LES FEMMES ET LES HOMMES](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

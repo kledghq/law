@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../README.md) › [LIVRE IV : LE TRANSPORT MARITIME](../../../README.md) › [TITRE IER : L'ENTREPRISE D'ARMEMENT MARITIME](../../README.md) › [Chapitre II : Les agents de l'armateur](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

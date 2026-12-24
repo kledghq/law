@@ -1,6 +1,6 @@
 # Chapitre 4 : Règles de comptabilisation et d’évaluation des produits, charges et du résultat des SCPI
 
-19 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+19 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

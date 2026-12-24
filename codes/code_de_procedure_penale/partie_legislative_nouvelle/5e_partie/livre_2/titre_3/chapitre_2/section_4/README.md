@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [5E PARTIE : PROCÉDURES D'EXÉCUTION ET D'APPLICATION DES PEINES](../../../../README.md) › [Livre II : PEINES PRIVATIVES DE LIBERTÉ](../../../README.md) › [Titre III : MESURES D'AMÉNAGEMENT SOUS ÉCROU](../../README.md) › [Chapitre 2 : Détention à domicile sous surveillance électronique](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code des communes de la Nouvelle-Calédonie](../../README.md) › [Partie réglementaire](../README.md)
 
-141 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+141 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

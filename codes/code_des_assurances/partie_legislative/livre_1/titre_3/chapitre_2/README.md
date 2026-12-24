@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre Ier : Le contrat](../../README.md) › [Titre III : Règles relatives aux assurances de personnes et aux opérations de capitalisation](../README.md)
 
-50 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+50 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

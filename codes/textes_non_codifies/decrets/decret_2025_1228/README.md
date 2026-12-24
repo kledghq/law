@@ -1,6 +1,6 @@
 # Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance
 
-4 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

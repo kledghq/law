@@ -1,6 +1,6 @@
 # Chapitre III : Les provisions techniques correspondant aux autres opérations d’assurance
 
-21 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+21 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : PAIEMENT ET RECOUVREMENT DES DROITS ET DES CRÉANCES](../../../README.md) › [Titre Ier : DROITS ET GARANTIES DES REDEVABLES](../../README.md) › [Chapitre II : PRISE DE POSITION FORMELLE](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../../../../README.md) › [Livre II : La négociation collective - Les conventions et accords collectifs de travail](../../../../README.md) › [Titre VI : Application des conventions et accords collectifs](../../../README.md) › [Chapitre Ier : Conditions d'applicabilité des conventions et accords](../../README.md) › [Section 7 : Extension et élargissement](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

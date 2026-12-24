@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Huitième partie : Contrôle de l'application de la législation du travail](../../../README.md) › [Livre Ier : Inspection du travail](../../README.md) › [Titre II : Système d'inspection du travail](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../README.md) › [Titre IX : De la société](../README.md)
 
-32 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+32 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

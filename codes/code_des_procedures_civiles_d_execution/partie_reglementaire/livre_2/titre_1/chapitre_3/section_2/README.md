@@ -2,7 +2,7 @@
 
 [Code des procédures civiles d'exécution](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE II : LES PROCÉDURES D'EXÉCUTION MOBILIÈRE](../../../README.md) › [TITRE Ier : LA SAISIE DES CRÉANCES DE SOMMES D'ARGENT](../../README.md) › [Chapitre III : La procédure de paiement direct des pensions alimentaires](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

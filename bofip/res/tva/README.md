@@ -1,6 +1,6 @@
 # BOFiP, RES / TVA
 
-68 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+68 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-TVA](boi_res_tva.md): RES - Taxe sur la valeur ajoutée
 - [BOI-RES-TVA-000001](boi_res_tva_000001.md): RES - Taxe sur la valeur ajoutée - Opérations concourant à la production ou à la livraison d'immeubles - Absence de complément de TVA lors d'une cession en viager occupé d'un bien immobilier

@@ -1,6 +1,6 @@
 # BOFiP, SJ / SJ
 
-30 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+30 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000292](boi_annx_000292.md): ANNEXE - SJ - Liste des renseignements et pièces à produire dans le cadre de toute demande d'agrément au titre des aides fiscales aux investissements productifs outre-mer
 - [BOI-ANNX-000294](boi_annx_000294.md): ANNEXE - BIC - Liste et coordonnées des délégations régionales à la recherche et à la technologie (DRRT)

@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../../README.md) › [Livre V : Des procédures d'exécution](../../../../README.md) › [Titre II : De la détention](../../../README.md) › [Chapitre II : De l'exécution des peines privatives de liberté](../../README.md) › [Section 11 : Dispositions applicables à la surveillance judiciaire des personnes dangereuses condamnées pour crime ou délit](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

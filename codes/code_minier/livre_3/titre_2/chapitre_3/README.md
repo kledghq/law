@@ -2,7 +2,7 @@
 
 [Code minier](../../../README.md) › [Livre III : Dispositions sociales](../../README.md) › [Titre II : Délégués mineurs](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

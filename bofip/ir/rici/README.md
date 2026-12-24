@@ -1,6 +1,6 @@
 # BOFiP, IR / RICI
 
-229 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+229 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000039](boi_annx_000039.md): ANNEXE - IR - Fiche de calcul de l’assiette de la réduction d’impôt sur le revenu en cas de conversion de rente en capital
 - [BOI-ANNX-000047](boi_annx_000047.md): ANNEXE - IR - Modèle de reçu délivré au donateur pour le financement des partis politiques, campagnes électorales et cotisations versées à un parti ou à un groupement politique

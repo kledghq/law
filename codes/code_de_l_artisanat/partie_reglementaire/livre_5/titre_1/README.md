@@ -2,7 +2,7 @@
 
 [Code de l'artisanat](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre V : DISPOSITIONS PARTICULIÈRES RELATIVES À L'OUTRE-MER](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

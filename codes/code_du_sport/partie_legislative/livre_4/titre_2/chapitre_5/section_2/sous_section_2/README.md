@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE IV : DISPOSITIONS DIVERSES](../../../../README.md) › [TITRE II : DISPOSITIONS APPLICABLES À L'OUTRE-MER](../../../README.md) › [Chapitre V : Dispositions applicables en Nouvelle-Calédonie.](../../README.md) › [Section 2 : Infractions en matière de lutte contre le dopage et de protection de la santé des sportifs](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

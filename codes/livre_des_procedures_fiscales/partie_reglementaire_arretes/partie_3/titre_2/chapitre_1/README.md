@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../README.md) › [Partie réglementaire - Arrêtés](../../../README.md) › [Troisième partie : Partie réglementaire, arrêtés](../../README.md) › [Titre II : Le contrôle de l'impôt](../README.md)
 
-20 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

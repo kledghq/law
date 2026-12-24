@@ -1,6 +1,6 @@
 # BOFiP, ENR / ENR
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000263](boi_annx_000263.md): ANNEXE - ENR -Tableau synoptique présentant le régime des partages des sociétés non passibles de l'IS
 - [BOI-ANNX-000264](boi_annx_000264.md): Tableau récapitulatif des taux du prélèvement forfaitaire perçu au titre de l'IR sur les produits des bons et titres assimilés

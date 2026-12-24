@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE IV : LES DISPOSITIONS RELATIVES AU GAZ](../../../../README.md) › [TITRE II : LE STOCKAGE](../../../README.md) › [Chapitre unique](../../README.md) › [Section 1 : L'accès aux stockages souterrains de gaz naturel](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

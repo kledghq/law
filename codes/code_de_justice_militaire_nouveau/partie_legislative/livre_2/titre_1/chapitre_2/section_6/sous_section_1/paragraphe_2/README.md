@@ -2,7 +2,7 @@
 
 [Code de justice militaire (nouveau)](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [LIVRE II : PROCÉDURE PÉNALE MILITAIRE DISPOSITIONS PRÉLIMINAIRES](../../../../../README.md) › [TITRE Ier : DE L'EXERCICE DE L'ACTION PUBLIQUE ET DE L'INSTRUCTION](../../../../README.md) › [Chapitre II : En temps de guerre](../../../README.md) › [Section 6 : Des juridictions d'instruction](../../README.md) › [Sous-section 1 : De l'instruction préparatoire.](../README.md)
 
-54 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+54 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

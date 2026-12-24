@@ -2,7 +2,7 @@
 
 [Code électoral](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre VI : Dispositions particulières à Mayotte, Saint-Barthélemy, Saint-Martin et Saint-Pierre-et-Miquelon](../../README.md) › [Titre III : Dispositions particulières à Saint-Martin](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

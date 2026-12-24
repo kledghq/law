@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre VII : Les établissements d'enseignement supérieur](../../../../../README.md) › [Titre Ier : Les établissements publics à caractère scientifique, culturel et professionnel](../../../../README.md) › [Chapitre IX : Dispositions communes](../../../README.md) › [Section 1 : Dispositions applicables aux conseils](../../README.md) › [Sous-section 2 : Participation des personnalités extérieures aux conseils constitués au sein des établissements publics à caractère scientifique, culturel et professionnel](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

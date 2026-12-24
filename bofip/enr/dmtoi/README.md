@@ -1,6 +1,6 @@
 # BOFiP, ENR / DMTOI
 
-44 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+44 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-DMTOI](boi_enr_dmtoi.md): ENR - Mutations de propriété à titre onéreux d'immeubles
 - [BOI-ENR-DMTOI-10](boi_enr_dmtoi_10.md): ENR – Mutations de propriété à titre onéreux d'immeubles – Mutations autres que les échanges

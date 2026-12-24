@@ -8,6 +8,18 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+### Changed
+
+- The tools that read the official sources (download, `sync`, `check`,
+  `implement`), the JO facsimiles and openfisca-france moved to
+  [kledghq/law-tools](https://github.com/kledghq/law-tools); this
+  repository holds the law and the package. `scripts/tools.sh` runs a tool
+  on this checkout, and `scripts/links.mjs` writes `modules/` for the build.
+  The headers of the generated files name the tools by their new path.
+- The law watch is one workflow per source, `watch-<source>.yml`, sharing
+  `_watch.yml`; `watch-legi.yml` replaces `law-watch.yml` (branch
+  `watch/legi`, issue "Watch: LEGI").
+
 ## 0.49.0 - 2026-12-24
 
 ### Added

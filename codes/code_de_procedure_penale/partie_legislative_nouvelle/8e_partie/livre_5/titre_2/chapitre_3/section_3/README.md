@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [8E PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../../../README.md) › [Livre V : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA](../../../README.md) › [Titre II : ADAPTATIONS DES PARTIES 1 À 7 DU PRÉSENT CODE](../../README.md) › [Chapitre 3 : Adaptations de la 3e partie relative aux investigations et mesures de sûreté pré-sentencielles](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

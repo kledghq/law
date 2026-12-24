@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../../README.md) › [Titre V : COMITÉS SOCIAUX](../../../README.md) › [Chapitre III : ATTRIBUTIONS](../../README.md) › [Section 1 : Attributions des comités sociaux](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

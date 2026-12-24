@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre IV : Faune et flore](../../../../../README.md) › [Titre III : Pêche en eau douce et gestion des ressources piscicoles](../../../../README.md) › [Chapitre VI : Conditions d'exercice du droit de pêche](../../../README.md) › [Section 1 : Dispositions générales](../../README.md) › [Sous-section 1 : Temps et heures d'interdiction](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

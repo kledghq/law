@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../../README.md) › [LIVRE VI : DISPOSITIONS FINANCIÈRES ET COMPTABLES](../../../../README.md) › [TITRE II : Garanties accordées aux élus locaux](../../../README.md) › [CHAPITRE UNIQUE](../../README.md) › [Section 2 - Financement et gestion du droit individuel à la formation des élus locaux](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

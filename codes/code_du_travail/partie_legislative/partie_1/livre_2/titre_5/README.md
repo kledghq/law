@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../README.md) › [Partie législative](../../../README.md) › [Première partie : Les relations individuelles de travail](../../README.md) › [Livre II : Le contrat de travail](../README.md)
 
-164 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+164 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

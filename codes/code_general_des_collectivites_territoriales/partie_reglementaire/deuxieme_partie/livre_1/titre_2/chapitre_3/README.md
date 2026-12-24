@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../README.md) › [LIVRE Ier : ORGANISATION DE LA COMMUNE](../../README.md) › [TITRE II : ORGANES DE LA COMMUNE](../README.md)
 
-49 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+49 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

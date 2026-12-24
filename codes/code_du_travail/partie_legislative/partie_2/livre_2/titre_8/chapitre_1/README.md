@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie législative](../../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../../README.md) › [Livre II : La négociation collective - Les conventions et accords collectifs de travail](../../README.md) › [Titre VIII : Droit d'expression directe et collective des salariés](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

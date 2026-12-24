@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../README.md) › [Titre II : POUVOIRS DE CONTRÔLE](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

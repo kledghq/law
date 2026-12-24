@@ -1,6 +1,6 @@
 # Section 1 : Comptes de capitaux : capitaux propres, autres fonds propres, emprunts et dettes assimilées (Classe 1)
 
-9 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

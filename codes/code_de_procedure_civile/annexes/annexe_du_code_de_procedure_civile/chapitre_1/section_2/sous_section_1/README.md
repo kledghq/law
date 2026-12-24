@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../../README.md) › [Annexes](../../../../README.md) › [Annexe du code de procédure civile relative à son application dans les départements du Bas-Rhin, du Haut-Rhin et de la Moselle.](../../../README.md) › [Chapitre Ier : Dispositions particulières à la matière gracieuse.](../../README.md) › [Section II : Dispositions propres à certaines matières.](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

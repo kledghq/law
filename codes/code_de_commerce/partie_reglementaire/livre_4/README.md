@@ -2,7 +2,7 @@
 
 [Code de commerce](../../README.md) › [Partie réglementaire](../README.md)
 
-242 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+242 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

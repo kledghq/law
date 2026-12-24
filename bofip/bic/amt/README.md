@@ -1,6 +1,6 @@
 # BOFiP, BIC / AMT
 
-60 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+60 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-AMT](boi_bic_amt.md): BIC - Amortissements
 - [BOI-BIC-AMT-10](boi_bic_amt_10.md): BIC - Amortissements - Règles de déduction

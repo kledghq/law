@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Troisième partie : Lutte contre les maladies et dépendances](../../../README.md) › [Livre IV : Lutte contre la toxicomanie](../../README.md) › [Titre II : Dispositions pénales et mesures d'accompagnement](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

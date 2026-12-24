@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre III : Dispositions particulières à certaines matières](../../../README.md) › [Titre Ier : Les personnes](../../README.md) › [Chapitre IX : L'autorité parentale](../README.md)
 
-27 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+27 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

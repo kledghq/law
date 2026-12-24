@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../README.md) › [Titre I : Généralités](../../README.md) › [Chapitre 4 ter : Contrôle et lutte contre la fraude](../README.md)
 
-28 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+28 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

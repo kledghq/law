@@ -2,7 +2,7 @@
 
 [Code du cinéma et de l'image animée](../../../../README.md) › [Partie législative](../../../README.md) › [Livre III : Financement et fiscalité](../../README.md) › [Titre II : Aides des collectivités territoriales](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code des procédures civiles d'exécution](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : DISPOSITIONS GÉNÉRALES](../../../README.md) › [TITRE IV : LES OPÉRATIONS D'EXÉCUTION](../../README.md) › [Chapitre II : Les opérations d'exécution dans des locaux](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

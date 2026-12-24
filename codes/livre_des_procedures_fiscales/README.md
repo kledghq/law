@@ -1,6 +1,6 @@
 # Livre des procédures fiscales
 
-926 articles, 24 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+926 articles, 24 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

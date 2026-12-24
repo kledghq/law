@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre Ier : SERVICE PUBLIC PÉNITENTIAIRE](../../../README.md) › [Titre Ier : ACTEURS](../../README.md) › [Chapitre III : PERSONNELS](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

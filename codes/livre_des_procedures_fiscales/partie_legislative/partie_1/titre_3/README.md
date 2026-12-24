@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../README.md) › [Partie législative](../../README.md) › [Première partie : Partie législative](../README.md)
 
-81 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+81 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

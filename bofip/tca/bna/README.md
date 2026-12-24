@@ -1,6 +1,6 @@
 # BOFiP, TCA / BNA
 
-7 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+7 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000038](boi_bareme_000038.md): BAREME - TCA - Barème des contributions sur les boissons non alcooliques
 - [BOI-FORM-000087](boi_form_000087.md): FORMULAIRE - TCA - Modèle d'attestation pour l'achat en suspension de contribution sur les boissons non alcooliques

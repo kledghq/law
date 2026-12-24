@@ -1,6 +1,6 @@
 # Chapitre III : Comptes de provisions techniques (Classe 3)
 
-10 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

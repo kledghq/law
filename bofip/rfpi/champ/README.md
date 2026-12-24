@@ -1,6 +1,6 @@
 # BOFiP, RFPI / CHAMP
 
-13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+13 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RFPI-CHAMP](boi_rfpi_champ.md): RFPI - Revenus fonciers - Champ d'application
 - [BOI-RFPI-CHAMP-10](boi_rfpi_champ_10.md): RFPI - Revenus fonciers - Champ d'application - Revenus fonciers tirés de la location

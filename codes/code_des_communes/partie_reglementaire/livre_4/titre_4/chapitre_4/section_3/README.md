@@ -2,7 +2,7 @@
 
 [Code des communes](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE 4 : Personnel communal](../../../README.md) › [TITRE 4 : Dispositions particulières](../../README.md) › [CHAPITRE 4 : Dispositions applicables à la ville de Paris](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

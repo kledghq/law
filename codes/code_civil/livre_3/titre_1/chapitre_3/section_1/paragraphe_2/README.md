@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../README.md) › [Titre Ier : Des successions](../../../README.md) › [Chapitre III : Des héritiers.](../../README.md) › [Section 1 : Des droits des parents en l'absence de conjoint successible.](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

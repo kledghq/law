@@ -1,6 +1,6 @@
 # BOFiP, IF / TFNB
 
-58 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+58 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000248](boi_annx_000248.md): ANNEXE - IF - Instruction générale sur l'évaluation des propriétés non bâties du 31 décembre 1908
 - [BOI-IF-TFNB](boi_if_tfnb.md): IF - Taxe foncière sur les propriétés non bâties

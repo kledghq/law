@@ -1,6 +1,6 @@
 # Chapitre 2 : Dispositions applicables aux opérations de titrisation comptabilisées après le 1er janvier 1994
 
-10 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

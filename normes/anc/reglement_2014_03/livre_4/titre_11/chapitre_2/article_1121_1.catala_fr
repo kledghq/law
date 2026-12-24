@@ -8,13 +8,13 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de 
 consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
 tient. Le champ d'application `PlanDeComptes` donne les numéros des comptes de
 la liste, dans l'ordre du texte ; `CompteDuPlan` dit si un numéro y figure.
-Les numéros sont lus dans le texte par `scripts/pcg_comptes.py`, qui écrit
+Les numéros sont lus dans le texte par `law-tools/sync/pcg_comptes.py`, qui écrit
 aussi leurs intitulés pour l'API (Catala n'a pas de chaînes de caractères).
 Le texte dit que le plan de comptes minimal est fait des comptes imprimés en
 caractères normaux et que les comptes imprimés en italiques sont
 d'utilisation facultative : les italiques, que le texte ne garde pas, sont
-lus dans le PDF de l'ANC par `scripts/anc_styles.sh` et
-`scripts/pcg_comptes.py` (liste `comptes_en_italiques`) ; `plan_minimal`
+lus dans le PDF de l'ANC par `law-tools/sync/anc_styles.sh` et
+`law-tools/sync/pcg_comptes.py` (liste `comptes_en_italiques`) ; `plan_minimal`
 donne les autres comptes, `CompteDuPlan` dit si un compte est facultatif.
 Lecture : une plage (« 471 à 473 ») prend les caractères de son premier
 numéro, le seul que le PDF imprime.
@@ -1656,7 +1656,7 @@ Produits des autres immobilisations financières
 |  | 7876 | Reprises sur dépréciations exceptionnelles |
 
 ```catala
-# Comptes de la liste (écrits par scripts/pcg_comptes.py à partir du
+# Comptes de la liste (écrits par law-tools/sync/pcg_comptes.py à partir du
 # texte ci-dessus : ne pas modifier à la main), dans l'ordre du texte.
 champ d'application PlanDeComptes:
   définition comptes sous condition texte sous forme Consolidation2026
@@ -1734,7 +1734,7 @@ champ d'application PlanDeComptes:
   ]
 
   # Les comptes imprimés en italiques dans le PDF de l'ANC (lus par
-  # scripts/anc_styles.sh) : d'utilisation facultative.
+  # law-tools/sync/anc_styles.sh) : d'utilisation facultative.
   définition comptes_en_italiques sous condition texte sous forme Consolidation2026
   conséquence égal à [
     1011; 1012; 1013; 10131; 10132; 1018; 102; 1041; 1042; 1043; 1044; 1045;

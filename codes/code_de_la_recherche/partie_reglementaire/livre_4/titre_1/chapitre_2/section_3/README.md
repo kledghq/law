@@ -2,7 +2,7 @@
 
 [Code de la recherche](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : LES PERSONNELS DE LA RECHERCHE](../../../README.md) › [Titre Ier : DISPOSITIONS GÉNÉRALES](../../README.md) › [Chapitre II : LA FORMATION](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

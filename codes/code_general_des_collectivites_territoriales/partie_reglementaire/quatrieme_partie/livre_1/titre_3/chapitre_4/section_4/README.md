@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [QUATRIEME PARTIE : LA RÉGION](../../../../README.md) › [LIVRE Ier : ORGANISATION DE LA RÉGION](../../../README.md) › [TITRE III : ORGANES DE LA RÉGION](../../README.md) › [CHAPITRE IV : Le conseil économique et social régional](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

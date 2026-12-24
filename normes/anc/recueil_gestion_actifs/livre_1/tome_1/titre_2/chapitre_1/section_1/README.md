@@ -1,6 +1,6 @@
 # Section 1 : Comptabilisation et évaluation des actifs et passifs éligibles
 
-20 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

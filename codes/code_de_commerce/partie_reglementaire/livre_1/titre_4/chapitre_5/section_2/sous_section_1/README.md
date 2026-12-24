@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE Ier : Du commerce en général.](../../../../README.md) › [TITRE IV : Du fonds de commerce.](../../../README.md) › [Chapitre V : Du bail commercial.](../../README.md) › [Section 2 : Du loyer.](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

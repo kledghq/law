@@ -1,6 +1,6 @@
 # Sous-section 3 : Compléments d’informations relatifs au bilan, compte de résultat et hors bilan
 
-11 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

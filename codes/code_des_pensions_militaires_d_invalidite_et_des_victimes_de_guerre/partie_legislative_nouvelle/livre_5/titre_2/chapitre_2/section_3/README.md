@@ -2,7 +2,7 @@
 
 [Code des pensions militaires d'invalidité et des victimes de guerre](../../../../../README.md) › [Partie législative (nouvelle)](../../../../README.md) › [Livre V : MENTIONS À L'ÉTAT CIVIL ET SÉPULTURES](../../../README.md) › [Titre II : RESTITUTION DES CORPS ET SÉPULTURES PERPÉTUELLES](../../README.md) › [Chapitre II : Sépultures perpétuelles](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

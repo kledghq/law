@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../../README.md) › [Livre IV : Des sûretés](../../../../../README.md) › [Titre II : Des sûretés réelles](../../../../README.md) › [Sous-titre III : Des sûretés sur les immeubles](../../../README.md) › [Chapitre III : Des hypothèques](../../README.md) › [Section 7 : Des effets des hypothèques](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre II : Dispositions particulières à chaque juridiction.](../../../README.md) › [Titre VII : Dispositions particulières à la Cour de cassation.](../../README.md) › [Chapitre VII : Le réexamen en matière civile](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

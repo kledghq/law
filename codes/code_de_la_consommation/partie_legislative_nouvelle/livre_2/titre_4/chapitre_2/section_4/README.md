@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../../README.md) › [Partie législative nouvelle](../../../../README.md) › [Livre II : FORMATION ET ÉXECUTION DES CONTRATS](../../../README.md) › [Titre IV : SANCTIONS](../../README.md) › [Chapitre II : Règles de formation et d'exécution de certains contrats](../README.md)
 
-45 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+45 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

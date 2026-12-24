@@ -1,6 +1,6 @@
 # Chapitre IV : Comptes de tiers et de régularisation (Classe 4)
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

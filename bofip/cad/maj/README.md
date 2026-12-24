@@ -1,6 +1,6 @@
 # BOFiP, CAD / MAJ
 
-15 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+15 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000464](boi_annx_000464.md): ANNEXE - CAD - Modèle d'arrêté préfectoral de conservation cadastrale
 - [BOI-CAD-MAJ](boi_cad_maj.md): CAD – Mise à jour du plan

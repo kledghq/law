@@ -2,7 +2,7 @@
 
 [Code de la propriété intellectuelle](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre II : Les droits voisins du droit d'auteur](../../../README.md) › [Titre unique](../../README.md) › [Chapitre IV : Dispositions communes aux artistes-interprètes et aux producteurs de phonogrammes](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

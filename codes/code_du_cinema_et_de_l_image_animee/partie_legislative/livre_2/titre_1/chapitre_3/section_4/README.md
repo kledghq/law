@@ -2,7 +2,7 @@
 
 [Code du cinéma et de l'image animée](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Professions et activités](../../../README.md) › [Titre Ier : Exercice des professions et activités du cinéma](../../README.md) › [Chapitre III : Rapports entre exploitants d'établissements de spectacles cinématographiques et distributeurs d'œuvres cinématographiques](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

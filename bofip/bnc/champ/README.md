@@ -1,6 +1,6 @@
 # BOFiP, BNC / CHAMP
 
-21 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+21 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BNC-CHAMP](boi_bnc_champ.md): BNC - Champ d'application
 - [BOI-BNC-CHAMP-10](boi_bnc_champ_10.md): BNC - Champ d'application - Activités et revenus imposables

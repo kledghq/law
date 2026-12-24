@@ -1,6 +1,6 @@
 # Section 2 : Comptabilisation initiale à la conclusion du contrat de garantie financière avec droit de réutilisation
 
-1 article. Written by `python3 -I scripts/normes.py sync`: do not edit.
+1 article. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

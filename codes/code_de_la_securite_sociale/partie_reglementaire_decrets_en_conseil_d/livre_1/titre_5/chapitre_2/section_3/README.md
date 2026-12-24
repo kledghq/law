@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../README.md) › [Titre V : Contrôle de l'administration - Contrôle de la Cour des comptes](../../README.md) › [Chapitre 2 : Dispositions applicables au régime d'assurance vieillesse des professions libérales, des avocats et aux régimes mentionnés aux articles 1002 à 1002-4 du code rural](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

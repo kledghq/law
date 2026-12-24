@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../../../README.md) › [Livre II : Salaire et avantages divers](../../../../README.md) › [Titre VI : Avantages divers](../../../README.md) › [Chapitre II : Titres-restaurant](../../README.md) › [Section 4 : Fonctionnement et contrôle des comptes de titres-restaurant](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

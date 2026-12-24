@@ -2,7 +2,7 @@
 
 [Code des pensions de retraite des marins français du commerce, de pêche ou de plaisance](../README.md)
 
-31 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+31 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

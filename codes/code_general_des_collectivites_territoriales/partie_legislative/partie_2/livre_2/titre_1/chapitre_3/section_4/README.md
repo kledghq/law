@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [DEUXIÈME PARTIE : LA COMMUNE](../../../../README.md) › [LIVRE II : ADMINISTRATION ET SERVICES COMMUNAUX](../../../README.md) › [TITRE Ier : POLICE](../../README.md) › [CHAPITRE III : Pouvoirs de police portant sur des objets particuliers](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

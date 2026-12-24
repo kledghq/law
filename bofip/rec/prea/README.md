@@ -1,6 +1,6 @@
 # BOFiP, REC / PREA
 
-17 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+17 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-PREA](boi_rec_prea.md): REC- Modalités et mesures préalables à la mise en œuvre de l'action en recouvrement
 - [BOI-REC-PREA-10](boi_rec_prea_10.md): REC - Modalités et mesures préalables à l'action en recouvrement - Phase préliminaire

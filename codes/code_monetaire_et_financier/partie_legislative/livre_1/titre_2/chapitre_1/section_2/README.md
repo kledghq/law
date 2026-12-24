@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : La monnaie](../../../README.md) › [Titre II : La monnaie fiduciaire](../../README.md) › [Chapitre Ier : Les monnaies métalliques](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [LIVRE VIII : De quelques professions réglementées.](../../../../../../README.md) › [TITRE II : Des commissaires aux comptes.](../../../../../README.md) › [Chapitre Ier : De l'organisation et du contrôle de la profession](../../../../README.md) › [Section 2 : Des contrôles et inspections des commissaires aux comptes.](../../../README.md) › [Sous-section 5 : Des sociétés de commissaires aux comptes](../../README.md) › [Paragraphe 1 : Dispositions communes aux diverses sociétés](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

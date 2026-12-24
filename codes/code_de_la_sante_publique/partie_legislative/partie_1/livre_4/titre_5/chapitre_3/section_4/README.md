@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Première partie : Protection générale de la santé](../../../../README.md) › [Livre IV : Administration générale de la santé](../../../README.md) › [Titre V : Conseils et commissions](../../README.md) › [Chapitre III : Avantages consentis par les entreprises](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

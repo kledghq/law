@@ -1,6 +1,6 @@
 # Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire
 
-401 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+401 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Consolidated version in force on 2025-01-01, from the ANC: [RECUEIL_BANQUE-2025.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/Recueils/Recueils%20bancaires/2025/RECUEIL_BANQUE-2025.pdf).
 401 articles in force, 2 repealed articles left out, 34 with commentary.

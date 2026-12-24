@@ -1,6 +1,6 @@
 # BOFiP, AIS / MOB
 
-15 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+15 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-AIS-MOB](boi_ais_mob.md): AIS - Mobilités
 - [BOI-AIS-MOB-10](boi_ais_mob_10.md): AIS - Mobilités - Taxes sur les déplacements routiers

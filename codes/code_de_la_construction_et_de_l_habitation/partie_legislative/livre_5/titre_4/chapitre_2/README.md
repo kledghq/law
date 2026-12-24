@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Bâtiments menaçant ruine ou insalubres.](../../README.md) › [Titre IV : Dispositions relatives à l'exécution des mesures de police concernant des locaux d'habitation insalubres ou dangereux.](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

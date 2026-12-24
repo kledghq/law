@@ -1,6 +1,6 @@
 # Sous-section 3 : Information sur le hors bilan, sur les instruments financiers à terme et sur les autres engagements
 
-23 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+23 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

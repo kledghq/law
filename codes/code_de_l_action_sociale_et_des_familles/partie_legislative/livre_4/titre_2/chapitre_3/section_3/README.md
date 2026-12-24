@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Professions et activités d'accueil](../../../README.md) › [Titre II : Assistants maternels et assistants familiaux](../../README.md) › [Chapitre III : Assistants maternels et assistants familiaux employés par des personnes de droit privé](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

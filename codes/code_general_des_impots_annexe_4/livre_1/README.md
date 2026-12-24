@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe IV](../README.md)
 
-443 articles, 10 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+443 articles, 10 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

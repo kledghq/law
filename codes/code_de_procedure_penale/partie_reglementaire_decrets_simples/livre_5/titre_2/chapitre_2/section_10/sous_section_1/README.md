@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../../README.md) › [Livre V : Des procédures d'exécution](../../../../README.md) › [Titre II : De la détention](../../../README.md) › [Chapitre II : De l'exécution des peines privatives de liberté](../../README.md) › [Section 10 : Modalités d'exécution des fins de peines d'emprisonnement en l'absence de tout aménagement de peine](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

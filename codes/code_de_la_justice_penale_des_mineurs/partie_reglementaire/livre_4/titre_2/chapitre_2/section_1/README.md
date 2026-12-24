@@ -2,7 +2,7 @@
 
 [Code de la justice pénale des mineurs](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : DE LA PROCÉDURE PRÉALABLE AU JUGEMENT](../../../README.md) › [Titre II : DE L'ACTION PUBLIQUE](../../README.md) › [Chapitre II : DES ALTERNATIVES AUX POURSUITES ET DE LA COMPOSITION PÉNALE](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

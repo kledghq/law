@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre Ier : Réglementation de l'urbanisme](../../../README.md) › [Titre IV : Schéma de cohérence territoriale](../../README.md) › [Chapitre Ier : Contenu du schéma de cohérence territoriale](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

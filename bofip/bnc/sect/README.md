@@ -1,6 +1,6 @@
 # BOFiP, BNC / SECT
 
-45 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+45 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BNC-SECT](boi_bnc_sect.md): BNC - Régimes sectoriels
 - [BOI-BNC-SECT-10](boi_bnc_sect_10.md): BNC – Régime sectoriels - Agents généraux d'assurances

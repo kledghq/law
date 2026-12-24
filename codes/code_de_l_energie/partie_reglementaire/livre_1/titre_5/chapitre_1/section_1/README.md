@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE](../../../README.md) › [TITRE V : DISPOSITIONS RELATIVES À L'OUTRE MER](../../README.md) › [Chapitre Ier : Dispositions particulières aux collectivités régies par l'article 73 de la Constitution et à Saint-Pierre-et-Miquelon / Chapitre unique](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

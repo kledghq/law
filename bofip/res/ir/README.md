@@ -1,6 +1,6 @@
 # BOFiP, RES / IR
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-IR](boi_res_ir.md): RES - Impôt sur le revenu
 - [BOI-RES-IR-000005](boi_res_ir_000005.md): RES - Impôt sur le revenu - Réductions et crédits d'impôts - Dispositif « Pinel » - Prorogation du délai légal d'achèvement des logements acquis en l'état futur d'achèvement

@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../README.md) › [Livre III : La formation professionnelle continue](../../README.md) › [Titre II : Dispositifs de formation professionnelle continue](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

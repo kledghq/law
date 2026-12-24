@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../README.md) › [Livre IV : AIDE À LA RÉINSERTION DES PERSONNES DÉTENUES](../README.md)
 
-53 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+53 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

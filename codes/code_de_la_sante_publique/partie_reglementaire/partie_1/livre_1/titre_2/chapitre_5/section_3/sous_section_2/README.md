@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Première partie : Protection générale de la santé](../../../../../README.md) › [Livre Ier : Protection des personnes en matière de santé](../../../../README.md) › [Titre II : Recherches biomédicales](../../../README.md) › [Chapitre V : Dispositions particulières relatives aux investigations cliniques / Chapitre V : Dispositions particulières à certaines recherches](../../README.md) › [Section 3 : Conditions d'autorisation de certains lieux d'investigation clinique / Section 3 : Dispositions particulières aux recherches biomédicales menées dans le cadre de l'assistance médicale à la procréation](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

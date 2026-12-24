@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../README.md) › [Titre V bis : La question prioritaire de constitutionnalité](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

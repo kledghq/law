@@ -1,6 +1,6 @@
 # Chapitre 5 : Documents de synthèse des organismes paritaires de formation professionnelle
 
-10 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

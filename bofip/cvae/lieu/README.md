@@ -1,6 +1,6 @@
 # BOFiP, CVAE / LIEU
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CVAE-LIEU](boi_cvae_lieu.md): CVAE - Répartition de la valeur ajoutée en fonction du lieu d'imposition
 - [BOI-CVAE-LIEU-10](boi_cvae_lieu_10.md): CVAE - Répartition en fonction du lieu d'imposition - Cas général

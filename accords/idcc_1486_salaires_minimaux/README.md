@@ -4,7 +4,7 @@ Grilles des salaires minimaux hi√©rarchiques mensuels bruts des ETAM et des ing√
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

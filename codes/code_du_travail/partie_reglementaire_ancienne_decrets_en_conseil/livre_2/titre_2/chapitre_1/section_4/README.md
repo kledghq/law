@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie réglementaire ancienne - Décrets en Conseil d'Etat](../../../../README.md) › [Livre II : Réglementation du travail](../../../README.md) › [Titre II : Repos et congés](../../README.md) › [Chapitre Ier : Repos hebdomadaire](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de la commande publique](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../../../../README.md) › [Livre II : AUTRES CONTRATS DE CONCESSION](../../../README.md) › [Titre Ier : CHAMP D'APPLICATION](../../README.md) › [Chapitre II : Contrats de concession conclus par une autorité concédante](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

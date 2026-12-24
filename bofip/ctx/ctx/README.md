@@ -1,6 +1,6 @@
 # BOFiP, CTX / CTX
 
-6 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+6 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000285](boi_annx_000285_20150812.md): ANNEXE - CTX -Tableaux synthétiques des cas d'incidence d'une cassation de l'arrêt d'appel
 - [BOI-ANNX-000285](boi_annx_000285_20210203.md): Décision pour la délégation de signature en matière de contentieux et gracieux fiscal

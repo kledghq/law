@@ -1,6 +1,6 @@
 # BOFiP, CF / PGR
 
-31 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+31 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-PGR](boi_cf_pgr.md): CF - Prescription du droit de reprise de l'administration et garanties du contribuable
 - [BOI-CF-PGR-10](boi_cf_pgr_10.md): CF - Prescription du droit de reprise de l'administration

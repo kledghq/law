@@ -2,7 +2,7 @@
 
 [Code de la route](../../../../README.md) › [Partie arrêtés](../../../README.md) › [Livre 1er : Dispositions générales](../../README.md) › [Titre 4 : Dispositions relatives à l'outre-mer](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

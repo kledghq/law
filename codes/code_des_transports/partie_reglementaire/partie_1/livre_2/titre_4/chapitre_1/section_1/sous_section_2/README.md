@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../../../README.md) › [LIVRE II : LES PRINCIPES DIRECTEURS DE L'ORGANISATION DES TRANSPORTS](../../../../README.md) › [TITRE IV : L'ORGANISATION PROPRE À CERTAINES PARTIES DU TERRITOIRE](../../../README.md) › [Chapitre Ier : L'organisation propre à la région Ile-de-France](../../README.md) › [Section 1 : Le Syndicat des transports d'Ile-de-France](../README.md)
 
-31 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+31 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

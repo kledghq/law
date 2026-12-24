@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../README.md) › [LIVRE II : LES PRINCIPES DIRECTEURS DE L'ORGANISATION DES TRANSPORTS](../../README.md) › [TITRE IER : LA COORDINATION DES AUTORITÉS PUBLIQUES](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

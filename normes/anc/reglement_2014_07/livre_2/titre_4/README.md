@@ -1,6 +1,6 @@
 # Titre 4 : Comptabilisation des opérations de cessions d’éléments d’actif, ou de titrisations
 
-25 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+25 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # BOFiP, BA / DECLA
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-DECLA](boi_ba_decla.md): BA - Obligations déclaratives
 - [BOI-BA-DECLA-10](boi_ba_decla_10.md): BA - Obligations déclaratives - Régime du forfait

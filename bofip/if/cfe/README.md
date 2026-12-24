@@ -1,6 +1,6 @@
 # BOFiP, IF / CFE
 
-108 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+108 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IF-CFE](boi_if_cfe.md): IF - Cotisation foncière des entreprises
 - [BOI-IF-CFE-10](boi_if_cfe_10.md): IF – Cotisation foncière des entreprises (CFE) – Champ d'application

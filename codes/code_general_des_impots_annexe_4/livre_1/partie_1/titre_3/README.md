@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe IV](../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../README.md) › [Première partie : Impôts d'État](../README.md)
 
-127 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+127 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

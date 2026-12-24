@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre V : Les prestataires de services](../../../../README.md) › [Titre II : Les changeurs manuels.](../../../README.md) › [Chapitre II : Les établissements de paiement](../../README.md) › [Section 2 : Conditions d'accès à la profession](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

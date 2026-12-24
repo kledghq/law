@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../README.md) › [Partie législative](../../../../README.md) › [Quatrième partie : Les personnels](../../../README.md) › [Livre IX : Les personnels de l'éducation](../../README.md) › [Titre III : Les personnels du second degré](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

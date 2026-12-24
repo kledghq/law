@@ -2,7 +2,7 @@
 
 [Code du domaine de l'Etat](../../../README.md) › [Partie réglementaire - Décrets simples](../../README.md) › [Livre IV : Dispositions diverses](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

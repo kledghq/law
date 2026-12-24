@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre Ier : Construction, entretien et rénovation des bâtiments](../../../README.md) › [Titre VII : PERFORMANCE ÉNERGÉTIQUE ET ENVIRONNEMENTALE](../../README.md) › [Chapitre Ier : RÈGLES GÉNÉRALES DE PERFORMANCE ÉNERGÉTIQUE ET ENVIRONNEMENTALE](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

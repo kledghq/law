@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../README.md) › [Livre IV : Des sûretés](../../../../README.md) › [Titre Ier : Des sûretés personnelles](../../../README.md) › [Chapitre Ier : Du cautionnement](../../README.md) › [Section 3 : De l'extinction du cautionnement](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

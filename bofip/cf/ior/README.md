@@ -1,6 +1,6 @@
 # BOFiP, CF / IOR
 
-46 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+46 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-IOR](boi_cf_ior.md): CF - Procédures de rectification et d'imposition d'office
 - [BOI-CF-IOR-10](boi_cf_ior_10.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire

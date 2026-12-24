@@ -2,7 +2,7 @@
 
 [Code de la recherche](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IV : LES PERSONNELS DE LA RECHERCHE](../../../../README.md) › [Titre II : DISPOSITIONS APPLICABLES AUX PERSONNELS DES ÉTABLISSEMENTS PUBLICS À CARACTÈRE SCIENTIFIQUE ET TECHNOLOGIQUE](../../../README.md) › [Chapitre III : INGÉNIEURS ET PERSONNELS TECHNIQUES DE LA RECHERCHE](../../README.md) › [Section 5 : Dispositions relatives aux corps des techniciens de la recherche](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

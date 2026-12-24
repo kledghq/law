@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE - Arrêtés](../../../../../README.md) › [QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL](../../../../README.md) › [LIVRE II : NAVIGATION INTÉRIEURE](../../../README.md) › [TITRE III : QUALIFICATIONS REQUISES POUR LA NAVIGATION INTÉRIEURE](../../README.md) › [Chapitre unique](../README.md)
 
-50 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+50 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

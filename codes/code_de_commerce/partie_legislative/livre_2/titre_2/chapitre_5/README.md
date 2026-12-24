@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../README.md)
 
-247 articles, 10 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+247 articles, 10 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

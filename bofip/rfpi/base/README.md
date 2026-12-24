@@ -1,6 +1,6 @@
 # BOFiP, RFPI / BASE
 
-23 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+23 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RFPI-BASE](boi_rfpi_base.md): RFPI - Revenus fonciers - Détermination du résultat foncier - Base imposable à l'impôt sur le revenu
 - [BOI-RFPI-BASE-10](boi_rfpi_base_10.md): RFPI - Revenus fonciers - Détermination du résultat foncier – Revenus bruts imposables

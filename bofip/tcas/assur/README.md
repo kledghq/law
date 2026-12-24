@@ -1,6 +1,6 @@
 # BOFiP, TCAS / ASSUR
 
-44 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+44 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TCAS](boi_tcas.md): TCAS - Taxes sur les conventions d'assurance et taxes assimilées
 - [BOI-TCAS-ASSUR](boi_tcas_assur.md): TCAS - Taxe sur les conventions d'assurance

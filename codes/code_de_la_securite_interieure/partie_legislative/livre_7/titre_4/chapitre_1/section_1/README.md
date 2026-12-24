@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VII : SÉCURITÉ CIVILE](../../../README.md) › [TITRE IV : ORGANISATION DES SECOURS ET GESTION DES CRISES](../../README.md) › [Chapitre Ier : Planification opérationnelle](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

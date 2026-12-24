@@ -1,6 +1,6 @@
 # Sous-section 3 : Comptabilisation des titres de créances et des emprunts
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

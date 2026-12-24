@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [1RE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [Livre VI : MISE EN ŒUVRE DES PROCÉDURES](../../../README.md) › [Titre II : TÉLÉCOMMUNICATIONS ET ENREGISTREMENTS AUDIOVISUELS OU SONORES](../../README.md) › [Chapitre 1er : Utilisation des moyens de télécommunication](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../README.md) › [Partie réglementaire](../README.md)
 
-219 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+219 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code pénitentiaire](../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../README.md) › [Livre V : LIBÉRATION DES PERSONNES DÉTENUES](../../README.md) › [Titre IV : MESURES DE SURVEILLANCE DES PERSONNES LIBÉRÉES](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

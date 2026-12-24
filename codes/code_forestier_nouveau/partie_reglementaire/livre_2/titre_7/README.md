@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../README.md) › [Partie réglementaire](../../README.md) › [LIVRE II : BOIS ET FORÊTS RELEVANT DU RÉGIME FORESTIER](../README.md)
 
-37 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+37 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

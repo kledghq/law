@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Cinquième partie : L'emploi](../../../../README.md) › [Livre Ier : Les dispositifs en faveur de l'emploi](../../../README.md) › [Titre III : Aides à l'insertion, à l'accès et au retour à l'emploi](../../README.md) › [Chapitre II : Insertion par l'activité économique](../README.md)
 
-21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+21 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

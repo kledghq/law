@@ -1,6 +1,6 @@
 # BOFiP, TFP / IFER
 
-11 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+11 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TFP-IFER](boi_tfp_ifer.md): TFP - Imposition forfaitaire sur les entreprises de réseaux (IFER)
 - [BOI-TFP-IFER-10](boi_tfp_ifer_10.md): TFP - IFER sur les éoliennes et hydroliennes

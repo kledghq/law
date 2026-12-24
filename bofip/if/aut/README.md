@@ -1,6 +1,6 @@
 # BOFiP, IF / AUT
 
-31 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+31 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000463](boi_annx_000463.md): ANNEXE - IF - Liste des communes éligibles à la fois à la dotation de solidarité urbaine et de cohésion sociale et au bénéfice du fonds de solidarité des communes de la région d’Île-de-France
 - [BOI-IF-AUT](boi_if_aut.md): IF - Taxes et prélèvements additionnels aux impôts fonciers

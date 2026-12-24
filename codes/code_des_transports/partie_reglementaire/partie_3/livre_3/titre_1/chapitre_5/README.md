@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [TROISIÈME PARTIE : TRANSPORT ROUTIER](../../../README.md) › [LIVRE III : RÉGLEMENTATION DU TRAVAIL SPÉCIFIQUE AU TRANSPORT ROUTIER](../../README.md) › [TITRE UNIQUE](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

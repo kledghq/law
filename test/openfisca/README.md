@@ -2,7 +2,7 @@
 
 Parameters of [openfisca-france](https://github.com/openfisca/openfisca-france)
 (AGPL-3.0), commit f86d4d0a9f676409f0fd30b4f8a05e56a23e7333, as Catala modules: one module per folder,
-one scope per parameter. Written by `python3 -I scripts/openfisca.py sync`
+one scope per parameter. Written by `python3 -I law-tools/sync/openfisca.py sync`
 (except openfisca_comparaisons.catala_fr, written by hand): do not edit.
 
 Values in force from 2002-03-31. These are OpenFisca's data, not the text of the

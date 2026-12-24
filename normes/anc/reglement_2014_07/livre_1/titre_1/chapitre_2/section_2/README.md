@@ -1,6 +1,6 @@
 # Section 2 : Hors-bilan : modèle et commentaires des différents postes
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

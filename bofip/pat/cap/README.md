@@ -1,6 +1,6 @@
 # BOFiP, PAT / CAP
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-PAT-CAP](boi_pat_cap.md): PAT - Contribution à l'audiovisuel public due par les particuliers
 - [BOI-PAT-CAP-10](boi_pat_cap_10.md): PAT - Contribution à l'audiovisuel public due par les particuliers - Champ d'application

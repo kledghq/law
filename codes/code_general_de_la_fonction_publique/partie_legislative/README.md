@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../README.md)
 
-1304 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1304 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

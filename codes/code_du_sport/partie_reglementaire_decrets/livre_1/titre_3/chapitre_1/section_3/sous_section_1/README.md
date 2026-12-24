@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../../README.md) › [Partie réglementaire - Décrets](../../../../../README.md) › [LIVRE Ier : ORGANISATION DES ACTIVITÉS PHYSIQUES ET SPORTIVES](../../../../README.md) › [TITRE III : FÉDÉRATIONS SPORTIVES ET LIGUES PROFESSIONNELLES](../../../README.md) › [Chapitre Ier : Fédérations sportives](../../README.md) › [Section 3 : Fédérations délégataires](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

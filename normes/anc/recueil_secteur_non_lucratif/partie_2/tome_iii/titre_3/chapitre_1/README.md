@@ -1,6 +1,6 @@
 # Chapitre 1 : Méthodes comptables et d’évaluation spécifiques aux comptes d’ensemble
 
-5 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

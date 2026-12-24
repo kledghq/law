@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../../../../README.md) › [Titre III : Les formations de santé](../../../../README.md) › [Chapitre III : Les études pharmaceutiques](../../../README.md) › [Section 4 : Le troisième cycle long](../../README.md) › [Sous-section 1 : Diplômes d'études spécialisées](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

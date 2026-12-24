@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Livre II : Santé publique vétérinaire et protection des végétaux](../../../../../../README.md) › [Titre IV : L'exercice de la médecine et de la chirurgie des animaux](../../../../../README.md) › [Chapitre II : L'ordre des vétérinaires](../../../../README.md) › [Section 2 : Code de déontologie vétérinaire.](../../../README.md) › [Sous-section 3 : Dispositions propres à différents modes d'exercice](../../README.md) › [Paragraphe 1 : Exercice de la médecine et de la chirurgie des animaux et de la pharmacie vétérinaire](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

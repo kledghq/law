@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre II : RÉGIME DOUANIER DES MARCHANDISES ET DES FLUX FINANCIERS](../../../README.md) › [Titre IV : RÉGIME SPÉCIFIQUE APPLICABLE AUX PRÉCURSEURS DE DROGUE](../../README.md) › [Chapitre III : AGRÉMENTS, ENREGISTREMENTS, AUTORISATIONS D'EXPORTATION ET AUTORISATIONS D'IMPORTATION](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

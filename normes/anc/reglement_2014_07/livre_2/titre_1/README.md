@@ -1,6 +1,6 @@
 # Titre 1 : Comptabilisation des commissions reçues et des coûts marginaux de transaction à l’occasion de l’octroi ou de l’acquisition d’un concours
 
-16 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+16 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

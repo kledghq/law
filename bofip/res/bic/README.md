@@ -1,6 +1,6 @@
 # BOFiP, RES / BIC
 
-33 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+33 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-BIC](boi_res_bic.md): RES - Bénéfices industriels et commerciaux
 - [BOI-RES-BIC-000013](boi_res_bic_000013.md): RES - Bénéfices industriels et commerciaux - Réductions et crédits d'impôt - Crédit d'impôt pour la compétitivité et l'emploi (CICE) - Caractère immédiatement remboursable de la créance - Qualité de « petite ou moyenne entreprise » (PME), au sens du droit de l'Union européennee, en cas d'exercice d'activités lucratives et non lucratives

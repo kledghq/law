@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE IV : LES DISPOSITIONS RELATIVES AU GAZ](../../../../README.md) › [TITRE IV : LA COMMERCIALISATION](../../../README.md) › [Chapitre VI : Les dispositions particulières relatives à la vente de biogaz](../../README.md) › [Section 9 : Les certificats de production de biogaz](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

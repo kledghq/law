@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../README.md)
 
-159 articles, 34 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+159 articles, 34 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

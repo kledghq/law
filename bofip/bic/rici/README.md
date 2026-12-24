@@ -1,6 +1,6 @@
 # BOFiP, BIC / RICI
 
-120 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+120 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000020](boi_bareme_000020.md): BAREME - BIC - Taux de la réduction d’impôt pour investissements réalisés en outre-mer (CGI, art. 199 undecies B)
 - [BOI-BIC-RICI](boi_bic_rici.md): BIC - Réductions et crédits d'impôt

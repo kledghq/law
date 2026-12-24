@@ -1,6 +1,6 @@
 # Chapitre VI : Cas particulier de l’opération de confusion de patrimoine
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

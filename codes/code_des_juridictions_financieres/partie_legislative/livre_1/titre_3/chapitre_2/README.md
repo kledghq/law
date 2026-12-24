@@ -2,7 +2,7 @@
 
 [Code des juridictions financières](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE Ier : La Cour des comptes](../../README.md) › [TITRE III : Compétences et attributions](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

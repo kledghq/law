@@ -1,6 +1,6 @@
 # BOFiP, TCA / TCA
 
-16 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+16 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000475](boi_annx_000475.md): ANNEXE - TCA - Liste des sources d'eaux minérales reconnues par la France
 - [BOI-FORM-000028](boi_form_000028.md): FORMULAIRE - TCA - Modèle de relevé des messages publicitaires diffusés

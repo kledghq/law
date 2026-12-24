@@ -4,7 +4,7 @@ Circulaire de la Fédération Agirc-Arrco, qui gère le régime institué par l'
 
 Source : https://www.agirc-arrco.fr/wp-content/uploads/2021/10/2019-1-DRJ_Reglementation__applicable_aux_entreprises.pdf
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

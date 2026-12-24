@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre Ier : Des personnes](../../../README.md) › [Titre X : De la minorité et de l'émancipation](../../README.md) › [Chapitre II : De l'émancipation / Chapitre II : De la tutelle](../README.md)
 
-22 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

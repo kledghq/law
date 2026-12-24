@@ -1,6 +1,6 @@
 # Titre IV : Etats financiers à présenter par les OPC à capital variable pour les comptes annuels
 
-53 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+53 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

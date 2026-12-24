@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : Réglementation de l'urbanisme](../../../README.md) › [Titre V : Plan local d'urbanisme](../../README.md) › [Chapitre Ier : Contenu du plan local d'urbanisme](../README.md)
 
-42 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+42 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

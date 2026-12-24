@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../../README.md) › [Chapitre II : Pénalités](../../../README.md) › [Section I : Dispositions communes](../../README.md) › [B : Sanctions fiscales](../README.md)
 
-4 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

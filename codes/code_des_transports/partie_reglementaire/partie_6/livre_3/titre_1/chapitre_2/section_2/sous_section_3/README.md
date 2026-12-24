@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../../../../README.md) › [Livre III : LES AÉRODROMES](../../../../README.md) › [Titre Ier : STATUT DES AÉRODROMES](../../../README.md) › [Chapitre II : Catégories d'aérodromes](../../README.md) › [Section 2 : Aérodromes non ouverts à la circulation aérienne publique](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

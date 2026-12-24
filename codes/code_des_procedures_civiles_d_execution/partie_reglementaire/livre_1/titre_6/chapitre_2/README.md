@@ -2,7 +2,7 @@
 
 [Code des procédures civiles d'exécution](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE Ier : DISPOSITIONS GÉNÉRALES](../../README.md) › [TITRE VI : DISPOSITIONS PARTICULIÈRES À CERTAINES PERSONNES ET À CERTAINS BIENS](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

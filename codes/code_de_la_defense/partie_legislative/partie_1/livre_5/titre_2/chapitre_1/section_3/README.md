@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE.](../../../../README.md) › [LIVRE V : ACTION DE L'ÉTAT EN MER](../../../README.md) › [TITRE II : OPÉRATIONS EN MER](../../README.md) › [Chapitre unique : Exercice par l'État de ses pouvoirs de police en mer](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

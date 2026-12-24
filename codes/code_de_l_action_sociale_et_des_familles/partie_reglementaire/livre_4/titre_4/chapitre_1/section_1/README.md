@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : Professions et activités d'accueil](../../../README.md) › [Titre IV : Particuliers accueillant des personnes âgées ou handicapées](../../README.md) › [Chapitre Ier : Accueillants familiaux et modalités d'agrément](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

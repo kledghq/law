@@ -1,6 +1,6 @@
 # Section 2 : Comptabilisation d'un compte, d'un plan ou d'un prêt d'épargne- logement
 
-1 article. Written by `python3 -I scripts/normes.py sync`: do not edit.
+1 article. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

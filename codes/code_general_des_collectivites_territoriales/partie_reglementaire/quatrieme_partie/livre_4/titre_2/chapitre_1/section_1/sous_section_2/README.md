@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [QUATRIEME PARTIE : LA RÉGION](../../../../../README.md) › [LIVRE IV : RÉGIONS À STATUT PARTICULIER ET COLLECTIVITÉ TERRITORIALE DE CORSE](../../../../README.md) › [TITRE II : LA COLLECTIVITÉ TERRITORIALE DE CORSE](../../../README.md) › [CHAPITRE Ier : Dispositions générales](../../README.md) › [Section unique : Le conseil des sites de Corse](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

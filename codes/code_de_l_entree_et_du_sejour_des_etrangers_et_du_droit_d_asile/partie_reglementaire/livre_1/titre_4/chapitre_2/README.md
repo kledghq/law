@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre I : DISPOSITIONS GÉNÉRALES](../../README.md) › [Titre IV : PROCEDURES ADMINISTRATIVES ET TRAITEMENTS DE DONNÉES](../README.md)
 
-68 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+68 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

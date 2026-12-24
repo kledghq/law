@@ -1,6 +1,6 @@
 # Décret n° 2015-1688 du 17 décembre 2015 portant relèvement du salaire minimum de croissance
 
-4 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

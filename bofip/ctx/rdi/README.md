@@ -1,6 +1,6 @@
 # BOFiP, CTX / RDI
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-RDI](boi_ctx_rdi.md): CTX - Recours en dommages-intérêts en matière fiscale
 - [BOI-CTX-RDI-10](boi_ctx_rdi_10.md): CTX - Recours en dommages-intérêt en matière fiscale - Identification des responsables potentiels

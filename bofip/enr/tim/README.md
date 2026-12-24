@@ -1,6 +1,6 @@
 # BOFiP, ENR / TIM
 
-29 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+29 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-TIM](boi_enr_tim.md): ENR - Timbres et taxes assimilées
 - [BOI-ENR-TIM-10](boi_enr_tim_10.md): ENR -TIM - Timbre des formules de chèques

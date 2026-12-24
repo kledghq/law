@@ -1,6 +1,6 @@
 # Section 4 : Comptabilisation et évaluation des parts ou actions d’OPC à capital variable de droits français ou étrangers
 
-3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

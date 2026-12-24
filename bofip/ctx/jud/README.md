@@ -1,6 +1,6 @@
 # BOFiP, CTX / JUD
 
-55 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+55 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-JUD](boi_ctx_jud.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant les juridictions de l'ordre judiciaire
 - [BOI-CTX-JUD-10](boi_ctx_jud_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant les juridictions de l'ordre judiciaire - Procédure devant le Tribunal de grande instance (TGI)

@@ -1,6 +1,6 @@
 # Code de commerce
 
-7268 articles, 106 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7268 articles, 106 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

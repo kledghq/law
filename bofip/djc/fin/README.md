@@ -1,6 +1,6 @@
 # BOFiP, DJC / FIN
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-DJC-FIN](boi_djc_fin.md): Dispositions Juridiques Communes - Finance islamique
 - [BOI-DJC-FIN-10](boi_djc_fin_10.md): Dispositions Juridiques Communes – Finance islamique – Régime fiscal des opérations de murabaha

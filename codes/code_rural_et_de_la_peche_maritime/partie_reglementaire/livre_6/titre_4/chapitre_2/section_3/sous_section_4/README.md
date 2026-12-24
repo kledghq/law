@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VI : Production et marchés](../../../../README.md) › [Titre IV : La valorisation des produits agricoles, forestiers ou alimentaires et des produits de la mer](../../../README.md) › [Chapitre II : Reconnaissance et contrôle des signes d'identification de la qualité et de l'origine](../../README.md) › [Section 3 : Le contrôle du cahier des charges](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../README.md) › [Partie législative](../README.md)
 
-269 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+269 articles, 5 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

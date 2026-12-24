@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../README.md) › [Titre IV : Des engagements qui se forment sans convention](../README.md)
 
-23 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+23 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

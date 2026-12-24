@@ -12,7 +12,7 @@ comptable), avec les trois comptes que le règlement ANC n° 2020-05 (article
 donne, pour un système (abrégé, de base, développé), les numéros des comptes
 dans l'ordre du texte ; `CompteDuPlan` dit si un numéro y figure et dans quel
 système. Les numéros et les caractères dans lesquels le PDF de l'ANC les
-imprime sont lus par `scripts/pcg_comptes.py` (avec `scripts/anc_styles.sh`
+imprime sont lus par `law-tools/sync/pcg_comptes.py` (avec `law-tools/sync/anc_styles.sh`
 pour le gras et les italiques, que le texte ne garde pas) : le texte dit que
 le système de base est fait des comptes imprimés en caractères normaux, le
 système abrégé des comptes en gras exclusivement, le système développé du
@@ -2336,7 +2336,7 @@ exceptionnels) 7872 - Reprises sur provisions réglementées (immobilisations)
 797 - Transferts de charges exceptionnelles
 
 ```catala
-# Comptes de la liste (écrits par scripts/pcg_comptes.py à partir du
+# Comptes de la liste (écrits par law-tools/sync/pcg_comptes.py à partir du
 # texte ci-dessus et du règlement ANC n° 2020-05, article 6 : ne pas
 # modifier à la main), dans l'ordre du texte.
 champ d'application PlanDeComptes:
@@ -2514,7 +2514,7 @@ champ d'application PlanDeComptes:
   ]
 
   # Imprimés en gras (système abrégé) et en italiques (système développé)
-  # dans le PDF de l'ANC, lus par scripts/anc_styles.sh.
+  # dans le PDF de l'ANC, lus par law-tools/sync/anc_styles.sh.
   définition comptes_en_gras égal à
   [
     101; 105; 1061; 1063; 1064; 1068; 108; 12; 145; 146; 147; 148;

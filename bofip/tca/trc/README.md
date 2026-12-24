@@ -1,6 +1,6 @@
 # BOFiP, TCA / TRC
 
-6 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+6 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TCA-TRC](boi_tca_trc.md): TCA - Taxes sur les réductions de capital résultant de certaines opérations de rachat de titres
 - [BOI-TCA-TRC-10](boi_tca_trc_10.md): TCA - Taxes sur les réductions de capital résultant de certaines opérations de rachat de titres - Champ d’application

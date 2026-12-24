@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../../README.md) › [Titre VII : COMMISSIONS CONSULTATIVES PARITAIRES](../../../README.md) › [Chapitre Ier : COMMISSIONS CONSULTATIVES PARITAIRES DANS LA FONCTION PUBLIQUE DE L'ÉTAT](../../README.md) › [Section 2 : Composition](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

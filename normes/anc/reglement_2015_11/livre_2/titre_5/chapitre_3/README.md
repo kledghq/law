@@ -1,6 +1,6 @@
 # Chapitre III : Opérations réalisées au titre de la gestion d’un régime obligatoire (RO) de la sécurité sociale
 
-2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE III : LES DISPOSITIONS RELATIVES A L'ÉLECTRICITÉ](../../../README.md) › [TITRE IER : LA PRODUCTION](../../README.md) › [Chapitre IV : Les dispositions particulières à l'électricité produite à partir d'énergies renouvelables](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

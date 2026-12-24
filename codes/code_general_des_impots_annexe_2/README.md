@@ -1,6 +1,6 @@
 # Code général des impôts, annexe II
 
-675 articles, 21 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+675 articles, 21 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

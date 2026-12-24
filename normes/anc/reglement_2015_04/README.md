@@ -1,6 +1,6 @@
 # Règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social
 
-30 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+30 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 Consolidated version in force on 2026-01-01, from the ANC: [ANC_2015-04.pdf](https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/REGLT-2015-04-recueil-V-2026.pdf).
 30 articles in force, 1 repealed articles left out, 20 with commentary.

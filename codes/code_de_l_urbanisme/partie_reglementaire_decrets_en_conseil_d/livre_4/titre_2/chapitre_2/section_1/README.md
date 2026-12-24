@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre IV : Régime applicable aux constructions, aménagements et démolitions](../../../README.md) › [Titre II : Dispositions communes aux diverses autorisations et aux déclarations préalables](../../README.md) › [Chapitre II : Compétence](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

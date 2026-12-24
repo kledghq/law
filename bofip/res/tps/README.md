@@ -1,6 +1,6 @@
 # BOFiP, RES / TPS
 
-5 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+5 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-TPS](boi_res_tps.md): RES - Taxes et participations sur les salaires
 - [BOI-RES-TPS-000039](boi_res_tps_000039.md): RES - Taxes et participations sur les salaires - Taxe sur les salaires - Aide au poste et subvention spécifique versées par l’État à des entreprises adaptées - Détermination du rapport d’assujettissement à la taxe sur les salaires

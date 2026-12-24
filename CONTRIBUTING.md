@@ -40,7 +40,7 @@ the tests and the scripts: the CI runs what needs neither.
    ```bash
    pnpm typecheck
    pnpm test
-   python3 -I scripts/law.py check
+   scripts/tools.sh law.py check
    ```
 
    and `normes.py`, `formulaires.py` or `accords.py check` when you touch

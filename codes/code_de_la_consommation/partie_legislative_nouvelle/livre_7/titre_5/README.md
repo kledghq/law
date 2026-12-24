@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../README.md) › [Partie législative nouvelle](../../README.md) › [Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # BOFiP, IF / TFB
 
-156 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+156 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IF-TFB](boi_if_tfb.md): IF - Taxe foncière sur les propriétés bâties
 - [BOI-IF-TFB-10](boi_if_tfb_10.md): IF - Taxe foncière sur les propriétés bâties - Champ d’application et territorialité

@@ -1,6 +1,6 @@
 # BOFiP, BIC / CESS
 
-16 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+16 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-CESS](boi_bic_cess.md): BIC - Cession ou cessation d'activité
 - [BOI-BIC-CESS-10](boi_bic_cess_10.md): BIC - Cession ou cessation d'activité – Imposition immédiate en cas de cession ou cessation d'entreprise

@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : Exploitation agricole](../../../README.md) › [Titre IV : Financement des exploitations agricoles](../../README.md) › [Chapitre III : Aides à l'installation et à la constitution de groupements ou sociétés](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

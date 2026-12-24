@@ -1,6 +1,6 @@
 # BOFiP, REC / GAR
 
-63 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+63 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-GAR](boi_rec_gar.md): REC - Sûretés et garanties du recouvrement
 - [BOI-REC-GAR-10](boi_rec_gar_10.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles

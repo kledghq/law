@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Livre II : Les produits](../../../../../../README.md) › [Titre Ier : Les instruments financiers](../../../../../README.md) › [Chapitre IV : Placements collectifs.](../../../../README.md) › [Section 2 : Les fonds communs de créances](../../../README.md) › [Sous-section 2 : Règles générales de composition de l'actif et du passif du fonds commun de créances.](../../README.md) › [Paragraphe 2 : Fonds de capital investissement.](../README.md)
 
-20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

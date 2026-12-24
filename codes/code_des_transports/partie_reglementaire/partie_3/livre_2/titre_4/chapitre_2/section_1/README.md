@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [TROISIÈME PARTIE : TRANSPORT ROUTIER](../../../../README.md) › [LIVRE II : LE TRANSPORT ROUTIER DE MARCHANDISES](../../../README.md) › [Titre IV : SANCTIONS ADMINISTRATIVES ET SANCTIONS PÉNALES](../../README.md) › [Chapitre II : Sanctions administratives et sanctions pénales](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

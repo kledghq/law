@@ -1,6 +1,6 @@
 # BOFiP, BA / SECT
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-SECT](boi_ba_sect.md): BA - Régimes sectoriels
 - [BOI-BA-SECT-10](boi_ba_sect_10.md): BA - Régimes sectoriels - Exploitations forestières

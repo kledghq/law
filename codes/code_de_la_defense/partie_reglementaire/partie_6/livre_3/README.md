@@ -2,7 +2,7 @@
 
 [Code de la défense](../../../README.md) › [Partie réglementaire](../../README.md) › [PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
 
-65 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+65 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre Ier : Aménagement et équipement de l'espace rural](../../../README.md) › [Titre IV : Sociétés d'aménagement foncier et d'établissement rural](../../README.md) › [Chapitre Ier : Missions et fonctionnement](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # BOFiP, CTX / DRS
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-DRS](boi_ctx_drs.md): CTX - Décharge de responsabilité solidaire
 - [BOI-CTX-DRS-10](boi_ctx_drs_10.md): CTX - Décharge de responsabilité solidaire - Principe de solidarité fiscale et conditions à satisfaire pour l'octroi de la décharge

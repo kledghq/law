@@ -1,6 +1,6 @@
 # Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail
 
-5 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

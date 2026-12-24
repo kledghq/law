@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../README.md) › [Partie législative](../README.md)
 
-238 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+238 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # Décret n°85-1073 du 7 octobre 1985 pris pour l'application de l'article 1er (3°) de la loi du 22 octobre 1940 modifiée relative aux règlements par chèques et virements
 
-3 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

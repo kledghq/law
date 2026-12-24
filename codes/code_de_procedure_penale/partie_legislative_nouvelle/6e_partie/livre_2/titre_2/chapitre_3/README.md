@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../README.md) › [Partie législative (nouvelle)](../../../../README.md) › [6E PARTIE : PROCÉDURES PARTICULIÈRES](../../../README.md) › [Livre II : PROCÉDURES PÉNALES INTERNATIONALES](../../README.md) › [Titre II : ENTRAIDE PÉNALE INTERNATIONALE](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

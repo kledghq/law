@@ -1,6 +1,6 @@
 # Section 2 : Cession d’un pourcentage de détention d’une entité déjà intégrée globalement
 
-6 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

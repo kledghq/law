@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../README.md) › [Titre IV : La demande en justice.](../../README.md) › [Chapitre Ier : La demande initiale.](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE III : BOIS ET FORÊTS DES PARTICULIERS](../../../../README.md) › [TITRE II : INSTITUTIONS INTERVENANT DANS LA MISE EN VALEUR DES BOIS ET FORÊTS DES PARTICULIERS](../../../README.md) › [Chapitre Ier : Centre national de la propriété forestière](../../README.md) › [Section 2 : Centres régionaux](../README.md)
 
-40 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+40 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

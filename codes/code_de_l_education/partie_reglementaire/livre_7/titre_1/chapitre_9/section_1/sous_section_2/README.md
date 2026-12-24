@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : Les établissements d'enseignement supérieur](../../../../README.md) › [Titre Ier : Les établissements publics à caractère scientifique, culturel et professionnel](../../../README.md) › [Chapitre IX : Dispositions communes](../../README.md) › [Section 1 : Dispositions applicables aux conseils](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # Code monétaire et financier
 
-5333 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5333 articles, 4 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

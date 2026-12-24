@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../README.md) › [Partie législative](../README.md)
 
-984 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+984 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

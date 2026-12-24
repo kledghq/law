@@ -1,6 +1,6 @@
 # BOFiP, CF / DG
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-DG](boi_cf_dg.md): CF - Organisation du contrôle fiscal
 - [BOI-CF-DG-10](boi_cf_dg_10.md): CF - Organisation du contrôle fiscal - Présentation du contrôle de l'impôt

@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../README.md) › [LIVRE IER : LE NAVIRE](../../README.md) › [TITRE IER : STATUT DES NAVIRES](../README.md)
 
-30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

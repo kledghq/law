@@ -1,6 +1,6 @@
 # Section 2 : Règles de comptabilisation et d’évaluation des actifs postérieurement à leur date d’entrée
 
-2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

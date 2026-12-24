@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL](../../../../../README.md) › [LIVRE III : VOIES NAVIGABLES DE FRANCE ET PORTS FLUVIAUX](../../../../README.md) › [TITRE II : LES PORTS FLUVIAUX](../../../README.md) › [Chapitre III : Droits de port](../../README.md) › [Section 1 : Ports fluviaux ouverts au trafic des navires autres que les ports du Rhin et de la Moselle](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

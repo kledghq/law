@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../../README.md) › [Partie réglementaire nouvelle](../../../../README.md) › [Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT](../../../README.md) › [Titre Ier : DISPOSITIONS GÉNÉRALES RELATIVES AU TRAITEMENT DES SITUATIONS DE SURENDETTEMENT](../../README.md) › [Chapitre II : Les commissions de surendettement des particuliers](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

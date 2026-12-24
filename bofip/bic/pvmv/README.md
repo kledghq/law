@@ -1,6 +1,6 @@
 # BOFiP, BIC / PVMV
 
-117 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+117 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-PVMV](boi_bic_pvmv.md): BIC - Plus-values et moins-values
 - [BOI-BIC-PVMV-10](boi_bic_pvmv_10.md): BIC – Plus-values et moins-values – Règles générales

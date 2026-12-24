@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre Ier : Dispositions communes](../../../../README.md) › [Titre III : Institutions](../../../README.md) › [Chapitre Ier : Institutions intervenant dans le domaine de la protection de l'environnement](../../README.md) › [Section 3 : Institut national de l'environnement industriel et des risques](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

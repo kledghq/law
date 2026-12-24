@@ -1,6 +1,6 @@
 # BOFiP, CTX / BF
 
-22 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+22 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-BF](boi_ctx_bf.md): CTX - Bouclier fiscal
 - [BOI-CTX-BF-10](boi_ctx_bf_10.md): CTX - Bouclier fiscal - Bénéficiaires du droit à restitution

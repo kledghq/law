@@ -1,6 +1,6 @@
 # Section 7 : Comptabilisation et évaluation des opérations temporaires sur titres
 
-14 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

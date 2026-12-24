@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../README.md) › [Livre Ier : Durée du travail, repos et congés](../../README.md) › [Titre IV : Congés payés et autres congés](../README.md)
 
-37 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+37 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # BOFiP, RES / BNC
 
-3 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+3 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-BNC](boi_res_bnc.md): RES - Bénéfices non commerciaux
 - [BOI-RES-BNC-000136](boi_res_bnc_000136.md): RES - RSA - BNC - BIC - TVA - IF - Régime fiscal applicable aux associés de sociétés d'exercice libéral

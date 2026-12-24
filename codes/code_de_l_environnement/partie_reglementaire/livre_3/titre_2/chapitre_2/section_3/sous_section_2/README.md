@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : Espaces naturels](../../../../README.md) › [Titre II : Littoral](../../../README.md) › [Chapitre II : Conservatoire de l'espace littoral et des rivages lacustres](../../README.md) › [Section 3 : Administration](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

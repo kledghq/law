@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../README.md) › [Partie législative](../../../README.md) › [Livre II : Les produits](../../README.md) › [Titre Ier : Les instruments financiers](../README.md)
 
-44 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+44 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

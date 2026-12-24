@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../README.md) › [TITRE II : SPORTIFS](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

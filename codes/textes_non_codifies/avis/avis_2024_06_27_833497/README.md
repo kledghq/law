@@ -1,6 +1,6 @@
 # Avis du 27 juin 2024 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure
 
-1 article, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

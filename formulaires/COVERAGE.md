@@ -2,7 +2,7 @@
 
 For every form, millésime and part, the boxes printed on the form and whether the
 Catala of the part computes or describes them. Written by
-`python3 -I scripts/formulaires.py coverage`; `formulaires.py check` fails when it is
+`python3 -I law-tools/sync/formulaires.py coverage`; `formulaires.py check` fails when it is
 stale. The rule (what counts as a box, when it is covered) is in
 [README.md](README.md#coverage).
 

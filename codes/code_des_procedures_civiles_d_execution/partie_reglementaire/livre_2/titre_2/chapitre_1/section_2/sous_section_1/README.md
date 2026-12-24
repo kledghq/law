@@ -2,7 +2,7 @@
 
 [Code des procédures civiles d'exécution](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE II : LES PROCÉDURES D'EXÉCUTION MOBILIÈRE](../../../../README.md) › [TITRE II : LA SAISIE DES BIENS CORPORELS](../../../README.md) › [Chapitre Ier : La saisie-vente](../../README.md) › [Section 2 : Les opérations de saisie](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

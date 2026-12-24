@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VI : Des difficultés des entreprises.](../../../README.md) › [TITRE II : De la sauvegarde.](../../README.md) › [Chapitre VI : Du plan de sauvegarde.](../README.md)
 
-17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

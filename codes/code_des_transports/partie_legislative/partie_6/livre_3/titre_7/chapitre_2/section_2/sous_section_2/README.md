@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../../../../README.md) › [LIVRE III : LES AÉRODROMES](../../../../README.md) › [TITRE VII : MESURES DE POLICE ET INFRACTIONS PÉNALES](../../../README.md) › [Chapitre II : Dispositions pénales](../../README.md) › [Section 2 : Sanctions](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

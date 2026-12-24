@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../../README.md) › [LIVRE IER : LE DROIT AU TRANSPORT](../../../README.md) › [TITRE IER : DISPOSITIONS GÉNÉRALES](../../README.md) › [Chapitre IV : Dispositions relatives au droit à l'information des passagers du transport aérien](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

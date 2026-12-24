@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Première partie : Les relations individuelles de travail](../../../../README.md) › [Livre Ier : Dispositions préliminaires](../../../README.md) › [Titre IV : Egalité professionnelle entre les femmes et les hommes](../../README.md) › [Chapitre II bis : Mesures visant à supprimer les écarts de rémunération entre les femmes et les hommes dans l'entreprise](../README.md)
 
-18 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+18 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

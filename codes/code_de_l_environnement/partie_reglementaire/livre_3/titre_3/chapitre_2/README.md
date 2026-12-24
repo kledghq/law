@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre III : Espaces naturels](../../README.md) › [Titre III : Parcs et réserves](../README.md)
 
-82 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+82 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

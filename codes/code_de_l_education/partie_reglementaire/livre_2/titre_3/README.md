@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre II : L'administration de l'éducation.](../README.md)
 
-210 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+210 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [TROISIÈME PARTIE : TRANSPORT ROUTIER](../../../../../README.md) › [LIVRE II : LE TRANSPORT ROUTIER DE MARCHANDISES](../../../../README.md) › [Titre Ier : LA PROFESSION](../../../README.md) › [Chapitre Ier : Accès aux professions du transport public routier de marchandises](../../README.md) › [Section 2 : Inscription au registre](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

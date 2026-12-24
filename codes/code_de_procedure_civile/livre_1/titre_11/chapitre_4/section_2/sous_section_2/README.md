@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../../README.md) › [Titre XI : Les incidents d'instance.](../../../README.md) › [Chapitre IV : L'extinction de l'instance.](../../README.md) › [Section II : Le désistement d'instance.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

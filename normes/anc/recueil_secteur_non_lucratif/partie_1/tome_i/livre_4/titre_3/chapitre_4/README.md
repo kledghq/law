@@ -1,6 +1,6 @@
 # Chapitre IV : Dispositions spécifiques relatives à la tenue d’un état séparé des avantages et des ressources provenant de l’étranger
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

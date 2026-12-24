@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../README.md) › [Partie réglementaire - Décrets simples](../../README.md) › [Livre 6 : Régimes des travailleurs non-salariés](../README.md)
 
-48 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+48 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

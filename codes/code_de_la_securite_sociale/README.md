@@ -1,6 +1,6 @@
 # Code de la sécurité sociale
 
-7502 articles, 61 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7502 articles, 61 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

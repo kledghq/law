@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../README.md) › [Partie Arrêtés](../../../README.md) › [Livre V bis : Dispositions générales](../../README.md) › [Chapitre unique : Dispositions relatives à la signature électronique, la signature numérique et l'archivage](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

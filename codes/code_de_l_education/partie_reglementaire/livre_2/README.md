@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../README.md) › [Partie réglementaire](../README.md)
 
-460 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+460 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

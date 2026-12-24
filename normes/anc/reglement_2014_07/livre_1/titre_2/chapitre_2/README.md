@@ -1,6 +1,6 @@
 # Chapitre 2 : Modèle des états de synthèse
 
-66 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+66 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

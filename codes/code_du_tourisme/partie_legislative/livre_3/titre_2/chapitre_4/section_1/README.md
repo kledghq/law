@@ -2,7 +2,7 @@
 
 [Code du tourisme](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS](../../../README.md) › [TITRE II : HÉBERGEMENTS AUTRES QU'HÔTELS ET TERRAINS DE CAMPING](../../README.md) › [Chapitre 4 : Meublés de tourisme et chambres d'hôtes](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

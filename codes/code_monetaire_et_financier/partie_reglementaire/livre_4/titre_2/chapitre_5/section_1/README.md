@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : Les marchés](../../../README.md) › [Titre II : Les plates-formes de négociation](../../README.md) › [Chapitre V : Les internalisateurs systématiques.](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

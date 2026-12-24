@@ -2,7 +2,7 @@
 
 [Code de l'urbanisme](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre Ier : Réglementation de l'urbanisme](../../../../README.md) › [Titre Ier : Règles applicables sur l'ensemble du territoire](../../../README.md) › [Chapitre II : Servitudes d'urbanisme](../../README.md) › [Section 2 : Zones de bruit des aérodromes](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

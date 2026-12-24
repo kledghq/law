@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VI : DÉCISIONS D'ÉLOIGNEMENT](../../../../README.md) › [Titre II : REMISE AUX AUTORITÉS D'UN AUTRE ÉTAT MEMBRE DE L'UNION EUROPÉENNE](../../../README.md) › [Chapitre I : CAS DANS LESQUELS UN ÉTRANGER PEUT FAIRE L'OBJET D'UNE DÉCISION DE REMISE](../../README.md) › [Section 3 : Remise de l'étranger titulaire du statut de résident de longue durée - UE](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

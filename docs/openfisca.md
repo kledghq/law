@@ -16,10 +16,10 @@ is written there as a known difference with its source (OpenFisca still has
 7 630 000 € as the turnover ceiling of the reduced corporate tax rate, CGI
 219 says 10 million euros since 2023).
 
-`python3 -I scripts/openfisca.py sync` writes `test/openfisca/` from
+`scripts/tools.sh openfisca.py sync` writes `test/openfisca/` from
 openfisca-france, the git submodule `vendor/openfisca-france`, pinned to the
 commit the modules were written from; `openfisca.py check` fails when they
-differ. `scripts/openfisca-checkout.sh` checks it out with only
+differ. `law-tools/sync/openfisca-checkout.sh` checks it out with only
 `openfisca_france/parameters` (what the script reads) instead of the whole
 repository. To move to a newer OpenFisca: update the submodule, run `sync`,
 read the diff and `audit`.

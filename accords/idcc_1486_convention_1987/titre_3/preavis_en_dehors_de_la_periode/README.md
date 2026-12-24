@@ -1,6 +1,6 @@
 # Préavis en dehors de la période d'essai
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

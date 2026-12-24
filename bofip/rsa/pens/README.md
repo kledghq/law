@@ -1,6 +1,6 @@
 # BOFiP, RSA / PENS
 
-26 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+26 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000512](boi_annx_000512.md): ANNEXE - RSA - Détermination de l’assiette de l’impôt sur le revenu correspondant à la part des produits de prestations de retraite en capital issues de certains transferts
 - [BOI-ANNX-000513](boi_annx_000513.md): ANNEXE - RSA - Synthèse du régime d’imposition des plans d’épargne retraite (PER) prévus à l’article L. 224-1 du code monétaire et financier

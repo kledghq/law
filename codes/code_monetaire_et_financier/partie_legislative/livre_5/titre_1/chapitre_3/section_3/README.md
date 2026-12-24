@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre V : Les prestataires de services](../../../README.md) › [Titre Ier : Etablissements du secteur bancaire](../../README.md) › [Chapitre III : Les sociétés anonymes de crédit immobilier](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

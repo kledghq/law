@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../../../README.md) › [Livre IV : Des sûretés](../../../../../../README.md) › [Titre II : Des sûretés réelles](../../../../../README.md) › [Sous-titre III : Des sûretés sur les immeubles](../../../../README.md) › [Chapitre III : Des hypothèques](../../../README.md) › [Section 6 : De l'inscription des hypothèques](../../README.md) › [Sous-section 2 : De la radiation et de la réduction des inscriptions](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

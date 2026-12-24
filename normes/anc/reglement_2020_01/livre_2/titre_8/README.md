@@ -1,6 +1,6 @@
 # Titre VIII : Modèles d’états financiers consolidés et contenu de l’annexe
 
-53 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+53 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

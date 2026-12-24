@@ -1,6 +1,6 @@
 # BOFiP, INT / AEA
 
-47 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+47 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-INT-AEA](boi_int_aea.md): INT - Accords et échange automatique de renseignements
 - [BOI-INT-AEA-10](boi_int_aea_10.md): INT - Accords et échange automatique de renseignements - Accord "FATCA" entre la France et les Etats-Unis

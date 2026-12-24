@@ -1,6 +1,6 @@
 # BOFiP, TVA / IMM
 
-32 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+32 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000016](boi_bareme_000016.md): BAREME - TVA - Plafonds de ressources et de prix de vente, de construction ou de cession de droits réels ouvrant droit au bénéfice du taux réduit dans le secteur de l’accession sociale à la propriété
 - [BOI-TVA-IMM](boi_tva_imm.md): TVA - Opérations concourant à la production ou à la livraison d'immeubles

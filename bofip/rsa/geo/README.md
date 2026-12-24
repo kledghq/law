@@ -1,6 +1,6 @@
 # BOFiP, RSA / GEO
 
-24 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+24 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-LETTRE-000035](boi_lettre_000035.md): LETTRE - RSA - Modèle d'attestation à fournir par l'employeur aux salariés n'ayant travaillé qu'une partie de l'année au sein de l'entreprise (cas spécifique des marins pêcheurs)
 - [BOI-RSA-GEO](boi_rsa_geo.md): RSA - Régimes territoriaux

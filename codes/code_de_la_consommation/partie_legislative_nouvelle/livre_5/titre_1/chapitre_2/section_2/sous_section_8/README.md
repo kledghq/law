@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../../../README.md) › [Partie législative nouvelle](../../../../../README.md) › [Livre V : POUVOIRS D'ENQUÊTE ET SUITES DONNÉES AUX CONTRÔLES](../../../../README.md) › [Titre Ier : RECHERCHE ET CONSTATATION](../../../README.md) › [Chapitre II : Pouvoirs d'enquête](../../README.md) › [Section 2 : Pouvoirs d'enquête ordinaires](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

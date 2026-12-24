@@ -2,7 +2,7 @@
 
 [Code minier (nouveau)](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [LIVRE IER : LE RÉGIME LÉGAL DES MINES](../../../README.md) › [TITRE VII : SURVEILLANCE ADMINISTRATIVE ET POLICE DES MINES](../../README.md) › [Chapitre V : Autorités chargées de la surveillance administrative et de la police des mines](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -4,7 +4,7 @@ Agréée par arrêté du 4 mai 2017 (JORFTEXT000034598969), en vigueur du 1er oc
 
 Source : https://www.unedic.org/ged/documents/regulatory_texts/pdf/TXT-CNV-1496138928665.pdf
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Articles
 

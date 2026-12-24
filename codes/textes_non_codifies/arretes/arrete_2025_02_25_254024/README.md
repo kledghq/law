@@ -1,6 +1,6 @@
 # Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole
 
-11 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles, 5 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code du service national](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [LIVRE II](../../../README.md) › [Titre II : Dispositions communes aux différentes formes du service national](../../README.md) › [Chapitre II : Dispenses et modalités particulières d'accomplissement des obligations d'activités du service national](../README.md)
 
-33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+33 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

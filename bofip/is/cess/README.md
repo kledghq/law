@@ -1,6 +1,6 @@
 # BOFiP, IS / CESS
 
-7 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+7 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-FORM-000031](boi_form_000031.md): FORMULAIRE - IS - Transfert d'un actif, du siège social ou d'un établissement - État de suivi des plus-values - Option pour le paiement fractionné de l'impôt sur les sociétés
 - [BOI-IS-CESS](boi_is_cess.md): IS – Cession ou cessation, transformation de sociétés, transfert de siège et situations assimilées

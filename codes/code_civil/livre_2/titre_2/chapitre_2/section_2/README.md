@@ -2,7 +2,7 @@
 
 [Code civil](../../../../README.md) › [Livre II : Des biens et des différentes modifications de la propriété](../../../README.md) › [Titre II : De la propriété](../../README.md) › [Chapitre II : Du droit d'accession sur ce qui s'unit et s'incorpore à la chose](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

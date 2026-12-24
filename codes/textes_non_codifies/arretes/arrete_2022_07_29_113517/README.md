@@ -1,6 +1,6 @@
 # Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance
 
-4 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE VII : Des juridictions commerciales et de l'organisation du commerce.](../README.md)
 
-60 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+60 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

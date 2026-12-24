@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre V : La vie scolaire](../../../../README.md) › [Titre Ier : Les droits et obligations des élèves](../../../README.md) › [Chapitre unique](../../README.md) › [Section 3 : Conseil national et conseil académique de la vie lycéenne](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

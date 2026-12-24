@@ -1,6 +1,6 @@
 # BOFiP, ENR / PTG
 
-11 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+11 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-PTG](boi_enr_ptg.md): ENR - Partages et opérations assimilées
 - [BOI-ENR-PTG-10](boi_enr_ptg_10.md): ENR – Partages

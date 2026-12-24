@@ -2,7 +2,7 @@
 
 [Code de la mutualité](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Mutuelles et unions pratiquant des opérations d'assurance et de capitalisation](../../../README.md) › [Titre II : Opérations des mutuelles et des unions.](../../README.md) › [Chapitre Ier : Dispositions générales.](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

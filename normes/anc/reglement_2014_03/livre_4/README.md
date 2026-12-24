@@ -1,6 +1,6 @@
 # Livre IV : tenue, structure et fonctionnement des comptes
 
-77 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+77 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

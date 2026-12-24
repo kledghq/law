@@ -1,6 +1,6 @@
 # Section 4 : Informations relatives aux expositions directes et indirectes sur les différents marchés
 
-6 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

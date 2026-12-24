@@ -1,6 +1,6 @@
 # BOFiP, BIC / PDSTK
 
-50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+50 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BIC-PDSTK](boi_bic_pdstk.md): BIC - Produits et stocks
 - [BOI-BIC-PDSTK-10](boi_bic_pdstk_10.md): BIC - Produits et stocks - Produits

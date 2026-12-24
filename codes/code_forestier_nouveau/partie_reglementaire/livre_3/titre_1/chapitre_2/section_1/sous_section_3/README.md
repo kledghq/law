@@ -2,7 +2,7 @@
 
 [Code forestier (nouveau)](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE III : BOIS ET FORÊTS DES PARTICULIERS](../../../../README.md) › [TITRE Ier : GESTION DES BOIS ET FORÊTS DES PARTICULIERS](../../../README.md) › [Chapitre II : Plans simples de gestion](../../README.md) › [Section 1 : Contenu et agrément du plan simple de gestion](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

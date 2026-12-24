@@ -1,6 +1,6 @@
 # BOFiP, RES / IS
 
-13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+13 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-IS](boi_res_is.md): RES - Impôt sur les sociétés
 - [BOI-RES-IS-000028](boi_res_is_000028.md): RES - Impôt sur les sociétés - Fusions et opérations assimilées - Régime spécial des fusions - Cession ou apport de plein droit de titres grevés de l'engagement de conservation de trois ans pris à l'occasion d'opérations d'apport partiel d'actifs réalisées avant le 1er janvier 2018

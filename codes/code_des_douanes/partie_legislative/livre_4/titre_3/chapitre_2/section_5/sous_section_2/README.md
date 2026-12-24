@@ -2,7 +2,7 @@
 
 [Code des douanes](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../../../README.md) › [Titre III : RETENUE ET AUDITION DES PERSONNES](../../../README.md) › [Chapitre II : RETENUE DOUANIÈRE](../../README.md) › [Section 5 : Consultation et saisie des pièces pendant la retenue douanière](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

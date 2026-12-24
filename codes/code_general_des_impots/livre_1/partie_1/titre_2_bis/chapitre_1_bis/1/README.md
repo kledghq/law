@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires](../../README.md) › [Chapitre I bis : Régimes simplifiés d'imposition](../README.md)
 
-2 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

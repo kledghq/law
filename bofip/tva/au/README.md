@@ -1,6 +1,6 @@
 # BOFiP, TVA / AU
 
-14 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+14 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000504](boi_annx_000504.md): TVA - Renseignements à fournir en cas de contrôle du régime de l'assujetti unique à la TVA
 - [BOI-TVA-AU](boi_tva_au.md): TVA - Régime de l’assujetti unique

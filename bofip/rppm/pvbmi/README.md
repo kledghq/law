@@ -1,6 +1,6 @@
 # BOFiP, RPPM / PVBMI
 
-121 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+121 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RPPM-PVBMI](boi_rppm_pvbmi.md): RPPM - Plus-values sur biens meubles incorporels
 - [BOI-RPPM-PVBMI-10](boi_rppm_pvbmi_10.md): RPPM - Plus-values sur biens meubles incorporels - Champ d'application

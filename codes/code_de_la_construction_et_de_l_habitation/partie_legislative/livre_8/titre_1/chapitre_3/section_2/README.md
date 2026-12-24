@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre VIII : AIDES PERSONNELLES AU LOGEMENT](../../../README.md) › [Titre Ier : Fonds national d'aide au logement](../../README.md) › [Chapitre III : Dispositions financieres](../README.md)
 
-9 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

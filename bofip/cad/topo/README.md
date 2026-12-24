@@ -1,6 +1,6 @@
 # BOFiP, CAD / TOPO
 
-13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+13 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CAD-TOPO](boi_cad_topo.md): CAD – Travaux topographiques du cadastre
 - [BOI-CAD-TOPO-10](boi_cad_topo_10.md): CAD – Travaux topographiques du cadastre - Les canevas

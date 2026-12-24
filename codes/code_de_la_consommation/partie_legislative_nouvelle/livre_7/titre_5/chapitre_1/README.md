@@ -2,7 +2,7 @@
 
 [Code de la consommation](../../../../README.md) › [Partie législative nouvelle](../../../README.md) › [Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT](../../README.md) › [Titre V : FICHIER NATIONAL RECENSANT LES INFORMATIONS SUR LES INCIDENTS DE PAIEMENT CARACTÉRISÉS](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

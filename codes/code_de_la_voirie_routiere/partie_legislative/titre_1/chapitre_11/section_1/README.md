@@ -2,7 +2,7 @@
 
 [Code de la voirie routière](../../../../README.md) › [Partie législative](../../../README.md) › [TITRE Ier : Dispositions communes aux voies du domaine public routier.](../../README.md) › [Chapitre XI : Taxes sur l'utilisation par les poids lourds de certaines voies du domaine public routier](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

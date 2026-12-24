@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../../../README.md) › [Partie législative](../../README.md) › [Livre II : Statut des constructeurs.](../README.md)
 
-56 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+56 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

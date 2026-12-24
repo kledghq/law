@@ -2,7 +2,7 @@
 
 [Code de l'action sociale et des familles](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre Ier : Dispositions générales](../../../README.md) › [Titre IV : Institutions](../../README.md) › [Chapitre IX : Comité national et comités départementaux des retraités et des personnes âgées](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

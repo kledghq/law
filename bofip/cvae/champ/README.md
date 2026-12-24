@@ -1,6 +1,6 @@
 # BOFiP, CVAE / CHAMP
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CVAE-CHAMP](boi_cvae_champ.md): CVAE – Champ d'application
 - [BOI-CVAE-CHAMP-10](boi_cvae_champ_10.md): CVAE – Champ d'application - Entreprises concernées

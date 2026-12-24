@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../README.md) › [LIVRE IV : SERVICES PUBLICS LOCAUX](../../README.md) › [TITRE Ier : PRINCIPES GÉNÉRAUX](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

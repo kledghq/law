@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../../../../README.md) › [Livre Ier : Dispositions communes à toutes les juridictions](../../../README.md) › [Titre V : Les moyens de défense.](../../README.md) › [Chapitre II : Les exceptions de procédure.](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

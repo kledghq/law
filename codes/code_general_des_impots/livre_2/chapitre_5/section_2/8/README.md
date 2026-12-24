@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre V : Dégrèvements et restitutions d'impôts](../../README.md) › [Section II : Juridiction contentieuse](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

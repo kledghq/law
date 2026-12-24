@@ -1,6 +1,6 @@
 # BOFiP, IR / IR
 
-71 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+71 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000006](boi_annx_000006.md): ANNEXE - IR - Schéma récapitulatif des rémunérations payées à une personne interposée entre le débiteur et les artistes
 - [BOI-ANNX-000007](boi_annx_000007.md): ANNEXE - IR - Différents formulaires de la déclaration d'ensemble des revenus

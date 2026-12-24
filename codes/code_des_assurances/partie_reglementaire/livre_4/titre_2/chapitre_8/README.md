@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre IV : Organisations et régimes particuliers d'assurance](../../README.md) › [Titre II : Les fonds de garantie](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+19 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

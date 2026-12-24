@@ -1,6 +1,6 @@
 # BOFiP, REC / EVTS
 
-26 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+26 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-EVTS](boi_rec_evts.md): REC – Événements affectant l'action en recouvrement
 - [BOI-REC-EVTS-10](boi_rec_evts_10.md): REC - Procédures amiables et procédures collectives de règlement du passif

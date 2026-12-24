@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../README.md) › [LIVRE V : DISPOSITIONS PARTICULIÈRES](../../../README.md) › [TITRE III : COMMUNES DE LA RÉGION D'ÎLE-DE-FRANCE](../../README.md) › [CHAPITRE Ier : Dispositions financières.](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

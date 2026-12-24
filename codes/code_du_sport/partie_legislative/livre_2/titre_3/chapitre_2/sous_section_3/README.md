@@ -2,7 +2,7 @@
 
 [Code du sport](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../README.md) › [Chapitre II : Lutte contre le dopage](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Première partie : Partie législative](../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../README.md) › [Chapitre premier : Le droit de contrôle de l'administration](../../README.md) › [Section V : Procédures d'imposition d'office](../README.md)
 
-12 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # Tome 2 : Sociétés de civiles de placement immobilier (règlement ANC n° 2016-03)
 
-89 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+89 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

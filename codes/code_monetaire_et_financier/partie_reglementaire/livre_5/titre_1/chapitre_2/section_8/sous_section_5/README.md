@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre V : Les prestataires de services](../../../../README.md) › [Titre Ier : Etablissements du secteur bancaire](../../../README.md) › [Chapitre II : Les banques mutualistes ou coopératives.](../../README.md) › [Section 8 : Le réseau des caisses d'épargne.](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

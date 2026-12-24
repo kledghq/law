@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre Ier : Aménagement et équipement de l'espace rural](../../../README.md) › [Titre Ier : Développement et aménagement de l'espace rural](../../README.md) › [Chapitre IV : L'agriculture de certaines zones soumises à des contraintes environnementales](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

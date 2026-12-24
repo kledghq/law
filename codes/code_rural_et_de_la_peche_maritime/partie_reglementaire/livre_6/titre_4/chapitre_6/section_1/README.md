@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VI : Production et marchés](../../../README.md) › [Titre IV : La valorisation des produits agricoles, forestiers ou alimentaires et des produits de la mer](../../README.md) › [Chapitre VI : Dispositions particulières relatives aux vins bénéficiant d'une indication géographique protégée](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

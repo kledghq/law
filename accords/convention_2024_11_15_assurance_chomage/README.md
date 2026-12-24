@@ -4,7 +4,7 @@ Agréée par arrêté du 19 décembre 2024 (JORFTEXT000050797861), qui rend ses 
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051473023
 
-Written by `python3 -I scripts/accords.py sync`: do not edit.
+Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 ## Subdivisions
 

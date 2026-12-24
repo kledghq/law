@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../../../README.md) › [Livre III : La formation professionnelle continue](../../../../../README.md) › [Titre III : Financement de la formation professionnelle continue](../../../../README.md) › [Chapitre II : Organismes collecteurs paritaires agréés](../../../README.md) › [Section 1 : Dispositions générales](../../README.md) › [Sous-section 3 : Gestion des fonds](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

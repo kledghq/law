@@ -2,7 +2,7 @@
 
 [Code de justice administrative](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Les tribunaux administratifs et les cours administratives d'appel](../../../README.md) › [Titre II : Organisation et fonctionnement](../../README.md) › [Chapitre II : Fonctionnement des tribunaux administratifs et des cours administratives d'appel](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

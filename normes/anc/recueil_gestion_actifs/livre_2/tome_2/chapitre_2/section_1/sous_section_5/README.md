@@ -1,6 +1,6 @@
 # Sous-section 5 : Valeur estimée du patrimoine
 
-2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

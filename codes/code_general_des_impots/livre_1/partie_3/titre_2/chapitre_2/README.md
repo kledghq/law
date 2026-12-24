@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Troisième partie : Dispositions communes aux première et deuxième parties](../../README.md) › [Titre II : Dispositions diverses](../README.md)
 
-9 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

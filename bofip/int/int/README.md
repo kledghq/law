@@ -1,6 +1,6 @@
 # BOFiP, INT / INT
 
-62 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+62 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-0000476](boi_annx_0000476.md): ANNEXE - INT - Echange de lettres des 28 mai 2018 et 29 janvier 2019 entre les autorités compétentes françaises et argentines relatif à l'exonération des intérêts bénéficiant d'une garantie publique
 - [BOI-ANNX-000092](boi_annx_000092.md): ANNEXE - INT - Échange de lettres des 5 et 14 décembre 1983 entre la France et le Maroc relatif aux bénéfices d'entreprises, contrats clés en main

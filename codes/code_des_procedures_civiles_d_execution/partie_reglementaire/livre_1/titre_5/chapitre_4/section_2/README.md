@@ -2,7 +2,7 @@
 
 [Code des procédures civiles d'exécution](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE Ier : DISPOSITIONS GÉNÉRALES](../../../README.md) › [TITRE V : LES DIFFICULTÉS D'EXÉCUTION](../../README.md) › [Chapitre IV : Procédure d'indemnisation en cas de refus du concours de la force publique](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE V : POLICES MUNICIPALES](../../../README.md) › [TITRE Ier : AGENTS DE POLICE MUNICIPALE](../../README.md) › [Chapitre IV : Commission consultative des polices municipales](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

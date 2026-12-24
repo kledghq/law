@@ -2,7 +2,7 @@
 
 [Code des procédures civiles d'exécution](../../../README.md) › [Partie législative](../../README.md) › [LIVRE III : LA SAISIE IMMOBILIÈRE](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

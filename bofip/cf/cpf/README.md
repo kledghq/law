@@ -1,6 +1,6 @@
 # BOFiP, CF / CPF
 
-22 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+22 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CF-CPF](boi_cf_cpf.md): CF - Obligations des contribuables liées au contrôle et à la prévention de la fraude
 - [BOI-CF-CPF-10](boi_cf_cpf_10.md): CF - Obligations comptables liées au contrôle

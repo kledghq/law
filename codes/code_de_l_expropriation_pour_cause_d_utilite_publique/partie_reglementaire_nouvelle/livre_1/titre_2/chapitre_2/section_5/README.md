@@ -2,7 +2,7 @@
 
 [Code de l'expropriation pour cause d'utilité publique](../../../../../README.md) › [Partie réglementaire nouvelle](../../../../README.md) › [LIVRE Ier : UTILITÉ PUBLIQUE](../../../README.md) › [TITRE II : DÉCLARATION DE L'UTILITÉ PUBLIQUE](../../README.md) › [Chapitre II : Dispositions particulières à l'utilité publique de certaines opérations](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : L'organisation des enseignements scolaires.](../../../README.md) › [Titre III : Les enseignements du second degré.](../../README.md) › [Chapitre VI : Dispositions propres aux formations technologiques.](../README.md)
 
-27 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+27 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

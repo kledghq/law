@@ -1,6 +1,6 @@
 # Section 1 : Résultat des opérations sur actifs et passifs de titrisation
 
-9 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

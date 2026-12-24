@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE IV : POLICE NATIONALE ET GENDARMERIE NATIONALE](../../../README.md) › [TITRE Ier : POLICE NATIONALE](../../README.md) › [Chapitre III : Etablissements publics de la police nationale](../README.md)
 
-26 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+26 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

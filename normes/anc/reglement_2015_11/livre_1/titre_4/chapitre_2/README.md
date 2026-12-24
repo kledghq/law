@@ -1,6 +1,6 @@
 # Chapitre II : Les provisions techniques correspondant aux opérations d’assurance sur la vie, d’assurance nuptialité-natalité et de capitalisation
 
-11 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code général des impôts](../README.md)
 
-2158 articles, 189 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2158 articles, 189 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

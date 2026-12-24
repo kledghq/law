@@ -2,7 +2,7 @@
 
 [Livre des procédures fiscales](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Première partie : Partie législative](../../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../../README.md) › [Chapitre IV : Les délais de prescription](../../../README.md) › [Section I : Impôts directs et taxes assimilées](../../README.md) › [I : Impôts directs d'État](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, ENR / DG
 
-65 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+65 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ENR-DG](boi_enr_dg.md): ENR – Dispositions générales
 - [BOI-ENR-DG-10](boi_enr_dg_10.md): ENR - Dispositions générales - Principes applicables aux formalités de l'enregistrement et de la publicité foncière

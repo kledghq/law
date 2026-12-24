@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../README.md) › [Partie législative](../../../../README.md) › [CINQUIÈME PARTIE : LA COOPÉRATION LOCALE](../../../README.md) › [LIVRE VIII : DISPOSITIONS PARTICULIÈRES](../../README.md) › [TITRE III : DISPOSITIONS APPLICABLES À MAYOTTE](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../README.md) › [Partie législative](../../../README.md) › [Livre Ier : La monnaie](../../README.md) › [Titre III : Les instruments de la monnaie scripturale](../README.md)
 
-86 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+86 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

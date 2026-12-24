@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : Faune et flore](../../../README.md) › [Titre III : Pêche en eau douce et gestion des ressources piscicoles](../../README.md) › [Chapitre II : Préservation des milieux aquatiques et protection du patrimoine piscicole](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

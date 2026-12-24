@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ](../../../README.md) › [TITRE VI : LES DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [Chapitre Ier : Dispositions relatives à l'outre-mer](../README.md)
 
-22 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

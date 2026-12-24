@@ -1,6 +1,6 @@
 # BOFiP, REC / FORCE
 
-49 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+49 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-REC-FORCE](boi_rec_force.md): REC - Mise en œuvre du recouvrement forcé
 - [BOI-REC-FORCE-10](boi_rec_force_10.md): REC - Mise en œuvre du recouvrement forcé - Règles générales relatives aux saisies de droit commun

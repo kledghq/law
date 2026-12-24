@@ -65,6 +65,7 @@ interleaved.
 - [The texts and their sources](docs/sources.md), and their licences
 - [OpenFisca comparisons](docs/openfisca.md)
 - [The npm package](docs/package.md) and [development](docs/development.md) (requirements, CI)
+- The tools that read the official sources and check the Catala against them: [kledghq/law-tools](https://github.com/kledghq/law-tools)
 
 ## Contributing
 

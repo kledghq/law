@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : Dispositions relatives à l'Outre-mer](../../../../README.md) › [Titre VI : Conditions d'application en Outre-mer des dispositions du livre IV relatif aux marchés](../../../README.md) › [Chapitre III : Dispositions particulières à la Polynésie française](../../README.md) › [Section 2 : Plateformes de négociation](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

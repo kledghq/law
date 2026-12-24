@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Les prestataires de services](../../README.md) › [Titre VII : Dispositions pénales](../README.md)
 
-20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code de la famille et de l'aide sociale](../../../README.md) › [Titre III : Aide sociale](../../README.md) › [Chapitre V : Aide sociale aux personnes agées](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

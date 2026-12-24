@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../README.md) › [Partie législative](../../../README.md) › [Livre VII : Dispositions relatives à l'outre-mer](../../README.md) › [Titre VI : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE IV RELATIF AUX MARCHÉS](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

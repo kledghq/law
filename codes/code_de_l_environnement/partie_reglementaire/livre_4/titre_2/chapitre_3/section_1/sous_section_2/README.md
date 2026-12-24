@@ -2,7 +2,7 @@
 
 [Code de l'environnement](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IV : Faune et flore](../../../../README.md) › [Titre II : Chasse](../../../README.md) › [Chapitre III : Permis de chasser](../../README.md) › [Section 1 : Examen pour la délivrance du permis de chasser](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

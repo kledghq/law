@@ -2,7 +2,7 @@
 
 [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](../README.md)
 
-29 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+29 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

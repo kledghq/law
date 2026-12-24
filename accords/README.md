@@ -1,7 +1,7 @@
 # Accords
 
 Texts of social law outside the codes: agreements of the social partners (KALI), annexes of décrets
-with their own numbering (LEGI), decisions published by the joint bodies (Unédic, AGS). Written by `python3 -I scripts/accords.py sync`: do not edit.
+with their own numbering (LEGI), decisions published by the joint bodies (Unédic, AGS). Written by `python3 -I law-tools/sync/accords.py sync`: do not edit.
 
 - [Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises](agirc_arrco_circulaire_2019_1_drj/README.md)
 - [Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année](agirc_arrco_parametres_apec/README.md)

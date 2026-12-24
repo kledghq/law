@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre VII : Régimes divers - Dispositions diverses](../../../README.md) › [Titre III : Dispositions communes aux régimes complémentaires de salariés](../../README.md) › [Chapitre 1er : Constitution et fonctionnement des régimes complémentaires de salariés](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

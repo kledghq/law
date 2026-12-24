@@ -1,6 +1,6 @@
 # BOFiP, IR / GENERAL
 
-4 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+4 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IR-CDHR](boi_ir_cdhr.md): IR - Contribution différentielle sur les hauts revenus
 - [BOI-IR-CDHR-10](boi_ir_cdhr_10.md): IR - Contribution différentielle sur les hauts revenus - Champ d’application, assiette et calcul de la contribution

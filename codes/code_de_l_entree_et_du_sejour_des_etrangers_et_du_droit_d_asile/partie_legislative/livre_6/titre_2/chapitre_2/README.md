@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../README.md) › [Partie législative](../../../README.md) › [Livre VI : DÉCISIONS D'ÉLOIGNEMENT](../../README.md) › [Titre II : REMISE AUX AUTORITÉS D'UN AUTRE ÉTAT MEMBRE DE L'UNION EUROPÉENNE](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

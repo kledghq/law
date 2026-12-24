@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../../README.md) › [Titre II : Administration, fonctionnement et personnel des organismes](../../../README.md) › [Chapitre 3 : Personnel](../../README.md) › [Section 2 : Agents de direction et agents comptables](../README.md)
 
-30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

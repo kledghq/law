@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE IV : LES DISPOSITIONS RELATIVES AU GAZ](../../../../README.md) › [TITRE IV : LA COMMERCIALISATION](../../../README.md) › [Chapitre III : Le régime de la fourniture](../../README.md) › [Section 4 : Fourniture de secours](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

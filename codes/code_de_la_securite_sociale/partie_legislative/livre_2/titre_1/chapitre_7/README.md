@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../README.md) › [Partie législative](../../../README.md) › [Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses](../../README.md) › [Titre I : Organismes locaux et régionaux - Organismes à circonscription nationale](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code du cinéma et de l'image animée](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre II : Professions et activités](../../../../../README.md) › [Titre Ier : Exercice des professions et activités du cinéma](../../../../README.md) › [Chapitre II : Secteur de l'exploitation cinématographique](../../../README.md) › [Section 5 : Groupements, ententes et engagements de programmation cinématographique](../../README.md) › [Sous-section 1 : Agrément des groupements et ententes de programmation](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

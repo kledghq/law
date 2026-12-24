@@ -1,6 +1,6 @@
 # BOFiP, TCA / POLL
 
-17 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+17 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BAREME-000039](boi_bareme_000039.md): BAREME - TCA - Taxe générale sur les activités polluantes
 - [BOI-LETTRE-000253](boi_lettre_000253.md): LETTRE - TCA - Modèle d'attestation pour l'achat en suspension

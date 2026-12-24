@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../README.md) › [Partie réglementaire](../README.md)
 
-695 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+695 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

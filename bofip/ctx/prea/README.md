@@ -1,6 +1,6 @@
 # BOFiP, CTX / PREA
 
-12 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+12 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-CTX-PREA](boi_ctx_prea.md): CTX – Contentieux de l'assiette de l'impôt – Procédure préalable devant le service
 - [BOI-CTX-PREA-10](boi_ctx_prea_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure préalable devant le service - Règles générales applicables à l'ensemble des réclamations

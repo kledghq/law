@@ -2,7 +2,7 @@
 
 [Code de la route](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre IV : L'usage des voies.](../../../README.md) › [Titre Ier : Dispositions générales.](../../README.md) › [Chapitre II : Conduite des véhicules et circulation des piétons](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

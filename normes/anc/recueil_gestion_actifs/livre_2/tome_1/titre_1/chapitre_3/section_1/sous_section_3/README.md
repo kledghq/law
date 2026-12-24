@@ -1,6 +1,6 @@
 # Sous-section 3 : Autres actifs de titrisation Sous-sous-section 1 - Actifs venant en garantie de titrisation synthétique
 
-4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # BOFiP, IS / GEO
 
-29 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+29 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-GEO](boi_is_geo.md): IS - Régimes territoriaux et sectoriels
 - [BOI-IS-GEO-10](boi_is_geo_10.md): IS - Régime territorial spécifique à l'outre-mer

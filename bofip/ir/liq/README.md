@@ -1,6 +1,6 @@
 # BOFiP, IR / LIQ
 
-29 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+29 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IR-LIQ](boi_ir_liq.md): IR - Liquidation
 - [BOI-IR-LIQ-10](boi_ir_liq_10.md): IR - Liquidation - Détermination du quotient familial

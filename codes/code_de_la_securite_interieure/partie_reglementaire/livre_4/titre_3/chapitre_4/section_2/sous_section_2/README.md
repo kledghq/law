@@ -2,7 +2,7 @@
 
 [Code de la sécurité intérieure](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE IV : POLICE NATIONALE ET GENDARMERIE NATIONALE](../../../../README.md) › [TITRE III : DISPOSITIONS COMMUNES](../../../README.md) › [Chapitre IV : Déontologie de la police nationale et de la gendarmerie nationale](../../README.md) › [Section 2 : Principes généraux](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

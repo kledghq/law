@@ -1,6 +1,6 @@
 # BOFiP, IS / DEF
 
-10 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+10 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-DEF](boi_is_def.md): IS - Déficits et moins-values nettes à long terme
 - [BOI-IS-DEF-10](boi_is_def_10.md): IS - Déficits et moins-values nettes à long terme - Report en avant

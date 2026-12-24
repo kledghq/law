@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Deuxième partie : Les enseignements scolaires](../../../../README.md) › [Livre IV : Les établissements d'enseignement scolaire](../../../README.md) › [Titre II : Les collèges et les lycées](../../README.md) › [Chapitre Ier : Organisation et fonctionnement des établissements publics locaux d'enseignement.](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

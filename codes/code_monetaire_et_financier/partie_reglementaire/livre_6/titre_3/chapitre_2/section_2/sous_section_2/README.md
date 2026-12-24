@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VI : Les institutions en matière bancaire et financière](../../../../README.md) › [Titre III : Coopération, échanges d'informations et surveillance complémentaire des conglomérats financiers](../../../README.md) › [Chapitre II : Coopération et échange d'informations avec l'étranger](../../README.md) › [Section 2 : Autres dispositions](../README.md)
 
-5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+5 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

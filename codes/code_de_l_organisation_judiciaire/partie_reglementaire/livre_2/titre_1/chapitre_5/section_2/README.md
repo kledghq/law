@@ -2,7 +2,7 @@
 
 [Code de l'organisation judiciaire](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE II : JURIDICTIONS DU PREMIER DEGRE](../../../README.md) › [TITRE IER : LE TRIBUNAL DE GRANDE INSTANCE](../../README.md) › [Chapitre V : Dispositions particulières aux départements du Bas-Rhin, du Haut-Rhin et de la Moselle](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

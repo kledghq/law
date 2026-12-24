@@ -2,7 +2,7 @@
 
 [Code rural et de la pêche maritime](../../../../README.md) › [Partie législative](../../../README.md) › [Livre VI : Production et marchés](../../README.md) › [Titre IX : Observatoire des distorsions](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

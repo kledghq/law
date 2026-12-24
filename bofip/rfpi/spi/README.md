@@ -1,6 +1,6 @@
 # BOFiP, RFPI / SPI
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RFPI-SPI](boi_rfpi_spi.md): RFPI - Plus-values immobilières – Plus‑values de cession de titres de sociétés à prépondérance immobilière
 - [BOI-RFPI-SPI-10](boi_rfpi_spi_10.md): RFPI - Plus-values de cession de titres de sociétés à prépondérance immobilière ‑ Champ d'application

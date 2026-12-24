@@ -1,6 +1,6 @@
 # Chapitre 2 : Comptabilisation des comptes et plans d'épargne-logement dans les établissements habilités à recevoir des dépôts d'épargne-logement et à consentir des prêts d'épargne-logement
 
-12 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

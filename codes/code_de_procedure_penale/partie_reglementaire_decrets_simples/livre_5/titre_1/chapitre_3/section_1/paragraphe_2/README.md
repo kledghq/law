@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../../README.md) › [Livre V : Des procédures d'exécution](../../../../README.md) › [Titre Ier : De l'exécution des sentences pénales](../../../README.md) › [Chapitre III : Des juridictions de l'application des peines](../../README.md) › [Section 1 : Etablissement et composition](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

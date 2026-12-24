@@ -1,6 +1,6 @@
 # BOFiP, RES / EAT
 
-9 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+9 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RES-EAT](boi_res_eat.md): RES - Impositions sur les énergies, les alcools et les tabacs
 - [BOI-RES-EAT-000131](boi_res_eat_000131.md): RES - Impositions sur les énergies, les alcools et les tabacs - Tarif réduit d’accise sur l’électricité en cas de sous-traitance de l'exploitation d'une installation de production d'énergie pour les besoins d'activités non industrielles ou non électro-intensives

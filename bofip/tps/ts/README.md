@@ -1,6 +1,6 @@
 # BOFiP, TPS / TS
 
-13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+13 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-TPS-TS](boi_tps_ts.md): Taxes et participations sur les salaires - Taxe sur les salaires
 - [BOI-TPS-TS-10](boi_tps_ts_10.md): Taxes et participations sur les salaires - Taxe sur les salaires - Champ d'application et territorialité

@@ -2,7 +2,7 @@
 
 [Code de justice militaire (nouveau)](../README.md)
 
-112 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+112 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

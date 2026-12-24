@@ -2,7 +2,7 @@
 
 [Code de justice administrative](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre VIII : Les voies de recours.](../../README.md) › [Titre III : Autres voies de recours](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

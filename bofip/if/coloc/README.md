@@ -1,6 +1,6 @@
 # BOFiP, IF / COLOC
 
-51 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+51 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-ANNX-000344](boi_annx_000344.md): ANNEXE - IF - Capitalisation du taux de cotisation foncière des entreprises (CFE) - Conditions de mise en réserve et d'utilisation des droits à augmentation selon les règles de fixation du taux de CFE
 - [BOI-IF-COLOC](boi_if_coloc.md): IF - Collectivités territoriales et structures de coopération intercommunale

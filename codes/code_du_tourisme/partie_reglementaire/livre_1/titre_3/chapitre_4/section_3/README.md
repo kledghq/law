@@ -2,7 +2,7 @@
 
 [Code du tourisme](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE Ier : ORGANISATION GÉNÉRALE DU TOURISME.](../../../README.md) › [TITRE III : LES COLLECTIVITÉS TERRITORIALES ET LEURS GROUPEMENTS.](../../README.md) › [Chapitre IV : Groupements intercommunaux.](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

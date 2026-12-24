@@ -2,7 +2,7 @@
 
 [Code civil](../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../README.md) › [Titre IV : Des engagements qui se forment sans convention](../../../README.md) › [Chapitre Ier : Des quasi-contrats.](../../README.md) › [Section 3 : L'obligation plurale](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

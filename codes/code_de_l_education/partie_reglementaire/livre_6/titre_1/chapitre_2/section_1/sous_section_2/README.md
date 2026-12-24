@@ -2,7 +2,7 @@
 
 [Code de l'éducation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../../../README.md) › [Titre Ier : L'organisation générale des enseignements](../../../README.md) › [Chapitre II : Accès aux études supérieures / Chapitre II : Déroulement des études supérieures](../../README.md) › [Section 1 : Le premier cycle / Section unique](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

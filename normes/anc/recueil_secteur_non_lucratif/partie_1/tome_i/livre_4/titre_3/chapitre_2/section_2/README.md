@@ -1,6 +1,6 @@
 # Section 2 : Compte de résultat par origine et destination
 
-15 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

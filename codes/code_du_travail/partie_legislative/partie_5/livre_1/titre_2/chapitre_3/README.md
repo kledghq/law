@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../README.md) › [Partie législative](../../../../README.md) › [Cinquième partie : L'emploi](../../../README.md) › [Livre Ier : Les dispositifs en faveur de l'emploi](../../README.md) › [TITRE II : AIDES AU MAINTIEN ET À LA SAUVEGARDE DE L'EMPLOI](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

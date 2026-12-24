@@ -2,7 +2,7 @@
 
 [Code de l'énergie](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE VIII : LES DISPOSITIONS RELATIVES À L'HYDROGÈNE](../../README.md) › [TITRE II : LES GARANTIES DE TRAÇABILITÉ ET D'ORIGINE](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

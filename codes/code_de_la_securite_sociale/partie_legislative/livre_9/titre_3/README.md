@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../README.md) › [Partie législative](../../README.md) › [Livre IX : Dispositions relatives à la protection sociale complémentaire et supplémentaire des salariés et non salariés et aux institutions à caractère paritaire](../README.md)
 
-151 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+151 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

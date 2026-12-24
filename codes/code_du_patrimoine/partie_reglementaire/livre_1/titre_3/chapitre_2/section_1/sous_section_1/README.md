@@ -2,7 +2,7 @@
 
 [Code du patrimoine](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE Ier : DISPOSITIONS COMMUNES À L'ENSEMBLE DU PATRIMOINE CULTUREL](../../../../README.md) › [TITRE III : DÉPÔT LÉGAL](../../../README.md) › [Chapitre II : Modalités et organisation du dépôt légal](../../README.md) › [Section 1 : Dépôt légal à la Bibliothèque nationale de France](../README.md)
 
-7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

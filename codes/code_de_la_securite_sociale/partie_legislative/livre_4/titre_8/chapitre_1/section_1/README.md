@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches)](../../../README.md) › [Titre VIII : Dispositions communes avec d'autres branches - Dispositions diverses et d'application](../../README.md) › [Chapitre 1er : Dispositions communes aux assurances sociales et aux accidents du travail](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

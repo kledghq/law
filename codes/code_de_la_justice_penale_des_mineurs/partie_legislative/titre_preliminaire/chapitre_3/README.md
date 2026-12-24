@@ -2,7 +2,7 @@
 
 [Code de la justice pénale des mineurs](../../../README.md) › [Partie législative](../../README.md) › [TITRE PRÉLIMINAIRE : DES PRINCIPES GÉNÉRAUX DE LA JUSTICE PÉNALE DES MINEURS](../README.md)
 
-4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+4 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

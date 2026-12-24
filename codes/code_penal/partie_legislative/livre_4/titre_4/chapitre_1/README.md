@@ -2,7 +2,7 @@
 
 [Code pénal](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : Des crimes et délits contre la nation, l'Etat et la paix publique](../../README.md) › [Titre IV : Des atteintes à la confiance publique](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

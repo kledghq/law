@@ -2,7 +2,7 @@
 
 [Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Intermédiaires d'assurance](../../README.md) › [Titre III : Dispositions spéciales aux courtiers et sociétés de courtage d'assurance](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

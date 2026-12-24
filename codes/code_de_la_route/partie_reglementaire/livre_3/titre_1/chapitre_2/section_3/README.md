@@ -2,7 +2,7 @@
 
 [Code de la route](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : Le véhicule.](../../../README.md) › [Titre Ier : Dispositions techniques.](../../README.md) › [Chapitre II : Poids et dimensions](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

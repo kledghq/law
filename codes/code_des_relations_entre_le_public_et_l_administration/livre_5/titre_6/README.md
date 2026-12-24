@@ -2,7 +2,7 @@
 
 [Code des relations entre le public et l'administration](../../README.md) › [Livre V : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
 
-25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

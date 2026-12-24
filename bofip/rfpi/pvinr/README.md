@@ -1,6 +1,6 @@
 # BOFiP, RFPI / PVINR
 
-12 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+12 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-RFPI-PVINR](boi_rfpi_pvinr.md): RFPI - Prélèvement sur les plus values immobilières des non-résidents
 - [BOI-RFPI-PVINR-10](boi_rfpi_pvinr_10.md): RFPI - Prélèvement sur les plus values immobilières des non-résidents - Champ d'application

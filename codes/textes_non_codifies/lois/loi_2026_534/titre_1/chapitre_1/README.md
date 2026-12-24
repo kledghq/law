@@ -2,7 +2,7 @@
 
 [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](../../README.md) › [Titre IER : AMÉLIORER LA DÉTECTION DE LA FRAUDE FISCALE ET SOCIALE](../README.md)
 
-38 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+38 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

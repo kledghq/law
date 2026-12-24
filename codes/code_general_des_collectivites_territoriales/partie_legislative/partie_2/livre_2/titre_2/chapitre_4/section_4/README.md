@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [DEUXIÈME PARTIE : LA COMMUNE](../../../../README.md) › [LIVRE II : ADMINISTRATION ET SERVICES COMMUNAUX](../../../README.md) › [TITRE II : SERVICES COMMUNAUX](../../README.md) › [CHAPITRE IV : Services publics industriels et commerciaux](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -1,6 +1,6 @@
 # Chapitre 2 : Modèles de bilan et compte de résultat des OPCI
 
-21 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+21 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

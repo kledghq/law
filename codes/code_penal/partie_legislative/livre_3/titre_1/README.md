@@ -2,7 +2,7 @@
 
 [Code pénal](../../../README.md) › [Partie législative](../../README.md) › [Livre III : Des crimes et délits contre les biens](../README.md)
 
-62 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+62 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -1,6 +1,6 @@
 # Section 6 : Comptabilisation et évaluation des instruments financiers à terme
 
-10 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+10 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

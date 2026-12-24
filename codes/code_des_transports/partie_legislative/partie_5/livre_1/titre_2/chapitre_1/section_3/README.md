@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../README.md) › [LIVRE IER : LE NAVIRE](../../../README.md) › [TITRE II : REGIMES DE RESPONSABILITE](../../README.md) › [Chapitre Ier : Régime général de responsabilité](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+6 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

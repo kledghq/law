@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../README.md) › [LIVRE II : ADMINISTRATION ET SERVICES COMMUNAUX](../../../README.md) › [TITRE II : SERVICES COMMUNAUX](../../README.md) › [CHAPITRE V : Défense extérieure contre l'incendie](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

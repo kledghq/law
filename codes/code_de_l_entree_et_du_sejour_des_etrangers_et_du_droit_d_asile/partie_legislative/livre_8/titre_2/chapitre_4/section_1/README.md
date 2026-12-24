@@ -2,7 +2,7 @@
 
 [Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre VIII : CONTRÔLES ET SANCTIONS](../../../README.md) › [Titre II : SANCTIONS](../../README.md) › [Chapitre IV : MANQUEMENT À L'EXÉCUTION D'UNE DÉCISION D'ÉLOIGNEMENT](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

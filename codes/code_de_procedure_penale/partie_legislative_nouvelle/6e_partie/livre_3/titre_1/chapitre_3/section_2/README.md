@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [6E PARTIE : PROCÉDURES PARTICULIÈRES](../../../../README.md) › [Livre III : PROCÉDURES APPLICABLES À CERTAINES PERSONNES POURSUIVIES](../../../README.md) › [Titre IER : PROCÉDURE APPLICABLE AUX PERSONNES MORALES](../../README.md) › [Chapitre 3 : Réponses pénales applicables aux personnes morales](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

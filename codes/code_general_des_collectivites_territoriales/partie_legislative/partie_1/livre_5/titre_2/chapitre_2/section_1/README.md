@@ -2,7 +2,7 @@
 
 [Code général des collectivités territoriales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [LIVRE V : DISPOSITIONS ÉCONOMIQUES](../../../README.md) › [TITRE II : SOCIÉTÉS D'ÉCONOMIE MIXTE LOCALES](../../README.md) › [CHAPITRE II : Composition du capital et concours financiers des collectivités territoriales et de leurs groupements](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

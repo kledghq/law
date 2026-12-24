@@ -2,7 +2,7 @@
 
 [Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Cinquième partie : L'emploi](../../../../README.md) › [Livre II : Dispositions applicables à certaines catégories de travailleurs](../../../README.md) › [Titre Ier : Travailleurs handicapés](../../README.md) › [Chapitre II : Obligation d'emploi des travailleurs handicapés, mutilés de guerre et assimilés](../README.md)
 
-17 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+17 articles, 5 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

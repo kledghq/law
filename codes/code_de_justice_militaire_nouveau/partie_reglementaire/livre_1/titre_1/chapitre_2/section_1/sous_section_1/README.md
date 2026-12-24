@@ -2,7 +2,7 @@
 
 [Code de justice militaire (nouveau)](../../../../../../README.md) › [Partie réglementaire : Décrets en Conseil d'Etat / Partie réglementaire : Décrets simples](../../../../../README.md) › [LIVRE Ier : ORGANISATION ET COMPETENCE DE LA JUSTICE MILITAIRE](../../../../README.md) › [TITRE Ier : ORGANISATION](../../../README.md) › [Chapitre II : Des juridictions des forces armées en temps de guerre](../../README.md) › [Section 1 : Statuts particuliers des corps spéciaux et d'assimilés spéciaux](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

@@ -2,7 +2,7 @@
 
 [Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../README.md) › [LIVRE III : LES PORTS MARITIMES](../../../README.md) › [TITRE IER : ORGANISATION DES PORTS MARITIMES](../../README.md) › [Chapitre IV : Ports maritimes relevant des collectivités territoriales et de leurs groupements](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

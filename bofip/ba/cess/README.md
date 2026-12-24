@@ -1,6 +1,6 @@
 # BOFiP, BA / CESS
 
-8 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+8 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-BA-CESS](boi_ba_cess.md): BA - Cession ou cessation d'activité
 - [BOI-BA-CESS-10](boi_ba_cess_10.md): BA - Cession ou cessation d'activité - Règles spécifiques aux bénéfices agricoles

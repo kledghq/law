@@ -2,7 +2,7 @@
 
 [Code général de la fonction publique](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../../README.md) › [Titre IV : INSTANCES CONSULTATIVES SUPÉRIEURES](../../../README.md) › [Chapitre V : CONSEIL SUPÉRIEUR DE LA FONCTION PUBLIQUE HOSPITALIÈRE](../../README.md) › [Section 4 : Fonctionnement](../README.md)
 
-11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

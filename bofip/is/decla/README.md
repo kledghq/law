@@ -1,6 +1,6 @@
 # BOFiP, IS / DECLA
 
-15 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+15 documents. Written by `python3 -I law-tools/sync/bofip.py sync` from the BOFiP export: do not edit.
 
 - [BOI-IS-DECLA](boi_is_decla.md): IS - Obligations déclaratives et de paiement
 - [BOI-IS-DECLA-10](boi_is_decla_10.md): IS - Obligations déclaratives

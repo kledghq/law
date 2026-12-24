@@ -1,6 +1,6 @@
 # Code du domaine de l'Etat
 
-473 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+473 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

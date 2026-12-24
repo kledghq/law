@@ -2,7 +2,7 @@
 
 [Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Professions de santé](../../../../../README.md) › [Livre III : Auxiliaires médicaux](../../../../README.md) › [Titre II : Professions de masseur-kinésithérapeute et de pédicure-podologue](../../../README.md) › [Chapitre II : Pédicure-podologue](../../README.md) › [Section 4 : Déontologie des pédicures-podologues](../README.md)
 
-9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+9 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 

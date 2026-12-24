@@ -1,6 +1,6 @@
 # Chapitre 3 : Contenu de l’annexe des comptes annuels des OPC à capital variable
 
-26 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+26 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

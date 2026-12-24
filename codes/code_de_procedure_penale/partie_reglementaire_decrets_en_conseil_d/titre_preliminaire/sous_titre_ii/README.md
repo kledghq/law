@@ -2,7 +2,7 @@
 
 [Code de procédure pénale](../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../README.md) › [Titre préliminaire : De l'action publique et de l'action civile](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -39,8 +39,8 @@ best read on the page cited. The 2026
 regulations are not yet folded into the consolidated texts; each README
 lists those that amend it.
 
-`scripts/anc_lines.sh` extracts the PDF files (macOS, PDFKit), and
-`python3 -I scripts/normes.py sync` writes `normes/`; `normes.py check`
+`law-tools/sync/anc_lines.sh` extracts the PDF files (macOS, PDFKit), and
+`scripts/tools.sh normes.py sync` writes `normes/`; `normes.py check`
 fails when it differs, or when the words of an article are not those of its
 lines in the PDF, in the same order. An article of `normes/` turns into
 Catala with `normes.py implement` (see [Writing rules](writing-rules.md)); its `.catala_fr`
@@ -57,10 +57,10 @@ between the cells of a row, without the dotted fields), then the text of
 its notice. A form's arithmetic is not law: its source is the form and its
 notice, which the parts in Catala quote word for word.
 
-The PDF files come from impots.gouv.fr (URLs in `scripts/formulaires.py`)
+The PDF files come from impots.gouv.fr (URLs in `law-tools/sync/formulaires.py`)
 and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
-`ANC_DIR=~/legal-data/impots scripts/anc_lines.sh` turns them into lines.
-`python3 -I scripts/formulaires.py sync` writes `formulaires/`;
+`ANC_DIR=~/legal-data/impots law-tools/sync/anc_lines.sh` turns them into lines.
+`scripts/tools.sh formulaires.py sync` writes `formulaires/`;
 `formulaires.py check` fails when it differs, or when a part in Catala does
 not quote its text; `formulaires.py implement` turns a part into Catala
 (module `Ca3_2026_cadre_b`).
@@ -77,14 +77,14 @@ the rounding rule in Catala (`ca3Totals`).
 ### Agreements and texts of the social partners (accords/)
 
 Rates of payroll contributions set outside the codes: unemployment
-insurance, AGS, AGIRC-ARRCO, APEC, prévoyance des cadres. `scripts/accords.py`
+insurance, AGS, AGIRC-ARRCO, APEC, prévoyance des cadres. `law-tools/sync/accords.py`
 lists each text and the articles held. Texts in KALI (the agreements, the
 convention d'assurance chômage of 2024) or LEGI (the règlement of 2019) are
 read from the DILA dumps (`~/legal-data/kali`, `~/legal-data/legi`); the
 others (the convention of 2017, the Agirc-Arrco circulars, the communiqués of
 the AGS) from the documents of their issuer under
 `~/legal-data/accords/{raw,text}`, PDF turned into text by
-`scripts/macos/pdf_text.swift`. `python3 -I scripts/accords.py sync` writes
+`law-tools/sync/macos/pdf_text.swift`. `scripts/tools.sh accords.py sync` writes
 `accords/` (one `.md` per article, its versions with their dates);
 `accords.py check` fails when it differs from the source or when an article
 in Catala does not quote its text; `accords.py implement accords/.../article_N.md`

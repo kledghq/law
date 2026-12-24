@@ -2,7 +2,7 @@
 
 [Code civil](../../../README.md) › [Livre IV : Des sûretés](../../README.md) › [Titre II : Des sûretés réelles](../README.md)
 
-63 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+63 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

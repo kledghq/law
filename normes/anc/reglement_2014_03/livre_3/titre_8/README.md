@@ -1,6 +1,6 @@
 # Titre VIII : Comptes annuels et intermédiaires
 
-76 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+76 articles. Written by `python3 -I law-tools/sync/normes.py sync`: do not edit.
 
 ## Subdivisions
 

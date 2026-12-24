@@ -2,7 +2,7 @@
 
 [Code du travail](../../../README.md) › [Partie législative](../../README.md) › [Première partie : Les relations individuelles de travail](../README.md)
 
-25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 

@@ -2,7 +2,7 @@
 
 [Code monétaire et financier](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre V : Les prestataires de services](../../../README.md) › [Titre Ier : Etablissements du secteur bancaire](../../README.md) › [Chapitre III : Les établissements de crédit spécialisés](../README.md)
 
-20 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+20 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
