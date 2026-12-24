@@ -2,38 +2,45 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 5 : Etablissements de soins. ; Sous-section 4 bis : Dispositions relatives au financement de la médecine d'urgence_
 
-### Version à compter du 2021-02-27 | LEGIARTI000043186687
+### Version à compter du 2026-12-20 | LEGIARTI000055306996
 
-I.-Le montant de la dotation populationnelle mentionnée au 1° de l'article L.
-162-22-8-2 est fixé par arrêté des ministres chargés de la santé et de la
-sécurité sociale, pour chaque région, dans un délai de quinze jours suivant la
-publication de l'arrêté mentionné au I de l'article R. 162-33-4, selon les
-critères suivants :
+I. - L'arrêté des ministres chargés de la santé et de la sécurité sociale
+fixant, pour chaque région, le montant de la dotation populationnelle
+mentionnée au 1° de l'article L. 162-22-8-2, est pris dans le délai prévu au I
+de l'article R. 162-30.
 
-1° Les caractéristiques de la population résidente et non résidente du
+II. - Pour chaque région, la dotation populationnelle est déterminée en tenant
+compte des besoins de la population et des caractéristiques de l'offre de
+soins évalués à partir :
+
+1° Des caractéristiques de la population résidente et non résidente du
 territoire concerné ;
 
-2° Les caractéristiques du territoire concerné ;
+2° De l'état de santé de la population ;
 
-3° Les caractéristiques de l'offre de médecine de ville du territoire concerné
-;
+3° Des caractéristiques du territoire concerné ;
 
-4° Les caractéristiques de l'offre de médecine d'urgence, autorisée selon les
-modalités prévues au 2° et 3° de l'article R. 6123-1 du code de la santé
-publique, du territoire concerné ;
+4° De l'offre de soins de ville ;
 
-5° Les caractéristiques de l'état de santé de la population.
+5° De l'offre de médecine d'urgence autorisée selon les modalités prévues aux
+2° et 3° de l'article R. 6123-1 du code de la santé publique.
 
-II.-Pour encadrer la fixation des critères de répartition de la dotation
-populationnelle entre les régions, les ministres chargés de la santé et de la
-sécurité sociale précisent, en tant que de besoin, les critères mentionnés au
-I., leur durée d'application, ainsi que la trajectoire de réduction des
-inégalités dans l'allocation des ressources entre les régions.
+La répartition de la dotation populationnelle entre les régions tient compte,
+en outre, des financements antérieurement alloués aux établissements de santé,
+conformément à l'objectif de réduction progressive des inégalités dans
+l'allocation de ressources régionales mentionné au troisième alinéa du 1° de
+l'article L. 162-22-8-2.
 
-Le montant versé à chaque établissement est fixé par le directeur de l'agence
-régionale de santé sur la base de critères définis au niveau régional. Ces
-critères sont fixés après avis du comité mentionné à l'article R. 162-29 du
-présent code.
+Les critères et pondérations permettant le calcul du besoin régional ainsi que
+la durée d'application des trajectoires régionales de réduction des inégalités
+sont fixés par arrêté des ministres chargés de la santé et de la sécurité
+sociale.
 
-Cette dotation est versée par douzième par la caisse dont relève
-l'établissement en application des articles L. 174-2 et L. 174-18.
+III. - Le montant de la dotation populationnelle versé à chaque établissement
+de santé est arrêté par le directeur de l'agence régionale de santé sur la
+base de critères définis au niveau régional. Ces critères sont fixés après
+avis du comité mentionné à l'article R. 162-29.
+
+Cette dotation est versée, par douzième, par la caisse primaire d'assurance
+maladie dont relève l'établissement en application des articles L. 174-2 et L.
+174-18.

@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 5 : Etablissements de soins. ; Sous-section 7 : Inscription des spécialités pharmaceutiques sur la liste mentionnée à l'article L. 162-22-7_
 
-### Version à compter du 2026-01-01 | LEGIARTI000053285544
+### Version à compter du 2026-12-20 | LEGIARTI000055307005
 
 La liste des indicateurs retenus pour le calcul de la dotation mentionnée à
 l'article L. 162-23-15 est fixée par arrêté des ministres chargés de la santé
@@ -13,8 +13,7 @@ qu'au-delà d'un seuil d'activité fixé par arrêté des mêmes ministres.
 
 Les établissements exerçant les activités mentionnées aux 1°, 2° et 4° de
 l'article L. 162-22 peuvent bénéficier de la dotation complémentaire
-mentionnée à l'article L. 162-23-15 et faire l'objet d'une pénalité financière
-dans les conditions définies au même article.
+mentionnée à l'article L. 162-23-15.
 
 A l'issue du contrôle du recueil des indicateurs de qualité et de sécurité des
 soins, l'autorité en charge du contrôle procède à la rédaction d'un rapport

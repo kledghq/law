@@ -2,11 +2,10 @@
 
 _Partie réglementaire - Décrets simples ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 5 : Etablissements de soins. ; Sous-section 2 : Promotion de la pertinence des actes, des prestations et des prescriptions_
 
-### Version à compter du 2022-01-01 | LEGIARTI000044102690
+### Version à compter du 2026-12-20 | LEGIARTI000055306972
 
 I. – Le plan d'actions pluriannuel régional d'amélioration de la pertinence
-des soins mentionné aux articles L. 162-1-17, L. 162-30-2 et L. 162-30-3
-précise :
+des soins mentionné aux articles L. 162-30-2 et L. 162-30-3 précise :
 
 1° Le diagnostic de la situation régionale, réalisé sur un champ thématique
 délimité par la commission régionale de coordination des actions de l'agence

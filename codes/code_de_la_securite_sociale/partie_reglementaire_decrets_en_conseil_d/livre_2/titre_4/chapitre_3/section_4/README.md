@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses](../../../README.md) › [Titre IV : Ressources](../../README.md) › [Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -21,3 +21,7 @@
 - [Article R243-59-10](article_r243_59_10.md)
 - [Article R243-60](article_r243_60.md)
 - [Article R243-60-1](article_r243_60_1.md)
+- [Article R243-60-2](article_r243_60_2.md)
+- [Article R243-60-3](article_r243_60_3.md)
+- [Article R243-60-4](article_r243_60_4.md)
+- [Article R243-60-5](article_r243_60_5.md)

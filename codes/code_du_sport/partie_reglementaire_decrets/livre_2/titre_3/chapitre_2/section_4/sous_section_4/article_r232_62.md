@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 4 : Transport, analyse et conservation des échantillons_
 
-### Version à compter du 2019-04-15 | LEGIARTI000038386193
+### Version du 2019-04-15 au 2027-01-01 | LEGIARTI000038386193
 
 La personne chargée du contrôle transmet une copie du procès-verbal de
 contrôle à l'intéressé, le cas échéant, aux personnes investies de l'autorité

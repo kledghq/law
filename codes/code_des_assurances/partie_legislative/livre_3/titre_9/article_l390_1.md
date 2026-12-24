@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre III : Les entreprises. ; Titre IX : Dispositions applicables dans les îles Wallis et Futuna_
 
-### Version du 2024-01-01 au 2222-02-22 | LEGIARTI000048537618
+### Version du 2024-01-01 au 2027-01-01 | LEGIARTI000048537618
 
 Le présent livre est applicable dans les îles Wallis et Futuna, à l'exception
 de l'article L. 322-3-2 et des titres V, VI et VII.
@@ -45,7 +45,7 @@ n° 2023-393 du 24 mai 2023 portant réforme du régime des fusions, scissions
 apports partiels d'actifs et opérations transfrontalières des sociétés
 commerciales.
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548408
+### Version à compter du 2027-01-01 | LEGIARTI000053548408
 
 Le présent livre est applicable dans les îles Wallis et Futuna, à l'exception
 de l'article L. 322-3-2 et des titres V, VI et VII.

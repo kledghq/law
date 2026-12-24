@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2019-04-15 | LEGIARTI000038386185
+### Version du 2019-04-15 au 2027-01-01 | LEGIARTI000038386185
 
 Sont soumis aux dispositions de la présente section les contrôles diligentés,
 en application des 1°, 2°, 3° et 4° du I de l'article L. 232-5, par l'Agence

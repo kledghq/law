@@ -1,11 +1,11 @@
 # Codes
 
-Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-24 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
 - [Arrêté du 12 décembre 2012 portant fixation du plafond de la sécurité sociale pour l'année 2013](textes_non_codifies/arretes/arrete_2012_12_12_805244/README.md): 2 articles, 1 in Catala
-- [Arrêté du 13 décembre 2022 constatant pour l'année 2023 les montants révisés des tarifs de certaines impositions sur les biens et services indexés sur un indice, une quantité ou toute autre variable](textes_non_codifies/arretes/arrete_2022_12_13_820130/README.md): 48 articles, 3 in Catala
+- [Arrêté du 13 décembre 2022 constatant divers tarifs et seuils de régime d'impositions relatifs à certaines impositions sur les biens et services](textes_non_codifies/arretes/arrete_2022_12_13_820130/README.md): 48 articles, 3 in Catala
 - [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2025 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2025_12_15_165408/README.md): 3 articles, 1 in Catala
 - [Arrêté du 15 juin 2020 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2020_06_15_007291/README.md): 3 articles, 1 in Catala
@@ -109,7 +109,7 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Code de l'éducation](code_de_l_education/README.md): 5056 articles
 - [Code de l'énergie](code_de_l_energie/README.md): 3225 articles
 - [Code de l'entrée et du séjour des étrangers et du droit d'asile](code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md): 2508 articles, 3 in Catala
-- [Code de l'environnement](code_de_l_environnement/README.md): 7284 articles, 2 in Catala
+- [Code de l'environnement](code_de_l_environnement/README.md): 7287 articles, 2 in Catala
 - [Code de l'expropriation pour cause d'utilité publique](code_de_l_expropriation_pour_cause_d_utilite_publique/README.md): 372 articles
 - [Code de l'organisation judiciaire](code_de_l_organisation_judiciaire/README.md): 1022 articles
 - [Code de l'urbanisme](code_de_l_urbanisme/README.md): 2460 articles
@@ -124,17 +124,17 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Code de la propriété intellectuelle](code_de_la_propriete_intellectuelle/README.md): 1901 articles
 - [Code de la recherche](code_de_la_recherche/README.md): 1027 articles
 - [Code de la route](code_de_la_route/README.md): 1174 articles
-- [Code de la santé publique](code_de_la_sante_publique/README.md): 13698 articles
+- [Code de la santé publique](code_de_la_sante_publique/README.md): 13703 articles
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
-- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 61 in Catala
+- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7502 articles, 61 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
 - [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles, 1 in Catala
 - [Code de procédure pénale](code_de_procedure_penale/README.md): 8822 articles
-- [Code des assurances](code_des_assurances/README.md): 2405 articles
+- [Code des assurances](code_des_assurances/README.md): 2433 articles
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1451 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 133 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2860 articles, 133 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -152,9 +152,9 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Code du domaine public fluvial et de la navigation intérieure](code_du_domaine_public_fluvial_et_de_la_navigation_interieure/README.md): 1 article
 - [Code du patrimoine](code_du_patrimoine/README.md): 1647 articles
 - [Code du service national](code_du_service_national/README.md): 624 articles
-- [Code du sport](code_du_sport/README.md): 1918 articles
+- [Code du sport](code_du_sport/README.md): 1968 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11626 articles, 73 in Catala
+- [Code du travail](code_du_travail/README.md): 11595 articles, 73 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1383 articles
@@ -172,7 +172,7 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Code pénal](code_penal/README.md): 1302 articles, 1 in Catala
 - [Code pénitentiaire](code_penitentiaire/README.md): 1894 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
-- [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9881 articles
+- [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9886 articles
 - [Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002](textes_non_codifies/decrets/decret_2001_1069/README.md): 0 article
 - [Décret n°2002-1374 du 22 novembre 2002 modifiant l'article D. 242-17 du code de la sécurité sociale et portant fixation du plafond de la sécurité sociale pour 2003](textes_non_codifies/decrets/decret_2002_1374/README.md): 3 articles, 1 in Catala
 - [Décret n°2003-1159 du 4 décembre 2003 portant fixation du plafond de la sécurité sociale pour 2004](textes_non_codifies/decrets/decret_2003_1159/README.md): 0 article
@@ -201,7 +201,6 @@ Articles in force on 2026-12-21 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2024-688 du 5 juillet 2024 fixant les modalités de calcul des cotisations et contributions sociales des travailleurs indépendants](textes_non_codifies/decrets/decret_2024_688/README.md): 7 articles
 - [Décret n° 2024-951 du 23 octobre 2024 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2024_951/README.md): 3 articles, 1 in Catala
 - [Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2025_1228/README.md): 4 articles, 1 in Catala
-- [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
 - [Décret n° 2026-677 du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/decrets/decret_2026_677/README.md): 19 articles
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 926 articles, 24 in Catala
 - [Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1).](textes_non_codifies/lois/loi_2004_575/README.md): 86 articles, 1 in Catala

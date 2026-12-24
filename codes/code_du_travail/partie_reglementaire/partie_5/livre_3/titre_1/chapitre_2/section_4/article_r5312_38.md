@@ -2,10 +2,10 @@
 
 _Partie réglementaire ; Cinquième partie : L'emploi ; Livre III : Service public de l'emploi et placement ; Titre Ier : Le service public de l'emploi ; Chapitre II : Placement et accompagnement des demandeurs d'emploi. ; Section 4 : Système d'information concernant les demandeurs d'emploi et les salariés_
 
-### Version à compter du 2025-01-01 | LEGIARTI000050943213
+### Version à compter du 2026-12-23 | LEGIARTI000055315122
 
-I.-Est créé par l'opérateur France Travail un traitement automatisé de données
-à caractère personnel dénommé "Système d'information France Travail".
+I. - Est créé par l'opérateur France Travail un traitement automatisé de
+données à caractère personnel dénommé "Système d'information France Travail".
 
 Ce traitement est placé sous la responsabilité du directeur général de
 l'opérateur France Travail.
@@ -22,7 +22,7 @@ obligation fixée au responsable de traitement. Les opérations de traitement
 concernées ainsi que les responsables conjoints de traitement qui y sont
 associés sont déterminés par arrêté du ministre chargé de l'emploi.
 
-II.-Le traitement "Système d'information France Travail" a pour finalités :
+II. - Le traitement "Système d'information France Travail" a pour finalités :
 
 1° L'information, l'accueil, le développement des compétences
 professionnelles, l'amélioration de l'employabilité, l'aide au reclassement et
@@ -72,8 +72,8 @@ besoins de recrutement ;
 l'opérateur France Travail est chargé en application de l'article L. 5422-16 ;
 
 4° quinquies La réalisation des formalités incombant aux employeurs, notamment
-l'édition de l'attestation prévue à l'article R. 1234-9 et la prise en compte
-des relevés mentionnés à l'article L. 1251-46 ;
+celles prévues à l'article R. 1234-9 et la prise en compte des relevés
+mentionnés à l'article L. 1251-46 ;
 
 4° sexies Les échanges d'informations et de données entre l'opérateur France
 Travail et les employeurs, ainsi que l'information des salariés prévus aux

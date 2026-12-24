@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre IV : Organisations et régimes particuliers d'assurance ; Titre II : Le fonds de garantie ; Chapitre VII : Fonds de mutualisation des risques résultant d'émeutes_
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548365
+### Version à compter du 2027-01-01 | LEGIARTI000053548365
 
 La caisse centrale de réassurance ou une de ses filiales intégralement détenue
 par elle est désignée, par un arrêté du ministre chargé de l'économie pris sur

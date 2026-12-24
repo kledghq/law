@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre IV : La résolution des litiges - Le conseil de prud'hommes ; Titre V : Procédure devant le conseil de prud'hommes ; Chapitre IV : Conciliation et jugement ; Section 2 : Conciliation_
 
-### Version à compter du 2024-07-01 | LEGIARTI000049816260
+### Version à compter du 2026-12-23 | LEGIARTI000055315111
 
 Le bureau de conciliation et d'orientation peut, en dépit de toute exception
 de procédure et même si le défendeur ne comparaît pas, ordonner :
@@ -32,13 +32,14 @@ et de l'indemnité de fin de mission mentionnée à l'article L. 1251-32 ;
 litigieux.
 
 Au vu des pièces fournies par le salarié, il peut prendre une décision
-provisoire palliant l'absence de délivrance par l'employeur de l'attestation
-prévue à l'article R. 1234-9. Cette décision récapitule les éléments du modèle
-d'attestation prévu à l'article R. 1234-10, permettant au salarié d'exercer
-ses droits aux prestations mentionnées à l'article L. 5421-2.
+provisoire palliant l'absence de délivrance par l'employeur du document
+d'assurance chômage prévu à l'article R. 1234-9. Cette décision récapitule les
+éléments du modèle de document prévu à l'article R. 1234-10, permettant au
+salarié d'exercer ses droits aux prestations mentionnées à l'article L.
+5421-2.
 
 Cette décision ne libère pas l'employeur de ses obligations résultant des
-dispositions des articles R. 1234-9 à R. 1234-12 relatives à l'attestation
+dispositions des articles R. 1234-9 à R. 1234-12 relatives au document
 d'assurance chômage.
 
 Elle est notifiée à l'opérateur France Travail du lieu de domicile du salarié.

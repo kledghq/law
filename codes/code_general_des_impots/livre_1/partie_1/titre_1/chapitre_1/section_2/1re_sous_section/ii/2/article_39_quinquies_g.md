@@ -2,7 +2,7 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 2 : Détermination des bénéfices imposables_
 
-### Version du 2024-01-01 au 2222-02-22 | LEGIARTI000048805546
+### Version du 2024-01-01 au 2027-01-01 | LEGIARTI000048805546
 
 I. - Les entreprises d'assurances et de réassurances peuvent constituer en
 franchise d'impôt des provisions destinées à faire face aux charges
@@ -72,7 +72,7 @@ fixées par décret.
 
 (2) Annexe II, art. 16 C et 16 D.
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548420
+### Version à compter du 2027-01-01 | LEGIARTI000053548420
 
 I. - Les entreprises d'assurances et de réassurances peuvent constituer en
 franchise d'impôt des provisions destinées à faire face aux charges

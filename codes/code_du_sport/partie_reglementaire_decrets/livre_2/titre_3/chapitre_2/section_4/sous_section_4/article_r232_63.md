@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 4 : Transport, analyse et conservation des échantillons_
 
-### Version à compter du 2019-04-15 | LEGIARTI000038386199
+### Version du 2019-04-15 au 2027-01-01 | LEGIARTI000038386199
 
 L'acheminement des échantillons au laboratoire auquel il a été fait appel en
 application de l'article L. 232-18 et leur conservation par celui-ci

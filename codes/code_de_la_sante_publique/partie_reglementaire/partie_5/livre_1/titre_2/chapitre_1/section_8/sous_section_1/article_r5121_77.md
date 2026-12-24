@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre Ier : Dispositions générales ; Section 8 : Médicaments soumis à prescription restreinte ; Sous-section 1 : Dispositions générales._
 
-### Version à compter du 2021-07-01 | LEGIARTI000043761993
+### Version à compter du 2026-12-24 | LEGIARTI000055326661
 
 L'autorisation de mise sur le marché, l'autorisation d'accès précoce au titre
 du 1° du II de l'article L. 5121-12 ou l'autorisation d'accès compassionnel au
@@ -17,13 +17,13 @@ médicaments soumis à prescription restreinte suivantes :
 
 3° Médicament à prescription initiale hospitalière ;
 
-4° Médicament à prescription réservée à certains médecins spécialistes ;
+4° Médicament à prescription réservée à certains médecins ;
 
 5° Médicament nécessitant une surveillance particulière pendant le traitement.
 
-Le classement d'un médicament dans la catégorie mentionnée au 5° ne fait pas
-obstacle à son classement dans une autre catégorie de médicaments soumis à
-prescription restreinte.
+Le classement d'un médicament dans la catégorie mentionnée au 4° ou au 5° ne
+fait pas obstacle à son classement dans une autre catégorie de médicaments
+soumis à prescription restreinte.
 
 L'autorisation de mise sur le marché, l'autorisation d'accès précoce ou
 compassionnel ou le cadre de prescription compassionnelle ou l'autorisation

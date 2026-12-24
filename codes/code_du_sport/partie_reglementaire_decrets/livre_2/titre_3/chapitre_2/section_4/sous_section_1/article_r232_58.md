@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2012-10-18 | LEGIARTI000026505153
+### Version du 2012-10-18 au 2027-01-01 | LEGIARTI000026505153
 
 La personne contrôlée doit assister à l'ensemble des opérations de contrôle.
 

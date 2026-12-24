@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre IX : Dispositions particulières aux départements du Bas-Rhin, du Haut-Rhin et de la Moselle et dispositions applicables à Mayotte et dans les îles Wallis et Futuna ; Chapitre IV : Dispositions applicables dans les îles Wallis et Futuna_
 
-### Version du 2026-06-19 au 2222-02-22 | LEGIARTI000053310656
+### Version du 2026-06-19 au 2027-01-01 | LEGIARTI000053310656
 
 Les titres Ier, II et III du présent livre, à l'exception des articles L.
 112-7, L. 112-8, L. 112-10, L. 113-15-2, L. 122-7, L. 125-1 à L. 125-6, L.
@@ -69,7 +69,7 @@ Futuna dans leur rédaction résultant de la loi n° 2023-703 du 1er août 2023
 relative à la programmation militaire pour les années 2024 à 2030 et portant
 diverses dispositions intéressant la défense.
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548380
+### Version à compter du 2027-01-01 | LEGIARTI000053548380
 
 Les titres Ier, II et III du présent livre, à l'exception des articles L.
 112-7, L. 112-8, L. 112-10, L. 113-15-2, L. 122-7, L. 125-1 à L. 125-6, L.

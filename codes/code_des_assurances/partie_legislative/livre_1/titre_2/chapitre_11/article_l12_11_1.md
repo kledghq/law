@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre XI : L'assurance des dommages résultant d'émeutes_
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548356
+### Version à compter du 2027-01-01 | LEGIARTI000053548356
 
 I. - Les contrats d'assurance souscrits par toute personne physique ou morale
 autre que l'Etat et garantissant les dommages d'incendie ou tous autres

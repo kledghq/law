@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 4 : Transport, analyse et conservation des échantillons_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043907278
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043907278
 
 Le laboratoire auquel il a été fait appel en application de l'article L.
 232-18 procède à l'analyse de l'échantillon A, transmis en application de

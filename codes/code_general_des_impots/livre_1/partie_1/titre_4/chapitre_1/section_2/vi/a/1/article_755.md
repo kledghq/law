@@ -19,7 +19,8 @@ même article L. 23 C, aux droits de mutation à titre gratuit au taux le plus
 Ces droits sont calculés sur la valeur la plus élevée connue de
 l'administration des avoirs ou des crypto-actifs figurant sur le compte, sur
 le contrat ou dans le portefeuille ou des crypto-actifs uniques et non
-fongiblesau cours des dix années précédant l'envoi de la demande
+fongibles au cours des dix années précédant l'envoi de la demande
 d'informations ou de justifications prévue à l'article L. 23 C du livre des
-procédures fiscales, diminuée de la valeur des avoirs ou des crypto-actifs
-dont l'origine et les modalités d'acquisition ont été justifiées.
+procédures fiscales, diminuée de la valeur des avoirs, des crypto-actifs
+uniques et non fongibles ou des crypto-actifs dont l'origine et les modalités
+d'acquisition ont été justifiées.

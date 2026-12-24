@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2007-07-25 | LEGIARTI000006548113
+### Version du 2007-07-25 au 2027-01-01 | LEGIARTI000006548113
 
 En application de l'article L. 232-12, il peut être procédé à des prélèvements
 d'urine, de sang, de salive et de phanères et à des opérations de dépistage,

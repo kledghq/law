@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre XI : L'assurance des dommages résultant d'émeutes_
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548348
+### Version à compter du 2027-01-01 | LEGIARTI000053548348
 
 Sont exclus du champ d'application du présent chapitre les contrats
 d'assurance garantissant les dommages subis par les corps de véhicules

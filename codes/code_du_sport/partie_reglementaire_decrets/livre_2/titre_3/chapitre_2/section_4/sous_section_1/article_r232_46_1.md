@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2016-02-01 | LEGIARTI000031960951
+### Version du 2016-02-01 au 2027-01-01 | LEGIARTI000031960951
 
 Les opérations de contrôle mentionnées à l'article L. 232-14-1 ne peuvent être
 réalisées que si le sportif a fait part de son consentement.

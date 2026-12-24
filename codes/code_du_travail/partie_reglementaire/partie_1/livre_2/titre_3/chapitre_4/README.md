@@ -6,5 +6,6 @@
 
 ## Subdivisions
 
-- [Section 2 : Documents remis par l'employeur](section_2/README.md): 8 articles
+- [Section 2 : Documents remis par l'employeur](section_2/README.md): 4 articles
 - [Section 1 : Indemnité de licenciement](section_1/README.md): 4 articles, 2 in Catala
+- [Section 3 : Document d'assurance chômage](section_3/README.md): 4 articles
