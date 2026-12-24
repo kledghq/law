@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Contrôles ; Sous-section 1 : Opérations de contrôles_
 
-### Version à compter du 2021-08-04 | LEGIARTI000043907269
+### Version du 2021-08-04 au 2027-01-01 | LEGIARTI000043907269
 
 Les fédérations sportives agréées et les organisateurs de compétition ou de
 manifestation sportive sont tenus d'organiser la formation des délégués

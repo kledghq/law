@@ -2,7 +2,7 @@
 
 _Partie législative ; CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE V : DISPOSITIONS RELATIVES À LA NOUVELLE-CALÉDONIE ; TITRE IER : DISPOSITIONS GÉNÉRALES ; Chapitre unique_
 
-### Version à compter du 2026-08-19 | LEGIARTI000054705403
+### Version à compter du 2026-12-18 | LEGIARTI000055277052
 
 Sous la seule réserve des adaptations prévues par le présent livre et sauf
 mention contraire dans le tableau ci-après, sont applicables en
@@ -38,8 +38,9 @@ L. 2211-1, L. 2212-1, L. 2221-1, L. 2222-1 à L. 2222-3, L. 2222-6 et L. 2222-7
 
 L. 2222-9
 
-Résultant de la loi n° 2025-532 du 13 juin 2025 visant à sortir la France du
-piège du narcotrafic
+Résultant de la loi n° 2026-1185 du 16 décembre 2026 visant à améliorer les
+moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et
+confisqués et à faciliter l'exercice des missions d'expert judiciaire
 
 L. 2222-10
 

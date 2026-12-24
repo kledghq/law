@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre VII : Chèques et titres simplifiés de travail ; Chapitre II : Chèque-emploi associatif_
 
-### Version à compter du 2019-03-18 | LEGIARTI000038251781
+### Version à compter du 2026-12-23 | LEGIARTI000055313647
 
 Le recours à un dispositif simplifié par les employeurs mentionnés au 1° et 2°
 de l'article L. 133-5-6 du code de la sécurité sociale vaut, à l'égard des
@@ -14,8 +14,8 @@ services de santé au travail, et R. 4624-10 à R. 4624-14, relatifs à l'examen
 d'embauche ;
 
 2° Déclarations auprès de l'ensemble des administrations ou organismes
-intéressés au titre des articles R. 1234-9 à R. 1234-12, relatifs à
-l'attestation d'emploi, et R. 5422-5 à R. 5422-8, relatifs aux obligations
+intéressés au titre des articles R. 1234-9 à R. 1234-12, relatifs au document
+d'assurance chômage, et R. 5422-5 à R. 5422-8, relatifs aux obligations
 d'assurance contre le risque de privation d'emploi et de déclaration des
 rémunérations ;
 

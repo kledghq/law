@@ -59,7 +59,10 @@ jorf_listing="$(listing JORF)"
 legi_full="$(full "$legi_listing" legi)"
 jorf_full="$(full "$jorf_listing" jorf)"
 [ -n "$legi_full" ] && [ -n "$jorf_full" ] || { echo "no full archive in $BASE/LEGI/ or $BASE/JORF/" >&2; exit 1; }
-want="legi=$legi_full jorf=$jorf_full tracked=$(cksum < "$HERE/tracked.tsv" | cut -d' ' -f1)"
+# tree: the layout of LEGI_ROOT. Raise it when the way the archives are
+# applied changes, so the next run builds the tree again (2: the deletions of
+# the daily archives apply to the uncodified texts too).
+want="tree=2 legi=$legi_full jorf=$jorf_full tracked=$(cksum < "$HERE/tracked.tsv" | cut -d' ' -f1)"
 
 mkdir -p "$LEGI_ROOT/full" "$LEGI_ROOT/daily" "$JORF_ROOT/full" "$JORF_ROOT/daily"
 if [ -f "$STATE" ] && [ "$(cat "$STATE")" = "$want" ] && [ -d "$LEGI_ROOT/codes" ]; then
@@ -95,7 +98,7 @@ legi_ids="$(awk -F'\t' '$1 == "legi" { print $2 }' "$HERE/tracked.tsv")"
 [ -z "$jorf_ids" ] || "$PY" -I "$HERE/textes.py" jorf $jorf_ids >/dev/null
 "$PY" -I "$HERE/textes.py" titles
 # shellcheck disable=SC2086
-[ -z "$legi_ids" ] || "$PY" -I "$HERE/textes.py" extract $legi_ids >/dev/null
+[ -z "$legi_ids" ] || "$PY" -I "$HERE/textes.py" extract $legi_ids
 
 # Done: remember what was applied and drop the archives.
 for f in $new_legi; do echo "$f" >> "$LEGI_ROOT/applied.txt"; rm -f "$LEGI_ROOT/daily/$f"; done

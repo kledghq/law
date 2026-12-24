@@ -2,10 +2,10 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VII : Coordination entre les régimes - Prise en charge de certaines dépenses par les régimes ; Chapitre 4 : Prise en charge par les régimes d'assurance maladie des dépenses afférentes aux soins médicaux dispensés dans certains établissements ; Section 7 : Dépenses afférentes aux soins dispensés par le service de santé des armées et l'Institution nationale des invalides ; Sous-section 2 : Dépenses afférentes aux soins dispensés par le service de santé des armées ; Paragraphe 4 : Dispositions communes_
 
-### Version à compter du 2026-01-01 | LEGIARTI000053285515
+### Version à compter du 2026-12-20 | LEGIARTI000055307028
 
-I.-Pour l'application du I de l'article L. 162-23-15 aux activités exercées
-par le service de santé des armées :
+Pour l'application de l'article L. 162-23-15 aux activités exercées par le
+service de santé des armées :
 
 1° Les hôpitaux des armées procèdent au recueil des indicateurs mentionnés à
 l'article R. 162-36. Sur cette base et sur celle des dispositions de l'article
@@ -22,21 +22,3 @@ le ressort desquelles sont implantés les hôpitaux des armées ;
 
 3° L'agence communique au ministre de la défense le rapport mentionné au
 quatrième alinéa de l'article R. 162-36.
-
-II.-Pour l'application du II de l'article L. 162-23-15 aux activités exercées
-par le service de santé des armées :
-
-1° Lorsqu'un hôpital des armées n'atteint pas le seuil minimal de résultats
-requis pour un indicateur le directeur général de l'agence mentionnée au I
-informe le ministre de la défense de la pénalité encourue en cas de manquement
-pendant trois années consécutives ainsi que de la liste des indicateurs
-concernés ;
-
-2° Le montant de la sanction proposée par le directeur général de l'agence
-mentionnée au I est communiqué aux ministres chargés de la santé et de la
-sécurité sociale et au ministre de la défense. Ce dernier dispose d'un délai
-d'un mois pour présenter ses observations ;
-
-3° Les ministres chargés de la santé et de la sécurité sociale prononcent la
-sanction et en informent le ministre de la défense et la notifient à la caisse
-mentionnée à l'article L. 174-15.

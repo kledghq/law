@@ -43,6 +43,14 @@ describe('contributionDueDate and dsnDeadline (CSS R243-6, R133-14)', () => {
     expect(r).toMatchObject({ version: 'Securitesocialer13314_2026_07_01', deadline: '2026-08-05', postponed: false })
     expect(r.sources[0]!.url).toContain('LEGIARTI000054167679')
   })
+  it('cites the rédactions of the décret 2026-1214, with the same deadline', () => {
+    const dec = applied(dsnDeadline({ asOf: '2026-12-23', headcount: 10, paidInSameMonth: true }))
+    expect(dec).toMatchObject({ version: 'Securitesocialer13314_2026_12_23', dueDate: '2027-01-15', deadline: '2027-01-15', postponed: false })
+    expect(dec.sources[0]!.url).toContain('LEGIARTI000055315251')
+    const july = applied(dsnDeadline({ asOf: '2027-07-01', headcount: 60, paidInSameMonth: true }))
+    expect(july).toMatchObject({ version: 'Securitesocialer13314_2027_07_01', deadline: '2027-08-05', postponed: false })
+    expect(july.sources[0]!.url).toContain('LEGIARTI000055315451')
+  })
   it('has no rule before 2024 here', () => {
     expect(dsnDeadline({ asOf: '2023-12-31', headcount: 10, paidInSameMonth: true }).applicable).toBe(false)
   })

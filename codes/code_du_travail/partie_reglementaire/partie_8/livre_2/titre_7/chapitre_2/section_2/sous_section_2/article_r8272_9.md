@@ -2,18 +2,17 @@
 
 _Partie réglementaire ; Huitième partie : Contrôle de l'application de la législation du travail ; Livre II : Lutte contre le travail illégal ; Titre VII : Contrôle du travail illégal ; Chapitre II : Sanctions administratives ; Section 2 : Dispositions relatives à la fermeture administrative et à l'exclusion des contrats administratifs mentionnés aux articles L. 551-1 et L. 551-5 du code de justice administrative ; Sous-section 2 : Fermeture administrative_
 
-### Version à compter du 2019-06-06 | LEGIARTI000038623445
+### Version à compter du 2026-12-21 | LEGIARTI000055307791
 
-Lorsque l'activité de l'employeur mis en cause s'exerce dans un lieu
-temporaire de travail ou dans un établissement ne relevant pas de son
-entreprise, le préfet du département dans le ressort duquel se trouve
-l'établissement mis en cause, ou, à Paris et sur les emprises des aérodromes
-de Paris-Charles de Gaulle, Paris-Le Bourget et Paris-Orly, le préfet de
-police, peut infliger la sanction prévue à l'article L. 8272-2 en décidant la
-fermeture de l'établissement employeur dans les mêmes conditions qu'à
-l'article R. 8272-8 ou l'arrêt de l'activité de l'entreprise sur les lieux du
-chantier ou sur le site dans lesquels a été commis l'infraction ou le
-manquement.
+Lorsque l'activité de l'entreprise mise en cause s'exerce dans un lieu
+temporaire de travail ou dans un établissement ne relevant pas de celle-ci, le
+préfet du département dans le ressort duquel se trouve le lieu concerné, ou, à
+Paris et sur les emprises des aérodromes de Paris-Charles de Gaulle, Paris-Le
+Bourget et Paris-Orly, le préfet de police, peut infliger la sanction prévue à
+l'article L. 8272-2 en décidant la fermeture de l'établissement concerné dans
+les mêmes conditions qu'à l'article R. 8272-8 ou l'arrêt de l'activité de
+l'entreprise sur les lieux du chantier ou sur le site dans lesquels a été
+commis l'infraction ou le manquement.
 
 Dans le cas mentionné au cinquième alinéa de l'article L. 8272-2, le préfet
 peut décider de l'arrêt de l'activité sur un autre site où intervient

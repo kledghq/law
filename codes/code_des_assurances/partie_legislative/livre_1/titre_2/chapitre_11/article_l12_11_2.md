@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre XI : L'assurance des dommages résultant d'émeutes_
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548354
+### Version à compter du 2027-01-01 | LEGIARTI000053548354
 
 Les entreprises d'assurance insèrent dans les contrats d'assurance mentionnés
 au premier alinéa du I de l'article L. 12-11-1 une clause étendant leur

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre II : Règles relatives aux assurances de dommages non maritimes ; Chapitre XI : L'assurance des dommages résultant d'émeutes_
 
-### Version à compter du 2222-02-22 | LEGIARTI000053548352
+### Version à compter du 2027-01-01 | LEGIARTI000053548352
 
 Sans préjudice de stipulations plus favorables, une provision sur
 l'indemnisation due au titre du présent chapitre est versée à l'assuré dans

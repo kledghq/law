@@ -34,6 +34,23 @@ def archives_from(env, default):
     return [a for a in v.splitlines() if a.strip()]
 from legi import text_of  # noqa: E402
 
+
+def delete_listed(tmp):
+    """Apply the deletions a daily archive lists (liste_suppression_legi.dat
+    for files, liste_suppression_legi_dossier.dat for folders, "<path> D";
+    extracted under tmp) to the uncodified texts in textes/. A text the DILA
+    moves, from TNC_non_vigueur to TNC_en_vigueur when it comes into force,
+    is listed deleted at its old place: without this, both copies stay and
+    the index may point at the old one, with no articles."""
+    for lst in glob.glob(os.path.join(tmp, "**", "liste_suppression_legi*.dat"), recursive=True):
+        with open(lst, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                p = (line.split() or [""])[0]
+                if not re.match(r"legi/global/code_et_TNC_[a-z_]+/TNC_[a-z_]+/.+", p) or ".." in p.split("/"):
+                    continue
+                target = os.path.join(TEXTES, p)
+                subprocess.run(["rm", "-rf", target, target + ".xml"], check=True)
+
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
           "septembre", "octobre", "novembre", "décembre"]
 
@@ -59,8 +76,19 @@ def alias_of(nature, num, date, cid):
 def titles():
     db = db_open()
     db.execute("DELETE FROM texte")
-    n = 0
+    # A text may have several version files (one per consolidated version,
+    # LEGITEXT...): keep the one that starts last, then the one filed in
+    # force, whatever order the file system lists them in, so the title and
+    # the folder do not depend on it.
+    best = {}
     for f in glob.iglob(os.path.join(TEXTES, "**/texte/version/*.xml"), recursive=True):
+        r = ET.parse(f).getroot()
+        cid = r.findtext("META/META_SPEC/META_TEXTE_CHRONICLE/CID")
+        key = (r.findtext("META/META_SPEC/META_TEXTE_VERSION/DATE_DEBUT") or "", "/TNC_en_vigueur/" in f, f)
+        if cid not in best or key > best[cid][0]:
+            best[cid] = (key, f)
+    n = 0
+    for _, f in best.values():
         r = ET.parse(f).getroot()
         c = r.find("META/META_SPEC/META_TEXTE_CHRONICLE")
         v = r.find("META/META_SPEC/META_TEXTE_VERSION")
@@ -76,7 +104,7 @@ def titles():
             debut, etat = c.findtext("DATE_PUBLI") or date, "JORF"
         db.execute("INSERT OR REPLACE INTO texte VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                    (cid, m.group(1) if m else "", nature, num, c.findtext("NOR") or "", date,
-                    (v.findtext("TITRE") or "").strip(), (v.findtext("TITREFULL") or "").strip(),
+                    " ".join((v.findtext("TITRE") or "").split()), " ".join((v.findtext("TITREFULL") or "").split()),
                     etat, debut, v.findtext("DATE_FIN") or "",
                     os.path.relpath(d, TEXTES), alias_of(nature, num, date, cid)))
         n += 1
@@ -145,15 +173,18 @@ def extract(cids):
         dirs.append(row[0])
     archives = archives_from("LEGI_ARCHIVES", sorted(glob.glob(os.path.join(ROOT, "full", "*.tar.gz"))) + sorted(glob.glob(os.path.join(ROOT, "daily", "*.tar.gz"))))
     for a in archives:
-        args = ["tar", "-xzf", a, "-C", TEXTES]
+        args = ["tar", "-xzf", a, "-C", TEXTES, "--include=*liste_suppression_legi*.dat"]
         for d in dirs:
-            inner = d.split("legi/global/", 1)[-1]
-            args += [f"--include=legi/global/{inner}/*", f"--include=*/legi/global/{inner}/*"]
+            # Wherever the DILA files the text (TNC_en_vigueur or
+            # TNC_non_vigueur): its folder ends in its id.
+            text_id = d.rstrip("/").rsplit("/", 1)[-1]
+            args += [f"--include=legi/global/*/{text_id}/*", f"--include=*/legi/global/*/{text_id}/*"]
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             args[4] = tmp
             subprocess.run(args, stderr=subprocess.DEVNULL)
             for g in glob.glob(os.path.join(tmp, "**/legi/global"), recursive=True):
                 subprocess.run(["rsync", "-a", g + "/", os.path.join(TEXTES, "legi", "global") + "/"], check=True)
+            delete_listed(tmp)
     for cid in cids:
         alias, n = index_articles(db, cid)
         print(f"{alias}: {n} article versions")
@@ -236,9 +267,11 @@ def tracked(db):
 def refresh():
     for a in sorted(glob.glob(os.path.join(ROOT, "daily", "*.tar.gz"))):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
-            subprocess.run(["tar", "-xzf", a, "-C", tmp, "--include=*/TNC_*/*/texte/version/*"], stderr=subprocess.DEVNULL)
+            subprocess.run(["tar", "-xzf", a, "-C", tmp, "--include=*/TNC_*/*/texte/version/*",
+                            "--include=*liste_suppression_legi*.dat"], stderr=subprocess.DEVNULL)
             for g in glob.glob(os.path.join(tmp, "**/legi/global"), recursive=True):
                 subprocess.run(["rsync", "-a", g + "/", os.path.join(TEXTES, "legi", "global") + "/"], check=True)
+            delete_listed(tmp)
     db = db_open()
     keep = tracked(db)
     db.close()

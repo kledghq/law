@@ -12,7 +12,7 @@ Dans les locaux de détention, les agents ne sont pas armés, à moins d'un ordr
 exprès donné par le chef de l'établissement pénitentiaire pour une
 intervention précisément définie. Toutefois, sur décision expresse du chef de
 l'établissement et lorsque les circonstances l'exigent, les membres du
-personnel de directionet du personnel de surveillance peuvent être armés de
+personnel de direction et du personnel de surveillance peuvent être armés de
 générateurs d'aérosols incapacitants de catégorie D, b.
 
 En dehors des établissements pénitentiaires, les personnels de direction et

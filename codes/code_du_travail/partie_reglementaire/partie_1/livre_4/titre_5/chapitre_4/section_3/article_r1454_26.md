@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre IV : La résolution des litiges - Le conseil de prud'hommes ; Titre V : Procédure devant le conseil de prud'hommes ; Chapitre IV : Conciliation et jugement ; Section 3 : Jugement_
 
-### Version à compter du 2024-07-01 | LEGIARTI000049816257
+### Version à compter du 2026-12-23 | LEGIARTI000055315119
 
 Les décisions du conseil de prud'hommes sont notifiées aux parties par le
 greffe de ce conseil au lieu de leur domicile. La notification est faite par
@@ -13,8 +13,8 @@ Les parties sont informées des mesures d'administration judiciaire par tous
 moyens.
 
 Lorsque le bureau de conciliation et d'orientation a pris une décision
-provisoire palliant l'absence de délivrance par l'employeur de l'attestation
-prévue à l'article R. 1234-9, la décision rendue au fond par le bureau de
-jugement est notifiée à l'agence de l'opérateur France Travail dans le ressort
-de laquelle est domicilié le salarié. L'opérateur France Travail peut former
-tierce opposition dans le délai de deux mois.
+provisoire palliant l'absence de délivrance par l'employeur du document
+d'assurance chômage prévu à l'article R. 1234-9, la décision rendue au fond
+par le bureau de jugement est notifiée à l'agence de l'opérateur France
+Travail dans le ressort de laquelle est domicilié le salarié. L'opérateur
+France Travail peut former tierce opposition dans le délai de deux mois.

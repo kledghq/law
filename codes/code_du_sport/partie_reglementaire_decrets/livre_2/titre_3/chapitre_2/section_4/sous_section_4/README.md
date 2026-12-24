@@ -1,8 +1,8 @@
-# Sous-section 4 : Transport, analyse et conservation des échantillons
+# Sous-section 4 : Reconnaissance des décisions / Sous-section 4 : Transport, analyse et conservation des échantillons
 
 [Code du sport](../../../../../../README.md) › [Partie réglementaire - Décrets](../../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../../README.md) › [Chapitre II : Lutte contre le dopage](../../README.md) › [Section 4 : Contrôles / Section 4 : Sanctions administratives](../README.md)
 
-6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -12,3 +12,4 @@
 - [Article R232-64](article_r232_64.md)
 - [Article R232-65](article_r232_65.md)
 - [Article R232-66](article_r232_66.md)
+- [Article R232-98-4](article_r232_98_4.md)

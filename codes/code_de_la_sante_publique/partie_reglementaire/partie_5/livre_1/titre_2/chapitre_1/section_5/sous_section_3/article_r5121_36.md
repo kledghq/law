@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre Ier : Dispositions générales ; Section 5 : Autorisation de mise sur le marché ; Sous-section 3 : Instruction et conditions de l'autorisation._
 
-### Version à compter du 2022-01-01 | LEGIARTI000044944636
+### Version à compter du 2026-12-24 | LEGIARTI000055326637
 
 L'autorisation de mise sur le marché est accordée par le directeur général de
 l'Agence nationale de sécurité du médicament et des produits de santé.
@@ -27,8 +27,9 @@ Pour un médicament classé dans une des catégories de médicaments mentionnée
 au 1°, 2°, 3° ou 4° de l'article R. 5121-77, elle comporte, le cas échéant, la
 mention " Article R. 5121-96 du code de la santé publique " et désigne les
 utilisateurs habilités. Pour un médicament classé dans la catégorie des
-médicaments à prescription réservée à certains médecins spécialistes, elle
-indique la ou les spécialités requises pour pouvoir le prescrire.
+médicaments à prescription réservée à certains médecins, elle indique la ou
+les spécialités ou compétences complémentaires requises dans les conditions
+prévues au 1° de l'article R. 5121-91 pour pouvoir le prescrire.
 
 Elle indique le cas échéant que le médicament ne peut être délivré qu'aux
 professionnels de santé habilités à les prescrire et à les administrer en

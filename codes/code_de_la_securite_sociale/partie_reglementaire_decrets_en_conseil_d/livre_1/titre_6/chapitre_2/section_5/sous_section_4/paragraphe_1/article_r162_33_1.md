@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 5 : Etablissements de soins. ; Sous-section 4 : Régulation des dépenses de médicaments et de certains produits et prestations résultant de prescriptions médicales effectuées dans les établissements de santé et remboursées sur l'enveloppe de soins de ville ; Paragraphe 1 : Dispositions générales_
 
-### Version à compter du 2026-01-01 | LEGIARTI000053285574
+### Version à compter du 2026-12-20 | LEGIARTI000055306981
 
 Les catégories de prestations d'hospitalisation donnant lieu à une prise en
 charge par les régimes obligatoires de sécurité sociale mentionnées au 1° de
@@ -98,7 +98,7 @@ nécessaires à l'utilisation d'un secteur opératoire ou l'observation du
 patient dans un environnement hospitalier. La prise en charge des frais
 résultant de l'utilisation de ces moyens est assurée par des forfaits facturés
 pour chaque passage à l'exception des cas où le passage est réalisé dans les
-conditions du 2° ou du 4° du présent article ;
+conditions du 3° ou du 5° du présent article ;
 
 7° Les soins non suivis d'une hospitalisation dispensés dans les
 établissements de santé, représentatifs de la mise à disposition de l'ensemble

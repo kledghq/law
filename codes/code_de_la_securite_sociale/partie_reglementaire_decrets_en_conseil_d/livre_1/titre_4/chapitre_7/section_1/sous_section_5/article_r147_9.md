@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre IV : Expertise médicale - Contentieux - Pénalités ; Chapitre 7 : Pénalités ; Section 1 : Dispositions générales ; Sous-section 5 : Les pénalités financières prononcées à l'égard des établissements de santé_
 
-### Version à compter du 2025-01-01 | LEGIARTI000050942351
+### Version à compter du 2026-12-20 | LEGIARTI000055306928
 
 Peuvent faire l'objet d'une pénalité les établissements de santé :
 
@@ -35,7 +35,7 @@ toute demande de pièce justificative, d'information, d'accès à une
 information, ou à une convocation, émanant d'un organisme local d'assurance
 maladie ou du service du contrôle médical, dès lors que la demande est
 nécessaire à l'exercice du contrôle, de l'enquête ou de la mise sous accord
-préalable prévus aux articles L. 315-1, L. 114-9 à L. 114-21 et L. 162-1-17 ;
+préalable prévus aux articles L. 315-1 et L. 114-9 à L. 114-21 ;
 
 4° N'ayant pas respecté les formalités administratives de facturation,
 notamment les formalités prévues à la section 4 du chapitre Ier du titre VI du

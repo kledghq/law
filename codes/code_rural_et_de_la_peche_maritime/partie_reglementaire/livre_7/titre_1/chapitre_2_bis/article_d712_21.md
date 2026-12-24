@@ -2,7 +2,7 @@
 
 _Partie réglementaire ; Livre VII : Dispositions sociales ; Titre Ier : Réglementation du travail salarié ; Chapitre II bis : Titre emploi-service agricole_
 
-### Version à compter du 2026-07-01 | LEGIARTI000054167979
+### Version à compter du 2026-12-23 | LEGIARTI000055313688
 
 L'employeur soumis aux obligations mentionnées aux deux derniers alinéas du
 présent article qui utilise le titre emploi-service agricole déclare à la
@@ -33,5 +33,5 @@ de l'assurance maladie, maternité et paternité ou le salaire journalier
 servant au calcul des indemnités journalières dues au titre du risque accident
 du travail et maladies professionnelles ;
 
-2° La fourniture des éléments couverts par l'attestation mentionnée au premier
+2° La fourniture des informations relatives au document mentionné au premier
 alinéa de l'article R. 1234-9 du code du travail .

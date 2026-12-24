@@ -2,7 +2,7 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 4 : Contrôle_
 
-### Version à compter du 2026-01-01 | LEGIARTI000053220874
+### Version à compter du 2026-12-21 | LEGIARTI000055307858
 
 I.-Tout contrôle effectué en application de l'article L. 243-7 est précédé, au
 moins trente jours avant la date de la première visite de l'agent chargé du
@@ -91,13 +91,12 @@ directeur de l'organisme dont relève la personne contrôlée.
 Lorsqu'une infraction mentionnée à l'article L. 8221-1 du code du travail a
 été constatée, la lettre d'observations mentionne en outre, le cas échéant :
 
-1° La référence au document prévu à l'article R. 133-1 ou les différents
-éléments listés au premier alinéa de cet article lorsque l'infraction a été
-constatée à l'occasion du contrôle réalisé par eux ;
+1° La référence au procès-verbal prévu à l'article R. 133-1 lorsque
+l'infraction a été constatée à l'occasion du contrôle réalisé par eux ;
 
-2° La référence au document mentionné à l'article R. 133-1 ainsi que les faits
-constatés par les agents de contrôle mentionnés à l'article L. 8271-1-2 du
-code du travail lorsque le constat d'infraction de travail dissimulé a été
+2° La référence au procès-verbal mentionné à l'article R. 133-1 ainsi que les
+faits constatés par les agents de contrôle mentionnés à l'article L. 8271-1-2
+du code du travail lorsque le constat d'infraction de travail dissimulé a été
 transmis en application des dispositions de l'article L. 8271-6-4 du code du
 travail.
 
@@ -111,7 +110,7 @@ l'indication du mode de calcul et du montant des redressements et des
 regard des éléments déclarés à la date d'envoi de l'avis de contrôle.
 
 Le montant des redressements indiqué dans la lettre d'observations peut être
-différent du montant évalué le cas échéant dans le document mentionné à
+différent du montant évalué le cas échéant dans le procès-verbal mentionné à
 l'article R. 133-1. S'il est inférieur, il est procédé sans délai à la
 mainlevée des éventuelles mesures conservatoires prises en application de
 l'article R. 133-1-1 à hauteur de la différence entre ces deux montants. S'il
@@ -148,9 +147,9 @@ le cas échéant, ne sont pas retenus et les redressements qui demeurent
 envisagés.
 
 La période contradictoire prend fin, en l'absence de réponse de la personne
-contrôlée, au terme des délais prévus au huitième alinéa du présent III ou à
+contrôlée, au terme des délais prévus au neuvième alinéa du présent III ou à
 la date d'envoi de la réponse de l'agent chargé du contrôle mentionnée au
-dixième alinéa du même III.
+onzième alinéa du même III.
 
 IV.-A l'issue de la période contradictoire, afin d'engager la mise en
 recouvrement des cotisations, des majorations et pénalités faisant l'objet du

@@ -2,7 +2,7 @@
 
 _Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 4 : Sanctions administratives ; Sous-section 1 : Sanctions administratives_
 
-### Version à compter du 2026-12-19 | LEGIARTI000055290782
+### Version à compter du 2027-01-01 | LEGIARTI000055290782
 
 Le collège de l'Agence française de lutte contre le dopage, en cas d'accord de
 composition administrative conclu en application du quatrième alinéa de
