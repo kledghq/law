@@ -1,0 +1,136 @@
+> Module F2050_2052_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste), types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2052, F2050_2026_2052) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CaseDuFormulaire : F1, G1, G2, G3, millésime 2026 seulement.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- FA
+  -- FB
+  -- FC
+  -- FD
+  -- FE
+  -- FF
+  -- FG
+  -- FH
+  -- FI
+  -- FJ
+  -- FK
+  -- FL
+  -- FM
+  -- FN
+  -- FO
+  -- FP
+  # Millésime 2026 seulement.
+  -- F1
+  -- FQ
+  -- FR
+  -- FS
+  -- FT
+  -- FU
+  -- FV
+  -- FW
+  -- FX
+  -- FY
+  -- FZ
+  -- GA
+  -- GB
+  -- GC
+  -- GD
+  # Millésime 2026 seulement.
+  -- G1
+  -- GE
+  -- GF
+  -- GG
+  -- GH
+  -- GI
+  -- GJ
+  -- GK
+  -- GL
+  -- GM
+  -- GN
+  -- GO
+  # Millésime 2026 seulement.
+  -- G2
+  -- GP
+  -- GQ
+  -- GR
+  -- GS
+  # Millésime 2026 seulement.
+  -- G3
+  -- GT
+  -- GU
+  -- GV
+  -- GW
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Colonne « France ».
+  -- France
+  # Colonne « Exportations et livraisons intracommunautaires ».
+  -- Exportations
+  # Colonne « TOTAL ».
+  -- TotalDesColonnes
+  # La seule colonne du tableau.
+  -- ColonneUnique
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration énumération RubriqueDesVentes:
+  # « Ventes de marchandises » : FA, FB, FC.
+  -- Marchandises
+  # « Production vendue | Biens » : FD, FE, FF.
+  -- Biens
+  # « Production vendue | Services » : FG, FH, FI.
+  -- Services
+
+# Un rattachement : la rubrique, les comptes du plan de comptes (PCG, art.
+# 1121-1) que la notice y range, s'ils viennent en déduction (rabais,
+# remises et ristournes accordés), et si le classement dépend d'un fait que
+# le numéro du compte ne dit pas.
+déclaration structure RattachementDesVentes:
+  donnée rubrique contenu RubriqueDesVentes
+  donnée comptes contenu liste de entier
+  donnée en_déduction contenu booléen
+  donnée sous_condition contenu booléen
+
+déclaration structure RubriqueDuCompte:
+  donnée rubrique contenu RubriqueDesVentes
+  donnée en_déduction contenu booléen
+  donnée sous_condition contenu booléen
+```
