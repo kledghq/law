@@ -22,6 +22,7 @@ export {
   montantCompareAuPlafondFrancais,
   naissanceDroitDeduction,
   niveauxDeTaux,
+  paiementAuDepot,
   plafondAjusteFranchise,
   recodificationAppliquee,
   recuperationTaxeImpaye,
@@ -33,6 +34,7 @@ export {
   taxeDUnEncaissement,
   territoireDeTaxation,
   texteApplicable,
+  transmissionUniversalite,
   venteADistance,
 } from '../generated/Ordonnance_2025_1247_49.js'
 export type {
@@ -62,6 +64,8 @@ export type {
   NaissanceDroitDeductionIn,
   NiveauxDeTaux,
   NiveauxDeTauxIn,
+  PaiementAuDepot,
+  PaiementAuDepotIn,
   PlafondAjusteFranchise,
   PlafondAjusteFranchiseIn,
   RecodificationAppliquee,
@@ -84,6 +88,8 @@ export type {
   TerritoireDeTaxationIn,
   TexteApplicable,
   TexteApplicableIn,
+  TransmissionUniversalite,
+  TransmissionUniversaliteIn,
   VenteADistance,
   VenteADistanceIn,
 } from '../generated/Ordonnance_2025_1247_49.js'
