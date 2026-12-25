@@ -1,5 +1,11 @@
 > Module Ccom_r225_69
 
+> Usage de Ccom_l232_10
+
+> Usage de Ccom_r223_20
+
+> Usage de Decret_78_704_40
+
 ## Code de commerce, article R225-69
 
 _Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
@@ -13,6 +19,17 @@ convoquée pendant une offre publique (article L. 233-32). Le délai fixé par
 le juge en cas d'ajournement n'est pas calculé. Lecture : le dernier jour
 de convocation est la date de l'assemblée moins le délai en jours
 calendaires.
+
+Le champ ConvocationSelonLaForme lit le délai de convocation d'une
+assemblée selon la forme de la société : l'article R223-20 pour la société
+à responsabilité limitée à plusieurs associés (la société d'exercice
+libéral à responsabilité limitée comprise), le présent article pour la
+société anonyme et la société en commandite par actions (article L226-1),
+l'article 40 du décret n° 78-704 du 3 juillet 1978 pour la société civile.
+Aucun article pour la société par actions simplifiée (les statuts fixent
+les formes des décisions collectives, article L227-9), l'associé unique
+(il ne se convoque pas), les sociétés de personnes et l'entrepreneur
+individuel.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -35,6 +52,25 @@ déclaration champ d'application Convocation:
   résultat applicable contenu booléen
   résultat délai_jours contenu entier
   résultat dernier_jour_de_convocation contenu date
+
+déclaration énumération ArticleDeConvocation:
+  -- AucunArticle
+  -- ArticleR223_20
+  -- ArticleR225_69
+  -- Décret78_704Article40
+
+déclaration champ d'application ConvocationSelonLaForme:
+  # Date de l'assemblée.
+  entrée date_appréciation contenu date
+  entrée forme contenu Ccom_l232_10.FormeSociale
+  entrée associé_unique contenu booléen
+  # Société anonyme : convocation suivante (deuxième convocation).
+  entrée convocation_suivante contenu booléen
+  résultat article contenu ArticleDeConvocation
+  résultat applicable contenu booléen
+  résultat délai_jours contenu entier
+  # Dernier jour d'envoi ou de convocation.
+  résultat dernier_jour contenu date
 ```
 
 ### Texte applicable
@@ -115,6 +151,63 @@ champ d'application Convocation:
     sinon (si convocation_suivante alors 10 sinon 15)
 ```
 
+### Convocation selon la forme de la société
+
+```catala
+champ d'application ConvocationSelonLaForme:
+  définition article égal à
+    selon forme sous forme
+    -- Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée:
+      si associé_unique alors AucunArticle sinon ArticleR223_20
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralÀResponsabilitéLimitée:
+      si associé_unique alors AucunArticle sinon ArticleR223_20
+    -- Ccom_l232_10.FormeSociale.SociétéAnonyme: ArticleR225_69
+    -- Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions: ArticleR225_69
+    -- Ccom_l232_10.FormeSociale.SociétéCivile: Décret78_704Article40
+    -- n'importe quel: AucunArticle
+
+  définition applicable égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- ArticleR223_20: (résultat de Ccom_r223_20.Convocation avec {
+        -- date_appréciation: date_appréciation
+        -- décès_du_gérant_unique: faux }).applicable
+    -- ArticleR225_69: (résultat de Convocation avec {
+        -- date_appréciation: date_appréciation
+        -- convocation_suivante: convocation_suivante
+        -- offre_publique: faux }).applicable
+    -- Décret78_704Article40: (résultat de Decret_78_704_40.Convocation avec {
+        -- date_appréciation: date_appréciation }).applicable
+
+  définition délai_jours égal à
+    si non applicable alors 0
+    sinon selon article sous forme
+    -- ArticleR223_20: (résultat de Ccom_r223_20.Convocation avec {
+        -- date_appréciation: date_appréciation
+        -- décès_du_gérant_unique: faux }).délai_jours
+    -- ArticleR225_69: (résultat de Convocation avec {
+        -- date_appréciation: date_appréciation
+        -- convocation_suivante: convocation_suivante
+        -- offre_publique: faux }).délai_jours
+    -- Décret78_704Article40: (résultat de Decret_78_704_40.Convocation avec {
+        -- date_appréciation: date_appréciation }).délai_jours
+    -- AucunArticle: 0
+
+  définition dernier_jour égal à
+    si non applicable alors date_appréciation
+    sinon selon article sous forme
+    -- ArticleR223_20: (résultat de Ccom_r223_20.Convocation avec {
+        -- date_appréciation: date_appréciation
+        -- décès_du_gérant_unique: faux }).dernier_jour_d_envoi
+    -- ArticleR225_69: (résultat de Convocation avec {
+        -- date_appréciation: date_appréciation
+        -- convocation_suivante: convocation_suivante
+        -- offre_publique: faux }).dernier_jour_de_convocation
+    -- Décret78_704Article40: (résultat de Decret_78_704_40.Convocation avec {
+        -- date_appréciation: date_appréciation }).dernier_jour_d_envoi
+    -- AucunArticle: date_appréciation
+```
+
 ### Tests
 
 ```catala
@@ -155,4 +248,43 @@ champ d'application TestConvocation:
   assertion suivante.dernier_jour_de_convocation = |2026-06-20|
   assertion suivante_2009.délai_jours = 6
   assertion offre.délai_jours = 6
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConvocationSelonLaForme:
+  résultat sarl contenu ConvocationSelonLaForme
+  résultat eurl contenu ConvocationSelonLaForme
+  résultat sa contenu ConvocationSelonLaForme
+  résultat sa_suivante contenu ConvocationSelonLaForme
+  résultat civile contenu ConvocationSelonLaForme
+  résultat sas contenu ConvocationSelonLaForme
+
+champ d'application TestConvocationSelonLaForme:
+  définition sarl égal à résultat de ConvocationSelonLaForme avec {
+    -- date_appréciation: |2027-06-30| -- forme: Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- associé_unique: faux -- convocation_suivante: faux }
+  définition eurl égal à résultat de ConvocationSelonLaForme avec {
+    -- date_appréciation: |2027-06-30| -- forme: Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- associé_unique: vrai -- convocation_suivante: faux }
+  définition sa égal à résultat de ConvocationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31| -- forme: Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- associé_unique: faux -- convocation_suivante: faux }
+  définition sa_suivante égal à résultat de ConvocationSelonLaForme avec {
+    -- date_appréciation: |2027-01-01| -- forme: Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- associé_unique: faux -- convocation_suivante: vrai }
+  définition civile égal à résultat de ConvocationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31| -- forme: Ccom_l232_10.FormeSociale.SociétéCivile
+    -- associé_unique: faux -- convocation_suivante: faux }
+  définition sas égal à résultat de ConvocationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31| -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- associé_unique: faux -- convocation_suivante: faux }
+  assertion sarl.article sous forme ArticleR223_20
+  assertion sarl.délai_jours = 15 et sarl.dernier_jour = |2027-06-15|
+  assertion eurl.article sous forme AucunArticle et non eurl.applicable
+  assertion sa.délai_jours = 15 et sa.dernier_jour = |2026-12-16|
+  assertion sa_suivante.délai_jours = 10
+  assertion civile.article sous forme Décret78_704Article40
+  assertion civile.délai_jours = 15
+  assertion sas.article sous forme AucunArticle et non sas.applicable
 ```
