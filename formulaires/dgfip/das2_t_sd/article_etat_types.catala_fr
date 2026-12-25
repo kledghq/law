@@ -1,0 +1,52 @@
+> Module Das2_etat_types
+
+## Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Das2_2025_etat, Das2_2026_etat) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+# Case « Nat. » des zones 4 et 5.
+déclaration énumération Nature:
+  -- HonorairesEtVacations
+  -- Commissions
+  -- Courtages
+  -- Ristournes
+  -- JetonsDePrésence
+  -- DroitsDAuteur
+  -- DroitsDInventeur
+  -- AutresRémunérations
+
+# Le code porté dans la case « Nat. ».
+déclaration énumération CodeNat:
+  -- CodeH
+  -- CodeC
+  -- CodeCO
+  -- CodeR
+  -- CodeJP
+  -- CodeDA
+  -- CodeDI
+  -- CodeAR
+
+# Zones de montant d'un bénéficiaire.
+déclaration énumération Zone:
+  -- Zone4Montant
+  -- Zone5Montant
+  -- Zone6AvantagesEnNature
+  -- Zone7IndemnitésEtRemboursements
+  -- Zone8TvaNetteSurDroitsDAuteur
+  -- Zone9RetenueÀLaSource
+
+# La somme qu'une zone reçoit.
+déclaration énumération Assiette:
+  # Zones 4 à 7 : « MONTANT DES SOMMES VERSÉES (toutes taxes comprises) »,
+  # après déduction de la retenue à la source.
+  -- SommesVerséesToutesTaxesComprises
+  # Zone 8.
+  -- TvaNetteVerséeAuTrésor
+  # Zone 9, case M.
+  -- MontantDeLaRetenue
+```

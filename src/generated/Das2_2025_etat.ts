@@ -17,155 +17,90 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as das2EtatTypes from "./Das2_etat_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 79, 12, 79, 30, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P1 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 80, 12, 80, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P2 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 81, 12, 81, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P3 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 82, 12, 82, 28, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P4 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 86, 12, 86, 16, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P5 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 90, 12, 90, 20, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P6 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 92, 12, 92, 21, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P7 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 100, 12, 100, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P8 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 105, 12, 105, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P9 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 106, 12, 106, 22, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P10 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 112, 40, 112, 44, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P11 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 119, 5, 120, 77, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P12 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 125, 5, 127, 28, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P13 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 132, 5, 133, 61, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P14 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 137, 5, 145, 35, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P15 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 153, 5, 156, 57, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P16 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 158, 5, 158, 65, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P17 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 165, 5, 165, 56, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P18 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 170, 27, 170, 34, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P19 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 171, 32, 171, 57, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P20 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 407, 12, 407, 20, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P21 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 408, 12, 408, 13, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P22 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 409, 12, 409, 14, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P23 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 410, 12, 410, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P24 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 411, 12, 411, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P25 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 412, 12, 412, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P26 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 415, 30, 415, 57, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P27 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 416, 23, 416, 84, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P28 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 417, 24, 417, 83, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P29 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 418, 27, 418, 91, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P30 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 419, 27, 419, 98, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P31 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 420, 27, 420, 90, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P32 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 421, 3, 421, 47, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P33 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 422, 3, 422, 43, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P34 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 423, 3, 423, 41, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P35 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 424, 3, 424, 52, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P36 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 425, 3, 425, 27, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P37 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 425, 13, 425, 27, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P38 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 426, 3, 426, 29, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P39 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 426, 13, 426, 29, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P40 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 427, 3, 427, 63, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P41 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 427, 13, 427, 63, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P42 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 428, 3, 428, 28, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P43 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 429, 3, 429, 52, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P44 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 429, 13, 429, 52, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P45 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 430, 3, 430, 32, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P46 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 431, 3, 431, 48, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P47 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 431, 13, 431, 48, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P48 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 432, 3, 432, 28, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P49 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 438, 12, 438, 20, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P50 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 439, 12, 439, 24, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P51 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 440, 12, 440, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P52 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 441, 12, 441, 20, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P53 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 442, 12, 442, 21, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P54 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 443, 12, 443, 22, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P55 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 446, 30, 448, 34, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P56 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 449, 34, 451, 38, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P57 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 452, 27, 454, 37, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P58 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 455, 30, 456, 36, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P59 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 457, 31, 458, 39, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P60 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 459, 32, 460, 41, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P61 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 461, 3, 461, 39, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P62 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 462, 3, 462, 43, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P63 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 463, 3, 463, 44, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P64 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 464, 3, 464, 36, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P65 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 465, 3, 465, 33, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P66 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 466, 3, 466, 34, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P67 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 467, 3, 467, 37, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-
-export type Nature =
-  | R.Enum<"HonorairesEtVacations", R.Unit>
-  | R.Enum<"Commissions", R.Unit>
-  | R.Enum<"Courtages", R.Unit>
-  | R.Enum<"Ristournes", R.Unit>
-  | R.Enum<"JetonsDePresence", R.Unit>
-  | R.Enum<"DroitsDAuteur", R.Unit>
-  | R.Enum<"DroitsDInventeur", R.Unit>
-  | R.Enum<"AutresRemunerations", R.Unit>;
-export const Nature = {
-  HonorairesEtVacations: (v: R.Unit): Nature => R.inj("HonorairesEtVacations", v, 0),
-  Commissions: (v: R.Unit): Nature => R.inj("Commissions", v, 1),
-  Courtages: (v: R.Unit): Nature => R.inj("Courtages", v, 2),
-  Ristournes: (v: R.Unit): Nature => R.inj("Ristournes", v, 3),
-  JetonsDePresence: (v: R.Unit): Nature => R.inj("JetonsDePresence", v, 4),
-  DroitsDAuteur: (v: R.Unit): Nature => R.inj("DroitsDAuteur", v, 5),
-  DroitsDInventeur: (v: R.Unit): Nature => R.inj("DroitsDInventeur", v, 6),
-  AutresRemunerations: (v: R.Unit): Nature => R.inj("AutresRemunerations", v, 7),
-} as const
-
-export type CodeNat =
-  | R.Enum<"CodeH", R.Unit>
-  | R.Enum<"CodeC", R.Unit>
-  | R.Enum<"CodeCO", R.Unit>
-  | R.Enum<"CodeR", R.Unit>
-  | R.Enum<"CodeJP", R.Unit>
-  | R.Enum<"CodeDA", R.Unit>
-  | R.Enum<"CodeDI", R.Unit>
-  | R.Enum<"CodeAR", R.Unit>;
-export const CodeNat = {
-  CodeH: (v: R.Unit): CodeNat => R.inj("CodeH", v, 0),
-  CodeC: (v: R.Unit): CodeNat => R.inj("CodeC", v, 1),
-  CodeCO: (v: R.Unit): CodeNat => R.inj("CodeCO", v, 2),
-  CodeR: (v: R.Unit): CodeNat => R.inj("CodeR", v, 3),
-  CodeJP: (v: R.Unit): CodeNat => R.inj("CodeJP", v, 4),
-  CodeDA: (v: R.Unit): CodeNat => R.inj("CodeDA", v, 5),
-  CodeDI: (v: R.Unit): CodeNat => R.inj("CodeDI", v, 6),
-  CodeAR: (v: R.Unit): CodeNat => R.inj("CodeAR", v, 7),
-} as const
-
-export type Zone =
-  | R.Enum<"Zone4Montant", R.Unit>
-  | R.Enum<"Zone5Montant", R.Unit>
-  | R.Enum<"Zone6AvantagesEnNature", R.Unit>
-  | R.Enum<"Zone7IndemnitesEtRemboursements", R.Unit>
-  | R.Enum<"Zone8TvaNetteSurDroitsDAuteur", R.Unit>
-  | R.Enum<"Zone9RetenueALaSource", R.Unit>;
-export const Zone = {
-  Zone4Montant: (v: R.Unit): Zone => R.inj("Zone4Montant", v, 0),
-  Zone5Montant: (v: R.Unit): Zone => R.inj("Zone5Montant", v, 1),
-  Zone6AvantagesEnNature: (v: R.Unit): Zone => R.inj("Zone6AvantagesEnNature", v, 2),
-  Zone7IndemnitesEtRemboursements: (v: R.Unit): Zone => R.inj("Zone7IndemnitesEtRemboursements", v, 3),
-  Zone8TvaNetteSurDroitsDAuteur: (v: R.Unit): Zone => R.inj("Zone8TvaNetteSurDroitsDAuteur", v, 4),
-  Zone9RetenueALaSource: (v: R.Unit): Zone => R.inj("Zone9RetenueALaSource", v, 5),
-} as const
-
-export type Assiette =
-  | R.Enum<"SommesVerseesToutesTaxesComprises", R.Unit>
-  | R.Enum<"TvaNetteVerseeAuTresor", R.Unit>
-  | R.Enum<"MontantDeLaRetenue", R.Unit>;
-export const Assiette = {
-  SommesVerseesToutesTaxesComprises: (v: R.Unit): Assiette => R.inj("SommesVerseesToutesTaxesComprises", v, 0),
-  TvaNetteVerseeAuTresor: (v: R.Unit): Assiette => R.inj("TvaNetteVerseeAuTresor", v, 1),
-  MontantDeLaRetenue: (v: R.Unit): Assiette => R.inj("MontantDeLaRetenue", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 40, 12, 40, 30, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P1 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 41, 12, 41, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P2 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 42, 12, 42, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P3 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 43, 12, 43, 28, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P4 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 47, 12, 47, 16, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P5 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 51, 12, 51, 20, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P6 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 53, 12, 53, 21, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P7 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 61, 12, 61, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P8 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 66, 12, 66, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P9 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 67, 12, 67, 22, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P10 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 73, 40, 73, 44, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P11 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 80, 5, 81, 77, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P12 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 86, 5, 88, 28, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P13 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 93, 5, 94, 61, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P14 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 98, 5, 106, 35, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P15 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 114, 5, 117, 57, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P16 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 119, 5, 119, 65, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P17 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 126, 5, 126, 56, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P18 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 131, 27, 131, 34, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P19 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 132, 32, 132, 57, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P20 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 368, 12, 368, 20, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P21 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 369, 12, 369, 13, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P22 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 370, 12, 370, 14, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P23 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 371, 12, 371, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P24 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 372, 12, 372, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P25 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 373, 12, 373, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P26 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 376, 30, 376, 57, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P27 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 377, 23, 377, 84, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P28 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 378, 24, 378, 83, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P29 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 379, 27, 379, 91, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P30 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 380, 27, 380, 98, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P31 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 381, 27, 381, 90, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P32 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 382, 3, 382, 47, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P33 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 383, 3, 383, 43, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P34 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 384, 3, 384, 41, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P35 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 385, 3, 385, 52, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P36 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 386, 3, 386, 27, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P37 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 386, 13, 386, 27, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P38 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 387, 3, 387, 29, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P39 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 387, 13, 387, 29, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P40 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 388, 3, 388, 63, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P41 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 388, 13, 388, 63, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P42 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 389, 3, 389, 28, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P43 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 390, 3, 390, 52, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P44 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 390, 13, 390, 52, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P45 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 391, 3, 391, 32, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P46 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 392, 3, 392, 48, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P47 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 392, 13, 392, 48, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P48 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 393, 3, 393, 28, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P49 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 399, 12, 399, 20, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P50 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 400, 12, 400, 24, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P51 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 401, 12, 401, 17, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P52 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 402, 12, 402, 20, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P53 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 403, 12, 403, 21, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P54 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 404, 12, 404, 22, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P55 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 407, 30, 409, 34, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P56 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 410, 34, 412, 38, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P57 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 413, 27, 415, 37, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P58 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 416, 30, 417, 36, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P59 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 418, 31, 419, 39, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P60 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 420, 32, 421, 41, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P61 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 422, 3, 422, 39, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P62 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 423, 3, 423, 43, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P63 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 424, 3, 424, 44, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P64 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 425, 3, 425, 36, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P65 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 426, 3, 426, 33, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P66 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 427, 3, 427, 34, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P67 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 428, 3, 428, 37, ["Tests", "Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
 
 export interface ColonnesDeLEtat {
   readonly anneeDeVersement: R.Integer;
-  readonly natures: readonly (Nature)[];
-  readonly zones: readonly (Zone)[];
-  readonly zonesTotalisees: readonly (Zone)[];
+  readonly natures: readonly (das2EtatTypes.Nature)[];
+  readonly zones: readonly (das2EtatTypes.Zone)[];
+  readonly zonesTotalisees: readonly (das2EtatTypes.Zone)[];
 }
 
 export interface CaseNat {
-  readonly code: CodeNat;
+  readonly code: das2EtatTypes.CodeNat;
 }
 
 export interface ZoneDeLEtat {
-  readonly assiette: Assiette;
+  readonly assiette: das2EtatTypes.Assiette;
   readonly totalisee: boolean;
 }
 
@@ -200,11 +135,11 @@ export interface ColonnesDeLEtatIn {
 }
 
 export interface CaseNatIn {
-  readonly natureIn: Nature;
+  readonly natureIn: das2EtatTypes.Nature;
 }
 
 export interface ZoneDeLEtatIn {
-  readonly zoneIn: Zone;
+  readonly zoneIn: das2EtatTypes.Zone;
 }
 
 export interface MontantADeclarerIn {
@@ -228,12 +163,12 @@ export function colonnesDeLEtat(colonnesDeLEtatIn: ColonnesDeLEtatIn): ColonnesD
   let anneeDeVersement!: R.Integer;
   let anneeDeVersement__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let arg!: any;
-  let natures!: readonly (Nature)[];
-  let natures__1!: R.Option<readonly [readonly (Nature)[], R.SourcePosition]>;
-  let zones!: readonly (Zone)[];
-  let zones__1!: R.Option<readonly [readonly (Zone)[], R.SourcePosition]>;
-  let zonesTotalisees!: readonly (Zone)[];
-  let zonesTotalisees__1!: R.Option<readonly [readonly (Zone)[], R.SourcePosition]>;
+  let natures!: readonly (das2EtatTypes.Nature)[];
+  let natures__1!: R.Option<readonly [readonly (das2EtatTypes.Nature)[], R.SourcePosition]>;
+  let zones!: readonly (das2EtatTypes.Zone)[];
+  let zones__1!: R.Option<readonly [readonly (das2EtatTypes.Zone)[], R.SourcePosition]>;
+  let zonesTotalisees!: readonly (das2EtatTypes.Zone)[];
+  let zonesTotalisees__1!: R.Option<readonly [readonly (das2EtatTypes.Zone)[], R.SourcePosition]>;
   anneeDeVersement__1 = R.present([BigInt(2025), loc[10]] as const);
   if (anneeDeVersement__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
@@ -270,11 +205,11 @@ export function colonnesDeLEtat(colonnesDeLEtatIn: ColonnesDeLEtatIn): ColonnesD
 }
 
 export function caseNat(caseNatIn: CaseNatIn): CaseNat {
-  let nature!: Nature;
-  let code!: CodeNat;
-  let code__1!: CodeNat;
-  let code__2!: R.Option<readonly [CodeNat, R.SourcePosition]>;
-  let arg!: readonly [CodeNat, R.SourcePosition];
+  let nature!: das2EtatTypes.Nature;
+  let code!: das2EtatTypes.CodeNat;
+  let code__1!: das2EtatTypes.CodeNat;
+  let code__2!: R.Option<readonly [das2EtatTypes.CodeNat, R.SourcePosition]>;
+  let arg!: readonly [das2EtatTypes.CodeNat, R.SourcePosition];
   nature = caseNatIn.natureIn;
   if (nature.tag === "HonorairesEtVacations") {
     code__1 = R.inj("CodeH", R.UNIT, 0);
@@ -312,13 +247,13 @@ export function caseNat(caseNatIn: CaseNatIn): CaseNat {
 }
 
 export function zoneDeLEtat(zoneDeLEtatIn: ZoneDeLEtatIn): ZoneDeLEtat {
-  let zone!: Zone;
-  let assiette!: Assiette;
-  let assiette__1!: Assiette;
-  let assiette__2!: R.Option<readonly [Assiette, R.SourcePosition]>;
+  let zone!: das2EtatTypes.Zone;
+  let assiette!: das2EtatTypes.Assiette;
+  let assiette__1!: das2EtatTypes.Assiette;
+  let assiette__2!: R.Option<readonly [das2EtatTypes.Assiette, R.SourcePosition]>;
   let arg!: any;
   let totalisee!: boolean;
-  let totalisee__1!: ((a0: Zone) => boolean);
+  let totalisee__1!: ((a0: das2EtatTypes.Zone) => boolean);
   let result!: ColonnesDeLEtat;
   let result1!: ColonnesDeLEtat;
   let totalisee__2!: R.Option<readonly [boolean, R.SourcePosition]>;
@@ -349,7 +284,7 @@ export function zoneDeLEtat(zoneDeLEtatIn: ZoneDeLEtatIn): ZoneDeLEtat {
     arg = assiette__2.value;
     assiette = arg[0];
   }
-  totalisee__1 = (x: Zone): boolean => {
+  totalisee__1 = (x: das2EtatTypes.Zone): boolean => {
                    return R.eq(loc[16], zone, x);
   };
   result = colonnesDeLEtat({  });
@@ -767,3 +702,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Das2_etat_types.js'

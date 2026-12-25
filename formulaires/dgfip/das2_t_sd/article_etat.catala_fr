@@ -1,5 +1,7 @@
 > Module Das2_etat
 
+> Usage de Das2_etat_types
+
 > Usage de Das2_2025_etat
 
 > Usage de Das2_2026_etat
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Das2_etat_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -21,6 +25,122 @@ déclaration champ d'application MillésimesDisponibles:
 ```catala
 champ d'application MillésimesDisponibles:
   définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application ColonnesDeLÉtat:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Das2_2025_etat.ColonnesDeLÉtat
+  interne champ_2026 contenu optionnel de Das2_2026_etat.ColonnesDeLÉtat
+  résultat année_de_versement contenu entier
+  résultat natures contenu liste de Das2_etat_types.Nature
+  résultat zones contenu liste de Das2_etat_types.Zone
+  résultat zones_totalisées contenu liste de Das2_etat_types.Zone
+```
+
+```catala
+champ d'application ColonnesDeLÉtat:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Das2_2025_etat.ColonnesDeLÉtat avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Das2_2026_etat.ColonnesDeLÉtat avec {
+    }) sinon Absent
+  définition année_de_versement égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.année_de_versement
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.année_de_versement
+      -- Absent: impossible
+  définition natures égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.natures
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.natures
+      -- Absent: impossible
+  définition zones égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.zones
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.zones
+      -- Absent: impossible
+  définition zones_totalisées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.zones_totalisées
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.zones_totalisées
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CaseNat:
+  entrée millésime contenu entier
+  entrée nature contenu Das2_etat_types.Nature
+  interne champ_2025 contenu optionnel de Das2_2025_etat.CaseNat
+  interne champ_2026 contenu optionnel de Das2_2026_etat.CaseNat
+  résultat code contenu Das2_etat_types.CodeNat
+```
+
+```catala
+champ d'application CaseNat:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Das2_2025_etat.CaseNat avec {
+      -- nature: nature
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Das2_2026_etat.CaseNat avec {
+      -- nature: nature
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ZoneDeLÉtat:
+  entrée millésime contenu entier
+  entrée zone contenu Das2_etat_types.Zone
+  interne champ_2025 contenu optionnel de Das2_2025_etat.ZoneDeLÉtat
+  interne champ_2026 contenu optionnel de Das2_2026_etat.ZoneDeLÉtat
+  résultat assiette contenu Das2_etat_types.Assiette
+  résultat totalisée contenu booléen
+```
+
+```catala
+champ d'application ZoneDeLÉtat:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Das2_2025_etat.ZoneDeLÉtat avec {
+      -- zone: zone
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Das2_2026_etat.ZoneDeLÉtat avec {
+      -- zone: zone
+    }) sinon Absent
+  définition assiette égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.assiette
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.assiette
+      -- Absent: impossible
+  définition totalisée égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.totalisée
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.totalisée
+      -- Absent: impossible
 ```
 
 ```catala-metadata
@@ -102,6 +222,91 @@ déclaration champ d'application TestMillésimesDisponibles:
 champ d'application TestMillésimesDisponibles:
   définition r égal à résultat de MillésimesDisponibles
   assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestColonnesDeLÉtat:
+  résultat d_2025 contenu ColonnesDeLÉtat
+  résultat m_2025 contenu Das2_2025_etat.ColonnesDeLÉtat
+  résultat d_2026 contenu ColonnesDeLÉtat
+  résultat m_2026 contenu Das2_2026_etat.ColonnesDeLÉtat
+
+champ d'application TestColonnesDeLÉtat:
+  définition d_2025 égal à résultat de ColonnesDeLÉtat avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Das2_2025_etat.ColonnesDeLÉtat avec {
+  }
+  assertion d_2025.année_de_versement = m_2025.année_de_versement
+  assertion d_2025.natures = m_2025.natures
+  assertion d_2025.zones = m_2025.zones
+  assertion d_2025.zones_totalisées = m_2025.zones_totalisées
+  définition d_2026 égal à résultat de ColonnesDeLÉtat avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Das2_2026_etat.ColonnesDeLÉtat avec {
+  }
+  assertion d_2026.année_de_versement = m_2026.année_de_versement
+  assertion d_2026.natures = m_2026.natures
+  assertion d_2026.zones = m_2026.zones
+  assertion d_2026.zones_totalisées = m_2026.zones_totalisées
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaseNat:
+  résultat d_2025 contenu CaseNat
+  résultat m_2025 contenu Das2_2025_etat.CaseNat
+  résultat d_2026 contenu CaseNat
+  résultat m_2026 contenu Das2_2026_etat.CaseNat
+
+champ d'application TestCaseNat:
+  définition d_2025 égal à résultat de CaseNat avec {
+    -- millésime: 2025
+    -- nature: Das2_etat_types.Nature.HonorairesEtVacations
+  }
+  définition m_2025 égal à résultat de Das2_2025_etat.CaseNat avec {
+    -- nature: Das2_etat_types.Nature.HonorairesEtVacations
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CaseNat avec {
+    -- millésime: 2026
+    -- nature: Das2_etat_types.Nature.HonorairesEtVacations
+  }
+  définition m_2026 égal à résultat de Das2_2026_etat.CaseNat avec {
+    -- nature: Das2_etat_types.Nature.HonorairesEtVacations
+  }
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestZoneDeLÉtat:
+  résultat d_2025 contenu ZoneDeLÉtat
+  résultat m_2025 contenu Das2_2025_etat.ZoneDeLÉtat
+  résultat d_2026 contenu ZoneDeLÉtat
+  résultat m_2026 contenu Das2_2026_etat.ZoneDeLÉtat
+
+champ d'application TestZoneDeLÉtat:
+  définition d_2025 égal à résultat de ZoneDeLÉtat avec {
+    -- millésime: 2025
+    -- zone: Das2_etat_types.Zone.Zone4Montant
+  }
+  définition m_2025 égal à résultat de Das2_2025_etat.ZoneDeLÉtat avec {
+    -- zone: Das2_etat_types.Zone.Zone4Montant
+  }
+  assertion d_2025.assiette = m_2025.assiette
+  assertion d_2025.totalisée = m_2025.totalisée
+  définition d_2026 égal à résultat de ZoneDeLÉtat avec {
+    -- millésime: 2026
+    -- zone: Das2_etat_types.Zone.Zone4Montant
+  }
+  définition m_2026 égal à résultat de Das2_2026_etat.ZoneDeLÉtat avec {
+    -- zone: Das2_etat_types.Zone.Zone4Montant
+  }
+  assertion d_2026.assiette = m_2026.assiette
+  assertion d_2026.totalisée = m_2026.totalisée
 ```
 
 ```catala
