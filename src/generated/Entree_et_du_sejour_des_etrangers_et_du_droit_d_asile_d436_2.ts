@@ -18,46 +18,60 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 33, 12, 33, 17, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P1 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 44, 12, 44, 22, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P2 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 46, 12, 46, 32, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P3 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 49, 12, 49, 31, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P4 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 51, 12, 51, 36, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P5 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 52, 12, 52, 29, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P6 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 60, 27, 60, 37, ["Texte applicable", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P7 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 65, 22, 65, 81, ["Texte applicable", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P8 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 70, 22, 70, 81, ["Texte applicable", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P9 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 121, 5, 122, 57, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P10 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 123, 32, 123, 65, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P11 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 123, 37, 123, 42, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P12 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 127, 5, 127, 62, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P13 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 133, 5, 136, 63, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P14 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 136, 7, 136, 63, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P15 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 139, 5, 139, 10, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P16 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 139, 5, 139, 81, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P17 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 144, 5, 144, 32, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P18 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 144, 5, 144, 86, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P19 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 152, 12, 152, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P20 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 156, 5, 157, 52, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P21 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 158, 3, 158, 40, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P22 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 164, 12, 164, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P23 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 165, 12, 165, 18, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P24 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 166, 12, 166, 21, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P25 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 167, 12, 167, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P26 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 168, 12, 168, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P27 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 171, 27, 172, 61, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P28 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 173, 3, 173, 54, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P29 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 174, 3, 174, 47, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P30 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 175, 28, 176, 63, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P31 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 177, 3, 177, 54, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P32 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 178, 3, 178, 48, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P33 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 179, 31, 180, 66, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P34 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 181, 3, 181, 57, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P35 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 182, 27, 183, 61, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P36 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 184, 3, 184, 43, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P37 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 185, 3, 185, 51, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P38 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 186, 27, 187, 61, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
-const $P39 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 188, 3, 188, 33, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P0 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 35, 12, 35, 17, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P1 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 46, 12, 46, 22, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P2 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 48, 12, 48, 39, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P3 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 49, 12, 49, 32, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P4 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 52, 12, 52, 38, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P5 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 53, 12, 53, 31, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P6 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 55, 12, 55, 36, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P7 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 56, 12, 56, 29, ["Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P8 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 64, 27, 64, 37, ["Texte applicable", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P9 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 69, 22, 69, 81, ["Texte applicable", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P10 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 74, 22, 74, 81, ["Texte applicable", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P11 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 125, 5, 126, 57, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P12 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 127, 32, 127, 65, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P13 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 127, 37, 127, 42, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P14 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 131, 5, 131, 10, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P15 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 131, 5, 131, 81, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P16 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 135, 5, 135, 62, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P17 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 143, 5, 143, 10, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P18 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 143, 5, 143, 81, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P19 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 147, 5, 150, 63, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P20 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 150, 7, 150, 63, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P21 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 153, 5, 153, 10, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P22 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 153, 5, 153, 81, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P23 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 158, 5, 158, 32, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P24 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 158, 5, 158, 86, ["Règles", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P25 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 166, 12, 166, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P26 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 170, 5, 171, 52, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P27 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 172, 3, 172, 40, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P28 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 178, 12, 178, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P29 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 179, 12, 179, 18, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P30 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 180, 12, 180, 21, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P31 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 181, 12, 181, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P32 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 182, 12, 182, 17, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P33 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 185, 27, 186, 61, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P34 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 187, 3, 187, 46, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P35 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 188, 3, 188, 49, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P36 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 189, 3, 189, 54, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P37 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 190, 3, 190, 47, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P38 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 191, 28, 192, 63, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P39 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 193, 3, 193, 51, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P40 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 194, 3, 194, 46, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P41 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 195, 3, 195, 54, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P42 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 196, 3, 196, 48, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P43 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 197, 31, 198, 66, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P44 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 199, 3, 199, 57, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P45 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 200, 27, 201, 61, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P46 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 202, 3, 202, 43, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P47 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 203, 3, 203, 49, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P48 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 204, 3, 204, 50, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P49 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 205, 3, 205, 51, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P50 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 206, 27, 207, 61, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P51 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 208, 3, 208, 33, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P52 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 209, 3, 209, 50, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
+const $P53 = R.pos("codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/partie_reglementaire/livre_4/titre_3/chapitre_6/article_d436_2.catala_fr", 210, 3, 210, 49, ["Tests", "Code de l'entrée et du séjour des étrangers et du droit d'asile, article D436-2"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -85,7 +99,9 @@ export interface TexteApplicable {
 
 export interface Declaration {
   readonly applicable: boolean;
+  readonly dateLimitePaiementConnue: boolean;
   readonly dateLimitePaiement: R.CDate;
+  readonly periodeDeclarationConnue: boolean;
   readonly periodeDeclaration: R.CDate;
   readonly dateLimiteDepotConnue: boolean;
   readonly dateLimiteDepot: R.CDate;
@@ -118,7 +134,7 @@ export interface TestAvantIn {
 export interface TestDeclarationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -130,13 +146,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 2, 24)) >= 0)) {
-    texte1__1 = R.present([R.inj("Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24", R.UNIT, 2), loc[8]] as const);
+    texte1__1 = R.present([R.inj("Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24", R.UNIT, 2), loc[10]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 5, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01", R.UNIT, 1), loc[9]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -146,7 +162,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -173,8 +189,17 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimitePaiementConnue!: boolean;
+  let dateLimitePaiementConnue__1!: boolean;
+  let dateLimitePaiementConnue1!: Texte;
+  let dateLimitePaiementConnue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let dateLimitePaiement!: R.CDate;
   let dateLimitePaiement__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let periodeDeclarationConnue!: boolean;
+  let periodeDeclarationConnue__1!: boolean;
+  let periodeDeclarationConnue1!: Texte;
+  let periodeDeclarationConnue1__1!: boolean;
+  let periodeDeclarationConnue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let periodeDeclaration!: R.CDate;
   let periodeDeclaration__1!: R.CDate;
   let periodeDeclaration__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
@@ -188,9 +213,9 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   regime = declarationIn.regimeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -205,7 +230,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   else if (applicable1.tag === "Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -213,33 +238,90 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  dateLimitePaiement__1 = R.present([dateFr.ajoutArrondiInferieur(dateAppreciation, R.duration(0, 3, 0)), loc[12]] as const);
-  if (dateLimitePaiement__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    dateLimitePaiementConnue1 = arg[0];
+  }
+  if (dateLimitePaiementConnue1.tag === "AucunTexte") {
+    dateLimitePaiementConnue__1 = false;
+  }
+  else if (dateLimitePaiementConnue1.tag === "Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01") {
+    dateLimitePaiementConnue__1 = true;
+  }
+  else if (dateLimitePaiementConnue1.tag === "Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24") {
+    dateLimitePaiementConnue__1 = false;
+  }
+  dateLimitePaiementConnue__2 = R.present([dateLimitePaiementConnue__1, loc[15]] as const);
+  if (dateLimitePaiementConnue__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
+  }
+  else if (dateLimitePaiementConnue__2.tag === "Present") {
+    arg = dateLimitePaiementConnue__2.value;
+    dateLimitePaiementConnue = arg[0];
+  }
+  dateLimitePaiement__1 = R.present([dateFr.ajoutArrondiInferieur(dateAppreciation, R.duration(0, 3, 0)), loc[16]] as const);
+  if (dateLimitePaiement__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
   }
   else if (dateLimitePaiement__1.tag === "Present") {
     arg = dateLimitePaiement__1.value;
     dateLimitePaiement = arg[0];
   }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    periodeDeclarationConnue1 = arg[0];
+  }
+  if (periodeDeclarationConnue1.tag === "AucunTexte") {
+    periodeDeclarationConnue__1 = false;
+  }
+  else if (periodeDeclarationConnue1.tag === "Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01") {
+    periodeDeclarationConnue__1 = false;
+  }
+  else if (periodeDeclarationConnue1.tag === "Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24") {
+    if (regime.tag === "ReelNormal") {
+      periodeDeclarationConnue1__1 = false;
+    }
+    else if (regime.tag === "ReelSimplifie") {
+      periodeDeclarationConnue1__1 = false;
+    }
+    else if (regime.tag === "AutreCas") {
+      periodeDeclarationConnue1__1 = true;
+    }
+    periodeDeclarationConnue__1 = (!periodeDeclarationConnue1__1);
+  }
+  periodeDeclarationConnue__2 = R.present([periodeDeclarationConnue__1, loc[18]] as const);
+  if (periodeDeclarationConnue__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (periodeDeclarationConnue__2.tag === "Present") {
+    arg = periodeDeclarationConnue__2.value;
+    periodeDeclarationConnue = arg[0];
+  }
   if (regime.tag === "ReelNormal") {
-    periodeDeclaration__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[14], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(1, 0, 0));
+    periodeDeclaration__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[20], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(1, 0, 0));
   }
   else if (regime.tag === "ReelSimplifie") {
     periodeDeclaration__1 = dateFr.premierJourDeLAnnee(dateAppreciation);
   }
   else if (regime.tag === "AutreCas") {
-    periodeDeclaration__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[14], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(1, 0, 0));
+    periodeDeclaration__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[20], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(1, 0, 0));
   }
-  periodeDeclaration__2 = R.present([periodeDeclaration__1, loc[13]] as const);
+  periodeDeclaration__2 = R.present([periodeDeclaration__1, loc[19]] as const);
   if (periodeDeclaration__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[5]);
   }
   else if (periodeDeclaration__2.tag === "Present") {
     arg = periodeDeclaration__2.value;
     periodeDeclaration = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -262,23 +344,23 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
       dateLimiteDepotConnue__1 = true;
     }
   }
-  dateLimiteDepotConnue__2 = R.present([dateLimiteDepotConnue__1, loc[16]] as const);
+  dateLimiteDepotConnue__2 = R.present([dateLimiteDepotConnue__1, loc[22]] as const);
   if (dateLimiteDepotConnue__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[6]);
   }
   else if (dateLimiteDepotConnue__2.tag === "Present") {
     arg = dateLimiteDepotConnue__2.value;
     dateLimiteDepotConnue = arg[0];
   }
-  dateLimiteDepot__1 = R.present([dateFr.depuisAnneeMoisJour(loc[17], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(2), BigInt(25)), loc[18]] as const);
+  dateLimiteDepot__1 = R.present([dateFr.depuisAnneeMoisJour(loc[23], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(2), BigInt(25)), loc[24]] as const);
   if (dateLimiteDepot__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[7]);
   }
   else if (dateLimiteDepot__1.tag === "Present") {
     arg = dateLimiteDepot__1.value;
     dateLimiteDepot = arg[0];
   }
-  return { applicable: applicable, dateLimitePaiement: dateLimitePaiement, periodeDeclaration: periodeDeclaration, dateLimiteDepotConnue: dateLimiteDepotConnue, dateLimiteDepot: dateLimiteDepot };
+  return { applicable: applicable, dateLimitePaiementConnue: dateLimitePaiementConnue, dateLimitePaiement: dateLimitePaiement, periodeDeclarationConnue: periodeDeclarationConnue, periodeDeclaration: periodeDeclaration, dateLimiteDepotConnue: dateLimiteDepotConnue, dateLimiteDepot: dateLimiteDepot };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -290,9 +372,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 4, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[20]] as const);
+  texte__1 = R.present([result1.texte, loc[26]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -309,7 +391,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[27]);
   }
   return { texte: texte };
 }
@@ -337,86 +419,118 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   let result1__4!: Declaration;
   let avant__1!: R.Option<readonly [Declaration, R.SourcePosition]>;
   result = declaration({ dateAppreciationIn: R.date(2022, 11, 30), regimeIn: R.inj("AutreCas", R.UNIT, 2) });
-  result1 = { applicable: result.applicable, dateLimitePaiement: result.dateLimitePaiement, periodeDeclaration: result.periodeDeclaration, dateLimiteDepotConnue: result.dateLimiteDepotConnue, dateLimiteDepot: result.dateLimiteDepot };
-  v2021__1 = R.present([result1, loc[27]] as const);
+  result1 = { applicable: result.applicable, dateLimitePaiementConnue: result.dateLimitePaiementConnue, dateLimitePaiement: result.dateLimitePaiement, periodeDeclarationConnue: result.periodeDeclarationConnue, periodeDeclaration: result.periodeDeclaration, dateLimiteDepotConnue: result.dateLimiteDepotConnue, dateLimiteDepot: result.dateLimiteDepot };
+  v2021__1 = R.present([result1, loc[33]] as const);
   if (v2021__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[28]);
   }
   else if (v2021__1.tag === "Present") {
     arg = v2021__1.value;
     v2021 = arg[0];
   }
   result__1 = declaration({ dateAppreciationIn: R.date(2026, 4, 30), regimeIn: R.inj("ReelNormal", R.UNIT, 0) });
-  result1__1 = { applicable: result__1.applicable, dateLimitePaiement: result__1.dateLimitePaiement, periodeDeclaration: result__1.periodeDeclaration, dateLimiteDepotConnue: result__1.dateLimiteDepotConnue, dateLimiteDepot: result__1.dateLimiteDepot };
-  normal__1 = R.present([result1__1, loc[30]] as const);
+  result1__1 = { applicable: result__1.applicable, dateLimitePaiementConnue: result__1.dateLimitePaiementConnue, dateLimitePaiement: result__1.dateLimitePaiement, periodeDeclarationConnue: result__1.periodeDeclarationConnue, periodeDeclaration: result__1.periodeDeclaration, dateLimiteDepotConnue: result__1.dateLimiteDepotConnue, dateLimiteDepot: result__1.dateLimiteDepot };
+  normal__1 = R.present([result1__1, loc[38]] as const);
   if (normal__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[29]);
   }
   else if (normal__1.tag === "Present") {
     arg = normal__1.value;
     normal = arg[0];
   }
   result__2 = declaration({ dateAppreciationIn: R.date(2026, 4, 30), regimeIn: R.inj("ReelSimplifie", R.UNIT, 1) });
-  result1__2 = { applicable: result__2.applicable, dateLimitePaiement: result__2.dateLimitePaiement, periodeDeclaration: result__2.periodeDeclaration, dateLimiteDepotConnue: result__2.dateLimiteDepotConnue, dateLimiteDepot: result__2.dateLimiteDepot };
-  simplifie__1 = R.present([result1__2, loc[33]] as const);
+  result1__2 = { applicable: result__2.applicable, dateLimitePaiementConnue: result__2.dateLimitePaiementConnue, dateLimitePaiement: result__2.dateLimitePaiement, periodeDeclarationConnue: result__2.periodeDeclarationConnue, periodeDeclaration: result__2.periodeDeclaration, dateLimiteDepotConnue: result__2.dateLimiteDepotConnue, dateLimiteDepot: result__2.dateLimiteDepot };
+  simplifie__1 = R.present([result1__2, loc[43]] as const);
   if (simplifie__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[30]);
   }
   else if (simplifie__1.tag === "Present") {
     arg = simplifie__1.value;
     simplifie = arg[0];
   }
   result__3 = declaration({ dateAppreciationIn: R.date(2023, 2, 24), regimeIn: R.inj("AutreCas", R.UNIT, 2) });
-  result1__3 = { applicable: result__3.applicable, dateLimitePaiement: result__3.dateLimitePaiement, periodeDeclaration: result__3.periodeDeclaration, dateLimiteDepotConnue: result__3.dateLimiteDepotConnue, dateLimiteDepot: result__3.dateLimiteDepot };
-  autre__1 = R.present([result1__3, loc[35]] as const);
+  result1__3 = { applicable: result__3.applicable, dateLimitePaiementConnue: result__3.dateLimitePaiementConnue, dateLimitePaiement: result__3.dateLimitePaiement, periodeDeclarationConnue: result__3.periodeDeclarationConnue, periodeDeclaration: result__3.periodeDeclaration, dateLimiteDepotConnue: result__3.dateLimiteDepotConnue, dateLimiteDepot: result__3.dateLimiteDepot };
+  autre__1 = R.present([result1__3, loc[45]] as const);
   if (autre__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[31]);
   }
   else if (autre__1.tag === "Present") {
     arg = autre__1.value;
     autre = arg[0];
   }
   result__4 = declaration({ dateAppreciationIn: R.date(2021, 4, 30), regimeIn: R.inj("AutreCas", R.UNIT, 2) });
-  result1__4 = { applicable: result__4.applicable, dateLimitePaiement: result__4.dateLimitePaiement, periodeDeclaration: result__4.periodeDeclaration, dateLimiteDepotConnue: result__4.dateLimiteDepotConnue, dateLimiteDepot: result__4.dateLimiteDepot };
-  avant__1 = R.present([result1__4, loc[38]] as const);
+  result1__4 = { applicable: result__4.applicable, dateLimitePaiementConnue: result__4.dateLimitePaiementConnue, dateLimitePaiement: result__4.dateLimitePaiement, periodeDeclarationConnue: result__4.periodeDeclarationConnue, periodeDeclaration: result__4.periodeDeclaration, dateLimiteDepotConnue: result__4.dateLimiteDepotConnue, dateLimiteDepot: result__4.dateLimiteDepot };
+  avant__1 = R.present([result1__4, loc[50]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[32]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
+  if ((!v2021.dateLimitePaiementConnue)) {
+    v2021;
+    R.error("AssertionFailed", loc[34]);
+  }
+  if ((!(!v2021.periodeDeclarationConnue))) {
+    v2021;
+    R.error("AssertionFailed", loc[35]);
+  }
   if ((!(R.compareDate(v2021.dateLimitePaiement, R.date(2023, 2, 28)) === 0))) {
     v2021;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(!v2021.dateLimiteDepotConnue))) {
     v2021;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[37]);
+  }
+  if ((!(!normal.dateLimitePaiementConnue))) {
+    normal;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!normal.periodeDeclarationConnue)) {
+    normal;
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(R.compareDate(normal.periodeDeclaration, R.date(2027, 1, 1)) === 0))) {
     normal;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(!normal.dateLimiteDepotConnue))) {
     normal;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(R.compareDate(simplifie.periodeDeclaration, R.date(2026, 1, 1)) === 0))) {
     simplifie;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!autre.dateLimiteDepotConnue)) {
     autre;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[46]);
+  }
+  if ((!(!autre.periodeDeclarationConnue))) {
+    autre;
+    R.error("AssertionFailed", loc[47]);
+  }
+  if ((!(!autre.dateLimitePaiementConnue))) {
+    autre;
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(R.compareDate(autre.dateLimiteDepot, R.date(2024, 2, 25)) === 0))) {
     autre;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!(!avant.dateLimitePaiementConnue))) {
+    avant;
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!(!avant.periodeDeclarationConnue))) {
+    avant;
+    R.error("AssertionFailed", loc[53]);
   }
   return { v2021: v2021, normal: normal, simplifie: simplifie, autre: autre, avant: avant };
 }
@@ -427,9 +541,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[19], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[25], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[19], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -442,101 +556,141 @@ export const __tests: Record<string, () => unknown> = {
       testDeclaration1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDeclaration1.v2021.dateLimitePaiementConnue === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement_connue: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testDeclaration1.v2021.dateLimitePaiement, R.date(2023, 2, 28)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.v2021.periodeDeclarationConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[4], "Automatic test for période_déclaration_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.v2021.periodeDeclaration, R.date(2023, 1, 1)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.v2021.dateLimiteDepotConnue === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.v2021.dateLimiteDepot, R.date(2023, 2, 25)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.normal.applicable === true))) {
       testDeclaration1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDeclaration1.normal.dateLimitePaiementConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement_connue: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testDeclaration1.normal.dateLimitePaiement, R.date(2026, 7, 30)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.normal.periodeDeclarationConnue === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[4], "Automatic test for période_déclaration_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.normal.periodeDeclaration, R.date(2027, 1, 1)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.normal.dateLimiteDepotConnue === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.normal.dateLimiteDepot, R.date(2027, 2, 25)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.simplifie.applicable === true))) {
       testDeclaration1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDeclaration1.simplifie.dateLimitePaiementConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement_connue: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testDeclaration1.simplifie.dateLimitePaiement, R.date(2026, 7, 30)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.simplifie.periodeDeclarationConnue === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[4], "Automatic test for période_déclaration_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.simplifie.periodeDeclaration, R.date(2026, 1, 1)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.simplifie.dateLimiteDepotConnue === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.simplifie.dateLimiteDepot, R.date(2027, 2, 25)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.autre.applicable === true))) {
       testDeclaration1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDeclaration1.autre.dateLimitePaiementConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement_connue: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testDeclaration1.autre.dateLimitePaiement, R.date(2023, 5, 24)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.autre.periodeDeclarationConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[4], "Automatic test for période_déclaration_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.autre.periodeDeclaration, R.date(2024, 1, 1)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.autre.dateLimiteDepotConnue === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.autre.dateLimiteDepot, R.date(2024, 2, 25)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.avant.applicable === false))) {
       testDeclaration1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDeclaration1.avant.dateLimitePaiementConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement_connue: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testDeclaration1.avant.dateLimitePaiement, R.date(2021, 7, 30)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_paiement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.periodeDeclarationConnue === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[4], "Automatic test for période_déclaration_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.avant.periodeDeclaration, R.date(2022, 1, 1)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for période_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.avant.dateLimiteDepotConnue === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_dépôt_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testDeclaration1.avant.dateLimiteDepot, R.date(2022, 2, 25)) === 0))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_dépôt: inconsistency between interpreter and runtime detected");
     }
     testDeclarationTest = testDeclaration1;
     return testDeclarationTest;

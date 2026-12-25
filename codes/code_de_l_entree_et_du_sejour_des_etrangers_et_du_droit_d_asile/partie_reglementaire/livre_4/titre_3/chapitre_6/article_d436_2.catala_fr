@@ -13,7 +13,9 @@ la TVA au régime normal, l'annexe à la déclaration du mois de janvier ou du
 premier trimestre de l'année suivant celle de l'exigibilité ; au régime
 simplifié (ou agricole de l'article 298 bis), la déclaration annuelle de
 l'exercice au cours duquel la taxe est devenue exigible ; dans les autres
-cas, l'annexe déposée au plus tard le 25 février de l'année suivante.
+cas, l'annexe déposée au plus tard le 25 février de l'année suivante. Les
+résultats date_limite_paiement_connue et période_déclaration_connue disent
+lesquelles de ces dates la rédaction du jour donne.
 
 Lectures retenues : la date d'appréciation est, jusqu'en février 2023, la
 date de délivrance des documents ou de l'autorisation, puis la date
@@ -43,9 +45,11 @@ déclaration champ d'application Déclaration:
   interne texte contenu Texte
   résultat applicable contenu booléen
   # Jusqu'en février 2023 : dernier jour de paiement.
+  résultat date_limite_paiement_connue contenu booléen
   résultat date_limite_paiement contenu date
   # Depuis février 2023 : premier jour de la période de la déclaration (régime
   # normal) ou de l'année d'exigibilité (régime simplifié).
+  résultat période_déclaration_connue contenu booléen
   résultat période_déclaration contenu date
   # Depuis février 2023, autres cas : dépôt au plus tard le 25 février.
   résultat date_limite_dépôt_connue contenu booléen
@@ -122,6 +126,10 @@ champ d'application Déclaration:
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
 
+  # Rédaction de 2021 seulement.
+  définition date_limite_paiement_connue égal à
+    texte sous forme Entreeetdusejourdesetrangersetdudroitdasiled4362_2021_05_01
+
   # « dans un délai de trois mois à compter de [la délivrance] »
   définition date_limite_paiement égal à
     Date.ajout_arrondi_inférieur de date_appréciation, 3 mois
@@ -129,6 +137,12 @@ champ d'application Déclaration:
   # 1° « déposée au titre du mois de janvier ou du premier trimestre de
   # l'année qui suit » ; 2° « au titre de l'exercice au cours duquel la taxe
   # est devenue exigible ».
+  # Rédaction de 2023, 1° et 2° : redevables de la TVA au régime normal ou
+  # simplifié.
+  définition période_déclaration_connue égal à
+    texte sous forme Entreeetdusejourdesetrangersetdudroitdasiled4362_2023_02_24
+    et non (régime sous forme AutreCas)
+
   définition période_déclaration égal à
     selon régime sous forme
     -- RéelSimplifié: Date.premier_jour_de_l_année de date_appréciation
@@ -170,10 +184,14 @@ déclaration champ d'application TestDéclaration:
 champ d'application TestDéclaration:
   définition v2021 égal à résultat de Déclaration avec {
     -- date_appréciation: |2022-11-30| -- régime: AutreCas }
+  assertion v2021.date_limite_paiement_connue
+  assertion non v2021.période_déclaration_connue
   assertion v2021.date_limite_paiement = |2023-02-28|
   assertion non v2021.date_limite_dépôt_connue
   définition normal égal à résultat de Déclaration avec {
     -- date_appréciation: |2026-04-30| -- régime: RéelNormal }
+  assertion non normal.date_limite_paiement_connue
+  assertion normal.période_déclaration_connue
   assertion normal.période_déclaration = |2027-01-01|
   assertion non normal.date_limite_dépôt_connue
   définition simplifié égal à résultat de Déclaration avec {
@@ -182,8 +200,12 @@ champ d'application TestDéclaration:
   définition autre égal à résultat de Déclaration avec {
     -- date_appréciation: |2023-02-24| -- régime: AutreCas }
   assertion autre.date_limite_dépôt_connue
+  assertion non autre.période_déclaration_connue
+  assertion non autre.date_limite_paiement_connue
   assertion autre.date_limite_dépôt = |2024-02-25|
   définition avant égal à résultat de Déclaration avec {
     -- date_appréciation: |2021-04-30| -- régime: AutreCas }
   assertion non avant.applicable
+  assertion non avant.date_limite_paiement_connue
+  assertion non avant.période_déclaration_connue
 ```
