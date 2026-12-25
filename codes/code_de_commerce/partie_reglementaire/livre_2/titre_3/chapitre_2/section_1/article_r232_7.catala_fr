@@ -1,5 +1,13 @@
 > Module Ccom_r232_7
 
+> Usage de Ccom_l232_2
+
+> Usage de Ccom_r232_2
+
+> Usage de Ccom_r232_3
+
+> Usage de Ccom_r232_6
+
 ## Code de commerce, article R232-7
 
 _Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux. ; Section 1 : Des documents comptables._
@@ -18,6 +26,16 @@ l'article R. 232-3, puis la réception du rapport ; « dans le mois qui suit »
 compte un mois depuis le lendemain (le 30 avril donne le 31 mai) ; « dans le
 délai de huit jours à compter de la réception » donne le huitième jour qui
 suit ; le report d'un jour non ouvré n'est pas fait.
+
+Le champ DocumentsDeGestionPrévisionnelle compose, pour l'exercice qui suit
+celui clos le jour d'appréciation, le critère de l'article R232-2, les
+documents de l'article L232-2, leurs délais de l'article R232-3 (lus au
+premier jour de l'exercice suivant), le dernier jour pour les communiquer
+de l'article R232-6 (lu au dernier jour du délai) et celui du rapport du
+commissaire aux comptes du présent article. La liste suit l'ordre de
+l'article R232-3. Avant les rédactions tenues des articles L232-2 ou R232-2,
+applicable est faux ; sans rédaction de l'article R232-3 au premier jour de
+l'exercice suivant, la liste est vide.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -41,6 +59,36 @@ déclaration champ d'application CommunicationAuxAssociés:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat dernier_jour contenu date
+
+déclaration énumération DocumentPrévisionnel:
+  -- SituationDuPremierSemestre
+  -- SituationDuSecondSemestre
+  -- TableauDeFinancement
+  -- PlanDeFinancementPrévisionnel
+  -- CompteDeRésultatPrévisionnel
+  -- RévisionDuCompteDeRésultatPrévisionnel
+
+déclaration structure DocumentÀÉtablir:
+  donnée document contenu DocumentPrévisionnel
+  donnée établi_au_plus_tard contenu date
+  donnée communiqué_au_plus_tard contenu date
+  donnée observations_au_plus_tard contenu date
+
+déclaration champ d'application DocumentsDeGestionPrévisionnelle:
+  # Clôture de l'exercice qui vient d'être clos.
+  entrée date_appréciation contenu date
+  entrée clôture_de_l_exercice_suivant contenu date
+  entrée dernier_exercice contenu Ccom_r232_2.Chiffres
+  entrée exercice_précédent contenu Ccom_r232_2.Chiffres
+  entrée déjà_assujettie contenu booléen
+  interne ouverture contenu date
+  interne assujettissement contenu Ccom_r232_2.Assujettissement
+  interne documents_l232_2 contenu Ccom_l232_2.Documents
+  interne délais contenu Ccom_r232_3.Délais
+  résultat applicable contenu booléen
+  résultat critère_rempli contenu booléen
+  résultat assujettie contenu booléen
+  résultat documents contenu liste de DocumentÀÉtablir
 ```
 
 ### Texte applicable
@@ -89,6 +137,90 @@ champ d'application CommunicationAuxAssociés:
   définition dernier_jour égal à date_appréciation + 8 jour
 ```
 
+### Documents de gestion prévisionnelle à établir
+
+```catala
+champ d'application DocumentsDeGestionPrévisionnelle:
+  définition ouverture égal à date_appréciation + 1 jour
+  définition applicable égal à
+    non ((résultat de Ccom_r232_2.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_r232_2.Texte.AucunTexte)
+    et non ((résultat de Ccom_l232_2.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_l232_2.Texte.AucunTexte)
+  définition assujettissement égal à
+    résultat de Ccom_r232_2.Assujettissement avec {
+      -- date_appréciation: date_appréciation
+      -- dernier_exercice: dernier_exercice
+      -- exercice_précédent: exercice_précédent
+      -- déjà_assujettie: déjà_assujettie }
+  définition critère_rempli égal à
+    applicable et assujettissement.critère_rempli
+  définition assujettie égal à applicable et assujettissement.assujettie
+  définition documents_l232_2 égal à
+    résultat de Ccom_l232_2.Documents avec {
+      -- date_appréciation: date_appréciation
+      -- critère_rempli: assujettie }
+  définition délais égal à
+    résultat de Ccom_r232_3.Délais avec {
+      -- date_appréciation: ouverture
+      -- clôture_de_l_exercice: clôture_de_l_exercice_suivant }
+  définition documents égal à
+    si non assujettie ou
+      (résultat de Ccom_r232_3.TexteApplicable avec
+        { -- date_appréciation: ouverture }).texte
+        sous forme Ccom_r232_3.Texte.AucunTexte
+    alors []
+    sinon
+      transforme chaque d parmi (liste de d parmi [
+        (DocumentÀÉtablir {
+          -- document: SituationDuPremierSemestre
+          -- établi_au_plus_tard: délais.situation_premier_semestre
+          -- communiqué_au_plus_tard: délais.situation_premier_semestre
+          -- observations_au_plus_tard: délais.situation_premier_semestre },
+         documents_l232_2.situation_actif_réalisable_passif_exigible);
+        (DocumentÀÉtablir {
+          -- document: SituationDuSecondSemestre
+          -- établi_au_plus_tard: délais.situation_second_semestre
+          -- communiqué_au_plus_tard: délais.situation_second_semestre
+          -- observations_au_plus_tard: délais.situation_second_semestre },
+         documents_l232_2.situation_actif_réalisable_passif_exigible);
+        (DocumentÀÉtablir {
+          -- document: TableauDeFinancement
+          -- établi_au_plus_tard: délais.tableau_de_financement
+          -- communiqué_au_plus_tard: délais.tableau_de_financement
+          -- observations_au_plus_tard: délais.tableau_de_financement },
+         documents_l232_2.tableau_de_financement);
+        (DocumentÀÉtablir {
+          -- document: PlanDeFinancementPrévisionnel
+          -- établi_au_plus_tard: délais.plan_de_financement_prévisionnel
+          -- communiqué_au_plus_tard: délais.plan_de_financement_prévisionnel
+          -- observations_au_plus_tard: délais.plan_de_financement_prévisionnel },
+         documents_l232_2.plan_de_financement_prévisionnel);
+        (DocumentÀÉtablir {
+          -- document: CompteDeRésultatPrévisionnel
+          -- établi_au_plus_tard: délais.compte_de_résultat_prévisionnel
+          -- communiqué_au_plus_tard: délais.compte_de_résultat_prévisionnel
+          -- observations_au_plus_tard: délais.compte_de_résultat_prévisionnel },
+         documents_l232_2.compte_de_résultat_prévisionnel);
+        (DocumentÀÉtablir {
+          -- document: RévisionDuCompteDeRésultatPrévisionnel
+          -- établi_au_plus_tard: délais.révision_du_compte_de_résultat_prévisionnel
+          -- communiqué_au_plus_tard: délais.révision_du_compte_de_résultat_prévisionnel
+          -- observations_au_plus_tard: délais.révision_du_compte_de_résultat_prévisionnel },
+         documents_l232_2.compte_de_résultat_prévisionnel)
+      ] tel que d.2)
+      en (soit doc égal à d.1 dans
+        DocumentÀÉtablir {
+          -- document: doc.document
+          -- établi_au_plus_tard: doc.établi_au_plus_tard
+          -- communiqué_au_plus_tard: (résultat de Ccom_r232_6.Communication
+            avec { -- date_appréciation: doc.établi_au_plus_tard }).dernier_jour
+          -- observations_au_plus_tard: (résultat de RapportDuCommissaire
+            avec { -- date_appréciation: doc.établi_au_plus_tard }).dernier_jour })
+```
+
 ### Tests
 
 ```catala
@@ -124,4 +256,44 @@ champ d'application TestRapport:
   assertion octobre.dernier_jour = |2026-11-30|
   assertion associés.dernier_jour = |2026-06-11|
   assertion non avant.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDocumentsDeGestionPrévisionnelle:
+  résultat grande contenu DocumentsDeGestionPrévisionnelle
+  résultat petite contenu DocumentsDeGestionPrévisionnelle
+
+champ d'application TestDocumentsDeGestionPrévisionnelle:
+  # 300 salariés à la clôture du 31 décembre 2026 : les quatre documents,
+  # six dates.
+  définition grande égal à résultat de DocumentsDeGestionPrévisionnelle avec {
+    -- date_appréciation: |2026-12-31|
+    -- clôture_de_l_exercice_suivant: |2027-12-31|
+    -- dernier_exercice: Ccom_r232_2.Chiffres {
+      -- salariés: 300,0 -- chiffre_affaires: 30 000 000 € }
+    -- exercice_précédent: Ccom_r232_2.Chiffres {
+      -- salariés: 300,0 -- chiffre_affaires: 30 000 000 € }
+    -- déjà_assujettie: vrai }
+  définition petite égal à résultat de DocumentsDeGestionPrévisionnelle avec {
+    -- date_appréciation: |2026-12-31|
+    -- clôture_de_l_exercice_suivant: |2027-12-31|
+    -- dernier_exercice: Ccom_r232_2.Chiffres {
+      -- salariés: 10,0 -- chiffre_affaires: 1 000 000 € }
+    -- exercice_précédent: Ccom_r232_2.Chiffres {
+      -- salariés: 10,0 -- chiffre_affaires: 1 000 000 € }
+    -- déjà_assujettie: faux }
+  assertion grande.applicable et grande.assujettie
+  assertion nombre de grande.documents = 6
+  # Plan de financement : quatre mois après l.ouverture, le 30 avril 2027 ;
+  # communication huit jours après, rapport du commissaire un mois après.
+  assertion (liste de d parmi grande.documents tel que
+    d.document sous forme PlanDeFinancementPrévisionnel) = [
+    DocumentÀÉtablir {
+      -- document: PlanDeFinancementPrévisionnel
+      -- établi_au_plus_tard: |2027-04-30|
+      -- communiqué_au_plus_tard: |2027-05-08|
+      -- observations_au_plus_tard: |2027-05-31| }]
+  assertion petite.applicable et non petite.assujettie
+  assertion nombre de petite.documents = 0
 ```
