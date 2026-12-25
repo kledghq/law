@@ -27,6 +27,20 @@
 > Usage de Cgi_283
 > Usage de Cibs_l215_5
 > Usage de Cibs_l231_38
+> Usage de Cgi_260
+> Usage de Cgi_260_b
+> Usage de Cgi_261
+> Usage de Cgi_261_c
+> Usage de Cgi_261_d
+> Usage de Cibs_l213_93
+> Usage de Cibs_l213_121
+> Usage de Cibs_l213_123
+> Usage de Cibs_l213_129
+> Usage de Cibs_l213_134
+> Usage de Cibs_l213_137
+> Usage de Cibs_l213_140
+> Usage de Cibs_l231_27
+> Usage de Cibs_l231_28
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -210,6 +224,35 @@ déclaration champ d'application AutoliquidationInterne:
   interne cgi contenu booléen
   résultat code contenu CodeApplicable
   résultat destinataire_redevable contenu booléen
+
+déclaration énumération OpérationExonérée:
+  # Formation professionnelle continue ; contenu : l'organisme est une
+  # personne morale de droit public ou titulaire de l'attestation (CGI), un
+  # organisme public ou un organisme privé reconnu (CIBS).
+  -- FormationProfessionnelleContinue contenu booléen
+  # Octroi d'un crédit.
+  -- Crédit
+  # Transfert d'argent ; contenu : il s'agit d'un recouvrement de créances.
+  -- TransfertDArgent contenu booléen
+  # Opération d'assurance ou de réassurance.
+  -- Assurance
+  # Service universel postal ; contenu : fourni par le prestataire désigné.
+  -- ServiceUniverselPostal contenu booléen
+  # Timbre ; contenu : vendu à sa valeur officielle.
+  -- Timbres contenu booléen
+  # Location nue de locaux, ni stationnement ni poursuite d'exploitation.
+  -- LocationNue
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExonérée
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat exonérée contenu booléen
+  # Option pour la taxation : article 260 B (opérations bancaires et
+  # financières) ou 260, 2° (locaux nus), puis L213-134 ou L231-27.
+  résultat option_possible contenu booléen
 ```
 
 ### Texte applicable
@@ -894,6 +937,171 @@ champ d'application AutoliquidationInterne:
         -- fournie_depuis_l_étranger: faux }).destinataire_redevable
 ```
 
+
+#### Exonérations et options
+
+Exonérations : 261, 4, 4° a (formation professionnelle continue), 261, 4,
+11° (service universel postal), 261 C, 1° a (crédit), 1° c (dépôts et
+paiements), 2° (assurance), 3° (timbres), 261 D, 2° (location nue) ; options
+des articles 260 B et 260, 2°. À compter de 2027 : L213-93, L213-121,
+L213-137, L213-140, L213-129, L213-123, L231-28 ; options des articles
+L213-134 et L231-27. L'article 15 de l'ordonnance reporte l'abrogation des
+deuxième à dernier alinéas de l'article 260 B (modalités de l'option), non
+du premier (la faculté d'opter) : la faculté relève de L213-134 à compter de
+2027.
+
+```catala
+champ d'application Exonération:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    selon opération sous forme
+    -- FormationProfessionnelleContinue contenu reconnu:
+      non ((résultat de Cgi_261.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261.Texte.AucunTexte)
+    -- ServiceUniverselPostal contenu prestataire:
+      non ((résultat de Cgi_261.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261.Texte.AucunTexte)
+    -- LocationNue:
+      non ((résultat de Cgi_261_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261_d.Texte.AucunTexte)
+    -- n'importe quel:
+      non ((résultat de Cgi_261_c.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261_c.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+
+  définition exonérée égal à
+    si cibs alors
+      (selon opération sous forme
+       -- FormationProfessionnelleContinue contenu reconnu:
+         (résultat de Cibs_l213_93.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- formation_professionnelle_continue: vrai
+           -- organisme_public: faux
+           -- organisme_privé_reconnu: reconnu }).exonérée
+       -- Crédit:
+         (résultat de Cibs_l213_137.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- octroi_d_un_crédit: vrai
+           -- gestion_d_un_crédit: faux
+           -- par_le_prêteur: faux }).exonérée
+       -- TransfertDArgent contenu recouvrement:
+         (résultat de Cibs_l213_140.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- transfert_d_argent: vrai
+           -- recouvrement_de_créances: recouvrement }).exonérée
+       -- Assurance:
+         (résultat de Cibs_l213_129.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- assurance_ou_réassurance: vrai
+           -- intermédiation_en_assurance: faux
+           -- service_afférent_de_l_intermédiaire: faux
+           -- relève_de_l_article_l213_25: faux }).exonérée
+       -- ServiceUniverselPostal contenu prestataire:
+         (résultat de Cibs_l213_121.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- service_universel_postal: vrai
+           -- fourni_par_le_prestataire: prestataire }).exonérée
+       -- Timbres contenu officielle:
+         (résultat de Cibs_l213_123.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- timbre: vrai
+           -- à_sa_valeur_officielle: officielle }).exonérée
+       -- LocationNue:
+         (résultat de Cibs_l231_28.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- terrain_non_aménagé: faux
+           -- activité_étroitement_associée: faux
+           -- usage_agricole: faux }).exonérée)
+    sinon cgi et
+      (selon opération sous forme
+       -- FormationProfessionnelleContinue contenu reconnu:
+         (résultat de Cgi_261.ExonérationsDuQuatre avec {
+           -- date_appréciation: date_appréciation
+           -- formation_professionnelle_continue: vrai
+           -- personne_morale_de_droit_public: faux
+           -- titulaire_de_l_attestation: reconnu
+           -- service_universel_postal: faux
+           -- prestataire_du_service_universel: faux }).formation_exonérée
+       -- ServiceUniverselPostal contenu prestataire:
+         (résultat de Cgi_261.ExonérationsDuQuatre avec {
+           -- date_appréciation: date_appréciation
+           -- formation_professionnelle_continue: faux
+           -- personne_morale_de_droit_public: faux
+           -- titulaire_de_l_attestation: faux
+           -- service_universel_postal: vrai
+           -- prestataire_du_service_universel: prestataire }).service_postal_exonéré
+       -- LocationNue:
+         (résultat de Cgi_261_d.LocationNue avec {
+           -- date_appréciation: date_appréciation
+           -- stationnement: faux
+           -- poursuite_d_exploitation: faux
+           -- bailleur_participe_aux_résultats: faux }).exonérée
+       -- Crédit:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_261_c.OpérationExonérable.Crédit }).exonérée
+       -- TransfertDArgent contenu recouvrement:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_261_c.OpérationExonérable.DépôtsEtPaiements contenu recouvrement
+         }).exonérée
+       -- Assurance:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_261_c.OpérationExonérable.Assurance }).exonérée
+       -- Timbres contenu officielle:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération:
+             si officielle alors Cgi_261_c.OpérationExonérable.Timbres
+             sinon Cgi_261_c.OpérationExonérable.AutreOpération }).exonérée)
+
+  définition option_possible égal à
+    exonérée et
+    (selon opération sous forme
+     -- Crédit: vrai
+     -- TransfertDArgent contenu recouvrement: vrai
+     -- LocationNue: vrai
+     -- n'importe quel: faux) et
+    (si cibs alors
+      (selon opération sous forme
+       -- LocationNue:
+         (résultat de Cibs_l231_28.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- terrain_non_aménagé: faux
+           -- activité_étroitement_associée: faux
+           -- usage_agricole: faux }).option_possible
+         et (résultat de Cibs_l231_27.Option avec {
+           -- date_appréciation: date_appréciation
+           -- exonérée_par_le_paragraphe: vrai }).option_possible
+       -- n'importe quel:
+         (résultat de Cibs_l213_134.Option avec {
+           -- date_appréciation: date_appréciation
+           -- exonérée_par_le_paragraphe: vrai }).option_possible)
+     sinon
+      (selon opération sous forme
+       -- LocationNue:
+         (résultat de Cgi_260.LocationDeLocauxNus avec {
+           -- date_appréciation: date_appréciation
+           -- preneur_assujetti: vrai
+           -- bail_conclu_depuis_1991: vrai
+           -- bail_mentionne_l_option: faux
+           -- habitation_ou_usage_agricole: faux }).option_possible
+       -- n'importe quel:
+         (résultat de Cgi_260_b.Option avec {
+           -- date_appréciation: date_appréciation
+           -- opération_bancaire_ou_financière: vrai
+           -- exonérée: vrai }).option_possible))
+```
+
 ### Tests
 
 ```catala
@@ -1295,4 +1503,64 @@ champ d'application TestAutoliquidationInterne:
   assertion déchets_veille.destinataire_redevable
   assertion déchets_janvier.code sous forme AucunCode
   assertion non déchets_janvier.destinataire_redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat formation_veille contenu Exonération
+  résultat formation_janvier contenu Exonération
+  résultat crédit_veille contenu Exonération
+  résultat crédit_janvier contenu Exonération
+  résultat recouvrement_janvier contenu Exonération
+  résultat assurance_janvier contenu Exonération
+  résultat poste_janvier contenu Exonération
+  résultat timbres_veille contenu Exonération
+  résultat timbres_janvier contenu Exonération
+  résultat location_veille contenu Exonération
+  résultat location_janvier contenu Exonération
+  résultat avant contenu Exonération
+
+champ d'application TestExonération:
+  définition formation_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31|
+      -- opération: FormationProfessionnelleContinue contenu vrai }
+  définition formation_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01|
+      -- opération: FormationProfessionnelleContinue contenu vrai }
+  définition crédit_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: Crédit }
+  définition crédit_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: Crédit }
+  définition recouvrement_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: TransfertDArgent contenu vrai }
+  définition assurance_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: Assurance }
+  définition poste_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: ServiceUniverselPostal contenu vrai }
+  définition timbres_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: Timbres contenu vrai }
+  définition timbres_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: Timbres contenu faux }
+  définition location_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: LocationNue }
+  définition location_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: LocationNue }
+  définition avant égal à résultat de Exonération avec
+    { -- date_appréciation: |2009-12-31| -- opération: LocationNue }
+  assertion formation_veille.code sous forme CodeGénéralDesImpôts
+  assertion formation_veille.exonérée et non formation_veille.option_possible
+  assertion formation_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion formation_janvier.exonérée
+  assertion crédit_veille.exonérée et crédit_veille.option_possible
+  assertion crédit_janvier.exonérée et crédit_janvier.option_possible
+  assertion non recouvrement_janvier.exonérée
+  assertion non recouvrement_janvier.option_possible
+  assertion assurance_janvier.exonérée et non assurance_janvier.option_possible
+  assertion poste_janvier.exonérée
+  assertion timbres_veille.exonérée
+  assertion non timbres_janvier.exonérée
+  assertion location_veille.exonérée et location_veille.option_possible
+  assertion location_janvier.exonérée et location_janvier.option_possible
+  assertion avant.code sous forme AucunCode et non avant.exonérée
 ```
