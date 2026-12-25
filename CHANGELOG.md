@@ -8,6 +8,13 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.53.2 - 2026-12-26
+
+### Fixed
+
+- 0.53.1 was not published either: the new package check broke the CI
+  script. Same content as 0.53.0.
+
 ## 0.53.1 - 2026-12-25
 
 ### Fixed

@@ -78,7 +78,7 @@ jobs:
             for (const sub of subs) {
               const name = "@kledg/law" + sub.slice(1);
               const n = Object.keys(await import(name)).length;
-              // A module of struct types only (a form's shared types) has no
+              // A module of struct types only (the shared types of a form) has no
               // value at run time: its source exports types and nothing else.
               const src = "src/modules/" + sub.slice(2) + ".ts";
               const typesOnly = fs.existsSync(src) && !/^export (?!type )/m.test(fs.readFileSync(src, "utf8"));
