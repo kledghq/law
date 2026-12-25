@@ -18,90 +18,95 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as travailL3133_1 from "./Travail_l3133_1.js"
+import * as cibsA161_28 from "./Cibs_a161_28.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 52, 12, 52, 17, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 58, 11, 58, 16, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 61, 12, 61, 26, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 64, 12, 64, 23, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 72, 27, 72, 37, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 77, 22, 77, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 82, 22, 82, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 88, 22, 88, 32, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 93, 22, 93, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 98, 22, 98, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 103, 22, 103, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 108, 22, 108, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 124, 5, 125, 90, ["Version du 1979-07-01 au 1999-03-31", "Code général des impôts, annexe II, article 242 sexies"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 125, 8, 125, 35, ["Version du 1979-07-01 au 1999-03-31", "Code général des impôts, annexe II, article 242 sexies"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 144, 5, 145, 90, ["Version du 1999-03-31 au 1999-07-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 145, 8, 145, 35, ["Version du 1999-03-31 au 1999-07-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 178, 5, 179, 57, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 184, 5, 191, 16, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 184, 8, 184, 13, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 185, 10, 185, 15, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 186, 10, 186, 15, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 190, 13, 190, 40, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 191, 11, 191, 16, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 194, 5, 201, 68, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 206, 5, 214, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 207, 7, 207, 34, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 210, 10, 210, 36, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 214, 16, 214, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 219, 22, 219, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 219, 38, 219, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 219, 39, 219, 72, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 268, 22, 268, 28, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 276, 12, 276, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 280, 5, 281, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 282, 3, 282, 40, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 288, 12, 288, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 292, 23, 293, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 294, 3, 294, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 294, 13, 294, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 295, 3, 295, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 299, 12, 299, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 303, 23, 304, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 305, 3, 305, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 305, 13, 305, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 306, 3, 306, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 310, 12, 310, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 313, 23, 314, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 315, 3, 315, 36, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 319, 12, 319, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 322, 23, 323, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 324, 3, 324, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 324, 13, 324, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 325, 3, 325, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 329, 12, 329, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 332, 23, 333, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 334, 3, 334, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 334, 13, 334, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 338, 12, 338, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 343, 23, 344, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 345, 3, 345, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 345, 13, 345, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 346, 3, 346, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 352, 12, 352, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 356, 23, 357, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 358, 3, 358, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 358, 13, 358, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 362, 12, 362, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 363, 12, 363, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 367, 23, 368, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 369, 23, 370, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 371, 3, 371, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 371, 13, 371, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P72 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 372, 3, 372, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P73 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 376, 12, 376, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P74 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 380, 23, 381, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P75 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 382, 3, 382, 23, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P76 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 382, 13, 382, 23, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P77 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 386, 12, 386, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P78 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 387, 12, 387, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P79 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 390, 27, 391, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P80 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 392, 27, 393, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P81 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 394, 3, 394, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P82 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 395, 3, 395, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 55, 12, 55, 17, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 61, 11, 61, 16, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 64, 12, 64, 26, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 66, 12, 66, 23, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 74, 27, 74, 37, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 79, 22, 79, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 84, 22, 84, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 90, 22, 90, 32, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 95, 22, 95, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 100, 22, 100, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 105, 22, 105, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 110, 22, 110, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 126, 5, 127, 90, ["Version du 1979-07-01 au 1999-03-31", "Code général des impôts, annexe II, article 242 sexies"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 127, 8, 127, 35, ["Version du 1979-07-01 au 1999-03-31", "Code général des impôts, annexe II, article 242 sexies"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 146, 5, 147, 90, ["Version du 1999-03-31 au 1999-07-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 147, 8, 147, 35, ["Version du 1999-03-31 au 1999-07-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 180, 5, 181, 57, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 186, 5, 193, 16, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 186, 8, 186, 13, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 187, 10, 187, 15, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 188, 10, 188, 15, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 192, 13, 192, 40, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 193, 11, 193, 16, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 196, 5, 203, 68, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 208, 5, 216, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 209, 7, 209, 34, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 212, 10, 212, 36, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 216, 16, 216, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 221, 22, 221, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 221, 38, 221, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 221, 39, 221, 72, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 271, 5, 277, 38, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 285, 12, 285, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 289, 5, 290, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 291, 3, 291, 40, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 297, 12, 297, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 301, 23, 302, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 303, 3, 303, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 303, 13, 303, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 304, 3, 304, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 308, 12, 308, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 312, 23, 313, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 314, 3, 314, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 314, 13, 314, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 315, 3, 315, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 319, 12, 319, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 322, 23, 323, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 324, 3, 324, 36, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 328, 12, 328, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 331, 23, 332, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 333, 3, 333, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 333, 13, 333, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 334, 3, 334, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 338, 12, 338, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 341, 23, 342, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 343, 3, 343, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 343, 13, 343, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 347, 12, 347, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 352, 23, 353, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 354, 3, 354, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 354, 13, 354, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 355, 3, 355, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 361, 12, 361, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 365, 23, 366, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 367, 3, 367, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 367, 13, 367, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 371, 12, 371, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 372, 12, 372, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 376, 23, 377, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 378, 23, 379, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 380, 3, 380, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 380, 13, 380, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 381, 3, 381, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 385, 12, 385, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 390, 23, 391, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P75 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 392, 3, 392, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P76 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 392, 13, 392, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P77 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 396, 12, 396, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P78 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 400, 23, 401, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P79 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 402, 3, 402, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P80 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 402, 13, 402, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P81 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 406, 12, 406, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P82 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 407, 12, 407, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P83 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 410, 27, 411, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P84 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 412, 27, 413, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P85 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 414, 3, 414, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P86 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 415, 3, 415, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -171,6 +176,10 @@ export interface TestAnnee2025 {
   readonly d: R.Option<R.CDate>;
 }
 
+export interface TestAnnee2026 {
+  readonly d: R.Option<R.CDate>;
+}
+
 export interface TestBornes2015 {
   readonly avant: Texte;
   readonly apres: Texte;
@@ -214,10 +223,13 @@ export interface TestAnnee2024In {
 export interface TestAnnee2025In {
 }
 
+export interface TestAnnee2026In {
+}
+
 export interface TestBornes2015In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -345,8 +357,8 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
   let texteDuDepot12!: Texte;
   let texteDuDepot1__3!: boolean;
   let texteDuDepot13!: Texte;
-  let result__2!: TexteApplicable;
-  let result1__2!: TexteApplicable;
+  let result__2!: any;
+  let result1__2!: any;
   let texteDuDepot__2!: R.Option<readonly [Texte, R.SourcePosition]>;
   let dateLimite!: R.Option<R.CDate>;
   let dateLimite__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
@@ -683,7 +695,9 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
     dateLimite4 = true;
   }
   if (dateLimite4) {
-    dateLimite__4 = R.present([R.absent, loc[31]] as const);
+    result__2 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: dateAppreciation, regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: dateAppreciation, clotureExerciceIn: dateAppreciation, jourA161_29In: BigInt(15) });
+    result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
+    dateLimite__4 = R.present([result1__2.echeance, loc[31]] as const);
   } else {
      dateLimite__4 = R.absent;
   }
@@ -1117,9 +1131,32 @@ export function testAnnee2025(testAnnee2025In: TestAnnee2025In): TestAnnee2025 {
     arg = d__1.value;
     d = arg[0];
   }
-  if ((!R.eq(loc[76], d, R.absent))) {
+  if ((!R.eq(loc[76], d, R.present(R.date(2026, 5, 5))))) {
     d;
     R.error("AssertionFailed", loc[75]);
+  }
+  return { d: d };
+}
+
+export function testAnnee2026(testAnnee2026In: TestAnnee2026In): TestAnnee2026 {
+  let d!: R.Option<R.CDate>;
+  let result!: DeclarationAnnuelle;
+  let result1!: DeclarationAnnuelle;
+  let d__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let arg!: readonly [R.Option<R.CDate>, R.SourcePosition];
+  result = declarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  d__1 = R.present([result1.dateLimite, loc[78]] as const);
+  if (d__1.tag === "Absent") {
+    R.error("NoValue", loc[77]);
+  }
+  else if (d__1.tag === "Present") {
+    arg = d__1.value;
+    d = arg[0];
+  }
+  if ((!R.eq(loc[80], d, R.present(R.date(2027, 5, 4))))) {
+    d;
+    R.error("AssertionFailed", loc[79]);
   }
   return { d: d };
 }
@@ -1138,9 +1175,9 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   let testBornes2015__2!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2014, 12, 31) });
   result1 = { texte: result.texte };
-  avant__1 = R.present([result1.texte, loc[79]] as const);
+  avant__1 = R.present([result1.texte, loc[83]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[81]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1148,9 +1185,9 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2015, 1, 1) });
   result1__1 = { texte: result__1.texte };
-  apres__1 = R.present([result1__1.texte, loc[80]] as const);
+  apres__1 = R.present([result1__1.texte, loc[84]] as const);
   if (apres__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[82]);
   }
   else if (apres__1.tag === "Present") {
     arg = apres__1.value;
@@ -1179,7 +1216,7 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   }
   if ((!testBornes2015__1)) {
     avant;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[85]);
   }
   if (apres.tag === "AucunTexte") {
     testBornes2015__2 = false;
@@ -1204,7 +1241,7 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   }
   if ((!testBornes2015__2)) {
     apres;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[86]);
   }
   return { avant: avant, apres: apres };
 }
@@ -1338,24 +1375,35 @@ export const __tests: Record<string, () => unknown> = {
     let testAnnee20251!: TestAnnee2025;
     let testAnnee2025Test!: TestAnnee2025;
     testAnnee20251 = testAnnee2025({  });
-    if ((!R.eq(loc[73], testAnnee20251.d, R.absent))) {
+    if ((!R.eq(loc[73], testAnnee20251.d, R.present(R.date(2026, 5, 5))))) {
       testAnnee20251;
       R.error("AssertionFailed", loc[73], "Automatic test for d: inconsistency between interpreter and runtime detected");
     }
     testAnnee2025Test = testAnnee20251;
     return testAnnee2025Test;
   },
+  "TestAnnée2026": () => {
+    let testAnnee20261!: TestAnnee2026;
+    let testAnnee2026Test!: TestAnnee2026;
+    testAnnee20261 = testAnnee2026({  });
+    if ((!R.eq(loc[77], testAnnee20261.d, R.present(R.date(2027, 5, 4))))) {
+      testAnnee20261;
+      R.error("AssertionFailed", loc[77], "Automatic test for d: inconsistency between interpreter and runtime detected");
+    }
+    testAnnee2026Test = testAnnee20261;
+    return testAnnee2026Test;
+  },
   "TestBornes2015": () => {
     let testBornes20151!: TestBornes2015;
     let testBornes2015Test!: TestBornes2015;
     testBornes20151 = testBornes2015({  });
-    if ((!R.eq(loc[77], testBornes20151.avant, R.inj("Cgian2242sexies2009_03_23", R.UNIT, 4)))) {
+    if ((!R.eq(loc[81], testBornes20151.avant, R.inj("Cgian2242sexies2009_03_23", R.UNIT, 4)))) {
       testBornes20151;
-      R.error("AssertionFailed", loc[77], "Automatic test for avant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[81], "Automatic test for avant: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[78], testBornes20151.apres, R.inj("Cgian2242sexies2015_01_01", R.UNIT, 5)))) {
+    if ((!R.eq(loc[82], testBornes20151.apres, R.inj("Cgian2242sexies2015_01_01", R.UNIT, 5)))) {
       testBornes20151;
-      R.error("AssertionFailed", loc[78], "Automatic test for après: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[82], "Automatic test for après: inconsistency between interpreter and runtime detected");
     }
     testBornes2015Test = testBornes20151;
     return testBornes2015Test;
