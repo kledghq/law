@@ -1,5 +1,9 @@
 > Module Pcg_213_3
 
+> Usage de Pcg_213_1
+
+> Usage de Pcg_213_2
+
 ## PCG (règlement ANC n° 2014-03), article 213-3
 
 _Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 3 : Evaluation des actifs à la date d’entrée dans le patrimoine ; Sous-section 1 : Dispositions générales_
@@ -17,6 +21,13 @@ l'entité, entrées ici. La valeur vénale retenue est celle de l'actif reçu
 (« évalué à la valeur vénale ») ; l'article ne dit pas que faire d'une
 soulte, qui n'est pas calculée.
 
+Le champ ValeurDEntréeSelonLeMode lit la section dans l'ordre de ses
+articles : l'apport en nature est évalué aux valeurs du traité d'apport
+(article 213-2), sauf les actifs isolés apportés, évalués comme un échange
+(présent article) ; l'échange relève du présent article ; les autres modes
+d'entrée de l'article 213-1 (coût d'acquisition, coût de production, valeur
+vénale).
+
 ```catala-metadata
 déclaration énumération Base:
   -- ValeurVénale
@@ -29,6 +40,41 @@ déclaration champ d'application ActifÉchangé:
   entrée valeur_comptable_de_l_actif_cédé contenu argent
   résultat base contenu Base
   résultat coût contenu argent
+
+déclaration énumération Mode:
+  -- AcquisÀTitreOnéreux
+  -- ProduitParLEntité
+  -- AcquisÀTitreGratuit
+  -- AcquisParÉchange
+  -- ApportEnNatureÀLaSociété
+
+déclaration énumération Article:
+  -- Article213_1
+  -- Article213_2
+  -- Article213_3
+
+déclaration énumération BaseDEntrée:
+  -- CoûtDAcquisition
+  -- CoûtDeProduction
+  -- ValeurVénaleDeLActif
+  -- ValeursDuTraité
+  -- ValeurComptableDeLActifDonné
+
+déclaration champ d'application ValeurDEntréeSelonLeMode:
+  entrée mode contenu Mode
+  # Apport en nature : actifs isolés (article 213-2).
+  entrée actifs_isolés contenu booléen
+  entrée constamment_renouvelée contenu booléen
+  # Échange (présent article).
+  entrée substance_commerciale contenu booléen
+  entrée valeur_vénale_fiable contenu booléen
+  entrée valeur_vénale contenu argent
+  entrée valeur_comptable_de_l_actif_cédé contenu argent
+  interne évalué_comme_un_échange contenu booléen
+  résultat article contenu Article
+  résultat base contenu BaseDEntrée
+  # Coût de l'actif reçu en échange ; absent sinon.
+  résultat coût contenu optionnel de argent
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 16
@@ -115,6 +161,57 @@ détenues à quasi 100%, c’est à dire en présence du nombre minimal
 d’actionnaires minoritaires dans la société absorbée et la société absorbante
 pour répondre aux seules obligations légales de constitution des sociétés.
 
+### Valeur d'entrée selon le mode d'entrée
+
+```catala
+champ d'application ValeurDEntréeSelonLeMode:
+  définition évalué_comme_un_échange égal à
+    selon mode sous forme
+    -- AcquisParÉchange: vrai
+    -- ApportEnNatureÀLaSociété:
+      (résultat de Pcg_213_2.ApportEnNature avec {
+        -- actifs_isolés: actifs_isolés }).évaluation
+        sous forme Pcg_213_2.Évaluation.CommeUnÉchange
+    -- n'importe quel: faux
+  définition article égal à
+    si évalué_comme_un_échange alors Article213_3
+    sinon selon mode sous forme
+    -- ApportEnNatureÀLaSociété: Article213_2
+    -- n'importe quel: Article213_1
+  définition base égal à
+    si évalué_comme_un_échange alors
+      (selon (résultat de ActifÉchangé avec {
+          -- substance_commerciale: substance_commerciale
+          -- valeur_vénale_fiable: valeur_vénale_fiable
+          -- valeur_vénale: valeur_vénale
+          -- valeur_comptable_de_l_actif_cédé: valeur_comptable_de_l_actif_cédé
+        }).base sous forme
+       -- ValeurVénale: ValeurVénaleDeLActif
+       -- ValeurComptableDeLActifCédé: ValeurComptableDeLActifDonné)
+    sinon selon mode sous forme
+    -- ApportEnNatureÀLaSociété: ValeursDuTraité
+    -- n'importe quel:
+      (selon (résultat de Pcg_213_1.ValeurEntrée avec {
+          -- mode: (selon mode sous forme
+            -- AcquisÀTitreOnéreux: Pcg_213_1.ModeEntrée.AcquisTitreOnéreux
+            -- ProduitParLEntité: Pcg_213_1.ModeEntrée.ProduitParLEntité
+            -- AcquisÀTitreGratuit: Pcg_213_1.ModeEntrée.AcquisTitreGratuit
+            -- n'importe quel: Pcg_213_1.ModeEntrée.AcquisParVoieDÉchange)
+          -- constamment_renouvelée: constamment_renouvelée }).base sous forme
+       -- Pcg_213_1.Base.CoûtAcquisition: CoûtDAcquisition
+       -- Pcg_213_1.Base.CoûtProduction: CoûtDeProduction
+       -- Pcg_213_1.Base.ValeurVénale: ValeurVénaleDeLActif)
+  définition coût égal à
+    si évalué_comme_un_échange alors
+      Présent contenu (résultat de ActifÉchangé avec {
+        -- substance_commerciale: substance_commerciale
+        -- valeur_vénale_fiable: valeur_vénale_fiable
+        -- valeur_vénale: valeur_vénale
+        -- valeur_comptable_de_l_actif_cédé: valeur_comptable_de_l_actif_cédé
+      }).coût
+    sinon Absent
+```
+
 ### Tests
 
 ```catala
@@ -158,4 +255,52 @@ champ d'application TestNonFiable:
     -- valeur_comptable_de_l_actif_cédé: 7,00€
   }
   assertion r.coût = 7,00€
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurDEntréeSelonLeMode:
+  résultat achat contenu ValeurDEntréeSelonLeMode
+  résultat apport contenu ValeurDEntréeSelonLeMode
+  résultat actifs_isolés contenu ValeurDEntréeSelonLeMode
+  résultat échange contenu ValeurDEntréeSelonLeMode
+  résultat gratuit contenu ValeurDEntréeSelonLeMode
+
+champ d'application TestValeurDEntréeSelonLeMode:
+  définition achat égal à résultat de ValeurDEntréeSelonLeMode avec {
+    -- mode: AcquisÀTitreOnéreux -- actifs_isolés: faux
+    -- constamment_renouvelée: faux -- substance_commerciale: faux
+    -- valeur_vénale_fiable: faux -- valeur_vénale: 0 €
+    -- valeur_comptable_de_l_actif_cédé: 0 € }
+  définition apport égal à résultat de ValeurDEntréeSelonLeMode avec {
+    -- mode: ApportEnNatureÀLaSociété -- actifs_isolés: faux
+    -- constamment_renouvelée: faux -- substance_commerciale: faux
+    -- valeur_vénale_fiable: faux -- valeur_vénale: 0 €
+    -- valeur_comptable_de_l_actif_cédé: 0 € }
+  # Actifs isolés apportés, valeur vénale fiable de 30 000 000 € (au-delà de
+  # 2^31 centimes) : évalués comme un échange, à la valeur vénale.
+  définition actifs_isolés égal à résultat de ValeurDEntréeSelonLeMode avec {
+    -- mode: ApportEnNatureÀLaSociété -- actifs_isolés: vrai
+    -- constamment_renouvelée: faux -- substance_commerciale: vrai
+    -- valeur_vénale_fiable: vrai -- valeur_vénale: 30 000 000 €
+    -- valeur_comptable_de_l_actif_cédé: 1 000 € }
+  définition échange égal à résultat de ValeurDEntréeSelonLeMode avec {
+    -- mode: AcquisParÉchange -- actifs_isolés: faux
+    -- constamment_renouvelée: faux -- substance_commerciale: faux
+    -- valeur_vénale_fiable: vrai -- valeur_vénale: 5 000 €
+    -- valeur_comptable_de_l_actif_cédé: 1 000 € }
+  définition gratuit égal à résultat de ValeurDEntréeSelonLeMode avec {
+    -- mode: AcquisÀTitreGratuit -- actifs_isolés: faux
+    -- constamment_renouvelée: faux -- substance_commerciale: faux
+    -- valeur_vénale_fiable: faux -- valeur_vénale: 0 €
+    -- valeur_comptable_de_l_actif_cédé: 0 € }
+  assertion achat.article sous forme Article213_1
+  assertion achat.base sous forme CoûtDAcquisition et achat.coût = Absent
+  assertion apport.article sous forme Article213_2
+  assertion apport.base sous forme ValeursDuTraité
+  assertion actifs_isolés.article sous forme Article213_3
+  assertion actifs_isolés.coût = Présent contenu 30 000 000 €
+  assertion échange.base sous forme ValeurComptableDeLActifDonné
+  assertion échange.coût = Présent contenu 1 000 €
+  assertion gratuit.base sous forme ValeurVénaleDeLActif
 ```
