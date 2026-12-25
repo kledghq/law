@@ -1,0 +1,418 @@
+> Module F2050_2055
+
+> Usage de F2050_2025_2055
+
+> Usage de F2050_2026_2055
+
+## Formulaire n° 2050-LIASSE, tableau n° 2055-SD : Amortissements, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2055, F2050_2026_2055). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application PostesDAmortissements:
+  entrée millésime contenu entier
+  entrée début contenu liste de argent
+  entrée dotations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2055.PostesDAmortissements
+  interne champ_2026 contenu optionnel de F2050_2026_2055.PostesDAmortissements
+  résultat fin contenu liste de argent
+  résultat montant_négatif contenu booléen
+  résultat total_début contenu argent
+  résultat total_dotations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+```
+
+```catala
+champ d'application PostesDAmortissements:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.PostesDAmortissements avec {
+      -- début: début
+      -- dotations: dotations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.PostesDAmortissements avec {
+      -- début: début
+      -- dotations: dotations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.fin
+      -- Absent: impossible
+  définition montant_négatif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_négatif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_négatif
+      -- Absent: impossible
+  définition total_début égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_début
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_début
+      -- Absent: impossible
+  définition total_dotations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_dotations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_dotations
+      -- Absent: impossible
+  définition total_diminutions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_diminutions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_diminutions
+      -- Absent: impossible
+  définition total_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application PostesDérogatoires:
+  entrée millésime contenu entier
+  entrée dotations_durée contenu liste de argent
+  entrée dotations_dégressif contenu liste de argent
+  entrée dotations_exceptionnel contenu liste de argent
+  entrée reprises_durée contenu liste de argent
+  entrée reprises_dégressif contenu liste de argent
+  entrée reprises_exceptionnel contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2055.PostesDérogatoires
+  interne champ_2026 contenu optionnel de F2050_2026_2055.PostesDérogatoires
+  résultat mouvements_nets contenu liste de argent
+  résultat total_dotations_durée contenu argent
+  résultat total_dotations_dégressif contenu argent
+  résultat total_dotations_exceptionnel contenu argent
+  résultat total_reprises_durée contenu argent
+  résultat total_reprises_dégressif contenu argent
+  résultat total_reprises_exceptionnel contenu argent
+  résultat total_mouvement_net contenu argent
+```
+
+```catala
+champ d'application PostesDérogatoires:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.PostesDérogatoires avec {
+      -- dotations_durée: dotations_durée
+      -- dotations_dégressif: dotations_dégressif
+      -- dotations_exceptionnel: dotations_exceptionnel
+      -- reprises_durée: reprises_durée
+      -- reprises_dégressif: reprises_dégressif
+      -- reprises_exceptionnel: reprises_exceptionnel
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.PostesDérogatoires avec {
+      -- dotations_durée: dotations_durée
+      -- dotations_dégressif: dotations_dégressif
+      -- dotations_exceptionnel: dotations_exceptionnel
+      -- reprises_durée: reprises_durée
+      -- reprises_dégressif: reprises_dégressif
+      -- reprises_exceptionnel: reprises_exceptionnel
+    }) sinon Absent
+  définition mouvements_nets égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.mouvements_nets
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.mouvements_nets
+      -- Absent: impossible
+  définition total_dotations_durée égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_dotations_durée
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_dotations_durée
+      -- Absent: impossible
+  définition total_dotations_dégressif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_dotations_dégressif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_dotations_dégressif
+      -- Absent: impossible
+  définition total_dotations_exceptionnel égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_dotations_exceptionnel
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_dotations_exceptionnel
+      -- Absent: impossible
+  définition total_reprises_durée égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_reprises_durée
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_reprises_durée
+      -- Absent: impossible
+  définition total_reprises_dégressif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_reprises_dégressif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_reprises_dégressif
+      -- Absent: impossible
+  définition total_reprises_exceptionnel égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_reprises_exceptionnel
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_reprises_exceptionnel
+      -- Absent: impossible
+  définition total_mouvement_net égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_mouvement_net
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_mouvement_net
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ChargesRéparties:
+  entrée millésime contenu entier
+  entrée frais_d_émission_début contenu argent
+  entrée frais_d_émission_augmentations contenu argent
+  entrée ligne_z9 contenu argent
+  entrée primes_début contenu argent
+  entrée primes_augmentations contenu argent
+  entrée ligne_sp contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2055.ChargesRéparties
+  interne champ_2026 contenu optionnel de F2050_2026_2055.ChargesRéparties
+  résultat ligne_z8 contenu argent
+  résultat ligne_sr contenu argent
+```
+
+```catala
+champ d'application ChargesRéparties:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.ChargesRéparties avec {
+      -- frais_d_émission_début: frais_d_émission_début
+      -- frais_d_émission_augmentations: frais_d_émission_augmentations
+      -- ligne_z9: ligne_z9
+      -- primes_début: primes_début
+      -- primes_augmentations: primes_augmentations
+      -- ligne_sp: ligne_sp
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.ChargesRéparties avec {
+      -- frais_d_émission_début: frais_d_émission_début
+      -- frais_d_émission_augmentations: frais_d_émission_augmentations
+      -- ligne_z9: ligne_z9
+      -- primes_début: primes_début
+      -- primes_augmentations: primes_augmentations
+      -- ligne_sp: ligne_sp
+    }) sinon Absent
+  définition ligne_z8 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z8
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z8
+      -- Absent: impossible
+  définition ligne_sr égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_sr
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_sr
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPostesDAmortissements:
+  résultat d_2025 contenu PostesDAmortissements
+  résultat m_2025 contenu F2050_2025_2055.PostesDAmortissements
+  résultat d_2026 contenu PostesDAmortissements
+  résultat m_2026 contenu F2050_2026_2055.PostesDAmortissements
+
+champ d'application TestPostesDAmortissements:
+  définition d_2025 égal à résultat de PostesDAmortissements avec {
+    -- millésime: 2025
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.PostesDAmortissements avec {
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2025.fin = m_2025.fin
+  assertion d_2025.montant_négatif = m_2025.montant_négatif
+  assertion d_2025.total_début = m_2025.total_début
+  assertion d_2025.total_dotations = m_2025.total_dotations
+  assertion d_2025.total_diminutions = m_2025.total_diminutions
+  assertion d_2025.total_fin = m_2025.total_fin
+  définition d_2026 égal à résultat de PostesDAmortissements avec {
+    -- millésime: 2026
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.PostesDAmortissements avec {
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2026.fin = m_2026.fin
+  assertion d_2026.montant_négatif = m_2026.montant_négatif
+  assertion d_2026.total_début = m_2026.total_début
+  assertion d_2026.total_dotations = m_2026.total_dotations
+  assertion d_2026.total_diminutions = m_2026.total_diminutions
+  assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPostesDérogatoires:
+  résultat d_2025 contenu PostesDérogatoires
+  résultat m_2025 contenu F2050_2025_2055.PostesDérogatoires
+  résultat d_2026 contenu PostesDérogatoires
+  résultat m_2026 contenu F2050_2026_2055.PostesDérogatoires
+
+champ d'application TestPostesDérogatoires:
+  définition d_2025 égal à résultat de PostesDérogatoires avec {
+    -- millésime: 2025
+    -- dotations_durée: [30 000 000 €]
+    -- dotations_dégressif: [30 000 000 €]
+    -- dotations_exceptionnel: [30 000 000 €]
+    -- reprises_durée: [30 000 000 €]
+    -- reprises_dégressif: [30 000 000 €]
+    -- reprises_exceptionnel: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.PostesDérogatoires avec {
+    -- dotations_durée: [30 000 000 €]
+    -- dotations_dégressif: [30 000 000 €]
+    -- dotations_exceptionnel: [30 000 000 €]
+    -- reprises_durée: [30 000 000 €]
+    -- reprises_dégressif: [30 000 000 €]
+    -- reprises_exceptionnel: [30 000 000 €]
+  }
+  assertion d_2025.mouvements_nets = m_2025.mouvements_nets
+  assertion d_2025.total_dotations_durée = m_2025.total_dotations_durée
+  assertion d_2025.total_dotations_dégressif = m_2025.total_dotations_dégressif
+  assertion d_2025.total_dotations_exceptionnel = m_2025.total_dotations_exceptionnel
+  assertion d_2025.total_reprises_durée = m_2025.total_reprises_durée
+  assertion d_2025.total_reprises_dégressif = m_2025.total_reprises_dégressif
+  assertion d_2025.total_reprises_exceptionnel = m_2025.total_reprises_exceptionnel
+  assertion d_2025.total_mouvement_net = m_2025.total_mouvement_net
+  définition d_2026 égal à résultat de PostesDérogatoires avec {
+    -- millésime: 2026
+    -- dotations_durée: [30 000 000 €]
+    -- dotations_dégressif: [30 000 000 €]
+    -- dotations_exceptionnel: [30 000 000 €]
+    -- reprises_durée: [30 000 000 €]
+    -- reprises_dégressif: [30 000 000 €]
+    -- reprises_exceptionnel: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.PostesDérogatoires avec {
+    -- dotations_durée: [30 000 000 €]
+    -- dotations_dégressif: [30 000 000 €]
+    -- dotations_exceptionnel: [30 000 000 €]
+    -- reprises_durée: [30 000 000 €]
+    -- reprises_dégressif: [30 000 000 €]
+    -- reprises_exceptionnel: [30 000 000 €]
+  }
+  assertion d_2026.mouvements_nets = m_2026.mouvements_nets
+  assertion d_2026.total_dotations_durée = m_2026.total_dotations_durée
+  assertion d_2026.total_dotations_dégressif = m_2026.total_dotations_dégressif
+  assertion d_2026.total_dotations_exceptionnel = m_2026.total_dotations_exceptionnel
+  assertion d_2026.total_reprises_durée = m_2026.total_reprises_durée
+  assertion d_2026.total_reprises_dégressif = m_2026.total_reprises_dégressif
+  assertion d_2026.total_reprises_exceptionnel = m_2026.total_reprises_exceptionnel
+  assertion d_2026.total_mouvement_net = m_2026.total_mouvement_net
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChargesRéparties:
+  résultat d_2025 contenu ChargesRéparties
+  résultat m_2025 contenu F2050_2025_2055.ChargesRéparties
+  résultat d_2026 contenu ChargesRéparties
+  résultat m_2026 contenu F2050_2026_2055.ChargesRéparties
+
+champ d'application TestChargesRéparties:
+  définition d_2025 égal à résultat de ChargesRéparties avec {
+    -- millésime: 2025
+    -- frais_d_émission_début: 30 000 000 €
+    -- frais_d_émission_augmentations: 30 000 000 €
+    -- ligne_z9: 30 000 000 €
+    -- primes_début: 30 000 000 €
+    -- primes_augmentations: 30 000 000 €
+    -- ligne_sp: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.ChargesRéparties avec {
+    -- frais_d_émission_début: 30 000 000 €
+    -- frais_d_émission_augmentations: 30 000 000 €
+    -- ligne_z9: 30 000 000 €
+    -- primes_début: 30 000 000 €
+    -- primes_augmentations: 30 000 000 €
+    -- ligne_sp: 30 000 000 €
+  }
+  assertion d_2025.ligne_z8 = m_2025.ligne_z8
+  assertion d_2025.ligne_sr = m_2025.ligne_sr
+  définition d_2026 égal à résultat de ChargesRéparties avec {
+    -- millésime: 2026
+    -- frais_d_émission_début: 30 000 000 €
+    -- frais_d_émission_augmentations: 30 000 000 €
+    -- ligne_z9: 30 000 000 €
+    -- primes_début: 30 000 000 €
+    -- primes_augmentations: 30 000 000 €
+    -- ligne_sp: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.ChargesRéparties avec {
+    -- frais_d_émission_début: 30 000 000 €
+    -- frais_d_émission_augmentations: 30 000 000 €
+    -- ligne_z9: 30 000 000 €
+    -- primes_début: 30 000 000 €
+    -- primes_augmentations: 30 000 000 €
+    -- ligne_sp: 30 000 000 €
+  }
+  assertion d_2026.ligne_z8 = m_2026.ligne_z8
+  assertion d_2026.ligne_sr = m_2026.ligne_sr
+```
