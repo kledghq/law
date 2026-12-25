@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  droitALErreurFiscal,
   sanction,
   texteApplicable,
 } from '../generated/Relations_entre_le_public_et_l_administration_l123_1.js'
 export type {
+  DroitALErreurFiscal,
+  DroitALErreurFiscalIn,
   Sanction,
   SanctionIn,
   TexteApplicable,

@@ -1,5 +1,7 @@
 > Module Relations_entre_le_public_et_l_administration_l123_1
 
+> Usage de Cgi_1727
+
 ## Code des relations entre le public et l'administration, article L123-1
 
 _Livre Ier : LES ÉCHANGES AVEC L'ADMINISTRATION ; Titre II : LE DROIT DE PRÉSENTER DES OBSERVATIONS AVANT L'INTERVENTION DE CERTAINES DÉCISIONS ; Chapitre III : Droit à régularisation en cas d'erreur_
@@ -18,6 +20,16 @@ délibérée d'une règle. Le code ne s'applique qu'en l'absence de dispositions
 spéciales (article L. 100-1) : les pénalités fiscales ont les leurs (code
 général des impôts, 1727, V ; livre des procédures fiscales, L. 62). Rédaction
 en vigueur depuis le 12 août 2018 ; avant, aucune règle.
+
+Le champ DroitÀLErreurFiscal lit le présent article avec la disposition
+spéciale de l'intérêt de retard : la sanction est écartée comme le dit le
+champ Sanction ; l'intérêt de retard est réduit comme le dit le V de
+l'article 1727 du code général des impôts (module Cgi_1727, champ
+IntérêtDeRetard), la déclaration rectificative spontanée étant la
+régularisation de sa propre initiative et le manquement délibéré la
+mauvaise foi (article L. 123-2). Lecture retenue : la réduction est celle
+que l'article 1727 en vigueur le jour donne, 50 % depuis le 12 août 2018,
+quelle que soit la sanction.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -41,6 +53,25 @@ déclaration champ d'application Sanction:
   entrée sanction_exclue_du_droit_à_l_erreur contenu booléen
   interne texte contenu Texte
   résultat sanction_écartée contenu booléen
+
+déclaration champ d'application DroitÀLErreurFiscal:
+  entrée date_appréciation contenu date
+  entrée première_fois_ou_erreur_matérielle contenu booléen
+  # Régularisée de sa propre initiative : la déclaration rectificative
+  # spontanée du V de l'article 1727.
+  entrée régularisée contenu booléen
+  entrée mauvaise_foi_ou_fraude contenu booléen
+  entrée sanction_exclue_du_droit_à_l_erreur contenu booléen
+  # V de l'article 1727 : avant l'expiration du délai de reprise, droits
+  # simples payés ou plan de règlement accepté.
+  entrée avant_expiration_du_droit_de_reprise contenu booléen
+  entrée droits_payés_ou_plan_accepté contenu booléen
+  interne sanction contenu Sanction
+  interne intérêt contenu Cgi_1727.IntérêtDeRetard
+  résultat sanction_écartée contenu booléen
+  # Réduction de l'intérêt de retard (0 quand l'article 1727 n'en donne
+  # pas).
+  résultat réduction_de_l_intérêt contenu décimal
 ```
 
 ### Texte applicable
@@ -103,6 +134,31 @@ champ d'application Sanction:
     et régularisée
     et non mauvaise_foi_ou_fraude
     et non sanction_exclue_du_droit_à_l_erreur
+
+champ d'application DroitÀLErreurFiscal:
+  définition sanction égal à résultat de Sanction avec {
+    -- date_appréciation: date_appréciation
+    -- première_fois_ou_erreur_matérielle: première_fois_ou_erreur_matérielle
+    -- régularisée: régularisée
+    -- mauvaise_foi_ou_fraude: mauvaise_foi_ou_fraude
+    -- sanction_exclue_du_droit_à_l_erreur: sanction_exclue_du_droit_à_l_erreur }
+  définition sanction_écartée égal à sanction.sanction_écartée
+  # CGI, art. 1727, V : la réduction de l'intérêt, sur une créance
+  # quelconque (seul son taux est lu ici).
+  définition intérêt égal à résultat de Cgi_1727.IntérêtDeRetard avec {
+    -- date_appréciation: date_appréciation
+    -- date_exigibilité: date_appréciation
+    -- date_arrêt: date_appréciation
+    -- montant: 0 €
+    -- indication_expresse: faux
+    -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: mauvaise_foi_ou_fraude
+    -- insuffisance: 0 €
+    -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: régularisée
+    -- avant_expiration_du_droit_de_reprise: avant_expiration_du_droit_de_reprise
+    -- droits_payés_ou_plan_accepté: droits_payés_ou_plan_accepté }
+  définition réduction_de_l_intérêt égal à intérêt.réduction
 ```
 
 ### Tests
@@ -154,4 +210,47 @@ champ d'application TestSanction:
     -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
     -- sanction_exclue_du_droit_à_l_erreur: faux }
   assertion non récidive.sanction_écartée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDroitÀLErreurFiscal:
+  résultat bonne_foi contenu DroitÀLErreurFiscal
+  résultat mauvaise_foi contenu DroitÀLErreurFiscal
+  résultat non_payés contenu DroitÀLErreurFiscal
+  résultat avant contenu DroitÀLErreurFiscal
+
+champ d'application TestDroitÀLErreurFiscal:
+  # Première erreur régularisée spontanément, de bonne foi, droits payés :
+  # sanction écartée, intérêt réduit de 50 %.
+  définition bonne_foi égal à résultat de DroitÀLErreurFiscal avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  définition mauvaise_foi égal à résultat de DroitÀLErreurFiscal avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: vrai
+    -- sanction_exclue_du_droit_à_l_erreur: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  # Droits non payés : la sanction reste écartée, l'intérêt n'est pas réduit.
+  définition non_payés égal à résultat de DroitÀLErreurFiscal avec {
+    -- date_appréciation: |2026-12-19| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: faux }
+  définition avant égal à résultat de DroitÀLErreurFiscal avec {
+    -- date_appréciation: |2018-08-11| -- première_fois_ou_erreur_matérielle: vrai
+    -- régularisée: vrai -- mauvaise_foi_ou_fraude: faux
+    -- sanction_exclue_du_droit_à_l_erreur: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  assertion bonne_foi.sanction_écartée et bonne_foi.réduction_de_l_intérêt = 50 %
+  assertion non mauvaise_foi.sanction_écartée
+  assertion mauvaise_foi.réduction_de_l_intérêt = 0 %
+  assertion non_payés.sanction_écartée et non_payés.réduction_de_l_intérêt = 0 %
+  assertion non avant.sanction_écartée et avant.réduction_de_l_intérêt = 0 %
 ```
