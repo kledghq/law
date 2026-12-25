@@ -1,5 +1,15 @@
 > Module Ca12_2025_cadre_vi
 
+> Usage de Ca12_2025_arrondis
+
+> Usage de Ca12_2025_cadre_i
+
+> Usage de Ca12_2025_cadre_ii
+
+> Usage de Ca12_2025_cadre_iii
+
+> Usage de Ca12_2025_cadre_vii
+
 ## Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation
 
 _Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 6; 3517-s-sd_4980.pdf, page 9._
@@ -344,6 +354,107 @@ champ d'application AcomptesDéduits:
     (ligne_58_juillet ou ligne_58_décembre) = (arrondi de ligne_30 > 0 €)
 ```
 
+### Cadres de la déclaration
+
+Le champ d'application CadresDeLaDéclaration fait les cadres I, II, III,
+VII et VI dans l'ordre où le formulaire les reporte : les totaux des cadres
+I (ligne 19) et II (ligne 26) font le cadre III, « TVA nette » ; ses lignes
+29 et 34 font la demande de remboursement du cadre VII, dont le montant
+demandé (case d) est « reporté ligne 50 » du cadre VI, avec les lignes 16
+(cadre I), 22 (cadre II), 33 et 35 (cadre III) ; les lignes 11 et 12 y
+entrent arrondies à l'euro. Chaque cadre est rendu entier.
+
+```catala-metadata
+déclaration champ d'application CadresDeLaDéclaration:
+  # Cadre I : les entrées du champ TvaBrute.
+  entrée taxes_lignes_5a_à_13 contenu liste de argent
+  entrée remboursements_provisionnels contenu argent
+  entrée tva_à_reverser contenu argent
+  entrée sommes_à_ajouter contenu argent
+  # Cadre II : les entrées du champ TvaDéductible.
+  entrée déductions_sur_factures contenu argent
+  entrée déductions_forfaitaires contenu argent
+  entrée tva_sur_immobilisations contenu argent
+  entrée crédit_antérieur contenu argent
+  entrée compléments_de_déductions contenu argent
+  entrée sommes_à_imputer contenu argent
+  # Cadre III : les acomptes payés et restant à payer.
+  entrée acomptes_payés contenu argent
+  entrée acomptes_restant_à_payer contenu argent
+  # Cadre VII : le remboursement demandé, et la cession, le décès ou
+  # l'entrée dans un groupe TVA.
+  entrée remboursement_demandé contenu argent
+  entrée cession_décès_ou_entrée_dans_un_groupe contenu booléen
+  # Cadre VI : les lignes 11 et 12, avant arrondi, et les montants que le
+  # déclarant y reporte.
+  entrée ligne_11 contenu argent
+  entrée ligne_12 contenu argent
+  entrée crédit_à_imputer_sur_acomptes contenu argent
+  entrée crédit_accise_constaté contenu argent
+  entrée accise_due contenu argent
+  entrée taxes_assimilées contenu argent
+  interne arrondi_fiscal contenu argent dépend de montant contenu argent
+  résultat cadre_i contenu Ca12_2025_cadre_i.TvaBrute
+  résultat cadre_ii contenu Ca12_2025_cadre_ii.TvaDéductible
+  résultat cadre_iii contenu Ca12_2025_cadre_iii.TvaNette
+  résultat cadre_vii contenu Ca12_2025_cadre_vii.DemandeDeRemboursement
+  résultat cadre_vi contenu Récapitulation
+```
+
+```catala
+champ d'application CadresDeLaDéclaration:
+  définition arrondi_fiscal de montant égal à
+    (résultat de Ca12_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition cadre_i égal à résultat de Ca12_2025_cadre_i.TvaBrute avec {
+    -- taxes_lignes_5a_à_13: taxes_lignes_5a_à_13
+    -- remboursements_provisionnels: remboursements_provisionnels
+    -- tva_à_reverser: tva_à_reverser
+    -- sommes_à_ajouter: sommes_à_ajouter
+  }
+
+  définition cadre_ii égal à résultat de Ca12_2025_cadre_ii.TvaDéductible avec {
+    -- déductions_sur_factures: déductions_sur_factures
+    -- déductions_forfaitaires: déductions_forfaitaires
+    -- tva_sur_immobilisations: tva_sur_immobilisations
+    -- crédit_antérieur: crédit_antérieur
+    -- compléments_de_déductions: compléments_de_déductions
+    -- sommes_à_imputer: sommes_à_imputer
+  }
+
+  # « III – TVA NETTE » : les totaux des cadres I (19) et II (26).
+  définition cadre_iii égal à résultat de Ca12_2025_cadre_iii.TvaNette avec {
+    -- ligne_19: cadre_i.ligne_19
+    -- ligne_26: cadre_ii.ligne_26
+    -- acomptes_payés: acomptes_payés
+    -- acomptes_restant_à_payer: acomptes_restant_à_payer
+  }
+
+  # « VII – DEMANDE DE REMBOURSEMENT » : le crédit de la ligne 29 et
+  # l'excédent de versement de la ligne 34.
+  définition cadre_vii égal à résultat de Ca12_2025_cadre_vii.DemandeDeRemboursement avec {
+    -- ligne_29: cadre_iii.ligne_29
+    -- ligne_34: cadre_iii.ligne_34
+    -- remboursement_demandé: remboursement_demandé
+    -- cession_décès_ou_entrée_dans_un_groupe: cession_décès_ou_entrée_dans_un_groupe
+  }
+
+  # « 50 Remboursement de crédit de TVA demandé au cadre VII » : la case d.
+  définition cadre_vi égal à résultat de Récapitulation avec {
+    -- ligne_11: arrondi_fiscal de ligne_11
+    -- ligne_12: arrondi_fiscal de ligne_12
+    -- ligne_16: cadre_i.ligne_16
+    -- ligne_22: cadre_ii.ligne_22
+    -- ligne_33: cadre_iii.ligne_33
+    -- ligne_35: cadre_iii.ligne_35
+    -- remboursement_demandé: cadre_vii.case_d
+    -- crédit_à_imputer_sur_acomptes: crédit_à_imputer_sur_acomptes
+    -- crédit_accise_constaté: crédit_accise_constaté
+    -- accise_due: accise_due
+    -- taxes_assimilées: taxes_assimilées
+  }
+```
+
 ### Tests
 
 ```catala
@@ -479,4 +590,77 @@ champ d'application TestAcomptesDéduits:
   définition sans_case égal à résultat de AcomptesDéduits avec {
     -- année_de_juillet: Absent -- année_de_décembre: Absent -- ligne_30: 9 500 € }
   assertion non sans_case.ligne_58_cohérente
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadresDeLaDéclaration:
+  résultat dû contenu CadresDeLaDéclaration
+  résultat crédit contenu CadresDeLaDéclaration
+
+champ d'application TestCadresDeLaDéclaration:
+  # TVA due : 12 000 € de TVA brute, 4 000 € déductibles, 2 000 € d'acomptes.
+  définition dû égal à résultat de CadresDeLaDéclaration avec {
+    -- taxes_lignes_5a_à_13: [10 000,40 €; 2 000 €]
+    -- remboursements_provisionnels: 0 €
+    -- tva_à_reverser: 0 €
+    -- sommes_à_ajouter: 0 €
+    -- déductions_sur_factures: 3 000 €
+    -- déductions_forfaitaires: 0 €
+    -- tva_sur_immobilisations: 1 000 €
+    -- crédit_antérieur: 0 €
+    -- compléments_de_déductions: 0 €
+    -- sommes_à_imputer: 0 €
+    -- acomptes_payés: 2 000 €
+    -- acomptes_restant_à_payer: 0 €
+    -- remboursement_demandé: 0 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- crédit_à_imputer_sur_acomptes: 0 €
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion dû.cadre_i.ligne_19 = 12 000 €
+  assertion dû.cadre_ii.ligne_26 = 4 000 €
+  assertion dû.cadre_iii.ligne_33 = 6 000 €
+  assertion dû.cadre_vii.case_d = 0 €
+  assertion dû.cadre_vi.ligne_54 = 6 000 €
+  assertion dû.cadre_vi.ligne_56 = 6 000 €
+  # Ligne 57 : 16 − (11 + 12 + 22) = 12 000 € − 3 000 €.
+  assertion dû.cadre_vi.ligne_57 = 9 000 €
+  assertion dû.cadre_vi.acompte_de_juillet = 4 950 €
+  assertion dû.cadre_vi.acompte_de_décembre = 3 600 €
+
+  # Un crédit au-delà de 2^31 centimes, remboursé en partie : la case d du
+  # cadre VII est reportée ligne 50, le reste ligne 51.
+  définition crédit égal à résultat de CadresDeLaDéclaration avec {
+    -- taxes_lignes_5a_à_13: [1 000 €]
+    -- remboursements_provisionnels: 0 €
+    -- tva_à_reverser: 0 €
+    -- sommes_à_ajouter: 0 €
+    -- déductions_sur_factures: 30 000 000 €
+    -- déductions_forfaitaires: 0 €
+    -- tva_sur_immobilisations: 0 €
+    -- crédit_antérieur: 0 €
+    -- compléments_de_déductions: 0 €
+    -- sommes_à_imputer: 0 €
+    -- acomptes_payés: 0 €
+    -- acomptes_restant_à_payer: 0 €
+    -- remboursement_demandé: 20 000 000,50 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- crédit_à_imputer_sur_acomptes: 0 €
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion crédit.cadre_iii.ligne_29 = 29 999 000 €
+  assertion crédit.cadre_iii.ligne_35 = 29 999 000 €
+  assertion crédit.cadre_vii.case_d = 20 000 001 €
+  assertion crédit.cadre_vi.ligne_50 = 20 000 001 €
+  assertion crédit.cadre_vi.ligne_51 = 9 998 999 €
+  assertion crédit.cadre_vi.ligne_57 = 0 €
 ```

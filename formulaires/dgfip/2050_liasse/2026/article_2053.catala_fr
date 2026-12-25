@@ -477,6 +477,79 @@ champ d'application Renvois:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Cases des renvois
+
+Le champ d'application CasesDesRenvois donne, pour chaque renvoi, dans
+l'ordre du champ Renvois, les cases dont il est une part, celles que Renvois
+additionne pour le comparer : des cases du tableau n° 2052-SD, la case HH
+des charges exceptionnelles du présent tableau, ou la case d'un autre renvoi
+(A2 et A8).
+
+```catala-metadata
+# Les cases du tableau n° 2052-SD dont un renvoi est une part.
+déclaration énumération CaseDu2052:
+  -- FQ
+  -- FR
+  -- FW
+  -- GF
+  -- GJ
+  -- GK
+  -- GL
+  -- GR
+  -- FZ
+  -- GE
+  -- GA
+
+# Une case dont un renvoi est une part : du tableau n° 2052-SD, du présent
+# tableau, ou d'un autre renvoi.
+déclaration énumération CaseDuPoste:
+  -- Du2052 contenu CaseDu2052
+  -- DuTableau contenu CaseDuFormulaire
+  -- DUnRenvoi contenu CaseDeRenvoi
+
+# Une case dont un renvoi est une part, et son signe.
+déclaration structure TermeDuRenvoi:
+  donnée case_du_tableau contenu CaseDuPoste
+  donnée retranché contenu booléen
+
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de TermeDuRenvoi
+
+déclaration champ d'application CasesDesRenvois:
+  interne ajoutée contenu TermeDuRenvoi dépend de case_du_tableau contenu CaseDuPoste
+  résultat renvois contenu liste de CasesDuRenvoi
+```
+
+```catala
+champ d'application CasesDesRenvois:
+  définition ajoutée de case_du_tableau égal à
+    TermeDuRenvoi { -- case_du_tableau: case_du_tableau -- retranché: faux }
+
+  définition renvois égal à [
+    CasesDuRenvoi { -- case_du_renvoi: HO -- termes: [ajoutée de (Du2052 contenu FQ)] };
+    CasesDuRenvoi { -- case_du_renvoi: HY -- termes: [ajoutée de (Du2052 contenu FR)] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1G -- termes: [ajoutée de (Du2052 contenu FR)] };
+    CasesDuRenvoi { -- case_du_renvoi: HP -- termes: [ajoutée de (Du2052 contenu FW)] };
+    CasesDuRenvoi { -- case_du_renvoi: HQ -- termes: [ajoutée de (Du2052 contenu FW)] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1H -- termes: [ajoutée de (Du2052 contenu GF)] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1J -- termes: [ajoutée de (Du2052 contenu GJ); ajoutée de (Du2052 contenu GK); ajoutée de (Du2052 contenu GL)] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1K -- termes: [ajoutée de (Du2052 contenu GR)] };
+    CasesDuRenvoi { -- case_du_renvoi: HX -- termes: [ajoutée de (Du2052 contenu FW); ajoutée de (DuTableau contenu HH)] };
+    CasesDuRenvoi { -- case_du_renvoi: RC -- termes: [ajoutée de (DuTableau contenu HH)] };
+    CasesDuRenvoi { -- case_du_renvoi: RD -- termes: [ajoutée de (DuTableau contenu HH)] };
+    CasesDuRenvoi { -- case_du_renvoi: A2 -- termes: [ajoutée de (Du2052 contenu FZ)] };
+    CasesDuRenvoi { -- case_du_renvoi: A5 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
+    CasesDuRenvoi { -- case_du_renvoi: A3 -- termes: [ajoutée de (Du2052 contenu FQ)] };
+    CasesDuRenvoi { -- case_du_renvoi: A4 -- termes: [ajoutée de (Du2052 contenu GE)] };
+    CasesDuRenvoi { -- case_du_renvoi: A8 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
+    CasesDuRenvoi { -- case_du_renvoi: A10 -- termes: [ajoutée de (DUnRenvoi contenu A8)] };
+    CasesDuRenvoi { -- case_du_renvoi: A11 -- termes: [ajoutée de (DUnRenvoi contenu A8)] };
+    CasesDuRenvoi { -- case_du_renvoi: HS -- termes: [ajoutée de (Du2052 contenu GA)] }
+  ]
+```
+
 ### Renvois et comptes
 
 Le champ d'application ComptesDesRenvois donne, pour chaque case des
@@ -703,4 +776,22 @@ champ d'application TestComptesDesRenvois:
   assertion existe r parmi cotisations.renvois tel que
     r.case_du_renvoi = A5 et r.sous_condition
   assertion nombre de intérêts.renvois = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesRenvois:
+  résultat r contenu CasesDesRenvois
+
+champ d'application TestCasesDesRenvois:
+  définition r égal à résultat de CasesDesRenvois
+  assertion nombre de r.renvois = 19
+  # (6bis) : FW du tableau n° 2052-SD et HH du présent tableau.
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = HX et
+    c.termes = [TermeDuRenvoi { -- case_du_tableau: Du2052 contenu FW -- retranché: faux }; TermeDuRenvoi { -- case_du_tableau: DuTableau contenu HH -- retranché: faux }]
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = Ligne1J et
+    c.termes = [TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GJ -- retranché: faux }; TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GK -- retranché: faux }; TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GL -- retranché: faux }]
+  # Un renvoi part d'un autre : A10 de A8.
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = A10 et
+    c.termes = [TermeDuRenvoi { -- case_du_tableau: DUnRenvoi contenu A8 -- retranché: faux }]
 ```

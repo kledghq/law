@@ -13,3 +13,26 @@ export type {
   SuspensionDeLAcompte,
   SuspensionDeLAcompteIn,
 } from '../generated/Avis3514_2015_avis.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "3514-SD",
+  "millesime": 2015,
+  "part": "avis",
+  "title": "Déclaration d'avis d'acompte de TVA",
+  "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié, avis d'acompte",
+  "cerfa": "11744*10",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3514-sd/2015/3514-sd_741.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "3514-sd_741.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3514-sd/2015/3514-sd_741.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    }
+  ]
+} as const

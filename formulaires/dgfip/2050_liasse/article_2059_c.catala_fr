@@ -1,0 +1,310 @@
+> Module F2050_2059_c
+
+> Usage de F2050_2025_2059_c
+
+> Usage de F2050_2026_2059_c
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-C-SD : Suivi des moins-values à long terme, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2059_c, F2050_2026_2059_c). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application MoinsValuesImpôtSurLeRevenu:
+  entrée millésime contenu entier
+  entrée plus_value_de_l_exercice contenu argent
+  entrée moins_values contenu liste de argent
+  entrée imputations contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_c.MoinsValuesImpôtSurLeRevenu
+  interne champ_2026 contenu optionnel de F2050_2026_2059_c.MoinsValuesImpôtSurLeRevenu
+  résultat soldes contenu liste de argent
+  résultat imputation_excessive contenu booléen
+  résultat imputations_dans_la_limite contenu booléen
+  résultat total_moins_values contenu argent
+  résultat total_imputations contenu argent
+  résultat total_soldes contenu argent
+```
+
+```catala
+champ d'application MoinsValuesImpôtSurLeRevenu:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_c.MoinsValuesImpôtSurLeRevenu avec {
+      -- plus_value_de_l_exercice: plus_value_de_l_exercice
+      -- moins_values: moins_values
+      -- imputations: imputations
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_c.MoinsValuesImpôtSurLeRevenu avec {
+      -- plus_value_de_l_exercice: plus_value_de_l_exercice
+      -- moins_values: moins_values
+      -- imputations: imputations
+    }) sinon Absent
+  définition soldes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.soldes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.soldes
+      -- Absent: impossible
+  définition imputation_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputation_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputation_excessive
+      -- Absent: impossible
+  définition imputations_dans_la_limite égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputations_dans_la_limite
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputations_dans_la_limite
+      -- Absent: impossible
+  définition total_moins_values égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_moins_values
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_moins_values
+      -- Absent: impossible
+  définition total_imputations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_imputations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_imputations
+      -- Absent: impossible
+  définition total_soldes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_soldes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_soldes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MoinsValuesImpôtSurLesSociétés:
+  entrée millésime contenu entier
+  entrée plus_value_de_l_exercice contenu argent
+  entrée moins_values contenu liste de argent
+  entrée moins_values_imputables_sur_le_résultat contenu liste de argent
+  entrée imputations_sur_les_plus_values contenu liste de argent
+  entrée imputations_sur_le_résultat contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_c.MoinsValuesImpôtSurLesSociétés
+  interne champ_2026 contenu optionnel de F2050_2026_2059_c.MoinsValuesImpôtSurLesSociétés
+  résultat soldes contenu liste de argent
+  résultat imputation_excessive contenu booléen
+  résultat imputations_dans_la_limite contenu booléen
+  résultat total_moins_values contenu argent
+  résultat total_moins_values_imputables_sur_le_résultat contenu argent
+  résultat total_imputations_sur_les_plus_values contenu argent
+  résultat total_imputations_sur_le_résultat contenu argent
+  résultat total_soldes contenu argent
+```
+
+```catala
+champ d'application MoinsValuesImpôtSurLesSociétés:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_c.MoinsValuesImpôtSurLesSociétés avec {
+      -- plus_value_de_l_exercice: plus_value_de_l_exercice
+      -- moins_values: moins_values
+      -- moins_values_imputables_sur_le_résultat: moins_values_imputables_sur_le_résultat
+      -- imputations_sur_les_plus_values: imputations_sur_les_plus_values
+      -- imputations_sur_le_résultat: imputations_sur_le_résultat
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_c.MoinsValuesImpôtSurLesSociétés avec {
+      -- plus_value_de_l_exercice: plus_value_de_l_exercice
+      -- moins_values: moins_values
+      -- moins_values_imputables_sur_le_résultat: moins_values_imputables_sur_le_résultat
+      -- imputations_sur_les_plus_values: imputations_sur_les_plus_values
+      -- imputations_sur_le_résultat: imputations_sur_le_résultat
+    }) sinon Absent
+  définition soldes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.soldes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.soldes
+      -- Absent: impossible
+  définition imputation_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputation_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputation_excessive
+      -- Absent: impossible
+  définition imputations_dans_la_limite égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputations_dans_la_limite
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputations_dans_la_limite
+      -- Absent: impossible
+  définition total_moins_values égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_moins_values
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_moins_values
+      -- Absent: impossible
+  définition total_moins_values_imputables_sur_le_résultat égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_moins_values_imputables_sur_le_résultat
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_moins_values_imputables_sur_le_résultat
+      -- Absent: impossible
+  définition total_imputations_sur_les_plus_values égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_imputations_sur_les_plus_values
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_imputations_sur_les_plus_values
+      -- Absent: impossible
+  définition total_imputations_sur_le_résultat égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_imputations_sur_le_résultat
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_imputations_sur_le_résultat
+      -- Absent: impossible
+  définition total_soldes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_soldes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_soldes
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoinsValuesImpôtSurLeRevenu:
+  résultat d_2025 contenu MoinsValuesImpôtSurLeRevenu
+  résultat m_2025 contenu F2050_2025_2059_c.MoinsValuesImpôtSurLeRevenu
+  résultat d_2026 contenu MoinsValuesImpôtSurLeRevenu
+  résultat m_2026 contenu F2050_2026_2059_c.MoinsValuesImpôtSurLeRevenu
+
+champ d'application TestMoinsValuesImpôtSurLeRevenu:
+  définition d_2025 égal à résultat de MoinsValuesImpôtSurLeRevenu avec {
+    -- millésime: 2025
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- imputations: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_c.MoinsValuesImpôtSurLeRevenu avec {
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- imputations: [30 000 000 €]
+  }
+  assertion d_2025.soldes = m_2025.soldes
+  assertion d_2025.imputation_excessive = m_2025.imputation_excessive
+  assertion d_2025.imputations_dans_la_limite = m_2025.imputations_dans_la_limite
+  assertion d_2025.total_moins_values = m_2025.total_moins_values
+  assertion d_2025.total_imputations = m_2025.total_imputations
+  assertion d_2025.total_soldes = m_2025.total_soldes
+  définition d_2026 égal à résultat de MoinsValuesImpôtSurLeRevenu avec {
+    -- millésime: 2026
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- imputations: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_c.MoinsValuesImpôtSurLeRevenu avec {
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- imputations: [30 000 000 €]
+  }
+  assertion d_2026.soldes = m_2026.soldes
+  assertion d_2026.imputation_excessive = m_2026.imputation_excessive
+  assertion d_2026.imputations_dans_la_limite = m_2026.imputations_dans_la_limite
+  assertion d_2026.total_moins_values = m_2026.total_moins_values
+  assertion d_2026.total_imputations = m_2026.total_imputations
+  assertion d_2026.total_soldes = m_2026.total_soldes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoinsValuesImpôtSurLesSociétés:
+  résultat d_2025 contenu MoinsValuesImpôtSurLesSociétés
+  résultat m_2025 contenu F2050_2025_2059_c.MoinsValuesImpôtSurLesSociétés
+  résultat d_2026 contenu MoinsValuesImpôtSurLesSociétés
+  résultat m_2026 contenu F2050_2026_2059_c.MoinsValuesImpôtSurLesSociétés
+
+champ d'application TestMoinsValuesImpôtSurLesSociétés:
+  définition d_2025 égal à résultat de MoinsValuesImpôtSurLesSociétés avec {
+    -- millésime: 2025
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- moins_values_imputables_sur_le_résultat: [30 000 000 €]
+    -- imputations_sur_les_plus_values: [30 000 000 €]
+    -- imputations_sur_le_résultat: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_c.MoinsValuesImpôtSurLesSociétés avec {
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- moins_values_imputables_sur_le_résultat: [30 000 000 €]
+    -- imputations_sur_les_plus_values: [30 000 000 €]
+    -- imputations_sur_le_résultat: [30 000 000 €]
+  }
+  assertion d_2025.soldes = m_2025.soldes
+  assertion d_2025.imputation_excessive = m_2025.imputation_excessive
+  assertion d_2025.imputations_dans_la_limite = m_2025.imputations_dans_la_limite
+  assertion d_2025.total_moins_values = m_2025.total_moins_values
+  assertion d_2025.total_moins_values_imputables_sur_le_résultat = m_2025.total_moins_values_imputables_sur_le_résultat
+  assertion d_2025.total_imputations_sur_les_plus_values = m_2025.total_imputations_sur_les_plus_values
+  assertion d_2025.total_imputations_sur_le_résultat = m_2025.total_imputations_sur_le_résultat
+  assertion d_2025.total_soldes = m_2025.total_soldes
+  définition d_2026 égal à résultat de MoinsValuesImpôtSurLesSociétés avec {
+    -- millésime: 2026
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- moins_values_imputables_sur_le_résultat: [30 000 000 €]
+    -- imputations_sur_les_plus_values: [30 000 000 €]
+    -- imputations_sur_le_résultat: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_c.MoinsValuesImpôtSurLesSociétés avec {
+    -- plus_value_de_l_exercice: 30 000 000 €
+    -- moins_values: [30 000 000 €]
+    -- moins_values_imputables_sur_le_résultat: [30 000 000 €]
+    -- imputations_sur_les_plus_values: [30 000 000 €]
+    -- imputations_sur_le_résultat: [30 000 000 €]
+  }
+  assertion d_2026.soldes = m_2026.soldes
+  assertion d_2026.imputation_excessive = m_2026.imputation_excessive
+  assertion d_2026.imputations_dans_la_limite = m_2026.imputations_dans_la_limite
+  assertion d_2026.total_moins_values = m_2026.total_moins_values
+  assertion d_2026.total_moins_values_imputables_sur_le_résultat = m_2026.total_moins_values_imputables_sur_le_résultat
+  assertion d_2026.total_imputations_sur_les_plus_values = m_2026.total_imputations_sur_les_plus_values
+  assertion d_2026.total_imputations_sur_le_résultat = m_2026.total_imputations_sur_le_résultat
+  assertion d_2026.total_soldes = m_2026.total_soldes
+```

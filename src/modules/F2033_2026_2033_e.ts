@@ -3,12 +3,15 @@
 export {
   CaseDeLaValeurAjoutee,
   SoldeRetenu,
+  casesDesTotaux,
   casesDuCompte,
   effectifsEtMonoEtablissement,
   valeurAjoutee,
 } from '../generated/F2033_2026_2033_e.js'
 export type {
   CaseDuCompte,
+  CasesDesTotaux,
+  CasesDesTotauxIn,
   CasesDuCompte,
   CasesDuCompteIn,
   EffectifsEtMonoEtablissement,
@@ -17,3 +20,36 @@ export type {
   ValeurAjoutee,
   ValeurAjouteeIn,
 } from '../generated/F2033_2026_2033_e.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2033-SD",
+  "millesime": 2026,
+  "part": "2033_e",
+  "title": "Détermination des effectifs et de la valeur ajoutée",
+  "formTitle": "Liasse BIC/IS, régime simplifié d'imposition (tableaux n° 2033-A-SD à 2033-G-SD)",
+  "cerfa": "15948*08",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5394.pdf",
+  "notice": "50448#28",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5395.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "2033-sd_5394.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5394.pdf",
+      "pages": [
+        5,
+        5
+      ]
+    },
+    {
+      "file": "2033-sd_5395.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5395.pdf",
+      "pages": [
+        17,
+        22
+      ]
+    }
+  ]
+} as const

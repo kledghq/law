@@ -1,0 +1,547 @@
+> Module F2033_2033_d
+
+> Usage de F2033_2025_2033_d
+
+> Usage de F2033_2026_2033_d
+
+## Formulaire n° 2033-SD, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2033_2025_2033_d, F2033_2026_2033_d). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application Provisions:
+  entrée millésime contenu entier
+  entrée début contenu liste de argent
+  entrée augmentations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.Provisions
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.Provisions
+  résultat total_début contenu argent
+  résultat total_augmentations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+```
+
+```catala
+champ d'application Provisions:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.Provisions avec {
+      -- début: début
+      -- augmentations: augmentations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.Provisions avec {
+      -- début: début
+      -- augmentations: augmentations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition total_début égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_début
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_début
+      -- Absent: impossible
+  définition total_augmentations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_augmentations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_augmentations
+      -- Absent: impossible
+  définition total_diminutions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_diminutions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_diminutions
+      -- Absent: impossible
+  définition total_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application AmortissementsDérogatoires:
+  entrée millésime contenu entier
+  entrée dotations contenu liste de argent
+  entrée reprises contenu liste de argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.AmortissementsDérogatoires
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.AmortissementsDérogatoires
+  résultat ligne_770 contenu argent
+  résultat ligne_775 contenu argent
+```
+
+```catala
+champ d'application AmortissementsDérogatoires:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.AmortissementsDérogatoires avec {
+      -- dotations: dotations
+      -- reprises: reprises
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.AmortissementsDérogatoires avec {
+      -- dotations: dotations
+      -- reprises: reprises
+    }) sinon Absent
+  définition ligne_770 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_770
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_770
+      -- Absent: impossible
+  définition ligne_775 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_775
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_775
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ProvisionsNonDéductibles:
+  entrée millésime contenu entier
+  entrée dotations contenu liste de argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.ProvisionsNonDéductibles
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.ProvisionsNonDéductibles
+  résultat ligne_780 contenu argent
+```
+
+```catala
+champ d'application ProvisionsNonDéductibles:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.ProvisionsNonDéductibles avec {
+      -- dotations: dotations
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.ProvisionsNonDéductibles avec {
+      -- dotations: dotations
+    }) sinon Absent
+  définition ligne_780 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_780
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_780
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application DéficitsReportables:
+  entrée millésime contenu entier
+  entrée ligne_982 contenu argent
+  entrée ligne_982_bis contenu argent
+  entrée ligne_983 contenu argent
+  entrée ligne_860 contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.DéficitsReportables
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.DéficitsReportables
+  résultat imputation_excessive contenu booléen
+  résultat ligne_984 contenu argent
+  résultat ligne_870 contenu argent
+```
+
+```catala
+champ d'application DéficitsReportables:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.DéficitsReportables avec {
+      -- ligne_982: ligne_982
+      -- ligne_982_bis: ligne_982_bis
+      -- ligne_983: ligne_983
+      -- ligne_860: ligne_860
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.DéficitsReportables avec {
+      -- ligne_982: ligne_982
+      -- ligne_982_bis: ligne_982_bis
+      -- ligne_983: ligne_983
+      -- ligne_860: ligne_860
+    }) sinon Absent
+  définition imputation_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputation_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputation_excessive
+      -- Absent: impossible
+  définition ligne_984 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_984
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_984
+      -- Absent: impossible
+  définition ligne_870 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_870
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_870
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Divers:
+  entrée millésime contenu entier
+  entrée cotisations_facultatives contenu argent
+  entrée dont_154_bis contenu argent
+  entrée dont_plans_d_épargne_retraite contenu argent
+  entrée tva_collectée contenu argent
+  entrée tva_déductible_biens_et_services contenu argent
+  entrée prélèvements_personnels contenu argent
+  entrée aides_238_bis contenu argent
+  entrée investissement_217_octies contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.Divers
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.Divers
+  résultat ligne_381 contenu argent
+  résultat ligne_325 contenu argent
+  résultat ligne_327 contenu argent
+  résultat ligne_374 contenu argent
+  résultat ligne_378 contenu argent
+  résultat ligne_399 contenu argent
+  résultat ligne_398 contenu argent
+  résultat ligne_397 contenu argent
+  résultat dont_excessif contenu booléen
+```
+
+```catala
+champ d'application Divers:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.Divers avec {
+      -- cotisations_facultatives: cotisations_facultatives
+      -- dont_154_bis: dont_154_bis
+      -- dont_plans_d_épargne_retraite: dont_plans_d_épargne_retraite
+      -- tva_collectée: tva_collectée
+      -- tva_déductible_biens_et_services: tva_déductible_biens_et_services
+      -- prélèvements_personnels: prélèvements_personnels
+      -- aides_238_bis: aides_238_bis
+      -- investissement_217_octies: investissement_217_octies
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.Divers avec {
+      -- cotisations_facultatives: cotisations_facultatives
+      -- dont_154_bis: dont_154_bis
+      -- dont_plans_d_épargne_retraite: dont_plans_d_épargne_retraite
+      -- tva_collectée: tva_collectée
+      -- tva_déductible_biens_et_services: tva_déductible_biens_et_services
+      -- prélèvements_personnels: prélèvements_personnels
+      -- aides_238_bis: aides_238_bis
+      -- investissement_217_octies: investissement_217_octies
+    }) sinon Absent
+  définition ligne_381 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_381
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_381
+      -- Absent: impossible
+  définition ligne_325 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_325
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_325
+      -- Absent: impossible
+  définition ligne_327 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_327
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_327
+      -- Absent: impossible
+  définition ligne_374 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_374
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_374
+      -- Absent: impossible
+  définition ligne_378 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_378
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_378
+      -- Absent: impossible
+  définition ligne_399 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_399
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_399
+      -- Absent: impossible
+  définition ligne_398 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_398
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_398
+      -- Absent: impossible
+  définition ligne_397 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_397
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_397
+      -- Absent: impossible
+  définition dont_excessif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dont_excessif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dont_excessif
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProvisions:
+  résultat d_2025 contenu Provisions
+  résultat m_2025 contenu F2033_2025_2033_d.Provisions
+  résultat d_2026 contenu Provisions
+  résultat m_2026 contenu F2033_2026_2033_d.Provisions
+
+champ d'application TestProvisions:
+  définition d_2025 égal à résultat de Provisions avec {
+    -- millésime: 2025
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.Provisions avec {
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2025.total_début = m_2025.total_début
+  assertion d_2025.total_augmentations = m_2025.total_augmentations
+  assertion d_2025.total_diminutions = m_2025.total_diminutions
+  assertion d_2025.total_fin = m_2025.total_fin
+  définition d_2026 égal à résultat de Provisions avec {
+    -- millésime: 2026
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.Provisions avec {
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2026.total_début = m_2026.total_début
+  assertion d_2026.total_augmentations = m_2026.total_augmentations
+  assertion d_2026.total_diminutions = m_2026.total_diminutions
+  assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmortissementsDérogatoires:
+  résultat d_2025 contenu AmortissementsDérogatoires
+  résultat m_2025 contenu F2033_2025_2033_d.AmortissementsDérogatoires
+  résultat d_2026 contenu AmortissementsDérogatoires
+  résultat m_2026 contenu F2033_2026_2033_d.AmortissementsDérogatoires
+
+champ d'application TestAmortissementsDérogatoires:
+  définition d_2025 égal à résultat de AmortissementsDérogatoires avec {
+    -- millésime: 2025
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.AmortissementsDérogatoires avec {
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  assertion d_2025.ligne_770 = m_2025.ligne_770
+  assertion d_2025.ligne_775 = m_2025.ligne_775
+  définition d_2026 égal à résultat de AmortissementsDérogatoires avec {
+    -- millésime: 2026
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.AmortissementsDérogatoires avec {
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  assertion d_2026.ligne_770 = m_2026.ligne_770
+  assertion d_2026.ligne_775 = m_2026.ligne_775
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProvisionsNonDéductibles:
+  résultat d_2025 contenu ProvisionsNonDéductibles
+  résultat m_2025 contenu F2033_2025_2033_d.ProvisionsNonDéductibles
+  résultat d_2026 contenu ProvisionsNonDéductibles
+  résultat m_2026 contenu F2033_2026_2033_d.ProvisionsNonDéductibles
+
+champ d'application TestProvisionsNonDéductibles:
+  définition d_2025 égal à résultat de ProvisionsNonDéductibles avec {
+    -- millésime: 2025
+    -- dotations: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.ProvisionsNonDéductibles avec {
+    -- dotations: [30 000 000 €]
+  }
+  assertion d_2025.ligne_780 = m_2025.ligne_780
+  définition d_2026 égal à résultat de ProvisionsNonDéductibles avec {
+    -- millésime: 2026
+    -- dotations: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.ProvisionsNonDéductibles avec {
+    -- dotations: [30 000 000 €]
+  }
+  assertion d_2026.ligne_780 = m_2026.ligne_780
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéficitsReportables:
+  résultat d_2025 contenu DéficitsReportables
+  résultat m_2025 contenu F2033_2025_2033_d.DéficitsReportables
+  résultat d_2026 contenu DéficitsReportables
+  résultat m_2026 contenu F2033_2026_2033_d.DéficitsReportables
+
+champ d'application TestDéficitsReportables:
+  définition d_2025 égal à résultat de DéficitsReportables avec {
+    -- millésime: 2025
+    -- ligne_982: 30 000 000 €
+    -- ligne_982_bis: 30 000 000 €
+    -- ligne_983: 30 000 000 €
+    -- ligne_860: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.DéficitsReportables avec {
+    -- ligne_982: 30 000 000 €
+    -- ligne_982_bis: 30 000 000 €
+    -- ligne_983: 30 000 000 €
+    -- ligne_860: 30 000 000 €
+  }
+  assertion d_2025.imputation_excessive = m_2025.imputation_excessive
+  assertion d_2025.ligne_984 = m_2025.ligne_984
+  assertion d_2025.ligne_870 = m_2025.ligne_870
+  définition d_2026 égal à résultat de DéficitsReportables avec {
+    -- millésime: 2026
+    -- ligne_982: 30 000 000 €
+    -- ligne_982_bis: 30 000 000 €
+    -- ligne_983: 30 000 000 €
+    -- ligne_860: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.DéficitsReportables avec {
+    -- ligne_982: 30 000 000 €
+    -- ligne_982_bis: 30 000 000 €
+    -- ligne_983: 30 000 000 €
+    -- ligne_860: 30 000 000 €
+  }
+  assertion d_2026.imputation_excessive = m_2026.imputation_excessive
+  assertion d_2026.ligne_984 = m_2026.ligne_984
+  assertion d_2026.ligne_870 = m_2026.ligne_870
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDivers:
+  résultat d_2025 contenu Divers
+  résultat m_2025 contenu F2033_2025_2033_d.Divers
+  résultat d_2026 contenu Divers
+  résultat m_2026 contenu F2033_2026_2033_d.Divers
+
+champ d'application TestDivers:
+  définition d_2025 égal à résultat de Divers avec {
+    -- millésime: 2025
+    -- cotisations_facultatives: 30 000 000 €
+    -- dont_154_bis: 30 000 000 €
+    -- dont_plans_d_épargne_retraite: 30 000 000 €
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+    -- prélèvements_personnels: 30 000 000 €
+    -- aides_238_bis: 30 000 000 €
+    -- investissement_217_octies: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.Divers avec {
+    -- cotisations_facultatives: 30 000 000 €
+    -- dont_154_bis: 30 000 000 €
+    -- dont_plans_d_épargne_retraite: 30 000 000 €
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+    -- prélèvements_personnels: 30 000 000 €
+    -- aides_238_bis: 30 000 000 €
+    -- investissement_217_octies: 30 000 000 €
+  }
+  assertion d_2025.ligne_381 = m_2025.ligne_381
+  assertion d_2025.ligne_325 = m_2025.ligne_325
+  assertion d_2025.ligne_327 = m_2025.ligne_327
+  assertion d_2025.ligne_374 = m_2025.ligne_374
+  assertion d_2025.ligne_378 = m_2025.ligne_378
+  assertion d_2025.ligne_399 = m_2025.ligne_399
+  assertion d_2025.ligne_398 = m_2025.ligne_398
+  assertion d_2025.ligne_397 = m_2025.ligne_397
+  assertion d_2025.dont_excessif = m_2025.dont_excessif
+  définition d_2026 égal à résultat de Divers avec {
+    -- millésime: 2026
+    -- cotisations_facultatives: 30 000 000 €
+    -- dont_154_bis: 30 000 000 €
+    -- dont_plans_d_épargne_retraite: 30 000 000 €
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+    -- prélèvements_personnels: 30 000 000 €
+    -- aides_238_bis: 30 000 000 €
+    -- investissement_217_octies: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.Divers avec {
+    -- cotisations_facultatives: 30 000 000 €
+    -- dont_154_bis: 30 000 000 €
+    -- dont_plans_d_épargne_retraite: 30 000 000 €
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+    -- prélèvements_personnels: 30 000 000 €
+    -- aides_238_bis: 30 000 000 €
+    -- investissement_217_octies: 30 000 000 €
+  }
+  assertion d_2026.ligne_381 = m_2026.ligne_381
+  assertion d_2026.ligne_325 = m_2026.ligne_325
+  assertion d_2026.ligne_327 = m_2026.ligne_327
+  assertion d_2026.ligne_374 = m_2026.ligne_374
+  assertion d_2026.ligne_378 = m_2026.ligne_378
+  assertion d_2026.ligne_399 = m_2026.ligne_399
+  assertion d_2026.ligne_398 = m_2026.ligne_398
+  assertion d_2026.ligne_397 = m_2026.ligne_397
+  assertion d_2026.dont_excessif = m_2026.dont_excessif
+```

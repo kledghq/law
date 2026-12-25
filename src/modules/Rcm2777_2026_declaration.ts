@@ -21,3 +21,36 @@ export type {
   RegularisationAuTitreDesFormulaires5000,
   RetenueConventionnelle,
 } from '../generated/Rcm2777_2026_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2777-SD",
+  "millesime": 2026,
+  "part": "declaration",
+  "title": "Déclaration mensuelle des prélèvements et contributions",
+  "formTitle": "Revenus de capitaux mobiliers, prélèvements et retenues à la source",
+  "cerfa": "10024*35",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2777-sd/2026/2777-sd_5335.pdf",
+  "notice": "50302#26",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2777-sd/2025/2777-sd_5087.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "2777-sd_5335.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2777-sd/2026/2777-sd_5335.pdf",
+      "pages": [
+        1,
+        4
+      ]
+    },
+    {
+      "file": "2777-sd_5087.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2777-sd/2025/2777-sd_5087.pdf",
+      "pages": [
+        1,
+        18
+      ]
+    }
+  ]
+} as const

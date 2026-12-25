@@ -11,3 +11,36 @@ export type {
   Liquidation,
   LiquidationIn,
 } from '../generated/Ts2502_2026_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2502-SD",
+  "millesime": 2026,
+  "part": "declaration",
+  "title": "Liquidation et régularisation",
+  "formTitle": "Taxe sur les salaires, déclaration annuelle de liquidation et de régularisation",
+  "cerfa": "11824*26",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5581.pdf",
+  "notice": "50937#25",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5582.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "2502-sd_5581.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5581.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "2502-sd_5582.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5582.pdf",
+      "pages": [
+        1,
+        3
+      ]
+    }
+  ]
+} as const

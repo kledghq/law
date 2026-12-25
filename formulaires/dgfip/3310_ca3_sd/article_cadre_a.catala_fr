@@ -1,0 +1,230 @@
+> Module Ca3_cadre_a
+
+> Usage de Ca3_2025_cadre_a
+
+> Usage de Ca3_2026_cadre_a
+
+## Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca3_2025_cadre_a, Ca3_2026_cadre_a). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application OpérationsRéalisées:
+  entrée millésime contenu entier
+  entrée opérations_taxées contenu liste de argent
+  entrée ligne_b5 contenu argent
+  entrée opérations_non_taxées contenu liste de argent
+  entrée ligne_f8 contenu argent
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_a.OpérationsRéalisées
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_a.OpérationsRéalisées
+  résultat opérations_taxées_arrondies contenu liste de argent
+  résultat ligne_b5_arrondie contenu argent
+  résultat opérations_non_taxées_arrondies contenu liste de argent
+  résultat ligne_f8_arrondie contenu argent
+  résultat régularisation_négative contenu booléen
+```
+
+```catala
+champ d'application OpérationsRéalisées:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_a.OpérationsRéalisées avec {
+      -- opérations_taxées: opérations_taxées
+      -- ligne_b5: ligne_b5
+      -- opérations_non_taxées: opérations_non_taxées
+      -- ligne_f8: ligne_f8
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_a.OpérationsRéalisées avec {
+      -- opérations_taxées: opérations_taxées
+      -- ligne_b5: ligne_b5
+      -- opérations_non_taxées: opérations_non_taxées
+      -- ligne_f8: ligne_f8
+    }) sinon Absent
+  définition opérations_taxées_arrondies égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.opérations_taxées_arrondies
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.opérations_taxées_arrondies
+      -- Absent: impossible
+  définition ligne_b5_arrondie égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_b5_arrondie
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_b5_arrondie
+      -- Absent: impossible
+  définition opérations_non_taxées_arrondies égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.opérations_non_taxées_arrondies
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.opérations_non_taxées_arrondies
+      -- Absent: impossible
+  définition ligne_f8_arrondie égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_f8_arrondie
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_f8_arrondie
+      -- Absent: impossible
+  définition régularisation_négative égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.régularisation_négative
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.régularisation_négative
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application AmendeTaxeAutoliquidéeNonDéclarée:
+  entrée millésime contenu entier
+  entrée droits_à_déduction_non_déclarés contenu argent
+  entrée livraison_à_soi_même contenu booléen
+  entrée coûts_non_grevés contenu argent
+  entrée base_d_imposition contenu argent
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée
+  résultat amende contenu argent
+```
+
+```catala
+champ d'application AmendeTaxeAutoliquidéeNonDéclarée:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée avec {
+      -- droits_à_déduction_non_déclarés: droits_à_déduction_non_déclarés
+      -- livraison_à_soi_même: livraison_à_soi_même
+      -- coûts_non_grevés: coûts_non_grevés
+      -- base_d_imposition: base_d_imposition
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée avec {
+      -- droits_à_déduction_non_déclarés: droits_à_déduction_non_déclarés
+      -- livraison_à_soi_même: livraison_à_soi_même
+      -- coûts_non_grevés: coûts_non_grevés
+      -- base_d_imposition: base_d_imposition
+    }) sinon Absent
+  définition amende égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.amende
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.amende
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOpérationsRéalisées:
+  résultat d_2025 contenu OpérationsRéalisées
+  résultat m_2025 contenu Ca3_2025_cadre_a.OpérationsRéalisées
+  résultat d_2026 contenu OpérationsRéalisées
+  résultat m_2026 contenu Ca3_2026_cadre_a.OpérationsRéalisées
+
+champ d'application TestOpérationsRéalisées:
+  définition d_2025 égal à résultat de OpérationsRéalisées avec {
+    -- millésime: 2025
+    -- opérations_taxées: [30 000 000 €]
+    -- ligne_b5: 30 000 000 €
+    -- opérations_non_taxées: [30 000 000 €]
+    -- ligne_f8: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_a.OpérationsRéalisées avec {
+    -- opérations_taxées: [30 000 000 €]
+    -- ligne_b5: 30 000 000 €
+    -- opérations_non_taxées: [30 000 000 €]
+    -- ligne_f8: 30 000 000 €
+  }
+  assertion d_2025.opérations_taxées_arrondies = m_2025.opérations_taxées_arrondies
+  assertion d_2025.ligne_b5_arrondie = m_2025.ligne_b5_arrondie
+  assertion d_2025.opérations_non_taxées_arrondies = m_2025.opérations_non_taxées_arrondies
+  assertion d_2025.ligne_f8_arrondie = m_2025.ligne_f8_arrondie
+  assertion d_2025.régularisation_négative = m_2025.régularisation_négative
+  définition d_2026 égal à résultat de OpérationsRéalisées avec {
+    -- millésime: 2026
+    -- opérations_taxées: [30 000 000 €]
+    -- ligne_b5: 30 000 000 €
+    -- opérations_non_taxées: [30 000 000 €]
+    -- ligne_f8: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_a.OpérationsRéalisées avec {
+    -- opérations_taxées: [30 000 000 €]
+    -- ligne_b5: 30 000 000 €
+    -- opérations_non_taxées: [30 000 000 €]
+    -- ligne_f8: 30 000 000 €
+  }
+  assertion d_2026.opérations_taxées_arrondies = m_2026.opérations_taxées_arrondies
+  assertion d_2026.ligne_b5_arrondie = m_2026.ligne_b5_arrondie
+  assertion d_2026.opérations_non_taxées_arrondies = m_2026.opérations_non_taxées_arrondies
+  assertion d_2026.ligne_f8_arrondie = m_2026.ligne_f8_arrondie
+  assertion d_2026.régularisation_négative = m_2026.régularisation_négative
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmendeTaxeAutoliquidéeNonDéclarée:
+  résultat d_2025 contenu AmendeTaxeAutoliquidéeNonDéclarée
+  résultat m_2025 contenu Ca3_2025_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée
+  résultat d_2026 contenu AmendeTaxeAutoliquidéeNonDéclarée
+  résultat m_2026 contenu Ca3_2026_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée
+
+champ d'application TestAmendeTaxeAutoliquidéeNonDéclarée:
+  définition d_2025 égal à résultat de AmendeTaxeAutoliquidéeNonDéclarée avec {
+    -- millésime: 2025
+    -- droits_à_déduction_non_déclarés: 30 000 000 €
+    -- livraison_à_soi_même: vrai
+    -- coûts_non_grevés: 30 000 000 €
+    -- base_d_imposition: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée avec {
+    -- droits_à_déduction_non_déclarés: 30 000 000 €
+    -- livraison_à_soi_même: vrai
+    -- coûts_non_grevés: 30 000 000 €
+    -- base_d_imposition: 30 000 000 €
+  }
+  assertion d_2025.amende = m_2025.amende
+  définition d_2026 égal à résultat de AmendeTaxeAutoliquidéeNonDéclarée avec {
+    -- millésime: 2026
+    -- droits_à_déduction_non_déclarés: 30 000 000 €
+    -- livraison_à_soi_même: vrai
+    -- coûts_non_grevés: 30 000 000 €
+    -- base_d_imposition: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_a.AmendeTaxeAutoliquidéeNonDéclarée avec {
+    -- droits_à_déduction_non_déclarés: 30 000 000 €
+    -- livraison_à_soi_même: vrai
+    -- coûts_non_grevés: 30 000 000 €
+    -- base_d_imposition: 30 000 000 €
+  }
+  assertion d_2026.amende = m_2026.amende
+```

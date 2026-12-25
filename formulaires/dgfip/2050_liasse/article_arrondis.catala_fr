@@ -1,0 +1,92 @@
+> Module F2050_arrondis
+
+> Usage de F2050_2025_arrondis
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE, arrondis : Les arrondis fiscaux, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_arrondis, F2050_2026_arrondis). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application ArrondiFiscal:
+  entrée millésime contenu entier
+  entrée montant contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_arrondis.ArrondiFiscal
+  interne champ_2026 contenu optionnel de F2050_2026_arrondis.ArrondiFiscal
+  résultat montant_arrondi contenu argent
+```
+
+```catala
+champ d'application ArrondiFiscal:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_arrondis.ArrondiFiscal avec {
+      -- montant: montant
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_arrondis.ArrondiFiscal avec {
+      -- montant: montant
+    }) sinon Absent
+  définition montant_arrondi égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_arrondi
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_arrondi
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestArrondiFiscal:
+  résultat d_2025 contenu ArrondiFiscal
+  résultat m_2025 contenu F2050_2025_arrondis.ArrondiFiscal
+  résultat d_2026 contenu ArrondiFiscal
+  résultat m_2026 contenu F2050_2026_arrondis.ArrondiFiscal
+
+champ d'application TestArrondiFiscal:
+  définition d_2025 égal à résultat de ArrondiFiscal avec {
+    -- millésime: 2025
+    -- montant: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_arrondis.ArrondiFiscal avec {
+    -- montant: 30 000 000 €
+  }
+  assertion d_2025.montant_arrondi = m_2025.montant_arrondi
+  définition d_2026 égal à résultat de ArrondiFiscal avec {
+    -- millésime: 2026
+    -- montant: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_arrondis.ArrondiFiscal avec {
+    -- montant: 30 000 000 €
+  }
+  assertion d_2026.montant_arrondi = m_2026.montant_arrondi
+```

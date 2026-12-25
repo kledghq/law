@@ -26,3 +26,36 @@ export type {
   SalariesDeLAnnee,
   SalariesDeLAnneeIn,
 } from '../generated/Cfe1447c_2026_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "1447-C-SD",
+  "millesime": 2026,
+  "part": "declaration",
+  "title": "Déclaration initiale",
+  "formTitle": "Cotisation foncière des entreprises, déclaration initiale",
+  "cerfa": "14187*17",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5568.pdf",
+  "notice": "51447#16",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5570.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "1447-c-sd_5568.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5568.pdf",
+      "pages": [
+        1,
+        4
+      ]
+    },
+    {
+      "file": "1447-c-sd_5570.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5570.pdf",
+      "pages": [
+        1,
+        4
+      ]
+    }
+  ]
+} as const

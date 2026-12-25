@@ -664,6 +664,45 @@ champ d'application Renvois:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Cases des renvois
+
+Le champ d'application CasesDesRenvois donne, pour chaque renvoi, dans
+l'ordre du champ Renvois, les cases du tableau dont il est une part, avec
+leur signe, celles que Renvois additionne pour le comparer : 040 moins 042
+pour le renvoi (1) ; 068 moins 070 plus 072 moins 074 pour le renvoi (2) ;
+072 moins 074 pour le renvoi (3) ; les dettes 156, 164, 166, 172, 173 et
+175 pour le renvoi (4).
+
+```catala-metadata
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDesRenvois:
+  interne ajoutée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
+  interne retranchée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
+  résultat renvois contenu liste de CasesDuRenvoi
+```
+
+```catala
+champ d'application CasesDesRenvois:
+  définition ajoutée de case_du_tableau égal à
+    Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
+  définition retranchée de case_du_tableau égal à
+    Terme { -- case_du_tableau: case_du_tableau -- retranché: vrai }
+
+  définition renvois égal à [
+    CasesDuRenvoi { -- case_du_renvoi: Ligne193 -- termes: [ajoutée de Case040; retranchée de Case042] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne197 -- termes: [
+      ajoutée de Case068; retranchée de Case070; ajoutée de Case072; retranchée de Case074] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne199 -- termes: [ajoutée de Case072; retranchée de Case074] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne195 -- termes: [
+      ajoutée de Case156; ajoutée de Case164; ajoutée de Case166;
+      ajoutée de Case172; ajoutée de Case173; ajoutée de Case175] }
+  ]
+```
+
 ### Immobilisations acquises et cédées
 
 Le champ d'application ImmobilisationsAcquisesEtCédées donne les deux cases
@@ -844,4 +883,21 @@ champ d'application TestImmobilisationsAcquisesEtCédées:
   }
   assertion r.ligne_182 = 30 000 001 €
   assertion r.ligne_184 = 12 345 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesRenvois:
+  résultat r contenu CasesDesRenvois
+
+champ d'application TestCasesDesRenvois:
+  définition r égal à résultat de CasesDesRenvois
+  assertion nombre de r.renvois = 4
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = Ligne193 et c.termes = [
+    Terme { -- case_du_tableau: Case040 -- retranché: faux };
+    Terme { -- case_du_tableau: Case042 -- retranché: vrai }]
+  # Le renvoi (4) : les dettes sans les produits constatés d'avance (174).
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = Ligne195 et
+    nombre de c.termes = 6 et
+    non (existe t parmi c.termes tel que t.case_du_tableau = Case174)
 ```

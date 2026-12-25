@@ -1,0 +1,414 @@
+> Module Ca12_cadre_iv
+
+> Usage de Ca12_2025_cadre_iv
+
+> Usage de Ca12_2026_cadre_iv
+
+## Formulaire n° 3517-S-SD, cadre IV : Décompte des taxes assimilées, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca12_2025_cadre_iv, Ca12_2026_cadre_iv). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application TaxesAssimilées:
+  entrée millésime contenu entier
+  entrée taxes contenu liste de argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxesAssimilées
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxesAssimilées
+  résultat total_lignes_36_à_94 contenu argent
+```
+
+```catala
+champ d'application TaxesAssimilées:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxesAssimilées avec {
+      -- taxes: taxes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxesAssimilées avec {
+      -- taxes: taxes
+    }) sinon Absent
+  définition total_lignes_36_à_94 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_lignes_36_à_94
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_lignes_36_à_94
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeProduitsPhytopharmaceutiques:
+  entrée millésime contenu entier
+  entrée base_a contenu argent
+  entrée base_b contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxeProduitsPhytopharmaceutiques
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxeProduitsPhytopharmaceutiques
+  résultat ligne_66a contenu argent
+```
+
+```catala
+champ d'application TaxeProduitsPhytopharmaceutiques:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxeProduitsPhytopharmaceutiques avec {
+      -- base_a: base_a
+      -- base_b: base_b
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxeProduitsPhytopharmaceutiques avec {
+      -- base_a: base_a
+      -- base_b: base_b
+    }) sinon Absent
+  définition ligne_66a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_66a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_66a
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeVéhiculesLourds:
+  entrée millésime contenu entier
+  entrée montant_1a contenu argent
+  entrée montant_1b contenu argent
+  entrée montant_2a contenu argent
+  entrée montant_2b contenu argent
+  entrée montant_3 contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxeVéhiculesLourds
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxeVéhiculesLourds
+  résultat ligne_70a contenu argent
+```
+
+```catala
+champ d'application TaxeVéhiculesLourds:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxeVéhiculesLourds avec {
+      -- montant_1a: montant_1a
+      -- montant_1b: montant_1b
+      -- montant_2a: montant_2a
+      -- montant_2b: montant_2b
+      -- montant_3: montant_3
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxeVéhiculesLourds avec {
+      -- montant_1a: montant_1a
+      -- montant_1b: montant_1b
+      -- montant_2a: montant_2a
+      -- montant_2b: montant_2b
+      -- montant_3: montant_3
+    }) sinon Absent
+  définition ligne_70a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_70a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_70a
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeExplorationHydrocarbures:
+  entrée millésime contenu entier
+  entrée droits contenu liste de argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxeExplorationHydrocarbures
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxeExplorationHydrocarbures
+  résultat ligne_84 contenu argent
+```
+
+```catala
+champ d'application TaxeExplorationHydrocarbures:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxeExplorationHydrocarbures avec {
+      -- droits: droits
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxeExplorationHydrocarbures avec {
+      -- droits: droits
+    }) sinon Absent
+  définition ligne_84 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_84
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_84
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ContributionEauxMinérales:
+  entrée millésime contenu entier
+  entrée droits contenu liste de argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.ContributionEauxMinérales
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.ContributionEauxMinérales
+  résultat ligne_92 contenu argent
+```
+
+```catala
+champ d'application ContributionEauxMinérales:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.ContributionEauxMinérales avec {
+      -- droits: droits
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.ContributionEauxMinérales avec {
+      -- droits: droits
+    }) sinon Absent
+  définition ligne_92 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_92
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_92
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeServicesNumériques:
+  entrée millésime contenu entier
+  entrée mise_en_relation contenu argent
+  entrée publicité contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxeServicesNumériques
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxeServicesNumériques
+  résultat ligne_93 contenu argent
+```
+
+```catala
+champ d'application TaxeServicesNumériques:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxeServicesNumériques avec {
+      -- mise_en_relation: mise_en_relation
+      -- publicité: publicité
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxeServicesNumériques avec {
+      -- mise_en_relation: mise_en_relation
+      -- publicité: publicité
+    }) sinon Absent
+  définition ligne_93 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_93
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_93
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxesAssimilées:
+  résultat d_2025 contenu TaxesAssimilées
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxesAssimilées
+  résultat d_2026 contenu TaxesAssimilées
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxesAssimilées
+
+champ d'application TestTaxesAssimilées:
+  définition d_2025 égal à résultat de TaxesAssimilées avec {
+    -- millésime: 2025
+    -- taxes: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxesAssimilées avec {
+    -- taxes: [30 000 000 €]
+  }
+  assertion d_2025.total_lignes_36_à_94 = m_2025.total_lignes_36_à_94
+  définition d_2026 égal à résultat de TaxesAssimilées avec {
+    -- millésime: 2026
+    -- taxes: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxesAssimilées avec {
+    -- taxes: [30 000 000 €]
+  }
+  assertion d_2026.total_lignes_36_à_94 = m_2026.total_lignes_36_à_94
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeProduitsPhytopharmaceutiques:
+  résultat d_2025 contenu TaxeProduitsPhytopharmaceutiques
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxeProduitsPhytopharmaceutiques
+  résultat d_2026 contenu TaxeProduitsPhytopharmaceutiques
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxeProduitsPhytopharmaceutiques
+
+champ d'application TestTaxeProduitsPhytopharmaceutiques:
+  définition d_2025 égal à résultat de TaxeProduitsPhytopharmaceutiques avec {
+    -- millésime: 2025
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxeProduitsPhytopharmaceutiques avec {
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  assertion d_2025.ligne_66a = m_2025.ligne_66a
+  définition d_2026 égal à résultat de TaxeProduitsPhytopharmaceutiques avec {
+    -- millésime: 2026
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxeProduitsPhytopharmaceutiques avec {
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  assertion d_2026.ligne_66a = m_2026.ligne_66a
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeVéhiculesLourds:
+  résultat d_2025 contenu TaxeVéhiculesLourds
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxeVéhiculesLourds
+  résultat d_2026 contenu TaxeVéhiculesLourds
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxeVéhiculesLourds
+
+champ d'application TestTaxeVéhiculesLourds:
+  définition d_2025 égal à résultat de TaxeVéhiculesLourds avec {
+    -- millésime: 2025
+    -- montant_1a: 30 000 000 €
+    -- montant_1b: 30 000 000 €
+    -- montant_2a: 30 000 000 €
+    -- montant_2b: 30 000 000 €
+    -- montant_3: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxeVéhiculesLourds avec {
+    -- montant_1a: 30 000 000 €
+    -- montant_1b: 30 000 000 €
+    -- montant_2a: 30 000 000 €
+    -- montant_2b: 30 000 000 €
+    -- montant_3: 30 000 000 €
+  }
+  assertion d_2025.ligne_70a = m_2025.ligne_70a
+  définition d_2026 égal à résultat de TaxeVéhiculesLourds avec {
+    -- millésime: 2026
+    -- montant_1a: 30 000 000 €
+    -- montant_1b: 30 000 000 €
+    -- montant_2a: 30 000 000 €
+    -- montant_2b: 30 000 000 €
+    -- montant_3: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxeVéhiculesLourds avec {
+    -- montant_1a: 30 000 000 €
+    -- montant_1b: 30 000 000 €
+    -- montant_2a: 30 000 000 €
+    -- montant_2b: 30 000 000 €
+    -- montant_3: 30 000 000 €
+  }
+  assertion d_2026.ligne_70a = m_2026.ligne_70a
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeExplorationHydrocarbures:
+  résultat d_2025 contenu TaxeExplorationHydrocarbures
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxeExplorationHydrocarbures
+  résultat d_2026 contenu TaxeExplorationHydrocarbures
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxeExplorationHydrocarbures
+
+champ d'application TestTaxeExplorationHydrocarbures:
+  définition d_2025 égal à résultat de TaxeExplorationHydrocarbures avec {
+    -- millésime: 2025
+    -- droits: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxeExplorationHydrocarbures avec {
+    -- droits: [30 000 000 €]
+  }
+  assertion d_2025.ligne_84 = m_2025.ligne_84
+  définition d_2026 égal à résultat de TaxeExplorationHydrocarbures avec {
+    -- millésime: 2026
+    -- droits: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxeExplorationHydrocarbures avec {
+    -- droits: [30 000 000 €]
+  }
+  assertion d_2026.ligne_84 = m_2026.ligne_84
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContributionEauxMinérales:
+  résultat d_2025 contenu ContributionEauxMinérales
+  résultat m_2025 contenu Ca12_2025_cadre_iv.ContributionEauxMinérales
+  résultat d_2026 contenu ContributionEauxMinérales
+  résultat m_2026 contenu Ca12_2026_cadre_iv.ContributionEauxMinérales
+
+champ d'application TestContributionEauxMinérales:
+  définition d_2025 égal à résultat de ContributionEauxMinérales avec {
+    -- millésime: 2025
+    -- droits: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.ContributionEauxMinérales avec {
+    -- droits: [30 000 000 €]
+  }
+  assertion d_2025.ligne_92 = m_2025.ligne_92
+  définition d_2026 égal à résultat de ContributionEauxMinérales avec {
+    -- millésime: 2026
+    -- droits: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.ContributionEauxMinérales avec {
+    -- droits: [30 000 000 €]
+  }
+  assertion d_2026.ligne_92 = m_2026.ligne_92
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeServicesNumériques:
+  résultat d_2025 contenu TaxeServicesNumériques
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxeServicesNumériques
+  résultat d_2026 contenu TaxeServicesNumériques
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxeServicesNumériques
+
+champ d'application TestTaxeServicesNumériques:
+  définition d_2025 égal à résultat de TaxeServicesNumériques avec {
+    -- millésime: 2025
+    -- mise_en_relation: 30 000 000 €
+    -- publicité: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxeServicesNumériques avec {
+    -- mise_en_relation: 30 000 000 €
+    -- publicité: 30 000 000 €
+  }
+  assertion d_2025.ligne_93 = m_2025.ligne_93
+  définition d_2026 égal à résultat de TaxeServicesNumériques avec {
+    -- millésime: 2026
+    -- mise_en_relation: 30 000 000 €
+    -- publicité: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxeServicesNumériques avec {
+    -- mise_en_relation: 30 000 000 €
+    -- publicité: 30 000 000 €
+  }
+  assertion d_2026.ligne_93 = m_2026.ligne_93
+```

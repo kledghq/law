@@ -1,0 +1,692 @@
+> Module Acompte2571_releve
+
+> Usage de Acompte2571_2025_releve
+
+> Usage de Acompte2571_2026_releve
+
+## Formulaire n° 2571-SD, relevé : Relevé d’acompte, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Acompte2571_2025_releve, Acompte2571_2026_releve). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application RelevéDAcompte:
+  entrée millésime contenu entier
+  entrée bénéfice_taux_normal contenu argent
+  entrée bénéfice_taux_réduit contenu argent
+  entrée résultat_brevets contenu argent
+  entrée régularisation_premier_acompte contenu argent
+  entrée imputations contenu liste de argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée impôt_de_référence_contribution_sociale contenu argent
+  entrée régularisation_contribution_sociale contenu argent
+  entrée contribution_exceptionnelle_estimée contenu argent
+  entrée assiette_transport_maritime contenu argent
+  entrée plus_value_siic contenu argent
+  interne champ_2025 contenu optionnel de Acompte2571_2025_releve.RelevéDAcompte
+  interne champ_2026 contenu optionnel de Acompte2571_2026_releve.RelevéDAcompte
+  résultat taux_a01 contenu décimal
+  résultat taux_a02 contenu décimal
+  résultat taux_a03 contenu décimal
+  résultat taux_b01 contenu décimal
+  résultat dispense_b01 contenu argent
+  résultat taux_b03 contenu décimal
+  résultat taux_b08 contenu décimal
+  résultat taux_b10 contenu décimal
+  résultat a01 contenu argent
+  résultat a02 contenu argent
+  résultat a03 contenu argent
+  résultat a04 contenu argent
+  résultat a06 contenu argent
+  résultat a17 contenu argent
+  résultat a18 contenu argent
+  résultat b01 contenu argent
+  résultat b02 contenu argent
+  résultat b03 contenu argent
+  résultat b05 contenu argent
+  résultat b08 contenu argent
+  résultat b10 contenu argent
+  résultat b11 contenu argent
+  résultat c01 contenu argent
+  résultat c03 contenu argent
+```
+
+```catala
+champ d'application RelevéDAcompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Acompte2571_2025_releve.RelevéDAcompte avec {
+      -- bénéfice_taux_normal: bénéfice_taux_normal
+      -- bénéfice_taux_réduit: bénéfice_taux_réduit
+      -- résultat_brevets: résultat_brevets
+      -- régularisation_premier_acompte: régularisation_premier_acompte
+      -- imputations: imputations
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- impôt_de_référence_contribution_sociale: impôt_de_référence_contribution_sociale
+      -- régularisation_contribution_sociale: régularisation_contribution_sociale
+      -- contribution_exceptionnelle_estimée: contribution_exceptionnelle_estimée
+      -- assiette_transport_maritime: assiette_transport_maritime
+      -- plus_value_siic: plus_value_siic
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Acompte2571_2026_releve.RelevéDAcompte avec {
+      -- bénéfice_taux_normal: bénéfice_taux_normal
+      -- bénéfice_taux_réduit: bénéfice_taux_réduit
+      -- résultat_brevets: résultat_brevets
+      -- régularisation_premier_acompte: régularisation_premier_acompte
+      -- imputations: imputations
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- impôt_de_référence_contribution_sociale: impôt_de_référence_contribution_sociale
+      -- régularisation_contribution_sociale: régularisation_contribution_sociale
+      -- contribution_exceptionnelle_estimée: contribution_exceptionnelle_estimée
+      -- assiette_transport_maritime: assiette_transport_maritime
+      -- plus_value_siic: plus_value_siic
+    }) sinon Absent
+  définition taux_a01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_a01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_a01
+      -- Absent: impossible
+  définition taux_a02 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_a02
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_a02
+      -- Absent: impossible
+  définition taux_a03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_a03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_a03
+      -- Absent: impossible
+  définition taux_b01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_b01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_b01
+      -- Absent: impossible
+  définition dispense_b01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dispense_b01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dispense_b01
+      -- Absent: impossible
+  définition taux_b03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_b03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_b03
+      -- Absent: impossible
+  définition taux_b08 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_b08
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_b08
+      -- Absent: impossible
+  définition taux_b10 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux_b10
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux_b10
+      -- Absent: impossible
+  définition a01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a01
+      -- Absent: impossible
+  définition a02 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a02
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a02
+      -- Absent: impossible
+  définition a03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a03
+      -- Absent: impossible
+  définition a04 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a04
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a04
+      -- Absent: impossible
+  définition a06 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a06
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a06
+      -- Absent: impossible
+  définition a17 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a17
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a17
+      -- Absent: impossible
+  définition a18 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.a18
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.a18
+      -- Absent: impossible
+  définition b01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b01
+      -- Absent: impossible
+  définition b02 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b02
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b02
+      -- Absent: impossible
+  définition b03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b03
+      -- Absent: impossible
+  définition b05 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b05
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b05
+      -- Absent: impossible
+  définition b08 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b08
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b08
+      -- Absent: impossible
+  définition b10 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b10
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b10
+      -- Absent: impossible
+  définition b11 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b11
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b11
+      -- Absent: impossible
+  définition c01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.c01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.c01
+      -- Absent: impossible
+  définition c03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.c03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.c03
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneB09:
+  entrée millésime contenu entier
+  entrée chiffre_d_affaires contenu argent
+  interne champ_2025 contenu optionnel de Acompte2571_2025_releve.LigneB09
+  interne champ_2026 contenu optionnel de Acompte2571_2026_releve.LigneB09
+  résultat b09 contenu argent
+  résultat seuil_b09 contenu argent
+  résultat condition_remplie contenu booléen
+```
+
+```catala
+champ d'application LigneB09:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Acompte2571_2025_releve.LigneB09 avec {
+      -- chiffre_d_affaires: chiffre_d_affaires
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Acompte2571_2026_releve.LigneB09 avec {
+      -- chiffre_d_affaires: chiffre_d_affaires
+    }) sinon Absent
+  définition b09 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b09
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b09
+      -- Absent: impossible
+  définition seuil_b09 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.seuil_b09
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.seuil_b09
+      -- Absent: impossible
+  définition condition_remplie égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.condition_remplie
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.condition_remplie
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDuRelevé:
+  entrée millésime contenu entier
+  entrée bénéfice_taux_normal contenu argent
+  entrée bénéfice_taux_réduit contenu argent
+  entrée résultat_brevets contenu argent
+  entrée régularisation_premier_acompte contenu argent
+  entrée imputations contenu liste de argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée impôt_de_référence_contribution_sociale contenu argent
+  entrée régularisation_contribution_sociale contenu argent
+  entrée contribution_exceptionnelle_estimée contenu argent
+  entrée assiette_transport_maritime contenu argent
+  entrée plus_value_siic contenu argent
+  entrée impôt_sur_les_sociétés_estimé contenu optionnel de argent
+  entrée acomptes_d_is_déjà_versés contenu argent
+  entrée contribution_sociale_estimée contenu optionnel de argent
+  entrée acomptes_de_contribution_sociale_déjà_versés contenu argent
+  interne champ_2025 contenu optionnel de Acompte2571_2025_releve.CasesDuRelevé
+  interne champ_2026 contenu optionnel de Acompte2571_2026_releve.CasesDuRelevé
+  résultat ligne_01 contenu argent
+  résultat ligne_03 contenu argent
+  résultat case_04 contenu booléen
+  résultat ligne_07 contenu argent
+  résultat ligne_08 contenu argent
+  résultat case_09 contenu booléen
+  résultat ligne_35 contenu argent
+  résultat ligne_36 contenu argent
+```
+
+```catala
+champ d'application CasesDuRelevé:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Acompte2571_2025_releve.CasesDuRelevé avec {
+      -- bénéfice_taux_normal: bénéfice_taux_normal
+      -- bénéfice_taux_réduit: bénéfice_taux_réduit
+      -- résultat_brevets: résultat_brevets
+      -- régularisation_premier_acompte: régularisation_premier_acompte
+      -- imputations: imputations
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- impôt_de_référence_contribution_sociale: impôt_de_référence_contribution_sociale
+      -- régularisation_contribution_sociale: régularisation_contribution_sociale
+      -- contribution_exceptionnelle_estimée: contribution_exceptionnelle_estimée
+      -- assiette_transport_maritime: assiette_transport_maritime
+      -- plus_value_siic: plus_value_siic
+      -- impôt_sur_les_sociétés_estimé: impôt_sur_les_sociétés_estimé
+      -- acomptes_d_is_déjà_versés: acomptes_d_is_déjà_versés
+      -- contribution_sociale_estimée: contribution_sociale_estimée
+      -- acomptes_de_contribution_sociale_déjà_versés: acomptes_de_contribution_sociale_déjà_versés
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Acompte2571_2026_releve.CasesDuRelevé avec {
+      -- bénéfice_taux_normal: bénéfice_taux_normal
+      -- bénéfice_taux_réduit: bénéfice_taux_réduit
+      -- résultat_brevets: résultat_brevets
+      -- régularisation_premier_acompte: régularisation_premier_acompte
+      -- imputations: imputations
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- impôt_de_référence_contribution_sociale: impôt_de_référence_contribution_sociale
+      -- régularisation_contribution_sociale: régularisation_contribution_sociale
+      -- contribution_exceptionnelle_estimée: contribution_exceptionnelle_estimée
+      -- assiette_transport_maritime: assiette_transport_maritime
+      -- plus_value_siic: plus_value_siic
+      -- impôt_sur_les_sociétés_estimé: impôt_sur_les_sociétés_estimé
+      -- acomptes_d_is_déjà_versés: acomptes_d_is_déjà_versés
+      -- contribution_sociale_estimée: contribution_sociale_estimée
+      -- acomptes_de_contribution_sociale_déjà_versés: acomptes_de_contribution_sociale_déjà_versés
+    }) sinon Absent
+  définition ligne_01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_01
+      -- Absent: impossible
+  définition ligne_03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_03
+      -- Absent: impossible
+  définition case_04 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_04
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_04
+      -- Absent: impossible
+  définition ligne_07 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_07
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_07
+      -- Absent: impossible
+  définition ligne_08 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_08
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_08
+      -- Absent: impossible
+  définition case_09 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_09
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_09
+      -- Absent: impossible
+  définition ligne_35 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_35
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_35
+      -- Absent: impossible
+  définition ligne_36 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_36
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_36
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRelevéDAcompte:
+  résultat d_2025 contenu RelevéDAcompte
+  résultat m_2025 contenu Acompte2571_2025_releve.RelevéDAcompte
+  résultat d_2026 contenu RelevéDAcompte
+  résultat m_2026 contenu Acompte2571_2026_releve.RelevéDAcompte
+
+champ d'application TestRelevéDAcompte:
+  définition d_2025 égal à résultat de RelevéDAcompte avec {
+    -- millésime: 2025
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Acompte2571_2025_releve.RelevéDAcompte avec {
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+  }
+  assertion d_2025.taux_a01 = m_2025.taux_a01
+  assertion d_2025.taux_a02 = m_2025.taux_a02
+  assertion d_2025.taux_a03 = m_2025.taux_a03
+  assertion d_2025.taux_b01 = m_2025.taux_b01
+  assertion d_2025.dispense_b01 = m_2025.dispense_b01
+  assertion d_2025.taux_b03 = m_2025.taux_b03
+  assertion d_2025.taux_b08 = m_2025.taux_b08
+  assertion d_2025.taux_b10 = m_2025.taux_b10
+  assertion d_2025.a01 = m_2025.a01
+  assertion d_2025.a02 = m_2025.a02
+  assertion d_2025.a03 = m_2025.a03
+  assertion d_2025.a04 = m_2025.a04
+  assertion d_2025.a06 = m_2025.a06
+  assertion d_2025.a17 = m_2025.a17
+  assertion d_2025.a18 = m_2025.a18
+  assertion d_2025.b01 = m_2025.b01
+  assertion d_2025.b02 = m_2025.b02
+  assertion d_2025.b03 = m_2025.b03
+  assertion d_2025.b05 = m_2025.b05
+  assertion d_2025.b08 = m_2025.b08
+  assertion d_2025.b10 = m_2025.b10
+  assertion d_2025.b11 = m_2025.b11
+  assertion d_2025.c01 = m_2025.c01
+  assertion d_2025.c03 = m_2025.c03
+  définition d_2026 égal à résultat de RelevéDAcompte avec {
+    -- millésime: 2026
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Acompte2571_2026_releve.RelevéDAcompte avec {
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+  }
+  assertion d_2026.taux_a01 = m_2026.taux_a01
+  assertion d_2026.taux_a02 = m_2026.taux_a02
+  assertion d_2026.taux_a03 = m_2026.taux_a03
+  assertion d_2026.taux_b01 = m_2026.taux_b01
+  assertion d_2026.dispense_b01 = m_2026.dispense_b01
+  assertion d_2026.taux_b03 = m_2026.taux_b03
+  assertion d_2026.taux_b08 = m_2026.taux_b08
+  assertion d_2026.taux_b10 = m_2026.taux_b10
+  assertion d_2026.a01 = m_2026.a01
+  assertion d_2026.a02 = m_2026.a02
+  assertion d_2026.a03 = m_2026.a03
+  assertion d_2026.a04 = m_2026.a04
+  assertion d_2026.a06 = m_2026.a06
+  assertion d_2026.a17 = m_2026.a17
+  assertion d_2026.a18 = m_2026.a18
+  assertion d_2026.b01 = m_2026.b01
+  assertion d_2026.b02 = m_2026.b02
+  assertion d_2026.b03 = m_2026.b03
+  assertion d_2026.b05 = m_2026.b05
+  assertion d_2026.b08 = m_2026.b08
+  assertion d_2026.b10 = m_2026.b10
+  assertion d_2026.b11 = m_2026.b11
+  assertion d_2026.c01 = m_2026.c01
+  assertion d_2026.c03 = m_2026.c03
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneB09:
+  résultat d_2025 contenu LigneB09
+  résultat m_2025 contenu Acompte2571_2025_releve.LigneB09
+  résultat d_2026 contenu LigneB09
+  résultat m_2026 contenu Acompte2571_2026_releve.LigneB09
+
+champ d'application TestLigneB09:
+  définition d_2025 égal à résultat de LigneB09 avec {
+    -- millésime: 2025
+    -- chiffre_d_affaires: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Acompte2571_2025_releve.LigneB09 avec {
+    -- chiffre_d_affaires: 30 000 000 €
+  }
+  assertion d_2025.b09 = m_2025.b09
+  assertion d_2025.seuil_b09 = m_2025.seuil_b09
+  assertion d_2025.condition_remplie = m_2025.condition_remplie
+  définition d_2026 égal à résultat de LigneB09 avec {
+    -- millésime: 2026
+    -- chiffre_d_affaires: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Acompte2571_2026_releve.LigneB09 avec {
+    -- chiffre_d_affaires: 30 000 000 €
+  }
+  assertion d_2026.b09 = m_2026.b09
+  assertion d_2026.seuil_b09 = m_2026.seuil_b09
+  assertion d_2026.condition_remplie = m_2026.condition_remplie
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuRelevé:
+  résultat d_2025 contenu CasesDuRelevé
+  résultat m_2025 contenu Acompte2571_2025_releve.CasesDuRelevé
+  résultat d_2026 contenu CasesDuRelevé
+  résultat m_2026 contenu Acompte2571_2026_releve.CasesDuRelevé
+
+champ d'application TestCasesDuRelevé:
+  définition d_2025 égal à résultat de CasesDuRelevé avec {
+    -- millésime: 2025
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+    -- impôt_sur_les_sociétés_estimé: Présent contenu 30 000 000 €
+    -- acomptes_d_is_déjà_versés: 30 000 000 €
+    -- contribution_sociale_estimée: Présent contenu 30 000 000 €
+    -- acomptes_de_contribution_sociale_déjà_versés: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Acompte2571_2025_releve.CasesDuRelevé avec {
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+    -- impôt_sur_les_sociétés_estimé: Présent contenu 30 000 000 €
+    -- acomptes_d_is_déjà_versés: 30 000 000 €
+    -- contribution_sociale_estimée: Présent contenu 30 000 000 €
+    -- acomptes_de_contribution_sociale_déjà_versés: 30 000 000 €
+  }
+  assertion d_2025.ligne_01 = m_2025.ligne_01
+  assertion d_2025.ligne_03 = m_2025.ligne_03
+  assertion d_2025.case_04 = m_2025.case_04
+  assertion d_2025.ligne_07 = m_2025.ligne_07
+  assertion d_2025.ligne_08 = m_2025.ligne_08
+  assertion d_2025.case_09 = m_2025.case_09
+  assertion d_2025.ligne_35 = m_2025.ligne_35
+  assertion d_2025.ligne_36 = m_2025.ligne_36
+  définition d_2026 égal à résultat de CasesDuRelevé avec {
+    -- millésime: 2026
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+    -- impôt_sur_les_sociétés_estimé: Présent contenu 30 000 000 €
+    -- acomptes_d_is_déjà_versés: 30 000 000 €
+    -- contribution_sociale_estimée: Présent contenu 30 000 000 €
+    -- acomptes_de_contribution_sociale_déjà_versés: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Acompte2571_2026_releve.CasesDuRelevé avec {
+    -- bénéfice_taux_normal: 30 000 000 €
+    -- bénéfice_taux_réduit: 30 000 000 €
+    -- résultat_brevets: 30 000 000 €
+    -- régularisation_premier_acompte: 30 000 000 €
+    -- imputations: [30 000 000 €]
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- impôt_de_référence_contribution_sociale: 30 000 000 €
+    -- régularisation_contribution_sociale: 30 000 000 €
+    -- contribution_exceptionnelle_estimée: 30 000 000 €
+    -- assiette_transport_maritime: 30 000 000 €
+    -- plus_value_siic: 30 000 000 €
+    -- impôt_sur_les_sociétés_estimé: Présent contenu 30 000 000 €
+    -- acomptes_d_is_déjà_versés: 30 000 000 €
+    -- contribution_sociale_estimée: Présent contenu 30 000 000 €
+    -- acomptes_de_contribution_sociale_déjà_versés: 30 000 000 €
+  }
+  assertion d_2026.ligne_01 = m_2026.ligne_01
+  assertion d_2026.ligne_03 = m_2026.ligne_03
+  assertion d_2026.case_04 = m_2026.case_04
+  assertion d_2026.ligne_07 = m_2026.ligne_07
+  assertion d_2026.ligne_08 = m_2026.ligne_08
+  assertion d_2026.case_09 = m_2026.case_09
+  assertion d_2026.ligne_35 = m_2026.ligne_35
+  assertion d_2026.ligne_36 = m_2026.ligne_36
+```

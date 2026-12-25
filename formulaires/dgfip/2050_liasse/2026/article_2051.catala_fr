@@ -537,6 +537,41 @@ champ d'application Renvois:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Cases des renvois
+
+Le champ d'application CasesDesRenvois donne, pour chaque renvoi, dans
+l'ordre du champ Renvois, les cases du tableau dont il est une part, celles
+que Renvois additionne pour le comparer : DA pour le renvoi (1) ; DC pour
+les trois cases du renvoi (2) ; DD et DF pour le renvoi (3) ; EC pour le
+renvoi (4) ; DU pour le renvoi (5).
+
+```catala-metadata
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDesRenvois:
+  interne ajoutée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
+  résultat renvois contenu liste de CasesDuRenvoi
+```
+
+```catala
+champ d'application CasesDesRenvois:
+  définition ajoutée de case_du_tableau égal à
+    Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
+
+  définition renvois égal à [
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1B -- termes: [ajoutée de DA] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1C -- termes: [ajoutée de DC] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1D -- termes: [ajoutée de DC] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1E -- termes: [ajoutée de DC] };
+    CasesDuRenvoi { -- case_du_renvoi: EF -- termes: [ajoutée de DD; ajoutée de DF] };
+    CasesDuRenvoi { -- case_du_renvoi: EG -- termes: [ajoutée de EC] };
+    CasesDuRenvoi { -- case_du_renvoi: EH -- termes: [ajoutée de DU] }
+  ]
+```
+
 ### Tests
 
 ```catala
@@ -647,4 +682,24 @@ champ d'application TestRenvoisAuDelàDe2Puissance31:
   assertion existe p parmi r.renvois tel que
     p.case_du_renvoi = Ligne1B et p.montant = 30 000 001 € et p.comprise
   assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesRenvois:
+  résultat r contenu CasesDesRenvois
+
+champ d'application TestCasesDesRenvois:
+  définition r égal à résultat de CasesDesRenvois
+  assertion nombre de r.renvois = 7
+  # Le renvoi (3), EF, est une part de DD + DF ; le (5), EH, de DU.
+  assertion r.renvois = [
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1B -- termes: [Terme { -- case_du_tableau: DA -- retranché: faux }] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1C -- termes: [Terme { -- case_du_tableau: DC -- retranché: faux }] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1D -- termes: [Terme { -- case_du_tableau: DC -- retranché: faux }] };
+    CasesDuRenvoi { -- case_du_renvoi: Ligne1E -- termes: [Terme { -- case_du_tableau: DC -- retranché: faux }] };
+    CasesDuRenvoi { -- case_du_renvoi: EF -- termes: [Terme { -- case_du_tableau: DD -- retranché: faux }; Terme { -- case_du_tableau: DF -- retranché: faux }] };
+    CasesDuRenvoi { -- case_du_renvoi: EG -- termes: [Terme { -- case_du_tableau: EC -- retranché: faux }] };
+    CasesDuRenvoi { -- case_du_renvoi: EH -- termes: [Terme { -- case_du_tableau: DU -- retranché: faux }] }
+  ]
 ```

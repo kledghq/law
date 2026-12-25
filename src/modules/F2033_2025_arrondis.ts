@@ -7,3 +7,28 @@ export type {
   ArrondiFiscal,
   ArrondiFiscalIn,
 } from '../generated/F2033_2025_arrondis.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2033-SD",
+  "millesime": 2025,
+  "part": "arrondis",
+  "title": "Les arrondis fiscaux",
+  "formTitle": "Liasse BIC/IS, régime simplifié d'imposition (tableaux n° 2033-A-SD à 2033-G-SD)",
+  "cerfa": "15948*07",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2025/2033-sd_5015.pdf",
+  "notice": "50448#27",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2025/2033-sd_5016.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "2033-sd_5016.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2025/2033-sd_5016.pdf",
+      "pages": [
+        6,
+        6
+      ]
+    }
+  ]
+} as const

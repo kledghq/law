@@ -1,0 +1,201 @@
+> Module F2050_2050
+
+> Usage de F2050_2025_2050
+
+> Usage de F2050_2026_2050
+
+## Formulaire n° 2050-LIASSE, tableau n° 2050-SD : Bilan, actif, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2050, F2050_2026_2050). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application BilanActif:
+  entrée millésime contenu entier
+  entrée ligne_aa contenu argent
+  entrée actif_immobilisé_brut contenu liste de argent
+  entrée actif_immobilisé_amortissements contenu liste de argent
+  entrée actif_circulant_brut contenu liste de argent
+  entrée actif_circulant_amortissements contenu liste de argent
+  entrée ligne_cw contenu argent
+  entrée ligne_cm contenu argent
+  entrée ligne_cn contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2050.BilanActif
+  interne champ_2026 contenu optionnel de F2050_2026_2050.BilanActif
+  résultat ligne_bj contenu argent
+  résultat ligne_bk contenu argent
+  résultat ligne_cj contenu argent
+  résultat ligne_ck contenu argent
+  résultat ligne_co contenu argent
+  résultat ligne_1a contenu argent
+  résultat net_total_général contenu argent
+```
+
+```catala
+champ d'application BilanActif:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2050.BilanActif avec {
+      -- ligne_aa: ligne_aa
+      -- actif_immobilisé_brut: actif_immobilisé_brut
+      -- actif_immobilisé_amortissements: actif_immobilisé_amortissements
+      -- actif_circulant_brut: actif_circulant_brut
+      -- actif_circulant_amortissements: actif_circulant_amortissements
+      -- ligne_cw: ligne_cw
+      -- ligne_cm: ligne_cm
+      -- ligne_cn: ligne_cn
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2050.BilanActif avec {
+      -- ligne_aa: ligne_aa
+      -- actif_immobilisé_brut: actif_immobilisé_brut
+      -- actif_immobilisé_amortissements: actif_immobilisé_amortissements
+      -- actif_circulant_brut: actif_circulant_brut
+      -- actif_circulant_amortissements: actif_circulant_amortissements
+      -- ligne_cw: ligne_cw
+      -- ligne_cm: ligne_cm
+      -- ligne_cn: ligne_cn
+    }) sinon Absent
+  définition ligne_bj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_bj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_bj
+      -- Absent: impossible
+  définition ligne_bk égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_bk
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_bk
+      -- Absent: impossible
+  définition ligne_cj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_cj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_cj
+      -- Absent: impossible
+  définition ligne_ck égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ck
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ck
+      -- Absent: impossible
+  définition ligne_co égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_co
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_co
+      -- Absent: impossible
+  définition ligne_1a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_1a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_1a
+      -- Absent: impossible
+  définition net_total_général égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.net_total_général
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.net_total_général
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBilanActif:
+  résultat d_2025 contenu BilanActif
+  résultat m_2025 contenu F2050_2025_2050.BilanActif
+  résultat d_2026 contenu BilanActif
+  résultat m_2026 contenu F2050_2026_2050.BilanActif
+
+champ d'application TestBilanActif:
+  définition d_2025 égal à résultat de BilanActif avec {
+    -- millésime: 2025
+    -- ligne_aa: 30 000 000 €
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- ligne_cw: 30 000 000 €
+    -- ligne_cm: 30 000 000 €
+    -- ligne_cn: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2050.BilanActif avec {
+    -- ligne_aa: 30 000 000 €
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- ligne_cw: 30 000 000 €
+    -- ligne_cm: 30 000 000 €
+    -- ligne_cn: 30 000 000 €
+  }
+  assertion d_2025.ligne_bj = m_2025.ligne_bj
+  assertion d_2025.ligne_bk = m_2025.ligne_bk
+  assertion d_2025.ligne_cj = m_2025.ligne_cj
+  assertion d_2025.ligne_ck = m_2025.ligne_ck
+  assertion d_2025.ligne_co = m_2025.ligne_co
+  assertion d_2025.ligne_1a = m_2025.ligne_1a
+  assertion d_2025.net_total_général = m_2025.net_total_général
+  définition d_2026 égal à résultat de BilanActif avec {
+    -- millésime: 2026
+    -- ligne_aa: 30 000 000 €
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- ligne_cw: 30 000 000 €
+    -- ligne_cm: 30 000 000 €
+    -- ligne_cn: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2050.BilanActif avec {
+    -- ligne_aa: 30 000 000 €
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- ligne_cw: 30 000 000 €
+    -- ligne_cm: 30 000 000 €
+    -- ligne_cn: 30 000 000 €
+  }
+  assertion d_2026.ligne_bj = m_2026.ligne_bj
+  assertion d_2026.ligne_bk = m_2026.ligne_bk
+  assertion d_2026.ligne_cj = m_2026.ligne_cj
+  assertion d_2026.ligne_ck = m_2026.ligne_ck
+  assertion d_2026.ligne_co = m_2026.ligne_co
+  assertion d_2026.ligne_1a = m_2026.ligne_1a
+  assertion d_2026.net_total_général = m_2026.net_total_général
+```

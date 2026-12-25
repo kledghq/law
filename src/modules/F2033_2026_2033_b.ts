@@ -2,12 +2,14 @@
 // of the module, without its test scopes. Do not edit.
 export {
   CaseDont,
+  CaseDuCadreB,
   CaseDuFormulaire,
   ColonneDeLaCase,
   LigneDont,
   LigneDuTableau,
   Retraitement,
   RoleDeLaCase,
+  casesDesListes,
   casesDont,
   casesDuTableau,
   exonerationsEtAbattements,
@@ -18,6 +20,8 @@ export {
 } from '../generated/F2033_2026_2033_b.js'
 export type {
   CaseDuTableau,
+  CasesDesListes,
+  CasesDesListesIn,
   CasesDont,
   CasesDontIn,
   CasesDuTableau,
@@ -36,3 +40,36 @@ export type {
   ResultatFiscalIn,
   Terme,
 } from '../generated/F2033_2026_2033_b.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2033-SD",
+  "millesime": 2026,
+  "part": "2033_b",
+  "title": "Compte de résultat simplifié de l'exercice (en liste)",
+  "formTitle": "Liasse BIC/IS, régime simplifié d'imposition (tableaux n° 2033-A-SD à 2033-G-SD)",
+  "cerfa": "15948*08",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5394.pdf",
+  "notice": "50448#28",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5395.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "2033-sd_5394.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5394.pdf",
+      "pages": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "2033-sd_5395.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5395.pdf",
+      "pages": [
+        7,
+        13
+      ]
+    }
+  ]
+} as const

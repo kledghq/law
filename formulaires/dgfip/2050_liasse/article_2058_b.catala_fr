@@ -1,0 +1,323 @@
+> Module F2050_2058_b
+
+> Usage de F2050_2025_2058_b
+
+> Usage de F2050_2026_2058_b
+
+## Formulaire n° 2050-LIASSE, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2058_b, F2050_2026_2058_b). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application SuiviDesDéficits:
+  entrée millésime contenu entier
+  entrée ligne_k4 contenu argent
+  entrée ligne_k4_bis contenu argent
+  entrée ligne_xb contenu argent
+  entrée ligne_xl contenu argent
+  entrée ligne_xo contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_b.SuiviDesDéficits
+  interne champ_2026 contenu optionnel de F2050_2026_2058_b.SuiviDesDéficits
+  résultat ligne_k5 contenu argent
+  résultat imputation_excessive contenu booléen
+  résultat ligne_k6 contenu argent
+  résultat ligne_yj contenu argent
+  résultat ligne_yk contenu argent
+```
+
+```catala
+champ d'application SuiviDesDéficits:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_b.SuiviDesDéficits avec {
+      -- ligne_k4: ligne_k4
+      -- ligne_k4_bis: ligne_k4_bis
+      -- ligne_xb: ligne_xb
+      -- ligne_xl: ligne_xl
+      -- ligne_xo: ligne_xo
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_b.SuiviDesDéficits avec {
+      -- ligne_k4: ligne_k4
+      -- ligne_k4_bis: ligne_k4_bis
+      -- ligne_xb: ligne_xb
+      -- ligne_xl: ligne_xl
+      -- ligne_xo: ligne_xo
+    }) sinon Absent
+  définition ligne_k5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_k5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_k5
+      -- Absent: impossible
+  définition imputation_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputation_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputation_excessive
+      -- Absent: impossible
+  définition ligne_k6 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_k6
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_k6
+      -- Absent: impossible
+  définition ligne_yj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yj
+      -- Absent: impossible
+  définition ligne_yk égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yk
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yk
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ProvisionsNonDéductibles:
+  entrée millésime contenu entier
+  entrée dotations contenu liste de argent
+  entrée reprises contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_b.ProvisionsNonDéductibles
+  interne champ_2026 contenu optionnel de F2050_2026_2058_b.ProvisionsNonDéductibles
+  résultat ligne_yn contenu argent
+  résultat ligne_yo contenu argent
+```
+
+```catala
+champ d'application ProvisionsNonDéductibles:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_b.ProvisionsNonDéductibles avec {
+      -- dotations: dotations
+      -- reprises: reprises
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_b.ProvisionsNonDéductibles avec {
+      -- dotations: dotations
+      -- reprises: reprises
+    }) sinon Absent
+  définition ligne_yn égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yn
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yn
+      -- Absent: impossible
+  définition ligne_yo égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yo
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yo
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CadreIIEtComposants:
+  entrée millésime contenu entier
+  entrée dotations_congés_payés contenu argent
+  entrée montant_au_début contenu argent
+  entrée imputations contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_b.CadreIIEtComposants
+  interne champ_2026 contenu optionnel de F2050_2026_2058_b.CadreIIEtComposants
+  résultat ligne_zt contenu argent
+  résultat ligne_l1 contenu argent
+  résultat montant_net_à_la_fin contenu argent
+```
+
+```catala
+champ d'application CadreIIEtComposants:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_b.CadreIIEtComposants avec {
+      -- dotations_congés_payés: dotations_congés_payés
+      -- montant_au_début: montant_au_début
+      -- imputations: imputations
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_b.CadreIIEtComposants avec {
+      -- dotations_congés_payés: dotations_congés_payés
+      -- montant_au_début: montant_au_début
+      -- imputations: imputations
+    }) sinon Absent
+  définition ligne_zt égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zt
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zt
+      -- Absent: impossible
+  définition ligne_l1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_l1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_l1
+      -- Absent: impossible
+  définition montant_net_à_la_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_net_à_la_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_net_à_la_fin
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSuiviDesDéficits:
+  résultat d_2025 contenu SuiviDesDéficits
+  résultat m_2025 contenu F2050_2025_2058_b.SuiviDesDéficits
+  résultat d_2026 contenu SuiviDesDéficits
+  résultat m_2026 contenu F2050_2026_2058_b.SuiviDesDéficits
+
+champ d'application TestSuiviDesDéficits:
+  définition d_2025 égal à résultat de SuiviDesDéficits avec {
+    -- millésime: 2025
+    -- ligne_k4: 30 000 000 €
+    -- ligne_k4_bis: 30 000 000 €
+    -- ligne_xb: 30 000 000 €
+    -- ligne_xl: 30 000 000 €
+    -- ligne_xo: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_b.SuiviDesDéficits avec {
+    -- ligne_k4: 30 000 000 €
+    -- ligne_k4_bis: 30 000 000 €
+    -- ligne_xb: 30 000 000 €
+    -- ligne_xl: 30 000 000 €
+    -- ligne_xo: 30 000 000 €
+  }
+  assertion d_2025.ligne_k5 = m_2025.ligne_k5
+  assertion d_2025.imputation_excessive = m_2025.imputation_excessive
+  assertion d_2025.ligne_k6 = m_2025.ligne_k6
+  assertion d_2025.ligne_yj = m_2025.ligne_yj
+  assertion d_2025.ligne_yk = m_2025.ligne_yk
+  définition d_2026 égal à résultat de SuiviDesDéficits avec {
+    -- millésime: 2026
+    -- ligne_k4: 30 000 000 €
+    -- ligne_k4_bis: 30 000 000 €
+    -- ligne_xb: 30 000 000 €
+    -- ligne_xl: 30 000 000 €
+    -- ligne_xo: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_b.SuiviDesDéficits avec {
+    -- ligne_k4: 30 000 000 €
+    -- ligne_k4_bis: 30 000 000 €
+    -- ligne_xb: 30 000 000 €
+    -- ligne_xl: 30 000 000 €
+    -- ligne_xo: 30 000 000 €
+  }
+  assertion d_2026.ligne_k5 = m_2026.ligne_k5
+  assertion d_2026.imputation_excessive = m_2026.imputation_excessive
+  assertion d_2026.ligne_k6 = m_2026.ligne_k6
+  assertion d_2026.ligne_yj = m_2026.ligne_yj
+  assertion d_2026.ligne_yk = m_2026.ligne_yk
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProvisionsNonDéductibles:
+  résultat d_2025 contenu ProvisionsNonDéductibles
+  résultat m_2025 contenu F2050_2025_2058_b.ProvisionsNonDéductibles
+  résultat d_2026 contenu ProvisionsNonDéductibles
+  résultat m_2026 contenu F2050_2026_2058_b.ProvisionsNonDéductibles
+
+champ d'application TestProvisionsNonDéductibles:
+  définition d_2025 égal à résultat de ProvisionsNonDéductibles avec {
+    -- millésime: 2025
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_b.ProvisionsNonDéductibles avec {
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  assertion d_2025.ligne_yn = m_2025.ligne_yn
+  assertion d_2025.ligne_yo = m_2025.ligne_yo
+  définition d_2026 égal à résultat de ProvisionsNonDéductibles avec {
+    -- millésime: 2026
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_b.ProvisionsNonDéductibles avec {
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  assertion d_2026.ligne_yn = m_2026.ligne_yn
+  assertion d_2026.ligne_yo = m_2026.ligne_yo
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreIIEtComposants:
+  résultat d_2025 contenu CadreIIEtComposants
+  résultat m_2025 contenu F2050_2025_2058_b.CadreIIEtComposants
+  résultat d_2026 contenu CadreIIEtComposants
+  résultat m_2026 contenu F2050_2026_2058_b.CadreIIEtComposants
+
+champ d'application TestCadreIIEtComposants:
+  définition d_2025 égal à résultat de CadreIIEtComposants avec {
+    -- millésime: 2025
+    -- dotations_congés_payés: 30 000 000 €
+    -- montant_au_début: 30 000 000 €
+    -- imputations: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_b.CadreIIEtComposants avec {
+    -- dotations_congés_payés: 30 000 000 €
+    -- montant_au_début: 30 000 000 €
+    -- imputations: 30 000 000 €
+  }
+  assertion d_2025.ligne_zt = m_2025.ligne_zt
+  assertion d_2025.ligne_l1 = m_2025.ligne_l1
+  assertion d_2025.montant_net_à_la_fin = m_2025.montant_net_à_la_fin
+  définition d_2026 égal à résultat de CadreIIEtComposants avec {
+    -- millésime: 2026
+    -- dotations_congés_payés: 30 000 000 €
+    -- montant_au_début: 30 000 000 €
+    -- imputations: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_b.CadreIIEtComposants avec {
+    -- dotations_congés_payés: 30 000 000 €
+    -- montant_au_début: 30 000 000 €
+    -- imputations: 30 000 000 €
+  }
+  assertion d_2026.ligne_zt = m_2026.ligne_zt
+  assertion d_2026.ligne_l1 = m_2026.ligne_l1
+  assertion d_2026.montant_net_à_la_fin = m_2026.montant_net_à_la_fin
+```

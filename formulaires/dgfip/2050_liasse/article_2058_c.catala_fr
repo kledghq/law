@@ -1,0 +1,265 @@
+> Module F2050_2058_c
+
+> Usage de F2050_2025_2058_c
+
+> Usage de F2050_2026_2058_c
+
+## Formulaire n° 2050-LIASSE, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2058_c, F2050_2026_2058_c). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application AffectationDuRésultat:
+  entrée millésime contenu entier
+  entrée origines contenu liste de argent
+  entrée affectations contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.AffectationDuRésultat
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.AffectationDuRésultat
+  résultat ligne_0f contenu argent
+  résultat ligne_zh contenu argent
+  résultat totaux_égaux contenu booléen
+```
+
+```catala
+champ d'application AffectationDuRésultat:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.AffectationDuRésultat avec {
+      -- origines: origines
+      -- affectations: affectations
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.AffectationDuRésultat avec {
+      -- origines: origines
+      -- affectations: affectations
+    }) sinon Absent
+  définition ligne_0f égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0f
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0f
+      -- Absent: impossible
+  définition ligne_zh égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zh
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zh
+      -- Absent: impossible
+  définition totaux_égaux égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.totaux_égaux
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.totaux_égaux
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application DétailDesPostes:
+  entrée millésime contenu entier
+  entrée autres_achats_et_charges_externes contenu liste de argent
+  entrée impôts_et_taxes contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.DétailDesPostes
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.DétailDesPostes
+  résultat ligne_zj contenu argent
+  résultat ligne_yx contenu argent
+```
+
+```catala
+champ d'application DétailDesPostes:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.DétailDesPostes avec {
+      -- autres_achats_et_charges_externes: autres_achats_et_charges_externes
+      -- impôts_et_taxes: impôts_et_taxes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.DétailDesPostes avec {
+      -- autres_achats_et_charges_externes: autres_achats_et_charges_externes
+      -- impôts_et_taxes: impôts_et_taxes
+    }) sinon Absent
+  définition ligne_zj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zj
+      -- Absent: impossible
+  définition ligne_yx égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yx
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yx
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MontantsDeTva:
+  entrée millésime contenu entier
+  entrée tva_collectée contenu argent
+  entrée tva_déductible_biens_et_services contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.MontantsDeTva
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.MontantsDeTva
+  résultat ligne_yy contenu argent
+  résultat ligne_yz contenu argent
+```
+
+```catala
+champ d'application MontantsDeTva:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.MontantsDeTva avec {
+      -- tva_collectée: tva_collectée
+      -- tva_déductible_biens_et_services: tva_déductible_biens_et_services
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.MontantsDeTva avec {
+      -- tva_collectée: tva_collectée
+      -- tva_déductible_biens_et_services: tva_déductible_biens_et_services
+    }) sinon Absent
+  définition ligne_yy égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yy
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yy
+      -- Absent: impossible
+  définition ligne_yz égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yz
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yz
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAffectationDuRésultat:
+  résultat d_2025 contenu AffectationDuRésultat
+  résultat m_2025 contenu F2050_2025_2058_c.AffectationDuRésultat
+  résultat d_2026 contenu AffectationDuRésultat
+  résultat m_2026 contenu F2050_2026_2058_c.AffectationDuRésultat
+
+champ d'application TestAffectationDuRésultat:
+  définition d_2025 égal à résultat de AffectationDuRésultat avec {
+    -- millésime: 2025
+    -- origines: [30 000 000 €]
+    -- affectations: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.AffectationDuRésultat avec {
+    -- origines: [30 000 000 €]
+    -- affectations: [30 000 000 €]
+  }
+  assertion d_2025.ligne_0f = m_2025.ligne_0f
+  assertion d_2025.ligne_zh = m_2025.ligne_zh
+  assertion d_2025.totaux_égaux = m_2025.totaux_égaux
+  définition d_2026 égal à résultat de AffectationDuRésultat avec {
+    -- millésime: 2026
+    -- origines: [30 000 000 €]
+    -- affectations: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.AffectationDuRésultat avec {
+    -- origines: [30 000 000 €]
+    -- affectations: [30 000 000 €]
+  }
+  assertion d_2026.ligne_0f = m_2026.ligne_0f
+  assertion d_2026.ligne_zh = m_2026.ligne_zh
+  assertion d_2026.totaux_égaux = m_2026.totaux_égaux
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDétailDesPostes:
+  résultat d_2025 contenu DétailDesPostes
+  résultat m_2025 contenu F2050_2025_2058_c.DétailDesPostes
+  résultat d_2026 contenu DétailDesPostes
+  résultat m_2026 contenu F2050_2026_2058_c.DétailDesPostes
+
+champ d'application TestDétailDesPostes:
+  définition d_2025 égal à résultat de DétailDesPostes avec {
+    -- millésime: 2025
+    -- autres_achats_et_charges_externes: [30 000 000 €]
+    -- impôts_et_taxes: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.DétailDesPostes avec {
+    -- autres_achats_et_charges_externes: [30 000 000 €]
+    -- impôts_et_taxes: [30 000 000 €]
+  }
+  assertion d_2025.ligne_zj = m_2025.ligne_zj
+  assertion d_2025.ligne_yx = m_2025.ligne_yx
+  définition d_2026 égal à résultat de DétailDesPostes avec {
+    -- millésime: 2026
+    -- autres_achats_et_charges_externes: [30 000 000 €]
+    -- impôts_et_taxes: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.DétailDesPostes avec {
+    -- autres_achats_et_charges_externes: [30 000 000 €]
+    -- impôts_et_taxes: [30 000 000 €]
+  }
+  assertion d_2026.ligne_zj = m_2026.ligne_zj
+  assertion d_2026.ligne_yx = m_2026.ligne_yx
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontantsDeTva:
+  résultat d_2025 contenu MontantsDeTva
+  résultat m_2025 contenu F2050_2025_2058_c.MontantsDeTva
+  résultat d_2026 contenu MontantsDeTva
+  résultat m_2026 contenu F2050_2026_2058_c.MontantsDeTva
+
+champ d'application TestMontantsDeTva:
+  définition d_2025 égal à résultat de MontantsDeTva avec {
+    -- millésime: 2025
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.MontantsDeTva avec {
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+  }
+  assertion d_2025.ligne_yy = m_2025.ligne_yy
+  assertion d_2025.ligne_yz = m_2025.ligne_yz
+  définition d_2026 égal à résultat de MontantsDeTva avec {
+    -- millésime: 2026
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.MontantsDeTva avec {
+    -- tva_collectée: 30 000 000 €
+    -- tva_déductible_biens_et_services: 30 000 000 €
+  }
+  assertion d_2026.ligne_yy = m_2026.ligne_yy
+  assertion d_2026.ligne_yz = m_2026.ligne_yz
+```

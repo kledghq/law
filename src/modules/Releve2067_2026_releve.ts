@@ -12,3 +12,36 @@ export type {
   ReleveDeFraisGeneraux,
   ReleveDeFraisGenerauxIn,
 } from '../generated/Releve2067_2026_releve.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2067-SD",
+  "millesime": 2026,
+  "part": "releve",
+  "title": "Relevé de frais généraux",
+  "formTitle": "Relevé de frais généraux",
+  "cerfa": "11093*27",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+  "notice": "50497#10",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-14",
+  "files": [
+    {
+      "file": "2067-sd_5360.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "2067-sd_5360.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+      "pages": [
+        2,
+        2
+      ]
+    }
+  ]
+} as const

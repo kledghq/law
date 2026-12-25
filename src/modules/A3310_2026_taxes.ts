@@ -28,3 +28,36 @@ export type {
   TotalDeLAnnexe,
   TotalDeLAnnexeIn,
 } from '../generated/A3310_2026_taxes.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "3310-A-SD",
+  "millesime": 2026,
+  "part": "taxes",
+  "title": "Décompte des taxes assimilées",
+  "formTitle": "Taxes assimilées, annexe à la déclaration n° 3310-CA3-SD",
+  "cerfa": "10960*36",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-a-sd/2026/3310-a-sd_5392.pdf",
+  "notice": "50449#29",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "3310-a-sd_5392.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-a-sd/2026/3310-a-sd_5392.pdf",
+      "pages": [
+        1,
+        6
+      ]
+    },
+    {
+      "file": "3310-ca3-sd_5426.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+      "pages": [
+        13,
+        18
+      ]
+    }
+  ]
+} as const

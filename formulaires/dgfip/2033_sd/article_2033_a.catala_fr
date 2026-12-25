@@ -1,0 +1,327 @@
+> Module F2033_2033_a
+
+> Usage de F2033_2025_2033_a
+
+> Usage de F2033_2026_2033_a
+
+## Formulaire n° 2033-SD, tableau n° 2033-A-SD : Bilan simplifié, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2033_2025_2033_a, F2033_2026_2033_a). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application BilanSimplifié:
+  entrée millésime contenu entier
+  entrée actif_immobilisé_brut contenu liste de argent
+  entrée actif_immobilisé_amortissements contenu liste de argent
+  entrée actif_circulant_brut contenu liste de argent
+  entrée actif_circulant_amortissements contenu liste de argent
+  entrée capitaux_propres contenu liste de argent
+  entrée ligne_154 contenu argent
+  entrée dettes contenu liste de argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_a.BilanSimplifié
+  interne champ_2026 contenu optionnel de F2033_2026_2033_a.BilanSimplifié
+  résultat ligne_044 contenu argent
+  résultat ligne_048 contenu argent
+  résultat net_total_i contenu argent
+  résultat ligne_096 contenu argent
+  résultat ligne_098 contenu argent
+  résultat net_total_ii contenu argent
+  résultat ligne_110 contenu argent
+  résultat ligne_112 contenu argent
+  résultat net_total_général contenu argent
+  résultat ligne_142 contenu argent
+  résultat ligne_176 contenu argent
+  résultat ligne_180 contenu argent
+  résultat équilibré contenu booléen
+```
+
+```catala
+champ d'application BilanSimplifié:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_a.BilanSimplifié avec {
+      -- actif_immobilisé_brut: actif_immobilisé_brut
+      -- actif_immobilisé_amortissements: actif_immobilisé_amortissements
+      -- actif_circulant_brut: actif_circulant_brut
+      -- actif_circulant_amortissements: actif_circulant_amortissements
+      -- capitaux_propres: capitaux_propres
+      -- ligne_154: ligne_154
+      -- dettes: dettes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_a.BilanSimplifié avec {
+      -- actif_immobilisé_brut: actif_immobilisé_brut
+      -- actif_immobilisé_amortissements: actif_immobilisé_amortissements
+      -- actif_circulant_brut: actif_circulant_brut
+      -- actif_circulant_amortissements: actif_circulant_amortissements
+      -- capitaux_propres: capitaux_propres
+      -- ligne_154: ligne_154
+      -- dettes: dettes
+    }) sinon Absent
+  définition ligne_044 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_044
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_044
+      -- Absent: impossible
+  définition ligne_048 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_048
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_048
+      -- Absent: impossible
+  définition net_total_i égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.net_total_i
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.net_total_i
+      -- Absent: impossible
+  définition ligne_096 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_096
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_096
+      -- Absent: impossible
+  définition ligne_098 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_098
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_098
+      -- Absent: impossible
+  définition net_total_ii égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.net_total_ii
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.net_total_ii
+      -- Absent: impossible
+  définition ligne_110 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_110
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_110
+      -- Absent: impossible
+  définition ligne_112 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_112
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_112
+      -- Absent: impossible
+  définition net_total_général égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.net_total_général
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.net_total_général
+      -- Absent: impossible
+  définition ligne_142 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_142
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_142
+      -- Absent: impossible
+  définition ligne_176 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_176
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_176
+      -- Absent: impossible
+  définition ligne_180 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_180
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_180
+      -- Absent: impossible
+  définition équilibré égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.équilibré
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.équilibré
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ImmobilisationsAcquisesEtCédées:
+  entrée millésime contenu entier
+  entrée coût_de_revient_des_acquisitions contenu argent
+  entrée ligne_584 contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_a.ImmobilisationsAcquisesEtCédées
+  interne champ_2026 contenu optionnel de F2033_2026_2033_a.ImmobilisationsAcquisesEtCédées
+  résultat ligne_182 contenu argent
+  résultat ligne_184 contenu argent
+```
+
+```catala
+champ d'application ImmobilisationsAcquisesEtCédées:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_a.ImmobilisationsAcquisesEtCédées avec {
+      -- coût_de_revient_des_acquisitions: coût_de_revient_des_acquisitions
+      -- ligne_584: ligne_584
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_a.ImmobilisationsAcquisesEtCédées avec {
+      -- coût_de_revient_des_acquisitions: coût_de_revient_des_acquisitions
+      -- ligne_584: ligne_584
+    }) sinon Absent
+  définition ligne_182 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_182
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_182
+      -- Absent: impossible
+  définition ligne_184 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_184
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_184
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBilanSimplifié:
+  résultat d_2025 contenu BilanSimplifié
+  résultat m_2025 contenu F2033_2025_2033_a.BilanSimplifié
+  résultat d_2026 contenu BilanSimplifié
+  résultat m_2026 contenu F2033_2026_2033_a.BilanSimplifié
+
+champ d'application TestBilanSimplifié:
+  définition d_2025 égal à résultat de BilanSimplifié avec {
+    -- millésime: 2025
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- capitaux_propres: [30 000 000 €]
+    -- ligne_154: 30 000 000 €
+    -- dettes: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_a.BilanSimplifié avec {
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- capitaux_propres: [30 000 000 €]
+    -- ligne_154: 30 000 000 €
+    -- dettes: [30 000 000 €]
+  }
+  assertion d_2025.ligne_044 = m_2025.ligne_044
+  assertion d_2025.ligne_048 = m_2025.ligne_048
+  assertion d_2025.net_total_i = m_2025.net_total_i
+  assertion d_2025.ligne_096 = m_2025.ligne_096
+  assertion d_2025.ligne_098 = m_2025.ligne_098
+  assertion d_2025.net_total_ii = m_2025.net_total_ii
+  assertion d_2025.ligne_110 = m_2025.ligne_110
+  assertion d_2025.ligne_112 = m_2025.ligne_112
+  assertion d_2025.net_total_général = m_2025.net_total_général
+  assertion d_2025.ligne_142 = m_2025.ligne_142
+  assertion d_2025.ligne_176 = m_2025.ligne_176
+  assertion d_2025.ligne_180 = m_2025.ligne_180
+  assertion d_2025.équilibré = m_2025.équilibré
+  définition d_2026 égal à résultat de BilanSimplifié avec {
+    -- millésime: 2026
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- capitaux_propres: [30 000 000 €]
+    -- ligne_154: 30 000 000 €
+    -- dettes: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_a.BilanSimplifié avec {
+    -- actif_immobilisé_brut: [30 000 000 €]
+    -- actif_immobilisé_amortissements: [30 000 000 €]
+    -- actif_circulant_brut: [30 000 000 €]
+    -- actif_circulant_amortissements: [30 000 000 €]
+    -- capitaux_propres: [30 000 000 €]
+    -- ligne_154: 30 000 000 €
+    -- dettes: [30 000 000 €]
+  }
+  assertion d_2026.ligne_044 = m_2026.ligne_044
+  assertion d_2026.ligne_048 = m_2026.ligne_048
+  assertion d_2026.net_total_i = m_2026.net_total_i
+  assertion d_2026.ligne_096 = m_2026.ligne_096
+  assertion d_2026.ligne_098 = m_2026.ligne_098
+  assertion d_2026.net_total_ii = m_2026.net_total_ii
+  assertion d_2026.ligne_110 = m_2026.ligne_110
+  assertion d_2026.ligne_112 = m_2026.ligne_112
+  assertion d_2026.net_total_général = m_2026.net_total_général
+  assertion d_2026.ligne_142 = m_2026.ligne_142
+  assertion d_2026.ligne_176 = m_2026.ligne_176
+  assertion d_2026.ligne_180 = m_2026.ligne_180
+  assertion d_2026.équilibré = m_2026.équilibré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImmobilisationsAcquisesEtCédées:
+  résultat d_2025 contenu ImmobilisationsAcquisesEtCédées
+  résultat m_2025 contenu F2033_2025_2033_a.ImmobilisationsAcquisesEtCédées
+  résultat d_2026 contenu ImmobilisationsAcquisesEtCédées
+  résultat m_2026 contenu F2033_2026_2033_a.ImmobilisationsAcquisesEtCédées
+
+champ d'application TestImmobilisationsAcquisesEtCédées:
+  définition d_2025 égal à résultat de ImmobilisationsAcquisesEtCédées avec {
+    -- millésime: 2025
+    -- coût_de_revient_des_acquisitions: 30 000 000 €
+    -- ligne_584: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_a.ImmobilisationsAcquisesEtCédées avec {
+    -- coût_de_revient_des_acquisitions: 30 000 000 €
+    -- ligne_584: 30 000 000 €
+  }
+  assertion d_2025.ligne_182 = m_2025.ligne_182
+  assertion d_2025.ligne_184 = m_2025.ligne_184
+  définition d_2026 égal à résultat de ImmobilisationsAcquisesEtCédées avec {
+    -- millésime: 2026
+    -- coût_de_revient_des_acquisitions: 30 000 000 €
+    -- ligne_584: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_a.ImmobilisationsAcquisesEtCédées avec {
+    -- coût_de_revient_des_acquisitions: 30 000 000 €
+    -- ligne_584: 30 000 000 €
+  }
+  assertion d_2026.ligne_182 = m_2026.ligne_182
+  assertion d_2026.ligne_184 = m_2026.ligne_184
+```

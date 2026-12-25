@@ -1,0 +1,112 @@
+> Module F2050_2059_g
+
+> Usage de F2050_2025_2059_g
+
+> Usage de F2050_2026_2059_g
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-G-SD : Filiales et participations, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2059_g, F2050_2026_2059_g). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application FilialesEtParticipations:
+  entrée millésime contenu entier
+  entrée détentions contenu liste de décimal
+  interne champ_2025 contenu optionnel de F2050_2025_2059_g.FilialesEtParticipations
+  interne champ_2026 contenu optionnel de F2050_2026_2059_g.FilialesEtParticipations
+  résultat seuil_détention contenu décimal
+  résultat à_déclarer contenu liste de booléen
+  résultat ligne_p5 contenu entier
+```
+
+```catala
+champ d'application FilialesEtParticipations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_g.FilialesEtParticipations avec {
+      -- détentions: détentions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_g.FilialesEtParticipations avec {
+      -- détentions: détentions
+    }) sinon Absent
+  définition seuil_détention égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.seuil_détention
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.seuil_détention
+      -- Absent: impossible
+  définition à_déclarer égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.à_déclarer
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.à_déclarer
+      -- Absent: impossible
+  définition ligne_p5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_p5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_p5
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFilialesEtParticipations:
+  résultat d_2025 contenu FilialesEtParticipations
+  résultat m_2025 contenu F2050_2025_2059_g.FilialesEtParticipations
+  résultat d_2026 contenu FilialesEtParticipations
+  résultat m_2026 contenu F2050_2026_2059_g.FilialesEtParticipations
+
+champ d'application TestFilialesEtParticipations:
+  définition d_2025 égal à résultat de FilialesEtParticipations avec {
+    -- millésime: 2025
+    -- détentions: [0,5]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_g.FilialesEtParticipations avec {
+    -- détentions: [0,5]
+  }
+  assertion d_2025.seuil_détention = m_2025.seuil_détention
+  assertion d_2025.à_déclarer = m_2025.à_déclarer
+  assertion d_2025.ligne_p5 = m_2025.ligne_p5
+  définition d_2026 égal à résultat de FilialesEtParticipations avec {
+    -- millésime: 2026
+    -- détentions: [0,5]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_g.FilialesEtParticipations avec {
+    -- détentions: [0,5]
+  }
+  assertion d_2026.seuil_détention = m_2026.seuil_détention
+  assertion d_2026.à_déclarer = m_2026.à_déclarer
+  assertion d_2026.ligne_p5 = m_2026.ligne_p5
+```

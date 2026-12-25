@@ -12,3 +12,26 @@ export type {
   LigneDeLaPage3,
   LigneDeLaPage4,
 } from '../generated/Ras2494_2026_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2494-SD",
+  "millesime": 2026,
+  "part": "declaration",
+  "title": "Déclaration trimestrielle de la retenue à la source",
+  "formTitle": "Déclaration de la retenue à la source sur certaines sommes payées à des personnes domiciliées ou établies hors de France",
+  "cerfa": "10325*31",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2494-sd/2026/2494-sd_5450.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-19",
+  "files": [
+    {
+      "file": "2494-sd_5450.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2494-sd/2026/2494-sd_5450.pdf",
+      "pages": [
+        1,
+        4
+      ]
+    }
+  ]
+} as const

@@ -29,3 +29,36 @@ export type {
   Transferts,
   TransfertsIn,
 } from '../generated/Remb2573_2026_demande.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2573-SD",
+  "millesime": 2026,
+  "part": "demande",
+  "title": "Demande de remboursement, transfert et reversement de créances",
+  "formTitle": "Impôt sur les sociétés et contributions assimilées, demande de remboursement, transfert et reversement de crédits d'impôt, de créances et de réductions d'impôt",
+  "cerfa": "12486*18",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+  "notice": "2573-SD, page 3 du formulaire",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-14",
+  "files": [
+    {
+      "file": "2573-sd_5287.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "2573-sd_5287.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+      "pages": [
+        3,
+        3
+      ]
+    }
+  ]
+} as const

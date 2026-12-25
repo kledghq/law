@@ -1,0 +1,207 @@
+> Module F2050_2054
+
+> Usage de F2050_2025_2054
+
+> Usage de F2050_2026_2054
+
+## Formulaire n° 2050-LIASSE, tableau n° 2054-SD : Immobilisations, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2054, F2050_2026_2054). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application PostesDImmobilisations:
+  entrée millésime contenu entier
+  entrée début contenu liste de argent
+  entrée réévaluations contenu liste de argent
+  entrée acquisitions contenu liste de argent
+  entrée virements contenu liste de argent
+  entrée cessions contenu liste de argent
+  entrée origine contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2054.PostesDImmobilisations
+  interne champ_2026 contenu optionnel de F2050_2026_2054.PostesDImmobilisations
+  résultat fin contenu liste de argent
+  résultat valeur_négative contenu booléen
+  résultat total_début contenu argent
+  résultat total_réévaluations contenu argent
+  résultat total_acquisitions contenu argent
+  résultat total_virements contenu argent
+  résultat total_cessions contenu argent
+  résultat total_fin contenu argent
+  résultat total_origine contenu argent
+```
+
+```catala
+champ d'application PostesDImmobilisations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054.PostesDImmobilisations avec {
+      -- début: début
+      -- réévaluations: réévaluations
+      -- acquisitions: acquisitions
+      -- virements: virements
+      -- cessions: cessions
+      -- origine: origine
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054.PostesDImmobilisations avec {
+      -- début: début
+      -- réévaluations: réévaluations
+      -- acquisitions: acquisitions
+      -- virements: virements
+      -- cessions: cessions
+      -- origine: origine
+    }) sinon Absent
+  définition fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.fin
+      -- Absent: impossible
+  définition valeur_négative égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.valeur_négative
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.valeur_négative
+      -- Absent: impossible
+  définition total_début égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_début
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_début
+      -- Absent: impossible
+  définition total_réévaluations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_réévaluations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_réévaluations
+      -- Absent: impossible
+  définition total_acquisitions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_acquisitions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_acquisitions
+      -- Absent: impossible
+  définition total_virements égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_virements
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_virements
+      -- Absent: impossible
+  définition total_cessions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_cessions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_cessions
+      -- Absent: impossible
+  définition total_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+  définition total_origine égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_origine
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_origine
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPostesDImmobilisations:
+  résultat d_2025 contenu PostesDImmobilisations
+  résultat m_2025 contenu F2050_2025_2054.PostesDImmobilisations
+  résultat d_2026 contenu PostesDImmobilisations
+  résultat m_2026 contenu F2050_2026_2054.PostesDImmobilisations
+
+champ d'application TestPostesDImmobilisations:
+  définition d_2025 égal à résultat de PostesDImmobilisations avec {
+    -- millésime: 2025
+    -- début: [30 000 000 €]
+    -- réévaluations: [30 000 000 €]
+    -- acquisitions: [30 000 000 €]
+    -- virements: [30 000 000 €]
+    -- cessions: [30 000 000 €]
+    -- origine: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054.PostesDImmobilisations avec {
+    -- début: [30 000 000 €]
+    -- réévaluations: [30 000 000 €]
+    -- acquisitions: [30 000 000 €]
+    -- virements: [30 000 000 €]
+    -- cessions: [30 000 000 €]
+    -- origine: [30 000 000 €]
+  }
+  assertion d_2025.fin = m_2025.fin
+  assertion d_2025.valeur_négative = m_2025.valeur_négative
+  assertion d_2025.total_début = m_2025.total_début
+  assertion d_2025.total_réévaluations = m_2025.total_réévaluations
+  assertion d_2025.total_acquisitions = m_2025.total_acquisitions
+  assertion d_2025.total_virements = m_2025.total_virements
+  assertion d_2025.total_cessions = m_2025.total_cessions
+  assertion d_2025.total_fin = m_2025.total_fin
+  assertion d_2025.total_origine = m_2025.total_origine
+  définition d_2026 égal à résultat de PostesDImmobilisations avec {
+    -- millésime: 2026
+    -- début: [30 000 000 €]
+    -- réévaluations: [30 000 000 €]
+    -- acquisitions: [30 000 000 €]
+    -- virements: [30 000 000 €]
+    -- cessions: [30 000 000 €]
+    -- origine: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054.PostesDImmobilisations avec {
+    -- début: [30 000 000 €]
+    -- réévaluations: [30 000 000 €]
+    -- acquisitions: [30 000 000 €]
+    -- virements: [30 000 000 €]
+    -- cessions: [30 000 000 €]
+    -- origine: [30 000 000 €]
+  }
+  assertion d_2026.fin = m_2026.fin
+  assertion d_2026.valeur_négative = m_2026.valeur_négative
+  assertion d_2026.total_début = m_2026.total_début
+  assertion d_2026.total_réévaluations = m_2026.total_réévaluations
+  assertion d_2026.total_acquisitions = m_2026.total_acquisitions
+  assertion d_2026.total_virements = m_2026.total_virements
+  assertion d_2026.total_cessions = m_2026.total_cessions
+  assertion d_2026.total_fin = m_2026.total_fin
+  assertion d_2026.total_origine = m_2026.total_origine
+```

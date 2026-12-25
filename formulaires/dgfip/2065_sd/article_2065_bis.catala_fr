@@ -1,0 +1,172 @@
+> Module F2065_2065_bis
+
+> Usage de F2065_2025_2065_bis
+
+> Usage de F2065_2026_2065_bis
+
+## Formulaire n° 2065-SD, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2065_2025_2065_bis, F2065_2026_2065_bis). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application RépartitionDesDistributions:
+  entrée millésime contenu entier
+  entrée distributions contenu liste de argent
+  interne champ_2025 contenu optionnel de F2065_2025_2065_bis.RépartitionDesDistributions
+  interne champ_2026 contenu optionnel de F2065_2026_2065_bis.RépartitionDesDistributions
+  résultat total_a_à_h contenu argent
+```
+
+```catala
+champ d'application RépartitionDesDistributions:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2065_2025_2065_bis.RépartitionDesDistributions avec {
+      -- distributions: distributions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2065_2026_2065_bis.RépartitionDesDistributions avec {
+      -- distributions: distributions
+    }) sinon Absent
+  définition total_a_à_h égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_a_à_h
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_a_à_h
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MoinsValuesÀLongTerme:
+  entrée millésime contenu entier
+  entrée à_l_ouverture contenu argent
+  entrée imputée contenu argent
+  entrée réalisée contenu argent
+  interne champ_2025 contenu optionnel de F2065_2025_2065_bis.MoinsValuesÀLongTerme
+  interne champ_2026 contenu optionnel de F2065_2026_2065_bis.MoinsValuesÀLongTerme
+  résultat imputation_excessive contenu booléen
+  résultat restant_à_reporter contenu argent
+```
+
+```catala
+champ d'application MoinsValuesÀLongTerme:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2065_2025_2065_bis.MoinsValuesÀLongTerme avec {
+      -- à_l_ouverture: à_l_ouverture
+      -- imputée: imputée
+      -- réalisée: réalisée
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2065_2026_2065_bis.MoinsValuesÀLongTerme avec {
+      -- à_l_ouverture: à_l_ouverture
+      -- imputée: imputée
+      -- réalisée: réalisée
+    }) sinon Absent
+  définition imputation_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputation_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputation_excessive
+      -- Absent: impossible
+  définition restant_à_reporter égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.restant_à_reporter
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.restant_à_reporter
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRépartitionDesDistributions:
+  résultat d_2025 contenu RépartitionDesDistributions
+  résultat m_2025 contenu F2065_2025_2065_bis.RépartitionDesDistributions
+  résultat d_2026 contenu RépartitionDesDistributions
+  résultat m_2026 contenu F2065_2026_2065_bis.RépartitionDesDistributions
+
+champ d'application TestRépartitionDesDistributions:
+  définition d_2025 égal à résultat de RépartitionDesDistributions avec {
+    -- millésime: 2025
+    -- distributions: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2065_2025_2065_bis.RépartitionDesDistributions avec {
+    -- distributions: [30 000 000 €]
+  }
+  assertion d_2025.total_a_à_h = m_2025.total_a_à_h
+  définition d_2026 égal à résultat de RépartitionDesDistributions avec {
+    -- millésime: 2026
+    -- distributions: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2065_2026_2065_bis.RépartitionDesDistributions avec {
+    -- distributions: [30 000 000 €]
+  }
+  assertion d_2026.total_a_à_h = m_2026.total_a_à_h
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoinsValuesÀLongTerme:
+  résultat d_2025 contenu MoinsValuesÀLongTerme
+  résultat m_2025 contenu F2065_2025_2065_bis.MoinsValuesÀLongTerme
+  résultat d_2026 contenu MoinsValuesÀLongTerme
+  résultat m_2026 contenu F2065_2026_2065_bis.MoinsValuesÀLongTerme
+
+champ d'application TestMoinsValuesÀLongTerme:
+  définition d_2025 égal à résultat de MoinsValuesÀLongTerme avec {
+    -- millésime: 2025
+    -- à_l_ouverture: 30 000 000 €
+    -- imputée: 30 000 000 €
+    -- réalisée: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2065_2025_2065_bis.MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: 30 000 000 €
+    -- imputée: 30 000 000 €
+    -- réalisée: 30 000 000 €
+  }
+  assertion d_2025.imputation_excessive = m_2025.imputation_excessive
+  assertion d_2025.restant_à_reporter = m_2025.restant_à_reporter
+  définition d_2026 égal à résultat de MoinsValuesÀLongTerme avec {
+    -- millésime: 2026
+    -- à_l_ouverture: 30 000 000 €
+    -- imputée: 30 000 000 €
+    -- réalisée: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2065_2026_2065_bis.MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: 30 000 000 €
+    -- imputée: 30 000 000 €
+    -- réalisée: 30 000 000 €
+  }
+  assertion d_2026.imputation_excessive = m_2026.imputation_excessive
+  assertion d_2026.restant_à_reporter = m_2026.restant_à_reporter
+```

@@ -1,0 +1,311 @@
+> Module Ca3_cadre_b
+
+> Usage de Ca3_2025_cadre_b
+
+> Usage de Ca3_2026_cadre_b
+
+## Formulaire n° 3310-CA3-SD, cadre B : Décompte de la TVA à payer, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca3_2025_cadre_b, Ca3_2026_cadre_b). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application DécompteTva:
+  entrée millésime contenu entier
+  entrée tva_brute contenu liste de argent
+  entrée tva_déductible contenu liste de argent
+  entrée remboursement_demandé contenu argent
+  entrée fin_d_année contenu booléen
+  entrée membre_d_un_groupe contenu booléen
+  entrée crédit_accise_constaté contenu argent
+  entrée accise_due contenu argent
+  entrée taxes_assimilées contenu argent
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.DécompteTva
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.DécompteTva
+  résultat montant_négatif contenu booléen
+  résultat ligne_16 contenu argent
+  résultat ligne_23 contenu argent
+  résultat ligne_25 contenu argent
+  résultat ligne_td contenu argent
+  résultat ligne_26 contenu argent
+  résultat seuil_remboursement_atteint contenu booléen
+  résultat ligne_aa contenu argent
+  résultat ligne_27 contenu argent
+  résultat ligne_x5 contenu argent
+  résultat ligne_y4 contenu argent
+  résultat ligne_28 contenu argent
+  résultat ligne_29 contenu argent
+  résultat ligne_z5 contenu argent
+  résultat ligne_x4 contenu argent
+  résultat ligne_z4 contenu argent
+  résultat ligne_ab contenu argent
+  résultat ligne_32 contenu argent
+```
+
+```catala
+champ d'application DécompteTva:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.DécompteTva avec {
+      -- tva_brute: tva_brute
+      -- tva_déductible: tva_déductible
+      -- remboursement_demandé: remboursement_demandé
+      -- fin_d_année: fin_d_année
+      -- membre_d_un_groupe: membre_d_un_groupe
+      -- crédit_accise_constaté: crédit_accise_constaté
+      -- accise_due: accise_due
+      -- taxes_assimilées: taxes_assimilées
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.DécompteTva avec {
+      -- tva_brute: tva_brute
+      -- tva_déductible: tva_déductible
+      -- remboursement_demandé: remboursement_demandé
+      -- fin_d_année: fin_d_année
+      -- membre_d_un_groupe: membre_d_un_groupe
+      -- crédit_accise_constaté: crédit_accise_constaté
+      -- accise_due: accise_due
+      -- taxes_assimilées: taxes_assimilées
+    }) sinon Absent
+  définition montant_négatif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_négatif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_négatif
+      -- Absent: impossible
+  définition ligne_16 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_16
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_16
+      -- Absent: impossible
+  définition ligne_23 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_23
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_23
+      -- Absent: impossible
+  définition ligne_25 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_25
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_25
+      -- Absent: impossible
+  définition ligne_td égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_td
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_td
+      -- Absent: impossible
+  définition ligne_26 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_26
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_26
+      -- Absent: impossible
+  définition seuil_remboursement_atteint égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.seuil_remboursement_atteint
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.seuil_remboursement_atteint
+      -- Absent: impossible
+  définition ligne_aa égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_aa
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_aa
+      -- Absent: impossible
+  définition ligne_27 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_27
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_27
+      -- Absent: impossible
+  définition ligne_x5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x5
+      -- Absent: impossible
+  définition ligne_y4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_y4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_y4
+      -- Absent: impossible
+  définition ligne_28 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_28
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_28
+      -- Absent: impossible
+  définition ligne_29 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_29
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_29
+      -- Absent: impossible
+  définition ligne_z5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z5
+      -- Absent: impossible
+  définition ligne_x4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x4
+      -- Absent: impossible
+  définition ligne_z4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z4
+      -- Absent: impossible
+  définition ligne_ab égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ab
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ab
+      -- Absent: impossible
+  définition ligne_32 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_32
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_32
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDécompteTva:
+  résultat d_2025 contenu DécompteTva
+  résultat m_2025 contenu Ca3_2025_cadre_b.DécompteTva
+  résultat d_2026 contenu DécompteTva
+  résultat m_2026 contenu Ca3_2026_cadre_b.DécompteTva
+
+champ d'application TestDécompteTva:
+  définition d_2025 égal à résultat de DécompteTva avec {
+    -- millésime: 2025
+    -- tva_brute: [30 000 000 €]
+    -- tva_déductible: [30 000 000 €]
+    -- remboursement_demandé: 30 000 000 €
+    -- fin_d_année: vrai
+    -- membre_d_un_groupe: vrai
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.DécompteTva avec {
+    -- tva_brute: [30 000 000 €]
+    -- tva_déductible: [30 000 000 €]
+    -- remboursement_demandé: 30 000 000 €
+    -- fin_d_année: vrai
+    -- membre_d_un_groupe: vrai
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  assertion d_2025.montant_négatif = m_2025.montant_négatif
+  assertion d_2025.ligne_16 = m_2025.ligne_16
+  assertion d_2025.ligne_23 = m_2025.ligne_23
+  assertion d_2025.ligne_25 = m_2025.ligne_25
+  assertion d_2025.ligne_td = m_2025.ligne_td
+  assertion d_2025.ligne_26 = m_2025.ligne_26
+  assertion d_2025.seuil_remboursement_atteint = m_2025.seuil_remboursement_atteint
+  assertion d_2025.ligne_aa = m_2025.ligne_aa
+  assertion d_2025.ligne_27 = m_2025.ligne_27
+  assertion d_2025.ligne_x5 = m_2025.ligne_x5
+  assertion d_2025.ligne_y4 = m_2025.ligne_y4
+  assertion d_2025.ligne_28 = m_2025.ligne_28
+  assertion d_2025.ligne_29 = m_2025.ligne_29
+  assertion d_2025.ligne_z5 = m_2025.ligne_z5
+  assertion d_2025.ligne_x4 = m_2025.ligne_x4
+  assertion d_2025.ligne_z4 = m_2025.ligne_z4
+  assertion d_2025.ligne_ab = m_2025.ligne_ab
+  assertion d_2025.ligne_32 = m_2025.ligne_32
+  définition d_2026 égal à résultat de DécompteTva avec {
+    -- millésime: 2026
+    -- tva_brute: [30 000 000 €]
+    -- tva_déductible: [30 000 000 €]
+    -- remboursement_demandé: 30 000 000 €
+    -- fin_d_année: vrai
+    -- membre_d_un_groupe: vrai
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.DécompteTva avec {
+    -- tva_brute: [30 000 000 €]
+    -- tva_déductible: [30 000 000 €]
+    -- remboursement_demandé: 30 000 000 €
+    -- fin_d_année: vrai
+    -- membre_d_un_groupe: vrai
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  assertion d_2026.montant_négatif = m_2026.montant_négatif
+  assertion d_2026.ligne_16 = m_2026.ligne_16
+  assertion d_2026.ligne_23 = m_2026.ligne_23
+  assertion d_2026.ligne_25 = m_2026.ligne_25
+  assertion d_2026.ligne_td = m_2026.ligne_td
+  assertion d_2026.ligne_26 = m_2026.ligne_26
+  assertion d_2026.seuil_remboursement_atteint = m_2026.seuil_remboursement_atteint
+  assertion d_2026.ligne_aa = m_2026.ligne_aa
+  assertion d_2026.ligne_27 = m_2026.ligne_27
+  assertion d_2026.ligne_x5 = m_2026.ligne_x5
+  assertion d_2026.ligne_y4 = m_2026.ligne_y4
+  assertion d_2026.ligne_28 = m_2026.ligne_28
+  assertion d_2026.ligne_29 = m_2026.ligne_29
+  assertion d_2026.ligne_z5 = m_2026.ligne_z5
+  assertion d_2026.ligne_x4 = m_2026.ligne_x4
+  assertion d_2026.ligne_z4 = m_2026.ligne_z4
+  assertion d_2026.ligne_ab = m_2026.ligne_ab
+  assertion d_2026.ligne_32 = m_2026.ligne_32
+```

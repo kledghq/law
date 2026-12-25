@@ -1,0 +1,212 @@
+> Module F2050_2056
+
+> Usage de F2050_2025_2056
+
+> Usage de F2050_2026_2056
+
+## Formulaire n° 2050-LIASSE, tableau n° 2056-SD : Provisions inscrites au bilan, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2056, F2050_2026_2056). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application PostesDeProvisions:
+  entrée millésime contenu entier
+  entrée début contenu liste de argent
+  entrée dotations contenu liste de argent
+  entrée reprises contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2056.PostesDeProvisions
+  interne champ_2026 contenu optionnel de F2050_2026_2056.PostesDeProvisions
+  résultat fin contenu liste de argent
+  résultat montant_négatif contenu booléen
+  résultat total_début contenu argent
+  résultat total_dotations contenu argent
+  résultat total_reprises contenu argent
+  résultat total_fin contenu argent
+```
+
+```catala
+champ d'application PostesDeProvisions:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2056.PostesDeProvisions avec {
+      -- début: début
+      -- dotations: dotations
+      -- reprises: reprises
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2056.PostesDeProvisions avec {
+      -- début: début
+      -- dotations: dotations
+      -- reprises: reprises
+    }) sinon Absent
+  définition fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.fin
+      -- Absent: impossible
+  définition montant_négatif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_négatif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_négatif
+      -- Absent: impossible
+  définition total_début égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_début
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_début
+      -- Absent: impossible
+  définition total_dotations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_dotations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_dotations
+      -- Absent: impossible
+  définition total_reprises égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_reprises
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_reprises
+      -- Absent: impossible
+  définition total_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TitresMisEnÉquivalence:
+  entrée millésime contenu entier
+  entrée montant_de_la_dépréciation contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2056.TitresMisEnÉquivalence
+  interne champ_2026 contenu optionnel de F2050_2026_2056.TitresMisEnÉquivalence
+  résultat ligne_10 contenu argent
+```
+
+```catala
+champ d'application TitresMisEnÉquivalence:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2056.TitresMisEnÉquivalence avec {
+      -- montant_de_la_dépréciation: montant_de_la_dépréciation
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2056.TitresMisEnÉquivalence avec {
+      -- montant_de_la_dépréciation: montant_de_la_dépréciation
+    }) sinon Absent
+  définition ligne_10 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_10
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_10
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPostesDeProvisions:
+  résultat d_2025 contenu PostesDeProvisions
+  résultat m_2025 contenu F2050_2025_2056.PostesDeProvisions
+  résultat d_2026 contenu PostesDeProvisions
+  résultat m_2026 contenu F2050_2026_2056.PostesDeProvisions
+
+champ d'application TestPostesDeProvisions:
+  définition d_2025 égal à résultat de PostesDeProvisions avec {
+    -- millésime: 2025
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2056.PostesDeProvisions avec {
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  assertion d_2025.fin = m_2025.fin
+  assertion d_2025.montant_négatif = m_2025.montant_négatif
+  assertion d_2025.total_début = m_2025.total_début
+  assertion d_2025.total_dotations = m_2025.total_dotations
+  assertion d_2025.total_reprises = m_2025.total_reprises
+  assertion d_2025.total_fin = m_2025.total_fin
+  définition d_2026 égal à résultat de PostesDeProvisions avec {
+    -- millésime: 2026
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2056.PostesDeProvisions avec {
+    -- début: [30 000 000 €]
+    -- dotations: [30 000 000 €]
+    -- reprises: [30 000 000 €]
+  }
+  assertion d_2026.fin = m_2026.fin
+  assertion d_2026.montant_négatif = m_2026.montant_négatif
+  assertion d_2026.total_début = m_2026.total_début
+  assertion d_2026.total_dotations = m_2026.total_dotations
+  assertion d_2026.total_reprises = m_2026.total_reprises
+  assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTitresMisEnÉquivalence:
+  résultat d_2025 contenu TitresMisEnÉquivalence
+  résultat m_2025 contenu F2050_2025_2056.TitresMisEnÉquivalence
+  résultat d_2026 contenu TitresMisEnÉquivalence
+  résultat m_2026 contenu F2050_2026_2056.TitresMisEnÉquivalence
+
+champ d'application TestTitresMisEnÉquivalence:
+  définition d_2025 égal à résultat de TitresMisEnÉquivalence avec {
+    -- millésime: 2025
+    -- montant_de_la_dépréciation: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2056.TitresMisEnÉquivalence avec {
+    -- montant_de_la_dépréciation: 30 000 000 €
+  }
+  assertion d_2025.ligne_10 = m_2025.ligne_10
+  définition d_2026 égal à résultat de TitresMisEnÉquivalence avec {
+    -- millésime: 2026
+    -- montant_de_la_dépréciation: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2056.TitresMisEnÉquivalence avec {
+    -- montant_de_la_dépréciation: 30 000 000 €
+  }
+  assertion d_2026.ligne_10 = m_2026.ligne_10
+```

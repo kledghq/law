@@ -65,6 +65,9 @@ déclaration énumération RubriqueDesTravaux:
 déclaration champ d'application ClassementDesTravaux:
   entrée fournit_main_d_œuvre_et_matériaux contenu booléen
   résultat rubrique contenu RubriqueDesTravaux
+  # Les cases de la rubrique : FD et FE (colonnes « France » et «
+  # Exportations ») pour les biens, FG et FH pour les services.
+  résultat cases contenu liste de CaseDuFormulaire
 ```
 
 ```catala
@@ -274,6 +277,11 @@ champ d'application ClassementDesTravaux:
   définition rubrique égal à
     si fournit_main_d_œuvre_et_matériaux alors ProductionVendueDeBiens
     sinon ProductionVendueDeServices
+
+  définition cases égal à
+    selon rubrique sous forme
+    -- ProductionVendueDeBiens: [FD; FE]
+    -- ProductionVendueDeServices: [FG; FH]
 ```
 
 **FF**
@@ -716,6 +724,37 @@ champ d'application RubriquesDesVentes:
     }
 ```
 
+### Cases des listes
+
+Le champ d'application CasesDesListes donne les cases que le champ
+CompteDeRésultat prend dans chacune de ses listes, dans leur ordre.
+
+```catala-metadata
+déclaration champ d'application CasesDesListes:
+  # La liste ventes_france : colonne « France ».
+  résultat ventes_france contenu liste de CaseDuFormulaire
+  # La liste ventes_export : colonne « Exportations et livraisons intracommunautaires ».
+  résultat ventes_export contenu liste de CaseDuFormulaire
+  # La liste autres_produits_d_exploitation.
+  résultat autres_produits_d_exploitation contenu liste de CaseDuFormulaire
+  # La liste charges_d_exploitation.
+  résultat charges_d_exploitation contenu liste de CaseDuFormulaire
+  # La liste produits_financiers.
+  résultat produits_financiers contenu liste de CaseDuFormulaire
+  # La liste charges_financières.
+  résultat charges_financières contenu liste de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDesListes:
+  définition ventes_france égal à [FA; FD; FG]
+  définition ventes_export égal à [FB; FE; FH]
+  définition autres_produits_d_exploitation égal à [FM; FN; FO; FP; F1; FQ]
+  définition charges_d_exploitation égal à [FS; FT; FU; FV; FW; FX; FY; FZ; GA; GB; GC; GD; G1; GE]
+  définition produits_financiers égal à [GJ; GK; GL; GM; GN; GO; G2]
+  définition charges_financières égal à [GQ; GR; GS; G3; GT]
+```
+
 ### Tests
 
 ```catala
@@ -762,6 +801,8 @@ champ d'application TestClassementDesTravaux:
     -- fournit_main_d_œuvre_et_matériaux: faux }
   assertion bâtiment.rubrique = ProductionVendueDeBiens
   assertion main_d_œuvre_seule.rubrique = ProductionVendueDeServices
+  assertion bâtiment.cases = [FD; FE]
+  assertion main_d_œuvre_seule.cases = [FG; FH]
 ```
 
 ```catala
@@ -816,4 +857,21 @@ déclaration champ d'application TestRubriquesDesVentesHorsVentes:
 champ d'application TestRubriquesDesVentesHorsVentes:
   définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 75; 758] }
   assertion r.rubriques = []
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesListes:
+  résultat r contenu CasesDesListes
+
+champ d'application TestCasesDesListes:
+  définition r égal à résultat de CasesDesListes
+  assertion r.ventes_france = [FA; FD; FG]
+  assertion nombre de r.ventes_export = 3
+  assertion nombre de r.autres_produits_d_exploitation = 6
+  assertion nombre de r.charges_d_exploitation = 14
+  assertion nombre de r.produits_financiers = 7
+  assertion nombre de r.charges_financières = 5
+  assertion r.charges_d_exploitation contient GE
+  assertion r.produits_financiers contient G2
 ```

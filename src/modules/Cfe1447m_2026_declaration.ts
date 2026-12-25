@@ -24,3 +24,36 @@ export type {
   RecettesDeReference,
   RecettesDeReferenceIn,
 } from '../generated/Cfe1447m_2026_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "1447-M-SD",
+  "millesime": 2026,
+  "part": "declaration",
+  "title": "Déclaration modificative",
+  "formTitle": "Cotisation foncière des entreprises 2027, déclaration modificative",
+  "cerfa": "14031*16",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5427.pdf",
+  "notice": "51410#16",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5439.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "1447-m-sd_5427.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5427.pdf",
+      "pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "1447-m-sd_5439.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5439.pdf",
+      "pages": [
+        1,
+        12
+      ]
+    }
+  ]
+} as const

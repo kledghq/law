@@ -7,3 +7,28 @@ export type {
   ArrondiFiscal,
   ArrondiFiscalIn,
 } from '../generated/Ca3_2026_arrondis.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "3310-CA3-SD",
+  "millesime": 2026,
+  "part": "arrondis",
+  "title": "Les arrondis fiscaux",
+  "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime du réel normal et mini réel",
+  "cerfa": "10963*31",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5377.pdf",
+  "notice": "50449#29",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "3310-ca3-sd_5426.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+      "pages": [
+        2,
+        2
+      ]
+    }
+  ]
+} as const
