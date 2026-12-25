@@ -1,5 +1,7 @@
 > Module F2065_2025_2065
 
+> Usage de F2065_2065_types
+
 > Usage de Cgi_219
 
 > Usage de Cgi_234_quindecies
@@ -109,96 +111,11 @@ des abattements et exonérations du cadre C, 3 est celui que la notice
 rapproche du tableau n° 2058-A-SD, ligne XF (ou n° 2033-B-SD, ligne 342).
 
 ```catala-metadata
-déclaration énumération RégimeDImposition:
-  -- RégimeSimplifiéDImposition
-  -- RégimeRéelNormal
-
-# Cadre C, 3 : « Abattements sur le bénéfice et exonérations ».
-déclaration énumération Dispositif:
-  # « Entreprise nouvelle, art. 44 sexies »
-  -- EntrepriseNouvelle
-  # « Jeunes entreprises innovantes, art. 44 sexies-0 A »
-  -- JeuneEntrepriseInnovante
-  # « France ruralités revitalisation FRR, 44 quindecies A »
-  -- FranceRuralitésRevitalisation
-  # « Zone franche d'activité nouvelle génération, art. 44 quaterdecies »
-  -- ZoneFrancheNouvelleGénération
-  # « Zone de restructuration de la défense, art. 44 terdecies »
-  -- ZoneDeRestructurationDeLaDéfense
-  # « Bassins urbains à dynamiser (BUD), art. 44 sexdecies »
-  -- BassinsUrbainsÀDynamiser
-  # « Zone de revitalisation rurale art. 44 quindecies »
-  -- ZoneDeRevitalisationRurale
-  # « Zone franche urbaine – Territoire entrepreneur, art. 44 octies A »
-  -- ZoneFrancheUrbaine
-  # « Bassins d'emploi à redynamiser (art.44 duodecies) »
-  -- BassinsDEmploiÀRedynamiser
-  # « Zone de développement prioritaire, Art. 44 septdecies »
-  -- ZoneDeDéveloppementPrioritaire
-  # « Société d'investissement immobilier cotée »
-  -- SociétéDInvestissementImmobilierCotée
-  # « Bénéfice ou déficit exonéré (indiquer + ou - selon le cas) »
-  -- BénéficeOuDéficitExonéré
-  # « Plus-values exonérées relevant du taux de 15 % »
-  -- PlusValuesExonéréesÀ15
-
-déclaration structure AbattementOuExonération:
-  donnée dispositif contenu Dispositif
-  donnée montant contenu argent
-
-# « OGA/OMGA | Viseur conventionné | (Cocher la case correspondante) ».
-déclaration énumération Visa:
-  -- AucunVisa
-  -- OgaOmga
-  -- ViseurConventionné
-
-# Les zones de texte du formulaire, que le déclarant recopie : Catala n'a
-# pas de type texte, elles ne sont que nommées ici.
-déclaration énumération MentionÀRecopier:
-  # A : « Désignation de la société », « Adresse du siège social », « SIRET »,
-  # « Mél », « Adresse du principal établissement », « Ancienne adresse en
-  # cas de changement ».
-  -- DésignationDeLaSociété
-  -- AdresseDuSiègeSocial
-  -- Siret
-  -- Mél
-  -- AdresseDuPrincipalÉtablissement
-  -- AncienneAdresse
-  # Régime fiscal des groupes : « désignation, adresse du lieu d'imposition et
-  # n° d'identification de la société mère », « SIRET ».
-  -- SociétéMère
-  -- SiretDeLaSociétéMère
-  # B : « Activités exercées ».
-  -- ActivitésExercées
-  # F : « Si oui, indication du logiciel utilisé ».
-  -- LogicielUtilisé
-  # « Nom et adresse du professionnel de l'expertise comptable », « Nom et
-  # adresse du conseil » et leurs « Tél ».
-  -- ProfessionnelDeLExpertiseComptable
-  -- TéléphoneDuProfessionnel
-  -- Conseil
-  -- TéléphoneDuConseil
-  # « Identité du déclarant », « Qualité et nom du signataire », « Signature ».
-  -- IdentitéDuDéclarant
-  -- QualitéEtNomDuSignataire
-  -- Signature
-  # « Nom et adresse du CGA/OMGA ou du viseur ou certificateur conventionné »,
-  # « N° d'agrément du CGA/OMGA ou viseur ou certificateur conventionné »,
-  # « Lieu », « Date » ; « Examen de conformité fiscale (ECF) » :
-  # « Prestataire ».
-  -- NomEtAdresseDuCgaOuDuViseur
-  -- NuméroDAgrément
-  -- Lieu
-  -- Date
-  -- Prestataire
-  # « Timbre à date du service » : réservé à l'administration.
-  -- TimbreÀDateDuService
-
 déclaration champ d'application Déclaration:
   entrée exercice_ouvert_le contenu date
   entrée exercice_clos_le contenu date
   entrée durée_exercice contenu Cgi_219.DuréeExercice
-  entrée régime contenu RégimeDImposition
+  entrée régime contenu F2065_2065_types.RégimeDImposition
   entrée résultat_d_ensemble_du_groupe contenu booléen
   entrée pme_innovante contenu booléen
   entrée taxation_au_tonnage contenu booléen
@@ -219,16 +136,16 @@ déclaration champ d'application Déclaration:
   entrée pv_exonérées_238_quindecies contenu argent
   entrée autres_pv_19 contenu argent
   entrée pv_long_terme_0 contenu argent
-  entrée abattements contenu liste de AbattementOuExonération
+  entrée abattements contenu liste de F2065_2065_types.AbattementOuExonération
   entrée option_244_quater_w contenu booléen
   entrée imputation_revenus_mobiliers contenu argent
   entrée imputation_crédit_d_impôt_conventionnel contenu argent
   entrée recettes_nettes_locatives contenu argent
   entrée comptabilité_informatisée contenu booléen
-  entrée visa contenu Visa
+  entrée visa contenu F2065_2065_types.Visa
   interne texte_219 contenu Cgi_219.Texte
   interne bénéfice contenu argent
-  interne abattement contenu argent dépend de dispositif contenu Dispositif
+  interne abattement contenu argent dépend de dispositif contenu F2065_2065_types.Dispositif
   résultat case_exercice_ouvert_le contenu date
   résultat case_exercice_clos_le contenu date
   résultat case_régime_simplifié contenu booléen
@@ -414,7 +331,7 @@ champ d'application TestDéclaration:
     -- pv_exonérées_238_quindecies: 0 €
     -- autres_pv_19: 0 €
     -- pv_long_terme_0: 0 €
-    -- abattements: [ AbattementOuExonération { -- dispositif: EntrepriseNouvelle -- montant: 1 000 € }; AbattementOuExonération { -- dispositif: BénéficeOuDéficitExonéré -- montant: -300 € } ]
+    -- abattements: [ F2065_2065_types.AbattementOuExonération { -- dispositif: EntrepriseNouvelle -- montant: 1 000 € }; F2065_2065_types.AbattementOuExonération { -- dispositif: BénéficeOuDéficitExonéré -- montant: -300 € } ]
     -- option_244_quater_w: faux
     -- imputation_revenus_mobiliers: 0 €
     -- imputation_crédit_d_impôt_conventionnel: 0 €
