@@ -1,5 +1,7 @@
 > Module Ca12_cadre_iv
 
+> Usage de Ca12_cadre_iv_types
+
 > Usage de Ca12_2025_cadre_iv
 
 > Usage de Ca12_2026_cadre_iv
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca12_cadre_iv_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -49,6 +53,129 @@ champ d'application TaxesAssimilées:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.total_lignes_36_à_94
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeÀTaux:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca12_cadre_iv_types.LigneÀTaux
+  entrée base_imposable contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxeÀTaux
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxeÀTaux
+  résultat taux contenu décimal
+  résultat taxe_brute contenu argent
+```
+
+```catala
+champ d'application TaxeÀTaux:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxeÀTaux avec {
+      -- ligne: ligne
+      -- base_imposable: base_imposable
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxeÀTaux avec {
+      -- ligne: ligne
+      -- base_imposable: base_imposable
+    }) sinon Absent
+  définition taux égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux
+      -- Absent: impossible
+  définition taxe_brute égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taxe_brute
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taxe_brute
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application PrélèvementJeux:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca12_cadre_iv_types.LigneJeux
+  entrée date_des_opérations contenu date
+  entrée base_imposable contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.PrélèvementJeux
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.PrélèvementJeux
+  résultat taux contenu décimal
+  résultat taxe_brute contenu argent
+```
+
+```catala
+champ d'application PrélèvementJeux:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.PrélèvementJeux avec {
+      -- ligne: ligne
+      -- date_des_opérations: date_des_opérations
+      -- base_imposable: base_imposable
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.PrélèvementJeux avec {
+      -- ligne: ligne
+      -- date_des_opérations: date_des_opérations
+      -- base_imposable: base_imposable
+    }) sinon Absent
+  définition taux égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux
+      -- Absent: impossible
+  définition taxe_brute égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taxe_brute
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taxe_brute
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeParUnité:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca12_cadre_iv_types.LigneParUnité
+  entrée quantité contenu entier
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.TaxeParUnité
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.TaxeParUnité
+  résultat tarif contenu argent
+  résultat taxe_brute contenu argent
+```
+
+```catala
+champ d'application TaxeParUnité:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.TaxeParUnité avec {
+      -- ligne: ligne
+      -- quantité: quantité
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.TaxeParUnité avec {
+      -- ligne: ligne
+      -- quantité: quantité
+    }) sinon Absent
+  définition tarif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.tarif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.tarif
+      -- Absent: impossible
+  définition taxe_brute égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taxe_brute
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taxe_brute
       -- Absent: impossible
 ```
 
@@ -215,6 +342,77 @@ champ d'application TaxeServicesNumériques:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application LigneDeTaxeSurLesVéhicules:
+  entrée millésime contenu entier
+  entrée taxe contenu Ca12_cadre_iv_types.TaxeSurLesVéhiculesDeTourisme
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.LigneDeTaxeSurLesVéhicules
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.LigneDeTaxeSurLesVéhicules
+  résultat ligne contenu Ca12_cadre_iv_types.LigneDuVéhicule
+  résultat code contenu entier
+```
+
+```catala
+champ d'application LigneDeTaxeSurLesVéhicules:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.LigneDeTaxeSurLesVéhicules avec {
+      -- taxe: taxe
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.LigneDeTaxeSurLesVéhicules avec {
+      -- taxe: taxe
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée
+  résultat ligne contenu Ca12_cadre_iv_types.LigneÀTaux
+  résultat code contenu entier
+```
+
+```catala
+champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée avec {
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -252,6 +450,109 @@ champ d'application TestTaxesAssimilées:
     -- taxes: [30 000 000 €]
   }
   assertion d_2026.total_lignes_36_à_94 = m_2026.total_lignes_36_à_94
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeÀTaux:
+  résultat d_2025 contenu TaxeÀTaux
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxeÀTaux
+  résultat d_2026 contenu TaxeÀTaux
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxeÀTaux
+
+champ d'application TestTaxeÀTaux:
+  définition d_2025 égal à résultat de TaxeÀTaux avec {
+    -- millésime: 2025
+    -- ligne: Ca12_cadre_iv_types.LigneÀTaux.Ligne36
+    -- base_imposable: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxeÀTaux avec {
+    -- ligne: Ca12_cadre_iv_types.LigneÀTaux.Ligne36
+    -- base_imposable: 30 000 000 €
+  }
+  assertion d_2025.taux = m_2025.taux
+  assertion d_2025.taxe_brute = m_2025.taxe_brute
+  définition d_2026 égal à résultat de TaxeÀTaux avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_iv_types.LigneÀTaux.Ligne36
+    -- base_imposable: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxeÀTaux avec {
+    -- ligne: Ca12_cadre_iv_types.LigneÀTaux.Ligne36
+    -- base_imposable: 30 000 000 €
+  }
+  assertion d_2026.taux = m_2026.taux
+  assertion d_2026.taxe_brute = m_2026.taxe_brute
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPrélèvementJeux:
+  résultat d_2025 contenu PrélèvementJeux
+  résultat m_2025 contenu Ca12_2025_cadre_iv.PrélèvementJeux
+  résultat d_2026 contenu PrélèvementJeux
+  résultat m_2026 contenu Ca12_2026_cadre_iv.PrélèvementJeux
+
+champ d'application TestPrélèvementJeux:
+  définition d_2025 égal à résultat de PrélèvementJeux avec {
+    -- millésime: 2025
+    -- ligne: Ca12_cadre_iv_types.LigneJeux.Ligne74
+    -- date_des_opérations: |2026-06-30|
+    -- base_imposable: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.PrélèvementJeux avec {
+    -- ligne: Ca12_cadre_iv_types.LigneJeux.Ligne74
+    -- date_des_opérations: |2026-06-30|
+    -- base_imposable: 30 000 000 €
+  }
+  assertion d_2025.taux = m_2025.taux
+  assertion d_2025.taxe_brute = m_2025.taxe_brute
+  définition d_2026 égal à résultat de PrélèvementJeux avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_iv_types.LigneJeux.Ligne74
+    -- date_des_opérations: |2026-06-30|
+    -- base_imposable: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.PrélèvementJeux avec {
+    -- ligne: Ca12_cadre_iv_types.LigneJeux.Ligne74
+    -- date_des_opérations: |2026-06-30|
+    -- base_imposable: 30 000 000 €
+  }
+  assertion d_2026.taux = m_2026.taux
+  assertion d_2026.taxe_brute = m_2026.taxe_brute
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeParUnité:
+  résultat d_2025 contenu TaxeParUnité
+  résultat m_2025 contenu Ca12_2025_cadre_iv.TaxeParUnité
+  résultat d_2026 contenu TaxeParUnité
+  résultat m_2026 contenu Ca12_2026_cadre_iv.TaxeParUnité
+
+champ d'application TestTaxeParUnité:
+  définition d_2025 égal à résultat de TaxeParUnité avec {
+    -- millésime: 2025
+    -- ligne: Ca12_cadre_iv_types.LigneParUnité.Ligne44
+    -- quantité: 2
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.TaxeParUnité avec {
+    -- ligne: Ca12_cadre_iv_types.LigneParUnité.Ligne44
+    -- quantité: 2
+  }
+  assertion d_2025.tarif = m_2025.tarif
+  assertion d_2025.taxe_brute = m_2025.taxe_brute
+  définition d_2026 égal à résultat de TaxeParUnité avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_iv_types.LigneParUnité.Ligne44
+    -- quantité: 2
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.TaxeParUnité avec {
+    -- ligne: Ca12_cadre_iv_types.LigneParUnité.Ligne44
+    -- quantité: 2
+  }
+  assertion d_2026.tarif = m_2026.tarif
+  assertion d_2026.taxe_brute = m_2026.taxe_brute
 ```
 
 ```catala
@@ -411,4 +712,58 @@ champ d'application TestTaxeServicesNumériques:
     -- publicité: 30 000 000 €
   }
   assertion d_2026.ligne_93 = m_2026.ligne_93
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeTaxeSurLesVéhicules:
+  résultat d_2025 contenu LigneDeTaxeSurLesVéhicules
+  résultat m_2025 contenu Ca12_2025_cadre_iv.LigneDeTaxeSurLesVéhicules
+  résultat d_2026 contenu LigneDeTaxeSurLesVéhicules
+  résultat m_2026 contenu Ca12_2026_cadre_iv.LigneDeTaxeSurLesVéhicules
+
+champ d'application TestLigneDeTaxeSurLesVéhicules:
+  définition d_2025 égal à résultat de LigneDeTaxeSurLesVéhicules avec {
+    -- millésime: 2025
+    -- taxe: Ca12_cadre_iv_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.LigneDeTaxeSurLesVéhicules avec {
+    -- taxe: Ca12_cadre_iv_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de LigneDeTaxeSurLesVéhicules avec {
+    -- millésime: 2026
+    -- taxe: Ca12_cadre_iv_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.LigneDeTaxeSurLesVéhicules avec {
+    -- taxe: Ca12_cadre_iv_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeTaxeSurLaPublicitéImprimée:
+  résultat d_2025 contenu LigneDeTaxeSurLaPublicitéImprimée
+  résultat m_2025 contenu Ca12_2025_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée
+  résultat d_2026 contenu LigneDeTaxeSurLaPublicitéImprimée
+  résultat m_2026 contenu Ca12_2026_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée
+
+champ d'application TestLigneDeTaxeSurLaPublicitéImprimée:
+  définition d_2025 égal à résultat de LigneDeTaxeSurLaPublicitéImprimée avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée avec {
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de LigneDeTaxeSurLaPublicitéImprimée avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.LigneDeTaxeSurLaPublicitéImprimée avec {
+  }
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.code = m_2026.code
 ```
