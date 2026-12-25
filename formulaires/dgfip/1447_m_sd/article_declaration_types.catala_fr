@@ -1,0 +1,163 @@
+> Module Cfe1447m_declaration_types
+
+## Formulaire n° 1447-M-SD, déclaration : Déclaration modificative, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Cfe1447m_2025_declaration, Cfe1447m_2026_declaration) les prend ici, de sorte
+qu'un champ d'application qui choisit le millésime (module de la partie, à
+côté de celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- ExonérationDuCadreD : EntreprisesNouvelles44Sexies,
+  EntreprisesNouvelles44Quindecies, RevitalisationRurale, millésime 2025
+  seulement ;
+- ExonérationDuCadreD : EntreprisesNouvelles, millésime 2026 seulement.
+
+```catala-metadata
+déclaration énumération MotifDuDépôt:
+  -- AugmentationDeLaSurface
+  -- DiminutionDeLaSurface
+  -- VariationDuNombreDeSalariés
+  -- VariationDUnÉlémentDImposition
+  # Franchissement du seuil de 100 000 € (location nue).
+  -- FranchissementDuSeuilDeLocationNue
+  # Cessation ou fermeture d'installation à la date donnée.
+  -- Cessation contenu date
+  # Autre motif, précisé en texte (réduction artisan...).
+  -- AutreMotif
+
+# Cadre A1 Identification de l'entreprise et de l'établissement : 1
+# dénomination ou nom et prénom, 2 activités exercées, 3 adresse dans la
+# commune, 4 adresse d'envoi de l'avis, 5 numéro SIRET, 6 code de
+# l'activité (NACE), 8 comptable de l'entreprise : des textes ; 7
+# inscription au registre national des entreprises en tant qu'entreprise
+# du secteur des métiers et de l'artisanat : Oui ou Non.
+déclaration structure CadreB1:
+  # 1 Date de création de l'entreprise.
+  donnée date_de_création contenu date
+  # 2 Salariés au cours de l'année ; dont 3 apprentis sous contrat, 4
+  # handicapés physiques ; 5 dont affecté à une activité artisanale.
+  donnée salariés contenu décimal
+  donnée apprentis contenu décimal
+  donnée handicapés contenu décimal
+  donnée affectés_à_l_artisanat contenu décimal
+  # 6 Chiffre d'affaires HT ou recettes HT au cours de la période de
+  # référence.
+  donnée chiffre_d_affaires contenu argent
+  # 7 Recettes brutes HT de la location ou sous-location d'immeubles nus à
+  # usage autre que l'habitation au cours de la période de référence.
+  donnée recettes_de_location_nue contenu argent
+
+déclaration structure CadreB2:
+  # 8 établissement où est exercée l'activité à titre principal (case).
+  donnée établissement_principal contenu booléen
+  # 9 Activités à caractère saisonnier : durée d'exploitation en semaines.
+  donnée durée_saisonnière_en_semaines contenu optionnel de entier
+  # 10 Activité exercée à temps partiel ou pendant moins de 9 mois (case).
+  donnée temps_partiel contenu booléen
+  # 11 Éolienne produisant de l'énergie électrique (case, annexe n° 1519
+  # D-eol-SD) ; 12 date de raccordement au réseau.
+  donnée éolienne contenu booléen
+  donnée date_de_raccordement contenu optionnel de date
+  # 13 Prorata hydraulique relatif à la commune d'imposition, en %, deux
+  # chiffres après la virgule (annexe n° 1519 F-hydra-SD).
+  donnée prorata_hydraulique contenu optionnel de décimal
+
+déclaration énumération Occupation:
+  # 17 Propriétaire
+  -- Propriétaire
+  # 18 Locataire ; 19 nom et adresse du propriétaire (texte), copie du bail.
+  -- Locataire
+  # 20 Sous-locataire ; 21 propriétaire, 22 titulaire du bail (textes).
+  -- SousLocataire
+  # 23 En domiciliation commerciale ou à titre gratuit ; 24 propriétaire, 25
+  # société hébergeante (textes).
+  -- Domiciliation
+
+déclaration énumération MeubléLoué:
+  # 29 local d'habitation personnelle classé « meublé de tourisme »
+  -- MeubléDeTourisme
+  # 30 local d'habitation personnelle loué meublé autre que ceux visés aux
+  # 1° et 2° de l'art. 1459 du CGI
+  -- HabitationPersonnelle
+  # 31 autre local loué meublé
+  -- AutreLocal
+
+# Cadre C, un bien passible d'une taxe foncière. 1 nature du bien, 2
+# adresse et n° de parcelle, 3 situation (bâtiment, étage, escalier), 4
+# numéro de lot, 5 identité de l'occupant précédent, 26 SIREN des autres
+# utilisateurs des locaux partagés et répartition, 27 adresse des places de
+# parking, 28 SIREN de la SCM, SCP, SEL : des textes.
+déclaration structure BienDuCadreC:
+  # 6 Date de début d'occupation du bien ; 7 date de fin d'occupation.
+  donnée début_d_occupation contenu date
+  donnée fin_d_occupation contenu optionnel de date
+  # 8 Superficie totale des locaux en m².
+  donnée superficie_totale contenu décimal
+  # Affectation : 9 professionnel, 10 industriel, 11 commercial, 12
+  # d'habitation.
+  donnée professionnel contenu décimal
+  donnée industriel contenu décimal
+  donnée commercial contenu décimal
+  donnée habitation contenu décimal
+  # Utilisation des surfaces à usage professionnel : 13 magasin, 14
+  # entrepôt, 15 bureau, 16 autres.
+  donnée magasin contenu décimal
+  donnée entrepôt contenu décimal
+  donnée bureaux contenu décimal
+  donnée autres contenu décimal
+  # 17 à 25 : la situation de l'occupant.
+  donnée occupation contenu Occupation
+  # 27 Nombre de places de parking réservées à l'activité.
+  donnée places_de_parking contenu entier
+  # 28 Membre d'une SCM, SCP, SEL : surface occupée à titre privatif.
+  donnée surface_privative_scm contenu optionnel de décimal
+  # 29 à 31 : loueur en meublé.
+  donnée meublé contenu optionnel de MeubléLoué
+  # 32 Réduction de l'article 1518 A bis du CGI : pourcentage (100, 75, 50
+  # ou 25 %) ; 33 la 1re année d'entrée du bien dans la base d'imposition.
+  donnée pourcentage_de_réduction contenu optionnel de entier
+  donnée première_année contenu optionnel de entier
+
+déclaration énumération ExonérationDuCadreD:
+  # Cadre D1 : 1 CFE, 2 CVAE : création et extension d'établissement (art.
+  # 1478 bis du CGI), avec 3 le n° du bien du cadre C et 4 la proportion du
+  # local affectée à l'activité exonérée, en %.
+  -- CréationEtExtension contenu décimal
+  # 5a CFE, 6a CVAE : entreprises nouvelles (art. 1464 B du CGI) du régime
+  # de l'article 44 sexies du CGI ; 5b CFE, 6b CVAE : du régime de l'article
+  # 44 quindecies du CGI.
+  # Millésime 2025 seulement.
+  -- EntreprisesNouvelles44Sexies
+  # Millésime 2025 seulement.
+  -- EntreprisesNouvelles44Quindecies
+  # 5 CFE, 6 CVAE : entreprises nouvelles (art. 1464 B du CGI).
+  # Millésime 2026 seulement.
+  -- EntreprisesNouvelles
+  # 7 : création et extension en zone France ruralités revitalisation (art.
+  # 1466 G du CGI).
+  -- FranceRuralitésRevitalisation
+  # Cadre D2 : 8 CFE, 9 CVAE : petites entreprises commerciales en quartier
+  # prioritaire de la politique de la ville (art. 1466 A-I septies du CGI),
+  # avec 10 le n° du bien et 11 la proportion du local, en % ; 12 CFE, 13
+  # CVAE : locations en meublé (art. 1459-3° du CGI), avec 14 le n° du bien.
+  -- QuartierPrioritaire contenu décimal
+  -- LocationsEnMeublé
+  # Cadre D3 (déclaration n° 1465-SD) : 15 CFE, 16 CVAE : zones d'aide à
+  # finalité régionale (art. 1465 du CGI) ; 17 CFE, 18 CVAE : zones d'aide à
+  # l'investissement des PME (art. 1465 B du CGI).
+  -- AideÀFinalitéRégionale
+  -- AideÀLInvestissementDesPME
+  # 19 CFE, 20 CVAE : zones de revitalisation rurale (art. 1465 A du CGI),
+  # jusqu'au 30/06/2024.
+  # Millésime 2025 seulement.
+  -- RevitalisationRurale
+
+déclaration structure ExonérationDemandée:
+  donnée exonération contenu ExonérationDuCadreD
+  # Les colonnes CFE et CVAE cochées.
+  donnée cfe contenu booléen
+  donnée cvae contenu booléen
+```

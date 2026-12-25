@@ -3,6 +3,7 @@
 export {
   activiteSaisonniere,
   amendeOmissions,
+  casesDeLaDeclaration,
   millesimesDisponibles,
   recettesDeReference,
 } from '../generated/Cfe1447m_declaration.js'
@@ -11,6 +12,8 @@ export type {
   ActiviteSaisonniereIn,
   AmendeOmissions,
   AmendeOmissionsIn,
+  CasesDeLaDeclaration,
+  CasesDeLaDeclarationIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   RecettesDeReference,
