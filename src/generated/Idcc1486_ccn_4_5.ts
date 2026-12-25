@@ -18,95 +18,151 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as travailR1234_2 from "./Travail_r1234_2.js"
+import * as travailR1234_4 from "./Travail_r1234_4.js"
+import * as travailL1234_9 from "./Travail_l1234_9.js"
+import * as idcc1486Ccn1987_18 from "./Idcc1486_ccn_1987_18.js"
+import * as idcc1486Ccn1987_19 from "./Idcc1486_ccn_1987_19.js"
 
-const $P0 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 33, 12, 33, 17, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P1 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 56, 12, 56, 22, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P2 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 57, 12, 57, 15, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P3 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 58, 12, 58, 32, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P4 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 59, 12, 59, 37, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P5 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 60, 12, 60, 28, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P6 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 61, 12, 61, 21, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P7 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P8 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 74, 22, 74, 44, ["Texte applicable", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P9 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 82, 5, 83, 57, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P10 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 84, 32, 84, 65, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P11 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 84, 37, 84, 42, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P12 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 86, 5, 86, 66, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P13 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 86, 33, 86, 66, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P14 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 88, 25, 88, 29, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P15 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 90, 42, 90, 45, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P16 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 92, 5, 93, 14, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P17 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 92, 44, 92, 73, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P18 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 97, 5, 103, 14, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P19 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 154, 33, 154, 38, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P20 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 155, 22, 155, 71, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P21 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 159, 5, 159, 10, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P22 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 162, 5, 163, 57, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P23 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 162, 8, 162, 26, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P24 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 162, 41, 162, 59, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P25 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 162, 41, 162, 65, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P26 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 163, 11, 163, 21, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P27 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 163, 24, 163, 57, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P28 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 163, 25, 163, 43, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P29 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 167, 5, 167, 10, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P30 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 170, 5, 171, 35, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P31 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 170, 8, 170, 26, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P32 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 170, 39, 170, 57, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P33 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 170, 39, 170, 63, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P34 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 171, 11, 171, 29, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P35 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 171, 11, 171, 35, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P36 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 174, 5, 176, 27, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P37 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 184, 12, 184, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P38 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 187, 23, 195, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P39 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 196, 3, 196, 29, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P40 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 202, 12, 202, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P41 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 205, 23, 213, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P42 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 214, 3, 214, 18, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P43 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 215, 3, 215, 42, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P44 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 216, 3, 216, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P45 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 217, 3, 217, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P46 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 218, 3, 218, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P47 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 224, 12, 224, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P48 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 227, 23, 235, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P49 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 236, 3, 236, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P50 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 236, 44, 236, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P51 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 237, 3, 237, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P52 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 243, 12, 243, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P53 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 246, 23, 254, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P54 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 255, 3, 255, 42, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P55 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 256, 3, 256, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P56 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 257, 3, 257, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P57 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 263, 12, 263, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P58 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 266, 23, 274, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P59 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 275, 3, 275, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P60 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 275, 38, 275, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P61 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 276, 3, 276, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P62 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 277, 3, 277, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P63 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 278, 3, 278, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P64 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 284, 12, 284, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P65 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 287, 23, 295, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P66 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 296, 3, 296, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P67 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 297, 3, 297, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P68 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 298, 3, 298, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P69 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 304, 12, 304, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P70 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 307, 23, 315, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P71 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 316, 3, 316, 22, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P72 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 317, 3, 317, 30, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P73 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 323, 12, 323, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P74 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 326, 23, 334, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P75 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 335, 3, 335, 18, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P76 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 336, 3, 336, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P77 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 336, 38, 336, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P78 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 337, 3, 337, 51, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P79 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 343, 12, 343, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P80 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 346, 23, 354, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P81 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 355, 3, 355, 22, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P82 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 356, 3, 356, 30, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P83 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 362, 12, 362, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P84 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 365, 23, 373, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P85 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 374, 3, 374, 55, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P86 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 375, 3, 375, 46, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
-const $P87 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 376, 3, 376, 39, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P0 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 45, 12, 45, 17, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P1 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 68, 12, 68, 22, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P2 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 69, 12, 69, 15, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P3 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 70, 12, 70, 32, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P4 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 71, 12, 71, 37, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P5 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 72, 12, 72, 28, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P6 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 73, 12, 73, 21, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P7 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 95, 12, 95, 19, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P8 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 96, 12, 96, 22, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P9 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 97, 12, 97, 38, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P10 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 98, 12, 98, 15, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P11 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 99, 12, 99, 32, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P12 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 100, 12, 100, 37, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P13 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 101, 12, 101, 28, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P14 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 102, 12, 102, 21, ["Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P15 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 110, 27, 110, 37, ["Texte applicable", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P16 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 115, 22, 115, 44, ["Texte applicable", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P17 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 123, 5, 124, 57, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P18 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 125, 32, 125, 65, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P19 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 125, 37, 125, 42, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P20 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 127, 5, 127, 66, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P21 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 127, 33, 127, 66, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P22 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 129, 25, 129, 29, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P23 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 131, 42, 131, 45, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P24 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 133, 5, 134, 14, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P25 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 133, 44, 133, 73, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P26 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 138, 5, 144, 14, ["Règles communes", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P27 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 195, 33, 195, 38, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P28 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 196, 22, 196, 71, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P29 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 200, 5, 200, 10, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P30 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 203, 5, 204, 57, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P31 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 203, 8, 203, 26, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P32 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 203, 41, 203, 59, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P33 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 203, 41, 203, 65, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P34 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 204, 11, 204, 21, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P35 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 204, 24, 204, 57, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P36 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 204, 25, 204, 43, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P37 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 208, 5, 208, 10, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P38 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 211, 5, 212, 35, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P39 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 211, 8, 211, 26, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P40 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 211, 39, 211, 57, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P41 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 211, 39, 211, 63, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P42 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 212, 11, 212, 29, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P43 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 212, 11, 212, 35, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P44 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 215, 5, 217, 27, ["Version à compter du 2023-05-01", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P45 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 225, 5, 234, 84, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P46 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 236, 5, 244, 56, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P47 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 246, 5, 257, 64, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P48 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 259, 5, 261, 23, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P49 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 259, 8, 259, 19, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P50 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 260, 14, 260, 24, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P51 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 262, 32, 262, 69, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P52 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 264, 5, 267, 52, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P53 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 266, 33, 266, 43, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P54 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 267, 20, 267, 31, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P55 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 269, 5, 272, 57, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P56 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 271, 33, 271, 43, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P57 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 272, 20, 272, 31, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P58 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 276, 5, 298, 55, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P59 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 278, 20, 278, 31, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P60 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 300, 5, 303, 35, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P61 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 302, 33, 302, 43, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P62 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 303, 20, 303, 31, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P63 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 305, 5, 309, 64, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P64 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 307, 20, 307, 31, ["Indemnité du jour", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P65 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 317, 12, 317, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P66 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 320, 23, 328, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P67 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 329, 3, 329, 29, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P68 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 335, 12, 335, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P69 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 338, 23, 346, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P70 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 347, 3, 347, 18, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P71 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 348, 3, 348, 42, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P72 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 349, 3, 349, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P73 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 350, 3, 350, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P74 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 351, 3, 351, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P75 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 357, 12, 357, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P76 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 360, 23, 368, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P77 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 369, 3, 369, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P78 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 369, 44, 369, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P79 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 370, 3, 370, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P80 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 376, 12, 376, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P81 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 379, 23, 387, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P82 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 388, 3, 388, 42, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P83 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 389, 3, 389, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P84 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 390, 3, 390, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P85 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 396, 12, 396, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P86 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 399, 23, 407, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P87 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 408, 3, 408, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P88 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 408, 38, 408, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P89 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 409, 3, 409, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P90 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 410, 3, 410, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P91 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 411, 3, 411, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P92 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 417, 12, 417, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P93 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 420, 23, 428, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P94 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 429, 3, 429, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P95 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 430, 3, 430, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P96 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 431, 3, 431, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P97 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 437, 12, 437, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P98 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 440, 23, 448, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P99 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 449, 3, 449, 22, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P100 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 450, 3, 450, 30, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P101 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 456, 12, 456, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P102 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 459, 23, 467, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P103 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 468, 3, 468, 18, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P104 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 469, 3, 469, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P105 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 469, 38, 469, 47, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P106 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 470, 3, 470, 51, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P107 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 476, 12, 476, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P108 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 479, 23, 487, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P109 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 488, 3, 488, 22, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P110 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 489, 3, 489, 30, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P111 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 495, 12, 495, 13, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P112 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 498, 23, 506, 37, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P113 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 507, 3, 507, 55, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P114 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 508, 3, 508, 46, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P115 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 509, 3, 509, 39, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P116 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 515, 12, 515, 17, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P117 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 516, 12, 516, 22, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P118 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 517, 12, 517, 23, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P119 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 518, 12, 518, 22, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P120 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 519, 12, 519, 18, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P121 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 522, 27, 527, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P122 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 530, 32, 535, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P123 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 537, 33, 542, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P124 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 543, 32, 548, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P125 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 550, 28, 555, 41, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P126 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 556, 3, 556, 33, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P127 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 557, 3, 557, 34, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P128 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 558, 3, 558, 66, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P129 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 559, 3, 559, 60, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P130 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 560, 3, 560, 59, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P131 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 561, 3, 561, 50, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P132 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 562, 3, 562, 43, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P133 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 563, 3, 563, 56, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P134 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 564, 3, 564, 28, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P135 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 565, 3, 565, 49, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P136 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 566, 3, 566, 42, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P137 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 567, 3, 567, 53, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P138 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 568, 3, 568, 43, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
+const $P139 = R.pos("accords/idcc_1486_convention_2021/annexes/annexe_1/titre_4/article_4_5.catala_fr", 569, 3, 569, 46, ["Tests", "Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -124,12 +180,33 @@ export const Categorie = {
   IngenieurOuCadre: (v: R.Unit): Categorie => R.inj("IngenieurOuCadre", v, 1),
 } as const
 
+export type ArticleDeLIndemnite =
+  | R.Enum<"AucunArticle", R.Unit>
+  | R.Enum<"Article19Convention1987", R.Unit>
+  | R.Enum<"Article4_5", R.Unit>;
+export const ArticleDeLIndemnite = {
+  AucunArticle: (v: R.Unit): ArticleDeLIndemnite => R.inj("AucunArticle", v, 0),
+  Article19Convention1987: (v: R.Unit): ArticleDeLIndemnite => R.inj("Article19Convention1987", v, 1),
+  Article4_5: (v: R.Unit): ArticleDeLIndemnite => R.inj("Article4_5", v, 2),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface IndemniteDeLicenciement {
   readonly applicable: boolean;
+  readonly due: boolean;
+  readonly moisDeRemuneration: R.Decimal;
+  readonly indemniteConventionnelle: R.Money;
+  readonly indemniteLegale: R.Money;
+  readonly indemnite: R.Money;
+}
+
+export interface IndemniteDuJour {
+  readonly article: ArticleDeLIndemnite;
+  readonly applicable: boolean;
+  readonly salaireDeReferenceLegal: R.Money;
   readonly due: boolean;
   readonly moisDeRemuneration: R.Decimal;
   readonly indemniteConventionnelle: R.Money;
@@ -177,6 +254,14 @@ export interface TestGrandMontant {
   readonly r: IndemniteDeLicenciement;
 }
 
+export interface TestIndemniteDuJour {
+  readonly avant: IndemniteDuJour;
+  readonly cadre1987: IndemniteDuJour;
+  readonly legale1987: IndemniteDuJour;
+  readonly cadre2026: IndemniteDuJour;
+  readonly grande: IndemniteDuJour;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -190,6 +275,19 @@ export interface IndemniteDeLicenciementIn {
   readonly remunerationDouzeMoisIn: R.Money;
   readonly salaireDeReferenceLegalIn: R.Money;
   readonly fauteGraveOuLourdeIn: boolean;
+}
+
+export interface IndemniteDuJourIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly categorieIn: Categorie;
+  readonly ancienneteMoisIn: R.Integer;
+  readonly anneesPleinesIn: R.Integer;
+  readonly moisCompletsIn: R.Integer;
+  readonly remunerationDouzeMoisIn: R.Money;
+  readonly nombreDeMoisIn: R.Integer;
+  readonly remunerationTroisMoisIn: R.Money;
+  readonly fauteGraveOuLourdeIn: boolean;
+  readonly emploiEquivalentProcureIn: boolean;
 }
 
 export interface TestAvantIn {
@@ -222,7 +320,10 @@ export interface TestFauteGraveIn {
 export interface TestGrandMontantIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87];
+export interface TestIndemniteDuJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -233,12 +334,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 5, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Idcc1486ccn2023_05_01", R.UNIT, 1), loc[8]] as const);
+    texte1 = R.present([R.inj("Idcc1486ccn2023_05_01", R.UNIT, 1), loc[16]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[15]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -312,10 +413,10 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   fauteGraveOuLourde = indemniteDeLicenciementIn.fauteGraveOuLourdeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
-  anneesDePresence = R.present([R.addRat(R.decimalOfInteger(anneesPleines), R.divRatRat(loc[13], R.decimalOfInteger(moisComplets), R.Decimal.of("12"))), loc[12]] as const);
+  texte = R.present([result1.texte, loc[17]] as const);
+  anneesDePresence = R.present([R.addRat(R.decimalOfInteger(anneesPleines), R.divRatRat(loc[21], R.decimalOfInteger(moisComplets), R.Decimal.of("12"))), loc[20]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -327,7 +428,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   else if (applicable1.tag === "Idcc1486ccn2023_05_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[18]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -336,7 +437,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -349,12 +450,12 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
     due1__1 = true;
   }
   if (due1__1) {
-    due1 = R.present([((ancienneteMois >= BigInt(8)) && (!fauteGraveOuLourde)), loc[20]] as const);
+    due1 = R.present([((ancienneteMois >= BigInt(8)) && (!fauteGraveOuLourde)), loc[28]] as const);
   } else {
      due1 = R.absent;
   }
   if (due1.tag === "Absent") {
-    due__1 = R.present([false, loc[14]] as const);
+    due__1 = R.present([false, loc[22]] as const);
   }
   else if (due1.tag === "Present") {
     x = due1.value;
@@ -368,7 +469,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
     due = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -388,7 +489,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   }
   if (moisDeRemuneration1__1) {
     if (anneesDePresence.tag === "Absent") {
-      R.error("NoValue", loc[23]);
+      R.error("NoValue", loc[31]);
     }
     else if (anneesDePresence.tag === "Present") {
       arg = anneesDePresence.value;
@@ -396,29 +497,29 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
     }
     if ((R.compareRat(moisDeRemuneration12, R.Decimal.of("10")) <= 0)) {
       if (anneesDePresence.tag === "Absent") {
-        R.error("NoValue", loc[24]);
+        R.error("NoValue", loc[32]);
       }
       else if (anneesDePresence.tag === "Present") {
         arg = anneesDePresence.value;
         moisDeRemuneration12__1 = arg[0];
       }
-      moisDeRemuneration1__2 = R.divRatRat(loc[25], moisDeRemuneration12__1, R.Decimal.of("4"));
+      moisDeRemuneration1__2 = R.divRatRat(loc[33], moisDeRemuneration12__1, R.Decimal.of("4"));
     } else {
        if (anneesDePresence.tag === "Absent") {
-         R.error("NoValue", loc[28]);
+         R.error("NoValue", loc[36]);
        }
        else if (anneesDePresence.tag === "Present") {
          arg = anneesDePresence.value;
          moisDeRemuneration12__1 = arg[0];
        }
-       moisDeRemuneration1__2 = R.addRat(R.divRatRat(loc[26], R.Decimal.of("10"), R.Decimal.of("4")), R.divRatRat(loc[27], R.subRat(moisDeRemuneration12__1, R.Decimal.of("10")), R.Decimal.of("3")));
+       moisDeRemuneration1__2 = R.addRat(R.divRatRat(loc[34], R.Decimal.of("10"), R.Decimal.of("4")), R.divRatRat(loc[35], R.subRat(moisDeRemuneration12__1, R.Decimal.of("10")), R.Decimal.of("3")));
     }
-    moisDeRemuneration1 = R.present([moisDeRemuneration1__2, loc[22]] as const);
+    moisDeRemuneration1 = R.present([moisDeRemuneration1__2, loc[30]] as const);
   } else {
      moisDeRemuneration1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[37]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -438,7 +539,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   }
   if (moisDeRemuneration12) {
     if (anneesDePresence.tag === "Absent") {
-      R.error("NoValue", loc[31]);
+      R.error("NoValue", loc[39]);
     }
     else if (anneesDePresence.tag === "Present") {
       arg = anneesDePresence.value;
@@ -446,30 +547,30 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
     }
     if ((R.compareRat(moisDeRemuneration122, R.Decimal.of("2")) < 0)) {
       if (anneesDePresence.tag === "Absent") {
-        R.error("NoValue", loc[32]);
+        R.error("NoValue", loc[40]);
       }
       else if (anneesDePresence.tag === "Present") {
         arg = anneesDePresence.value;
         moisDeRemuneration122__1 = arg[0];
       }
-      moisDeRemuneration12__2 = R.divRatRat(loc[33], moisDeRemuneration122__1, R.Decimal.of("4"));
+      moisDeRemuneration12__2 = R.divRatRat(loc[41], moisDeRemuneration122__1, R.Decimal.of("4"));
     } else {
        if (anneesDePresence.tag === "Absent") {
-         R.error("NoValue", loc[34]);
+         R.error("NoValue", loc[42]);
        }
        else if (anneesDePresence.tag === "Present") {
          arg = anneesDePresence.value;
          moisDeRemuneration122__1 = arg[0];
        }
-       moisDeRemuneration12__2 = R.divRatRat(loc[35], moisDeRemuneration122__1, R.Decimal.of("3"));
+       moisDeRemuneration12__2 = R.divRatRat(loc[43], moisDeRemuneration122__1, R.Decimal.of("3"));
     }
-    moisDeRemuneration1__2 = R.present([moisDeRemuneration12__2, loc[30]] as const);
+    moisDeRemuneration1__2 = R.present([moisDeRemuneration12__2, loc[38]] as const);
   } else {
      moisDeRemuneration1__2 = R.absent;
   }
   moisDeRemuneration1__3 = R.handleExceptions([moisDeRemuneration1, moisDeRemuneration1__2]);
   if (moisDeRemuneration1__3.tag === "Absent") {
-    moisDeRemuneration__1 = R.present([R.Decimal.of("0"), loc[15]] as const);
+    moisDeRemuneration__1 = R.present([R.Decimal.of("0"), loc[23]] as const);
   }
   else if (moisDeRemuneration1__3.tag === "Present") {
     x = moisDeRemuneration1__3.value;
@@ -483,11 +584,11 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
     moisDeRemuneration = arg[0];
   }
   if (due) {
-    indemniteConventionnelle__1 = R.multMonRat(remunerationDouzeMois, R.divRatRat(loc[17], moisDeRemuneration, R.Decimal.of("12")));
+    indemniteConventionnelle__1 = R.multMonRat(remunerationDouzeMois, R.divRatRat(loc[25], moisDeRemuneration, R.Decimal.of("12")));
   } else {
      indemniteConventionnelle__1 = BigInt(0);
   }
-  indemniteConventionnelle__2 = R.present([indemniteConventionnelle__1, loc[16]] as const);
+  indemniteConventionnelle__2 = R.present([indemniteConventionnelle__1, loc[24]] as const);
   if (indemniteConventionnelle__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -502,7 +603,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   } else {
      indemniteLegale__1 = BigInt(0);
   }
-  indemniteLegale__2 = R.present([indemniteLegale__1, loc[18]] as const);
+  indemniteLegale__2 = R.present([indemniteLegale__1, loc[26]] as const);
   if (indemniteLegale__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -515,7 +616,7 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   } else {
      indemnite__1 = indemniteLegale;
   }
-  indemnite__2 = R.present([indemnite__1, loc[36]] as const);
+  indemnite__2 = R.present([indemnite__1, loc[44]] as const);
   if (indemnite__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -526,6 +627,339 @@ export function indemniteDeLicenciement(indemniteDeLicenciementIn: IndemniteDeLi
   return { applicable: applicable, due: due, moisDeRemuneration: moisDeRemuneration, indemniteConventionnelle: indemniteConventionnelle, indemniteLegale: indemniteLegale, indemnite: indemnite };
 }
 
+export function indemniteDuJour(indemniteDuJourIn: IndemniteDuJourIn): IndemniteDuJour {
+  let dateAppreciation!: R.CDate;
+  let categorie!: Categorie;
+  let ancienneteMois!: R.Integer;
+  let anneesPleines!: R.Integer;
+  let moisComplets!: R.Integer;
+  let remunerationDouzeMois!: R.Money;
+  let nombreDeMois!: R.Integer;
+  let remunerationTroisMois!: R.Money;
+  let fauteGraveOuLourde!: boolean;
+  let emploiEquivalentProcure!: boolean;
+  let article19!: R.Option<readonly [idcc1486Ccn1987_19.IndemniteDeLicenciement, R.SourcePosition]>;
+  let result!: idcc1486Ccn1987_19.IndemniteDeLicenciement;
+  let result__1!: idcc1486Ccn1987_19.Categorie;
+  let result1!: idcc1486Ccn1987_19.IndemniteDeLicenciement;
+  let salaireDeReferenceLegal!: R.Money;
+  let salaireDeReferenceLegal__1!: R.Money;
+  let salaireDeReferenceLegal1!: boolean;
+  let result__2!: travailR1234_4.TexteApplicable;
+  let result1__1!: travailR1234_4.TexteApplicable;
+  let salaireDeReferenceLegal1__1!: travailR1234_4.Texte;
+  let result__3!: any;
+  let result1__2!: any;
+  let salaireDeReferenceLegal__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: any;
+  let article4_5!: R.Option<readonly [IndemniteDeLicenciement, R.SourcePosition]>;
+  let article!: ArticleDeLIndemnite;
+  let article__1!: ArticleDeLIndemnite;
+  let article1!: IndemniteDeLicenciement;
+  let article1__1!: idcc1486Ccn1987_19.IndemniteDeLicenciement;
+  let article__2!: R.Option<readonly [ArticleDeLIndemnite, R.SourcePosition]>;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let moisDeRemuneration!: R.Decimal;
+  let moisDeRemuneration__1!: R.Decimal;
+  let moisDeRemuneration1!: any;
+  let moisDeRemuneration__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let indemniteConventionnelle!: R.Money;
+  let indemniteConventionnelle__1!: R.Money;
+  let indemniteConventionnelle1!: any;
+  let indemniteConventionnelle__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let indemniteLegale!: R.Money;
+  let indemniteLegale__1!: R.Money;
+  let indemniteLegale1!: any;
+  let result__4!: travailL1234_9.TexteApplicable;
+  let result1__3!: travailL1234_9.TexteApplicable;
+  let indemniteLegale1__1!: travailL1234_9.Texte;
+  let indemniteLegale1__2!: boolean;
+  let result__5!: travailR1234_2.TexteApplicable;
+  let result1__4!: travailR1234_2.TexteApplicable;
+  let indemniteLegale12!: travailR1234_2.Texte;
+  let result__6!: travailL1234_9.DroitIndemnite;
+  let result1__5!: travailL1234_9.DroitIndemnite;
+  let result__7!: travailR1234_2.IndemniteMinimale;
+  let result1__6!: travailR1234_2.IndemniteMinimale;
+  let indemniteLegale__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let due!: boolean;
+  let due__1!: boolean;
+  let due1!: any;
+  let due__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let indemnite!: R.Money;
+  let indemnite__1!: R.Money;
+  let indemnite1!: IndemniteDeLicenciement;
+  let indemnite__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = indemniteDuJourIn.dateAppreciationIn;
+  categorie = indemniteDuJourIn.categorieIn;
+  ancienneteMois = indemniteDuJourIn.ancienneteMoisIn;
+  anneesPleines = indemniteDuJourIn.anneesPleinesIn;
+  moisComplets = indemniteDuJourIn.moisCompletsIn;
+  remunerationDouzeMois = indemniteDuJourIn.remunerationDouzeMoisIn;
+  nombreDeMois = indemniteDuJourIn.nombreDeMoisIn;
+  remunerationTroisMois = indemniteDuJourIn.remunerationTroisMoisIn;
+  fauteGraveOuLourde = indemniteDuJourIn.fauteGraveOuLourdeIn;
+  emploiEquivalentProcure = indemniteDuJourIn.emploiEquivalentProcureIn;
+  if (categorie.tag === "Etam") {
+    result__1 = R.inj("Etam", R.UNIT, 0);
+  }
+  else if (categorie.tag === "IngenieurOuCadre") {
+    result__1 = R.inj("IngenieurOuCadre", R.UNIT, 1);
+  }
+  result = idcc1486Ccn1987_19.indemniteDeLicenciement({ dateAppreciationIn: dateAppreciation, categorieIn: result__1, ancienneteMoisIn: ancienneteMois, anneesPleinesIn: anneesPleines, moisCompletsIn: moisComplets, remunerationDouzeMoisIn: remunerationDouzeMois, fauteGraveOuLourdeIn: fauteGraveOuLourde, emploiEquivalentProcureIn: emploiEquivalentProcure });
+  result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemnite: result.indemnite };
+  article19 = R.present([result1, loc[47]] as const);
+  result__2 = travailR1234_4.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { texte: result__2.texte };
+  salaireDeReferenceLegal1__1 = result1__1.texte;
+  if (salaireDeReferenceLegal1__1.tag === "AucunTexte") {
+    salaireDeReferenceLegal1 = true;
+  }
+  else if (salaireDeReferenceLegal1__1.tag === "Travailr12344_2017_09_27") {
+    salaireDeReferenceLegal1 = false;
+  }
+  if (salaireDeReferenceLegal1) {
+    salaireDeReferenceLegal__1 = BigInt(0);
+  } else {
+     result__3 = travailR1234_4.salaireDeReference({ dateAppreciationIn: dateAppreciation, remunerationDouzeMoisIn: remunerationDouzeMois, nombreDeMoisIn: nombreDeMois, remunerationTroisMoisIn: remunerationTroisMois });
+     result1__2 = { moyenneDouzeMois: result__3.moyenneDouzeMois, tiersTroisMois: result__3.tiersTroisMois, salaireDeReference: result__3.salaireDeReference };
+     salaireDeReferenceLegal__1 = result1__2.salaireDeReference;
+  }
+  salaireDeReferenceLegal__2 = R.present([salaireDeReferenceLegal__1, loc[45]] as const);
+  if (salaireDeReferenceLegal__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (salaireDeReferenceLegal__2.tag === "Present") {
+    arg = salaireDeReferenceLegal__2.value;
+    salaireDeReferenceLegal = arg[0];
+  }
+  result__3 = indemniteDeLicenciement({ dateAppreciationIn: dateAppreciation, categorieIn: categorie, ancienneteMoisIn: ancienneteMois, anneesPleinesIn: anneesPleines, moisCompletsIn: moisComplets, remunerationDouzeMoisIn: remunerationDouzeMois, salaireDeReferenceLegalIn: salaireDeReferenceLegal, fauteGraveOuLourdeIn: fauteGraveOuLourde });
+  result1__2 = { applicable: result__3.applicable, due: result__3.due, moisDeRemuneration: result__3.moisDeRemuneration, indemniteConventionnelle: result__3.indemniteConventionnelle, indemniteLegale: result__3.indemniteLegale, indemnite: result__3.indemnite };
+  article4_5 = R.present([result1__2, loc[46]] as const);
+  if (article4_5.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (article4_5.tag === "Present") {
+    arg = article4_5.value;
+    article1 = arg[0];
+  }
+  if (article1.applicable) {
+    article__1 = R.inj("Article4_5", R.UNIT, 2);
+  } else {
+     if (article19.tag === "Absent") {
+       R.error("NoValue", loc[50]);
+     }
+     else if (article19.tag === "Present") {
+       arg = article19.value;
+       article1__1 = arg[0];
+     }
+     if (article1__1.applicable) {
+       article__1 = R.inj("Article19Convention1987", R.UNIT, 1);
+     } else {
+        article__1 = R.inj("AucunArticle", R.UNIT, 0);
+     }
+  }
+  article__2 = R.present([article__1, loc[48]] as const);
+  if (article__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (article__2.tag === "Present") {
+    arg = article__2.value;
+    article = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    applicable__1 = true;
+  }
+  else if (article.tag === "Article19Convention1987") {
+    applicable__1 = false;
+  }
+  else if (article.tag === "Article4_5") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[51]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    moisDeRemuneration__1 = R.Decimal.of("0");
+  }
+  else if (article.tag === "Article19Convention1987") {
+    if (article19.tag === "Absent") {
+      R.error("NoValue", loc[53]);
+    }
+    else if (article19.tag === "Present") {
+      arg = article19.value;
+      moisDeRemuneration1 = arg[0];
+    }
+    moisDeRemuneration__1 = moisDeRemuneration1.moisDeRemuneration;
+  }
+  else if (article.tag === "Article4_5") {
+    if (article4_5.tag === "Absent") {
+      R.error("NoValue", loc[54]);
+    }
+    else if (article4_5.tag === "Present") {
+      arg = article4_5.value;
+      moisDeRemuneration1 = arg[0];
+    }
+    moisDeRemuneration__1 = moisDeRemuneration1.moisDeRemuneration;
+  }
+  moisDeRemuneration__2 = R.present([moisDeRemuneration__1, loc[52]] as const);
+  if (moisDeRemuneration__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (moisDeRemuneration__2.tag === "Present") {
+    arg = moisDeRemuneration__2.value;
+    moisDeRemuneration = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    indemniteConventionnelle__1 = BigInt(0);
+  }
+  else if (article.tag === "Article19Convention1987") {
+    if (article19.tag === "Absent") {
+      R.error("NoValue", loc[56]);
+    }
+    else if (article19.tag === "Present") {
+      arg = article19.value;
+      indemniteConventionnelle1 = arg[0];
+    }
+    indemniteConventionnelle__1 = indemniteConventionnelle1.indemnite;
+  }
+  else if (article.tag === "Article4_5") {
+    if (article4_5.tag === "Absent") {
+      R.error("NoValue", loc[57]);
+    }
+    else if (article4_5.tag === "Present") {
+      arg = article4_5.value;
+      indemniteConventionnelle1 = arg[0];
+    }
+    indemniteConventionnelle__1 = indemniteConventionnelle1.indemniteConventionnelle;
+  }
+  indemniteConventionnelle__2 = R.present([indemniteConventionnelle__1, loc[55]] as const);
+  if (indemniteConventionnelle__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (indemniteConventionnelle__2.tag === "Present") {
+    arg = indemniteConventionnelle__2.value;
+    indemniteConventionnelle = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    indemniteLegale__1 = BigInt(0);
+  }
+  else if (article.tag === "Article19Convention1987") {
+    result__4 = travailL1234_9.texteApplicable({ dateAppreciationIn: dateAppreciation });
+    result1__3 = { texte: result__4.texte };
+    indemniteLegale1__1 = result1__3.texte;
+    if (indemniteLegale1__1.tag === "AucunTexte") {
+      indemniteLegale1 = true;
+    }
+    else if (indemniteLegale1__1.tag === "Travaill12349_2017_09_24") {
+      indemniteLegale1 = false;
+    }
+    result__5 = travailR1234_2.texteApplicable({ dateAppreciationIn: dateAppreciation });
+    result1__4 = { texte: result__5.texte };
+    indemniteLegale12 = result1__4.texte;
+    if (indemniteLegale12.tag === "AucunTexte") {
+      indemniteLegale1__2 = true;
+    }
+    else if (indemniteLegale12.tag === "Travailr12342_2017_09_27") {
+      indemniteLegale1__2 = false;
+    }
+    if ((indemniteLegale1 || indemniteLegale1__2)) {
+      indemniteLegale__1 = BigInt(0);
+    } else {
+       result__6 = travailL1234_9.droitIndemnite({ dateAppreciationIn: dateAppreciation, contratADureeIndetermineeIn: true, moisAncienneteIn: ancienneteMois, fauteGraveIn: fauteGraveOuLourde });
+       result1__5 = { ancienneteMinimaleMois: result__6.ancienneteMinimaleMois, droit: result__6.droit };
+       if ((!result1__5.droit)) {
+         indemniteLegale__1 = BigInt(0);
+       } else {
+          result__7 = travailR1234_2.indemniteMinimale({ dateAppreciationIn: dateAppreciation, salaireDeReferenceIn: salaireDeReferenceLegal, anneesPleinesIn: anneesPleines, moisCompletsIn: moisComplets });
+          result1__6 = { anneesJusquADix: result__7.anneesJusquADix, anneesAuDelaDeDix: result__7.anneesAuDelaDeDix, moisDeSalaire: result__7.moisDeSalaire, indemnite: result__7.indemnite };
+          indemniteLegale__1 = result1__6.indemnite;
+       }
+    }
+  }
+  else if (article.tag === "Article4_5") {
+    if (article4_5.tag === "Absent") {
+      R.error("NoValue", loc[59]);
+    }
+    else if (article4_5.tag === "Present") {
+      arg = article4_5.value;
+      indemniteLegale1 = arg[0];
+    }
+    indemniteLegale__1 = indemniteLegale1.indemniteLegale;
+  }
+  indemniteLegale__2 = R.present([indemniteLegale__1, loc[58]] as const);
+  if (indemniteLegale__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (indemniteLegale__2.tag === "Present") {
+    arg = indemniteLegale__2.value;
+    indemniteLegale = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    due__1 = false;
+  }
+  else if (article.tag === "Article19Convention1987") {
+    if (article19.tag === "Absent") {
+      R.error("NoValue", loc[61]);
+    }
+    else if (article19.tag === "Present") {
+      arg = article19.value;
+      due1 = arg[0];
+    }
+    due__1 = (due1.due || (indemniteLegale > BigInt(0)));
+  }
+  else if (article.tag === "Article4_5") {
+    if (article4_5.tag === "Absent") {
+      R.error("NoValue", loc[62]);
+    }
+    else if (article4_5.tag === "Present") {
+      arg = article4_5.value;
+      due1 = arg[0];
+    }
+    due__1 = due1.due;
+  }
+  due__2 = R.present([due__1, loc[60]] as const);
+  if (due__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (due__2.tag === "Present") {
+    arg = due__2.value;
+    due = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    indemnite__1 = BigInt(0);
+  }
+  else if (article.tag === "Article19Convention1987") {
+    indemnite__1 = moneyFr.max(indemniteConventionnelle, indemniteLegale);
+  }
+  else if (article.tag === "Article4_5") {
+    if (article4_5.tag === "Absent") {
+      R.error("NoValue", loc[64]);
+    }
+    else if (article4_5.tag === "Present") {
+      arg = article4_5.value;
+      indemnite1 = arg[0];
+    }
+    indemnite__1 = indemnite1.indemnite;
+  }
+  indemnite__2 = R.present([indemnite__1, loc[63]] as const);
+  if (indemnite__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (indemnite__2.tag === "Present") {
+    arg = indemnite__2.value;
+    indemnite = arg[0];
+  }
+  return { article: article, applicable: applicable, salaireDeReferenceLegal: salaireDeReferenceLegal, due: due, moisDeRemuneration: moisDeRemuneration, indemniteConventionnelle: indemniteConventionnelle, indemniteLegale: indemniteLegale, indemnite: indemnite };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let r!: IndemniteDeLicenciement;
   let result!: IndemniteDeLicenciement;
@@ -534,9 +968,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2023, 4, 30), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), salaireDeReferenceLegalIn: BigInt(300000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[38]] as const);
+  r__1 = R.present([result1, loc[66]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[65]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -544,7 +978,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[67]);
   }
   return { r: r };
 }
@@ -557,9 +991,9 @@ export function testEtamCinqAns(testEtamCinqAnsIn: TestEtamCinqAnsIn): TestEtamC
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2023, 5, 1), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), salaireDeReferenceLegalIn: BigInt(300000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[41]] as const);
+  r__1 = R.present([result1, loc[69]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[68]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -567,23 +1001,23 @@ export function testEtamCinqAns(testEtamCinqAnsIn: TestEtamCinqAnsIn): TestEtamC
   }
   if ((!r.due)) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(R.compareRat(r.moisDeRemuneration, R.Decimal.of("5/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(r.indemniteConventionnelle === BigInt(375000)))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(r.indemniteLegale === BigInt(375000)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(r.indemnite === BigInt(375000)))) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[74]);
   }
   return { r: r };
 }
@@ -596,21 +1030,21 @@ export function testEtamDouzeAns(testEtamDouzeAnsIn: TestEtamDouzeAnsIn): TestEt
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(144), anneesPleinesIn: BigInt(12), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), salaireDeReferenceLegalIn: BigInt(300000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[48]] as const);
+  r__1 = R.present([result1, loc[76]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[75]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!(R.compareRat(r.moisDeRemuneration, R.addRat(R.Decimal.of("5/2"), R.divRatRat(loc[50], R.Decimal.of("2"), R.Decimal.of("3")))) === 0))) {
+  if ((!(R.compareRat(r.moisDeRemuneration, R.addRat(R.Decimal.of("5/2"), R.divRatRat(loc[78], R.Decimal.of("2"), R.Decimal.of("3")))) === 0))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(r.indemniteConventionnelle === BigInt(950000)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[79]);
   }
   return { r: r };
 }
@@ -623,9 +1057,9 @@ export function testCadreUnAn(testCadreUnAnIn: TestCadreUnAnIn): TestCadreUnAn {
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(12), anneesPleinesIn: BigInt(1), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(6000000), salaireDeReferenceLegalIn: BigInt(500000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[53]] as const);
+  r__1 = R.present([result1, loc[81]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[80]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -633,15 +1067,15 @@ export function testCadreUnAn(testCadreUnAnIn: TestCadreUnAnIn): TestCadreUnAn {
   }
   if ((!(R.compareRat(r.moisDeRemuneration, R.Decimal.of("1/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(r.indemniteConventionnelle === BigInt(125000)))) {
     r;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[83]);
   }
   if ((!(r.indemnite === BigInt(125000)))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[84]);
   }
   return { r: r };
 }
@@ -654,29 +1088,29 @@ export function testCadreDeuxAns(testCadreDeuxAnsIn: TestCadreDeuxAnsIn): TestCa
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(24), anneesPleinesIn: BigInt(2), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(6000000), salaireDeReferenceLegalIn: BigInt(500000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[58]] as const);
+  r__1 = R.present([result1, loc[86]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[85]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!(R.compareRat(r.moisDeRemuneration, R.divRatRat(loc[60], R.Decimal.of("2"), R.Decimal.of("3"))) === 0))) {
+  if ((!(R.compareRat(r.moisDeRemuneration, R.divRatRat(loc[88], R.Decimal.of("2"), R.Decimal.of("3"))) === 0))) {
     r;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(r.indemniteConventionnelle === BigInt(333333)))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[89]);
   }
   if ((!(r.indemniteLegale === BigInt(250000)))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(r.indemnite === BigInt(333333)))) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[91]);
   }
   return { r: r };
 }
@@ -689,9 +1123,9 @@ export function testLegalePlusElevee(testLegalePlusEleveeIn: TestLegalePlusEleve
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), salaireDeReferenceLegalIn: BigInt(360000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[65]] as const);
+  r__1 = R.present([result1, loc[93]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[92]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -699,15 +1133,15 @@ export function testLegalePlusElevee(testLegalePlusEleveeIn: TestLegalePlusEleve
   }
   if ((!(r.indemniteConventionnelle === BigInt(375000)))) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!(r.indemniteLegale === BigInt(450000)))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(r.indemnite === BigInt(450000)))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[96]);
   }
   return { r: r };
 }
@@ -720,9 +1154,9 @@ export function testSeptMois(testSeptMoisIn: TestSeptMoisIn): TestSeptMois {
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(7), anneesPleinesIn: BigInt(0), moisCompletsIn: BigInt(7), remunerationDouzeMoisIn: BigInt(6000000), salaireDeReferenceLegalIn: BigInt(500000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[70]] as const);
+  r__1 = R.present([result1, loc[98]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[97]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -730,11 +1164,11 @@ export function testSeptMois(testSeptMoisIn: TestSeptMoisIn): TestSeptMois {
   }
   if ((!(!r.due))) {
     r;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[99]);
   }
   if ((!(r.indemnite === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[100]);
   }
   return { r: r };
 }
@@ -747,9 +1181,9 @@ export function testHuitMois(testHuitMoisIn: TestHuitMoisIn): TestHuitMois {
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(8), anneesPleinesIn: BigInt(0), moisCompletsIn: BigInt(8), remunerationDouzeMoisIn: BigInt(6000000), salaireDeReferenceLegalIn: BigInt(500000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[74]] as const);
+  r__1 = R.present([result1, loc[102]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[101]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -757,15 +1191,15 @@ export function testHuitMois(testHuitMoisIn: TestHuitMoisIn): TestHuitMois {
   }
   if ((!r.due)) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[103]);
   }
-  if ((!(R.compareRat(r.moisDeRemuneration, R.divRatRat(loc[77], R.Decimal.of("1"), R.Decimal.of("6"))) === 0))) {
+  if ((!(R.compareRat(r.moisDeRemuneration, R.divRatRat(loc[105], R.Decimal.of("1"), R.Decimal.of("6"))) === 0))) {
     r;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[104]);
   }
   if ((!(r.indemniteConventionnelle === BigInt(83333)))) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[106]);
   }
   return { r: r };
 }
@@ -778,9 +1212,9 @@ export function testFauteGrave(testFauteGraveIn: TestFauteGraveIn): TestFauteGra
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), salaireDeReferenceLegalIn: BigInt(300000), fauteGraveOuLourdeIn: true });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[80]] as const);
+  r__1 = R.present([result1, loc[108]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[107]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -788,11 +1222,11 @@ export function testFauteGrave(testFauteGraveIn: TestFauteGraveIn): TestFauteGra
   }
   if ((!(!r.due))) {
     r;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[109]);
   }
   if ((!(r.indemnite === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[110]);
   }
   return { r: r };
 }
@@ -805,9 +1239,9 @@ export function testGrandMontant(testGrandMontantIn: TestGrandMontantIn): TestGr
   let arg!: readonly [IndemniteDeLicenciement, R.SourcePosition];
   result = indemniteDeLicenciement({ dateAppreciationIn: R.date(2026, 12, 19), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(36), anneesPleinesIn: BigInt(3), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(30000000000), salaireDeReferenceLegalIn: BigInt(2500000000), fauteGraveOuLourdeIn: false });
   result1 = { applicable: result.applicable, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
-  r__1 = R.present([result1, loc[84]] as const);
+  r__1 = R.present([result1, loc[112]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[83]);
+    R.error("NoValue", loc[111]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -815,17 +1249,172 @@ export function testGrandMontant(testGrandMontantIn: TestGrandMontantIn): TestGr
   }
   if ((!(r.indemniteConventionnelle === BigInt(2500000000)))) {
     r;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[113]);
   }
   if ((!(r.indemniteLegale === BigInt(1875000000)))) {
     r;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[114]);
   }
   if ((!(r.indemnite === BigInt(2500000000)))) {
     r;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[115]);
   }
   return { r: r };
+}
+
+export function testIndemniteDuJour(testIndemniteDuJourIn: TestIndemniteDuJourIn): TestIndemniteDuJour {
+  let avant!: IndemniteDuJour;
+  let result!: IndemniteDuJour;
+  let result1!: IndemniteDuJour;
+  let avant__1!: R.Option<readonly [IndemniteDuJour, R.SourcePosition]>;
+  let arg!: readonly [IndemniteDuJour, R.SourcePosition];
+  let cadre1987!: IndemniteDuJour;
+  let result__1!: IndemniteDuJour;
+  let result1__1!: IndemniteDuJour;
+  let cadre1987__1!: R.Option<readonly [IndemniteDuJour, R.SourcePosition]>;
+  let legale1987!: IndemniteDuJour;
+  let result__2!: IndemniteDuJour;
+  let result1__2!: IndemniteDuJour;
+  let legale1987__1!: R.Option<readonly [IndemniteDuJour, R.SourcePosition]>;
+  let cadre2026!: IndemniteDuJour;
+  let result__3!: IndemniteDuJour;
+  let result1__3!: IndemniteDuJour;
+  let cadre2026__1!: R.Option<readonly [IndemniteDuJour, R.SourcePosition]>;
+  let grande!: IndemniteDuJour;
+  let result__4!: IndemniteDuJour;
+  let result1__4!: IndemniteDuJour;
+  let grande__1!: R.Option<readonly [IndemniteDuJour, R.SourcePosition]>;
+  let testIndemniteDuJour__1!: boolean;
+  let testIndemniteDuJour1!: ArticleDeLIndemnite;
+  let testIndemniteDuJour__2!: boolean;
+  let testIndemniteDuJour2!: ArticleDeLIndemnite;
+  result = indemniteDuJour({ dateAppreciationIn: R.date(1996, 1, 24), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), nombreDeMoisIn: BigInt(12), remunerationTroisMoisIn: BigInt(900000), fauteGraveOuLourdeIn: false, emploiEquivalentProcureIn: false });
+  result1 = { article: result.article, applicable: result.applicable, salaireDeReferenceLegal: result.salaireDeReferenceLegal, due: result.due, moisDeRemuneration: result.moisDeRemuneration, indemniteConventionnelle: result.indemniteConventionnelle, indemniteLegale: result.indemniteLegale, indemnite: result.indemnite };
+  avant__1 = R.present([result1, loc[121]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[116]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = indemniteDuJour({ dateAppreciationIn: R.date(2023, 4, 30), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), nombreDeMoisIn: BigInt(12), remunerationTroisMoisIn: BigInt(900000), fauteGraveOuLourdeIn: false, emploiEquivalentProcureIn: false });
+  result1__1 = { article: result__1.article, applicable: result__1.applicable, salaireDeReferenceLegal: result__1.salaireDeReferenceLegal, due: result__1.due, moisDeRemuneration: result__1.moisDeRemuneration, indemniteConventionnelle: result__1.indemniteConventionnelle, indemniteLegale: result__1.indemniteLegale, indemnite: result__1.indemnite };
+  cadre1987__1 = R.present([result1__1, loc[122]] as const);
+  if (cadre1987__1.tag === "Absent") {
+    R.error("NoValue", loc[117]);
+  }
+  else if (cadre1987__1.tag === "Present") {
+    arg = cadre1987__1.value;
+    cadre1987 = arg[0];
+  }
+  result__2 = indemniteDuJour({ dateAppreciationIn: R.date(2022, 6, 30), categorieIn: R.inj("Etam", R.UNIT, 0), ancienneteMoisIn: BigInt(12), anneesPleinesIn: BigInt(1), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), nombreDeMoisIn: BigInt(12), remunerationTroisMoisIn: BigInt(900000), fauteGraveOuLourdeIn: false, emploiEquivalentProcureIn: false });
+  result1__2 = { article: result__2.article, applicable: result__2.applicable, salaireDeReferenceLegal: result__2.salaireDeReferenceLegal, due: result__2.due, moisDeRemuneration: result__2.moisDeRemuneration, indemniteConventionnelle: result__2.indemniteConventionnelle, indemniteLegale: result__2.indemniteLegale, indemnite: result__2.indemnite };
+  legale1987__1 = R.present([result1__2, loc[123]] as const);
+  if (legale1987__1.tag === "Absent") {
+    R.error("NoValue", loc[118]);
+  }
+  else if (legale1987__1.tag === "Present") {
+    arg = legale1987__1.value;
+    legale1987 = arg[0];
+  }
+  result__3 = indemniteDuJour({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3600000), nombreDeMoisIn: BigInt(12), remunerationTroisMoisIn: BigInt(900000), fauteGraveOuLourdeIn: false, emploiEquivalentProcureIn: false });
+  result1__3 = { article: result__3.article, applicable: result__3.applicable, salaireDeReferenceLegal: result__3.salaireDeReferenceLegal, due: result__3.due, moisDeRemuneration: result__3.moisDeRemuneration, indemniteConventionnelle: result__3.indemniteConventionnelle, indemniteLegale: result__3.indemniteLegale, indemnite: result__3.indemnite };
+  cadre2026__1 = R.present([result1__3, loc[124]] as const);
+  if (cadre2026__1.tag === "Absent") {
+    R.error("NoValue", loc[119]);
+  }
+  else if (cadre2026__1.tag === "Present") {
+    arg = cadre2026__1.value;
+    cadre2026 = arg[0];
+  }
+  result__4 = indemniteDuJour({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), ancienneteMoisIn: BigInt(60), anneesPleinesIn: BigInt(5), moisCompletsIn: BigInt(0), remunerationDouzeMoisIn: BigInt(3000000000), nombreDeMoisIn: BigInt(12), remunerationTroisMoisIn: BigInt(750000000), fauteGraveOuLourdeIn: false, emploiEquivalentProcureIn: false });
+  result1__4 = { article: result__4.article, applicable: result__4.applicable, salaireDeReferenceLegal: result__4.salaireDeReferenceLegal, due: result__4.due, moisDeRemuneration: result__4.moisDeRemuneration, indemniteConventionnelle: result__4.indemniteConventionnelle, indemniteLegale: result__4.indemniteLegale, indemnite: result__4.indemnite };
+  grande__1 = R.present([result1__4, loc[125]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[120]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[126]);
+  }
+  if ((!(avant.indemnite === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[127]);
+  }
+  testIndemniteDuJour1 = cadre1987.article;
+  if (testIndemniteDuJour1.tag === "AucunArticle") {
+    testIndemniteDuJour__1 = false;
+  }
+  else if (testIndemniteDuJour1.tag === "Article19Convention1987") {
+    testIndemniteDuJour__1 = true;
+  }
+  else if (testIndemniteDuJour1.tag === "Article4_5") {
+    testIndemniteDuJour__1 = false;
+  }
+  if ((!testIndemniteDuJour__1)) {
+    cadre1987;
+    R.error("AssertionFailed", loc[128]);
+  }
+  if ((!(cadre1987.salaireDeReferenceLegal === BigInt(300000)))) {
+    cadre1987;
+    R.error("AssertionFailed", loc[129]);
+  }
+  if ((!(cadre1987.indemniteConventionnelle === BigInt(500000)))) {
+    cadre1987;
+    R.error("AssertionFailed", loc[130]);
+  }
+  if ((!(cadre1987.indemniteLegale === BigInt(375000)))) {
+    cadre1987;
+    R.error("AssertionFailed", loc[131]);
+  }
+  if ((!(cadre1987.indemnite === BigInt(500000)))) {
+    cadre1987;
+    R.error("AssertionFailed", loc[132]);
+  }
+  if ((!(legale1987.indemniteConventionnelle === BigInt(0)))) {
+    legale1987;
+    R.error("AssertionFailed", loc[133]);
+  }
+  if ((!legale1987.due)) {
+    legale1987;
+    R.error("AssertionFailed", loc[134]);
+  }
+  if ((!(legale1987.indemniteLegale === BigInt(75000)))) {
+    legale1987;
+    R.error("AssertionFailed", loc[135]);
+  }
+  if ((!(legale1987.indemnite === BigInt(75000)))) {
+    legale1987;
+    R.error("AssertionFailed", loc[136]);
+  }
+  testIndemniteDuJour2 = cadre2026.article;
+  if (testIndemniteDuJour2.tag === "AucunArticle") {
+    testIndemniteDuJour__2 = false;
+  }
+  else if (testIndemniteDuJour2.tag === "Article19Convention1987") {
+    testIndemniteDuJour__2 = false;
+  }
+  else if (testIndemniteDuJour2.tag === "Article4_5") {
+    testIndemniteDuJour__2 = true;
+  }
+  if ((!testIndemniteDuJour__2)) {
+    cadre2026;
+    R.error("AssertionFailed", loc[137]);
+  }
+  if ((!(cadre2026.indemnite === BigInt(500000)))) {
+    cadre2026;
+    R.error("AssertionFailed", loc[138]);
+  }
+  if ((!(grande.indemnite === BigInt(416666667)))) {
+    grande;
+    R.error("AssertionFailed", loc[139]);
+  }
+  return { avant: avant, cadre1987: cadre1987, legale1987: legale1987, cadre2026: cadre2026, grande: grande };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1139,6 +1728,173 @@ export const __tests: Record<string, () => unknown> = {
     }
     testGrandMontantTest = testGrandMontant1;
     return testGrandMontantTest;
+  },
+  "TestIndemnitéDuJour": () => {
+    let testIndemniteDuJour1!: TestIndemniteDuJour;
+    let testIndemniteDuJourTest!: TestIndemniteDuJour;
+    testIndemniteDuJour1 = testIndemniteDuJour({  });
+    if ((!R.eq(loc[7], testIndemniteDuJour1.avant.article, R.inj("AucunArticle", R.UNIT, 0)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.avant.applicable === false))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.avant.salaireDeReferenceLegal === BigInt(0)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for salaire_de_référence_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.avant.due === false))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testIndemniteDuJour1.avant.moisDeRemuneration, R.Decimal.of("0")) === 0))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for mois_de_rémunération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.avant.indemniteConventionnelle === BigInt(0)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for indemnité_conventionnelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.avant.indemniteLegale === BigInt(0)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for indemnité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.avant.indemnite === BigInt(0)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for indemnité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testIndemniteDuJour1.cadre1987.article, R.inj("Article19Convention1987", R.UNIT, 1)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre1987.applicable === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre1987.salaireDeReferenceLegal === BigInt(300000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for salaire_de_référence_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre1987.due === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testIndemniteDuJour1.cadre1987.moisDeRemuneration, R.Decimal.of("5/3")) === 0))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for mois_de_rémunération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre1987.indemniteConventionnelle === BigInt(500000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for indemnité_conventionnelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre1987.indemniteLegale === BigInt(375000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for indemnité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre1987.indemnite === BigInt(500000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for indemnité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testIndemniteDuJour1.legale1987.article, R.inj("Article19Convention1987", R.UNIT, 1)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.legale1987.applicable === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.legale1987.salaireDeReferenceLegal === BigInt(300000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for salaire_de_référence_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.legale1987.due === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testIndemniteDuJour1.legale1987.moisDeRemuneration, R.Decimal.of("0")) === 0))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for mois_de_rémunération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.legale1987.indemniteConventionnelle === BigInt(0)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for indemnité_conventionnelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.legale1987.indemniteLegale === BigInt(75000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for indemnité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.legale1987.indemnite === BigInt(75000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for indemnité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testIndemniteDuJour1.cadre2026.article, R.inj("Article4_5", R.UNIT, 2)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre2026.applicable === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre2026.salaireDeReferenceLegal === BigInt(300000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for salaire_de_référence_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre2026.due === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testIndemniteDuJour1.cadre2026.moisDeRemuneration, R.Decimal.of("5/3")) === 0))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for mois_de_rémunération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre2026.indemniteConventionnelle === BigInt(500000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for indemnité_conventionnelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre2026.indemniteLegale === BigInt(375000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for indemnité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.cadre2026.indemnite === BigInt(500000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for indemnité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testIndemniteDuJour1.grande.article, R.inj("Article4_5", R.UNIT, 2)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.grande.applicable === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.grande.salaireDeReferenceLegal === BigInt(250000000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for salaire_de_référence_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.grande.due === true))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testIndemniteDuJour1.grande.moisDeRemuneration, R.Decimal.of("5/3")) === 0))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for mois_de_rémunération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.grande.indemniteConventionnelle === BigInt(416666667)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for indemnité_conventionnelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.grande.indemniteLegale === BigInt(312500000)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for indemnité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndemniteDuJour1.grande.indemnite === BigInt(416666667)))) {
+      testIndemniteDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for indemnité: inconsistency between interpreter and runtime detected");
+    }
+    testIndemniteDuJourTest = testIndemniteDuJour1;
+    return testIndemniteDuJourTest;
   },
 }
 

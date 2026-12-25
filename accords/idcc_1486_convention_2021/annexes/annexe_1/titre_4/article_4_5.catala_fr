@@ -1,6 +1,9 @@
 > Module Idcc1486_ccn_4_5
 
 > Usage de Travail_r1234_2
+> Usage de Travail_r1234_4
+> Usage de Travail_l1234_9
+> Usage de Idcc1486_ccn_1987_19
 
 ## Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.5
 
@@ -22,6 +25,15 @@ ETAM, les tranches se cumulent comme celles de l'article R. 1234-2 (1/4 pour
 les dix premières années, 1/3 pour les suivantes) ; pour les IC, à partir de
 2 ans, 1/3 pour chaque année, les premières comprises. Avant le 1er mai 2023,
 les articles 18 et 19 de la convention de 1987.
+
+IndemnitéDuJour donne l'indemnité de licenciement de l'article qui la fixe le
+jour, à côté de l'indemnité légale, la plus élevée s'appliquant : cet article
+à compter du 1er mai 2023 ; avant, l'article 19 de la convention de 1987 (et
+l'article 18 qu'il applique), avec l'indemnité légale de l'article R. 1234-2
+du code du travail due selon l'article L. 1234-9. Le salaire de référence de
+l'indemnité légale est celui de l'article R. 1234-4, à partir des
+rémunérations des douze et des trois derniers mois. Sans rédaction des
+articles du code du travail, l'indemnité légale est nulle.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -54,6 +66,35 @@ déclaration champ d'application IndemnitéDeLicenciement:
   interne texte contenu Texte
   interne années_de_présence contenu décimal
   résultat applicable contenu booléen
+  résultat due contenu booléen
+  résultat mois_de_rémunération contenu décimal
+  résultat indemnité_conventionnelle contenu argent
+  résultat indemnité_légale contenu argent
+  résultat indemnité contenu argent
+
+déclaration énumération ArticleDeLIndemnité:
+  -- AucunArticle
+  -- Article19Convention1987
+  -- Article4_5
+
+déclaration champ d'application IndemnitéDuJour:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  entrée ancienneté_mois contenu entier
+  entrée années_pleines contenu entier
+  entrée mois_complets contenu entier
+  entrée rémunération_douze_mois contenu argent
+  # Mois de rémunération connus sur les douze derniers (article R. 1234-4).
+  entrée nombre_de_mois contenu entier
+  entrée rémunération_trois_mois contenu argent
+  entrée faute_grave_ou_lourde contenu booléen
+  # Article 18 de la convention de 1987 : un emploi équivalent procuré.
+  entrée emploi_équivalent_procuré contenu booléen
+  interne article_4_5 contenu IndemnitéDeLicenciement
+  interne article_19 contenu Idcc1486_ccn_1987_19.IndemnitéDeLicenciement
+  résultat article contenu ArticleDeLIndemnité
+  résultat applicable contenu booléen
+  résultat salaire_de_référence_légal contenu argent
   résultat due contenu booléen
   résultat mois_de_rémunération contenu décimal
   résultat indemnité_conventionnelle contenu argent
@@ -174,6 +215,98 @@ champ d'application IndemnitéDeLicenciement:
     si indemnité_conventionnelle >= indemnité_légale
     alors indemnité_conventionnelle
     sinon indemnité_légale
+```
+
+### Indemnité du jour
+
+```catala
+champ d'application IndemnitéDuJour:
+  définition salaire_de_référence_légal égal à
+    si (résultat de Travail_r1234_4.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Travail_r1234_4.Texte.AucunTexte
+    alors 0 €
+    sinon
+      (résultat de Travail_r1234_4.SalaireDeRéférence avec {
+        -- date_appréciation: date_appréciation
+        -- rémunération_douze_mois: rémunération_douze_mois
+        -- nombre_de_mois: nombre_de_mois
+        -- rémunération_trois_mois: rémunération_trois_mois }).salaire_de_référence
+  définition article_4_5 égal à
+    résultat de IndemnitéDeLicenciement avec {
+      -- date_appréciation: date_appréciation
+      -- catégorie: catégorie
+      -- ancienneté_mois: ancienneté_mois
+      -- années_pleines: années_pleines
+      -- mois_complets: mois_complets
+      -- rémunération_douze_mois: rémunération_douze_mois
+      -- salaire_de_référence_légal: salaire_de_référence_légal
+      -- faute_grave_ou_lourde: faute_grave_ou_lourde }
+  définition article_19 égal à
+    résultat de Idcc1486_ccn_1987_19.IndemnitéDeLicenciement avec {
+      -- date_appréciation: date_appréciation
+      -- catégorie: (
+        selon catégorie sous forme
+        -- Etam: Idcc1486_ccn_1987_19.Catégorie.Etam
+        -- IngénieurOuCadre: Idcc1486_ccn_1987_19.Catégorie.IngénieurOuCadre)
+      -- ancienneté_mois: ancienneté_mois
+      -- années_pleines: années_pleines
+      -- mois_complets: mois_complets
+      -- rémunération_douze_mois: rémunération_douze_mois
+      -- faute_grave_ou_lourde: faute_grave_ou_lourde
+      -- emploi_équivalent_procuré: emploi_équivalent_procuré }
+  définition article égal à
+    si article_4_5.applicable alors Article4_5
+    sinon si article_19.applicable alors Article19Convention1987
+    sinon AucunArticle
+  définition applicable égal à non (article sous forme AucunArticle)
+  définition mois_de_rémunération égal à
+    selon article sous forme
+    -- AucunArticle: 0,0
+    -- Article19Convention1987: article_19.mois_de_rémunération
+    -- Article4_5: article_4_5.mois_de_rémunération
+  définition indemnité_conventionnelle égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- Article19Convention1987: article_19.indemnité
+    -- Article4_5: article_4_5.indemnité_conventionnelle
+  # Avant le 1er mai 2023 : l'indemnité légale (articles L. 1234-9 et
+  # R. 1234-2 du code du travail) quand le salarié y a droit.
+  définition indemnité_légale égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- Article4_5: article_4_5.indemnité_légale
+    -- Article19Convention1987:
+      si (résultat de Travail_l1234_9.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Travail_l1234_9.Texte.AucunTexte
+        ou (résultat de Travail_r1234_2.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Travail_r1234_2.Texte.AucunTexte
+      alors 0 €
+      sinon si non (résultat de Travail_l1234_9.DroitIndemnité avec {
+          -- date_appréciation: date_appréciation
+          -- contrat_à_durée_indéterminée: vrai
+          -- mois_ancienneté: ancienneté_mois
+          -- faute_grave: faute_grave_ou_lourde }).droit
+      alors 0 €
+      sinon
+        (résultat de Travail_r1234_2.IndemnitéMinimale avec {
+          -- date_appréciation: date_appréciation
+          -- salaire_de_référence: salaire_de_référence_légal
+          -- années_pleines: années_pleines
+          -- mois_complets: mois_complets }).indemnité
+  définition due égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- Article19Convention1987: article_19.due ou indemnité_légale > 0 €
+    -- Article4_5: article_4_5.due
+  définition indemnité égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- Article4_5: article_4_5.indemnité
+    -- Article19Convention1987:
+      Argent.max de indemnité_conventionnelle, indemnité_légale
 ```
 
 ### Tests
@@ -374,4 +507,64 @@ champ d'application TestGrandMontant:
   assertion r.indemnité_conventionnelle = 25 000 000 €
   assertion r.indemnité_légale = 18 750 000 €
   assertion r.indemnité = 25 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIndemnitéDuJour:
+  résultat avant contenu IndemnitéDuJour
+  résultat cadre_1987 contenu IndemnitéDuJour
+  résultat légale_1987 contenu IndemnitéDuJour
+  résultat cadre_2026 contenu IndemnitéDuJour
+  résultat grande contenu IndemnitéDuJour
+
+champ d'application TestIndemnitéDuJour:
+  définition avant égal à résultat de IndemnitéDuJour avec {
+    -- date_appréciation: |1996-01-24| -- catégorie: Etam
+    -- ancienneté_mois: 60 -- années_pleines: 5 -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 € -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 9 000 € -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  # Cadre, 5 ans, 3 000 € par mois, avant le 1er mai 2023 : 5/3 de mois
+  # (5 000 €) contre 1,25 mois d'indemnité légale (3 750 €).
+  définition cadre_1987 égal à résultat de IndemnitéDuJour avec {
+    -- date_appréciation: |2023-04-30| -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 60 -- années_pleines: 5 -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 € -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 9 000 € -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  # ETAM, 1 an : pas d'indemnité conventionnelle, l'indemnité légale.
+  définition légale_1987 égal à résultat de IndemnitéDuJour avec {
+    -- date_appréciation: |2022-06-30| -- catégorie: Etam
+    -- ancienneté_mois: 12 -- années_pleines: 1 -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 € -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 9 000 € -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  définition cadre_2026 égal à résultat de IndemnitéDuJour avec {
+    -- date_appréciation: |2026-06-30| -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 60 -- années_pleines: 5 -- mois_complets: 0
+    -- rémunération_douze_mois: 36 000 € -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 9 000 € -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de IndemnitéDuJour avec {
+    -- date_appréciation: |2026-06-30| -- catégorie: IngénieurOuCadre
+    -- ancienneté_mois: 60 -- années_pleines: 5 -- mois_complets: 0
+    -- rémunération_douze_mois: 30 000 000 € -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 7 500 000 € -- faute_grave_ou_lourde: faux
+    -- emploi_équivalent_procuré: faux }
+  assertion non avant.applicable
+  assertion avant.indemnité = 0 €
+  assertion cadre_1987.article sous forme Article19Convention1987
+  assertion cadre_1987.salaire_de_référence_légal = 3 000 €
+  assertion cadre_1987.indemnité_conventionnelle = 5 000 €
+  assertion cadre_1987.indemnité_légale = 3 750 €
+  assertion cadre_1987.indemnité = 5 000 €
+  assertion légale_1987.indemnité_conventionnelle = 0 €
+  assertion légale_1987.due
+  assertion légale_1987.indemnité_légale = 750 €
+  assertion légale_1987.indemnité = 750 €
+  assertion cadre_2026.article sous forme Article4_5
+  assertion cadre_2026.indemnité = 5 000 €
+  assertion grande.indemnité = 4 166 666,67 €
 ```
