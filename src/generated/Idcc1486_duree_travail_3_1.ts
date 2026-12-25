@@ -17,49 +17,116 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as arrete2005_12_02_636240_1 from "./Arrete_2005_12_02_636240_1.js"
+import * as arrete2006_11_15_616003_1 from "./Arrete_2006_11_15_616003_1.js"
+import * as arrete2007_10_30_651144_1 from "./Arrete_2007_10_30_651144_1.js"
+import * as arrete2009_11_18_334833_1 from "./Arrete_2009_11_18_334833_1.js"
+import * as arrete2010_11_26_140577_1 from "./Arrete_2010_11_26_140577_1.js"
+import * as arrete2011_12_30_060928_1 from "./Arrete_2011_12_30_060928_1.js"
+import * as arrete2011_12_30_060928_2 from "./Arrete_2011_12_30_060928_2.js"
+import * as arrete2012_12_12_805244_1 from "./Arrete_2012_12_12_805244_1.js"
+import * as arrete2013_11_07_214098_1 from "./Arrete_2013_11_07_214098_1.js"
+import * as arrete2014_11_26_862934_1 from "./Arrete_2014_11_26_862934_1.js"
+import * as arrete2015_12_17_680291_1 from "./Arrete_2015_12_17_680291_1.js"
+import * as arrete2016_12_05_578230_1 from "./Arrete_2016_12_05_578230_1.js"
+import * as arrete2017_12_05_171732_1 from "./Arrete_2017_12_05_171732_1.js"
+import * as arrete2018_12_11_814803_1 from "./Arrete_2018_12_11_814803_1.js"
+import * as arrete2019_12_02_440180_1 from "./Arrete_2019_12_02_440180_1.js"
+import * as arrete2020_12_22_748904_1 from "./Arrete_2020_12_22_748904_1.js"
+import * as arrete2021_12_15_514684_1 from "./Arrete_2021_12_15_514684_1.js"
+import * as arrete2022_12_09_745084_1 from "./Arrete_2022_12_09_745084_1.js"
+import * as arrete2023_12_19_708693_1 from "./Arrete_2023_12_19_708693_1.js"
+import * as arrete2024_12_19_854392_1 from "./Arrete_2024_12_19_854392_1.js"
+import * as arrete2025_12_22_143451_1 from "./Arrete_2025_12_22_143451_1.js"
+import * as arrete2026_11_18_159295_1 from "./Arrete_2026_11_18_159295_1.js"
+import * as decret2001_1069_1 from "./Decret_2001_1069_1.js"
+import * as decret2002_1374_2 from "./Decret_2002_1374_2.js"
+import * as decret2003_1159_1 from "./Decret_2003_1159_1.js"
+import * as decret2004_1292_1 from "./Decret_2004_1292_1.js"
+import * as decret2008_1394_1 from "./Decret_2008_1394_1.js"
+import * as securiteSocialeD242_19 from "./Securite_sociale_d242_19.js"
 
-const $P0 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 25, 12, 25, 17, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P1 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 34, 12, 34, 22, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P2 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 36, 12, 36, 34, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P3 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 37, 12, 37, 27, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P4 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 39, 12, 39, 20, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P5 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 40, 12, 40, 20, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P6 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 48, 27, 48, 37, ["Texte applicable", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P7 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 53, 22, 53, 53, ["Texte applicable", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P8 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 61, 5, 62, 57, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P9 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 63, 32, 63, 65, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P10 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 63, 37, 63, 42, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P11 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 65, 44, 65, 47, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P12 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 67, 37, 67, 41, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P13 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 69, 5, 70, 71, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P14 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 72, 5, 72, 52, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P15 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 131, 5, 131, 10, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P16 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 132, 22, 132, 60, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P17 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 137, 5, 137, 10, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P18 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 139, 5, 139, 61, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P19 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 147, 12, 147, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P20 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 150, 23, 154, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P21 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 155, 3, 155, 29, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P22 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 156, 3, 156, 27, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P23 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 162, 12, 162, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P24 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 165, 23, 169, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P25 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 170, 3, 170, 48, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P26 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 171, 3, 171, 30, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P27 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 172, 3, 172, 34, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P28 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 173, 3, 173, 23, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P29 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 179, 12, 179, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P30 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 182, 23, 186, 44, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P31 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 187, 3, 187, 34, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P32 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 188, 3, 188, 27, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P33 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 194, 12, 194, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P34 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 197, 23, 201, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P35 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 202, 3, 202, 48, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P36 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 203, 3, 203, 34, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P37 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 204, 3, 204, 27, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P38 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 210, 12, 210, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P39 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 213, 23, 217, 46, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P40 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 218, 3, 218, 53, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
-const $P41 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 219, 3, 219, 23, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P0 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 31, 12, 31, 17, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P1 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 40, 12, 40, 22, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P2 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 42, 12, 42, 34, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P3 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 43, 12, 43, 27, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P4 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 45, 12, 45, 20, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P5 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 46, 12, 46, 20, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P6 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 54, 12, 54, 22, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P7 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 55, 12, 55, 43, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P8 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 56, 12, 56, 34, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P9 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 57, 12, 57, 27, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P10 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 58, 12, 58, 20, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P11 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 59, 12, 59, 20, ["Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P12 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 67, 27, 67, 37, ["Texte applicable", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P13 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 72, 22, 72, 53, ["Texte applicable", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P14 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 80, 5, 81, 57, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P15 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 82, 32, 82, 65, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P16 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 82, 37, 82, 42, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P17 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 84, 44, 84, 47, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P18 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 86, 37, 86, 41, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P19 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 88, 5, 89, 71, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P20 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 91, 5, 91, 52, ["Règles communes", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P21 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 150, 5, 150, 10, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P22 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 151, 22, 151, 60, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P23 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 156, 5, 156, 10, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P24 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 158, 5, 158, 61, ["Version à compter du 2000-01-01", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P25 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 166, 5, 167, 50, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P26 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 169, 5, 169, 82, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P27 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 169, 8, 169, 23, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P28 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 169, 41, 169, 56, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P29 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 171, 5, 175, 56, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P30 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 176, 32, 176, 40, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P31 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 176, 32, 176, 81, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P32 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 176, 55, 176, 70, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P33 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 178, 5, 178, 66, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P34 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 178, 25, 178, 33, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P35 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 179, 37, 179, 75, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P36 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 179, 51, 179, 59, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P37 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 180, 30, 180, 77, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P38 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 180, 50, 180, 58, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P39 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 181, 30, 181, 61, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P40 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 181, 44, 181, 52, ["Plancher au plafond du jour", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P41 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 189, 12, 189, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P42 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 192, 23, 196, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P43 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 197, 3, 197, 29, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P44 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 198, 3, 198, 27, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P45 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 204, 12, 204, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P46 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 207, 23, 211, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P47 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 212, 3, 212, 48, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P48 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 213, 3, 213, 30, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P49 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 214, 3, 214, 34, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P50 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 215, 3, 215, 23, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P51 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 221, 12, 221, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P52 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 224, 23, 228, 44, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P53 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 229, 3, 229, 34, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P54 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 230, 3, 230, 27, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P55 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 236, 12, 236, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P56 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 239, 23, 243, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P57 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 244, 3, 244, 48, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P58 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 245, 3, 245, 34, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P59 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 246, 3, 246, 27, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P60 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 252, 12, 252, 13, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P61 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 255, 23, 259, 46, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P62 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 260, 3, 260, 53, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P63 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 261, 3, 261, 23, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P64 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 267, 12, 267, 17, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P65 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 268, 12, 268, 17, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P66 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 269, 12, 269, 21, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P67 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 270, 12, 270, 18, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P68 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 273, 27, 275, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P69 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 278, 27, 280, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P70 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 282, 31, 284, 41, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P71 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 286, 28, 288, 45, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P72 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 289, 3, 289, 33, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P73 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 290, 3, 290, 31, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P74 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 291, 3, 291, 61, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P75 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 292, 3, 292, 38, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P76 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 293, 3, 293, 31, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P77 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 294, 3, 294, 42, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P78 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 295, 3, 295, 31, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P79 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 296, 3, 296, 43, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
+const $P80 = R.pos("accords/idcc_1486_accord_1999_06_22_duree_du_travail/chapitre_2/realisation_de_missions/article_3_1.catala_fr", 297, 3, 297, 28, ["Tests", "Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -75,6 +142,15 @@ export interface TexteApplicable {
 
 export interface PlancherRealisationDeMissions {
   readonly applicable: boolean;
+  readonly plancherConventionnel: R.Money;
+  readonly plafondAtteint: boolean;
+  readonly plancher: R.Money;
+  readonly conforme: boolean;
+}
+
+export interface PlancherDuJour {
+  readonly applicable: boolean;
+  readonly plafondAnnuelSecuriteSociale: R.Money;
   readonly plancherConventionnel: R.Money;
   readonly plafondAtteint: boolean;
   readonly plancher: R.Money;
@@ -101,6 +177,13 @@ export interface TestGrandMontant {
   readonly r: PlancherRealisationDeMissions;
 }
 
+export interface TestPlancherDuJour {
+  readonly avant: PlancherDuJour;
+  readonly r2026: PlancherDuJour;
+  readonly auDessus: PlancherDuJour;
+  readonly grande: PlancherDuJour;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -109,6 +192,12 @@ export interface PlancherRealisationDeMissionsIn {
   readonly dateAppreciationIn: R.CDate;
   readonly salaireMinimalMensuelIn: R.Money;
   readonly plafondAnnuelSecuriteSocialeIn: R.Money;
+  readonly remunerationAnnuelleIn: R.Money;
+}
+
+export interface PlancherDuJourIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly salaireMinimalMensuelIn: R.Money;
   readonly remunerationAnnuelleIn: R.Money;
 }
 
@@ -127,7 +216,10 @@ export interface TestMinimumPlusEleveIn {
 export interface TestGrandMontantIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41];
+export interface TestPlancherDuJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -138,12 +230,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2000, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Idcc1486dureetravail2000_01_01", R.UNIT, 1), loc[7]] as const);
+    texte1 = R.present([R.inj("Idcc1486dureetravail2000_01_01", R.UNIT, 1), loc[13]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -194,9 +286,9 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
   remunerationAnnuelle = plancherRealisationDeMissionsIn.remunerationAnnuelleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[14]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -208,7 +300,7 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
   else if (applicable1.tag === "Idcc1486dureetravail2000_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[15]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -217,7 +309,7 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -230,12 +322,12 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
     plancherConventionnel1__1 = true;
   }
   if (plancherConventionnel1__1) {
-    plancherConventionnel1 = R.present([R.multMonRat(R.multMonRat(salaireMinimalMensuel, R.Decimal.of("12")), R.Decimal.of("23/20")), loc[16]] as const);
+    plancherConventionnel1 = R.present([R.multMonRat(R.multMonRat(salaireMinimalMensuel, R.Decimal.of("12")), R.Decimal.of("23/20")), loc[22]] as const);
   } else {
      plancherConventionnel1 = R.absent;
   }
   if (plancherConventionnel1.tag === "Absent") {
-    plancherConventionnel__1 = R.present([BigInt(0), loc[11]] as const);
+    plancherConventionnel__1 = R.present([BigInt(0), loc[17]] as const);
   }
   else if (plancherConventionnel1.tag === "Present") {
     x = plancherConventionnel1.value;
@@ -249,7 +341,7 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
     plancherConventionnel = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -262,12 +354,12 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
     plafondAtteint1__1 = true;
   }
   if (plafondAtteint1__1) {
-    plafondAtteint1 = R.present([(remunerationAnnuelle >= plafondAnnuelSecuriteSociale), loc[18]] as const);
+    plafondAtteint1 = R.present([(remunerationAnnuelle >= plafondAnnuelSecuriteSociale), loc[24]] as const);
   } else {
      plafondAtteint1 = R.absent;
   }
   if (plafondAtteint1.tag === "Absent") {
-    plafondAtteint__1 = R.present([false, loc[12]] as const);
+    plafondAtteint__1 = R.present([false, loc[18]] as const);
   }
   else if (plafondAtteint1.tag === "Present") {
     x = plafondAtteint1.value;
@@ -285,7 +377,7 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
   } else {
      plancher__1 = plafondAnnuelSecuriteSociale;
   }
-  plancher__2 = R.present([plancher__1, loc[13]] as const);
+  plancher__2 = R.present([plancher__1, loc[19]] as const);
   if (plancher__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -293,7 +385,7 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
     arg = plancher__2.value;
     plancher = arg[0];
   }
-  conforme__1 = R.present([(applicable && (remunerationAnnuelle >= plancher)), loc[14]] as const);
+  conforme__1 = R.present([(applicable && (remunerationAnnuelle >= plancher)), loc[20]] as const);
   if (conforme__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -304,6 +396,171 @@ export function plancherRealisationDeMissions(plancherRealisationDeMissionsIn: P
   return { applicable: applicable, plancherConventionnel: plancherConventionnel, plafondAtteint: plafondAtteint, plancher: plancher, conforme: conforme };
 }
 
+export function plancherDuJour(plancherDuJourIn: PlancherDuJourIn): PlancherDuJour {
+  let dateAppreciation!: R.CDate;
+  let salaireMinimalMensuel!: R.Money;
+  let remunerationAnnuelle!: R.Money;
+  let plafondDuJour!: R.Option<readonly [securiteSocialeD242_19.PlafondDuJour, R.SourcePosition]>;
+  let result!: securiteSocialeD242_19.PlafondDuJour;
+  let result1!: securiteSocialeD242_19.PlafondDuJour;
+  let plafondAnnuelSecuriteSociale!: R.Money;
+  let plafondAnnuelSecuriteSociale__1!: R.Money;
+  let plafondAnnuelSecuriteSociale1!: securiteSocialeD242_19.PlafondDuJour;
+  let arg!: any;
+  let plafondAnnuelSecuriteSociale1__1!: securiteSocialeD242_19.PlafondDuJour;
+  let plafondAnnuelSecuriteSociale__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let missions!: R.Option<readonly [PlancherRealisationDeMissions, R.SourcePosition]>;
+  let result__1!: PlancherRealisationDeMissions;
+  let result1__1!: PlancherRealisationDeMissions;
+  let applicable!: boolean;
+  let applicable__1!: PlancherRealisationDeMissions;
+  let applicable__2!: securiteSocialeD242_19.PlafondDuJour;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let plancherConventionnel!: R.Money;
+  let plancherConventionnel__1!: R.Money;
+  let plancherConventionnel1!: PlancherRealisationDeMissions;
+  let plancherConventionnel__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafondAtteint!: boolean;
+  let plafondAtteint__1!: PlancherRealisationDeMissions;
+  let plafondAtteint__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let plancher!: R.Money;
+  let plancher__1!: R.Money;
+  let plancher1!: PlancherRealisationDeMissions;
+  let plancher__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let conforme!: boolean;
+  let conforme__1!: PlancherRealisationDeMissions;
+  let conforme__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = plancherDuJourIn.dateAppreciationIn;
+  salaireMinimalMensuel = plancherDuJourIn.salaireMinimalMensuelIn;
+  remunerationAnnuelle = plancherDuJourIn.remunerationAnnuelleIn;
+  result = securiteSocialeD242_19.plafondDuJour({ dateAppreciationIn: dateAppreciation });
+  result1 = { applicable: result.applicable, texteDuPlafond: result.texteDuPlafond, anneeDuTexte: result.anneeDuTexte, provisoire: result.provisoire, selonCetArticle: result.selonCetArticle, valeurMensuelle: result.valeurMensuelle, valeurJournaliere: result.valeurJournaliere, valeurHoraire: result.valeurHoraire, valeurAnnuelle: result.valeurAnnuelle };
+  plafondDuJour = R.present([result1, loc[25]] as const);
+  if (plafondDuJour.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (plafondDuJour.tag === "Present") {
+    arg = plafondDuJour.value;
+    plafondAnnuelSecuriteSociale1 = arg[0];
+  }
+  if (plafondAnnuelSecuriteSociale1.applicable) {
+    if (plafondDuJour.tag === "Absent") {
+      R.error("NoValue", loc[28]);
+    }
+    else if (plafondDuJour.tag === "Present") {
+      arg = plafondDuJour.value;
+      plafondAnnuelSecuriteSociale1__1 = arg[0];
+    }
+    plafondAnnuelSecuriteSociale__1 = plafondAnnuelSecuriteSociale1__1.valeurAnnuelle;
+  } else {
+     plafondAnnuelSecuriteSociale__1 = BigInt(0);
+  }
+  plafondAnnuelSecuriteSociale__2 = R.present([plafondAnnuelSecuriteSociale__1, loc[26]] as const);
+  if (plafondAnnuelSecuriteSociale__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (plafondAnnuelSecuriteSociale__2.tag === "Present") {
+    arg = plafondAnnuelSecuriteSociale__2.value;
+    plafondAnnuelSecuriteSociale = arg[0];
+  }
+  result__1 = plancherRealisationDeMissions({ dateAppreciationIn: dateAppreciation, salaireMinimalMensuelIn: salaireMinimalMensuel, plafondAnnuelSecuriteSocialeIn: plafondAnnuelSecuriteSociale, remunerationAnnuelleIn: remunerationAnnuelle });
+  result1__1 = { applicable: result__1.applicable, plancherConventionnel: result__1.plancherConventionnel, plafondAtteint: result__1.plafondAtteint, plancher: result__1.plancher, conforme: result__1.conforme };
+  missions = R.present([result1__1, loc[29]] as const);
+  if (missions.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (missions.tag === "Present") {
+    arg = missions.value;
+    applicable__1 = arg[0];
+  }
+  if (plafondDuJour.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (plafondDuJour.tag === "Present") {
+    arg = plafondDuJour.value;
+    applicable__2 = arg[0];
+  }
+  applicable__3 = R.present([(applicable__1.applicable && applicable__2.applicable), loc[31]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    if (missions.tag === "Absent") {
+      R.error("NoValue", loc[34]);
+    }
+    else if (missions.tag === "Present") {
+      arg = missions.value;
+      plancherConventionnel1 = arg[0];
+    }
+    plancherConventionnel__1 = plancherConventionnel1.plancherConventionnel;
+  } else {
+     plancherConventionnel__1 = BigInt(0);
+  }
+  plancherConventionnel__2 = R.present([plancherConventionnel__1, loc[33]] as const);
+  if (plancherConventionnel__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (plancherConventionnel__2.tag === "Present") {
+    arg = plancherConventionnel__2.value;
+    plancherConventionnel = arg[0];
+  }
+  if (missions.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (missions.tag === "Present") {
+    arg = missions.value;
+    plafondAtteint__1 = arg[0];
+  }
+  plafondAtteint__2 = R.present([(applicable && plafondAtteint__1.plafondAtteint), loc[35]] as const);
+  if (plafondAtteint__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (plafondAtteint__2.tag === "Present") {
+    arg = plafondAtteint__2.value;
+    plafondAtteint = arg[0];
+  }
+  if (applicable) {
+    if (missions.tag === "Absent") {
+      R.error("NoValue", loc[38]);
+    }
+    else if (missions.tag === "Present") {
+      arg = missions.value;
+      plancher1 = arg[0];
+    }
+    plancher__1 = plancher1.plancher;
+  } else {
+     plancher__1 = BigInt(0);
+  }
+  plancher__2 = R.present([plancher__1, loc[37]] as const);
+  if (plancher__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (plancher__2.tag === "Present") {
+    arg = plancher__2.value;
+    plancher = arg[0];
+  }
+  if (missions.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (missions.tag === "Present") {
+    arg = missions.value;
+    conforme__1 = arg[0];
+  }
+  conforme__2 = R.present([(applicable && conforme__1.conforme), loc[39]] as const);
+  if (conforme__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (conforme__2.tag === "Present") {
+    arg = conforme__2.value;
+    conforme = arg[0];
+  }
+  return { applicable: applicable, plafondAnnuelSecuriteSociale: plafondAnnuelSecuriteSociale, plancherConventionnel: plancherConventionnel, plafondAtteint: plafondAtteint, plancher: plancher, conforme: conforme };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let r!: PlancherRealisationDeMissions;
   let result!: PlancherRealisationDeMissions;
@@ -312,9 +569,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let arg!: readonly [PlancherRealisationDeMissions, R.SourcePosition];
   result = plancherRealisationDeMissions({ dateAppreciationIn: R.date(1999, 12, 31), salaireMinimalMensuelIn: BigInt(253000), plafondAnnuelSecuriteSocialeIn: BigInt(4806000), remunerationAnnuelleIn: BigInt(5000000) });
   result1 = { applicable: result.applicable, plancherConventionnel: result.plancherConventionnel, plafondAtteint: result.plafondAtteint, plancher: result.plancher, conforme: result.conforme };
-  r__1 = R.present([result1, loc[20]] as const);
+  r__1 = R.present([result1, loc[42]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[41]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -322,11 +579,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { r: r };
 }
@@ -339,9 +596,9 @@ export function testPlafondPlusEleve(testPlafondPlusEleveIn: TestPlafondPlusElev
   let arg!: readonly [PlancherRealisationDeMissions, R.SourcePosition];
   result = plancherRealisationDeMissions({ dateAppreciationIn: R.date(2026, 12, 19), salaireMinimalMensuelIn: BigInt(253000), plafondAnnuelSecuriteSocialeIn: BigInt(4806000), remunerationAnnuelleIn: BigInt(4806000) });
   result1 = { applicable: result.applicable, plancherConventionnel: result.plancherConventionnel, plafondAtteint: result.plafondAtteint, plancher: result.plancher, conforme: result.conforme };
-  r__1 = R.present([result1, loc[24]] as const);
+  r__1 = R.present([result1, loc[46]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[45]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -349,19 +606,19 @@ export function testPlafondPlusEleve(testPlafondPlusEleveIn: TestPlafondPlusElev
   }
   if ((!(r.plancherConventionnel === BigInt(3491400)))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!r.plafondAtteint)) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(r.plancher === BigInt(4806000)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[50]);
   }
   return { r: r };
 }
@@ -374,9 +631,9 @@ export function testSousLePlafond(testSousLePlafondIn: TestSousLePlafondIn): Tes
   let arg!: readonly [PlancherRealisationDeMissions, R.SourcePosition];
   result = plancherRealisationDeMissions({ dateAppreciationIn: R.date(2026, 12, 19), salaireMinimalMensuelIn: BigInt(253000), plafondAnnuelSecuriteSocialeIn: BigInt(4806000), remunerationAnnuelleIn: BigInt(4805999) });
   result1 = { applicable: result.applicable, plancherConventionnel: result.plancherConventionnel, plafondAtteint: result.plafondAtteint, plancher: result.plancher, conforme: result.conforme };
-  r__1 = R.present([result1, loc[30]] as const);
+  r__1 = R.present([result1, loc[52]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[51]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -384,11 +641,11 @@ export function testSousLePlafond(testSousLePlafondIn: TestSousLePlafondIn): Tes
   }
   if ((!(!r.plafondAtteint))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[54]);
   }
   return { r: r };
 }
@@ -401,9 +658,9 @@ export function testMinimumPlusEleve(testMinimumPlusEleveIn: TestMinimumPlusElev
   let arg!: readonly [PlancherRealisationDeMissions, R.SourcePosition];
   result = plancherRealisationDeMissions({ dateAppreciationIn: R.date(2026, 12, 19), salaireMinimalMensuelIn: BigInt(575500), plafondAnnuelSecuriteSocialeIn: BigInt(4806000), remunerationAnnuelleIn: BigInt(7900000) });
   result1 = { applicable: result.applicable, plancherConventionnel: result.plancherConventionnel, plafondAtteint: result.plafondAtteint, plancher: result.plancher, conforme: result.conforme };
-  r__1 = R.present([result1, loc[34]] as const);
+  r__1 = R.present([result1, loc[56]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[55]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -411,15 +668,15 @@ export function testMinimumPlusEleve(testMinimumPlusEleveIn: TestMinimumPlusElev
   }
   if ((!(r.plancherConventionnel === BigInt(7941900)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(r.plancher === BigInt(7941900)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
@@ -432,9 +689,9 @@ export function testGrandMontant(testGrandMontantIn: TestGrandMontantIn): TestGr
   let arg!: readonly [PlancherRealisationDeMissions, R.SourcePosition];
   result = plancherRealisationDeMissions({ dateAppreciationIn: R.date(2026, 12, 19), salaireMinimalMensuelIn: BigInt(2000000000), plafondAnnuelSecuriteSocialeIn: BigInt(4806000), remunerationAnnuelleIn: BigInt(30000000000) });
   result1 = { applicable: result.applicable, plancherConventionnel: result.plancherConventionnel, plafondAtteint: result.plafondAtteint, plancher: result.plancher, conforme: result.conforme };
-  r__1 = R.present([result1, loc[39]] as const);
+  r__1 = R.present([result1, loc[61]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[60]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -442,13 +699,110 @@ export function testGrandMontant(testGrandMontantIn: TestGrandMontantIn): TestGr
   }
   if ((!(r.plancherConventionnel === BigInt(27600000000)))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { r: r };
+}
+
+export function testPlancherDuJour(testPlancherDuJourIn: TestPlancherDuJourIn): TestPlancherDuJour {
+  let avant!: PlancherDuJour;
+  let result!: PlancherDuJour;
+  let result1!: PlancherDuJour;
+  let avant__1!: R.Option<readonly [PlancherDuJour, R.SourcePosition]>;
+  let arg!: readonly [PlancherDuJour, R.SourcePosition];
+  let r2026!: PlancherDuJour;
+  let result__1!: PlancherDuJour;
+  let result1__1!: PlancherDuJour;
+  let r2026__1!: R.Option<readonly [PlancherDuJour, R.SourcePosition]>;
+  let auDessus!: PlancherDuJour;
+  let result__2!: PlancherDuJour;
+  let result1__2!: PlancherDuJour;
+  let auDessus__1!: R.Option<readonly [PlancherDuJour, R.SourcePosition]>;
+  let grande!: PlancherDuJour;
+  let result__3!: PlancherDuJour;
+  let result1__3!: PlancherDuJour;
+  let grande__1!: R.Option<readonly [PlancherDuJour, R.SourcePosition]>;
+  result = plancherDuJour({ dateAppreciationIn: R.date(1999, 12, 31), salaireMinimalMensuelIn: BigInt(200000), remunerationAnnuelleIn: BigInt(4000000) });
+  result1 = { applicable: result.applicable, plafondAnnuelSecuriteSociale: result.plafondAnnuelSecuriteSociale, plancherConventionnel: result.plancherConventionnel, plafondAtteint: result.plafondAtteint, plancher: result.plancher, conforme: result.conforme };
+  avant__1 = R.present([result1, loc[68]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = plancherDuJour({ dateAppreciationIn: R.date(2026, 6, 30), salaireMinimalMensuelIn: BigInt(280000), remunerationAnnuelleIn: BigInt(4500000) });
+  result1__1 = { applicable: result__1.applicable, plafondAnnuelSecuriteSociale: result__1.plafondAnnuelSecuriteSociale, plancherConventionnel: result__1.plancherConventionnel, plafondAtteint: result__1.plafondAtteint, plancher: result__1.plancher, conforme: result__1.conforme };
+  r2026__1 = R.present([result1__1, loc[69]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__2 = plancherDuJour({ dateAppreciationIn: R.date(2026, 6, 30), salaireMinimalMensuelIn: BigInt(400000), remunerationAnnuelleIn: BigInt(5600000) });
+  result1__2 = { applicable: result__2.applicable, plafondAnnuelSecuriteSociale: result__2.plafondAnnuelSecuriteSociale, plancherConventionnel: result__2.plancherConventionnel, plafondAtteint: result__2.plafondAtteint, plancher: result__2.plancher, conforme: result__2.conforme };
+  auDessus__1 = R.present([result1__2, loc[70]] as const);
+  if (auDessus__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (auDessus__1.tag === "Present") {
+    arg = auDessus__1.value;
+    auDessus = arg[0];
+  }
+  result__3 = plancherDuJour({ dateAppreciationIn: R.date(2026, 6, 30), salaireMinimalMensuelIn: BigInt(200000000), remunerationAnnuelleIn: BigInt(3000000000) });
+  result1__3 = { applicable: result__3.applicable, plafondAnnuelSecuriteSociale: result__3.plafondAnnuelSecuriteSociale, plancherConventionnel: result__3.plancherConventionnel, plafondAtteint: result__3.plafondAtteint, plancher: result__3.plancher, conforme: result__3.conforme };
+  grande__1 = R.present([result1__3, loc[71]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(!avant.conforme))) {
+    avant;
+    R.error("AssertionFailed", loc[73]);
+  }
+  if ((!(r2026.plafondAnnuelSecuriteSociale === BigInt(4806000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[74]);
+  }
+  if ((!(r2026.plancher === BigInt(4806000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[75]);
+  }
+  if ((!(!r2026.conforme))) {
+    r2026;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(auDessus.plancher === BigInt(5520000)))) {
+    auDessus;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!auDessus.conforme)) {
+    auDessus;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!(grande.plancher === BigInt(2760000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[79]);
+  }
+  if ((!grande.conforme)) {
+    grande;
+    R.error("AssertionFailed", loc[80]);
+  }
+  return { avant: avant, r2026: r2026, auDessus: auDessus, grande: grande };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -587,6 +941,109 @@ export const __tests: Record<string, () => unknown> = {
     }
     testGrandMontantTest = testGrandMontant1;
     return testGrandMontantTest;
+  },
+  "TestPlancherDuJour": () => {
+    let testPlancherDuJour1!: TestPlancherDuJour;
+    let testPlancherDuJourTest!: TestPlancherDuJour;
+    testPlancherDuJour1 = testPlancherDuJour({  });
+    if ((!(testPlancherDuJour1.avant.applicable === false))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.avant.plafondAnnuelSecuriteSociale === BigInt(0)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond_annuel_sécurité_sociale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.avant.plancherConventionnel === BigInt(0)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plancher_conventionnel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.avant.plafondAtteint === false))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plafond_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.avant.plancher === BigInt(0)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.avant.conforme === false))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.r2026.applicable === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.r2026.plafondAnnuelSecuriteSociale === BigInt(4806000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond_annuel_sécurité_sociale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.r2026.plancherConventionnel === BigInt(3864000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plancher_conventionnel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.r2026.plafondAtteint === false))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plafond_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.r2026.plancher === BigInt(4806000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.r2026.conforme === false))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.auDessus.applicable === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.auDessus.plafondAnnuelSecuriteSociale === BigInt(4806000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond_annuel_sécurité_sociale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.auDessus.plancherConventionnel === BigInt(5520000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plancher_conventionnel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.auDessus.plafondAtteint === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plafond_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.auDessus.plancher === BigInt(5520000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.auDessus.conforme === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.grande.applicable === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.grande.plafondAnnuelSecuriteSociale === BigInt(4806000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond_annuel_sécurité_sociale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.grande.plancherConventionnel === BigInt(2760000000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plancher_conventionnel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.grande.plafondAtteint === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plafond_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.grande.plancher === BigInt(2760000000)))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuJour1.grande.conforme === true))) {
+      testPlancherDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    testPlancherDuJourTest = testPlancherDuJour1;
+    return testPlancherDuJourTest;
   },
 }
 

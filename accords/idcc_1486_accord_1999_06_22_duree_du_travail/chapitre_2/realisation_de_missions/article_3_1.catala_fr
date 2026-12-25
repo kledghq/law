@@ -1,5 +1,7 @@
 > Module Idcc1486_duree_travail_3_1
 
+> Usage de Securite_sociale_d242_19
+
 ## Accord du 22 juin 1999 relatif à la durée du travail (application de la loi du 13 juin 1998), bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), article 3 (1)
 
 _Chapitre II : Dispositions relatives aux horaires de travail ; Réalisation de missions_
@@ -14,6 +16,10 @@ catégorie. Lectures : le plafond est le plafond annuel, comparé à la
 rémunération annuelle ; le minimum conventionnel annuel est douze fois le
 salaire minimal hiérarchique mensuel du coefficient du salarié. Le plafond et
 le minimum sont des entrées. Avant le 1er janvier 2000, pas de règle.
+
+PlancherDuJour prend le plafond annuel de la sécurité sociale du jour
+(article D. 242-19 du code de la sécurité sociale et arrêtés annuels) au lieu
+de l'entrée ; il n'est applicable qu'avec un plafond connu ce jour.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -36,6 +42,19 @@ déclaration champ d'application PlancherRéalisationDeMissions:
   résultat plancher_conventionnel contenu argent
   résultat plafond_atteint contenu booléen
   # Le plus élevé du plancher conventionnel et du plafond.
+  résultat plancher contenu argent
+  résultat conforme contenu booléen
+
+déclaration champ d'application PlancherDuJour:
+  entrée date_appréciation contenu date
+  entrée salaire_minimal_mensuel contenu argent
+  entrée rémunération_annuelle contenu argent
+  interne plafond_du_jour contenu Securite_sociale_d242_19.PlafondDuJour
+  interne missions contenu PlancherRéalisationDeMissions
+  résultat applicable contenu booléen
+  résultat plafond_annuel_sécurité_sociale contenu argent
+  résultat plancher_conventionnel contenu argent
+  résultat plafond_atteint contenu booléen
   résultat plancher contenu argent
   résultat conforme contenu booléen
 ```
@@ -139,6 +158,29 @@ champ d'application PlancherRéalisationDeMissions:
     rémunération_annuelle >= plafond_annuel_sécurité_sociale
 ```
 
+### Plancher au plafond du jour
+
+```catala
+champ d'application PlancherDuJour:
+  définition plafond_du_jour égal à
+    résultat de Securite_sociale_d242_19.PlafondDuJour avec
+      { -- date_appréciation: date_appréciation }
+  définition plafond_annuel_sécurité_sociale égal à
+    si plafond_du_jour.applicable alors plafond_du_jour.valeur_annuelle sinon 0 €
+  définition missions égal à
+    résultat de PlancherRéalisationDeMissions avec {
+      -- date_appréciation: date_appréciation
+      -- salaire_minimal_mensuel: salaire_minimal_mensuel
+      -- plafond_annuel_sécurité_sociale: plafond_annuel_sécurité_sociale
+      -- rémunération_annuelle: rémunération_annuelle }
+  définition applicable égal à missions.applicable et plafond_du_jour.applicable
+  définition plancher_conventionnel égal à
+    si applicable alors missions.plancher_conventionnel sinon 0 €
+  définition plafond_atteint égal à applicable et missions.plafond_atteint
+  définition plancher égal à si applicable alors missions.plancher sinon 0 €
+  définition conforme égal à applicable et missions.conforme
+```
+
 ### Tests
 
 ```catala
@@ -217,4 +259,40 @@ champ d'application TestGrandMontant:
     -- rémunération_annuelle: 300 000 000 € }
   assertion r.plancher_conventionnel = 276 000 000 €
   assertion r.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlancherDuJour:
+  résultat avant contenu PlancherDuJour
+  résultat r2026 contenu PlancherDuJour
+  résultat au_dessus contenu PlancherDuJour
+  résultat grande contenu PlancherDuJour
+
+champ d'application TestPlancherDuJour:
+  définition avant égal à résultat de PlancherDuJour avec {
+    -- date_appréciation: |1999-12-31| -- salaire_minimal_mensuel: 2 000 €
+    -- rémunération_annuelle: 40 000 € }
+  # 2026 : plafond annuel de 48 060 €, au-dessus de 115 % de 12 fois 2 800 €
+  # (38 640 €).
+  définition r2026 égal à résultat de PlancherDuJour avec {
+    -- date_appréciation: |2026-06-30| -- salaire_minimal_mensuel: 2 800 €
+    -- rémunération_annuelle: 45 000 € }
+  # 115 % de 12 fois 4 000 € (55 200 €) dépasse le plafond.
+  définition au_dessus égal à résultat de PlancherDuJour avec {
+    -- date_appréciation: |2026-06-30| -- salaire_minimal_mensuel: 4 000 €
+    -- rémunération_annuelle: 56 000 € }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de PlancherDuJour avec {
+    -- date_appréciation: |2026-06-30| -- salaire_minimal_mensuel: 2 000 000 €
+    -- rémunération_annuelle: 30 000 000 € }
+  assertion non avant.applicable
+  assertion non avant.conforme
+  assertion r2026.plafond_annuel_sécurité_sociale = 48 060 €
+  assertion r2026.plancher = 48 060 €
+  assertion non r2026.conforme
+  assertion au_dessus.plancher = 55 200 €
+  assertion au_dessus.conforme
+  assertion grande.plancher = 27 600 000 €
+  assertion grande.conforme
 ```

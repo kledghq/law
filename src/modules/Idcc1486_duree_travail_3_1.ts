@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  plancherDuJour,
   plancherRealisationDeMissions,
   texteApplicable,
 } from '../generated/Idcc1486_duree_travail_3_1.js'
 export type {
+  PlancherDuJour,
+  PlancherDuJourIn,
   PlancherRealisationDeMissions,
   PlancherRealisationDeMissionsIn,
   TexteApplicable,
