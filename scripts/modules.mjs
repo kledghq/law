@@ -192,6 +192,13 @@ function versionsOf(module, tags) {
       best = named.length ? pick(named) : null
     }
     if (!best && start) best = pick(sections.filter(covers))
+    // A rule that applies from a day before its first text (the arrêté du 25
+    // février 2025, in force on 28 February, applies to the periods from 1
+    // February, art. 10): the first version in force after that day.
+    if (!best && start) {
+      const later = sections.filter((s) => s.from && s.from > start && inForce(s)).sort((a, b) => (a.from < b.from ? -1 : 1))
+      if (later.length) best = later[0]
+    }
     if (best) {
       const v = { source: best.source, url: best.url }
       if (best.from) v.from = best.from
