@@ -8,6 +8,27 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.52.0 - 2026-12-25
+
+### Added
+
+- Payroll compositions: the social security ceiling of the day
+  (`Securite_sociale_d242_19.plafondDuJour`), the SMIC of the day
+  (`Travail_l3242_1.salaireMinimumDuJour`), AGIRC-ARRCO contributions
+  (`Agirc_arrco_circulaire_fiche_4.cotisations`), the split of the general
+  reduction (`Securite_sociale_d241_7.reductionRepartie`), sick pay top-up
+  (`Travail_d1226_5.maintienDeSalaire`), unemployment and AGS contributions
+  (`Travail_l5422_9`, new `Travail_l3253_18`), the late payment surcharge
+  (`Securite_sociale_r243_16.majorationDuJour`), payroll tax exemptions by
+  nature (`Cgi_231.exonerationsParNature`), OETH (`Travail_d5212_20`), CSA
+  (`Travail_l6242_1`), the training contribution by headcount
+  (`Travail_l6331_3`).
+- Self-employed contributions: the CSG base (`Securite_sociale_l136_3`), the
+  dividend share, health, basic pension and invalidity contributions
+  (`Securite_sociale_d621_2`, `D633_3`, `D632_2`).
+- Collective agreement 1486: the grid of the category, the SMIC floor
+  (`Travail_d3231_5`), the yearly floor, notice and dismissal indemnity.
+
 ## 0.51.0 - 2026-12-25
 
 ### Added
