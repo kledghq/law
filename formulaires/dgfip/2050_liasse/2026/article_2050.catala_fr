@@ -629,6 +629,45 @@ champ d'application Renvois:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Cases des renvois
+
+Le champ d'application CasesDesRenvois donne, pour chaque renvoi, dans
+l'ordre du champ Renvois, les cases du tableau dont il est une part, avec
+leur signe, celles que Renvois additionne pour le comparer : le net
+(colonne 1 moins colonne 2) des immobilisations financières, CS à BI, pour
+le renvoi (2) ; le net des créances BX, BZ et des charges constatées
+d'avance CH pour le renvoi (3).
+
+```catala-metadata
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDesRenvois:
+  interne ajoutée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
+  interne retranchée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
+  résultat renvois contenu liste de CasesDuRenvoi
+```
+
+```catala
+champ d'application CasesDesRenvois:
+  définition ajoutée de case_du_tableau égal à
+    Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
+  définition retranchée de case_du_tableau égal à
+    Terme { -- case_du_tableau: case_du_tableau -- retranché: vrai }
+
+  définition renvois égal à [
+    CasesDuRenvoi { -- case_du_renvoi: CP -- termes: [
+      ajoutée de CS; retranchée de CT; ajoutée de CU; retranchée de CV;
+      ajoutée de BB; retranchée de BC; ajoutée de BD; retranchée de BE;
+      ajoutée de BF; retranchée de BG; ajoutée de BH; retranchée de BI] };
+    CasesDuRenvoi { -- case_du_renvoi: CR -- termes: [
+      ajoutée de BX; retranchée de BY; ajoutée de BZ; retranchée de CA;
+      ajoutée de CH; retranchée de CI] }
+  ]
+```
+
 ### Tests
 
 ```catala
@@ -735,4 +774,23 @@ champ d'application TestRenvoisAuDelàDe2Puissance31:
   assertion existe p parmi r.renvois tel que
     p.case_du_renvoi = CP et p.montant = 30 000 001 € et p.comprise
   assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesRenvois:
+  résultat r contenu CasesDesRenvois
+
+champ d'application TestCasesDesRenvois:
+  définition r égal à résultat de CasesDesRenvois
+  assertion nombre de r.renvois = 2
+  # CR : BX - BY + BZ - CA + CH - CI.
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = CR et c.termes = [
+    Terme { -- case_du_tableau: BX -- retranché: faux };
+    Terme { -- case_du_tableau: BY -- retranché: vrai };
+    Terme { -- case_du_tableau: BZ -- retranché: faux };
+    Terme { -- case_du_tableau: CA -- retranché: vrai };
+    Terme { -- case_du_tableau: CH -- retranché: faux };
+    Terme { -- case_du_tableau: CI -- retranché: vrai }]
+  assertion existe c parmi r.renvois tel que c.case_du_renvoi = CP et nombre de c.termes = 12
 ```

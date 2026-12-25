@@ -6,6 +6,7 @@ export {
   ColonneDeLaCase,
   RoleDeLaCase,
   bilanActif,
+  casesDesRenvois,
   casesDuTableau,
   renvois,
 } from '../generated/F2050_2026_2050.js'
@@ -13,6 +14,9 @@ export type {
   BilanActif,
   BilanActifIn,
   CaseDuTableau,
+  CasesDesRenvois,
+  CasesDesRenvoisIn,
+  CasesDuRenvoi,
   CasesDuTableau,
   CasesDuTableauIn,
   Formule,

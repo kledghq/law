@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   CaseDeRenvoi,
+  CaseDu2052,
   CaseDuFormulaire,
+  CaseDuPoste,
   ColonneDeLaCase,
   RoleDeLaCase,
   beneficeOuPerte,
+  casesDesRenvois,
   casesDuTableau,
   comptesDesRenvois,
   renvois,
@@ -15,6 +18,9 @@ export type {
   BeneficeOuPerte,
   BeneficeOuPerteIn,
   CaseDuTableau,
+  CasesDesRenvois,
+  CasesDesRenvoisIn,
+  CasesDuRenvoi,
   CasesDuTableau,
   CasesDuTableauIn,
   ComptesDesRenvois,
@@ -27,6 +33,7 @@ export type {
   RenvoisDuCompteIn,
   RenvoisIn,
   Terme,
+  TermeDuRenvoi,
 } from '../generated/F2050_2025_2053.js'
 
 /** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */

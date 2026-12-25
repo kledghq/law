@@ -47,65 +47,81 @@ const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 
 const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 581, 5, 586, 6, ["Renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
 const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 588, 29, 610, 4, ["Renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
 const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 613, 5, 613, 56, ["Renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 654, 12, 654, 19, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 661, 12, 661, 19, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 666, 29, 703, 4, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 706, 29, 706, 58, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 710, 5, 711, 67, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 710, 22, 710, 29, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 719, 12, 719, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 722, 23, 737, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 738, 3, 738, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 739, 3, 739, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 740, 3, 740, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 741, 3, 741, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 745, 12, 745, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 748, 23, 763, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 764, 3, 764, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 768, 12, 768, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 776, 23, 791, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 792, 3, 792, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 793, 3, 793, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 794, 3, 794, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 795, 3, 795, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 796, 3, 796, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 797, 3, 797, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 803, 12, 803, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 806, 23, 806, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 807, 3, 807, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 808, 3, 808, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 808, 44, 808, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 809, 3, 809, 58, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 809, 13, 809, 58, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 810, 3, 810, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 816, 12, 816, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 819, 23, 854, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 855, 3, 855, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 856, 3, 857, 67, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 857, 5, 857, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 858, 3, 858, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 862, 12, 862, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 865, 23, 900, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 901, 3, 902, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 902, 5, 902, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 903, 3, 903, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 909, 12, 909, 19, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 910, 12, 910, 23, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 911, 12, 911, 23, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 912, 12, 912, 20, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 915, 29, 915, 58, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 916, 33, 917, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 918, 33, 919, 42, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 920, 30, 921, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 922, 3, 922, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 923, 3, 923, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 924, 3, 925, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 925, 5, 925, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 926, 3, 927, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 927, 5, 927, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 928, 3, 929, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 929, 5, 929, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 930, 3, 930, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 658, 11, 658, 18, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 659, 12, 659, 19, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 665, 5, 665, 77, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 667, 29, 689, 4, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 730, 12, 730, 19, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 737, 12, 737, 19, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 742, 29, 779, 4, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 782, 29, 782, 58, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 786, 5, 787, 67, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 786, 22, 786, 29, ["Renvois et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 795, 12, 795, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 798, 23, 813, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 814, 3, 814, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 815, 3, 815, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 816, 3, 816, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 817, 3, 817, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 821, 12, 821, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 824, 23, 839, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 840, 3, 840, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 844, 12, 844, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 852, 23, 867, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 868, 3, 868, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 869, 3, 869, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 870, 3, 870, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 871, 3, 871, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 872, 3, 872, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 873, 3, 873, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 879, 12, 879, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 882, 23, 882, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 883, 3, 883, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 884, 3, 884, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 884, 44, 884, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 885, 3, 885, 58, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 885, 13, 885, 58, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 886, 3, 886, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 892, 12, 892, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 895, 23, 930, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 931, 3, 931, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 932, 3, 933, 67, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 933, 5, 933, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 934, 3, 934, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 938, 12, 938, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 941, 23, 976, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 977, 3, 978, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 978, 5, 978, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 979, 3, 979, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 985, 12, 985, 19, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 986, 12, 986, 23, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 987, 12, 987, 23, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 988, 12, 988, 20, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 991, 29, 991, 58, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 992, 33, 993, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 994, 33, 995, 42, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 996, 30, 997, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 998, 3, 998, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 999, 3, 999, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1000, 3, 1001, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1001, 5, 1001, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1002, 3, 1003, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1003, 5, 1003, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1004, 3, 1005, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1005, 5, 1005, 26, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1006, 3, 1006, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1012, 12, 1012, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1015, 23, 1015, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1016, 3, 1016, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1018, 3, 1019, 171, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1018, 46, 1018, 67, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1019, 5, 1019, 171, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1020, 3, 1021, 244, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1020, 46, 1020, 72, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1021, 5, 1021, 244, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1023, 3, 1024, 95, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1023, 46, 1023, 67, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
+const $P102 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr", 1024, 5, 1024, 95, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)"])
 
 export type CaseDuFormulaire =
   | R.Enum<"HA", R.Unit>
@@ -205,6 +221,44 @@ export const CaseDeRenvoi = {
   A8: (v: R.Unit): CaseDeRenvoi => R.inj("A8", v, 20),
 } as const
 
+export type CaseDu2052 =
+  | R.Enum<"FQ", R.Unit>
+  | R.Enum<"FR", R.Unit>
+  | R.Enum<"FW", R.Unit>
+  | R.Enum<"GF", R.Unit>
+  | R.Enum<"GJ", R.Unit>
+  | R.Enum<"GK", R.Unit>
+  | R.Enum<"GL", R.Unit>
+  | R.Enum<"GR", R.Unit>
+  | R.Enum<"FP", R.Unit>
+  | R.Enum<"FZ", R.Unit>
+  | R.Enum<"GE", R.Unit>
+  | R.Enum<"GA", R.Unit>;
+export const CaseDu2052 = {
+  FQ: (v: R.Unit): CaseDu2052 => R.inj("FQ", v, 0),
+  FR: (v: R.Unit): CaseDu2052 => R.inj("FR", v, 1),
+  FW: (v: R.Unit): CaseDu2052 => R.inj("FW", v, 2),
+  GF: (v: R.Unit): CaseDu2052 => R.inj("GF", v, 3),
+  GJ: (v: R.Unit): CaseDu2052 => R.inj("GJ", v, 4),
+  GK: (v: R.Unit): CaseDu2052 => R.inj("GK", v, 5),
+  GL: (v: R.Unit): CaseDu2052 => R.inj("GL", v, 6),
+  GR: (v: R.Unit): CaseDu2052 => R.inj("GR", v, 7),
+  FP: (v: R.Unit): CaseDu2052 => R.inj("FP", v, 8),
+  FZ: (v: R.Unit): CaseDu2052 => R.inj("FZ", v, 9),
+  GE: (v: R.Unit): CaseDu2052 => R.inj("GE", v, 10),
+  GA: (v: R.Unit): CaseDu2052 => R.inj("GA", v, 11),
+} as const
+
+export type CaseDuPoste =
+  | R.Enum<"Du2052", CaseDu2052>
+  | R.Enum<"DuTableau", CaseDuFormulaire>
+  | R.Enum<"DUnRenvoi", CaseDeRenvoi>;
+export const CaseDuPoste = {
+  Du2052: (v: CaseDu2052): CaseDuPoste => R.inj("Du2052", v, 0),
+  DuTableau: (v: CaseDuFormulaire): CaseDuPoste => R.inj("DuTableau", v, 1),
+  DUnRenvoi: (v: CaseDeRenvoi): CaseDuPoste => R.inj("DUnRenvoi", v, 2),
+} as const
+
 export interface BeneficeOuPerte {
   readonly ligneHd: R.Money;
   readonly ligneHh: R.Money;
@@ -246,6 +300,20 @@ export interface PartDUneCase {
 export interface Renvois {
   readonly renvois: readonly (PartDUneCase)[];
   readonly renvoisCompris: boolean;
+}
+
+export interface TermeDuRenvoi {
+  readonly caseDuTableau: CaseDuPoste;
+  readonly retranche: boolean;
+}
+
+export interface CasesDuRenvoi {
+  readonly caseDuRenvoi: CaseDeRenvoi;
+  readonly termes: readonly (TermeDuRenvoi)[];
+}
+
+export interface CasesDesRenvois {
+  readonly renvois: readonly (CasesDuRenvoi)[];
 }
 
 export interface ComptesDuRenvoi {
@@ -291,6 +359,10 @@ export interface TestComptesDesRenvois {
   readonly creditBail: RenvoisDuCompte;
   readonly cotisations: RenvoisDuCompte;
   readonly interets: RenvoisDuCompte;
+}
+
+export interface TestCasesDesRenvois {
+  readonly r: CasesDesRenvois;
 }
 
 export interface BeneficeOuPerteIn {
@@ -350,6 +422,9 @@ export interface RenvoisIn {
   readonly ligneGaIn: R.Money;
 }
 
+export interface CasesDesRenvoisIn {
+}
+
 export interface ComptesDesRenvoisIn {
 }
 
@@ -378,7 +453,10 @@ export interface TestRenvoisAuDelaDe2Puissance31In {
 export interface TestComptesDesRenvoisIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86];
+export interface TestCasesDesRenvoisIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102];
 
 export function beneficeOuPerte(beneficeOuPerteIn: BeneficeOuPerteIn): BeneficeOuPerte {
   let ligneFr!: R.Money;
@@ -652,13 +730,41 @@ export function renvois(renvoisIn: RenvoisIn): Renvois {
   return { renvois: renvois1, renvoisCompris: renvoisCompris };
 }
 
+export function casesDesRenvois(casesDesRenvoisIn: CasesDesRenvoisIn): CasesDesRenvois {
+  let ajoutee!: ((a0: CaseDuPoste) => TermeDuRenvoi);
+  let renvois1!: readonly (CasesDuRenvoi)[];
+  let renvois1__1!: R.Option<readonly [readonly (CasesDuRenvoi)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (CasesDuRenvoi)[], R.SourcePosition];
+  ajoutee = (caseDuTableau: CaseDuPoste): TermeDuRenvoi => {
+              let ajoutee__1!: R.Option<readonly [TermeDuRenvoi, R.SourcePosition]>;
+              let arg!: readonly [TermeDuRenvoi, R.SourcePosition];
+              ajoutee__1 = R.present([{ caseDuTableau: caseDuTableau, retranche: false }, loc[30]] as const);
+              if (ajoutee__1.tag === "Absent") {
+                R.error("NoValue", loc[28]);
+              }
+              else if (ajoutee__1.tag === "Present") {
+                arg = ajoutee__1.value;
+                return arg[0];
+              }
+  };
+  renvois1__1 = R.present([[{ caseDuRenvoi: R.inj("HO", R.UNIT, 0), termes: [ajoutee(R.inj("Du2052", R.inj("FQ", R.UNIT, 0), 0))] }, { caseDuRenvoi: R.inj("HY", R.UNIT, 1), termes: [ajoutee(R.inj("Du2052", R.inj("FR", R.UNIT, 1), 0))] }, { caseDuRenvoi: R.inj("Ligne1G", R.UNIT, 2), termes: [ajoutee(R.inj("Du2052", R.inj("FR", R.UNIT, 1), 0))] }, { caseDuRenvoi: R.inj("HP", R.UNIT, 3), termes: [ajoutee(R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0))] }, { caseDuRenvoi: R.inj("HQ", R.UNIT, 4), termes: [ajoutee(R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0))] }, { caseDuRenvoi: R.inj("Ligne1H", R.UNIT, 5), termes: [ajoutee(R.inj("Du2052", R.inj("GF", R.UNIT, 3), 0))] }, { caseDuRenvoi: R.inj("Ligne1J", R.UNIT, 6), termes: [ajoutee(R.inj("Du2052", R.inj("GJ", R.UNIT, 4), 0)), ajoutee(R.inj("Du2052", R.inj("GK", R.UNIT, 5), 0)), ajoutee(R.inj("Du2052", R.inj("GL", R.UNIT, 6), 0))] }, { caseDuRenvoi: R.inj("Ligne1K", R.UNIT, 7), termes: [ajoutee(R.inj("Du2052", R.inj("GR", R.UNIT, 7), 0))] }, { caseDuRenvoi: R.inj("HX", R.UNIT, 8), termes: [ajoutee(R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0)), ajoutee(R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1))] }, { caseDuRenvoi: R.inj("RC", R.UNIT, 9), termes: [ajoutee(R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1))] }, { caseDuRenvoi: R.inj("RD", R.UNIT, 10), termes: [ajoutee(R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1))] }, { caseDuRenvoi: R.inj("A1", R.UNIT, 11), termes: [ajoutee(R.inj("Du2052", R.inj("FP", R.UNIT, 8), 0))] }, { caseDuRenvoi: R.inj("A2", R.UNIT, 12), termes: [ajoutee(R.inj("Du2052", R.inj("FZ", R.UNIT, 9), 0))] }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), termes: [ajoutee(R.inj("DUnRenvoi", R.inj("A2", R.UNIT, 12), 2))] }, { caseDuRenvoi: R.inj("A3", R.UNIT, 14), termes: [ajoutee(R.inj("Du2052", R.inj("FQ", R.UNIT, 0), 0))] }, { caseDuRenvoi: R.inj("A4", R.UNIT, 15), termes: [ajoutee(R.inj("Du2052", R.inj("GE", R.UNIT, 10), 0))] }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), termes: [ajoutee(R.inj("DUnRenvoi", R.inj("A2", R.UNIT, 12), 2))] }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), termes: [ajoutee(R.inj("DUnRenvoi", R.inj("A2", R.UNIT, 12), 2))] }, { caseDuRenvoi: R.inj("HS", R.UNIT, 18), termes: [ajoutee(R.inj("Du2052", R.inj("GA", R.UNIT, 11), 0))] }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), termes: [ajoutee(R.inj("DUnRenvoi", R.inj("A6", R.UNIT, 16), 2))] }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), termes: [ajoutee(R.inj("DUnRenvoi", R.inj("A6", R.UNIT, 16), 2))] }], loc[31]] as const);
+  if (renvois1__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (renvois1__1.tag === "Present") {
+    arg = renvois1__1.value;
+    renvois1 = arg[0];
+  }
+  return { renvois: renvois1 };
+}
+
 export function comptesDesRenvois(comptesDesRenvoisIn: ComptesDesRenvoisIn): ComptesDesRenvois {
   let renvois1!: readonly (ComptesDuRenvoi)[];
   let renvois1__1!: R.Option<readonly [readonly (ComptesDuRenvoi)[], R.SourcePosition]>;
   let arg!: readonly [readonly (ComptesDuRenvoi)[], R.SourcePosition];
-  renvois1__1 = R.present([[{ caseDuRenvoi: R.inj("HO", R.UNIT, 0), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HY", R.UNIT, 1), comptes: [BigInt(7083), BigInt(752)], sousCondition: true }, { caseDuRenvoi: R.inj("Ligne1G", R.UNIT, 2), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HP", R.UNIT, 3), comptes: [BigInt(6122)], sousCondition: false }, { caseDuRenvoi: R.inj("HQ", R.UNIT, 4), comptes: [BigInt(6125)], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1H", R.UNIT, 5), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1J", R.UNIT, 6), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1K", R.UNIT, 7), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HX", R.UNIT, 8), comptes: [BigInt(6238)], sousCondition: true }, { caseDuRenvoi: R.inj("RC", R.UNIT, 9), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("RD", R.UNIT, 10), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("A1", R.UNIT, 11), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("A2", R.UNIT, 12), comptes: [BigInt(646)], sousCondition: false }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A3", R.UNIT, 14), comptes: [BigInt(751)], sousCondition: true }, { caseDuRenvoi: R.inj("A4", R.UNIT, 15), comptes: [BigInt(651)], sousCondition: true }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("HS", R.UNIT, 18), comptes: [BigInt(68111)], sousCondition: true }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), comptes: [BigInt(646)], sousCondition: true }], loc[30]] as const);
+  renvois1__1 = R.present([[{ caseDuRenvoi: R.inj("HO", R.UNIT, 0), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HY", R.UNIT, 1), comptes: [BigInt(7083), BigInt(752)], sousCondition: true }, { caseDuRenvoi: R.inj("Ligne1G", R.UNIT, 2), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HP", R.UNIT, 3), comptes: [BigInt(6122)], sousCondition: false }, { caseDuRenvoi: R.inj("HQ", R.UNIT, 4), comptes: [BigInt(6125)], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1H", R.UNIT, 5), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1J", R.UNIT, 6), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1K", R.UNIT, 7), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HX", R.UNIT, 8), comptes: [BigInt(6238)], sousCondition: true }, { caseDuRenvoi: R.inj("RC", R.UNIT, 9), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("RD", R.UNIT, 10), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("A1", R.UNIT, 11), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("A2", R.UNIT, 12), comptes: [BigInt(646)], sousCondition: false }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A3", R.UNIT, 14), comptes: [BigInt(751)], sousCondition: true }, { caseDuRenvoi: R.inj("A4", R.UNIT, 15), comptes: [BigInt(651)], sousCondition: true }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("HS", R.UNIT, 18), comptes: [BigInt(68111)], sousCondition: true }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), comptes: [BigInt(646)], sousCondition: true }], loc[34]] as const);
   if (renvois1__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[32]);
   }
   else if (renvois1__1.tag === "Present") {
     arg = renvois1__1.value;
@@ -680,7 +786,7 @@ export function renvoisDuCompte(renvoisDuCompteIn: RenvoisDuCompteIn): RenvoisDu
   debutsDuNumero = renvoisDuCompteIn.debutsDuNumeroIn;
   result = comptesDesRenvois({  });
   result1 = { renvois: result.renvois };
-  tableau = R.present([result1, loc[31]] as const);
+  tableau = R.present([result1, loc[35]] as const);
   renvois1__1 = (r: ComptesDuRenvoi): boolean => {
                   let renvois11!: ((a0: R.Integer) => boolean);
                   renvois11 = (n: R.Integer): boolean => {
@@ -693,15 +799,15 @@ export function renvoisDuCompte(renvoisDuCompteIn: RenvoisDuCompteIn): RenvoisDu
                   return (R.find(renvois11, r.comptes).tag === "Present");
   };
   if (tableau.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[37]);
   }
   else if (tableau.tag === "Present") {
     arg = tableau.value;
     renvois1__2 = arg[0];
   }
-  renvois1__3 = R.present([R.filter(renvois1__1, renvois1__2.renvois), loc[32]] as const);
+  renvois1__3 = R.present([R.filter(renvois1__1, renvois1__2.renvois), loc[36]] as const);
   if (renvois1__3.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[33]);
   }
   else if (renvois1__3.tag === "Present") {
     arg = renvois1__3.value;
@@ -718,9 +824,9 @@ export function testBenefice(testBeneficeIn: TestBeneficeIn): TestBenefice {
   let arg!: readonly [BeneficeOuPerte, R.SourcePosition];
   result = beneficeOuPerte({ ligneFrIn: BigInt(2651750100), ligneGhIn: BigInt(0), ligneGpIn: BigInt(100000), ligneGfIn: BigInt(2170600000), ligneGiIn: BigInt(0), ligneGuIn: BigInt(6000000), ligneHaIn: BigInt(0), ligneHbIn: BigInt(200000), ligneHcIn: BigInt(0), ligneHeIn: BigInt(0), ligneHfIn: BigInt(0), ligneHgIn: BigInt(1200000), ligneHjIn: BigInt(0), ligneHkIn: BigInt(118000000) });
   result1 = { ligneHd: result.ligneHd, ligneHh: result.ligneHh, ligneHi: result.ligneHi, ligneHl: result.ligneHl, ligneHm: result.ligneHm, ligneHn: result.ligneHn };
-  r__1 = R.present([result1, loc[35]] as const);
+  r__1 = R.present([result1, loc[39]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[38]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -728,19 +834,19 @@ export function testBenefice(testBeneficeIn: TestBeneficeIn): TestBenefice {
   }
   if ((!(r.ligneHi === BigInt(-1000000)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(r.ligneHl === BigInt(2652050100)))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(r.ligneHm === BigInt(2295800000)))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(r.ligneHn === BigInt(356250100)))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { r: r };
 }
@@ -753,9 +859,9 @@ export function testPerte(testPerteIn: TestPerteIn): TestPerte {
   let arg!: readonly [BeneficeOuPerte, R.SourcePosition];
   result = beneficeOuPerte({ ligneFrIn: BigInt(10000000), ligneGhIn: BigInt(0), ligneGpIn: BigInt(0), ligneGfIn: BigInt(14000000), ligneGiIn: BigInt(0), ligneGuIn: BigInt(50050), ligneHaIn: BigInt(0), ligneHbIn: BigInt(0), ligneHcIn: BigInt(0), ligneHeIn: BigInt(0), ligneHfIn: BigInt(0), ligneHgIn: BigInt(0), ligneHjIn: BigInt(0), ligneHkIn: BigInt(0) });
   result1 = { ligneHd: result.ligneHd, ligneHh: result.ligneHh, ligneHi: result.ligneHi, ligneHl: result.ligneHl, ligneHm: result.ligneHm, ligneHn: result.ligneHn };
-  r__1 = R.present([result1, loc[41]] as const);
+  r__1 = R.present([result1, loc[45]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[44]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -763,7 +869,7 @@ export function testPerte(testPerteIn: TestPerteIn): TestPerte {
   }
   if ((!(r.ligneHn === BigInt(-4050100)))) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { r: r };
 }
@@ -776,9 +882,9 @@ export function testResultatExceptionnel(testResultatExceptionnelIn: TestResulta
   let arg!: readonly [BeneficeOuPerte, R.SourcePosition];
   result = beneficeOuPerte({ ligneFrIn: BigInt(0), ligneGhIn: BigInt(0), ligneGpIn: BigInt(0), ligneGfIn: BigInt(0), ligneGiIn: BigInt(0), ligneGuIn: BigInt(0), ligneHaIn: BigInt(50), ligneHbIn: BigInt(300000000050), ligneHcIn: BigInt(100000), ligneHeIn: BigInt(50), ligneHfIn: BigInt(240000000040), ligneHgIn: BigInt(0), ligneHjIn: BigInt(0), ligneHkIn: BigInt(15000000000) });
   result1 = { ligneHd: result.ligneHd, ligneHh: result.ligneHh, ligneHi: result.ligneHi, ligneHl: result.ligneHl, ligneHm: result.ligneHm, ligneHn: result.ligneHn };
-  r__1 = R.present([result1, loc[44]] as const);
+  r__1 = R.present([result1, loc[48]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[47]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -786,27 +892,27 @@ export function testResultatExceptionnel(testResultatExceptionnelIn: TestResulta
   }
   if ((!(r.ligneHd === BigInt(300000100200)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(r.ligneHh === BigInt(240000000100)))) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(r.ligneHi === BigInt(60000100100)))) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(r.ligneHl === BigInt(300000100200)))) {
     r;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(r.ligneHm === BigInt(255000000100)))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(r.ligneHn === BigInt(45000100100)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[54]);
   }
   return { r: r };
 }
@@ -820,9 +926,9 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
   let testCasesDuTableau__1!: ((a0: CaseDuTableau) => boolean);
   result = casesDuTableau({  });
   result1 = { cases: result.cases, formules: result.formules, resultatDeLExercice: result.resultatDeLExercice };
-  r__1 = R.present([result1, loc[52]] as const);
+  r__1 = R.present([result1, loc[56]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[55]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -830,22 +936,22 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
   }
   if ((!(R.length(r.cases) === BigInt(14)))) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[57]);
   }
   testCasesDuTableau__1 = (c: CaseDuTableau): boolean => {
-                            return R.eq(loc[55], c.caseDuTableau, R.inj("HA", R.UNIT, 0));
+                            return R.eq(loc[59], c.caseDuTableau, R.inj("HA", R.UNIT, 0));
   };
   if ((!(R.find(testCasesDuTableau__1, r.cases).tag === "Present"))) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[58]);
   }
-  if ((!R.eq(loc[57], r.resultatDeLExercice, R.present(R.inj("HN", R.UNIT, 13))))) {
+  if ((!R.eq(loc[61], r.resultatDeLExercice, R.present(R.inj("HN", R.UNIT, 13))))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!(R.length(r.formules) === BigInt(2)))) {
     r;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { r: r };
 }
@@ -859,9 +965,9 @@ export function testRenvoisDepassement(testRenvoisDepassementIn: TestRenvoisDepa
   let testRenvoisDepassement__1!: ((a0: PartDUneCase) => boolean);
   result = renvois({ ligneHoIn: BigInt(0), ligneHyIn: BigInt(0), ligne1gIn: BigInt(0), ligneHpIn: BigInt(0), ligneHqIn: BigInt(0), ligne1hIn: BigInt(0), ligne1jIn: BigInt(0), ligne1kIn: BigInt(0), ligneHxIn: BigInt(0), ligneRcIn: BigInt(0), ligneRdIn: BigInt(0), ligneA1In: BigInt(0), ligneA2In: BigInt(0), ligneA5In: BigInt(0), ligneA3In: BigInt(0), ligneA4In: BigInt(0), ligneA6In: BigInt(0), ligneA9In: BigInt(0), ligneHsIn: BigInt(100000), ligneA7In: BigInt(0), ligneA8In: BigInt(0), ligneFqIn: BigInt(0), ligneFrIn: BigInt(0), ligneFwIn: BigInt(0), ligneGfIn: BigInt(0), ligneGjIn: BigInt(0), ligneGkIn: BigInt(0), ligneGlIn: BigInt(0), ligneGrIn: BigInt(0), ligneHgIn: BigInt(0), ligneFpIn: BigInt(0), ligneFzIn: BigInt(0), ligneGeIn: BigInt(0), ligneGaIn: BigInt(40000) });
   result1 = { renvois: result.renvois, renvoisCompris: result.renvoisCompris };
-  r__1 = R.present([result1, loc[60]] as const);
+  r__1 = R.present([result1, loc[64]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[63]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -869,18 +975,18 @@ export function testRenvoisDepassement(testRenvoisDepassementIn: TestRenvoisDepa
   }
   if ((!(R.length(r.renvois) === BigInt(21)))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[65]);
   }
   testRenvoisDepassement__1 = (p: PartDUneCase): boolean => {
-                                return (R.eq(loc[63], p.caseDuRenvoi, R.inj("HS", R.UNIT, 18)) && ((p.montant === BigInt(100000)) && (!p.comprise)));
+                                return (R.eq(loc[67], p.caseDuRenvoi, R.inj("HS", R.UNIT, 18)) && ((p.montant === BigInt(100000)) && (!p.comprise)));
   };
   if ((!(R.find(testRenvoisDepassement__1, r.renvois).tag === "Present"))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(!r.renvoisCompris))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[68]);
   }
   return { r: r };
 }
@@ -894,24 +1000,24 @@ export function testRenvoisAuDelaDe2Puissance31(testRenvoisAuDelaDe2Puissance31I
   let testRenvoisAuDelaDe2Puissance31__1!: ((a0: PartDUneCase) => boolean);
   result = renvois({ ligneHoIn: BigInt(3000000050), ligneHyIn: BigInt(0), ligne1gIn: BigInt(0), ligneHpIn: BigInt(0), ligneHqIn: BigInt(0), ligne1hIn: BigInt(0), ligne1jIn: BigInt(0), ligne1kIn: BigInt(0), ligneHxIn: BigInt(0), ligneRcIn: BigInt(0), ligneRdIn: BigInt(0), ligneA1In: BigInt(0), ligneA2In: BigInt(0), ligneA5In: BigInt(0), ligneA3In: BigInt(0), ligneA4In: BigInt(0), ligneA6In: BigInt(0), ligneA9In: BigInt(0), ligneHsIn: BigInt(0), ligneA7In: BigInt(0), ligneA8In: BigInt(0), ligneFqIn: BigInt(3000000100), ligneFrIn: BigInt(0), ligneFwIn: BigInt(0), ligneGfIn: BigInt(0), ligneGjIn: BigInt(0), ligneGkIn: BigInt(0), ligneGlIn: BigInt(0), ligneGrIn: BigInt(0), ligneHgIn: BigInt(0), ligneFpIn: BigInt(0), ligneFzIn: BigInt(0), ligneGeIn: BigInt(0), ligneGaIn: BigInt(0) });
   result1 = { renvois: result.renvois, renvoisCompris: result.renvoisCompris };
-  r__1 = R.present([result1, loc[66]] as const);
+  r__1 = R.present([result1, loc[70]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[69]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
   testRenvoisAuDelaDe2Puissance31__1 = (p: PartDUneCase): boolean => {
-                                         return (R.eq(loc[68], p.caseDuRenvoi, R.inj("HO", R.UNIT, 0)) && ((p.montant === BigInt(3000000100)) && p.comprise));
+                                         return (R.eq(loc[72], p.caseDuRenvoi, R.inj("HO", R.UNIT, 0)) && ((p.montant === BigInt(3000000100)) && p.comprise));
   };
   if ((!(R.find(testRenvoisAuDelaDe2Puissance31__1, r.renvois).tag === "Present"))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!r.renvoisCompris)) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[73]);
   }
   return { r: r };
 }
@@ -939,9 +1045,9 @@ export function testComptesDesRenvois(testComptesDesRenvoisIn: TestComptesDesRen
   let testComptesDesRenvois__3!: ((a0: ComptesDuRenvoi) => boolean);
   result = comptesDesRenvois({  });
   result1 = { renvois: result.renvois };
-  tableau__1 = R.present([result1, loc[74]] as const);
+  tableau__1 = R.present([result1, loc[78]] as const);
   if (tableau__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[74]);
   }
   else if (tableau__1.tag === "Present") {
     arg = tableau__1.value;
@@ -949,9 +1055,9 @@ export function testComptesDesRenvois(testComptesDesRenvoisIn: TestComptesDesRen
   }
   result__1 = renvoisDuCompte({ debutsDuNumeroIn: [BigInt(6), BigInt(61), BigInt(612), BigInt(6122)] });
   result1__1 = { renvois: result__1.renvois };
-  creditBail__1 = R.present([result1__1, loc[75]] as const);
+  creditBail__1 = R.present([result1__1, loc[79]] as const);
   if (creditBail__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[75]);
   }
   else if (creditBail__1.tag === "Present") {
     arg = creditBail__1.value;
@@ -959,9 +1065,9 @@ export function testComptesDesRenvois(testComptesDesRenvoisIn: TestComptesDesRen
   }
   result__2 = renvoisDuCompte({ debutsDuNumeroIn: [BigInt(6), BigInt(64), BigInt(646)] });
   result1__2 = { renvois: result__2.renvois };
-  cotisations__1 = R.present([result1__2, loc[76]] as const);
+  cotisations__1 = R.present([result1__2, loc[80]] as const);
   if (cotisations__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[76]);
   }
   else if (cotisations__1.tag === "Present") {
     arg = cotisations__1.value;
@@ -969,9 +1075,9 @@ export function testComptesDesRenvois(testComptesDesRenvoisIn: TestComptesDesRen
   }
   result__3 = renvoisDuCompte({ debutsDuNumeroIn: [BigInt(6), BigInt(66), BigInt(661), BigInt(6611)] });
   result1__3 = { renvois: result__3.renvois };
-  interets__1 = R.present([result1__3, loc[77]] as const);
+  interets__1 = R.present([result1__3, loc[81]] as const);
   if (interets__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[77]);
   }
   else if (interets__1.tag === "Present") {
     arg = interets__1.value;
@@ -979,38 +1085,85 @@ export function testComptesDesRenvois(testComptesDesRenvoisIn: TestComptesDesRen
   }
   if ((!(R.length(tableau.renvois) === BigInt(21)))) {
     tableau;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(R.length(creditBail.renvois) === BigInt(1)))) {
     creditBail;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[83]);
   }
   testComptesDesRenvois__1 = (r: ComptesDuRenvoi): boolean => {
-                               return (R.eq(loc[81], r.caseDuRenvoi, R.inj("HP", R.UNIT, 3)) && (!r.sousCondition));
+                               return (R.eq(loc[85], r.caseDuRenvoi, R.inj("HP", R.UNIT, 3)) && (!r.sousCondition));
   };
   if ((!(R.find(testComptesDesRenvois__1, creditBail.renvois).tag === "Present"))) {
     creditBail;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[84]);
   }
   testComptesDesRenvois__2 = (r__1: ComptesDuRenvoi): boolean => {
-                               return (R.eq(loc[83], r__1.caseDuRenvoi, R.inj("A2", R.UNIT, 12)) && (!r__1.sousCondition));
+                               return (R.eq(loc[87], r__1.caseDuRenvoi, R.inj("A2", R.UNIT, 12)) && (!r__1.sousCondition));
   };
   if ((!(R.find(testComptesDesRenvois__2, cotisations.renvois).tag === "Present"))) {
     cotisations;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[86]);
   }
   testComptesDesRenvois__3 = (r__2: ComptesDuRenvoi): boolean => {
-                               return (R.eq(loc[85], r__2.caseDuRenvoi, R.inj("A5", R.UNIT, 13)) && r__2.sousCondition);
+                               return (R.eq(loc[89], r__2.caseDuRenvoi, R.inj("A5", R.UNIT, 13)) && r__2.sousCondition);
   };
   if ((!(R.find(testComptesDesRenvois__3, cotisations.renvois).tag === "Present"))) {
     cotisations;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!(R.length(interets.renvois) === BigInt(0)))) {
     interets;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[90]);
   }
   return { tableau: tableau, creditBail: creditBail, cotisations: cotisations, interets: interets };
+}
+
+export function testCasesDesRenvois(testCasesDesRenvoisIn: TestCasesDesRenvoisIn): TestCasesDesRenvois {
+  let r!: CasesDesRenvois;
+  let result!: CasesDesRenvois;
+  let result1!: CasesDesRenvois;
+  let r__1!: R.Option<readonly [CasesDesRenvois, R.SourcePosition]>;
+  let arg!: readonly [CasesDesRenvois, R.SourcePosition];
+  let testCasesDesRenvois__1!: ((a0: CasesDuRenvoi) => boolean);
+  let testCasesDesRenvois__2!: ((a0: CasesDuRenvoi) => boolean);
+  let testCasesDesRenvois__3!: ((a0: CasesDuRenvoi) => boolean);
+  result = casesDesRenvois({  });
+  result1 = { renvois: result.renvois };
+  r__1 = R.present([result1, loc[92]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[91]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.length(r.renvois) === BigInt(21)))) {
+    r;
+    R.error("AssertionFailed", loc[93]);
+  }
+  testCasesDesRenvois__1 = (c: CasesDuRenvoi): boolean => {
+                             return (R.eq(loc[95], c.caseDuRenvoi, R.inj("HX", R.UNIT, 8)) && R.eq(loc[96], c.termes, [{ caseDuTableau: R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0), retranche: false }, { caseDuTableau: R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1), retranche: false }]));
+  };
+  if ((!(R.find(testCasesDesRenvois__1, r.renvois).tag === "Present"))) {
+    r;
+    R.error("AssertionFailed", loc[94]);
+  }
+  testCasesDesRenvois__2 = (c__1: CasesDuRenvoi): boolean => {
+                             return (R.eq(loc[98], c__1.caseDuRenvoi, R.inj("Ligne1J", R.UNIT, 6)) && R.eq(loc[99], c__1.termes, [{ caseDuTableau: R.inj("Du2052", R.inj("GJ", R.UNIT, 4), 0), retranche: false }, { caseDuTableau: R.inj("Du2052", R.inj("GK", R.UNIT, 5), 0), retranche: false }, { caseDuTableau: R.inj("Du2052", R.inj("GL", R.UNIT, 6), 0), retranche: false }]));
+  };
+  if ((!(R.find(testCasesDesRenvois__2, r.renvois).tag === "Present"))) {
+    r;
+    R.error("AssertionFailed", loc[97]);
+  }
+  testCasesDesRenvois__3 = (c__2: CasesDuRenvoi): boolean => {
+                             return (R.eq(loc[101], c__2.caseDuRenvoi, R.inj("A8", R.UNIT, 20)) && R.eq(loc[102], c__2.termes, [{ caseDuTableau: R.inj("DUnRenvoi", R.inj("A6", R.UNIT, 16), 2), retranche: false }]));
+  };
+  if ((!(R.find(testCasesDesRenvois__3, r.renvois).tag === "Present"))) {
+    r;
+    R.error("AssertionFailed", loc[100]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1161,24 +1314,35 @@ export const __tests: Record<string, () => unknown> = {
     let testComptesDesRenvois1!: TestComptesDesRenvois;
     let testComptesDesRenvoisTest!: TestComptesDesRenvois;
     testComptesDesRenvois1 = testComptesDesRenvois({  });
-    if ((!R.eq(loc[28], testComptesDesRenvois1.tableau.renvois, [{ caseDuRenvoi: R.inj("HO", R.UNIT, 0), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HY", R.UNIT, 1), comptes: [BigInt(7083), BigInt(752)], sousCondition: true }, { caseDuRenvoi: R.inj("Ligne1G", R.UNIT, 2), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HP", R.UNIT, 3), comptes: [BigInt(6122)], sousCondition: false }, { caseDuRenvoi: R.inj("HQ", R.UNIT, 4), comptes: [BigInt(6125)], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1H", R.UNIT, 5), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1J", R.UNIT, 6), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1K", R.UNIT, 7), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HX", R.UNIT, 8), comptes: [BigInt(6238)], sousCondition: true }, { caseDuRenvoi: R.inj("RC", R.UNIT, 9), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("RD", R.UNIT, 10), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("A1", R.UNIT, 11), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("A2", R.UNIT, 12), comptes: [BigInt(646)], sousCondition: false }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A3", R.UNIT, 14), comptes: [BigInt(751)], sousCondition: true }, { caseDuRenvoi: R.inj("A4", R.UNIT, 15), comptes: [BigInt(651)], sousCondition: true }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("HS", R.UNIT, 18), comptes: [BigInt(68111)], sousCondition: true }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), comptes: [BigInt(646)], sousCondition: true }]))) {
+    if ((!R.eq(loc[32], testComptesDesRenvois1.tableau.renvois, [{ caseDuRenvoi: R.inj("HO", R.UNIT, 0), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HY", R.UNIT, 1), comptes: [BigInt(7083), BigInt(752)], sousCondition: true }, { caseDuRenvoi: R.inj("Ligne1G", R.UNIT, 2), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HP", R.UNIT, 3), comptes: [BigInt(6122)], sousCondition: false }, { caseDuRenvoi: R.inj("HQ", R.UNIT, 4), comptes: [BigInt(6125)], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1H", R.UNIT, 5), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1J", R.UNIT, 6), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("Ligne1K", R.UNIT, 7), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("HX", R.UNIT, 8), comptes: [BigInt(6238)], sousCondition: true }, { caseDuRenvoi: R.inj("RC", R.UNIT, 9), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("RD", R.UNIT, 10), comptes: [BigInt(6871)], sousCondition: true }, { caseDuRenvoi: R.inj("A1", R.UNIT, 11), comptes: [], sousCondition: false }, { caseDuRenvoi: R.inj("A2", R.UNIT, 12), comptes: [BigInt(646)], sousCondition: false }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A3", R.UNIT, 14), comptes: [BigInt(751)], sousCondition: true }, { caseDuRenvoi: R.inj("A4", R.UNIT, 15), comptes: [BigInt(651)], sousCondition: true }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("HS", R.UNIT, 18), comptes: [BigInt(68111)], sousCondition: true }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), comptes: [BigInt(646)], sousCondition: true }]))) {
       testComptesDesRenvois1;
-      R.error("AssertionFailed", loc[28], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[29], testComptesDesRenvois1.creditBail.renvois, [{ caseDuRenvoi: R.inj("HP", R.UNIT, 3), comptes: [BigInt(6122)], sousCondition: false }]))) {
+    if ((!R.eq(loc[33], testComptesDesRenvois1.creditBail.renvois, [{ caseDuRenvoi: R.inj("HP", R.UNIT, 3), comptes: [BigInt(6122)], sousCondition: false }]))) {
       testComptesDesRenvois1;
-      R.error("AssertionFailed", loc[29], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[29], testComptesDesRenvois1.cotisations.renvois, [{ caseDuRenvoi: R.inj("A2", R.UNIT, 12), comptes: [BigInt(646)], sousCondition: false }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), comptes: [BigInt(646)], sousCondition: true }]))) {
+    if ((!R.eq(loc[33], testComptesDesRenvois1.cotisations.renvois, [{ caseDuRenvoi: R.inj("A2", R.UNIT, 12), comptes: [BigInt(646)], sousCondition: false }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), comptes: [BigInt(646)], sousCondition: true }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), comptes: [BigInt(646)], sousCondition: true }]))) {
       testComptesDesRenvois1;
-      R.error("AssertionFailed", loc[29], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[29], testComptesDesRenvois1.interets.renvois, []))) {
+    if ((!R.eq(loc[33], testComptesDesRenvois1.interets.renvois, []))) {
       testComptesDesRenvois1;
-      R.error("AssertionFailed", loc[29], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
     }
     testComptesDesRenvoisTest = testComptesDesRenvois1;
     return testComptesDesRenvoisTest;
+  },
+  "TestCasesDesRenvois": () => {
+    let testCasesDesRenvois1!: TestCasesDesRenvois;
+    let testCasesDesRenvoisTest!: TestCasesDesRenvois;
+    testCasesDesRenvois1 = testCasesDesRenvois({  });
+    if ((!R.eq(loc[29], testCasesDesRenvois1.r.renvois, [{ caseDuRenvoi: R.inj("HO", R.UNIT, 0), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FQ", R.UNIT, 0), 0), retranche: false }] }, { caseDuRenvoi: R.inj("HY", R.UNIT, 1), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FR", R.UNIT, 1), 0), retranche: false }] }, { caseDuRenvoi: R.inj("Ligne1G", R.UNIT, 2), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FR", R.UNIT, 1), 0), retranche: false }] }, { caseDuRenvoi: R.inj("HP", R.UNIT, 3), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0), retranche: false }] }, { caseDuRenvoi: R.inj("HQ", R.UNIT, 4), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0), retranche: false }] }, { caseDuRenvoi: R.inj("Ligne1H", R.UNIT, 5), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("GF", R.UNIT, 3), 0), retranche: false }] }, { caseDuRenvoi: R.inj("Ligne1J", R.UNIT, 6), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("GJ", R.UNIT, 4), 0), retranche: false }, { caseDuTableau: R.inj("Du2052", R.inj("GK", R.UNIT, 5), 0), retranche: false }, { caseDuTableau: R.inj("Du2052", R.inj("GL", R.UNIT, 6), 0), retranche: false }] }, { caseDuRenvoi: R.inj("Ligne1K", R.UNIT, 7), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("GR", R.UNIT, 7), 0), retranche: false }] }, { caseDuRenvoi: R.inj("HX", R.UNIT, 8), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FW", R.UNIT, 2), 0), retranche: false }, { caseDuTableau: R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1), retranche: false }] }, { caseDuRenvoi: R.inj("RC", R.UNIT, 9), termes: [{ caseDuTableau: R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1), retranche: false }] }, { caseDuRenvoi: R.inj("RD", R.UNIT, 10), termes: [{ caseDuTableau: R.inj("DuTableau", R.inj("HG", R.UNIT, 6), 1), retranche: false }] }, { caseDuRenvoi: R.inj("A1", R.UNIT, 11), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FP", R.UNIT, 8), 0), retranche: false }] }, { caseDuRenvoi: R.inj("A2", R.UNIT, 12), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FZ", R.UNIT, 9), 0), retranche: false }] }, { caseDuRenvoi: R.inj("A5", R.UNIT, 13), termes: [{ caseDuTableau: R.inj("DUnRenvoi", R.inj("A2", R.UNIT, 12), 2), retranche: false }] }, { caseDuRenvoi: R.inj("A3", R.UNIT, 14), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("FQ", R.UNIT, 0), 0), retranche: false }] }, { caseDuRenvoi: R.inj("A4", R.UNIT, 15), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("GE", R.UNIT, 10), 0), retranche: false }] }, { caseDuRenvoi: R.inj("A6", R.UNIT, 16), termes: [{ caseDuTableau: R.inj("DUnRenvoi", R.inj("A2", R.UNIT, 12), 2), retranche: false }] }, { caseDuRenvoi: R.inj("A9", R.UNIT, 17), termes: [{ caseDuTableau: R.inj("DUnRenvoi", R.inj("A2", R.UNIT, 12), 2), retranche: false }] }, { caseDuRenvoi: R.inj("HS", R.UNIT, 18), termes: [{ caseDuTableau: R.inj("Du2052", R.inj("GA", R.UNIT, 11), 0), retranche: false }] }, { caseDuRenvoi: R.inj("A7", R.UNIT, 19), termes: [{ caseDuTableau: R.inj("DUnRenvoi", R.inj("A6", R.UNIT, 16), 2), retranche: false }] }, { caseDuRenvoi: R.inj("A8", R.UNIT, 20), termes: [{ caseDuTableau: R.inj("DUnRenvoi", R.inj("A6", R.UNIT, 16), 2), retranche: false }] }]))) {
+      testCasesDesRenvois1;
+      R.error("AssertionFailed", loc[29], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDesRenvoisTest = testCasesDesRenvois1;
+    return testCasesDesRenvoisTest;
   },
 }
 
