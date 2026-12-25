@@ -1,0 +1,120 @@
+> Module Cibs_l215_12
+
+## Code des impositions sur les biens et services, article L215-12
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre V : PERSONNES SOUMISES AUX OBLIGATIONS FISCALES ; Section 1 : Redevables ; Sous-section 4 : Cas de fraudes_
+
+**Autoliquidation en cas de fraude, à compter de 2027.** Le champ
+Redevable dit si le destinataire est redevable de la taxe d'une opération en
+cas d'urgence impérieuse résultant d'une fraude soudaine et massive : le
+destinataire est un assujetti et l'opération relève d'une catégorie
+déterminée par arrêté du ministre chargé du budget, pour la période qu'il
+fixe (neuf mois au plus). Lecture retenue : l'arrêté, sa catégorie et sa
+période ne sont pas tenus ici ; l'appelant dit si l'opération en relève au
+jour donné. Succède au 2 decies de l'article 283 du code général des impôts.
+La rédaction du 1er septembre 2026, reportée avant d'entrer en vigueur, n'est
+pas codée. Avant le 1er janvier 2027, pas de règle (AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21512_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  # L'opération relève d'une catégorie de l'arrêté, pendant sa période.
+  entrée catégorie_de_l_arrêté contenu booléen
+  entrée destinataire_assujetti contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat destinataire_redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21512_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053106482
+
+Par dérogation à l'article L. 215-1, en cas d'urgence impérieuse résultant
+d'une fraude soudaine, massive et susceptible d'entraîner des pertes
+financières considérables et irrémédiables le destinataire est redevable de la
+taxe.
+
+Le premier alinéa s'applique aux opérations dont le destinataire est un
+assujetti et qui relèvent des catégories déterminées par un arrêté du ministre
+chargé du budget compte tenu de l'urgence mentionnée au premier alinéa, pour
+une période dont la durée ne peut excéder neuf mois.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525575
+
+Par dérogation à l'article L. 215-2, en cas d'urgence impérieuse résultant
+d'une fraude soudaine, massive et susceptible d'entraîner des pertes
+financières considérables et irrémédiables le destinataire est redevable de la
+taxe.
+
+Le premier alinéa s'applique aux opérations dont le destinataire est un
+assujetti et qui relèvent des catégories déterminées par un arrêté du ministre
+chargé du budget compte tenu de l'urgence mentionnée au premier alinéa, pour
+une période dont la durée ne peut excéder neuf mois.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl21512_2027_01_01
+  # « s'applique aux opérations dont le destinataire est un assujetti et qui
+  # relèvent des catégories déterminées par un arrêté ».
+  définition destinataire_redevable égal à
+    applicable et catégorie_de_l_arrêté et destinataire_assujetti
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat visée contenu Redevable
+  résultat non_assujetti contenu Redevable
+  résultat veille contenu Redevable
+
+champ d'application TestRedevable:
+  définition visée égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- catégorie_de_l_arrêté: vrai
+    -- destinataire_assujetti: vrai }
+  définition non_assujetti égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- catégorie_de_l_arrêté: vrai
+    -- destinataire_assujetti: faux }
+  définition veille égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-12-31| -- catégorie_de_l_arrêté: vrai
+    -- destinataire_assujetti: vrai }
+  assertion visée.destinataire_redevable
+  assertion non non_assujetti.destinataire_redevable
+  assertion non veille.applicable et non veille.destinataire_redevable
+```
