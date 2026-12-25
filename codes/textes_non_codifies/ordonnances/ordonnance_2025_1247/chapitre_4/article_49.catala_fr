@@ -41,6 +41,19 @@
 > Usage de Cibs_l213_140
 > Usage de Cibs_l231_27
 > Usage de Cibs_l231_28
+> Usage de Cgi_298
+> Usage de Cibs_l221_38
+> Usage de Cgi_269
+> Usage de Cgi_271
+> Usage de Cibs_l214_2
+> Usage de Cibs_l214_3
+> Usage de Cibs_l214_6
+> Usage de Cibs_l214_7
+> Usage de Cibs_l222_2
+> Usage de Cibs_l216_7
+> Usage de Cgi_272
+> Usage de Cibs_l214_12
+> Usage de Cibs_l214_14
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -253,6 +266,91 @@ déclaration champ d'application Exonération:
   # Option pour la taxation : article 260 B (opérations bancaires et
   # financières) ou 260, 2° (locaux nus), puis L213-134 ou L231-27.
   résultat option_possible contenu booléen
+
+déclaration champ d'application DéductionCarburant:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Cibs_l221_38.CatégorieCarburant
+  # Véhicule ou engin exclu du droit à déduction.
+  entrée véhicule_exclu contenu booléen
+  # Le véhicule échappe à la limitation (298, 4, 1°, puis L221-39).
+  entrée hors_limitation contenu booléen
+  entrée taxe contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat fraction_non_déductible contenu décimal
+  résultat taxe_déductible contenu argent
+
+déclaration énumération OpérationExigibilité:
+  -- Livraison
+  -- Prestation
+  # Prestation fournie par un prestataire non établi en France dont le
+  # preneur est redevable (269, 2, b bis, puis L214-7).
+  -- PrestationDueParLePreneur
+
+déclaration champ d'application Exigibilité:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExigibilité
+  # Option du fournisseur pour les débits (269, 2, c, puis L214-9).
+  entrée option_débits contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Fait générateur, encaissement (perception), débit (émission de la
+  # facture sous l'option).
+  résultat moment contenu Cgi_269.Moment
+  # Taxe exigible à l'encaissement d'un acompte, avant le fait générateur.
+  résultat acompte_exigible contenu booléen
+
+déclaration champ d'application NaissanceDroitDéduction:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExigibilité
+  entrée option_débits_du_fournisseur contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat moment contenu Cgi_269.Moment
+  résultat acompte_ouvre_droit contenu booléen
+
+déclaration champ d'application ExigibilitéIntracommunautaire:
+  entrée date_appréciation contenu date
+  entrée date_fait_générateur contenu date
+  entrée facture_délivrée contenu booléen
+  entrée date_facture contenu date
+  entrée facture_acompte contenu booléen
+  # Transfert de biens assimilé à une acquisition (L214-3).
+  entrée transfert contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat quinze_du_mois_suivant contenu date
+  résultat date_exigibilité contenu date
+
+déclaration champ d'application TaxeDUnEncaissement:
+  entrée date_appréciation contenu date
+  entrée taxe contenu argent
+  entrée prix contenu argent
+  entrée encaissement contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat taxe_exigible contenu argent
+
+déclaration champ d'application RécupérationTaxeImpayé:
+  entrée date_appréciation contenu date
+  entrée événement contenu Cgi_272.Événement
+  # Facture initiale rectifiée (272, 1).
+  entrée facture_rectifiée contenu booléen
+  # Absence de réalisation constatée par accord des parties ou par le juge
+  # (L214-12).
+  entrée accord_des_parties contenu booléen
+  entrée constat_du_juge contenu booléen
+  entrée taxe contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat récupérable contenu booléen
+  résultat taxe_récupérable contenu argent
 ```
 
 ### Texte applicable
@@ -1102,6 +1200,358 @@ champ d'application Exonération:
            -- exonérée: vrai }).option_possible))
 ```
 
+
+#### Déduction du carburant
+
+Article 298, 4, 1° jusqu'en 2026, L221-38 (avec L221-39) ensuite. Lecture
+retenue : le 2 de l'article 298, dont l'abrogation est reportée (article 15),
+porte sur les produits pétroliers, non sur la déduction du 4. Le lubrifiant
+de l'article 298 n'a pas de catégorie à l'article L221-38 : non proposé ici.
+
+```catala
+champ d'application DéductionCarburant:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_298.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_298.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition fraction_non_déductible égal à
+    si cibs alors
+      (résultat de Cibs_l221_38.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- catégorie: catégorie
+        -- véhicule_exclu: véhicule_exclu
+        -- exception_l221_39: hors_limitation
+        -- taxe: taxe }).fraction_non_déductible
+    sinon si non cgi alors 0,0
+    sinon
+      (résultat de Cgi_298.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- carburant:
+          (selon catégorie sous forme
+           -- Cibs_l221_38.CatégorieCarburant.Gazoles: Cgi_298.Carburant.Gazole
+           -- Cibs_l221_38.CatégorieCarburant.Carburéacteurs: Cgi_298.Carburant.Carburéacteur
+           -- Cibs_l221_38.CatégorieCarburant.Essences: Cgi_298.Carburant.Essence
+           -- Cibs_l221_38.CatégorieCarburant.GazDePétrolesLiquéfiés:
+             Cgi_298.Carburant.GazDePétroleLiquéfié
+           -- Cibs_l221_38.CatégorieCarburant.GazNaturels: Cgi_298.Carburant.GazNaturel)
+        -- véhicule_exclu: véhicule_exclu
+        -- hors_limitation: hors_limitation
+        -- taxe: taxe }).fraction_non_déductible
+  définition taxe_déductible égal à
+    si cibs alors
+      (résultat de Cibs_l221_38.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- catégorie: catégorie
+        -- véhicule_exclu: véhicule_exclu
+        -- exception_l221_39: hors_limitation
+        -- taxe: taxe }).taxe_déductible
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_298.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- carburant:
+          (selon catégorie sous forme
+           -- Cibs_l221_38.CatégorieCarburant.Gazoles: Cgi_298.Carburant.Gazole
+           -- Cibs_l221_38.CatégorieCarburant.Carburéacteurs: Cgi_298.Carburant.Carburéacteur
+           -- Cibs_l221_38.CatégorieCarburant.Essences: Cgi_298.Carburant.Essence
+           -- Cibs_l221_38.CatégorieCarburant.GazDePétrolesLiquéfiés:
+             Cgi_298.Carburant.GazDePétroleLiquéfié
+           -- Cibs_l221_38.CatégorieCarburant.GazNaturels: Cgi_298.Carburant.GazNaturel)
+        -- véhicule_exclu: véhicule_exclu
+        -- hors_limitation: hors_limitation
+        -- taxe: taxe }).taxe_déductible
+```
+
+#### Exigibilité, droit à déduction, impayés
+
+Exigibilité : article 269, 2, a (livraisons), b bis (prestations dues par le
+preneur), c (prestations, option pour les débits), puis L214-2, L214-7 et
+L214-6 (avec L214-9). L'article 15 reporte l'abrogation des premier et
+dernier alinéas du c du 2 de l'article 269 au profit de l'article L234-15
+(membres d'un assujetti unique) : hors de ce cas, L214-6 s'applique.
+Lecture retenue : la perception de l'article L214-6 est l'encaissement de
+l'article 269, l'émission de la facture sous l'option est le débit.
+
+```catala
+champ d'application Exigibilité:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition moment égal à
+    si cibs alors
+      (selon opération sous forme
+       -- Prestation:
+         si (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+               -- date_appréciation: date_appréciation
+               -- option_débits: option_débits }).exigible_à_l_émission_de_la_facture
+         alors Cgi_269.Moment.Débit
+         sinon Cgi_269.Moment.Encaissement
+       -- n'importe quel: Cgi_269.Moment.FaitGénérateur)
+    sinon
+      (résultat de Cgi_269.Exigibilité avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits: option_débits }).moment
+  définition acompte_exigible égal à
+    si cibs alors
+      (selon opération sous forme
+       -- Livraison:
+         (résultat de Cibs_l214_2.ExigibilitéLivraison avec
+           { -- date_appréciation: date_appréciation }).exigible_à_la_perception_anticipée
+       -- PrestationDueParLePreneur:
+         (résultat de Cibs_l214_7.ExigibilitéServiceÉtranger avec
+           { -- date_appréciation: date_appréciation }).exigible_à_la_perception_anticipée
+       -- Prestation:
+         (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+           -- date_appréciation: date_appréciation
+           -- option_débits: option_débits }).exigible_à_la_perception)
+    sinon cgi et
+      (résultat de Cgi_269.Exigibilité avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits: option_débits }).acompte_exigible
+```
+
+Naissance du droit à déduction : article 271, I, 2 (la taxe devient
+déductible quand elle devient exigible chez le redevable), puis L222-2.
+
+```catala
+champ d'application NaissanceDroitDéduction:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_271.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_271.Texte.AucunTexte)
+    et non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition moment égal à
+    si cibs alors
+      (si (résultat de Cibs_l222_2.DroitÀDéduction avec {
+             -- date_appréciation: date_appréciation
+             -- opération:
+               (selon opération sous forme
+                -- Livraison: Cibs_l222_2.OpérationDAmont.LivraisonDeBiens
+                -- Prestation: Cibs_l222_2.OpérationDAmont.PrestationDeServices
+                -- PrestationDueParLePreneur:
+                  Cibs_l222_2.OpérationDAmont.PrestationFournieDeLÉtranger)
+             -- option_débits_du_fournisseur: option_débits_du_fournisseur
+           }).à_la_perception
+       alors Cgi_269.Moment.Encaissement
+       sinon si (résultat de Cibs_l222_2.DroitÀDéduction avec {
+             -- date_appréciation: date_appréciation
+             -- opération:
+               (selon opération sous forme
+                -- Livraison: Cibs_l222_2.OpérationDAmont.LivraisonDeBiens
+                -- Prestation: Cibs_l222_2.OpérationDAmont.PrestationDeServices
+                -- PrestationDueParLePreneur:
+                  Cibs_l222_2.OpérationDAmont.PrestationFournieDeLÉtranger)
+             -- option_débits_du_fournisseur: option_débits_du_fournisseur
+           }).à_l_émission_de_la_facture
+       alors Cgi_269.Moment.Débit
+       sinon Cgi_269.Moment.FaitGénérateur)
+    sinon
+      (résultat de Cgi_271.NaissanceDroitDéduction avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits_redevable: option_débits_du_fournisseur }).moment
+  définition acompte_ouvre_droit égal à
+    si cibs alors
+      (résultat de Cibs_l222_2.DroitÀDéduction avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cibs_l222_2.OpérationDAmont.LivraisonDeBiens
+           -- Prestation: Cibs_l222_2.OpérationDAmont.PrestationDeServices
+           -- PrestationDueParLePreneur:
+             Cibs_l222_2.OpérationDAmont.PrestationFournieDeLÉtranger)
+        -- option_débits_du_fournisseur: option_débits_du_fournisseur
+      }).à_la_perception_anticipée
+    sinon cgi et
+      (résultat de Cgi_271.NaissanceDroitDéduction avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits_redevable: option_débits_du_fournisseur }).acompte_ouvre_droit
+```
+
+Exigibilité d'une acquisition intracommunautaire : article 269, 2, d, puis
+L214-3. Lecture retenue : « tout facturé » de l'article L214-3 est une
+facture délivrée qui n'est pas une facture d'acompte.
+
+```catala
+champ d'application ExigibilitéIntracommunautaire:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition quinze_du_mois_suivant égal à
+    si cibs alors
+      (résultat de Cibs_l214_3.ExigibilitéIntraEuropéenne avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- tout_facturé: facture_délivrée et non facture_acompte
+        -- date_facture: date_facture
+        -- transfert: transfert }).quinze_du_mois_suivant
+    sinon
+      (résultat de Cgi_269.ExigibilitéIntracommunautaire avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- facture_délivrée: facture_délivrée
+        -- date_facture: date_facture
+        -- facture_acompte: facture_acompte }).quinze_du_mois_suivant
+  définition date_exigibilité égal à
+    si cibs alors
+      (résultat de Cibs_l214_3.ExigibilitéIntraEuropéenne avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- tout_facturé: facture_délivrée et non facture_acompte
+        -- date_facture: date_facture
+        -- transfert: transfert }).date_exigibilité
+    sinon
+      (résultat de Cgi_269.ExigibilitéIntracommunautaire avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- facture_délivrée: facture_délivrée
+        -- date_facture: date_facture
+        -- facture_acompte: facture_acompte }).date_exigibilité
+```
+
+Taxe d'un encaissement partiel : article 269, 2 (taxe exigible à
+l'encaissement), puis L216-7 (taxe grevant la contrepartie perçue).
+
+```catala
+champ d'application TaxeDUnEncaissement:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition taxe_exigible égal à
+    si cibs alors
+      (résultat de Cibs_l216_7.TaxeGrevantContrepartie avec {
+        -- date_appréciation: date_appréciation
+        -- taxe: taxe
+        -- prix: prix
+        -- perception: encaissement }).taxe_constatée
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_269.TaxeExigibleEncaissement avec {
+        -- date_appréciation: date_appréciation
+        -- taxe: taxe
+        -- prix: prix
+        -- encaissement: encaissement }).taxe_exigible
+```
+
+Taxe d'une créance impayée : article 272, 1, puis L214-12 (absence de
+réalisation, résiliation ou annulation) et L214-14 (irrécouvrabilité). Le
+deuxième alinéa du 1 de l'article 272 (liquidation judiciaire) reste en
+vigueur après 2026 (article 15 de l'ordonnance, au profit de l'article
+L161-1) : pour ce cas, l'article 272 s'applique aussi à compter de 2027. Un
+simple impayé ne permet pas la récupération, dans les deux codes.
+
+```catala
+champ d'application RécupérationTaxeImpayé:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et non (événement sous forme Cgi_272.Événement.LiquidationJudiciairePrononcée)
+  définition cgi égal à
+    non ((résultat de Cgi_272.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_272.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition récupérable égal à
+    si cibs alors
+      (selon événement sous forme
+       -- Cgi_272.Événement.VenteRésiliéeOuAnnulée:
+         (résultat de Cibs_l214_12.MinorationAbsenceRéalisation avec {
+           -- date_appréciation: date_appréciation
+           -- accord_des_parties: accord_des_parties
+           -- constat_du_juge: constat_du_juge
+           -- taxe: taxe }).exigible
+       -- Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable:
+         (résultat de Cibs_l214_14.MinorationIrrécouvrabilité avec {
+           -- date_appréciation: date_appréciation
+           -- irrécouvrabilité_constatée: vrai
+           -- taxe: taxe }).exigible
+       -- n'importe quel: faux)
+    sinon cgi et
+      (résultat de Cgi_272.RécupérationTaxe avec {
+        -- date_appréciation: date_appréciation
+        -- événement: événement
+        -- facture_rectifiée: facture_rectifiée
+        -- taxe: taxe }).récupérable
+  définition taxe_récupérable égal à
+    si cibs alors
+      (selon événement sous forme
+       -- Cgi_272.Événement.VenteRésiliéeOuAnnulée:
+         (résultat de Cibs_l214_12.MinorationAbsenceRéalisation avec {
+           -- date_appréciation: date_appréciation
+           -- accord_des_parties: accord_des_parties
+           -- constat_du_juge: constat_du_juge
+           -- taxe: taxe }).minoration
+       -- Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable:
+         (résultat de Cibs_l214_14.MinorationIrrécouvrabilité avec {
+           -- date_appréciation: date_appréciation
+           -- irrécouvrabilité_constatée: vrai
+           -- taxe: taxe }).minoration
+       -- n'importe quel: 0 €)
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_272.RécupérationTaxe avec {
+        -- date_appréciation: date_appréciation
+        -- événement: événement
+        -- facture_rectifiée: facture_rectifiée
+        -- taxe: taxe }).taxe_récupérable
+```
+
 ### Tests
 
 ```catala
@@ -1563,4 +2013,166 @@ champ d'application TestExonération:
   assertion location_veille.exonérée et location_veille.option_possible
   assertion location_janvier.exonérée et location_janvier.option_possible
   assertion avant.code sous forme AucunCode et non avant.exonérée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéductionCarburant:
+  résultat essence_veille contenu DéductionCarburant
+  résultat essence_janvier contenu DéductionCarburant
+  résultat gpl_janvier contenu DéductionCarburant
+
+champ d'application TestDéductionCarburant:
+  définition essence_veille égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-12-31|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.Essences
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  définition essence_janvier égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-01-01|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.Essences
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  définition gpl_janvier égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-01-01|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.GazDePétrolesLiquéfiés
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  assertion essence_veille.code sous forme CodeGénéralDesImpôts
+  assertion essence_veille.taxe_déductible = 80 €
+  assertion essence_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion essence_janvier.taxe_déductible = 80 €
+  assertion gpl_janvier.fraction_non_déductible = 0,5
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExigibilité:
+  résultat services_veille contenu Exigibilité
+  résultat services_janvier contenu Exigibilité
+  résultat débits_janvier contenu Exigibilité
+  résultat biens_janvier contenu Exigibilité
+  résultat déduction_veille contenu NaissanceDroitDéduction
+  résultat déduction_janvier contenu NaissanceDroitDéduction
+  résultat déduction_biens contenu NaissanceDroitDéduction
+
+champ d'application TestExigibilité:
+  définition services_veille égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2026-12-31| -- opération: Prestation
+    -- option_débits: faux }
+  définition services_janvier égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2027-01-01| -- opération: Prestation
+    -- option_débits: faux }
+  définition débits_janvier égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2027-01-01| -- opération: Prestation
+    -- option_débits: vrai }
+  définition biens_janvier égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2027-01-01| -- opération: Livraison
+    -- option_débits: faux }
+  définition déduction_veille égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2026-12-31| -- opération: Prestation
+    -- option_débits_du_fournisseur: faux }
+  définition déduction_janvier égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: Prestation
+    -- option_débits_du_fournisseur: faux }
+  définition déduction_biens égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: Livraison
+    -- option_débits_du_fournisseur: faux }
+  assertion services_veille.code sous forme CodeGénéralDesImpôts
+  assertion services_veille.moment sous forme Cgi_269.Moment.Encaissement
+  assertion services_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion services_janvier.moment sous forme Cgi_269.Moment.Encaissement
+  assertion services_janvier.acompte_exigible
+  assertion débits_janvier.moment sous forme Cgi_269.Moment.Débit
+  assertion biens_janvier.moment sous forme Cgi_269.Moment.FaitGénérateur
+  assertion biens_janvier.acompte_exigible
+  assertion déduction_veille.moment sous forme Cgi_269.Moment.Encaissement
+  assertion déduction_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion déduction_janvier.moment sous forme Cgi_269.Moment.Encaissement
+  assertion déduction_biens.moment sous forme Cgi_269.Moment.FaitGénérateur
+  assertion déduction_biens.acompte_ouvre_droit
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExigibilitéIntracommunautaire:
+  résultat veille contenu ExigibilitéIntracommunautaire
+  résultat janvier contenu ExigibilitéIntracommunautaire
+  résultat acompte contenu ExigibilitéIntracommunautaire
+
+champ d'application TestExigibilitéIntracommunautaire:
+  # Livraison du 31 décembre 2026, facturée le 5 janvier 2027 : l'article
+  # 269 régit l'opération.
+  définition veille égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2026-12-31| -- date_fait_générateur: |2026-12-31|
+    -- facture_délivrée: vrai -- date_facture: |2027-01-05|
+    -- facture_acompte: faux -- transfert: faux }
+  définition janvier égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2027-01-01| -- date_fait_générateur: |2027-01-01|
+    -- facture_délivrée: vrai -- date_facture: |2027-01-05|
+    -- facture_acompte: faux -- transfert: faux }
+  définition acompte égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2027-01-01| -- date_fait_générateur: |2027-01-01|
+    -- facture_délivrée: vrai -- date_facture: |2027-01-05|
+    -- facture_acompte: vrai -- transfert: faux }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.date_exigibilité = |2027-01-05|
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.date_exigibilité = |2027-01-05|
+  assertion acompte.date_exigibilité = |2027-02-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImpayés:
+  résultat encaissement_veille contenu TaxeDUnEncaissement
+  résultat encaissement_janvier contenu TaxeDUnEncaissement
+  résultat annulée_veille contenu RécupérationTaxeImpayé
+  résultat annulée_janvier contenu RécupérationTaxeImpayé
+  résultat irrécouvrable_janvier contenu RécupérationTaxeImpayé
+  résultat liquidation_janvier contenu RécupérationTaxeImpayé
+  résultat impayé_janvier contenu RécupérationTaxeImpayé
+
+champ d'application TestImpayés:
+  définition encaissement_veille égal à résultat de TaxeDUnEncaissement avec {
+    -- date_appréciation: |2026-12-31| -- taxe: 200 € -- prix: 1 200 €
+    -- encaissement: 600 € }
+  # Plus de 2^31 centimes.
+  définition encaissement_janvier égal à résultat de TaxeDUnEncaissement avec {
+    -- date_appréciation: |2027-01-01| -- taxe: 5 000 000 € -- prix: 30 000 000 €
+    -- encaissement: 30 000 000 € }
+  définition annulée_veille égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2026-12-31|
+    -- événement: Cgi_272.Événement.VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai -- accord_des_parties: vrai -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition annulée_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai -- accord_des_parties: vrai -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition irrécouvrable_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable
+    -- facture_rectifiée: vrai -- accord_des_parties: faux -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition liquidation_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.LiquidationJudiciairePrononcée
+    -- facture_rectifiée: vrai -- accord_des_parties: faux -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition impayé_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.SimpleImpayé
+    -- facture_rectifiée: vrai -- accord_des_parties: faux -- constat_du_juge: faux
+    -- taxe: 200 € }
+  assertion encaissement_veille.code sous forme CodeGénéralDesImpôts
+  assertion encaissement_veille.taxe_exigible = 100 €
+  assertion encaissement_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion encaissement_janvier.taxe_exigible = 5 000 000 €
+  assertion annulée_veille.code sous forme CodeGénéralDesImpôts
+  assertion annulée_veille.récupérable et annulée_veille.taxe_récupérable = 200 €
+  assertion annulée_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion annulée_janvier.récupérable et annulée_janvier.taxe_récupérable = 200 €
+  assertion irrécouvrable_janvier.récupérable
+  assertion liquidation_janvier.code sous forme CodeGénéralDesImpôts
+  assertion liquidation_janvier.récupérable
+  assertion non impayé_janvier.récupérable
 ```
