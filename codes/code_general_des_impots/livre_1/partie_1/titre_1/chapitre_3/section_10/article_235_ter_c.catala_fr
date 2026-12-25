@@ -35,7 +35,9 @@ les calculs du II, et qu'elle est payée spontanément au plus tard à la date
 du versement du solde de l'impôt sur les sociétés du 2 de l'article 1668
 (module Cgi_1668, champ DateSolde) : le 15 du quatrième mois qui suit la
 clôture, le 15 mai de l'année suivante pour un exercice clos le 31
-décembre. L'article ne nomme ni formulaire ni ligne du relevé de solde.
+décembre ; il dit aussi si l'exercice est l'un de ceux au titre desquels
+la taxe est due (loi n° 2026-103, art. 7, II). L'article ne nomme ni
+formulaire ni ligne du relevé de solde.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -83,7 +85,11 @@ déclaration champ d'application Paiement:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   interne solde contenu Cgi_1668.DateSolde
+  interne exercices contenu Loi_2026_103_7.ExercicesConcernés
   résultat applicable contenu booléen
+  # Exercice clos à compter du 31 décembre 2026 (loi n° 2026-103, art. 7,
+  # II) : la taxe n'est déclarée et payée qu'au titre de ces exercices.
+  résultat exercice_concerné contenu booléen
   # V, 1° : annexe à la déclaration de résultat détaillant les calculs du II.
   résultat annexe_à_la_déclaration_de_résultat contenu booléen
   # VII, 1° : date limite du paiement spontané.
@@ -472,6 +478,12 @@ champ d'application Paiement:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
+  # Loi n° 2026-103, art. 7, II : « La taxe est due au titre des exercices
+  # clos à compter du 31 décembre 2026. »
+  définition exercices égal à résultat de Loi_2026_103_7.ExercicesConcernés avec {
+    -- date_appréciation: date_appréciation
+  }
+  définition exercice_concerné égal à applicable et exercices.exercice_concerné
   # V, 1° : « Les sociétés joignent à leur déclaration de résultat une
   # annexe détaillant les calculs réalisés pour l'application du II ».
   définition annexe_à_la_déclaration_de_résultat égal à applicable
@@ -635,4 +647,26 @@ champ d'application TestPaiement:
   assertion juin.date_limite_de_paiement = |2027-10-15|
   assertion non avant.applicable
   assertion non avant.annexe_à_la_déclaration_de_résultat
+  assertion décembre.exercice_concerné
+  assertion juin.exercice_concerné
+  assertion non avant.exercice_concerné
+
+#[test]
+déclaration champ d'application TestPaiementPremierExercice:
+  résultat veille contenu Paiement
+  résultat premier contenu Paiement
+
+champ d'application TestPaiementPremierExercice:
+  # Exercice clos le 30 décembre 2026 : le texte est en vigueur, mais la
+  # taxe n'est pas due au titre de cet exercice (loi n° 2026-103, art. 7,
+  # II) ; le premier exercice concerné est clos le 31 décembre 2026, payé
+  # au plus tard le 15 mai 2027.
+  définition veille égal à résultat de Paiement avec {
+    -- date_appréciation: |2026-12-30| }
+  définition premier égal à résultat de Paiement avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion veille.applicable
+  assertion non veille.exercice_concerné
+  assertion premier.exercice_concerné
+  assertion premier.date_limite_de_paiement = |2027-05-15|
 ```
