@@ -1,0 +1,385 @@
+> Module F2050_2059_e
+
+> Usage de F2050_2025_2059_e
+
+> Usage de F2050_2026_2059_e
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2059_e, F2050_2026_2059_e). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application ValeurAjoutée:
+  entrée millésime contenu entier
+  entrée chiffre_d_affaires contenu liste de argent
+  entrée autres_produits contenu liste de argent
+  entrée charges contenu liste de argent
+  entrée ligne_sa contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_e.ValeurAjoutée
+  interne champ_2026 contenu optionnel de F2050_2026_2059_e.ValeurAjoutée
+  résultat ligne_ox contenu argent
+  résultat ligne_om contenu argent
+  résultat ligne_oj contenu argent
+  résultat ligne_og contenu argent
+  résultat report_cadre_c contenu argent
+  résultat dépôt_1330_cvae contenu booléen
+```
+
+```catala
+champ d'application ValeurAjoutée:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_e.ValeurAjoutée avec {
+      -- chiffre_d_affaires: chiffre_d_affaires
+      -- autres_produits: autres_produits
+      -- charges: charges
+      -- ligne_sa: ligne_sa
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_e.ValeurAjoutée avec {
+      -- chiffre_d_affaires: chiffre_d_affaires
+      -- autres_produits: autres_produits
+      -- charges: charges
+      -- ligne_sa: ligne_sa
+    }) sinon Absent
+  définition ligne_ox égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ox
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ox
+      -- Absent: impossible
+  définition ligne_om égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_om
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_om
+      -- Absent: impossible
+  définition ligne_oj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_oj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_oj
+      -- Absent: impossible
+  définition ligne_og égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_og
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_og
+      -- Absent: impossible
+  définition report_cadre_c égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.report_cadre_c
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.report_cadre_c
+      -- Absent: impossible
+  définition dépôt_1330_cvae égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dépôt_1330_cvae
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dépôt_1330_cvae
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application EffectifsEtMonoÉtablissement:
+  entrée millésime contenu entier
+  entrée effectifs_à_la_fin_des_trimestres contenu liste de entier
+  entrée ligne_yf contenu décimal
+  entrée ligne_yg contenu décimal
+  entrée ligne_rl contenu décimal
+  entrée ligne_ev contenu booléen
+  entrée un_seul_établissement_au_sens_de_la_cfe contenu booléen
+  entrée salariés_plus_de_trois_mois_hors_de_l_entreprise contenu booléen
+  entrée société_civile_de_moyens contenu booléen
+  entrée plusieurs_activités_de_natures_différentes contenu booléen
+  entrée plusieurs_exercices_clos_dans_la_période contenu booléen
+  entrée fusion_dans_la_période contenu booléen
+  entrée immeubles_sans_salarié_ni_établissement_en_france contenu booléen
+  entrée exercice_de_plus_de_12_mois_hors_création contenu booléen
+  entrée régime_des_micro_entreprises contenu booléen
+  entrée ligne_ox contenu argent
+  entrée durée_mois contenu entier
+  entrée date_appréciation contenu date
+  entrée ligne_ey contenu entier
+  entrée chiffre_affaires_du_groupe contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_e.EffectifsEtMonoÉtablissement
+  interne champ_2026 contenu optionnel de F2050_2026_2059_e.EffectifsEtMonoÉtablissement
+  résultat ligne_yp contenu décimal
+  résultat effectifs_compris contenu booléen
+  résultat dispense_du_1330_cvae contenu booléen
+  résultat ligne_gx contenu argent
+  résultat ligne_hx contenu argent
+```
+
+```catala
+champ d'application EffectifsEtMonoÉtablissement:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_e.EffectifsEtMonoÉtablissement avec {
+      -- effectifs_à_la_fin_des_trimestres: effectifs_à_la_fin_des_trimestres
+      -- ligne_yf: ligne_yf
+      -- ligne_yg: ligne_yg
+      -- ligne_rl: ligne_rl
+      -- ligne_ev: ligne_ev
+      -- un_seul_établissement_au_sens_de_la_cfe: un_seul_établissement_au_sens_de_la_cfe
+      -- salariés_plus_de_trois_mois_hors_de_l_entreprise: salariés_plus_de_trois_mois_hors_de_l_entreprise
+      -- société_civile_de_moyens: société_civile_de_moyens
+      -- plusieurs_activités_de_natures_différentes: plusieurs_activités_de_natures_différentes
+      -- plusieurs_exercices_clos_dans_la_période: plusieurs_exercices_clos_dans_la_période
+      -- fusion_dans_la_période: fusion_dans_la_période
+      -- immeubles_sans_salarié_ni_établissement_en_france: immeubles_sans_salarié_ni_établissement_en_france
+      -- exercice_de_plus_de_12_mois_hors_création: exercice_de_plus_de_12_mois_hors_création
+      -- régime_des_micro_entreprises: régime_des_micro_entreprises
+      -- ligne_ox: ligne_ox
+      -- durée_mois: durée_mois
+      -- date_appréciation: date_appréciation
+      -- ligne_ey: ligne_ey
+      -- chiffre_affaires_du_groupe: chiffre_affaires_du_groupe
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_e.EffectifsEtMonoÉtablissement avec {
+      -- effectifs_à_la_fin_des_trimestres: effectifs_à_la_fin_des_trimestres
+      -- ligne_yf: ligne_yf
+      -- ligne_yg: ligne_yg
+      -- ligne_rl: ligne_rl
+      -- ligne_ev: ligne_ev
+      -- un_seul_établissement_au_sens_de_la_cfe: un_seul_établissement_au_sens_de_la_cfe
+      -- salariés_plus_de_trois_mois_hors_de_l_entreprise: salariés_plus_de_trois_mois_hors_de_l_entreprise
+      -- société_civile_de_moyens: société_civile_de_moyens
+      -- plusieurs_activités_de_natures_différentes: plusieurs_activités_de_natures_différentes
+      -- plusieurs_exercices_clos_dans_la_période: plusieurs_exercices_clos_dans_la_période
+      -- fusion_dans_la_période: fusion_dans_la_période
+      -- immeubles_sans_salarié_ni_établissement_en_france: immeubles_sans_salarié_ni_établissement_en_france
+      -- exercice_de_plus_de_12_mois_hors_création: exercice_de_plus_de_12_mois_hors_création
+      -- régime_des_micro_entreprises: régime_des_micro_entreprises
+      -- ligne_ox: ligne_ox
+      -- durée_mois: durée_mois
+      -- date_appréciation: date_appréciation
+      -- ligne_ey: ligne_ey
+      -- chiffre_affaires_du_groupe: chiffre_affaires_du_groupe
+    }) sinon Absent
+  définition ligne_yp égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_yp
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_yp
+      -- Absent: impossible
+  définition effectifs_compris égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.effectifs_compris
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.effectifs_compris
+      -- Absent: impossible
+  définition dispense_du_1330_cvae égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dispense_du_1330_cvae
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dispense_du_1330_cvae
+      -- Absent: impossible
+  définition ligne_gx égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gx
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gx
+      -- Absent: impossible
+  définition ligne_hx égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_hx
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_hx
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurAjoutée:
+  résultat d_2025 contenu ValeurAjoutée
+  résultat m_2025 contenu F2050_2025_2059_e.ValeurAjoutée
+  résultat d_2026 contenu ValeurAjoutée
+  résultat m_2026 contenu F2050_2026_2059_e.ValeurAjoutée
+
+champ d'application TestValeurAjoutée:
+  définition d_2025 égal à résultat de ValeurAjoutée avec {
+    -- millésime: 2025
+    -- chiffre_d_affaires: [30 000 000 €]
+    -- autres_produits: [30 000 000 €]
+    -- charges: [30 000 000 €]
+    -- ligne_sa: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_e.ValeurAjoutée avec {
+    -- chiffre_d_affaires: [30 000 000 €]
+    -- autres_produits: [30 000 000 €]
+    -- charges: [30 000 000 €]
+    -- ligne_sa: 30 000 000 €
+  }
+  assertion d_2025.ligne_ox = m_2025.ligne_ox
+  assertion d_2025.ligne_om = m_2025.ligne_om
+  assertion d_2025.ligne_oj = m_2025.ligne_oj
+  assertion d_2025.ligne_og = m_2025.ligne_og
+  assertion d_2025.report_cadre_c = m_2025.report_cadre_c
+  assertion d_2025.dépôt_1330_cvae = m_2025.dépôt_1330_cvae
+  définition d_2026 égal à résultat de ValeurAjoutée avec {
+    -- millésime: 2026
+    -- chiffre_d_affaires: [30 000 000 €]
+    -- autres_produits: [30 000 000 €]
+    -- charges: [30 000 000 €]
+    -- ligne_sa: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_e.ValeurAjoutée avec {
+    -- chiffre_d_affaires: [30 000 000 €]
+    -- autres_produits: [30 000 000 €]
+    -- charges: [30 000 000 €]
+    -- ligne_sa: 30 000 000 €
+  }
+  assertion d_2026.ligne_ox = m_2026.ligne_ox
+  assertion d_2026.ligne_om = m_2026.ligne_om
+  assertion d_2026.ligne_oj = m_2026.ligne_oj
+  assertion d_2026.ligne_og = m_2026.ligne_og
+  assertion d_2026.report_cadre_c = m_2026.report_cadre_c
+  assertion d_2026.dépôt_1330_cvae = m_2026.dépôt_1330_cvae
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEffectifsEtMonoÉtablissement:
+  résultat d_2025 contenu EffectifsEtMonoÉtablissement
+  résultat m_2025 contenu F2050_2025_2059_e.EffectifsEtMonoÉtablissement
+  résultat d_2026 contenu EffectifsEtMonoÉtablissement
+  résultat m_2026 contenu F2050_2026_2059_e.EffectifsEtMonoÉtablissement
+
+champ d'application TestEffectifsEtMonoÉtablissement:
+  définition d_2025 égal à résultat de EffectifsEtMonoÉtablissement avec {
+    -- millésime: 2025
+    -- effectifs_à_la_fin_des_trimestres: [2]
+    -- ligne_yf: 0,5
+    -- ligne_yg: 0,5
+    -- ligne_rl: 0,5
+    -- ligne_ev: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: vrai
+    -- société_civile_de_moyens: vrai
+    -- plusieurs_activités_de_natures_différentes: vrai
+    -- plusieurs_exercices_clos_dans_la_période: vrai
+    -- fusion_dans_la_période: vrai
+    -- immeubles_sans_salarié_ni_établissement_en_france: vrai
+    -- exercice_de_plus_de_12_mois_hors_création: vrai
+    -- régime_des_micro_entreprises: vrai
+    -- ligne_ox: 30 000 000 €
+    -- durée_mois: 2
+    -- date_appréciation: |2026-06-30|
+    -- ligne_ey: 2
+    -- chiffre_affaires_du_groupe: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_e.EffectifsEtMonoÉtablissement avec {
+    -- effectifs_à_la_fin_des_trimestres: [2]
+    -- ligne_yf: 0,5
+    -- ligne_yg: 0,5
+    -- ligne_rl: 0,5
+    -- ligne_ev: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: vrai
+    -- société_civile_de_moyens: vrai
+    -- plusieurs_activités_de_natures_différentes: vrai
+    -- plusieurs_exercices_clos_dans_la_période: vrai
+    -- fusion_dans_la_période: vrai
+    -- immeubles_sans_salarié_ni_établissement_en_france: vrai
+    -- exercice_de_plus_de_12_mois_hors_création: vrai
+    -- régime_des_micro_entreprises: vrai
+    -- ligne_ox: 30 000 000 €
+    -- durée_mois: 2
+    -- date_appréciation: |2026-06-30|
+    -- ligne_ey: 2
+    -- chiffre_affaires_du_groupe: 30 000 000 €
+  }
+  assertion d_2025.ligne_yp = m_2025.ligne_yp
+  assertion d_2025.effectifs_compris = m_2025.effectifs_compris
+  assertion d_2025.dispense_du_1330_cvae = m_2025.dispense_du_1330_cvae
+  assertion d_2025.ligne_gx = m_2025.ligne_gx
+  assertion d_2025.ligne_hx = m_2025.ligne_hx
+  définition d_2026 égal à résultat de EffectifsEtMonoÉtablissement avec {
+    -- millésime: 2026
+    -- effectifs_à_la_fin_des_trimestres: [2]
+    -- ligne_yf: 0,5
+    -- ligne_yg: 0,5
+    -- ligne_rl: 0,5
+    -- ligne_ev: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: vrai
+    -- société_civile_de_moyens: vrai
+    -- plusieurs_activités_de_natures_différentes: vrai
+    -- plusieurs_exercices_clos_dans_la_période: vrai
+    -- fusion_dans_la_période: vrai
+    -- immeubles_sans_salarié_ni_établissement_en_france: vrai
+    -- exercice_de_plus_de_12_mois_hors_création: vrai
+    -- régime_des_micro_entreprises: vrai
+    -- ligne_ox: 30 000 000 €
+    -- durée_mois: 2
+    -- date_appréciation: |2026-06-30|
+    -- ligne_ey: 2
+    -- chiffre_affaires_du_groupe: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_e.EffectifsEtMonoÉtablissement avec {
+    -- effectifs_à_la_fin_des_trimestres: [2]
+    -- ligne_yf: 0,5
+    -- ligne_yg: 0,5
+    -- ligne_rl: 0,5
+    -- ligne_ev: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: vrai
+    -- société_civile_de_moyens: vrai
+    -- plusieurs_activités_de_natures_différentes: vrai
+    -- plusieurs_exercices_clos_dans_la_période: vrai
+    -- fusion_dans_la_période: vrai
+    -- immeubles_sans_salarié_ni_établissement_en_france: vrai
+    -- exercice_de_plus_de_12_mois_hors_création: vrai
+    -- régime_des_micro_entreprises: vrai
+    -- ligne_ox: 30 000 000 €
+    -- durée_mois: 2
+    -- date_appréciation: |2026-06-30|
+    -- ligne_ey: 2
+    -- chiffre_affaires_du_groupe: 30 000 000 €
+  }
+  assertion d_2026.ligne_yp = m_2026.ligne_yp
+  assertion d_2026.effectifs_compris = m_2026.effectifs_compris
+  assertion d_2026.dispense_du_1330_cvae = m_2026.dispense_du_1330_cvae
+  assertion d_2026.ligne_gx = m_2026.ligne_gx
+  assertion d_2026.ligne_hx = m_2026.ligne_hx
+```
