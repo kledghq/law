@@ -6,7 +6,8 @@ The law, laid out like its source, with the rules in Catala next to the text:
 codes/          the 76 French codes and texts outside the codes, every article in force (law.py sync)
 normes/         accounting standards of the ANC (normes.py)
 formulaires/    tax and social forms, by millésime (formulaires.py); a part held in several
-                millésimes with the same types, by millésime given, next to them
+                millésimes: its types (article_<part>_types) and its scopes by millésime
+                given (article_<part>), next to them
 accords/        agreements of the social partners and other social texts (accords.py)
 bofip/          doctrine of the tax administration in force (bofip.py), text only
 eu/             EU texts, the VAT directive (eu.py), text only

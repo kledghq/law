@@ -277,6 +277,21 @@ function render(m) {
   let out = header(m, sourceOf.get(m))
   if (vals.length) out += `export {\n${vals.map((n) => `  ${n},\n`).join('')}} from ${from}\n`
   if (typs.length) out += `export type {\n${typs.map((n) => `  ${n},\n`).join('')}} from ${from}\n`
+  // A part of a form held in several millésimes takes its enumerations and
+  // structures from the module of the types of the part
+  // (formulaires/<service>/<form>/article_<part>_types.catala_fr), which each
+  // millésime uses: they are exported here too, as if the part declared them.
+  const src = sourceOf.get(m)
+  if (src && formOf(src)) {
+    for (const [, t] of readFileSync(src, 'utf8').matchAll(/^> Usage de (\S+_types)$/gm)) {
+      const e = exportsOf(join(generated, `${t}.ts`))
+      const tv = [...e.values].filter((n) => !hidden.has(n) && !values.has(n) && !types.has(n)).sort()
+      const tt = [...e.types].filter((n) => !hidden.has(n) && !e.values.has(n) && !values.has(n) && !types.has(n)).sort()
+      const tfrom = `'../generated/${t}.js'`
+      if (tv.length) out += `export {\n${tv.map((n) => `  ${n},\n`).join('')}} from ${tfrom}\n`
+      if (tt.length) out += `export type {\n${tt.map((n) => `  ${n},\n`).join('')}} from ${tfrom}\n`
+    }
+  }
   // Every module with a Texte enumeration has a table, empty when its file
   // has no `### Version` header, so textInForce takes any of them.
   if (texteTags) {
