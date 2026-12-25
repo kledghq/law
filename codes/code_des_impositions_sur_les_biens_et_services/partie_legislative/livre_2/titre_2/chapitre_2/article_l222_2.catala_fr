@@ -1,0 +1,171 @@
+> Module Cibs_l222_2
+
+> Usage de Cibs_l214_2
+> Usage de Cibs_l214_6
+> Usage de Cibs_l214_7
+
+## Code des impositions sur les biens et services, article L222-2
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre II : FAIT GÉNÉRATEUR_
+
+**What this article computes.** When the right to deduct the tax on an
+upstream operation arises (scope DroitÀDéduction): when that tax becomes due
+under chapter IV of title I, here for a supply of goods (article L214-2), a
+supply of services (article L214-6, with the option for debits of article
+L214-9 exercised by the supplier) and a service supplied from abroad whose
+recipient is liable (article L214-7). Versions held: one section per version
+below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2222_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération OpérationDAmont:
+  -- LivraisonDeBiens
+  -- PrestationDeServices
+  # Prestation de services fournie depuis l'étranger dont le destinataire
+  # est redevable (article L214-7).
+  -- PrestationFournieDeLÉtranger
+
+déclaration champ d'application DroitÀDéduction:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationDAmont
+  # Le fournisseur de la prestation de services a opté pour les débits
+  # (article L214-9).
+  entrée option_débits_du_fournisseur contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Le droit naît lors de la perception par le fournisseur d'une contrepartie
+  # avant le fait générateur (acompte).
+  résultat à_la_perception_anticipée contenu booléen
+  # Le droit naît à chaque perception d'une contrepartie (prestation de
+  # services sans option).
+  résultat à_la_perception contenu booléen
+  résultat à_l_émission_de_la_facture contenu booléen
+  résultat au_fait_générateur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2222_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525181
+
+Le fait générateur du droit à déduction de la taxe grevant une opération
+d'amont d'un assujetti intervient au moment où cette taxe devient exigible en
+application des dispositions du chapitre IV du titre Ier du présent livre.
+
+```catala
+# « au moment où cette taxe devient exigible en application des
+# dispositions du chapitre IV du titre Ier du présent livre ».
+champ d'application DroitÀDéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl2222_2027_01_01
+  définition à_la_perception_anticipée égal à
+    applicable et
+    (selon opération sous forme
+     -- LivraisonDeBiens:
+       (résultat de Cibs_l214_2.ExigibilitéLivraison avec
+         { -- date_appréciation: date_appréciation }).exigible_à_la_perception_anticipée
+     -- PrestationFournieDeLÉtranger:
+       (résultat de Cibs_l214_7.ExigibilitéServiceÉtranger avec
+         { -- date_appréciation: date_appréciation }).exigible_à_la_perception_anticipée
+     -- PrestationDeServices:
+       (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+         -- date_appréciation: date_appréciation
+         -- option_débits: option_débits_du_fournisseur }).exigible_à_la_perception)
+  définition à_la_perception égal à
+    applicable et
+    (selon opération sous forme
+     -- PrestationDeServices:
+       (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+         -- date_appréciation: date_appréciation
+         -- option_débits: option_débits_du_fournisseur }).exigible_à_la_perception
+       et non à_l_émission_de_la_facture
+     -- n'importe quel: faux)
+  définition à_l_émission_de_la_facture égal à
+    applicable et
+    (selon opération sous forme
+     -- PrestationDeServices:
+       (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+         -- date_appréciation: date_appréciation
+         -- option_débits: option_débits_du_fournisseur
+       }).exigible_à_l_émission_de_la_facture
+     -- n'importe quel: faux)
+  définition au_fait_générateur égal à
+    applicable et
+    (selon opération sous forme
+     -- LivraisonDeBiens:
+       (résultat de Cibs_l214_2.ExigibilitéLivraison avec
+         { -- date_appréciation: date_appréciation }).exigible_au_fait_générateur
+     -- PrestationFournieDeLÉtranger:
+       (résultat de Cibs_l214_7.ExigibilitéServiceÉtranger avec
+         { -- date_appréciation: date_appréciation }).exigible_au_fait_générateur
+     -- PrestationDeServices: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDroitÀDéduction:
+  résultat veille contenu DroitÀDéduction
+  résultat services contenu DroitÀDéduction
+  résultat débits contenu DroitÀDéduction
+  résultat biens contenu DroitÀDéduction
+  résultat étranger contenu DroitÀDéduction
+
+champ d'application TestDroitÀDéduction:
+  définition veille égal à résultat de DroitÀDéduction avec {
+    -- date_appréciation: |2026-12-31| -- opération: PrestationDeServices
+    -- option_débits_du_fournisseur: faux }
+  définition services égal à résultat de DroitÀDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: PrestationDeServices
+    -- option_débits_du_fournisseur: faux }
+  définition débits égal à résultat de DroitÀDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: PrestationDeServices
+    -- option_débits_du_fournisseur: vrai }
+  définition biens égal à résultat de DroitÀDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: LivraisonDeBiens
+    -- option_débits_du_fournisseur: faux }
+  définition étranger égal à résultat de DroitÀDéduction avec {
+    -- date_appréciation: |2027-06-30| -- opération: PrestationFournieDeLÉtranger
+    -- option_débits_du_fournisseur: faux }
+  assertion non veille.applicable et non veille.à_la_perception
+  assertion services.applicable et services.à_la_perception
+  assertion services.à_la_perception_anticipée
+  assertion non services.à_l_émission_de_la_facture
+  assertion débits.à_l_émission_de_la_facture et non débits.à_la_perception
+  assertion débits.à_la_perception_anticipée
+  assertion biens.au_fait_générateur et biens.à_la_perception_anticipée
+  assertion non biens.à_la_perception
+  assertion étranger.au_fait_générateur et étranger.à_la_perception_anticipée
+```
