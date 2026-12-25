@@ -1,0 +1,38 @@
+> Module Ca12_cadre_ii_types
+
+## Formulaire n° 3517-S-SD, cadre II : TVA déductible, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca12_2025_cadre_ii, Ca12_2026_cadre_ii) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération LigneDuCadreII:
+  -- Ligne20
+  -- Ligne21
+  -- Ligne23
+  -- Ligne24
+  -- Ligne25
+  -- LigneAE
+  -- Ligne2E
+
+déclaration énumération Régularisation:
+  # Factures d'avoirs fournisseurs, déductions opérées à tort : ligne 18
+  # (cadre I).
+  -- ReversementDeTaxeDéduite
+  # Complément de taxe déductible, déduction omise, variation du pourcentage
+  # de déduction, transferts de droits reçus : ligne 25.
+  -- ComplémentDeDéduction
+  # Taxe acquittée à tort, sur chèques impayés, ou à l'occasion de ventes ou
+  # services impayés, résiliés, annulés : ligne 25.
+  -- TaxeCollectéeÀRécupérer
+  -- CoefficientDeTaxationForfaitaire
+
+déclaration énumération LigneDeRégularisation:
+  -- Ligne18DuCadreI
+  -- Ligne25DuCadreII
+  # Le cadre de la ligne 25 A, qui n'a pas de case de montant.
+  -- CadreDeLaLigne25A
+```
