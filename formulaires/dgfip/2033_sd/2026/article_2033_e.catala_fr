@@ -44,7 +44,8 @@ déclaration champ d'application ValeurAjoutée:
   résultat report_cadre_c contenu argent
   résultat dépôt_1330_cvae contenu booléen
 
-# Les cases du tableau auxquelles la notice rattache des comptes.
+# Les cases des totaux 1, 2 et 3 du tableau, dans l'ordre des listes de
+# ValeurAjoutée ; la notice rattache des comptes à toutes, sauf 128.
 déclaration énumération CaseDeLaValeurAjoutée:
   -- Case108
   -- Case118
@@ -60,6 +61,7 @@ déclaration énumération CaseDeLaValeurAjoutée:
   -- Case310
   -- Case133
   -- Case148
+  -- Case128
   -- Case135
   -- Case150
 
@@ -856,6 +858,30 @@ qui répondent aux conditions de
 détention fixées au I de l'article 223 A du CGI (même si elles ne sont pas
 effectivement membres d'une intégration fiscale).
 
+### Cases des totaux
+
+Le champ d'application CasesDesTotaux donne les cases que le champ
+ValeurAjoutée additionne, dans l'ordre de ses listes : 108, 118 et 119 au « Total
+1 » (106) ; 115, 143, 113, 111 et 153 au « Total 2 » (144) ; 121, 145, 125, 310, 133, 148, 128, 135 et 150 au « Total 3 »
+(152).
+
+```catala-metadata
+déclaration champ d'application CasesDesTotaux:
+  # Les cases de la liste chiffre_d_affaires de ValeurAjoutée.
+  résultat chiffre_d_affaires contenu liste de CaseDeLaValeurAjoutée
+  # Les cases de la liste autres_produits.
+  résultat autres_produits contenu liste de CaseDeLaValeurAjoutée
+  # Les cases de la liste charges.
+  résultat charges contenu liste de CaseDeLaValeurAjoutée
+```
+
+```catala
+champ d'application CasesDesTotaux:
+  définition chiffre_d_affaires égal à [Case108; Case118; Case119]
+  définition autres_produits égal à [Case115; Case143; Case113; Case111; Case153]
+  définition charges égal à [Case121; Case145; Case125; Case310; Case133; Case148; Case128; Case135; Case150]
+```
+
 ### Effectifs et cadre du mono-établissement
 
 Le champ d'application EffectifsEtMonoÉtablissement donne les cases de la
@@ -1131,4 +1157,17 @@ champ d'application TestEffectifsEtMonoÉtablissement:
   assertion r.ligne_026 = 30 000 001 €
   assertion r.ligne_016 = |2025-12-31|
   assertion r.période_ordonnée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesTotaux:
+  résultat r contenu CasesDesTotaux
+
+champ d'application TestCasesDesTotaux:
+  définition r égal à résultat de CasesDesTotaux
+  assertion r.chiffre_d_affaires = [Case108; Case118; Case119]
+  assertion nombre de r.autres_produits = 5
+  assertion nombre de r.charges = 9
+  assertion r.charges contient Case128
 ```

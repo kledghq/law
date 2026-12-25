@@ -27,87 +27,101 @@ const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr",
 const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 62, 12, 62, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
 const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 63, 12, 63, 26, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
 const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 64, 12, 64, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 113, 12, 113, 17, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 119, 5, 119, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 122, 5, 122, 101, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 124, 5, 124, 98, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 126, 5, 126, 90, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 129, 30, 129, 60, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 134, 5, 134, 75, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 139, 37, 139, 57, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 147, 35, 188, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 191, 5, 198, 98, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 192, 25, 192, 38, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 988, 11, 988, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 989, 12, 989, 20, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 990, 12, 990, 29, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 991, 12, 991, 33, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 992, 12, 992, 20, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 993, 12, 993, 20, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 999, 5, 999, 97, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1004, 5, 1008, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1006, 7, 1008, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1011, 5, 1011, 73, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1016, 5, 1025, 40, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1030, 5, 1035, 39, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1037, 30, 1037, 70, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1045, 12, 1045, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1048, 23, 1053, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1054, 3, 1054, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1055, 3, 1055, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1056, 3, 1056, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1057, 3, 1057, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1058, 3, 1058, 40, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1059, 3, 1059, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1063, 12, 1063, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1067, 23, 1072, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1073, 3, 1073, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1077, 12, 1077, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1081, 23, 1086, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1087, 3, 1087, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1088, 3, 1088, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1089, 3, 1089, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1093, 12, 1093, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1101, 23, 1106, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1107, 3, 1107, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1108, 3, 1108, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1109, 3, 1109, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1110, 3, 1110, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1111, 3, 1111, 47, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1112, 3, 1112, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1116, 12, 1116, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1119, 23, 1122, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1123, 3, 1125, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1123, 13, 1125, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1129, 12, 1129, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1132, 23, 1135, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1136, 3, 1139, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1136, 13, 1139, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1143, 12, 1143, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1146, 23, 1149, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1150, 3, 1152, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1150, 13, 1152, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1156, 12, 1156, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1159, 23, 1162, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1163, 3, 1165, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1163, 13, 1165, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1169, 12, 1169, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1172, 23, 1175, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1176, 3, 1178, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1176, 13, 1178, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1184, 12, 1184, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1185, 12, 1185, 25, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1188, 23, 1203, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1204, 3, 1204, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1205, 3, 1205, 32, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1206, 3, 1206, 36, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1207, 3, 1207, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1208, 3, 1208, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1209, 35, 1224, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1225, 3, 1225, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1226, 3, 1226, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1227, 3, 1227, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1228, 3, 1228, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 115, 12, 115, 17, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 121, 5, 121, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 124, 5, 124, 101, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 126, 5, 126, 98, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 128, 5, 128, 90, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 131, 30, 131, 60, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 136, 5, 136, 75, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 141, 37, 141, 57, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 149, 35, 190, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 193, 5, 200, 98, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 194, 25, 194, 38, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 947, 12, 947, 30, ["Cases des totaux", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 949, 12, 949, 27, ["Cases des totaux", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 951, 12, 951, 19, ["Cases des totaux", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 956, 40, 956, 56, ["Cases des totaux", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 957, 37, 957, 61, ["Cases des totaux", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 958, 29, 958, 65, ["Cases des totaux", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1014, 11, 1014, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1015, 12, 1015, 20, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1016, 12, 1016, 29, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1017, 12, 1017, 33, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1018, 12, 1018, 20, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1019, 12, 1019, 20, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1025, 5, 1025, 97, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1030, 5, 1034, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1032, 7, 1034, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1037, 5, 1037, 73, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1042, 5, 1051, 40, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1056, 5, 1061, 39, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1063, 30, 1063, 70, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1071, 12, 1071, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1074, 23, 1079, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1080, 3, 1080, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1081, 3, 1081, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1082, 3, 1082, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1083, 3, 1083, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1084, 3, 1084, 40, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1085, 3, 1085, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1089, 12, 1089, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1093, 23, 1098, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1099, 3, 1099, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1103, 12, 1103, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1107, 23, 1112, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1113, 3, 1113, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1114, 3, 1114, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1115, 3, 1115, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1119, 12, 1119, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1127, 23, 1132, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1133, 3, 1133, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1134, 3, 1134, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1135, 3, 1135, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1136, 3, 1136, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1137, 3, 1137, 47, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1138, 3, 1138, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1142, 12, 1142, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1145, 23, 1148, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1149, 3, 1151, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1149, 13, 1151, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1155, 12, 1155, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1158, 23, 1161, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1162, 3, 1165, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1162, 13, 1165, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1169, 12, 1169, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1172, 23, 1175, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1176, 3, 1178, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1176, 13, 1178, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1182, 12, 1182, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1185, 23, 1188, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1189, 3, 1191, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1189, 13, 1191, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1195, 12, 1195, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1198, 23, 1201, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1202, 3, 1204, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1202, 13, 1204, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1210, 12, 1210, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1211, 12, 1211, 25, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1214, 23, 1229, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1230, 3, 1230, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1231, 3, 1231, 32, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1232, 3, 1232, 36, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1233, 3, 1233, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1234, 3, 1234, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1235, 35, 1250, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1251, 3, 1251, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1252, 3, 1252, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1253, 3, 1253, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1254, 3, 1254, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1260, 12, 1260, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1263, 23, 1263, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1264, 3, 1264, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1264, 13, 1264, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1265, 3, 1265, 44, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1266, 3, 1266, 36, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1267, 3, 1267, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr", 1267, 13, 1267, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée"])
 
 export type CaseDeLaValeurAjoutee =
   | R.Enum<"OA", R.Unit>
@@ -126,6 +140,7 @@ export type CaseDeLaValeurAjoutee =
   | R.Enum<"OS", R.Unit>
   | R.Enum<"OZ", R.Unit>
   | R.Enum<"OW", R.Unit>
+  | R.Enum<"OU", R.Unit>
   | R.Enum<"O9", R.Unit>
   | R.Enum<"OY", R.Unit>;
 export const CaseDeLaValeurAjoutee = {
@@ -145,8 +160,9 @@ export const CaseDeLaValeurAjoutee = {
   OS: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("OS", v, 13),
   OZ: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("OZ", v, 14),
   OW: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("OW", v, 15),
-  O9: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("O9", v, 16),
-  OY: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("OY", v, 17),
+  OU: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("OU", v, 16),
+  O9: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("O9", v, 17),
+  OY: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("OY", v, 18),
 } as const
 
 export type SoldeRetenu =
@@ -182,6 +198,12 @@ export interface CaseDuCompte {
 
 export interface CasesDuCompte {
   readonly cases: readonly (CaseDuCompte)[];
+}
+
+export interface CasesDesTotaux {
+  readonly chiffreDAffaires: readonly (CaseDeLaValeurAjoutee)[];
+  readonly autresProduits: readonly (CaseDeLaValeurAjoutee)[];
+  readonly charges: readonly (CaseDeLaValeurAjoutee)[];
 }
 
 export interface EffectifsEtMonoEtablissement {
@@ -233,6 +255,10 @@ export interface TestEffectifsEtMonoEtablissement {
   readonly dixHuitMois: EffectifsEtMonoEtablissement;
 }
 
+export interface TestCasesDesTotaux {
+  readonly r: CasesDesTotaux;
+}
+
 export interface ValeurAjouteeIn {
   readonly chiffreDAffairesIn: readonly (R.Money)[];
   readonly autresProduitsIn: readonly (R.Money)[];
@@ -243,6 +269,9 @@ export interface ValeurAjouteeIn {
 export interface CasesDuCompteIn {
   readonly debutsDuNumeroIn: readonly (R.Integer)[];
   readonly soldeDebiteurIn: boolean;
+}
+
+export interface CasesDesTotauxIn {
 }
 
 export interface EffectifsEtMonoEtablissementIn {
@@ -297,7 +326,10 @@ export interface CasesDuCompteTestStocksDebiteursIn {
 export interface TestEffectifsEtMonoEtablissementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87];
+export interface TestCasesDesTotauxIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101];
 
 export function valeurAjoutee(valeurAjouteeIn: ValeurAjouteeIn): ValeurAjoutee {
   let chiffreDAffaires!: readonly (R.Money)[];
@@ -419,7 +451,7 @@ export function casesDuCompte(casesDuCompteIn: CasesDuCompteIn): CasesDuCompte {
   let cases__4!: R.Option<readonly [readonly (CaseDuCompte)[], R.SourcePosition]>;
   debutsDuNumero = casesDuCompteIn.debutsDuNumeroIn;
   soldeDebiteur = casesDuCompteIn.soldeDebiteurIn;
-  rattachements = R.present([[{ caseDuTableau: R.inj("OA", R.UNIT, 0), comptes: [BigInt(701), BigInt(702), BigInt(703), BigInt(704), BigInt(705), BigInt(706), BigInt(707), BigInt(708), BigInt(709)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OK", R.UNIT, 1), comptes: [BigInt(751)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OL", R.UNIT, 2), comptes: [BigInt(775)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OT", R.UNIT, 3), comptes: [BigInt(791), BigInt(792), BigInt(793), BigInt(794), BigInt(795), BigInt(796), BigInt(797)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OH", R.UNIT, 4), comptes: [BigInt(752), BigInt(753), BigInt(754), BigInt(756), BigInt(757), BigInt(758)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OE", R.UNIT, 5), comptes: [BigInt(721), BigInt(722)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OF", R.UNIT, 6), comptes: [BigInt(74)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OF", R.UNIT, 6), comptes: [BigInt(7715)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OD", R.UNIT, 7), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { caseDuTableau: R.inj("OI", R.UNIT, 8), comptes: [BigInt(791), BigInt(792), BigInt(793), BigInt(794), BigInt(795), BigInt(796), BigInt(797)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("XT", R.UNIT, 9), comptes: [BigInt(7714)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("ON", R.UNIT, 10), comptes: [BigInt(601), BigInt(602), BigInt(604), BigInt(605), BigInt(606), BigInt(607), BigInt(608), BigInt(609)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OQ", R.UNIT, 11), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { caseDuTableau: R.inj("OR", R.UNIT, 12), comptes: [BigInt(611), BigInt(614), BigInt(615), BigInt(616), BigInt(617), BigInt(618), BigInt(619), BigInt(621), BigInt(622), BigInt(623), BigInt(624), BigInt(625), BigInt(626), BigInt(627), BigInt(628), BigInt(629)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OR", R.UNIT, 12), comptes: [BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OS", R.UNIT, 13), comptes: [BigInt(612), BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OZ", R.UNIT, 14), comptes: [BigInt(631), BigInt(632), BigInt(633), BigInt(634), BigInt(635), BigInt(636), BigInt(637), BigInt(638)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OW", R.UNIT, 15), comptes: [BigInt(651), BigInt(652), BigInt(653), BigInt(654), BigInt(656), BigInt(657), BigInt(658)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("O9", R.UNIT, 16), comptes: [BigInt(681)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OY", R.UNIT, 17), comptes: [BigInt(675)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }], loc[15]] as const);
+  rattachements = R.present([[{ caseDuTableau: R.inj("OA", R.UNIT, 0), comptes: [BigInt(701), BigInt(702), BigInt(703), BigInt(704), BigInt(705), BigInt(706), BigInt(707), BigInt(708), BigInt(709)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OK", R.UNIT, 1), comptes: [BigInt(751)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OL", R.UNIT, 2), comptes: [BigInt(775)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OT", R.UNIT, 3), comptes: [BigInt(791), BigInt(792), BigInt(793), BigInt(794), BigInt(795), BigInt(796), BigInt(797)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OH", R.UNIT, 4), comptes: [BigInt(752), BigInt(753), BigInt(754), BigInt(756), BigInt(757), BigInt(758)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OE", R.UNIT, 5), comptes: [BigInt(721), BigInt(722)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OF", R.UNIT, 6), comptes: [BigInt(74)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OF", R.UNIT, 6), comptes: [BigInt(7715)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OD", R.UNIT, 7), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { caseDuTableau: R.inj("OI", R.UNIT, 8), comptes: [BigInt(791), BigInt(792), BigInt(793), BigInt(794), BigInt(795), BigInt(796), BigInt(797)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("XT", R.UNIT, 9), comptes: [BigInt(7714)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("ON", R.UNIT, 10), comptes: [BigInt(601), BigInt(602), BigInt(604), BigInt(605), BigInt(606), BigInt(607), BigInt(608), BigInt(609)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OQ", R.UNIT, 11), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { caseDuTableau: R.inj("OR", R.UNIT, 12), comptes: [BigInt(611), BigInt(614), BigInt(615), BigInt(616), BigInt(617), BigInt(618), BigInt(619), BigInt(621), BigInt(622), BigInt(623), BigInt(624), BigInt(625), BigInt(626), BigInt(627), BigInt(628), BigInt(629)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("OR", R.UNIT, 12), comptes: [BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OS", R.UNIT, 13), comptes: [BigInt(612), BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OZ", R.UNIT, 14), comptes: [BigInt(631), BigInt(632), BigInt(633), BigInt(634), BigInt(635), BigInt(636), BigInt(637), BigInt(638)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OW", R.UNIT, 15), comptes: [BigInt(651), BigInt(652), BigInt(653), BigInt(654), BigInt(656), BigInt(657), BigInt(658)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("O9", R.UNIT, 17), comptes: [BigInt(681)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("OY", R.UNIT, 18), comptes: [BigInt(675)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }], loc[15]] as const);
   cases__1 = (r: Rattachement): CaseDuCompte => {
                return { caseDuTableau: r.caseDuTableau, sousCondition: r.sousCondition };
   };
@@ -462,6 +494,41 @@ export function casesDuCompte(casesDuCompteIn: CasesDuCompteIn): CasesDuCompte {
     cases = arg[0];
   }
   return { cases: cases };
+}
+
+export function casesDesTotaux(casesDesTotauxIn: CasesDesTotauxIn): CasesDesTotaux {
+  let chiffreDAffaires!: readonly (CaseDeLaValeurAjoutee)[];
+  let chiffreDAffaires__1!: R.Option<readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition];
+  let autresProduits!: readonly (CaseDeLaValeurAjoutee)[];
+  let autresProduits__1!: R.Option<readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
+  let charges!: readonly (CaseDeLaValeurAjoutee)[];
+  let charges__1!: R.Option<readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
+  chiffreDAffaires__1 = R.present([[R.inj("OA", R.UNIT, 0), R.inj("OK", R.UNIT, 1), R.inj("OL", R.UNIT, 2), R.inj("OT", R.UNIT, 3)], loc[21]] as const);
+  if (chiffreDAffaires__1.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (chiffreDAffaires__1.tag === "Present") {
+    arg = chiffreDAffaires__1.value;
+    chiffreDAffaires = arg[0];
+  }
+  autresProduits__1 = R.present([[R.inj("OH", R.UNIT, 4), R.inj("OE", R.UNIT, 5), R.inj("OF", R.UNIT, 6), R.inj("OD", R.UNIT, 7), R.inj("OI", R.UNIT, 8), R.inj("XT", R.UNIT, 9)], loc[22]] as const);
+  if (autresProduits__1.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (autresProduits__1.tag === "Present") {
+    arg = autresProduits__1.value;
+    autresProduits = arg[0];
+  }
+  charges__1 = R.present([[R.inj("ON", R.UNIT, 10), R.inj("OQ", R.UNIT, 11), R.inj("OR", R.UNIT, 12), R.inj("OS", R.UNIT, 13), R.inj("OZ", R.UNIT, 14), R.inj("OW", R.UNIT, 15), R.inj("OU", R.UNIT, 16), R.inj("O9", R.UNIT, 17), R.inj("OY", R.UNIT, 18)], loc[23]] as const);
+  if (charges__1.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (charges__1.tag === "Present") {
+    arg = charges__1.value;
+    charges = arg[0];
+  }
+  return { chiffreDAffaires: chiffreDAffaires, autresProduits: autresProduits, charges: charges };
 }
 
 export function effectifsEtMonoEtablissement(effectifsEtMonoEtablissementIn: EffectifsEtMonoEtablissementIn): EffectifsEtMonoEtablissement {
@@ -526,9 +593,9 @@ export function effectifsEtMonoEtablissement(effectifsEtMonoEtablissementIn: Eff
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[24]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[30]] as const);
                 if (arrondiDe__1.tag === "Absent") {
-                  R.error("NoValue", loc[18]);
+                  R.error("NoValue", loc[24]);
                 }
                 else if (arrondiDe__1.tag === "Present") {
                   arg = arrondiDe__1.value;
@@ -541,27 +608,27 @@ export function effectifsEtMonoEtablissement(effectifsEtMonoEtablissementIn: Eff
      ligneYp1 = (total: R.Integer, e: R.Integer): R.Integer => {
                   return (total + e);
      };
-     ligneYp__1 = R.divRatRat(loc[26], R.decimalOfInteger(R.fold(ligneYp1, BigInt(0), effectifsALaFinDesTrimestres)), R.decimalOfInteger(R.length(effectifsALaFinDesTrimestres)));
+     ligneYp__1 = R.divRatRat(loc[32], R.decimalOfInteger(R.fold(ligneYp1, BigInt(0), effectifsALaFinDesTrimestres)), R.decimalOfInteger(R.length(effectifsALaFinDesTrimestres)));
   }
-  ligneYp__2 = R.present([ligneYp__1, loc[25]] as const);
+  ligneYp__2 = R.present([ligneYp__1, loc[31]] as const);
   if (ligneYp__2.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[25]);
   }
   else if (ligneYp__2.tag === "Present") {
     arg = ligneYp__2.value;
     ligneYp = arg[0];
   }
-  effectifsCompris__1 = R.present([((R.compareRat(ligneYf, ligneYp) <= 0) && ((R.compareRat(ligneYg, ligneYp) <= 0) && (R.compareRat(ligneRl, ligneYp) <= 0))), loc[27]] as const);
+  effectifsCompris__1 = R.present([((R.compareRat(ligneYf, ligneYp) <= 0) && ((R.compareRat(ligneYg, ligneYp) <= 0) && (R.compareRat(ligneRl, ligneYp) <= 0))), loc[33]] as const);
   if (effectifsCompris__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[26]);
   }
   else if (effectifsCompris__1.tag === "Present") {
     arg = effectifsCompris__1.value;
     effectifsCompris = arg[0];
   }
-  dispenseDu1330Cvae__1 = R.present([(ligneEv && (unSeulEtablissementAuSensDeLaCfe && ((!salariesPlusDeTroisMoisHorsDeLEntreprise) && ((!societeCivileDeMoyens) && ((!plusieursActivitesDeNaturesDifferentes) && ((!plusieursExercicesClosDansLaPeriode) && ((!fusionDansLaPeriode) && ((!immeublesSansSalarieNiEtablissementEnFrance) && ((!exerciceDePlusDe12MoisHorsCreation) && (!regimeDesMicroEntreprises)))))))))), loc[28]] as const);
+  dispenseDu1330Cvae__1 = R.present([(ligneEv && (unSeulEtablissementAuSensDeLaCfe && ((!salariesPlusDeTroisMoisHorsDeLEntreprise) && ((!societeCivileDeMoyens) && ((!plusieursActivitesDeNaturesDifferentes) && ((!plusieursExercicesClosDansLaPeriode) && ((!fusionDansLaPeriode) && ((!immeublesSansSalarieNiEtablissementEnFrance) && ((!exerciceDePlusDe12MoisHorsCreation) && (!regimeDesMicroEntreprises)))))))))), loc[34]] as const);
   if (dispenseDu1330Cvae__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[27]);
   }
   else if (dispenseDu1330Cvae__1.tag === "Present") {
     arg = dispenseDu1330Cvae__1.value;
@@ -569,17 +636,17 @@ export function effectifsEtMonoEtablissement(effectifsEtMonoEtablissementIn: Eff
   }
   result__1 = cgi1586Quinquies.chiffreAffairesAnneePleine({ dateAppreciationIn: dateAppreciation, chiffreAffairesIn: ligneOx, dureeMoisIn: dureeMois });
   result1__1 = { corrige: result__1.corrige, chiffreAffairesAnneePleine: result__1.chiffreAffairesAnneePleine };
-  ligneGx__1 = R.present([arrondiDe(result1__1.chiffreAffairesAnneePleine), loc[29]] as const);
+  ligneGx__1 = R.present([arrondiDe(result1__1.chiffreAffairesAnneePleine), loc[35]] as const);
   if (ligneGx__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[28]);
   }
   else if (ligneGx__1.tag === "Present") {
     arg = ligneGx__1.value;
     ligneGx = arg[0];
   }
-  ligneHx__1 = R.present([arrondiDe(chiffreAffairesDuGroupe), loc[30]] as const);
+  ligneHx__1 = R.present([arrondiDe(chiffreAffairesDuGroupe), loc[36]] as const);
   if (ligneHx__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[29]);
   }
   else if (ligneHx__1.tag === "Present") {
     arg = ligneHx__1.value;
@@ -596,9 +663,9 @@ export function testValeurAjoutee(testValeurAjouteeIn: TestValeurAjouteeIn): Tes
   let arg!: readonly [ValeurAjoutee, R.SourcePosition];
   result = valeurAjoutee({ chiffreDAffairesIn: [BigInt(15000050), BigInt(0), BigInt(0), BigInt(0)], autresProduitsIn: [BigInt(0), BigInt(0), BigInt(200000), BigInt(0), BigInt(0), BigInt(0)], chargesIn: [BigInt(6000000), BigInt(0), BigInt(2000049), BigInt(600000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], ligneSaIn: BigInt(6600100) });
   result1 = { ligneOx: result.ligneOx, ligneOm: result.ligneOm, ligneOj: result.ligneOj, ligneOg: result.ligneOg, reportCadreC: result.reportCadreC, depot1330Cvae: result.depot1330Cvae };
-  r__1 = R.present([result1, loc[32]] as const);
+  r__1 = R.present([result1, loc[38]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[37]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -606,27 +673,27 @@ export function testValeurAjoutee(testValeurAjouteeIn: TestValeurAjouteeIn): Tes
   }
   if ((!(r.ligneOx === BigInt(15000100)))) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(r.ligneOm === BigInt(200000)))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(r.ligneOj === BigInt(8600000)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(r.ligneOg === BigInt(6600100)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(r.reportCadreC === BigInt(6600100)))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(!r.depot1330Cvae))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { r: r };
 }
@@ -639,9 +706,9 @@ export function testSeuilDepot(testSeuilDepotIn: TestSeuilDepotIn): TestSeuilDep
   let arg!: readonly [ValeurAjoutee, R.SourcePosition];
   result = valeurAjoutee({ chiffreDAffairesIn: [BigInt(15250000), BigInt(0), BigInt(0), BigInt(0)], autresProduitsIn: [], chargesIn: [], ligneSaIn: BigInt(15250000) });
   result1 = { ligneOx: result.ligneOx, ligneOm: result.ligneOm, ligneOj: result.ligneOj, ligneOg: result.ligneOg, reportCadreC: result.reportCadreC, depot1330Cvae: result.depot1330Cvae };
-  r__1 = R.present([result1, loc[40]] as const);
+  r__1 = R.present([result1, loc[46]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[45]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -649,7 +716,7 @@ export function testSeuilDepot(testSeuilDepotIn: TestSeuilDepotIn): TestSeuilDep
   }
   if ((!(!r.depot1330Cvae))) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[47]);
   }
   return { r: r };
 }
@@ -662,9 +729,9 @@ export function testValeurAjouteeNegativeGrandsMontants(testValeurAjouteeNegativ
   let arg!: readonly [ValeurAjoutee, R.SourcePosition];
   result = valeurAjoutee({ chiffreDAffairesIn: [BigInt(2500000000), BigInt(0), BigInt(0), BigInt(0)], autresProduitsIn: [], chargesIn: [BigInt(3000000000)], ligneSaIn: BigInt(-500000000) });
   result1 = { ligneOx: result.ligneOx, ligneOm: result.ligneOm, ligneOj: result.ligneOj, ligneOg: result.ligneOg, reportCadreC: result.reportCadreC, depot1330Cvae: result.depot1330Cvae };
-  r__1 = R.present([result1, loc[43]] as const);
+  r__1 = R.present([result1, loc[49]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[48]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -672,15 +739,15 @@ export function testValeurAjouteeNegativeGrandsMontants(testValeurAjouteeNegativ
   }
   if ((!(r.ligneOg === BigInt(-500000000)))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(r.reportCadreC === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!r.depot1330Cvae)) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { r: r };
 }
@@ -693,9 +760,9 @@ export function testTransfertsDeCharges(testTransfertsDeChargesIn: TestTransfert
   let arg!: readonly [ValeurAjoutee, R.SourcePosition];
   result = valeurAjoutee({ chiffreDAffairesIn: [BigInt(300000000000), BigInt(0), BigInt(0), BigInt(40000000050)], autresProduitsIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(200000049), BigInt(0)], chargesIn: [BigInt(100000000000)], ligneSaIn: BigInt(240200000100) });
   result1 = { ligneOx: result.ligneOx, ligneOm: result.ligneOm, ligneOj: result.ligneOj, ligneOg: result.ligneOg, reportCadreC: result.reportCadreC, depot1330Cvae: result.depot1330Cvae };
-  r__1 = R.present([result1, loc[48]] as const);
+  r__1 = R.present([result1, loc[54]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[53]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -703,27 +770,27 @@ export function testTransfertsDeCharges(testTransfertsDeChargesIn: TestTransfert
   }
   if ((!(r.ligneOx === BigInt(340000000100)))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(r.ligneOm === BigInt(200000000)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(r.ligneOj === BigInt(100000000000)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(r.ligneOg === BigInt(240200000100)))) {
     r;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(r.reportCadreC === BigInt(240200000100)))) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!r.depot1330Cvae)) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[60]);
   }
   return { r: r };
 }
@@ -736,17 +803,17 @@ export function casesDuCompteTestVentes(casesDuCompteTestVentesIn: CasesDuCompte
   let arg!: readonly [CasesDuCompte, R.SourcePosition];
   result = casesDuCompte({ debutsDuNumeroIn: [BigInt(7), BigInt(70), BigInt(706)], soldeDebiteurIn: true });
   result1 = { cases: result.cases };
-  r__1 = R.present([result1, loc[56]] as const);
+  r__1 = R.present([result1, loc[62]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[61]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[58], r.cases, [{ caseDuTableau: R.inj("OA", R.UNIT, 0), sousCondition: false }]))) {
+  if ((!R.eq(loc[64], r.cases, [{ caseDuTableau: R.inj("OA", R.UNIT, 0), sousCondition: false }]))) {
     r;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { r: r };
 }
@@ -759,17 +826,17 @@ export function casesDuCompteTestTransfertsDeCharges(casesDuCompteTestTransferts
   let arg!: readonly [CasesDuCompte, R.SourcePosition];
   result = casesDuCompte({ debutsDuNumeroIn: [BigInt(7), BigInt(79), BigInt(791)], soldeDebiteurIn: false });
   result1 = { cases: result.cases };
-  r__1 = R.present([result1, loc[60]] as const);
+  r__1 = R.present([result1, loc[66]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[65]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[62], r.cases, [{ caseDuTableau: R.inj("OT", R.UNIT, 3), sousCondition: true }, { caseDuTableau: R.inj("OI", R.UNIT, 8), sousCondition: true }]))) {
+  if ((!R.eq(loc[68], r.cases, [{ caseDuTableau: R.inj("OT", R.UNIT, 3), sousCondition: true }, { caseDuTableau: R.inj("OI", R.UNIT, 8), sousCondition: true }]))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[67]);
   }
   return { r: r };
 }
@@ -782,17 +849,17 @@ export function casesDuCompteTestPlusValueDeCession(casesDuCompteTestPlusValueDe
   let arg!: readonly [CasesDuCompte, R.SourcePosition];
   result = casesDuCompte({ debutsDuNumeroIn: [BigInt(7), BigInt(77), BigInt(775)], soldeDebiteurIn: false });
   result1 = { cases: result.cases };
-  r__1 = R.present([result1, loc[64]] as const);
+  r__1 = R.present([result1, loc[70]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[69]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[66], r.cases, [{ caseDuTableau: R.inj("OL", R.UNIT, 2), sousCondition: true }]))) {
+  if ((!R.eq(loc[72], r.cases, [{ caseDuTableau: R.inj("OL", R.UNIT, 2), sousCondition: true }]))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[71]);
   }
   return { r: r };
 }
@@ -805,17 +872,17 @@ export function casesDuCompteTestSubventions(casesDuCompteTestSubventionsIn: Cas
   let arg!: readonly [CasesDuCompte, R.SourcePosition];
   result = casesDuCompte({ debutsDuNumeroIn: [BigInt(7), BigInt(74)], soldeDebiteurIn: false });
   result1 = { cases: result.cases };
-  r__1 = R.present([result1, loc[68]] as const);
+  r__1 = R.present([result1, loc[74]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[73]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[70], r.cases, [{ caseDuTableau: R.inj("OF", R.UNIT, 6), sousCondition: false }]))) {
+  if ((!R.eq(loc[76], r.cases, [{ caseDuTableau: R.inj("OF", R.UNIT, 6), sousCondition: false }]))) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[75]);
   }
   return { r: r };
 }
@@ -828,17 +895,17 @@ export function casesDuCompteTestStocksDebiteurs(casesDuCompteTestStocksDebiteur
   let arg!: readonly [CasesDuCompte, R.SourcePosition];
   result = casesDuCompte({ debutsDuNumeroIn: [BigInt(7), BigInt(71), BigInt(713)], soldeDebiteurIn: true });
   result1 = { cases: result.cases };
-  r__1 = R.present([result1, loc[72]] as const);
+  r__1 = R.present([result1, loc[78]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[77]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[74], r.cases, [{ caseDuTableau: R.inj("OQ", R.UNIT, 11), sousCondition: false }]))) {
+  if ((!R.eq(loc[80], r.cases, [{ caseDuTableau: R.inj("OQ", R.UNIT, 11), sousCondition: false }]))) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[79]);
   }
   return { r: r };
 }
@@ -855,9 +922,9 @@ export function testEffectifsEtMonoEtablissement(testEffectifsEtMonoEtablissemen
   let dixHuitMois__1!: R.Option<readonly [EffectifsEtMonoEtablissement, R.SourcePosition]>;
   result = effectifsEtMonoEtablissement({ effectifsALaFinDesTrimestresIn: [BigInt(10), BigInt(12), BigInt(11), BigInt(13)], ligneYfIn: R.Decimal.of("1"), ligneYgIn: R.Decimal.of("0"), ligneRlIn: R.Decimal.of("0"), ligneEvIn: true, unSeulEtablissementAuSensDeLaCfeIn: true, salariesPlusDeTroisMoisHorsDeLEntrepriseIn: false, societeCivileDeMoyensIn: false, plusieursActivitesDeNaturesDifferentesIn: false, plusieursExercicesClosDansLaPeriodeIn: false, fusionDansLaPeriodeIn: false, immeublesSansSalarieNiEtablissementEnFranceIn: false, exerciceDePlusDe12MoisHorsCreationIn: false, regimeDesMicroEntreprisesIn: false, ligneOxIn: BigInt(3000000000), dureeMoisIn: BigInt(12), dateAppreciationIn: R.date(2026, 1, 1), ligneEyIn: BigInt(11), chiffreAffairesDuGroupeIn: BigInt(5000000050) });
   result1 = { ligneYp: result.ligneYp, effectifsCompris: result.effectifsCompris, dispenseDu1330Cvae: result.dispenseDu1330Cvae, ligneGx: result.ligneGx, ligneHx: result.ligneHx };
-  r__1 = R.present([result1, loc[77]] as const);
+  r__1 = R.present([result1, loc[83]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[81]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -865,9 +932,9 @@ export function testEffectifsEtMonoEtablissement(testEffectifsEtMonoEtablissemen
   }
   result__1 = effectifsEtMonoEtablissement({ effectifsALaFinDesTrimestresIn: [], ligneYfIn: R.Decimal.of("1"), ligneYgIn: R.Decimal.of("0"), ligneRlIn: R.Decimal.of("0"), ligneEvIn: true, unSeulEtablissementAuSensDeLaCfeIn: true, salariesPlusDeTroisMoisHorsDeLEntrepriseIn: false, societeCivileDeMoyensIn: false, plusieursActivitesDeNaturesDifferentesIn: false, plusieursExercicesClosDansLaPeriodeIn: false, fusionDansLaPeriodeIn: false, immeublesSansSalarieNiEtablissementEnFranceIn: false, exerciceDePlusDe12MoisHorsCreationIn: true, regimeDesMicroEntreprisesIn: false, ligneOxIn: BigInt(3600000000), dureeMoisIn: BigInt(18), dateAppreciationIn: R.date(2026, 1, 1), ligneEyIn: BigInt(0), chiffreAffairesDuGroupeIn: BigInt(0) });
   result1__1 = { ligneYp: result__1.ligneYp, effectifsCompris: result__1.effectifsCompris, dispenseDu1330Cvae: result__1.dispenseDu1330Cvae, ligneGx: result__1.ligneGx, ligneHx: result__1.ligneHx };
-  dixHuitMois__1 = R.present([result1__1, loc[83]] as const);
+  dixHuitMois__1 = R.present([result1__1, loc[89]] as const);
   if (dixHuitMois__1.tag === "Absent") {
-    R.error("NoValue", loc[76]);
+    R.error("NoValue", loc[82]);
   }
   else if (dixHuitMois__1.tag === "Present") {
     arg = dixHuitMois__1.value;
@@ -875,41 +942,80 @@ export function testEffectifsEtMonoEtablissement(testEffectifsEtMonoEtablissemen
   }
   if ((!(R.compareRat(r.ligneYp, R.Decimal.of("23/2")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!r.effectifsCompris)) {
     r;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!r.dispenseDu1330Cvae)) {
     r;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(r.ligneGx === BigInt(3000000000)))) {
     r;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(r.ligneHx === BigInt(5000000100)))) {
     r;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!(R.compareRat(dixHuitMois.ligneYp, R.Decimal.of("0")) === 0))) {
     dixHuitMois;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(!dixHuitMois.effectifsCompris))) {
     dixHuitMois;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(!dixHuitMois.dispenseDu1330Cvae))) {
     dixHuitMois;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[92]);
   }
   if ((!(dixHuitMois.ligneGx === BigInt(2400000000)))) {
     dixHuitMois;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[93]);
   }
   return { r: r, dixHuitMois: dixHuitMois };
+}
+
+export function testCasesDesTotaux(testCasesDesTotauxIn: TestCasesDesTotauxIn): TestCasesDesTotaux {
+  let r!: CasesDesTotaux;
+  let result!: CasesDesTotaux;
+  let result1!: CasesDesTotaux;
+  let r__1!: R.Option<readonly [CasesDesTotaux, R.SourcePosition]>;
+  let arg!: readonly [CasesDesTotaux, R.SourcePosition];
+  let testCasesDesTotaux__1!: ((a0: CaseDeLaValeurAjoutee) => boolean);
+  result = casesDesTotaux({  });
+  result1 = { chiffreDAffaires: result.chiffreDAffaires, autresProduits: result.autresProduits, charges: result.charges };
+  r__1 = R.present([result1, loc[95]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[94]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[97], r.chiffreDAffaires, [R.inj("OA", R.UNIT, 0), R.inj("OK", R.UNIT, 1), R.inj("OL", R.UNIT, 2), R.inj("OT", R.UNIT, 3)]))) {
+    r;
+    R.error("AssertionFailed", loc[96]);
+  }
+  if ((!(R.length(r.autresProduits) === BigInt(6)))) {
+    r;
+    R.error("AssertionFailed", loc[98]);
+  }
+  if ((!(R.length(r.charges) === BigInt(9)))) {
+    r;
+    R.error("AssertionFailed", loc[99]);
+  }
+  testCasesDesTotaux__1 = (x: CaseDeLaValeurAjoutee): boolean => {
+                            return R.eq(loc[101], R.inj("OU", R.UNIT, 16), x);
+  };
+  if ((!(R.find(testCasesDesTotaux__1, r.charges).tag === "Present"))) {
+    r;
+    R.error("AssertionFailed", loc[100]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1099,46 +1205,65 @@ export const __tests: Record<string, () => unknown> = {
     testEffectifsEtMonoEtablissement1 = testEffectifsEtMonoEtablissement({  });
     if ((!(R.compareRat(testEffectifsEtMonoEtablissement1.r.ligneYp, R.Decimal.of("23/2")) === 0))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[19], "Automatic test for ligne_yp: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for ligne_yp: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.r.effectifsCompris === true))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[20], "Automatic test for effectifs_compris: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for effectifs_compris: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.r.dispenseDu1330Cvae === true))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[21], "Automatic test for dispense_du_1330_cvae: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for dispense_du_1330_cvae: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.r.ligneGx === BigInt(3000000000)))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[22], "Automatic test for ligne_gx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for ligne_gx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.r.ligneHx === BigInt(5000000100)))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[23], "Automatic test for ligne_hx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for ligne_hx: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testEffectifsEtMonoEtablissement1.dixHuitMois.ligneYp, R.Decimal.of("0")) === 0))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[19], "Automatic test for ligne_yp: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for ligne_yp: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.dixHuitMois.effectifsCompris === false))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[20], "Automatic test for effectifs_compris: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for effectifs_compris: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.dixHuitMois.dispenseDu1330Cvae === false))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[21], "Automatic test for dispense_du_1330_cvae: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for dispense_du_1330_cvae: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.dixHuitMois.ligneGx === BigInt(2400000000)))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[22], "Automatic test for ligne_gx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for ligne_gx: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEffectifsEtMonoEtablissement1.dixHuitMois.ligneHx === BigInt(0)))) {
       testEffectifsEtMonoEtablissement1;
-      R.error("AssertionFailed", loc[23], "Automatic test for ligne_hx: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for ligne_hx: inconsistency between interpreter and runtime detected");
     }
     testEffectifsEtMonoEtablissementTest = testEffectifsEtMonoEtablissement1;
     return testEffectifsEtMonoEtablissementTest;
+  },
+  "TestCasesDesTotaux": () => {
+    let testCasesDesTotaux1!: TestCasesDesTotaux;
+    let testCasesDesTotauxTest!: TestCasesDesTotaux;
+    testCasesDesTotaux1 = testCasesDesTotaux({  });
+    if ((!R.eq(loc[18], testCasesDesTotaux1.r.chiffreDAffaires, [R.inj("OA", R.UNIT, 0), R.inj("OK", R.UNIT, 1), R.inj("OL", R.UNIT, 2), R.inj("OT", R.UNIT, 3)]))) {
+      testCasesDesTotaux1;
+      R.error("AssertionFailed", loc[18], "Automatic test for chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testCasesDesTotaux1.r.autresProduits, [R.inj("OH", R.UNIT, 4), R.inj("OE", R.UNIT, 5), R.inj("OF", R.UNIT, 6), R.inj("OD", R.UNIT, 7), R.inj("OI", R.UNIT, 8), R.inj("XT", R.UNIT, 9)]))) {
+      testCasesDesTotaux1;
+      R.error("AssertionFailed", loc[19], "Automatic test for autres_produits: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testCasesDesTotaux1.r.charges, [R.inj("ON", R.UNIT, 10), R.inj("OQ", R.UNIT, 11), R.inj("OR", R.UNIT, 12), R.inj("OS", R.UNIT, 13), R.inj("OZ", R.UNIT, 14), R.inj("OW", R.UNIT, 15), R.inj("OU", R.UNIT, 16), R.inj("O9", R.UNIT, 17), R.inj("OY", R.UNIT, 18)]))) {
+      testCasesDesTotaux1;
+      R.error("AssertionFailed", loc[20], "Automatic test for charges: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDesTotauxTest = testCasesDesTotaux1;
+    return testCasesDesTotauxTest;
   },
 }
 

@@ -3,12 +3,15 @@
 export {
   CaseDeLaValeurAjoutee,
   SoldeRetenu,
+  casesDesTotaux,
   casesDuCompte,
   effectifsEtMonoEtablissement,
   valeurAjoutee,
 } from '../generated/F2050_2025_2059_e.js'
 export type {
   CaseDuCompte,
+  CasesDesTotaux,
+  CasesDesTotauxIn,
   CasesDuCompte,
   CasesDuCompteIn,
   EffectifsEtMonoEtablissement,

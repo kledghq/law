@@ -63,7 +63,8 @@ déclaration champ d'application ValeurAjoutée:
   résultat report_cadre_c contenu argent
   résultat dépôt_1330_cvae contenu booléen
 
-# Les cases du tableau auxquelles la notice rattache des comptes.
+# Les cases des totaux 1, 2 et 3 du tableau, dans l'ordre des listes de
+# ValeurAjoutée ; la notice rattache des comptes à toutes, sauf OU.
 déclaration énumération CaseDeLaValeurAjoutée:
   -- OA
   -- OK
@@ -81,6 +82,7 @@ déclaration énumération CaseDeLaValeurAjoutée:
   -- OS
   -- OZ
   -- OW
+  -- OU
   -- O9
   -- OY
 
@@ -932,6 +934,30 @@ Indication du chiffre d'affaires du groupe économique pour les entreprises qui
 répondent aux conditions de détention fixées au I de l'article 223 A du CGI
 (même si elles ne sont pas effectivement membres d'une intégration fiscale).
 
+### Cases des totaux
+
+Le champ d'application CasesDesTotaux donne les cases que le champ
+ValeurAjoutée additionne, dans l'ordre de ses listes : OA, OK, OL et OT au « Total
+1 » (OX) ; OH, OE, OF, OD, OI et XT au « Total 2 » (OM) ; ON, OQ, OR, OS, OZ, OW, OU, O9 et OY au « Total 3 »
+(OJ).
+
+```catala-metadata
+déclaration champ d'application CasesDesTotaux:
+  # Les cases de la liste chiffre_d_affaires de ValeurAjoutée.
+  résultat chiffre_d_affaires contenu liste de CaseDeLaValeurAjoutée
+  # Les cases de la liste autres_produits.
+  résultat autres_produits contenu liste de CaseDeLaValeurAjoutée
+  # Les cases de la liste charges.
+  résultat charges contenu liste de CaseDeLaValeurAjoutée
+```
+
+```catala
+champ d'application CasesDesTotaux:
+  définition chiffre_d_affaires égal à [OA; OK; OL; OT]
+  définition autres_produits égal à [OH; OE; OF; OD; OI; XT]
+  définition charges égal à [ON; OQ; OR; OS; OZ; OW; OU; O9; OY]
+```
+
 ### Effectifs et cadre du mono-établissement
 
 Le champ d'application EffectifsEtMonoÉtablissement donne les cases de la
@@ -1226,4 +1252,17 @@ champ d'application TestEffectifsEtMonoÉtablissement:
   assertion non dix_huit_mois.effectifs_compris
   assertion non dix_huit_mois.dispense_du_1330_cvae
   assertion dix_huit_mois.ligne_gx = 24 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesTotaux:
+  résultat r contenu CasesDesTotaux
+
+champ d'application TestCasesDesTotaux:
+  définition r égal à résultat de CasesDesTotaux
+  assertion r.chiffre_d_affaires = [OA; OK; OL; OT]
+  assertion nombre de r.autres_produits = 6
+  assertion nombre de r.charges = 9
+  assertion r.charges contient OU
 ```
