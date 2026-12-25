@@ -1,0 +1,184 @@
+> Module F2050_2053_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2053-SD : Compte de résultat de l'exercice (suite), types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2053, F2050_2026_2053) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CaseDuFormulaire : HA, HB, HC, HE, HF, HG, millésime 2025 seulement ;
+- CaseDeRenvoi : A1, A6, A9, A7, millésime 2025 seulement ;
+- CaseDeRenvoi : A10, A11, millésime 2026 seulement ;
+- CaseDu2052 : FP, millésime 2025 seulement.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  # Millésime 2025 seulement.
+  -- HA
+  # Millésime 2025 seulement.
+  -- HB
+  # Millésime 2025 seulement.
+  -- HC
+  -- HD
+  # Millésime 2025 seulement.
+  -- HE
+  # Millésime 2025 seulement.
+  -- HF
+  # Millésime 2025 seulement.
+  -- HG
+  -- HH
+  -- HI
+  -- HJ
+  -- HK
+  -- HL
+  -- HM
+  -- HN
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # La seule colonne du tableau.
+  -- ColonneUnique
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration énumération CaseDeRenvoi:
+  # (1) Dont produits nets partiels sur opérations à long terme | HO
+  -- HO
+  # (2) Dont produits de locations immobilières | HY
+  -- HY
+  # (2) Dont produits d'exploitation afférents à des exercices antérieurs | 1G
+  -- Ligne1G
+  # (3) Dont crédit-bail mobilier | HP
+  -- HP
+  # (3) Dont crédit-bail immobilier | HQ
+  -- HQ
+  # (4) Dont charges d'exploitation afférentes à des exercices antérieurs | 1H
+  -- Ligne1H
+  # (5) Dont produits concernant les entreprises liées | 1J
+  -- Ligne1J
+  # (6) Dont intérêts concernant les entreprises liées | 1K
+  -- Ligne1K
+  # (6bis) Dont dons faits aux organismes d'intérêt général | HX
+  -- HX
+  # (6 ter) Dont amortissements des souscriptions dans des PME innovantes | RC
+  -- RC
+  # (6 ter) Dont amortissements exceptionnels de 25 % des constructions
+  # nouvelles | RD
+  -- RD
+  # (9) Dont transfert de charges | A1
+  # Millésime 2025 seulement.
+  -- A1
+  # (10) Dont cotisations personnelles de l'exploitant | A2
+  -- A2
+  # (10) dont montant des cotisations sociales obligatoires hors CSG/CRDS | A5
+  -- A5
+  # (11) Dont redevances pour concessions de brevets, de licences (produits)
+  # | A3
+  -- A3
+  # (12) Dont redevances pour concessions de brevets, de licences (charges)
+  # | A4
+  -- A4
+  # (13) Dont primes et cotisations complémentaires personnelles :
+  # facultatives | A6
+  # Millésime 2025 seulement.
+  -- A6
+  # (13) Dont primes et cotisations complémentaires personnelles :
+  # obligatoires | A9
+  # Millésime 2025 seulement.
+  -- A9
+  # (13) Dont primes et cotisations complémentaires personnelles | A8
+  -- A8
+  # Dont cotisations facultatives Madelin | A10
+  # Millésime 2026 seulement.
+  -- A10
+  # Dont cotisations facultatives nouveaux plans épargne retraite | A11
+  # Millésime 2026 seulement.
+  -- A11
+  # (14) Dont montant de l'amortissement du fonds de commerce | HS
+  -- HS
+  # dont cotisations facultatives Madelin | A7
+  # Millésime 2025 seulement.
+  -- A7
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+# Les cases du tableau n° 2052-SD dont un renvoi est une part.
+déclaration énumération CaseDu2052:
+  -- FQ
+  -- FR
+  -- FW
+  -- GF
+  -- GJ
+  -- GK
+  -- GL
+  -- GR
+  # Millésime 2025 seulement.
+  -- FP
+  -- FZ
+  -- GE
+  -- GA
+
+# Une case dont un renvoi est une part : du tableau n° 2052-SD, du présent
+# tableau, ou d'un autre renvoi.
+déclaration énumération CaseDuPoste:
+  -- Du2052 contenu CaseDu2052
+  -- DuTableau contenu CaseDuFormulaire
+  -- DUnRenvoi contenu CaseDeRenvoi
+
+# Une case dont un renvoi est une part, et son signe.
+déclaration structure TermeDuRenvoi:
+  donnée case_du_tableau contenu CaseDuPoste
+  donnée retranché contenu booléen
+
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de TermeDuRenvoi
+
+déclaration structure ComptesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # case, avec leurs subdivisions.
+  donnée comptes contenu liste de entier
+  # Seule une part du solde va à la case, selon un fait que le numéro du
+  # compte ne dit pas.
+  donnée sous_condition contenu booléen
+```
