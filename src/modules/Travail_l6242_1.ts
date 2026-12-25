@@ -5,6 +5,7 @@ export {
   contribution,
   seuilEffectif,
   seuilTauxMajore,
+  tauxMajorePrisEnCompte,
   texteApplicable,
 } from '../generated/Travail_l6242_1.js'
 export type {
@@ -14,6 +15,8 @@ export type {
   SeuilEffectifIn,
   SeuilTauxMajore,
   SeuilTauxMajoreIn,
+  TauxMajorePrisEnCompte,
+  TauxMajorePrisEnCompteIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Travail_l6242_1.js'

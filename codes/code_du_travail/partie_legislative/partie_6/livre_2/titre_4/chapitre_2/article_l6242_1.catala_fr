@@ -1,5 +1,7 @@
 > Module Travail_l6242_1
 
+> Usage de Securite_sociale_l130_1
+
 ## Code du travail, article L6242-1
 
 _Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre II : Organismes collecteurs de la taxe d'apprentissage._
@@ -36,6 +38,15 @@ déclarée est calculée sur l'assiette arrondie.
 Le champ SeuilTauxMajoré donne le seuil de deux mille salariés que
 l'effectif doit excéder pour le taux de 0,6 % (rédactions de 2022 et de
 2023 ; la rédaction de 2014 ne l'a pas).
+
+Le champ TauxMajoréPrisEnCompte dit si l'entreprise compte plus de deux mille
+salariés au sens de cet article : l'effectif de l'année excède le seuil, et le
+franchissement n'est pris en compte que si l'effectif l'a excédé pendant cinq
+années civiles consécutives (article L. 130-1 du code de la sécurité sociale,
+II, qui compte l'année et les cinq qui la précèdent). Lecture retenue :
+« excède » se lit au sens strict chaque année ; l'effectif égal au seuil ne
+l'excède pas. Le résultat plus_de_2000_salariés est l'entrée du même nom du
+champ Contribution.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -90,6 +101,19 @@ déclaration champ d'application SeuilTauxMajoré:
   résultat applicable contenu booléen
   # Effectif que l'effectif salarié annuel doit excéder.
   résultat seuil contenu entier
+
+déclaration champ d'application TauxMajoréPrisEnCompte:
+  entrée date_appréciation contenu date
+  entrée effectif_année contenu décimal
+  # Les effectifs des cinq années civiles qui précèdent.
+  entrée effectifs_cinq_années_précédentes contenu liste de décimal
+  interne seuil_du_jour contenu SeuilTauxMajoré
+  interne texte_l130_1 contenu Securite_sociale_l130_1.Texte
+  # Le seuil existe le jour et l'article L. 130-1 est en vigueur.
+  résultat applicable contenu booléen
+  résultat seuil contenu décimal
+  résultat excède_cette_année contenu booléen
+  résultat plus_de_2000_salariés contenu booléen
 ```
 
 ### Texte applicable
@@ -366,6 +390,29 @@ champ d'application SeuilTauxMajoré:
   définition seuil égal à 2000
 ```
 
+### Plus de deux mille salariés depuis cinq ans
+
+```catala
+champ d'application TauxMajoréPrisEnCompte:
+  définition seuil_du_jour égal à
+    résultat de SeuilTauxMajoré avec { -- date_appréciation: date_appréciation }
+  définition texte_l130_1 égal à
+    (résultat de Securite_sociale_l130_1.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    seuil_du_jour.applicable
+    et non (texte_l130_1 sous forme Securite_sociale_l130_1.Texte.AucunTexte)
+  définition seuil égal à
+    si seuil_du_jour.applicable alors décimal de seuil_du_jour.seuil sinon 0,0
+  définition excède_cette_année égal à
+    seuil_du_jour.applicable et effectif_année > seuil
+  définition plus_de_2000_salariés égal à
+    applicable
+    et excède_cette_année
+    et nombre de effectifs_cinq_années_précédentes = 5
+    et (pour tout e parmi effectifs_cinq_années_précédentes on a e > seuil)
+```
+
 ### Tests
 
 ```catala
@@ -572,4 +619,40 @@ champ d'application TestSeuilTauxMajoré:
   assertion s_2022.applicable
   assertion s_2022.seuil = 2000
   assertion s_2026.seuil = 2000
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxMajoréPrisEnCompte:
+  résultat r2021 contenu TauxMajoréPrisEnCompte
+  résultat cinq_ans contenu TauxMajoréPrisEnCompte
+  résultat égal contenu TauxMajoréPrisEnCompte
+  résultat quatre_ans contenu TauxMajoréPrisEnCompte
+  résultat sous_le_seuil contenu TauxMajoréPrisEnCompte
+
+champ d'application TestTauxMajoréPrisEnCompte:
+  définition r2021 égal à résultat de TauxMajoréPrisEnCompte avec {
+    -- date_appréciation: |2021-12-31| -- effectif_année: 3000,0
+    -- effectifs_cinq_années_précédentes: [3000,0; 3000,0; 3000,0; 3000,0; 3000,0] }
+  définition cinq_ans égal à résultat de TauxMajoréPrisEnCompte avec {
+    -- date_appréciation: |2026-12-31| -- effectif_année: 2000,5
+    -- effectifs_cinq_années_précédentes: [2100,0; 2050,0; 2001,0; 2300,0; 2000,1] }
+  définition égal égal à résultat de TauxMajoréPrisEnCompte avec {
+    -- date_appréciation: |2026-12-31| -- effectif_année: 2500,0
+    -- effectifs_cinq_années_précédentes: [2100,0; 2050,0; 2000,0; 2300,0; 2400,0] }
+  définition quatre_ans égal à résultat de TauxMajoréPrisEnCompte avec {
+    -- date_appréciation: |2026-12-31| -- effectif_année: 2500,0
+    -- effectifs_cinq_années_précédentes: [2100,0; 2050,0; 2300,0; 2400,0] }
+  définition sous_le_seuil égal à résultat de TauxMajoréPrisEnCompte avec {
+    -- date_appréciation: |2026-12-31| -- effectif_année: 2000,0
+    -- effectifs_cinq_années_précédentes: [2100,0; 2050,0; 2300,0; 2400,0; 2500,0] }
+  assertion non r2021.applicable
+  assertion non r2021.plus_de_2000_salariés
+  assertion cinq_ans.applicable
+  assertion cinq_ans.seuil = 2000,0
+  assertion cinq_ans.plus_de_2000_salariés
+  assertion non égal.plus_de_2000_salariés
+  assertion non quatre_ans.plus_de_2000_salariés
+  assertion non sous_le_seuil.excède_cette_année
+  assertion non sous_le_seuil.plus_de_2000_salariés
 ```
