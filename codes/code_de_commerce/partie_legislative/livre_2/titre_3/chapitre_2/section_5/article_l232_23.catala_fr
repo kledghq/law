@@ -1,5 +1,11 @@
 > Module Ccom_l232_23
 
+> Usage de Ccom_l232_10
+
+> Usage de Ccom_l232_21
+
+> Usage de Ccom_l232_22
+
 ## Code de commerce, article L232-23
 
 _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 5 : De la publicité des comptes_
@@ -35,6 +41,20 @@ l'appréciation : la liste des documents déposés, l'omission d'informations
 de durabilité (I, 1°, rédaction du 3 mai 2025), le dépôt de la délibération
 en cas de refus d'approbation (II, même délai) et le dépôt du document
 d'enregistrement (III).
+
+Le champ DépôtSelonLaForme dit, pour une forme de société, lequel des
+articles L232-21 (société en nom collectif ; société en commandite simple
+par l'article L222-2), L232-22 (« toute société à responsabilité limitée »,
+l'entreprise unipersonnelle et la société d'exercice libéral à
+responsabilité limitée comprises) et L232-23 (« toute société par
+actions » : société anonyme, par actions simplifiée, en commandite par
+actions, la société d'exercice libéral par actions simplifiée comprise)
+s'applique, si le dépôt est dû et son dernier jour. Une société à
+responsabilité limitée ou par actions dépose dans toutes les rédactions
+tenues (« est tenue de déposer ») ; une société en nom collectif seulement
+quand tous ses associés indéfiniment responsables sont des sociétés à
+responsabilité limitée ou par actions (article L232-21). La société civile
+et l'entrepreneur individuel ne relèvent d'aucun des trois (aucun_article).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -73,6 +93,29 @@ déclaration champ d'application ParamètresDépôt:
   interne texte contenu Texte
   résultat délai_mois contenu entier
   résultat délai_électronique_mois contenu entier
+
+déclaration énumération ArticleDuDépôt:
+  -- AucunArticle
+  -- ArticleL232_21
+  -- ArticleL232_22
+  -- ArticleL232_23
+
+déclaration champ d'application DépôtSelonLaForme:
+  # Jour de l'approbation des comptes annuels.
+  entrée date_appréciation contenu date
+  entrée forme contenu Ccom_l232_10.FormeSociale
+  # Société en nom collectif : tous les associés indéfiniment responsables
+  # sont des sociétés à responsabilité limitée ou par actions.
+  entrée associés_tous_à_responsabilité_limitée contenu booléen
+  entrée dépôt_électronique contenu booléen
+  entrée titres_admis_aux_négociations contenu booléen
+  entrée soumise_aux_informations_de_durabilité contenu booléen
+  résultat article contenu ArticleDuDépôt
+  # L'article de la forme a une rédaction ce jour-là.
+  résultat applicable contenu booléen
+  résultat dépôt_obligatoire contenu booléen
+  résultat date_limite contenu date
+  résultat rapport_de_gestion_déposé contenu booléen
 ```
 
 ### Texte applicable
@@ -481,6 +524,83 @@ champ d'application DépôtDesComptes:
     titres_admis_aux_négociations ou soumise_aux_informations_de_durabilité
 ```
 
+### Dépôt selon la forme de la société
+
+```catala
+champ d'application DépôtSelonLaForme:
+  définition article égal à
+    selon forme sous forme
+    -- Ccom_l232_10.FormeSociale.SociétéEnNomCollectif: ArticleL232_21
+    -- Ccom_l232_10.FormeSociale.SociétéEnCommanditeSimple: ArticleL232_21
+    -- Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée: ArticleL232_22
+    -- Ccom_l232_10.FormeSociale.EntrepriseUnipersonnelleÀResponsabilitéLimitée:
+      ArticleL232_22
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralÀResponsabilitéLimitée:
+      ArticleL232_22
+    -- Ccom_l232_10.FormeSociale.SociétéAnonyme: ArticleL232_23
+    -- Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée: ArticleL232_23
+    -- Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle:
+      ArticleL232_23
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralParActionsSimplifiée:
+      ArticleL232_23
+    -- Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions: ArticleL232_23
+    -- Ccom_l232_10.FormeSociale.SociétéCivile: AucunArticle
+    -- Ccom_l232_10.FormeSociale.EntrepreneurIndividuel: AucunArticle
+
+  définition applicable égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- ArticleL232_21: non ((résultat de Ccom_l232_21.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l232_21.Texte.AucunTexte)
+    -- ArticleL232_22: non ((résultat de Ccom_l232_22.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l232_22.Texte.AucunTexte)
+    -- ArticleL232_23: non ((résultat de TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+
+  # L232-22 et L232-23 : « Toute société [...] est tenue de déposer ».
+  définition dépôt_obligatoire égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleL232_21: (résultat de Ccom_l232_21.DépôtDesComptes avec {
+        -- date_appréciation: date_appréciation
+        -- associés_tous_à_responsabilité_limitée:
+          associés_tous_à_responsabilité_limitée
+        -- dépôt_électronique: dépôt_électronique }).dépôt_obligatoire
+    -- n'importe quel: vrai
+
+  définition date_limite égal à
+    si non applicable alors date_appréciation
+    sinon selon article sous forme
+    -- ArticleL232_21: (résultat de Ccom_l232_21.DépôtDesComptes avec {
+        -- date_appréciation: date_appréciation
+        -- associés_tous_à_responsabilité_limitée:
+          associés_tous_à_responsabilité_limitée
+        -- dépôt_électronique: dépôt_électronique }).date_limite
+    -- ArticleL232_22: (résultat de Ccom_l232_22.DépôtDesComptes avec {
+        -- date_appréciation: date_appréciation
+        -- dépôt_électronique: dépôt_électronique }).date_limite
+    -- ArticleL232_23: (résultat de DépôtDesComptes avec {
+        -- date_appréciation: date_appréciation
+        -- dépôt_électronique: dépôt_électronique
+        -- titres_admis_aux_négociations: titres_admis_aux_négociations
+        -- soumise_aux_informations_de_durabilité:
+          soumise_aux_informations_de_durabilité }).date_limite
+    -- AucunArticle: date_appréciation
+
+  définition rapport_de_gestion_déposé égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleL232_23: (résultat de DépôtDesComptes avec {
+        -- date_appréciation: date_appréciation
+        -- dépôt_électronique: dépôt_électronique
+        -- titres_admis_aux_négociations: titres_admis_aux_négociations
+        -- soumise_aux_informations_de_durabilité:
+          soumise_aux_informations_de_durabilité }).rapport_de_gestion_déposé
+    -- n'importe quel: faux
+```
+
 ### Tests
 
 ```catala
@@ -619,4 +739,65 @@ champ d'application TestParamètres:
     { -- date_appréciation: |2012-03-24| }
   assertion r.délai_mois = 1
   assertion r.délai_électronique_mois = 2
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDépôtSelonLaForme:
+  résultat sasu contenu DépôtSelonLaForme
+  résultat eurl contenu DépôtSelonLaForme
+  résultat snc contenu DépôtSelonLaForme
+  résultat snc_personnes contenu DépôtSelonLaForme
+  résultat civile contenu DépôtSelonLaForme
+  résultat avant contenu DépôtSelonLaForme
+
+champ d'application TestDépôtSelonLaForme:
+  # Approbation le 30 juin 2026, dépôt en ligne : 30 août 2026.
+  définition sasu égal à résultat de DépôtSelonLaForme avec {
+    -- date_appréciation: |2026-06-30|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle
+    -- associés_tous_à_responsabilité_limitée: faux
+    -- dépôt_électronique: vrai -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux }
+  définition eurl égal à résultat de DépôtSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.EntrepriseUnipersonnelleÀResponsabilitéLimitée
+    -- associés_tous_à_responsabilité_limitée: faux
+    -- dépôt_électronique: faux -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux }
+  définition snc égal à résultat de DépôtSelonLaForme avec {
+    -- date_appréciation: |2027-01-01|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéEnNomCollectif
+    -- associés_tous_à_responsabilité_limitée: vrai
+    -- dépôt_électronique: faux -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux }
+  définition snc_personnes égal à résultat de DépôtSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéEnNomCollectif
+    -- associés_tous_à_responsabilité_limitée: faux
+    -- dépôt_électronique: faux -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux }
+  définition civile égal à résultat de DépôtSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéCivile
+    -- associés_tous_à_responsabilité_limitée: faux
+    -- dépôt_électronique: faux -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux }
+  définition avant égal à résultat de DépôtSelonLaForme avec {
+    -- date_appréciation: |2012-03-23|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- associés_tous_à_responsabilité_limitée: faux
+    -- dépôt_électronique: faux -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux }
+  assertion sasu.article sous forme ArticleL232_23
+  assertion sasu.dépôt_obligatoire et sasu.date_limite = |2026-08-30|
+  assertion non sasu.rapport_de_gestion_déposé
+  assertion eurl.article sous forme ArticleL232_22
+  assertion eurl.dépôt_obligatoire et eurl.date_limite = |2027-01-31|
+  assertion snc.article sous forme ArticleL232_21 et snc.dépôt_obligatoire
+  assertion snc.date_limite = |2027-02-01|
+  assertion snc_personnes.applicable et non snc_personnes.dépôt_obligatoire
+  assertion civile.article sous forme AucunArticle
+  assertion non civile.applicable et non civile.dépôt_obligatoire
+  assertion non avant.applicable et non avant.dépôt_obligatoire
 ```
