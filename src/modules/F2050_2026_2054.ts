@@ -6,13 +6,17 @@ export {
   ColonneDuTableau,
   PosteDuTableau,
   caseDuPoste,
+  casesDesComposants,
   dontComposants,
   immobilisations,
   postesDImmobilisations,
 } from '../generated/F2050_2026_2054.js'
 export type {
+  CaseDesComposants,
   CaseDuPoste,
   CaseDuPosteIn,
+  CasesDesComposants,
+  CasesDesComposantsIn,
   DontComposants,
   DontComposantsIn,
   Immobilisations,

@@ -836,6 +836,33 @@ champ d'application DontComposants:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Cases des composants
+
+Le champ d'application CasesDesComposants donne, pour chaque case « dont
+composants », dans l'ordre du champ DontComposants, la case du tableau dont
+elle est une part, la valeur brute au début de l'exercice de sa ligne : KJ
+pour L9, KM pour M1, KP pour M2, KS pour M3.
+
+```catala-metadata
+déclaration structure CaseDesComposants:
+  donnée case_du_renvoi contenu CaseDeComposants
+  # La case de la valeur brute au début de l'exercice dont elle est une part.
+  donnée case_du_tableau contenu CaseDuTableau
+
+déclaration champ d'application CasesDesComposants:
+  résultat composants contenu liste de CaseDesComposants
+```
+
+```catala
+champ d'application CasesDesComposants:
+  définition composants égal à [
+    CaseDesComposants { -- case_du_renvoi: L9 -- case_du_tableau: CaseKJ };
+    CaseDesComposants { -- case_du_renvoi: M1 -- case_du_tableau: CaseKM };
+    CaseDesComposants { -- case_du_renvoi: M2 -- case_du_tableau: CaseKP };
+    CaseDesComposants { -- case_du_renvoi: M3 -- case_du_tableau: CaseKS }
+  ]
+```
+
 ### Tests
 
 ```catala
@@ -970,4 +997,16 @@ champ d'application TestComposantsAuDelàDe2Puissance31:
   assertion existe p parmi r.renvois tel que
     p.case_du_renvoi = L9 et p.montant = 30 000 001 € et p.comprise
   assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesComposants:
+  résultat r contenu CasesDesComposants
+
+champ d'application TestCasesDesComposants:
+  définition r égal à résultat de CasesDesComposants
+  assertion nombre de r.composants = 4
+  assertion r.composants contient
+    CaseDesComposants { -- case_du_renvoi: M3 -- case_du_tableau: CaseKS }
 ```
