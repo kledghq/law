@@ -2,8 +2,10 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDuSmic,
   mensualisation,
   paiementMensuel,
+  salaireMinimumDuJour,
   texteApplicable,
 } from '../generated/Travail_l3242_1.js'
 export type {
@@ -11,6 +13,9 @@ export type {
   MensualisationIn,
   PaiementMensuel,
   PaiementMensuelIn,
+  SalaireMinimumDuJour,
+  SalaireMinimumDuJourIn,
+  Smic,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Travail_l3242_1.js'
