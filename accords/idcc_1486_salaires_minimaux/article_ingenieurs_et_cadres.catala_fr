@@ -1,5 +1,7 @@
 > Module Idcc1486_salaires_ingenieurs_et_cadres
 
+> Usage de Idcc1486_salaires_etam
+
 ## Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173
@@ -11,6 +13,10 @@ n° 47 du 31 mars 2022 (en vigueur le 1er août 2022), puis celle de l'accord
 du 26 juin 2024 (1er janvier 2025). La position 2.1 a deux coefficients, 105
 et 115 : le coefficient désigne la ligne. Avant le 1er août 2022, pas de
 règle.
+
+SalaireMinimalDeLaCatégorie donne le salaire minimal de la grille de la
+catégorie du salarié : celle des ETAM (article ETAM des salaires minimaux)
+ou celle-ci pour les ingénieurs et cadres.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -34,6 +40,23 @@ déclaration champ d'application SalaireMinimal:
   # Le coefficient figure dans la grille de la version applicable.
   résultat classification_connue contenu booléen
   # Salaire minimal hiérarchique mensuel brut.
+  résultat salaire_minimal contenu argent
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+
+déclaration énumération Catégorie:
+  -- Etam
+  -- IngénieurOuCadre
+
+déclaration champ d'application SalaireMinimalDeLaCatégorie:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  entrée coefficient contenu entier
+  entrée rémunération contenu argent
+  interne etam contenu Idcc1486_salaires_etam.SalaireMinimal
+  interne ingénieurs_et_cadres contenu SalaireMinimal
+  résultat applicable contenu booléen
+  résultat classification_connue contenu booléen
   résultat salaire_minimal contenu argent
   résultat conforme contenu booléen
   résultat insuffisance contenu argent
@@ -278,6 +301,42 @@ champ d'application SalaireMinimal:
   conséquence égal à vrai
 ```
 
+### Salaire minimal de la catégorie
+
+```catala
+champ d'application SalaireMinimalDeLaCatégorie:
+  définition etam égal à
+    résultat de Idcc1486_salaires_etam.SalaireMinimal avec {
+      -- date_appréciation: date_appréciation
+      -- coefficient: coefficient
+      -- rémunération: rémunération }
+  définition ingénieurs_et_cadres égal à
+    résultat de SalaireMinimal avec {
+      -- date_appréciation: date_appréciation
+      -- coefficient: coefficient
+      -- rémunération: rémunération }
+  définition applicable égal à
+    selon catégorie sous forme
+    -- Etam: etam.applicable
+    -- IngénieurOuCadre: ingénieurs_et_cadres.applicable
+  définition classification_connue égal à
+    selon catégorie sous forme
+    -- Etam: etam.classification_connue
+    -- IngénieurOuCadre: ingénieurs_et_cadres.classification_connue
+  définition salaire_minimal égal à
+    selon catégorie sous forme
+    -- Etam: etam.salaire_minimal
+    -- IngénieurOuCadre: ingénieurs_et_cadres.salaire_minimal
+  définition conforme égal à
+    selon catégorie sous forme
+    -- Etam: etam.conforme
+    -- IngénieurOuCadre: ingénieurs_et_cadres.conforme
+  définition insuffisance égal à
+    selon catégorie sous forme
+    -- Etam: etam.insuffisance
+    -- IngénieurOuCadre: ingénieurs_et_cadres.insuffisance
+```
+
 ### Tests
 
 ```catala
@@ -374,4 +433,36 @@ champ d'application TestGrandMontant:
     -- rémunération: 21 474 836,48 € }
   assertion r.conforme
   assertion r.insuffisance = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSalaireMinimalDeLaCatégorie:
+  résultat avant contenu SalaireMinimalDeLaCatégorie
+  résultat etam contenu SalaireMinimalDeLaCatégorie
+  résultat cadre contenu SalaireMinimalDeLaCatégorie
+  résultat grand contenu SalaireMinimalDeLaCatégorie
+
+champ d'application TestSalaireMinimalDeLaCatégorie:
+  définition avant égal à résultat de SalaireMinimalDeLaCatégorie avec {
+    -- date_appréciation: |2022-07-31| -- catégorie: IngénieurOuCadre
+    -- coefficient: 95 -- rémunération: 0 € }
+  définition etam égal à résultat de SalaireMinimalDeLaCatégorie avec {
+    -- date_appréciation: |2022-08-01| -- catégorie: Etam
+    -- coefficient: 230 -- rémunération: 1 634 € }
+  définition cadre égal à résultat de SalaireMinimalDeLaCatégorie avec {
+    -- date_appréciation: |2022-08-01| -- catégorie: IngénieurOuCadre
+    -- coefficient: 95 -- rémunération: 2 000 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de SalaireMinimalDeLaCatégorie avec {
+    -- date_appréciation: |2022-08-01| -- catégorie: IngénieurOuCadre
+    -- coefficient: 95 -- rémunération: 30 000 000 € }
+  assertion non avant.applicable
+  assertion etam.salaire_minimal = 1 635 €
+  assertion etam.insuffisance = 1 €
+  assertion cadre.classification_connue
+  assertion cadre.salaire_minimal = 2 033 €
+  assertion cadre.insuffisance = 33 €
+  assertion grand.conforme
+  assertion grand.insuffisance = 0 €
 ```

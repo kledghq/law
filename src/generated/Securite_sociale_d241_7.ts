@@ -17,245 +17,289 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as agircArrco32 from "./Agirc_arrco_32.js"
+import * as agircArrco35 from "./Agirc_arrco_35.js"
+import * as agircArrco36 from "./Agirc_arrco_36.js"
+import * as agircArrco37 from "./Agirc_arrco_37.js"
+import * as agircArrco38 from "./Agirc_arrco_38.js"
+import * as agircArrcoApec from "./Agirc_arrco_apec.js"
+import * as agircArrcoCirculaireFiche4 from "./Agirc_arrco_circulaire_fiche_4.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 47, 12, 47, 17, ["Code de la sécurité sociale, article D241-7"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 74, 45, 74, 64, ["Code de la sécurité sociale, article D241-7"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 74, 51, 74, 56, ["Code de la sécurité sociale, article D241-7"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 95, 12, 95, 17, ["Code de la sécurité sociale, article D241-7"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 97, 12, 97, 19, ["Code de la sécurité sociale, article D241-7"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 98, 12, 98, 27, ["Code de la sécurité sociale, article D241-7"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 115, 12, 115, 27, ["Code de la sécurité sociale, article D241-7"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 118, 12, 118, 35, ["Code de la sécurité sociale, article D241-7"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 119, 12, 119, 23, ["Code de la sécurité sociale, article D241-7"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 142, 12, 142, 27, ["Code de la sécurité sociale, article D241-7"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 152, 12, 152, 29, ["Code de la sécurité sociale, article D241-7"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 153, 12, 153, 40, ["Code de la sécurité sociale, article D241-7"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 161, 27, 161, 37, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 166, 22, 166, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 171, 22, 171, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 176, 22, 176, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 181, 22, 181, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 186, 22, 186, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 191, 22, 191, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 196, 22, 196, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 201, 22, 201, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 206, 22, 206, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 213, 22, 213, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 218, 22, 218, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 223, 22, 223, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2040, 5, 2041, 57, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2044, 34, 2044, 37, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2049, 5, 2049, 10, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2050, 8, 2050, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2051, 8, 2051, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2052, 22, 2052, 28, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2055, 36, 2055, 39, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2061, 10, 2061, 15, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2063, 5, 2065, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2073, 5, 2075, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2082, 5, 2084, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2091, 5, 2093, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2100, 5, 2102, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2109, 5, 2111, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2118, 5, 2120, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2127, 5, 2129, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2135, 5, 2135, 10, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2136, 8, 2136, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2137, 8, 2137, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2139, 5, 2141, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2148, 5, 2153, 61, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2149, 16, 2149, 28, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2149, 31, 2149, 45, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2151, 15, 2151, 27, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2151, 30, 2151, 44, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2152, 9, 2152, 21, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2152, 24, 2152, 38, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2153, 21, 2153, 33, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2153, 40, 2153, 52, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2154, 27, 2154, 39, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2155, 29, 2155, 59, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2155, 47, 2155, 59, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2177, 5, 2178, 57, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2179, 29, 2183, 4, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2184, 37, 2184, 44, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2184, 37, 2184, 60, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2186, 5, 2186, 10, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2186, 5, 2188, 56, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2187, 8, 2187, 13, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2188, 8, 2188, 13, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2190, 5, 2191, 55, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2191, 23, 2191, 55, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2194, 45, 2194, 48, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2199, 10, 2199, 15, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2199, 46, 2199, 62, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2202, 5, 2204, 66, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2202, 19, 2202, 42, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2202, 52, 2202, 59, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2210, 5, 2210, 21, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2210, 53, 2210, 60, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2212, 5, 2216, 62, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2212, 19, 2212, 46, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2212, 26, 2212, 33, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2215, 22, 2215, 29, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2215, 38, 2215, 45, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2222, 5, 2224, 58, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
-const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2252, 5, 2253, 57, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2255, 5, 2257, 27, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2257, 14, 2257, 27, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2260, 5, 2263, 56, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2263, 24, 2263, 46, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2266, 5, 2271, 59, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2271, 14, 2271, 58, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2274, 37, 2274, 40, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2278, 10, 2278, 15, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2280, 5, 2282, 33, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2281, 8, 2281, 22, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2281, 35, 2281, 50, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2281, 53, 2281, 68, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
-const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2295, 5, 2296, 57, ["Imputation", "Code de la sécurité sociale, article D241-7"])
-const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2299, 39, 2299, 42, ["Imputation", "Code de la sécurité sociale, article D241-7"])
-const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2303, 10, 2303, 15, ["Imputation", "Code de la sécurité sociale, article D241-7"])
-const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2305, 5, 2306, 60, ["Imputation", "Code de la sécurité sociale, article D241-7"])
-const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2306, 23, 2306, 60, ["Imputation", "Code de la sécurité sociale, article D241-7"])
-const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2309, 5, 2309, 34, ["Imputation", "Code de la sécurité sociale, article D241-7"])
-const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2317, 12, 2317, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2321, 5, 2322, 52, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2323, 3, 2323, 40, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2327, 12, 2327, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2328, 12, 2328, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2332, 5, 2336, 23, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2338, 5, 2342, 23, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2346, 12, 2346, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2347, 12, 2347, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2348, 12, 2348, 25, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P110 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2349, 12, 2349, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P111 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2350, 12, 2350, 21, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P112 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2351, 12, 2351, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P113 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2352, 12, 2352, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P114 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2353, 12, 2353, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P115 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2354, 12, 2354, 21, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P116 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2355, 12, 2355, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P117 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2356, 12, 2356, 23, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P118 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2357, 12, 2357, 21, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P119 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2358, 12, 2358, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P120 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2359, 12, 2359, 22, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P121 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2360, 12, 2360, 26, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P122 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2364, 5, 2364, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P123 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2365, 3, 2365, 54, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P124 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2367, 5, 2367, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P125 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2368, 3, 2368, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P126 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2370, 5, 2370, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P127 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2371, 3, 2371, 76, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P128 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2373, 5, 2373, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P129 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2374, 3, 2374, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P130 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2377, 5, 2377, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P131 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2378, 3, 2378, 68, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P132 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2380, 5, 2380, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P133 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2381, 3, 2381, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P134 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2383, 5, 2383, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P135 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2384, 3, 2384, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P136 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2386, 5, 2386, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P137 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2387, 3, 2387, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P138 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2389, 5, 2389, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P139 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2390, 3, 2390, 68, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P140 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2392, 5, 2392, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P141 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2393, 3, 2393, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P142 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2395, 5, 2395, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P143 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2396, 3, 2396, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P144 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2398, 5, 2398, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P145 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2399, 3, 2399, 68, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P146 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2401, 5, 2401, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P147 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2402, 3, 2402, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2404, 5, 2404, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2405, 3, 2405, 70, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2407, 5, 2407, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2408, 3, 2408, 78, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P152 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2414, 12, 2414, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P153 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2415, 12, 2415, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P154 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2419, 29, 2426, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P155 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2427, 3, 2427, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P156 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2428, 29, 2435, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P157 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2436, 3, 2436, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P158 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2440, 12, 2440, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P159 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2441, 12, 2441, 24, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P160 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2442, 12, 2442, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P161 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2443, 12, 2443, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P162 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2444, 12, 2444, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P163 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2448, 29, 2455, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P164 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2456, 3, 2456, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P165 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2457, 34, 2464, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P166 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2465, 3, 2465, 46, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2466, 27, 2473, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2474, 3, 2474, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2475, 28, 2482, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2483, 3, 2483, 40, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2484, 27, 2491, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2492, 3, 2492, 36, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2496, 12, 2496, 13, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2500, 23, 2507, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2508, 3, 2508, 35, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2512, 12, 2512, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P177 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2513, 12, 2513, 24, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P178 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2514, 12, 2514, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P179 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2515, 12, 2515, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P180 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2516, 12, 2516, 15, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P181 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2517, 12, 2517, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P182 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2518, 12, 2518, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P183 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2519, 12, 2519, 15, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P184 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2520, 12, 2520, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P185 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2521, 12, 2521, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P186 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2525, 29, 2532, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P187 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2533, 3, 2533, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P188 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2534, 34, 2541, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P189 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2542, 3, 2542, 46, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P190 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2543, 27, 2550, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P191 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2551, 3, 2551, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P192 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2552, 27, 2559, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P193 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2560, 3, 2560, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P194 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2561, 25, 2568, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P195 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2569, 3, 2569, 37, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P196 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2570, 27, 2577, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P197 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2578, 3, 2578, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P198 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2580, 28, 2587, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P199 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2588, 3, 2588, 38, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P200 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2590, 25, 2597, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P201 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2598, 3, 2598, 34, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P202 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2600, 29, 2607, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P203 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2608, 3, 2608, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P204 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2609, 27, 2616, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P205 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2617, 3, 2617, 36, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P206 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2621, 12, 2621, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P207 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2622, 12, 2622, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P208 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2626, 27, 2633, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P209 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2634, 3, 2634, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P210 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2635, 3, 2635, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P211 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2637, 27, 2644, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P212 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2645, 3, 2645, 37, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P213 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2649, 12, 2649, 13, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P214 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2654, 23, 2661, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P215 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2662, 3, 2662, 35, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P216 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2666, 12, 2666, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P217 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2667, 12, 2667, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P218 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2668, 12, 2668, 25, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P219 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2669, 12, 2669, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P220 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2670, 12, 2670, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P221 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2671, 12, 2671, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P222 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2674, 28, 2683, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P223 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2684, 3, 2684, 49, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P224 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2685, 29, 2694, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P225 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2695, 3, 2695, 49, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P226 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2697, 35, 2706, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P227 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2707, 3, 2707, 56, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P228 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2709, 29, 2718, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P229 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2719, 3, 2719, 50, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P230 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2721, 29, 2730, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P231 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2731, 3, 2731, 47, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P232 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2732, 27, 2741, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P233 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2742, 3, 2742, 40, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P234 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2746, 12, 2746, 13, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P235 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2751, 23, 2756, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P236 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2757, 3, 2757, 45, ["Tests", "Code de la sécurité sociale, article D241-7"])
-const $P237 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2758, 3, 2758, 56, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 54, 12, 54, 17, ["Code de la sécurité sociale, article D241-7"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 81, 45, 81, 64, ["Code de la sécurité sociale, article D241-7"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 81, 51, 81, 56, ["Code de la sécurité sociale, article D241-7"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 102, 12, 102, 17, ["Code de la sécurité sociale, article D241-7"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 104, 12, 104, 19, ["Code de la sécurité sociale, article D241-7"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 105, 12, 105, 27, ["Code de la sécurité sociale, article D241-7"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 122, 12, 122, 27, ["Code de la sécurité sociale, article D241-7"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 125, 12, 125, 35, ["Code de la sécurité sociale, article D241-7"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 126, 12, 126, 23, ["Code de la sécurité sociale, article D241-7"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 149, 12, 149, 27, ["Code de la sécurité sociale, article D241-7"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 159, 12, 159, 29, ["Code de la sécurité sociale, article D241-7"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 160, 12, 160, 40, ["Code de la sécurité sociale, article D241-7"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 170, 12, 170, 22, ["Code de la sécurité sociale, article D241-7"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 171, 12, 171, 27, ["Code de la sécurité sociale, article D241-7"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 172, 12, 172, 40, ["Code de la sécurité sociale, article D241-7"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 173, 12, 173, 29, ["Code de la sécurité sociale, article D241-7"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 174, 12, 174, 29, ["Code de la sécurité sociale, article D241-7"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 175, 12, 175, 40, ["Code de la sécurité sociale, article D241-7"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 183, 27, 183, 37, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 188, 22, 188, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 193, 22, 193, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 198, 22, 198, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 203, 22, 203, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 208, 22, 208, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 213, 22, 213, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 218, 22, 218, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 223, 22, 223, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 228, 22, 228, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 235, 22, 235, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 240, 22, 240, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 245, 22, 245, 53, ["Texte applicable", "Code de la sécurité sociale, article D241-7"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2062, 5, 2063, 57, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2066, 34, 2066, 37, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2071, 5, 2071, 10, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2072, 8, 2072, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2073, 8, 2073, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2074, 22, 2074, 28, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2077, 36, 2077, 39, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2083, 10, 2083, 15, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2085, 5, 2087, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2095, 5, 2097, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2104, 5, 2106, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2113, 5, 2115, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2122, 5, 2124, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2131, 5, 2133, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2140, 5, 2142, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2149, 5, 2151, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2157, 5, 2157, 10, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2158, 8, 2158, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2159, 8, 2159, 13, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2161, 5, 2163, 26, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2170, 5, 2175, 61, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2171, 16, 2171, 28, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2171, 31, 2171, 45, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2173, 15, 2173, 27, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2173, 30, 2173, 44, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2174, 9, 2174, 21, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2174, 24, 2174, 38, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2175, 21, 2175, 33, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2175, 40, 2175, 52, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2176, 27, 2176, 39, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2177, 29, 2177, 59, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2177, 47, 2177, 59, ["Valeur maximale du coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2199, 5, 2200, 57, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2201, 29, 2205, 4, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2206, 37, 2206, 44, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2206, 37, 2206, 60, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2208, 5, 2208, 10, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2208, 5, 2210, 56, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2209, 8, 2209, 13, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2210, 8, 2210, 13, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2212, 5, 2213, 55, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2213, 23, 2213, 55, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2216, 45, 2216, 48, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2221, 10, 2221, 15, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2221, 46, 2221, 62, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2224, 5, 2226, 66, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2224, 19, 2224, 42, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2224, 52, 2224, 59, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2232, 5, 2232, 21, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2232, 53, 2232, 60, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2234, 5, 2238, 62, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2234, 19, 2234, 46, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2234, 26, 2234, 33, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2237, 22, 2237, 29, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2237, 38, 2237, 45, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2244, 5, 2246, 58, ["Coefficient", "Code de la sécurité sociale, article D241-7"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2274, 5, 2275, 57, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2277, 5, 2279, 27, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2279, 14, 2279, 27, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2282, 5, 2285, 56, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2285, 24, 2285, 46, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2288, 5, 2293, 59, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2293, 14, 2293, 58, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2296, 37, 2296, 40, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2300, 10, 2300, 15, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2302, 5, 2304, 33, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2303, 8, 2303, 22, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2303, 35, 2303, 50, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2303, 53, 2303, 68, ["Salaire minimum à retenir", "Code de la sécurité sociale, article D241-7"])
+const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2317, 5, 2318, 57, ["Imputation", "Code de la sécurité sociale, article D241-7"])
+const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2321, 39, 2321, 42, ["Imputation", "Code de la sécurité sociale, article D241-7"])
+const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2325, 10, 2325, 15, ["Imputation", "Code de la sécurité sociale, article D241-7"])
+const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2327, 5, 2328, 60, ["Imputation", "Code de la sécurité sociale, article D241-7"])
+const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2328, 23, 2328, 60, ["Imputation", "Code de la sécurité sociale, article D241-7"])
+const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2331, 5, 2331, 34, ["Imputation", "Code de la sécurité sociale, article D241-7"])
+const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2339, 5, 2340, 57, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2342, 5, 2343, 48, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2345, 5, 2345, 69, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2345, 10, 2345, 15, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P110 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2345, 42, 2345, 58, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P111 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2347, 5, 2352, 14, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P112 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2354, 5, 2354, 21, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P113 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2354, 5, 2355, 47, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P114 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2355, 7, 2355, 23, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P115 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2357, 5, 2359, 14, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P116 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2361, 5, 2367, 14, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P117 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2369, 5, 2369, 64, ["Réduction répartie", "Code de la sécurité sociale, article D241-7"])
+const $P118 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2377, 12, 2377, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P119 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2381, 5, 2382, 52, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P120 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2383, 3, 2383, 40, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P121 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2387, 12, 2387, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P122 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2388, 12, 2388, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P123 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2392, 5, 2396, 23, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P124 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2398, 5, 2402, 23, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P125 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2406, 12, 2406, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P126 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2407, 12, 2407, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P127 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2408, 12, 2408, 25, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P128 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2409, 12, 2409, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P129 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2410, 12, 2410, 21, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P130 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2411, 12, 2411, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P131 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2412, 12, 2412, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P132 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2413, 12, 2413, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P133 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2414, 12, 2414, 21, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P134 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2415, 12, 2415, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P135 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2416, 12, 2416, 23, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P136 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2417, 12, 2417, 21, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P137 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2418, 12, 2418, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P138 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2419, 12, 2419, 22, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P139 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2420, 12, 2420, 26, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P140 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2424, 5, 2424, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P141 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2425, 3, 2425, 54, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P142 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2427, 5, 2427, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P143 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2428, 3, 2428, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P144 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2430, 5, 2430, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P145 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2431, 3, 2431, 76, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P146 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2433, 5, 2433, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P147 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2434, 3, 2434, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2437, 5, 2437, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2438, 3, 2438, 68, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2440, 5, 2440, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2441, 3, 2441, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P152 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2443, 5, 2443, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P153 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2444, 3, 2444, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P154 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2446, 5, 2446, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P155 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2447, 3, 2447, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P156 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2449, 5, 2449, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P157 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2450, 3, 2450, 68, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P158 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2452, 5, 2452, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P159 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2453, 3, 2453, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P160 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2455, 5, 2455, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P161 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2456, 3, 2456, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P162 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2458, 5, 2458, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P163 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2459, 3, 2459, 68, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P164 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2461, 5, 2461, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P165 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2462, 3, 2462, 60, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P166 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2464, 5, 2464, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2465, 3, 2465, 70, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2467, 5, 2467, 72, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2468, 3, 2468, 78, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2474, 12, 2474, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2475, 12, 2475, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2479, 29, 2486, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2487, 3, 2487, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2488, 29, 2495, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2496, 3, 2496, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2500, 12, 2500, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P177 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2501, 12, 2501, 24, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P178 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2502, 12, 2502, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P179 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2503, 12, 2503, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P180 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2504, 12, 2504, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P181 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2508, 29, 2515, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P182 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2516, 3, 2516, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P183 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2517, 34, 2524, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P184 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2525, 3, 2525, 46, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P185 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2526, 27, 2533, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P186 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2534, 3, 2534, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P187 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2535, 28, 2542, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P188 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2543, 3, 2543, 40, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P189 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2544, 27, 2551, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P190 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2552, 3, 2552, 36, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P191 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2556, 12, 2556, 13, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P192 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2560, 23, 2567, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P193 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2568, 3, 2568, 35, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P194 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2572, 12, 2572, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P195 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2573, 12, 2573, 24, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P196 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2574, 12, 2574, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P197 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2575, 12, 2575, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P198 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2576, 12, 2576, 15, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P199 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2577, 12, 2577, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P200 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2578, 12, 2578, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P201 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2579, 12, 2579, 15, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P202 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2580, 12, 2580, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P203 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2581, 12, 2581, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P204 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2585, 29, 2592, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P205 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2593, 3, 2593, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P206 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2594, 34, 2601, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P207 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2602, 3, 2602, 46, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P208 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2603, 27, 2610, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P209 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2611, 3, 2611, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P210 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2612, 27, 2619, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P211 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2620, 3, 2620, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P212 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2621, 25, 2628, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P213 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2629, 3, 2629, 37, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P214 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2630, 27, 2637, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P215 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2638, 3, 2638, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P216 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2640, 28, 2647, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P217 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2648, 3, 2648, 38, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P218 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2650, 25, 2657, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P219 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2658, 3, 2658, 34, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P220 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2660, 29, 2667, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P221 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2668, 3, 2668, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P222 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2669, 27, 2676, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P223 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2677, 3, 2677, 36, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P224 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2681, 12, 2681, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P225 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2682, 12, 2682, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P226 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2686, 27, 2693, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P227 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2694, 3, 2694, 41, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P228 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2695, 3, 2695, 39, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P229 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2697, 27, 2704, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P230 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2705, 3, 2705, 37, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P231 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2709, 12, 2709, 13, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P232 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2714, 23, 2721, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P233 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2722, 3, 2722, 35, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P234 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2726, 12, 2726, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P235 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2727, 12, 2727, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P236 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2728, 12, 2728, 25, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P237 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2729, 12, 2729, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P238 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2730, 12, 2730, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P239 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2731, 12, 2731, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P240 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2734, 28, 2743, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P241 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2744, 3, 2744, 49, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P242 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2745, 29, 2754, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P243 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2755, 3, 2755, 49, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P244 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2757, 35, 2766, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P245 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2767, 3, 2767, 56, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P246 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2769, 29, 2778, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P247 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2779, 3, 2779, 50, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P248 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2781, 29, 2790, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P249 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2791, 3, 2791, 47, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P250 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2792, 27, 2801, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P251 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2802, 3, 2802, 40, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P252 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2806, 12, 2806, 13, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P253 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2811, 23, 2816, 4, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P254 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2817, 3, 2817, 45, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P255 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2818, 3, 2818, 56, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P256 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2824, 12, 2824, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P257 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2825, 12, 2825, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P258 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2826, 12, 2826, 17, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P259 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2827, 12, 2827, 18, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P260 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2830, 27, 2832, 58, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P261 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2833, 27, 2835, 58, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P262 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2836, 27, 2838, 58, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P263 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2840, 28, 2842, 65, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P264 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2843, 3, 2843, 33, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P265 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2844, 3, 2844, 42, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P266 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2845, 3, 2845, 29, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P267 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2847, 3, 2847, 56, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P268 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2848, 3, 2848, 69, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P269 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2849, 3, 2849, 81, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P270 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2850, 3, 2850, 69, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P271 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2852, 3, 2852, 46, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P272 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2853, 3, 2853, 57, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P273 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2854, 3, 2854, 81, ["Tests", "Code de la sécurité sociale, article D241-7"])
+const $P274 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_7.catala_fr", 2855, 3, 2856, 19, ["Tests", "Code de la sécurité sociale, article D241-7"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -324,6 +368,15 @@ export interface SalaireMinimum {
 }
 
 export interface Imputation {
+  readonly partRecouvrement: R.Money;
+  readonly partRetraiteComplementaire: R.Money;
+}
+
+export interface ReductionRepartie {
+  readonly applicable: boolean;
+  readonly valeurMaximale: R.Decimal;
+  readonly tauxRetraiteComplementaire: R.Decimal;
+  readonly tauxRecouvrement: R.Decimal;
   readonly partRecouvrement: R.Money;
   readonly partRetraiteComplementaire: R.Money;
 }
@@ -407,6 +460,13 @@ export interface TestImputation {
   readonly r: Imputation;
 }
 
+export interface TestReductionRepartie {
+  readonly avant: ReductionRepartie;
+  readonly r2025: ReductionRepartie;
+  readonly r2026: ReductionRepartie;
+  readonly grande: ReductionRepartie;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -444,6 +504,13 @@ export interface ImputationIn {
   readonly valeurMaximaleIn: R.Decimal;
 }
 
+export interface ReductionRepartieIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly fnalIn: TauxFnal;
+  readonly sommeTauxEffectifsIn: R.Option<R.Decimal>;
+  readonly reductionIn: R.Money;
+}
+
 export interface TestAvantIn {
 }
 
@@ -474,11 +541,14 @@ export interface TestSalaireMinimumIn {
 export interface TestImputationIn {
 }
 
+export interface TestReductionRepartieIn {
+}
+
 export interface ValeurADateIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -500,13 +570,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 11, 11)) >= 0)) {
-    texte111111__1 = R.present([R.inj("Securitesocialed2417_2026_11_11", R.UNIT, 12), loc[24]] as const);
+    texte111111__1 = R.present([R.inj("Securitesocialed2417_2026_11_11", R.UNIT, 12), loc[30]] as const);
   } else {
      texte111111__1 = R.absent;
   }
   if (texte111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 6, 15)) >= 0)) {
-      texte111111 = R.present([R.inj("Securitesocialed2417_2026_06_15", R.UNIT, 11), loc[23]] as const);
+      texte111111 = R.present([R.inj("Securitesocialed2417_2026_06_15", R.UNIT, 11), loc[29]] as const);
     } else {
        texte111111 = R.absent;
     }
@@ -517,7 +587,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 1, 1)) >= 0)) {
-      texte11111__1 = R.present([R.inj("Securitesocialed2417_2026_01_01", R.UNIT, 10), loc[22]] as const);
+      texte11111__1 = R.present([R.inj("Securitesocialed2417_2026_01_01", R.UNIT, 10), loc[28]] as const);
     } else {
        texte11111__1 = R.absent;
     }
@@ -528,7 +598,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 4, 7)) >= 0)) {
-      texte11111 = R.present([R.inj("Securitesocialed2417_2025_04_07", R.UNIT, 9), loc[21]] as const);
+      texte11111 = R.present([R.inj("Securitesocialed2417_2025_04_07", R.UNIT, 9), loc[27]] as const);
     } else {
        texte11111 = R.absent;
     }
@@ -539,7 +609,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 12, 31)) >= 0)) {
-      texte1111__1 = R.present([R.inj("Securitesocialed2417_2023_12_31", R.UNIT, 8), loc[20]] as const);
+      texte1111__1 = R.present([R.inj("Securitesocialed2417_2023_12_31", R.UNIT, 8), loc[26]] as const);
     } else {
        texte1111__1 = R.absent;
     }
@@ -550,7 +620,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 8, 24)) >= 0)) {
-      texte1111 = R.present([R.inj("Securitesocialed2417_2023_08_24", R.UNIT, 7), loc[19]] as const);
+      texte1111 = R.present([R.inj("Securitesocialed2417_2023_08_24", R.UNIT, 7), loc[25]] as const);
     } else {
        texte1111 = R.absent;
     }
@@ -561,7 +631,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-      texte111__1 = R.present([R.inj("Securitesocialed2417_2023_01_01", R.UNIT, 6), loc[18]] as const);
+      texte111__1 = R.present([R.inj("Securitesocialed2417_2023_01_01", R.UNIT, 6), loc[24]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -572,7 +642,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-      texte111 = R.present([R.inj("Securitesocialed2417_2022_01_01", R.UNIT, 5), loc[17]] as const);
+      texte111 = R.present([R.inj("Securitesocialed2417_2022_01_01", R.UNIT, 5), loc[23]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -583,7 +653,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 30)) >= 0)) {
-      texte11__1 = R.present([R.inj("Securitesocialed2417_2020_12_30", R.UNIT, 4), loc[16]] as const);
+      texte11__1 = R.present([R.inj("Securitesocialed2417_2020_12_30", R.UNIT, 4), loc[22]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -594,7 +664,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 2, 27)) >= 0)) {
-      texte11 = R.present([R.inj("Securitesocialed2417_2020_02_27", R.UNIT, 3), loc[15]] as const);
+      texte11 = R.present([R.inj("Securitesocialed2417_2020_02_27", R.UNIT, 3), loc[21]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -605,7 +675,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Securitesocialed2417_2020_01_01", R.UNIT, 2), loc[14]] as const);
+      texte1__1 = R.present([R.inj("Securitesocialed2417_2020_01_01", R.UNIT, 2), loc[20]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -616,7 +686,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialed2417_2019_01_01", R.UNIT, 1), loc[13]] as const);
+      texte1 = R.present([R.inj("Securitesocialed2417_2019_01_01", R.UNIT, 1), loc[19]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -626,7 +696,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[18]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -706,9 +776,9 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
   sommeTauxEffectifs = valeurMaximaleIn.sommeTauxEffectifsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[25]] as const);
+  texte = R.present([result1.texte, loc[31]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -754,7 +824,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     tMinDecret1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[34]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -800,7 +870,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     tMinDecret1__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[35]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -846,19 +916,19 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     tMinDecret1__3 = true;
   }
   if ((tMinDecret1 || (tMinDecret1__2 || tMinDecret1__3))) {
-    tMinDecret__1 = R.present([R.Decimal.of("1/50"), loc[30]] as const);
+    tMinDecret__1 = R.present([R.Decimal.of("1/50"), loc[36]] as const);
   } else {
      tMinDecret__1 = R.absent;
   }
   if (tMinDecret__1.tag === "Absent") {
-    tMinDecret = R.present([R.Decimal.of("0"), loc[26]] as const);
+    tMinDecret = R.present([R.Decimal.of("0"), loc[32]] as const);
   }
   else if (tMinDecret__1.tag === "Present") {
     x = tMinDecret__1.value;
     tMinDecret = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[38]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -910,7 +980,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret1__2 = R.Decimal.of("2849/10000");
     }
-    tDeltaDecret__1 = R.present([tDeltaDecret1__2, loc[33]] as const);
+    tDeltaDecret__1 = R.present([tDeltaDecret1__2, loc[39]] as const);
   } else {
      tDeltaDecret__1 = R.absent;
   }
@@ -921,7 +991,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret2 = R.Decimal.of("1627/5000");
     }
-    tDeltaDecret__2 = R.present([tDeltaDecret2, loc[34]] as const);
+    tDeltaDecret__2 = R.present([tDeltaDecret2, loc[40]] as const);
   } else {
      tDeltaDecret__2 = R.absent;
   }
@@ -932,7 +1002,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret3 = R.Decimal.of("649/2000");
     }
-    tDeltaDecret__3 = R.present([tDeltaDecret3, loc[35]] as const);
+    tDeltaDecret__3 = R.present([tDeltaDecret3, loc[41]] as const);
   } else {
      tDeltaDecret__3 = R.absent;
   }
@@ -943,7 +1013,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret4 = R.Decimal.of("1623/5000");
     }
-    tDeltaDecret__4 = R.present([tDeltaDecret4, loc[36]] as const);
+    tDeltaDecret__4 = R.present([tDeltaDecret4, loc[42]] as const);
   } else {
      tDeltaDecret__4 = R.absent;
   }
@@ -954,7 +1024,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret5 = R.Decimal.of("647/2000");
     }
-    tDeltaDecret__5 = R.present([tDeltaDecret5, loc[37]] as const);
+    tDeltaDecret__5 = R.present([tDeltaDecret5, loc[43]] as const);
   } else {
      tDeltaDecret__5 = R.absent;
   }
@@ -965,7 +1035,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret6 = R.Decimal.of("3231/10000");
     }
-    tDeltaDecret__6 = R.present([tDeltaDecret6, loc[38]] as const);
+    tDeltaDecret__6 = R.present([tDeltaDecret6, loc[44]] as const);
   } else {
      tDeltaDecret__6 = R.absent;
   }
@@ -976,7 +1046,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret7 = R.Decimal.of("1617/5000");
     }
-    tDeltaDecret__7 = R.present([tDeltaDecret7, loc[39]] as const);
+    tDeltaDecret__7 = R.present([tDeltaDecret7, loc[45]] as const);
   } else {
      tDeltaDecret__7 = R.absent;
   }
@@ -987,12 +1057,12 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret8 = R.Decimal.of("3233/10000");
     }
-    tDeltaDecret__8 = R.present([tDeltaDecret8, loc[40]] as const);
+    tDeltaDecret__8 = R.present([tDeltaDecret8, loc[46]] as const);
   } else {
      tDeltaDecret__8 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[47]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1038,7 +1108,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     tDeltaDecret9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[48]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1084,7 +1154,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     tDeltaDecret9__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[49]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1136,26 +1206,26 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     else if (fnal.tag === "FnalSecond") {
       tDeltaDecret9__4 = R.Decimal.of("3821/10000");
     }
-    tDeltaDecret__9 = R.present([tDeltaDecret9__4, loc[44]] as const);
+    tDeltaDecret__9 = R.present([tDeltaDecret9__4, loc[50]] as const);
   } else {
      tDeltaDecret__9 = R.absent;
   }
   tDeltaDecret__10 = R.handleExceptions([tDeltaDecret__1, tDeltaDecret__2, tDeltaDecret__3, tDeltaDecret__4, tDeltaDecret__5, tDeltaDecret__6, tDeltaDecret__7, tDeltaDecret__8, tDeltaDecret__9]);
   if (tDeltaDecret__10.tag === "Absent") {
-    tDeltaDecret = R.present([R.Decimal.of("0"), loc[31]] as const);
+    tDeltaDecret = R.present([R.Decimal.of("0"), loc[37]] as const);
   }
   else if (tDeltaDecret__10.tag === "Present") {
     x = tDeltaDecret__10.value;
     tDeltaDecret = R.present(x);
   }
   if (tMinDecret.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[60]);
   }
   else if (tMinDecret.tag === "Present") {
     arg = tMinDecret.value;
     tMin__1 = arg[0];
   }
-  tMin__2 = R.present([tMin__1, loc[54]] as const);
+  tMin__2 = R.present([tMin__1, loc[60]] as const);
   if (tMin__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -1165,14 +1235,14 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
   }
   if (sommeTauxEffectifs.tag === "Absent") {
     if (tMinDecret.tag === "Absent") {
-      R.error("NoValue", loc[46]);
+      R.error("NoValue", loc[52]);
     }
     else if (tMinDecret.tag === "Present") {
       arg = tMinDecret.value;
       valeurMaximale11 = arg[0];
     }
     if (tDeltaDecret.tag === "Absent") {
-      R.error("NoValue", loc[47]);
+      R.error("NoValue", loc[53]);
     }
     else if (tDeltaDecret.tag === "Present") {
       arg = tDeltaDecret.value;
@@ -1183,14 +1253,14 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
   else if (sommeTauxEffectifs.tag === "Present") {
     s = sommeTauxEffectifs.value;
     if (tMinDecret.tag === "Absent") {
-      R.error("NoValue", loc[48]);
+      R.error("NoValue", loc[54]);
     }
     else if (tMinDecret.tag === "Present") {
       arg = tMinDecret.value;
       valeurMaximale11 = arg[0];
     }
     if (tDeltaDecret.tag === "Absent") {
-      R.error("NoValue", loc[49]);
+      R.error("NoValue", loc[55]);
     }
     else if (tDeltaDecret.tag === "Present") {
       arg = tDeltaDecret.value;
@@ -1198,14 +1268,14 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     }
     if ((R.compareRat(s, R.addRat(valeurMaximale11, valeurMaximale11__1)) >= 0)) {
       if (tMinDecret.tag === "Absent") {
-        R.error("NoValue", loc[50]);
+        R.error("NoValue", loc[56]);
       }
       else if (tMinDecret.tag === "Present") {
         arg = tMinDecret.value;
         valeurMaximale11__2 = arg[0];
       }
       if (tDeltaDecret.tag === "Absent") {
-        R.error("NoValue", loc[51]);
+        R.error("NoValue", loc[57]);
       }
       else if (tDeltaDecret.tag === "Present") {
         arg = tDeltaDecret.value;
@@ -1214,7 +1284,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
       valeurMaximale1__1 = R.addRat(valeurMaximale11__2, valeurMaximale11__3);
     } else {
        if (tMinDecret.tag === "Absent") {
-         R.error("NoValue", loc[52]);
+         R.error("NoValue", loc[58]);
        }
        else if (tMinDecret.tag === "Present") {
          arg = tMinDecret.value;
@@ -1222,7 +1292,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
        }
        if ((R.compareRat(s, valeurMaximale11__2) < 0)) {
          if (tMinDecret.tag === "Absent") {
-           R.error("NoValue", loc[53]);
+           R.error("NoValue", loc[59]);
          }
          else if (tMinDecret.tag === "Present") {
            arg = tMinDecret.value;
@@ -1233,7 +1303,7 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
        }
     }
   }
-  valeurMaximale1__2 = R.present([valeurMaximale1__1, loc[45]] as const);
+  valeurMaximale1__2 = R.present([valeurMaximale1__1, loc[51]] as const);
   if (valeurMaximale1__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -1242,13 +1312,13 @@ export function valeurMaximale(valeurMaximaleIn: ValeurMaximaleIn): ValeurMaxima
     valeurMaximale1 = arg[0];
   }
   if (tMinDecret.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[62]);
   }
   else if (tMinDecret.tag === "Present") {
     arg = tMinDecret.value;
     tDelta__1 = arg[0];
   }
-  tDelta__2 = R.present([R.subRat(valeurMaximale1, tDelta__1), loc[55]] as const);
+  tDelta__2 = R.present([R.subRat(valeurMaximale1, tDelta__1), loc[61]] as const);
   if (tDelta__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -1298,38 +1368,38 @@ export function salaireMinimum(salaireMinimumIn: SalaireMinimumIn): SalaireMinim
   heuresSupplementaires = salaireMinimumIn.heuresSupplementairesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[81]] as const);
+  texte = R.present([result1.texte, loc[87]] as const);
   if (periode.tag === "Annee") {
     heuresDeBase__1 = R.Decimal.of("1820");
   }
   else if (periode.tag === "Mois") {
-    heuresDeBase__1 = R.divRatRat(loc[83], R.Decimal.of("1820"), R.Decimal.of("12"));
+    heuresDeBase__1 = R.divRatRat(loc[89], R.Decimal.of("1820"), R.Decimal.of("12"));
   }
-  heuresDeBase = R.present([heuresDeBase__1, loc[82]] as const);
+  heuresDeBase = R.present([heuresDeBase__1, loc[88]] as const);
   if (joursForfait.tag === "Absent") {
     rapportForfait__1 = R.Decimal.of("1");
   }
   else if (joursForfait.tag === "Present") {
     j = joursForfait.value;
     if ((j < BigInt(218))) {
-      rapportForfait__1 = R.divRatRat(loc[85], R.decimalOfInteger(j), R.Decimal.of("218"));
+      rapportForfait__1 = R.divRatRat(loc[91], R.decimalOfInteger(j), R.Decimal.of("218"));
     } else {
        rapportForfait__1 = R.Decimal.of("1");
     }
   }
-  rapportForfait = R.present([rapportForfait__1, loc[84]] as const);
+  rapportForfait = R.present([rapportForfait__1, loc[90]] as const);
   if (((remunerationSansAbsence <= BigInt(0)) || (remunerationDue >= remunerationSansAbsence))) {
     rapportAbsence__1 = R.Decimal.of("1");
   } else {
      if ((remunerationDue <= BigInt(0))) {
        rapportAbsence__1 = R.Decimal.of("0");
      } else {
-        rapportAbsence__1 = R.divMonMon(loc[87], remunerationDue, remunerationSansAbsence);
+        rapportAbsence__1 = R.divMonMon(loc[93], remunerationDue, remunerationSansAbsence);
      }
   }
-  rapportAbsence = R.present([rapportAbsence__1, loc[86]] as const);
+  rapportAbsence = R.present([rapportAbsence__1, loc[92]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[95]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1376,32 +1446,32 @@ export function salaireMinimum(salaireMinimumIn: SalaireMinimumIn): SalaireMinim
   }
   if ((!salaireMinimum11__1)) {
     if (heuresDeBase.tag === "Absent") {
-      R.error("NoValue", loc[91]);
+      R.error("NoValue", loc[97]);
     }
     else if (heuresDeBase.tag === "Present") {
       arg = heuresDeBase.value;
       salaireMinimum11__2 = arg[0];
     }
     if (rapportForfait.tag === "Absent") {
-      R.error("NoValue", loc[92]);
+      R.error("NoValue", loc[98]);
     }
     else if (rapportForfait.tag === "Present") {
       arg = rapportForfait.value;
       salaireMinimum11__3 = arg[0];
     }
     if (rapportAbsence.tag === "Absent") {
-      R.error("NoValue", loc[93]);
+      R.error("NoValue", loc[99]);
     }
     else if (rapportAbsence.tag === "Present") {
       arg = rapportAbsence.value;
       salaireMinimum11__4 = arg[0];
     }
-    salaireMinimum11 = R.present([R.multMonRat(smicHoraire, R.addRat(R.mulRat(R.mulRat(R.mulRat(salaireMinimum11__2, quotite), salaireMinimum11__3), salaireMinimum11__4), heuresSupplementaires)), loc[90]] as const);
+    salaireMinimum11 = R.present([R.multMonRat(smicHoraire, R.addRat(R.mulRat(R.mulRat(R.mulRat(salaireMinimum11__2, quotite), salaireMinimum11__3), salaireMinimum11__4), heuresSupplementaires)), loc[96]] as const);
   } else {
      salaireMinimum11 = R.absent;
   }
   if (salaireMinimum11.tag === "Absent") {
-    salaireMinimum1__1 = R.present([BigInt(0), loc[88]] as const);
+    salaireMinimum1__1 = R.present([BigInt(0), loc[94]] as const);
   }
   else if (salaireMinimum11.tag === "Present") {
     x = salaireMinimum11.value;
@@ -1441,9 +1511,9 @@ export function imputation(imputationIn: ImputationIn): Imputation {
   valeurMaximale1 = imputationIn.valeurMaximaleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[94]] as const);
+  texte = R.present([result1.texte, loc[100]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[102]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1492,14 +1562,14 @@ export function imputation(imputationIn: ImputationIn): Imputation {
     if ((R.compareRat(tauxRecouvrement, valeurMaximale1) >= 0)) {
       partRecouvrement1__2 = reduction;
     } else {
-       partRecouvrement1__2 = R.multMonRat(reduction, R.divRatRat(loc[98], tauxRecouvrement, valeurMaximale1));
+       partRecouvrement1__2 = R.multMonRat(reduction, R.divRatRat(loc[104], tauxRecouvrement, valeurMaximale1));
     }
-    partRecouvrement1 = R.present([partRecouvrement1__2, loc[97]] as const);
+    partRecouvrement1 = R.present([partRecouvrement1__2, loc[103]] as const);
   } else {
      partRecouvrement1 = R.absent;
   }
   if (partRecouvrement1.tag === "Absent") {
-    partRecouvrement__1 = R.present([BigInt(0), loc[95]] as const);
+    partRecouvrement__1 = R.present([BigInt(0), loc[101]] as const);
   }
   else if (partRecouvrement1.tag === "Present") {
     x = partRecouvrement1.value;
@@ -1512,7 +1582,7 @@ export function imputation(imputationIn: ImputationIn): Imputation {
     arg = partRecouvrement__1.value;
     partRecouvrement = arg[0];
   }
-  partRetraiteComplementaire__1 = R.present([(reduction - partRecouvrement), loc[99]] as const);
+  partRetraiteComplementaire__1 = R.present([(reduction - partRecouvrement), loc[105]] as const);
   if (partRetraiteComplementaire__1.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -1521,6 +1591,193 @@ export function imputation(imputationIn: ImputationIn): Imputation {
     partRetraiteComplementaire = arg[0];
   }
   return { partRecouvrement: partRecouvrement, partRetraiteComplementaire: partRetraiteComplementaire };
+}
+
+export function reductionRepartie(reductionRepartieIn: ReductionRepartieIn): ReductionRepartie {
+  let dateAppreciation!: R.CDate;
+  let fnal!: TauxFnal;
+  let sommeTauxEffectifs!: R.Option<R.Decimal>;
+  let reduction!: R.Money;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let tauxAgircArrco!: R.Option<readonly [agircArrcoCirculaireFiche4.TauxRepartis, R.SourcePosition]>;
+  let result__1!: agircArrcoCirculaireFiche4.TauxRepartis;
+  let result1__1!: agircArrcoCirculaireFiche4.TauxRepartis;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: agircArrcoCirculaireFiche4.TauxRepartis;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let valeurMaximale1!: R.Decimal;
+  let valeurMaximale1__1!: R.Decimal;
+  let result__2!: any;
+  let result1__2!: any;
+  let valeurMaximale1__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxRetraiteComplementaire!: R.Decimal;
+  let tauxRetraiteComplementaire__1!: agircArrcoCirculaireFiche4.TauxRepartis;
+  let tauxRetraiteComplementaire__2!: agircArrcoCirculaireFiche4.TauxRepartis;
+  let tauxRetraiteComplementaire__3!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxRecouvrement!: R.Decimal;
+  let tauxRecouvrement__1!: R.Decimal;
+  let tauxRecouvrement__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let partRecouvrement!: R.Money;
+  let partRecouvrement__1!: R.Money;
+  let partRecouvrement__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let partRetraiteComplementaire!: R.Money;
+  let partRetraiteComplementaire__1!: R.Money;
+  let partRetraiteComplementaire__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = reductionRepartieIn.dateAppreciationIn;
+  fnal = reductionRepartieIn.fnalIn;
+  sommeTauxEffectifs = reductionRepartieIn.sommeTauxEffectifsIn;
+  reduction = reductionRepartieIn.reductionIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[106]] as const);
+  result__1 = agircArrcoCirculaireFiche4.tauxRepartis({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { applicable: result__1.applicable, tranche1: result__1.tranche1, tranche2: result__1.tranche2, cegTranche1: result__1.cegTranche1, cegTranche2: result__1.cegTranche2, cet: result__1.cet };
+  tauxAgircArrco = R.present([result1__1, loc[107]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[109]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2019_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2020_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2020_02_27") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2020_12_30") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2022_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2023_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2023_08_24") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2023_12_31") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2025_04_07") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2026_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2026_06_15") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed2417_2026_11_11") {
+    applicable__1 = false;
+  }
+  if (tauxAgircArrco.tag === "Absent") {
+    R.error("NoValue", loc[110]);
+  }
+  else if (tauxAgircArrco.tag === "Present") {
+    arg = tauxAgircArrco.value;
+    applicable__2 = arg[0];
+  }
+  applicable__3 = R.present([((!applicable__1) && applicable__2.applicable), loc[108]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    result__2 = valeurMaximale({ dateAppreciationIn: dateAppreciation, fnalIn: fnal, sommeTauxEffectifsIn: sommeTauxEffectifs });
+    result1__2 = { tMin: result__2.tMin, tDelta: result__2.tDelta, valeurMaximale: result__2.valeurMaximale };
+    valeurMaximale1__1 = result1__2.valeurMaximale;
+  } else {
+     valeurMaximale1__1 = R.Decimal.of("0");
+  }
+  valeurMaximale1__2 = R.present([valeurMaximale1__1, loc[111]] as const);
+  if (valeurMaximale1__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (valeurMaximale1__2.tag === "Present") {
+    arg = valeurMaximale1__2.value;
+    valeurMaximale1 = arg[0];
+  }
+  if (tauxAgircArrco.tag === "Absent") {
+    R.error("NoValue", loc[112]);
+  }
+  else if (tauxAgircArrco.tag === "Present") {
+    arg = tauxAgircArrco.value;
+    tauxRetraiteComplementaire__1 = arg[0];
+  }
+  if (tauxAgircArrco.tag === "Absent") {
+    R.error("NoValue", loc[114]);
+  }
+  else if (tauxAgircArrco.tag === "Present") {
+    arg = tauxAgircArrco.value;
+    tauxRetraiteComplementaire__2 = arg[0];
+  }
+  tauxRetraiteComplementaire__3 = R.present([R.addRat(tauxRetraiteComplementaire__1.tranche1.employeur, tauxRetraiteComplementaire__2.cegTranche1.employeur), loc[113]] as const);
+  if (tauxRetraiteComplementaire__3.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (tauxRetraiteComplementaire__3.tag === "Present") {
+    arg = tauxRetraiteComplementaire__3.value;
+    tauxRetraiteComplementaire = arg[0];
+  }
+  if ((R.compareRat(valeurMaximale1, tauxRetraiteComplementaire) > 0)) {
+    tauxRecouvrement__1 = R.subRat(valeurMaximale1, tauxRetraiteComplementaire);
+  } else {
+     tauxRecouvrement__1 = R.Decimal.of("0");
+  }
+  tauxRecouvrement__2 = R.present([tauxRecouvrement__1, loc[115]] as const);
+  if (tauxRecouvrement__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (tauxRecouvrement__2.tag === "Present") {
+    arg = tauxRecouvrement__2.value;
+    tauxRecouvrement = arg[0];
+  }
+  if (applicable) {
+    result__2 = imputation({ dateAppreciationIn: dateAppreciation, reductionIn: reduction, tauxRecouvrementIn: tauxRecouvrement, valeurMaximaleIn: valeurMaximale1 });
+    result1__2 = { partRecouvrement: result__2.partRecouvrement, partRetraiteComplementaire: result__2.partRetraiteComplementaire };
+    partRecouvrement__1 = result1__2.partRecouvrement;
+  } else {
+     partRecouvrement__1 = BigInt(0);
+  }
+  partRecouvrement__2 = R.present([partRecouvrement__1, loc[116]] as const);
+  if (partRecouvrement__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (partRecouvrement__2.tag === "Present") {
+    arg = partRecouvrement__2.value;
+    partRecouvrement = arg[0];
+  }
+  if (applicable) {
+    partRetraiteComplementaire__1 = (reduction - partRecouvrement);
+  } else {
+     partRetraiteComplementaire__1 = BigInt(0);
+  }
+  partRetraiteComplementaire__2 = R.present([partRetraiteComplementaire__1, loc[117]] as const);
+  if (partRetraiteComplementaire__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (partRetraiteComplementaire__2.tag === "Present") {
+    arg = partRetraiteComplementaire__2.value;
+    partRetraiteComplementaire = arg[0];
+  }
+  return { applicable: applicable, valeurMaximale: valeurMaximale1, tauxRetraiteComplementaire: tauxRetraiteComplementaire, tauxRecouvrement: tauxRecouvrement, partRecouvrement: partRecouvrement, partRetraiteComplementaire: partRetraiteComplementaire };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -1532,9 +1789,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[101]] as const);
+  texte__1 = R.present([result1.texte, loc[119]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[118]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -1581,7 +1838,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[120]);
   }
   return { texte: texte };
 }
@@ -1600,9 +1857,9 @@ export function valeurADate(valeurADateIn: ValeurADateIn): ValeurADate {
   dateAppreciation = valeurADateIn.dateAppreciationIn;
   result = valeurMaximale({ dateAppreciationIn: dateAppreciation, fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent });
   result1 = { tMin: result.tMin, tDelta: result.tDelta, valeurMaximale: result.valeurMaximale };
-  premier__1 = R.present([result1.valeurMaximale, loc[105]] as const);
+  premier__1 = R.present([result1.valeurMaximale, loc[123]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[121]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
@@ -1610,9 +1867,9 @@ export function valeurADate(valeurADateIn: ValeurADateIn): ValeurADate {
   }
   result__1 = valeurMaximale({ dateAppreciationIn: dateAppreciation, fnalIn: R.inj("FnalSecond", R.UNIT, 1), sommeTauxEffectifsIn: R.absent });
   result1__1 = { tMin: result__1.tMin, tDelta: result__1.tDelta, valeurMaximale: result__1.valeurMaximale };
-  second__1 = R.present([result1__1.valeurMaximale, loc[106]] as const);
+  second__1 = R.present([result1__1.valeurMaximale, loc[124]] as const);
   if (second__1.tag === "Absent") {
-    R.error("NoValue", loc[104]);
+    R.error("NoValue", loc[122]);
   }
   else if (second__1.tag === "Present") {
     arg = second__1.value;
@@ -1685,9 +1942,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   let a2026Novembre__1!: R.Option<readonly [ValeurADate, R.SourcePosition]>;
   result = valeurADate({ dateAppreciationIn: R.date(2018, 12, 31) });
   result1 = { premier: result.premier, second: result.second };
-  avant__1 = R.present([result1, loc[122]] as const);
+  avant__1 = R.present([result1, loc[140]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[107]);
+    R.error("NoValue", loc[125]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1695,9 +1952,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__1 = valeurADate({ dateAppreciationIn: R.date(2019, 9, 30) });
   result1__1 = { premier: result__1.premier, second: result__1.second };
-  a2019__1 = R.present([result1__1, loc[124]] as const);
+  a2019__1 = R.present([result1__1, loc[142]] as const);
   if (a2019__1.tag === "Absent") {
-    R.error("NoValue", loc[108]);
+    R.error("NoValue", loc[126]);
   }
   else if (a2019__1.tag === "Present") {
     arg = a2019__1.value;
@@ -1705,9 +1962,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__2 = valeurADate({ dateAppreciationIn: R.date(2019, 10, 1) });
   result1__2 = { premier: result__2.premier, second: result__2.second };
-  a2019Octobre__1 = R.present([result1__2, loc[126]] as const);
+  a2019Octobre__1 = R.present([result1__2, loc[144]] as const);
   if (a2019Octobre__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[127]);
   }
   else if (a2019Octobre__1.tag === "Present") {
     arg = a2019Octobre__1.value;
@@ -1715,9 +1972,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__3 = valeurADate({ dateAppreciationIn: R.date(2020, 1, 1) });
   result1__3 = { premier: result__3.premier, second: result__3.second };
-  a2020__1 = R.present([result1__3, loc[128]] as const);
+  a2020__1 = R.present([result1__3, loc[146]] as const);
   if (a2020__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[128]);
   }
   else if (a2020__1.tag === "Present") {
     arg = a2020__1.value;
@@ -1725,9 +1982,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__4 = valeurADate({ dateAppreciationIn: R.date(2020, 12, 31) });
   result1__4 = { premier: result__4.premier, second: result__4.second };
-  a2020Fin__1 = R.present([result1__4, loc[130]] as const);
+  a2020Fin__1 = R.present([result1__4, loc[148]] as const);
   if (a2020Fin__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[129]);
   }
   else if (a2020Fin__1.tag === "Present") {
     arg = a2020Fin__1.value;
@@ -1735,9 +1992,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__5 = valeurADate({ dateAppreciationIn: R.date(2021, 1, 1) });
   result1__5 = { premier: result__5.premier, second: result__5.second };
-  a2021__1 = R.present([result1__5, loc[132]] as const);
+  a2021__1 = R.present([result1__5, loc[150]] as const);
   if (a2021__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[130]);
   }
   else if (a2021__1.tag === "Present") {
     arg = a2021__1.value;
@@ -1745,9 +2002,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__6 = valeurADate({ dateAppreciationIn: R.date(2022, 1, 1) });
   result1__6 = { premier: result__6.premier, second: result__6.second };
-  a2022__1 = R.present([result1__6, loc[134]] as const);
+  a2022__1 = R.present([result1__6, loc[152]] as const);
   if (a2022__1.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[131]);
   }
   else if (a2022__1.tag === "Present") {
     arg = a2022__1.value;
@@ -1755,9 +2012,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__7 = valeurADate({ dateAppreciationIn: R.date(2023, 8, 24) });
   result1__7 = { premier: result__7.premier, second: result__7.second };
-  a2023__1 = R.present([result1__7, loc[136]] as const);
+  a2023__1 = R.present([result1__7, loc[154]] as const);
   if (a2023__1.tag === "Absent") {
-    R.error("NoValue", loc[114]);
+    R.error("NoValue", loc[132]);
   }
   else if (a2023__1.tag === "Present") {
     arg = a2023__1.value;
@@ -1765,9 +2022,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__8 = valeurADate({ dateAppreciationIn: R.date(2023, 12, 31) });
   result1__8 = { premier: result__8.premier, second: result__8.second };
-  a2023Fin__1 = R.present([result1__8, loc[138]] as const);
+  a2023Fin__1 = R.present([result1__8, loc[156]] as const);
   if (a2023Fin__1.tag === "Absent") {
-    R.error("NoValue", loc[115]);
+    R.error("NoValue", loc[133]);
   }
   else if (a2023Fin__1.tag === "Present") {
     arg = a2023Fin__1.value;
@@ -1775,9 +2032,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__9 = valeurADate({ dateAppreciationIn: R.date(2024, 1, 1) });
   result1__9 = { premier: result__9.premier, second: result__9.second };
-  a2024__1 = R.present([result1__9, loc[140]] as const);
+  a2024__1 = R.present([result1__9, loc[158]] as const);
   if (a2024__1.tag === "Absent") {
-    R.error("NoValue", loc[116]);
+    R.error("NoValue", loc[134]);
   }
   else if (a2024__1.tag === "Present") {
     arg = a2024__1.value;
@@ -1785,9 +2042,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__10 = valeurADate({ dateAppreciationIn: R.date(2025, 4, 30) });
   result1__10 = { premier: result__10.premier, second: result__10.second };
-  a2025Avril__1 = R.present([result1__10, loc[142]] as const);
+  a2025Avril__1 = R.present([result1__10, loc[160]] as const);
   if (a2025Avril__1.tag === "Absent") {
-    R.error("NoValue", loc[117]);
+    R.error("NoValue", loc[135]);
   }
   else if (a2025Avril__1.tag === "Present") {
     arg = a2025Avril__1.value;
@@ -1795,9 +2052,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__11 = valeurADate({ dateAppreciationIn: R.date(2025, 5, 1) });
   result1__11 = { premier: result__11.premier, second: result__11.second };
-  a2025Mai__1 = R.present([result1__11, loc[144]] as const);
+  a2025Mai__1 = R.present([result1__11, loc[162]] as const);
   if (a2025Mai__1.tag === "Absent") {
-    R.error("NoValue", loc[118]);
+    R.error("NoValue", loc[136]);
   }
   else if (a2025Mai__1.tag === "Present") {
     arg = a2025Mai__1.value;
@@ -1805,9 +2062,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__12 = valeurADate({ dateAppreciationIn: R.date(2026, 1, 1) });
   result1__12 = { premier: result__12.premier, second: result__12.second };
-  a2026__1 = R.present([result1__12, loc[146]] as const);
+  a2026__1 = R.present([result1__12, loc[164]] as const);
   if (a2026__1.tag === "Absent") {
-    R.error("NoValue", loc[119]);
+    R.error("NoValue", loc[137]);
   }
   else if (a2026__1.tag === "Present") {
     arg = a2026__1.value;
@@ -1815,9 +2072,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__13 = valeurADate({ dateAppreciationIn: R.date(2026, 6, 15) });
   result1__13 = { premier: result__13.premier, second: result__13.second };
-  a2026Juin__1 = R.present([result1__13, loc[148]] as const);
+  a2026Juin__1 = R.present([result1__13, loc[166]] as const);
   if (a2026Juin__1.tag === "Absent") {
-    R.error("NoValue", loc[120]);
+    R.error("NoValue", loc[138]);
   }
   else if (a2026Juin__1.tag === "Present") {
     arg = a2026Juin__1.value;
@@ -1825,9 +2082,9 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   result__14 = valeurADate({ dateAppreciationIn: R.date(2026, 11, 11) });
   result1__14 = { premier: result__14.premier, second: result__14.second };
-  a2026Novembre__1 = R.present([result1__14, loc[150]] as const);
+  a2026Novembre__1 = R.present([result1__14, loc[168]] as const);
   if (a2026Novembre__1.tag === "Absent") {
-    R.error("NoValue", loc[121]);
+    R.error("NoValue", loc[139]);
   }
   else if (a2026Novembre__1.tag === "Present") {
     arg = a2026Novembre__1.value;
@@ -1835,63 +2092,63 @@ export function testValeursMaximales(testValeursMaximalesIn: TestValeursMaximale
   }
   if ((!((R.compareRat(avant.premier, R.Decimal.of("0")) === 0) && (R.compareRat(avant.second, R.Decimal.of("0")) === 0)))) {
     avant;
-    R.error("AssertionFailed", loc[123]);
+    R.error("AssertionFailed", loc[141]);
   }
   if ((!((R.compareRat(a2019.premier, R.Decimal.of("2809/10000")) === 0) && (R.compareRat(a2019.second, R.Decimal.of("2849/10000")) === 0)))) {
     a2019;
-    R.error("AssertionFailed", loc[125]);
+    R.error("AssertionFailed", loc[143]);
   }
   if ((!((R.compareRat(a2019Octobre.premier, R.Decimal.of("1607/5000")) === 0) && (R.compareRat(a2019Octobre.second, R.Decimal.of("1627/5000")) === 0)))) {
     a2019Octobre;
-    R.error("AssertionFailed", loc[127]);
+    R.error("AssertionFailed", loc[145]);
   }
   if ((!((R.compareRat(a2020.premier, R.Decimal.of("641/2000")) === 0) && (R.compareRat(a2020.second, R.Decimal.of("649/2000")) === 0)))) {
     a2020;
-    R.error("AssertionFailed", loc[129]);
+    R.error("AssertionFailed", loc[147]);
   }
   if ((!((R.compareRat(a2020Fin.premier, R.Decimal.of("641/2000")) === 0) && (R.compareRat(a2020Fin.second, R.Decimal.of("649/2000")) === 0)))) {
     a2020Fin;
-    R.error("AssertionFailed", loc[131]);
+    R.error("AssertionFailed", loc[149]);
   }
   if ((!((R.compareRat(a2021.premier, R.Decimal.of("1603/5000")) === 0) && (R.compareRat(a2021.second, R.Decimal.of("1623/5000")) === 0)))) {
     a2021;
-    R.error("AssertionFailed", loc[133]);
+    R.error("AssertionFailed", loc[151]);
   }
   if ((!((R.compareRat(a2022.premier, R.Decimal.of("639/2000")) === 0) && (R.compareRat(a2022.second, R.Decimal.of("647/2000")) === 0)))) {
     a2022;
-    R.error("AssertionFailed", loc[135]);
+    R.error("AssertionFailed", loc[153]);
   }
   if ((!((R.compareRat(a2023.premier, R.Decimal.of("3191/10000")) === 0) && (R.compareRat(a2023.second, R.Decimal.of("3231/10000")) === 0)))) {
     a2023;
-    R.error("AssertionFailed", loc[137]);
+    R.error("AssertionFailed", loc[155]);
   }
   if ((!((R.compareRat(a2023Fin.premier, R.Decimal.of("3191/10000")) === 0) && (R.compareRat(a2023Fin.second, R.Decimal.of("3231/10000")) === 0)))) {
     a2023Fin;
-    R.error("AssertionFailed", loc[139]);
+    R.error("AssertionFailed", loc[157]);
   }
   if ((!((R.compareRat(a2024.premier, R.Decimal.of("1597/5000")) === 0) && (R.compareRat(a2024.second, R.Decimal.of("1617/5000")) === 0)))) {
     a2024;
-    R.error("AssertionFailed", loc[141]);
+    R.error("AssertionFailed", loc[159]);
   }
   if ((!((R.compareRat(a2025Avril.premier, R.Decimal.of("1597/5000")) === 0) && (R.compareRat(a2025Avril.second, R.Decimal.of("1617/5000")) === 0)))) {
     a2025Avril;
-    R.error("AssertionFailed", loc[143]);
+    R.error("AssertionFailed", loc[161]);
   }
   if ((!((R.compareRat(a2025Mai.premier, R.Decimal.of("3193/10000")) === 0) && (R.compareRat(a2025Mai.second, R.Decimal.of("3233/10000")) === 0)))) {
     a2025Mai;
-    R.error("AssertionFailed", loc[145]);
+    R.error("AssertionFailed", loc[163]);
   }
   if ((!((R.compareRat(a2026.premier, R.Decimal.of("3981/10000")) === 0) && (R.compareRat(a2026.second, R.Decimal.of("4021/10000")) === 0)))) {
     a2026;
-    R.error("AssertionFailed", loc[147]);
+    R.error("AssertionFailed", loc[165]);
   }
   if ((!((R.compareRat(a2026Juin.premier, R.Decimal.of("3981/10000")) === 0) && (R.compareRat(a2026Juin.second, R.Decimal.of("4021/10000")) === 0)))) {
     a2026Juin;
-    R.error("AssertionFailed", loc[149]);
+    R.error("AssertionFailed", loc[167]);
   }
   if ((!((R.compareRat(a2026Novembre.premier, R.Decimal.of("3981/10000")) === 0) && (R.compareRat(a2026Novembre.second, R.Decimal.of("4021/10000")) === 0)))) {
     a2026Novembre;
-    R.error("AssertionFailed", loc[151]);
+    R.error("AssertionFailed", loc[169]);
   }
   return { avant: avant, a2019: a2019, a2019Octobre: a2019Octobre, a2020: a2020, a2020Fin: a2020Fin, a2021: a2021, a2022: a2022, a2023: a2023, a2023Fin: a2023Fin, a2024: a2024, a2025Avril: a2025Avril, a2025Mai: a2025Mai, a2026: a2026, a2026Juin: a2026Juin, a2026Novembre: a2026Novembre };
 }
@@ -1924,9 +2181,9 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   let avant__1!: R.Option<readonly [SalaireMinimum, R.SourcePosition]>;
   result = salaireMinimum({ dateAppreciationIn: R.date(2026, 12, 12), periodeIn: R.inj("Annee", R.UNIT, 0), smicHoraireIn: BigInt(1202), quotiteIn: R.Decimal.of("1"), joursForfaitIn: R.absent, remunerationDueIn: BigInt(0), remunerationSansAbsenceIn: BigInt(0), heuresSupplementairesIn: R.Decimal.of("0") });
   result1 = { salaireMinimum: result.salaireMinimum };
-  annuel__1 = R.present([result1, loc[222]] as const);
+  annuel__1 = R.present([result1, loc[240]] as const);
   if (annuel__1.tag === "Absent") {
-    R.error("NoValue", loc[216]);
+    R.error("NoValue", loc[234]);
   }
   else if (annuel__1.tag === "Present") {
     arg = annuel__1.value;
@@ -1934,9 +2191,9 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   }
   result__1 = salaireMinimum({ dateAppreciationIn: R.date(2026, 12, 12), periodeIn: R.inj("Mois", R.UNIT, 1), smicHoraireIn: BigInt(1202), quotiteIn: R.Decimal.of("1"), joursForfaitIn: R.absent, remunerationDueIn: BigInt(0), remunerationSansAbsenceIn: BigInt(0), heuresSupplementairesIn: R.Decimal.of("0") });
   result1__1 = { salaireMinimum: result__1.salaireMinimum };
-  mensuel__1 = R.present([result1__1, loc[224]] as const);
+  mensuel__1 = R.present([result1__1, loc[242]] as const);
   if (mensuel__1.tag === "Absent") {
-    R.error("NoValue", loc[217]);
+    R.error("NoValue", loc[235]);
   }
   else if (mensuel__1.tag === "Present") {
     arg = mensuel__1.value;
@@ -1944,9 +2201,9 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   }
   result__2 = salaireMinimum({ dateAppreciationIn: R.date(2026, 12, 12), periodeIn: R.inj("Annee", R.UNIT, 0), smicHoraireIn: BigInt(1202), quotiteIn: R.Decimal.of("4/5"), joursForfaitIn: R.absent, remunerationDueIn: BigInt(0), remunerationSansAbsenceIn: BigInt(0), heuresSupplementairesIn: R.Decimal.of("10") });
   result1__2 = { salaireMinimum: result__2.salaireMinimum };
-  tempsPartiel__1 = R.present([result1__2, loc[226]] as const);
+  tempsPartiel__1 = R.present([result1__2, loc[244]] as const);
   if (tempsPartiel__1.tag === "Absent") {
-    R.error("NoValue", loc[218]);
+    R.error("NoValue", loc[236]);
   }
   else if (tempsPartiel__1.tag === "Present") {
     arg = tempsPartiel__1.value;
@@ -1954,9 +2211,9 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   }
   result__3 = salaireMinimum({ dateAppreciationIn: R.date(2026, 12, 12), periodeIn: R.inj("Annee", R.UNIT, 0), smicHoraireIn: BigInt(1202), quotiteIn: R.Decimal.of("1"), joursForfaitIn: R.present(BigInt(200)), remunerationDueIn: BigInt(0), remunerationSansAbsenceIn: BigInt(0), heuresSupplementairesIn: R.Decimal.of("0") });
   result1__3 = { salaireMinimum: result__3.salaireMinimum };
-  forfait__1 = R.present([result1__3, loc[228]] as const);
+  forfait__1 = R.present([result1__3, loc[246]] as const);
   if (forfait__1.tag === "Absent") {
-    R.error("NoValue", loc[219]);
+    R.error("NoValue", loc[237]);
   }
   else if (forfait__1.tag === "Present") {
     arg = forfait__1.value;
@@ -1964,9 +2221,9 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   }
   result__4 = salaireMinimum({ dateAppreciationIn: R.date(2026, 12, 12), periodeIn: R.inj("Mois", R.UNIT, 1), smicHoraireIn: BigInt(1202), quotiteIn: R.Decimal.of("1"), joursForfaitIn: R.absent, remunerationDueIn: BigInt(100000), remunerationSansAbsenceIn: BigInt(200000), heuresSupplementairesIn: R.Decimal.of("0") });
   result1__4 = { salaireMinimum: result__4.salaireMinimum };
-  absence__1 = R.present([result1__4, loc[230]] as const);
+  absence__1 = R.present([result1__4, loc[248]] as const);
   if (absence__1.tag === "Absent") {
-    R.error("NoValue", loc[220]);
+    R.error("NoValue", loc[238]);
   }
   else if (absence__1.tag === "Present") {
     arg = absence__1.value;
@@ -1974,9 +2231,9 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   }
   result__5 = salaireMinimum({ dateAppreciationIn: R.date(2018, 12, 31), periodeIn: R.inj("Annee", R.UNIT, 0), smicHoraireIn: BigInt(988), quotiteIn: R.Decimal.of("1"), joursForfaitIn: R.absent, remunerationDueIn: BigInt(0), remunerationSansAbsenceIn: BigInt(0), heuresSupplementairesIn: R.Decimal.of("0") });
   result1__5 = { salaireMinimum: result__5.salaireMinimum };
-  avant__1 = R.present([result1__5, loc[232]] as const);
+  avant__1 = R.present([result1__5, loc[250]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[221]);
+    R.error("NoValue", loc[239]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1984,27 +2241,27 @@ export function testSalaireMinimum(testSalaireMinimumIn: TestSalaireMinimumIn): 
   }
   if ((!(annuel.salaireMinimum === BigInt(2187640)))) {
     annuel;
-    R.error("AssertionFailed", loc[223]);
+    R.error("AssertionFailed", loc[241]);
   }
   if ((!(mensuel.salaireMinimum === BigInt(182303)))) {
     mensuel;
-    R.error("AssertionFailed", loc[225]);
+    R.error("AssertionFailed", loc[243]);
   }
   if ((!(tempsPartiel.salaireMinimum === BigInt(1762132)))) {
     tempsPartiel;
-    R.error("AssertionFailed", loc[227]);
+    R.error("AssertionFailed", loc[245]);
   }
   if ((!(forfait.salaireMinimum === BigInt(2007009)))) {
     forfait;
-    R.error("AssertionFailed", loc[229]);
+    R.error("AssertionFailed", loc[247]);
   }
   if ((!(absence.salaireMinimum === BigInt(91152)))) {
     absence;
-    R.error("AssertionFailed", loc[231]);
+    R.error("AssertionFailed", loc[249]);
   }
   if ((!(avant.salaireMinimum === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[233]);
+    R.error("AssertionFailed", loc[251]);
   }
   return { annuel: annuel, mensuel: mensuel, tempsPartiel: tempsPartiel, forfait: forfait, absence: absence, avant: avant };
 }
@@ -2017,9 +2274,9 @@ export function testImputation(testImputationIn: TestImputationIn): TestImputati
   let arg!: readonly [Imputation, R.SourcePosition];
   result = imputation({ dateAppreciationIn: R.date(2026, 12, 12), reductionIn: BigInt(870899), tauxRecouvrementIn: R.Decimal.of("169/500"), valeurMaximaleIn: R.Decimal.of("3981/10000") });
   result1 = { partRecouvrement: result.partRecouvrement, partRetraiteComplementaire: result.partRetraiteComplementaire };
-  r__1 = R.present([result1, loc[235]] as const);
+  r__1 = R.present([result1, loc[253]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[234]);
+    R.error("NoValue", loc[252]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2027,13 +2284,118 @@ export function testImputation(testImputationIn: TestImputationIn): TestImputati
   }
   if ((!(r.partRecouvrement === BigInt(739422)))) {
     r;
-    R.error("AssertionFailed", loc[236]);
+    R.error("AssertionFailed", loc[254]);
   }
   if ((!(r.partRetraiteComplementaire === BigInt(131477)))) {
     r;
-    R.error("AssertionFailed", loc[237]);
+    R.error("AssertionFailed", loc[255]);
   }
   return { r: r };
+}
+
+export function testReductionRepartie(testReductionRepartieIn: TestReductionRepartieIn): TestReductionRepartie {
+  let avant!: ReductionRepartie;
+  let result!: ReductionRepartie;
+  let result1!: ReductionRepartie;
+  let avant__1!: R.Option<readonly [ReductionRepartie, R.SourcePosition]>;
+  let arg!: readonly [ReductionRepartie, R.SourcePosition];
+  let r2025!: ReductionRepartie;
+  let result__1!: ReductionRepartie;
+  let result1__1!: ReductionRepartie;
+  let r2025__1!: R.Option<readonly [ReductionRepartie, R.SourcePosition]>;
+  let r2026!: ReductionRepartie;
+  let result__2!: ReductionRepartie;
+  let result1__2!: ReductionRepartie;
+  let r2026__1!: R.Option<readonly [ReductionRepartie, R.SourcePosition]>;
+  let grande!: ReductionRepartie;
+  let result__3!: ReductionRepartie;
+  let result1__3!: ReductionRepartie;
+  let grande__1!: R.Option<readonly [ReductionRepartie, R.SourcePosition]>;
+  result = reductionRepartie({ dateAppreciationIn: R.date(2018, 12, 31), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, reductionIn: BigInt(10000) });
+  result1 = { applicable: result.applicable, valeurMaximale: result.valeurMaximale, tauxRetraiteComplementaire: result.tauxRetraiteComplementaire, tauxRecouvrement: result.tauxRecouvrement, partRecouvrement: result.partRecouvrement, partRetraiteComplementaire: result.partRetraiteComplementaire };
+  avant__1 = R.present([result1, loc[260]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[256]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = reductionRepartie({ dateAppreciationIn: R.date(2025, 6, 1), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, reductionIn: BigInt(10000) });
+  result1__1 = { applicable: result__1.applicable, valeurMaximale: result__1.valeurMaximale, tauxRetraiteComplementaire: result__1.tauxRetraiteComplementaire, tauxRecouvrement: result__1.tauxRecouvrement, partRecouvrement: result__1.partRecouvrement, partRetraiteComplementaire: result__1.partRetraiteComplementaire };
+  r2025__1 = R.present([result1__1, loc[261]] as const);
+  if (r2025__1.tag === "Absent") {
+    R.error("NoValue", loc[257]);
+  }
+  else if (r2025__1.tag === "Present") {
+    arg = r2025__1.value;
+    r2025 = arg[0];
+  }
+  result__2 = reductionRepartie({ dateAppreciationIn: R.date(2026, 3, 1), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, reductionIn: BigInt(10000) });
+  result1__2 = { applicable: result__2.applicable, valeurMaximale: result__2.valeurMaximale, tauxRetraiteComplementaire: result__2.tauxRetraiteComplementaire, tauxRecouvrement: result__2.tauxRecouvrement, partRecouvrement: result__2.partRecouvrement, partRetraiteComplementaire: result__2.partRetraiteComplementaire };
+  r2026__1 = R.present([result1__2, loc[262]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[258]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__3 = reductionRepartie({ dateAppreciationIn: R.date(2026, 3, 1), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, reductionIn: BigInt(3000000000) });
+  result1__3 = { applicable: result__3.applicable, valeurMaximale: result__3.valeurMaximale, tauxRetraiteComplementaire: result__3.tauxRetraiteComplementaire, tauxRecouvrement: result__3.tauxRecouvrement, partRecouvrement: result__3.partRecouvrement, partRetraiteComplementaire: result__3.partRetraiteComplementaire };
+  grande__1 = R.present([result1__3, loc[263]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[259]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[264]);
+  }
+  if ((!(avant.partRecouvrement === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[265]);
+  }
+  if ((!r2025.applicable)) {
+    r2025;
+    R.error("AssertionFailed", loc[266]);
+  }
+  if ((!(R.compareRat(r2025.tauxRetraiteComplementaire, R.Decimal.of("601/10000")) === 0))) {
+    r2025;
+    R.error("AssertionFailed", loc[267]);
+  }
+  if ((!(R.compareRat(r2025.tauxRecouvrement, R.subRat(r2025.valeurMaximale, R.Decimal.of("601/10000"))) === 0))) {
+    r2025;
+    R.error("AssertionFailed", loc[268]);
+  }
+  if ((!((r2025.partRecouvrement + r2025.partRetraiteComplementaire) === BigInt(10000)))) {
+    r2025;
+    R.error("AssertionFailed", loc[269]);
+  }
+  if ((!(R.compareRat(r2026.tauxRecouvrement, R.subRat(r2026.valeurMaximale, R.Decimal.of("601/10000"))) === 0))) {
+    r2026;
+    R.error("AssertionFailed", loc[270]);
+  }
+  if ((!(r2026.partRecouvrement === BigInt(8490)))) {
+    r2026;
+    R.error("AssertionFailed", loc[271]);
+  }
+  if ((!(r2026.partRetraiteComplementaire === BigInt(1510)))) {
+    r2026;
+    R.error("AssertionFailed", loc[272]);
+  }
+  if ((!((r2026.partRecouvrement + r2026.partRetraiteComplementaire) === BigInt(10000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[273]);
+  }
+  if ((!((grande.partRecouvrement + grande.partRetraiteComplementaire) === BigInt(3000000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[274]);
+  }
+  return { avant: avant, r2025: r2025, r2026: r2026, grande: grande };
 }
 
 export function racineCarree(y: R.Decimal): R.Decimal {
@@ -2109,18 +2471,18 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
   remuneration = coefficientIn.remunerationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[57]] as const);
+  texte = R.present([result1.texte, loc[63]] as const);
   result__1 = valeurMaximale({ dateAppreciationIn: dateAppreciation, fnalIn: fnal, sommeTauxEffectifsIn: sommeTauxEffectifs });
   result1__1 = { tMin: result__1.tMin, tDelta: result__1.tDelta, valeurMaximale: result__1.valeurMaximale };
-  valeurs = R.present([result1__1, loc[58]] as const);
+  valeurs = R.present([result1__1, loc[64]] as const);
   if ((remuneration <= BigInt(0))) {
     rapport__1 = R.Decimal.of("0");
   } else {
-     rapport__1 = R.mulRat(facteurA, R.divMonMon(loc[66], salaireMinimum1, remuneration));
+     rapport__1 = R.mulRat(facteurA, R.divMonMon(loc[72], salaireMinimum1, remuneration));
   }
-  rapport = R.present([rapport__1, loc[65]] as const);
+  rapport = R.present([rapport__1, loc[71]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[67]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2166,7 +2528,7 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
     nouvelleFormule__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[69]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2212,7 +2574,7 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
     nouvelleFormule__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[70]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2257,15 +2619,15 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
   else if (nouvelleFormule3.tag === "Securitesocialed2417_2026_11_11") {
     nouvelleFormule__3 = true;
   }
-  nouvelleFormule = R.present([(nouvelleFormule__1 || (nouvelleFormule__2 || nouvelleFormule__3)), loc[62]] as const);
+  nouvelleFormule = R.present([(nouvelleFormule__1 || (nouvelleFormule__2 || nouvelleFormule__3)), loc[68]] as const);
   if (valeurs.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[65]);
   }
   else if (valeurs.tag === "Present") {
     arg = valeurs.value;
     valeurMaximale1__1 = arg[0];
   }
-  valeurMaximale1__2 = R.present([valeurMaximale1__1.valeurMaximale, loc[60]] as const);
+  valeurMaximale1__2 = R.present([valeurMaximale1__1.valeurMaximale, loc[66]] as const);
   if (valeurMaximale1__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -2274,7 +2636,7 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
     valeurMaximale1 = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[74]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2320,7 +2682,7 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
     coefficientNonArrondi1__1 = false;
   }
   if (nouvelleFormule.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[75]);
   }
   else if (nouvelleFormule.tag === "Present") {
     arg = nouvelleFormule.value;
@@ -2328,13 +2690,13 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
   }
   if (((!coefficientNonArrondi1__1) && ((!coefficientNonArrondi1__2) && (remuneration > BigInt(0))))) {
     if (rapport.tag === "Absent") {
-      R.error("NoValue", loc[72]);
+      R.error("NoValue", loc[78]);
     }
     else if (rapport.tag === "Present") {
       arg = rapport.value;
       c__1 = arg[0];
     }
-    c = R.mulRat(R.divRatRat(loc[71], valeurMaximale1, R.Decimal.of("3/5")), R.subRat(R.mulRat(R.Decimal.of("8/5"), c__1), R.Decimal.of("1")));
+    c = R.mulRat(R.divRatRat(loc[77], valeurMaximale1, R.Decimal.of("3/5")), R.subRat(R.mulRat(R.Decimal.of("8/5"), c__1), R.Decimal.of("1")));
     if ((R.compareRat(c, R.Decimal.of("0")) <= 0)) {
       coefficientNonArrondi1__3 = R.Decimal.of("0");
     } else {
@@ -2344,19 +2706,19 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
           coefficientNonArrondi1__3 = c;
        }
     }
-    coefficientNonArrondi1 = R.present([coefficientNonArrondi1__3, loc[70]] as const);
+    coefficientNonArrondi1 = R.present([coefficientNonArrondi1__3, loc[76]] as const);
   } else {
      coefficientNonArrondi1 = R.absent;
   }
   if (nouvelleFormule.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[79]);
   }
   else if (nouvelleFormule.tag === "Present") {
     arg = nouvelleFormule.value;
     coefficientNonArrondi13 = arg[0];
   }
   if (rapport.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[80]);
   }
   else if (rapport.tag === "Present") {
     arg = rapport.value;
@@ -2364,25 +2726,25 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
   }
   if ((coefficientNonArrondi13 && ((remuneration > BigInt(0)) && (R.compareRat(R.mulRat(R.Decimal.of("3"), coefficientNonArrondi13__1), R.Decimal.of("1")) > 0)))) {
     if (rapport.tag === "Absent") {
-      R.error("NoValue", loc[77]);
+      R.error("NoValue", loc[83]);
     }
     else if (rapport.tag === "Present") {
       arg = rapport.value;
       x__1 = arg[0];
     }
-    x = R.divRatRat(loc[76], R.subRat(R.mulRat(R.Decimal.of("3"), x__1), R.Decimal.of("1")), R.Decimal.of("2"));
+    x = R.divRatRat(loc[82], R.subRat(R.mulRat(R.Decimal.of("3"), x__1), R.Decimal.of("1")), R.Decimal.of("2"));
     if ((R.compareRat(x, R.Decimal.of("1")) >= 0)) {
       coefficientNonArrondi13__2 = valeurMaximale1;
     } else {
        if (valeurs.tag === "Absent") {
-         R.error("NoValue", loc[78]);
+         R.error("NoValue", loc[84]);
        }
        else if (valeurs.tag === "Present") {
          arg = valeurs.value;
          c__1 = arg[0];
        }
        if (valeurs.tag === "Absent") {
-         R.error("NoValue", loc[79]);
+         R.error("NoValue", loc[85]);
        }
        else if (valeurs.tag === "Present") {
          arg = valeurs.value;
@@ -2395,13 +2757,13 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
           coefficientNonArrondi13__2 = c;
        }
     }
-    coefficientNonArrondi1__3 = R.present([coefficientNonArrondi13__2, loc[75]] as const);
+    coefficientNonArrondi1__3 = R.present([coefficientNonArrondi13__2, loc[81]] as const);
   } else {
      coefficientNonArrondi1__3 = R.absent;
   }
   coefficientNonArrondi1__4 = R.handleExceptions([coefficientNonArrondi1, coefficientNonArrondi1__3]);
   if (coefficientNonArrondi1__4.tag === "Absent") {
-    coefficientNonArrondi__1 = R.present([R.Decimal.of("0"), loc[67]] as const);
+    coefficientNonArrondi__1 = R.present([R.Decimal.of("0"), loc[73]] as const);
   }
   else if (coefficientNonArrondi1__4.tag === "Present") {
     x = coefficientNonArrondi1__4.value;
@@ -2420,7 +2782,7 @@ export function coefficient(coefficientIn: CoefficientIn): Coefficient {
   } else {
      coefficient1__1 = c;
   }
-  coefficient1__2 = R.present([coefficient1__1, loc[80]] as const);
+  coefficient1__2 = R.present([coefficient1__1, loc[86]] as const);
   if (coefficient1__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -2443,9 +2805,9 @@ export function testCoefficient2019(testCoefficient2019In: TestCoefficient2019In
   let octobre__1!: R.Option<readonly [Coefficient, R.SourcePosition]>;
   result = coefficient({ dateAppreciationIn: R.date(2019, 1, 1), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(1825460), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2190552) });
   result1 = { valeurMaximale: result.valeurMaximale, coefficientNonArrondi: result.coefficientNonArrondi, coefficient: result.coefficient };
-  janvier__1 = R.present([result1, loc[154]] as const);
+  janvier__1 = R.present([result1, loc[172]] as const);
   if (janvier__1.tag === "Absent") {
-    R.error("NoValue", loc[152]);
+    R.error("NoValue", loc[170]);
   }
   else if (janvier__1.tag === "Present") {
     arg = janvier__1.value;
@@ -2453,9 +2815,9 @@ export function testCoefficient2019(testCoefficient2019In: TestCoefficient2019In
   }
   result__1 = coefficient({ dateAppreciationIn: R.date(2019, 10, 1), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(1825460), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2190552) });
   result1__1 = { valeurMaximale: result__1.valeurMaximale, coefficientNonArrondi: result__1.coefficientNonArrondi, coefficient: result__1.coefficient };
-  octobre__1 = R.present([result1__1, loc[156]] as const);
+  octobre__1 = R.present([result1__1, loc[174]] as const);
   if (octobre__1.tag === "Absent") {
-    R.error("NoValue", loc[153]);
+    R.error("NoValue", loc[171]);
   }
   else if (octobre__1.tag === "Present") {
     arg = octobre__1.value;
@@ -2463,11 +2825,11 @@ export function testCoefficient2019(testCoefficient2019In: TestCoefficient2019In
   }
   if ((!(R.compareRat(janvier.coefficient, R.Decimal.of("1561/10000")) === 0))) {
     janvier;
-    R.error("AssertionFailed", loc[155]);
+    R.error("AssertionFailed", loc[173]);
   }
   if ((!(R.compareRat(octobre.coefficient, R.Decimal.of("893/5000")) === 0))) {
     octobre;
-    R.error("AssertionFailed", loc[157]);
+    R.error("AssertionFailed", loc[175]);
   }
   return { janvier: janvier, octobre: octobre };
 }
@@ -2496,9 +2858,9 @@ export function testCoefficient2024(testCoefficient2024In: TestCoefficient2024In
   let a1_6__1!: R.Option<readonly [Coefficient, R.SourcePosition]>;
   result = coefficient({ dateAppreciationIn: R.date(2024, 6, 30), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2120300), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2120300) });
   result1 = { valeurMaximale: result.valeurMaximale, coefficientNonArrondi: result.coefficientNonArrondi, coefficient: result.coefficient };
-  auSmic__1 = R.present([result1, loc[163]] as const);
+  auSmic__1 = R.present([result1, loc[181]] as const);
   if (auSmic__1.tag === "Absent") {
-    R.error("NoValue", loc[158]);
+    R.error("NoValue", loc[176]);
   }
   else if (auSmic__1.tag === "Present") {
     arg = auSmic__1.value;
@@ -2506,9 +2868,9 @@ export function testCoefficient2024(testCoefficient2024In: TestCoefficient2024In
   }
   result__1 = coefficient({ dateAppreciationIn: R.date(2024, 6, 30), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2120300), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(1500000) });
   result1__1 = { valeurMaximale: result__1.valeurMaximale, coefficientNonArrondi: result__1.coefficientNonArrondi, coefficient: result__1.coefficient };
-  sousLeSmic__1 = R.present([result1__1, loc[165]] as const);
+  sousLeSmic__1 = R.present([result1__1, loc[183]] as const);
   if (sousLeSmic__1.tag === "Absent") {
-    R.error("NoValue", loc[159]);
+    R.error("NoValue", loc[177]);
   }
   else if (sousLeSmic__1.tag === "Present") {
     arg = sousLeSmic__1.value;
@@ -2516,9 +2878,9 @@ export function testCoefficient2024(testCoefficient2024In: TestCoefficient2024In
   }
   result__2 = coefficient({ dateAppreciationIn: R.date(2024, 6, 30), fnalIn: R.inj("FnalSecond", R.UNIT, 1), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2120300), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2756390) });
   result1__2 = { valeurMaximale: result__2.valeurMaximale, coefficientNonArrondi: result__2.coefficientNonArrondi, coefficient: result__2.coefficient };
-  a1_3__1 = R.present([result1__2, loc[167]] as const);
+  a1_3__1 = R.present([result1__2, loc[185]] as const);
   if (a1_3__1.tag === "Absent") {
-    R.error("NoValue", loc[160]);
+    R.error("NoValue", loc[178]);
   }
   else if (a1_3__1.tag === "Present") {
     arg = a1_3__1.value;
@@ -2526,9 +2888,9 @@ export function testCoefficient2024(testCoefficient2024In: TestCoefficient2024In
   }
   result__3 = coefficient({ dateAppreciationIn: R.date(2024, 6, 30), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2120300), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(3371277) });
   result1__3 = { valeurMaximale: result__3.valeurMaximale, coefficientNonArrondi: result__3.coefficientNonArrondi, coefficient: result__3.coefficient };
-  a1_59__1 = R.present([result1__3, loc[169]] as const);
+  a1_59__1 = R.present([result1__3, loc[187]] as const);
   if (a1_59__1.tag === "Absent") {
-    R.error("NoValue", loc[161]);
+    R.error("NoValue", loc[179]);
   }
   else if (a1_59__1.tag === "Present") {
     arg = a1_59__1.value;
@@ -2536,9 +2898,9 @@ export function testCoefficient2024(testCoefficient2024In: TestCoefficient2024In
   }
   result__4 = coefficient({ dateAppreciationIn: R.date(2024, 6, 30), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2120300), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(3392480) });
   result1__4 = { valeurMaximale: result__4.valeurMaximale, coefficientNonArrondi: result__4.coefficientNonArrondi, coefficient: result__4.coefficient };
-  a1_6__1 = R.present([result1__4, loc[171]] as const);
+  a1_6__1 = R.present([result1__4, loc[189]] as const);
   if (a1_6__1.tag === "Absent") {
-    R.error("NoValue", loc[162]);
+    R.error("NoValue", loc[180]);
   }
   else if (a1_6__1.tag === "Present") {
     arg = a1_6__1.value;
@@ -2546,23 +2908,23 @@ export function testCoefficient2024(testCoefficient2024In: TestCoefficient2024In
   }
   if ((!(R.compareRat(auSmic.coefficient, R.Decimal.of("1597/5000")) === 0))) {
     auSmic;
-    R.error("AssertionFailed", loc[164]);
+    R.error("AssertionFailed", loc[182]);
   }
   if ((!(R.compareRat(sousLeSmic.coefficient, R.Decimal.of("1597/5000")) === 0))) {
     sousLeSmic;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[184]);
   }
   if ((!(R.compareRat(a1_3.coefficient, R.Decimal.of("311/2500")) === 0))) {
     a1_3;
-    R.error("AssertionFailed", loc[168]);
+    R.error("AssertionFailed", loc[186]);
   }
   if ((!(R.compareRat(a1_59.coefficient, R.Decimal.of("33/10000")) === 0))) {
     a1_59;
-    R.error("AssertionFailed", loc[170]);
+    R.error("AssertionFailed", loc[188]);
   }
   if ((!(R.compareRat(a1_6.coefficient, R.Decimal.of("0")) === 0))) {
     a1_6;
-    R.error("AssertionFailed", loc[172]);
+    R.error("AssertionFailed", loc[190]);
   }
   return { auSmic: auSmic, sousLeSmic: sousLeSmic, a1_3: a1_3, a1_59: a1_59, a1_6: a1_6 };
 }
@@ -2575,9 +2937,9 @@ export function testCoefficient2025(testCoefficient2025In: TestCoefficient2025In
   let arg!: readonly [Coefficient, R.SourcePosition];
   result = coefficient({ dateAppreciationIn: R.date(2025, 12, 31), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2162160), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2378376) });
   result1 = { valeurMaximale: result.valeurMaximale, coefficientNonArrondi: result.coefficientNonArrondi, coefficient: result.coefficient };
-  r__1 = R.present([result1, loc[174]] as const);
+  r__1 = R.present([result1, loc[192]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[173]);
+    R.error("NoValue", loc[191]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2585,7 +2947,7 @@ export function testCoefficient2025(testCoefficient2025In: TestCoefficient2025In
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("2419/10000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[175]);
+    R.error("AssertionFailed", loc[193]);
   }
   return { r: r };
 }
@@ -2634,9 +2996,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   let nulle__1!: R.Option<readonly [Coefficient, R.SourcePosition]>;
   result = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2187640) });
   result1 = { valeurMaximale: result.valeurMaximale, coefficientNonArrondi: result.coefficientNonArrondi, coefficient: result.coefficient };
-  auSmic__1 = R.present([result1, loc[186]] as const);
+  auSmic__1 = R.present([result1, loc[204]] as const);
   if (auSmic__1.tag === "Absent") {
-    R.error("NoValue", loc[176]);
+    R.error("NoValue", loc[194]);
   }
   else if (auSmic__1.tag === "Present") {
     arg = auSmic__1.value;
@@ -2644,9 +3006,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__1 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalSecond", R.UNIT, 1), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(1500000) });
   result1__1 = { valeurMaximale: result__1.valeurMaximale, coefficientNonArrondi: result__1.coefficientNonArrondi, coefficient: result__1.coefficient };
-  sousLeSmic__1 = R.present([result1__1, loc[188]] as const);
+  sousLeSmic__1 = R.present([result1__1, loc[206]] as const);
   if (sousLeSmic__1.tag === "Absent") {
-    R.error("NoValue", loc[177]);
+    R.error("NoValue", loc[195]);
   }
   else if (sousLeSmic__1.tag === "Present") {
     arg = sousLeSmic__1.value;
@@ -2654,9 +3016,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__2 = coefficient({ dateAppreciationIn: R.date(2026, 1, 1), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2625168) });
   result1__2 = { valeurMaximale: result__2.valeurMaximale, coefficientNonArrondi: result__2.coefficientNonArrondi, coefficient: result__2.coefficient };
-  a1_2__1 = R.present([result1__2, loc[190]] as const);
+  a1_2__1 = R.present([result1__2, loc[208]] as const);
   if (a1_2__1.tag === "Absent") {
-    R.error("NoValue", loc[178]);
+    R.error("NoValue", loc[196]);
   }
   else if (a1_2__1.tag === "Present") {
     arg = a1_2__1.value;
@@ -2664,9 +3026,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__3 = coefficient({ dateAppreciationIn: R.date(2026, 6, 15), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(3281460) });
   result1__3 = { valeurMaximale: result__3.valeurMaximale, coefficientNonArrondi: result__3.coefficientNonArrondi, coefficient: result__3.coefficient };
-  a1_5__1 = R.present([result1__3, loc[192]] as const);
+  a1_5__1 = R.present([result1__3, loc[210]] as const);
   if (a1_5__1.tag === "Absent") {
-    R.error("NoValue", loc[179]);
+    R.error("NoValue", loc[197]);
   }
   else if (a1_5__1.tag === "Present") {
     arg = a1_5__1.value;
@@ -2674,9 +3036,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__4 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalSecond", R.UNIT, 1), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(4375280) });
   result1__4 = { valeurMaximale: result__4.valeurMaximale, coefficientNonArrondi: result__4.coefficientNonArrondi, coefficient: result__4.coefficient };
-  a2__1 = R.present([result1__4, loc[194]] as const);
+  a2__1 = R.present([result1__4, loc[212]] as const);
   if (a2__1.tag === "Absent") {
-    R.error("NoValue", loc[180]);
+    R.error("NoValue", loc[198]);
   }
   else if (a2__1.tag === "Present") {
     arg = a2__1.value;
@@ -2684,9 +3046,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__5 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(5469100) });
   result1__5 = { valeurMaximale: result__5.valeurMaximale, coefficientNonArrondi: result__5.coefficientNonArrondi, coefficient: result__5.coefficient };
-  a2_5__1 = R.present([result1__5, loc[196]] as const);
+  a2_5__1 = R.present([result1__5, loc[214]] as const);
   if (a2_5__1.tag === "Absent") {
-    R.error("NoValue", loc[181]);
+    R.error("NoValue", loc[199]);
   }
   else if (a2_5__1.tag === "Present") {
     arg = a2_5__1.value;
@@ -2694,9 +3056,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__6 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(6541044) });
   result1__6 = { valeurMaximale: result__6.valeurMaximale, coefficientNonArrondi: result__6.coefficientNonArrondi, coefficient: result__6.coefficient };
-  a2_99__1 = R.present([result1__6, loc[198]] as const);
+  a2_99__1 = R.present([result1__6, loc[216]] as const);
   if (a2_99__1.tag === "Absent") {
-    R.error("NoValue", loc[182]);
+    R.error("NoValue", loc[200]);
   }
   else if (a2_99__1.tag === "Present") {
     arg = a2_99__1.value;
@@ -2704,9 +3066,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__7 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(6562920) });
   result1__7 = { valeurMaximale: result__7.valeurMaximale, coefficientNonArrondi: result__7.coefficientNonArrondi, coefficient: result__7.coefficient };
-  a3__1 = R.present([result1__7, loc[200]] as const);
+  a3__1 = R.present([result1__7, loc[218]] as const);
   if (a3__1.tag === "Absent") {
-    R.error("NoValue", loc[183]);
+    R.error("NoValue", loc[201]);
   }
   else if (a3__1.tag === "Present") {
     arg = a3__1.value;
@@ -2714,9 +3076,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__8 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(182303), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(250000) });
   result1__8 = { valeurMaximale: result__8.valeurMaximale, coefficientNonArrondi: result__8.coefficientNonArrondi, coefficient: result__8.coefficient };
-  mensuel__1 = R.present([result1__8, loc[202]] as const);
+  mensuel__1 = R.present([result1__8, loc[220]] as const);
   if (mensuel__1.tag === "Absent") {
-    R.error("NoValue", loc[184]);
+    R.error("NoValue", loc[202]);
   }
   else if (mensuel__1.tag === "Present") {
     arg = mensuel__1.value;
@@ -2724,9 +3086,9 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   result__9 = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(182303), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(0) });
   result1__9 = { valeurMaximale: result__9.valeurMaximale, coefficientNonArrondi: result__9.coefficientNonArrondi, coefficient: result__9.coefficient };
-  nulle__1 = R.present([result1__9, loc[204]] as const);
+  nulle__1 = R.present([result1__9, loc[222]] as const);
   if (nulle__1.tag === "Absent") {
-    R.error("NoValue", loc[185]);
+    R.error("NoValue", loc[203]);
   }
   else if (nulle__1.tag === "Present") {
     arg = nulle__1.value;
@@ -2734,43 +3096,43 @@ export function testCoefficient2026(testCoefficient2026In: TestCoefficient2026In
   }
   if ((!(R.compareRat(auSmic.coefficient, R.Decimal.of("3981/10000")) === 0))) {
     auSmic;
-    R.error("AssertionFailed", loc[187]);
+    R.error("AssertionFailed", loc[205]);
   }
   if ((!(R.compareRat(sousLeSmic.coefficient, R.Decimal.of("4021/10000")) === 0))) {
     sousLeSmic;
-    R.error("AssertionFailed", loc[189]);
+    R.error("AssertionFailed", loc[207]);
   }
   if ((!(R.compareRat(a1_2.coefficient, R.Decimal.of("497/2000")) === 0))) {
     a1_2;
-    R.error("AssertionFailed", loc[191]);
+    R.error("AssertionFailed", loc[209]);
   }
   if ((!(R.compareRat(a1_5.coefficient, R.Decimal.of("331/2500")) === 0))) {
     a1_5;
-    R.error("AssertionFailed", loc[193]);
+    R.error("AssertionFailed", loc[211]);
   }
   if ((!(R.compareRat(a2.coefficient, R.Decimal.of("269/5000")) === 0))) {
     a2;
-    R.error("AssertionFailed", loc[195]);
+    R.error("AssertionFailed", loc[213]);
   }
   if ((!(R.compareRat(a2_5.coefficient, R.Decimal.of("267/10000")) === 0))) {
     a2_5;
-    R.error("AssertionFailed", loc[197]);
+    R.error("AssertionFailed", loc[215]);
   }
   if ((!(R.compareRat(a2_99.coefficient, R.Decimal.of("1/50")) === 0))) {
     a2_99;
-    R.error("AssertionFailed", loc[199]);
+    R.error("AssertionFailed", loc[217]);
   }
   if ((!(R.compareRat(a3.coefficient, R.Decimal.of("0")) === 0))) {
     a3;
-    R.error("AssertionFailed", loc[201]);
+    R.error("AssertionFailed", loc[219]);
   }
   if ((!(R.compareRat(mensuel.coefficient, R.Decimal.of("1719/10000")) === 0))) {
     mensuel;
-    R.error("AssertionFailed", loc[203]);
+    R.error("AssertionFailed", loc[221]);
   }
   if ((!(R.compareRat(nulle.coefficient, R.Decimal.of("0")) === 0))) {
     nulle;
-    R.error("AssertionFailed", loc[205]);
+    R.error("AssertionFailed", loc[223]);
   }
   return { auSmic: auSmic, sousLeSmic: sousLeSmic, a1_2: a1_2, a1_5: a1_5, a2: a2, a2_5: a2_5, a2_99: a2_99, a3: a3, mensuel: mensuel, nulle: nulle };
 }
@@ -2787,9 +3149,9 @@ export function testTauxEffectifs(testTauxEffectifsIn: TestTauxEffectifsIn): Tes
   let r2024__1!: R.Option<readonly [Coefficient, R.SourcePosition]>;
   result = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.present(R.Decimal.of("39/100")), salaireMinimumIn: BigInt(2187640), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2625168) });
   result1 = { valeurMaximale: result.valeurMaximale, coefficientNonArrondi: result.coefficientNonArrondi, coefficient: result.coefficient };
-  r2026__1 = R.present([result1, loc[208]] as const);
+  r2026__1 = R.present([result1, loc[226]] as const);
   if (r2026__1.tag === "Absent") {
-    R.error("NoValue", loc[206]);
+    R.error("NoValue", loc[224]);
   }
   else if (r2026__1.tag === "Present") {
     arg = r2026__1.value;
@@ -2797,9 +3159,9 @@ export function testTauxEffectifs(testTauxEffectifsIn: TestTauxEffectifsIn): Tes
   }
   result__1 = coefficient({ dateAppreciationIn: R.date(2024, 6, 30), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.present(R.Decimal.of("3/10")), salaireMinimumIn: BigInt(2120300), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(2120300) });
   result1__1 = { valeurMaximale: result__1.valeurMaximale, coefficientNonArrondi: result__1.coefficientNonArrondi, coefficient: result__1.coefficient };
-  r2024__1 = R.present([result1__1, loc[211]] as const);
+  r2024__1 = R.present([result1__1, loc[229]] as const);
   if (r2024__1.tag === "Absent") {
-    R.error("NoValue", loc[207]);
+    R.error("NoValue", loc[225]);
   }
   else if (r2024__1.tag === "Present") {
     arg = r2024__1.value;
@@ -2807,15 +3169,15 @@ export function testTauxEffectifs(testTauxEffectifsIn: TestTauxEffectifsIn): Tes
   }
   if ((!(R.compareRat(r2026.valeurMaximale, R.Decimal.of("39/100")) === 0))) {
     r2026;
-    R.error("AssertionFailed", loc[209]);
+    R.error("AssertionFailed", loc[227]);
   }
   if ((!(R.compareRat(r2026.coefficient, R.Decimal.of("609/2500")) === 0))) {
     r2026;
-    R.error("AssertionFailed", loc[210]);
+    R.error("AssertionFailed", loc[228]);
   }
   if ((!(R.compareRat(r2024.coefficient, R.Decimal.of("3/10")) === 0))) {
     r2024;
-    R.error("AssertionFailed", loc[212]);
+    R.error("AssertionFailed", loc[230]);
   }
   return { r2026: r2026, r2024: r2024 };
 }
@@ -2828,9 +3190,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [Coefficient, R.SourcePosition];
   result = coefficient({ dateAppreciationIn: R.date(2026, 12, 12), fnalIn: R.inj("FnalPremier", R.UNIT, 0), sommeTauxEffectifsIn: R.absent, salaireMinimumIn: BigInt(2500000000), facteurAIn: R.Decimal.of("1"), remunerationIn: BigInt(3000000000) });
   result1 = { valeurMaximale: result.valeurMaximale, coefficientNonArrondi: result.coefficientNonArrondi, coefficient: result.coefficient };
-  r__1 = R.present([result1, loc[214]] as const);
+  r__1 = R.present([result1, loc[232]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[213]);
+    R.error("NoValue", loc[231]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2838,7 +3200,7 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("497/2000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[215]);
+    R.error("AssertionFailed", loc[233]);
   }
   return { r: r };
 }
@@ -2849,9 +3211,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[100], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[118], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[100], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[118], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -2862,123 +3224,123 @@ export const __tests: Record<string, () => unknown> = {
     testValeursMaximales1 = testValeursMaximales({  });
     if ((!(R.compareRat(testValeursMaximales1.avant.premier, R.Decimal.of("0")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.avant.second, R.Decimal.of("0")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2019.premier, R.Decimal.of("2809/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2019.second, R.Decimal.of("2849/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2019Octobre.premier, R.Decimal.of("1607/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2019Octobre.second, R.Decimal.of("1627/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2020.premier, R.Decimal.of("641/2000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2020.second, R.Decimal.of("649/2000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2020Fin.premier, R.Decimal.of("641/2000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2020Fin.second, R.Decimal.of("649/2000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2021.premier, R.Decimal.of("1603/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2021.second, R.Decimal.of("1623/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2022.premier, R.Decimal.of("639/2000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2022.second, R.Decimal.of("647/2000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2023.premier, R.Decimal.of("3191/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2023.second, R.Decimal.of("3231/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2023Fin.premier, R.Decimal.of("3191/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2023Fin.second, R.Decimal.of("3231/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2024.premier, R.Decimal.of("1597/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2024.second, R.Decimal.of("1617/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2025Avril.premier, R.Decimal.of("1597/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2025Avril.second, R.Decimal.of("1617/5000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2025Mai.premier, R.Decimal.of("3193/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2025Mai.second, R.Decimal.of("3233/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2026.premier, R.Decimal.of("3981/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2026.second, R.Decimal.of("4021/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2026Juin.premier, R.Decimal.of("3981/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2026Juin.second, R.Decimal.of("4021/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2026Novembre.premier, R.Decimal.of("3981/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[103], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testValeursMaximales1.a2026Novembre.second, R.Decimal.of("4021/10000")) === 0))) {
       testValeursMaximales1;
-      R.error("AssertionFailed", loc[104], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     testValeursMaximalesTest = testValeursMaximales1;
     return testValeursMaximalesTest;
@@ -3028,6 +3390,109 @@ export const __tests: Record<string, () => unknown> = {
     }
     testImputationTest = testImputation1;
     return testImputationTest;
+  },
+  "TestRéductionRépartie": () => {
+    let testReductionRepartie1!: TestReductionRepartie;
+    let testReductionRepartieTest!: TestReductionRepartie;
+    testReductionRepartie1 = testReductionRepartie({  });
+    if ((!(testReductionRepartie1.avant.applicable === false))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.avant.valeurMaximale, R.Decimal.of("0")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_maximale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.avant.tauxRetraiteComplementaire, R.Decimal.of("0")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.avant.tauxRecouvrement, R.Decimal.of("0")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[15], "Automatic test for taux_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.avant.partRecouvrement === BigInt(0)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[16], "Automatic test for part_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.avant.partRetraiteComplementaire === BigInt(0)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[17], "Automatic test for part_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.r2025.applicable === true))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.r2025.valeurMaximale, R.Decimal.of("3193/10000")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_maximale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.r2025.tauxRetraiteComplementaire, R.Decimal.of("601/10000")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.r2025.tauxRecouvrement, R.Decimal.of("162/625")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[15], "Automatic test for taux_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.r2025.partRecouvrement === BigInt(8118)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[16], "Automatic test for part_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.r2025.partRetraiteComplementaire === BigInt(1882)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[17], "Automatic test for part_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.r2026.applicable === true))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.r2026.valeurMaximale, R.Decimal.of("3981/10000")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_maximale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.r2026.tauxRetraiteComplementaire, R.Decimal.of("601/10000")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.r2026.tauxRecouvrement, R.Decimal.of("169/500")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[15], "Automatic test for taux_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.r2026.partRecouvrement === BigInt(8490)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[16], "Automatic test for part_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.r2026.partRetraiteComplementaire === BigInt(1510)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[17], "Automatic test for part_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.grande.applicable === true))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.grande.valeurMaximale, R.Decimal.of("3981/10000")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_maximale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.grande.tauxRetraiteComplementaire, R.Decimal.of("601/10000")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testReductionRepartie1.grande.tauxRecouvrement, R.Decimal.of("169/500")) === 0))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[15], "Automatic test for taux_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.grande.partRecouvrement === BigInt(2547098719)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[16], "Automatic test for part_recouvrement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testReductionRepartie1.grande.partRetraiteComplementaire === BigInt(452901281)))) {
+      testReductionRepartie1;
+      R.error("AssertionFailed", loc[17], "Automatic test for part_retraite_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    testReductionRepartieTest = testReductionRepartie1;
+    return testReductionRepartieTest;
   },
   "TestCoefficient2019": () => {
     let testCoefficient20191!: TestCoefficient2019;

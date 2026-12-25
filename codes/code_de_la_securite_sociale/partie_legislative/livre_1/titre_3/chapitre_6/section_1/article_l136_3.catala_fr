@@ -1,5 +1,8 @@
 > Module Securite_sociale_l136_3
 
+> Usage de Securite_sociale_d136_5
+> Usage de Securite_sociale_l131_6
+
 ## Code de la sécurité sociale, article L136-3
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
@@ -23,6 +26,12 @@ en entrée). La loi n° 2023-1250 du 26 décembre 2023 (article 18, VII)
 n'applique cette rédaction qu'aux cotisations et contributions dues au titre
 des périodes courant à compter du 1er janvier 2025 : avant, pas d'abattement
 (l'assiette est celle de l'article L. 131-6, cotisations réintégrées).
+
+AssietteDuNonSalarié applique l'abattement du III avec les bornes de l'article
+D. 136-5 (1,76 % et 130 % du plafond annuel de la sécurité sociale), le
+plafond de l'année étant une entrée. PartDividendesDuJour donne la part des
+dividendes assujettie par l'article qui en tient la règle le jour : l'article
+L. 131-6 jusqu'au 27 décembre 2023, cet article (II, 2°) à compter du 28.
 
 Lecture retenue : la date d'appréciation est un jour de la période au titre de
 laquelle la contribution est due. Le texte ne dit pas quoi faire d'un montant
@@ -77,6 +86,39 @@ déclaration champ d'application AssietteContribution:
   résultat taux_abattement contenu décimal
   résultat abattement contenu argent
   résultat assiette contenu argent
+
+déclaration champ d'application AssietteDuNonSalarié:
+  entrée date_appréciation contenu date
+  entrée montant contenu argent
+  # Plafond annuel de la sécurité sociale (article D. 136-5).
+  entrée plafond contenu argent
+  interne bornes contenu Securite_sociale_d136_5.BornesAbattement
+  interne abattement_iii contenu AssietteContribution
+  résultat plancher contenu argent
+  résultat plafond_abattement contenu argent
+  résultat abattement_applicable contenu booléen
+  résultat taux_abattement contenu décimal
+  résultat abattement contenu argent
+  résultat assiette contenu argent
+
+déclaration énumération ArticleDividendes:
+  -- AucunArticle
+  -- ArticleL131_6
+  -- ArticleL136_3
+
+déclaration champ d'application PartDividendesDuJour:
+  entrée date_appréciation contenu date
+  entrée dividendes contenu argent
+  entrée capital_et_primes contenu argent
+  entrée comptes_courants contenu argent
+  interne texte contenu Texte
+  interne ancien contenu Securite_sociale_l131_6.PartDividendesAssujettie
+  interne nouveau contenu PartDividendesAssujettie
+  # L'article qui tient la règle le jour.
+  résultat article contenu ArticleDividendes
+  résultat applicable contenu booléen
+  résultat seuil contenu argent
+  résultat part_assujettie contenu argent
 ```
 
 ### Texte applicable
@@ -311,6 +353,71 @@ champ d'application AssietteContribution:
     sinon montant - abattement
 ```
 
+### Assiette du non-salarié et part des dividendes du jour
+
+```catala
+champ d'application AssietteDuNonSalarié:
+  définition bornes égal à
+    résultat de Securite_sociale_d136_5.BornesAbattement avec {
+      -- date_appréciation: date_appréciation
+      -- plafond: plafond }
+  définition plancher égal à si bornes.applicable alors bornes.plancher sinon 0 €
+  définition plafond_abattement égal à
+    si bornes.applicable alors bornes.plafond_abattement sinon 0 €
+  définition abattement_iii égal à
+    résultat de AssietteContribution avec {
+      -- date_appréciation: date_appréciation
+      -- montant: montant
+      -- plancher: plancher
+      -- plafond_abattement: plafond_abattement }
+  # Sans les bornes du décret, pas d'abattement.
+  définition abattement_applicable égal à
+    abattement_iii.abattement_applicable et bornes.applicable
+  définition taux_abattement égal à
+    si abattement_applicable alors abattement_iii.taux_abattement sinon 0,0
+  définition abattement égal à
+    si abattement_applicable alors abattement_iii.abattement sinon 0 €
+  définition assiette égal à
+    si abattement_applicable alors abattement_iii.assiette sinon montant
+
+champ d'application PartDividendesDuJour:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition ancien égal à
+    résultat de Securite_sociale_l131_6.PartDividendesAssujettie avec {
+      -- date_appréciation: date_appréciation
+      -- dividendes: dividendes
+      -- capital_et_primes: capital_et_primes
+      -- comptes_courants: comptes_courants }
+  définition nouveau égal à
+    résultat de PartDividendesAssujettie avec {
+      -- date_appréciation: date_appréciation
+      -- dividendes: dividendes
+      -- capital_et_primes: capital_et_primes
+      -- comptes_courants: comptes_courants }
+  définition article égal à
+    si texte sous forme Securitesocialel1363_2023_12_28
+       ou texte sous forme Securitesocialel1363_2025_02_28
+    alors ArticleL136_3
+    sinon si non ((résultat de Securite_sociale_l131_6.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_l131_6.Texte.AucunTexte)
+    alors ArticleL131_6
+    sinon AucunArticle
+  définition applicable égal à non (article sous forme AucunArticle)
+  définition seuil égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- ArticleL131_6: ancien.seuil
+    -- ArticleL136_3: nouveau.seuil
+  définition part_assujettie égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- ArticleL131_6: ancien.part_assujettie
+    -- ArticleL136_3: nouveau.part_assujettie
+```
+
 ### Tests
 
 ```catala
@@ -493,4 +600,68 @@ champ d'application TestTauxAbattement:
     -- plafond_abattement: 0 € }
   assertion r2025.taux_abattement = 26 %
   assertion r2024.taux_abattement = 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssietteDuNonSalarié:
+  résultat r2024 contenu AssietteDuNonSalarié
+  résultat r2026 contenu AssietteDuNonSalarié
+  résultat plafonné contenu AssietteDuNonSalarié
+  résultat grand contenu AssietteDuNonSalarié
+
+champ d'application TestAssietteDuNonSalarié:
+  # 2024 : pas encore d'abattement.
+  définition r2024 égal à résultat de AssietteDuNonSalarié avec {
+    -- date_appréciation: |2024-12-31| -- montant: 60 000 € -- plafond: 46 368 € }
+  # 2026 : plafond de 48 060 €, bornes de 845,86 € et 62 478 €.
+  définition r2026 égal à résultat de AssietteDuNonSalarié avec {
+    -- date_appréciation: |2026-01-01| -- montant: 60 000 € -- plafond: 48 060 € }
+  définition plafonné égal à résultat de AssietteDuNonSalarié avec {
+    -- date_appréciation: |2026-01-01| -- montant: 300 000 € -- plafond: 48 060 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de AssietteDuNonSalarié avec {
+    -- date_appréciation: |2026-01-01| -- montant: 30 000 000 € -- plafond: 48 060 € }
+  assertion non r2024.abattement_applicable
+  assertion r2024.assiette = 60 000 €
+  assertion r2026.plancher = 845,86 €
+  assertion r2026.plafond_abattement = 62 478 €
+  assertion r2026.taux_abattement = 26 %
+  assertion r2026.abattement = 15 600 €
+  assertion r2026.assiette = 44 400 €
+  assertion plafonné.abattement = 62 478 €
+  assertion plafonné.assiette = 237 522 €
+  assertion grand.assiette = 29 937 522 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPartDividendesDuJour:
+  résultat avant contenu PartDividendesDuJour
+  résultat veille contenu PartDividendesDuJour
+  résultat premier_jour contenu PartDividendesDuJour
+  résultat grand contenu PartDividendesDuJour
+
+champ d'application TestPartDividendesDuJour:
+  définition avant égal à résultat de PartDividendesDuJour avec {
+    -- date_appréciation: |2018-08-31| -- dividendes: 20 000 €
+    -- capital_et_primes: 10 000 € -- comptes_courants: 5 000 € }
+  définition veille égal à résultat de PartDividendesDuJour avec {
+    -- date_appréciation: |2023-12-27| -- dividendes: 20 000 €
+    -- capital_et_primes: 10 000 € -- comptes_courants: 5 000 € }
+  définition premier_jour égal à résultat de PartDividendesDuJour avec {
+    -- date_appréciation: |2023-12-28| -- dividendes: 20 000 €
+    -- capital_et_primes: 10 000 € -- comptes_courants: 5 000 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de PartDividendesDuJour avec {
+    -- date_appréciation: |2026-06-30| -- dividendes: 50 000 000 €
+    -- capital_et_primes: 100 000 000 € -- comptes_courants: 0 € }
+  assertion non avant.applicable
+  assertion avant.part_assujettie = 0 €
+  assertion veille.article sous forme ArticleL131_6
+  assertion veille.seuil = 1 500 €
+  assertion veille.part_assujettie = 18 500 €
+  assertion premier_jour.article sous forme ArticleL136_3
+  assertion premier_jour.part_assujettie = 18 500 €
+  assertion grand.part_assujettie = 40 000 000 €
 ```

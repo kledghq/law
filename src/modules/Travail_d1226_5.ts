@@ -3,11 +3,14 @@
 export {
   Texte,
   complement,
+  maintienDeSalaire,
   texteApplicable,
 } from '../generated/Travail_d1226_5.js'
 export type {
   Complement,
   ComplementIn,
+  MaintienDeSalaire,
+  MaintienDeSalaireIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Travail_d1226_5.js'

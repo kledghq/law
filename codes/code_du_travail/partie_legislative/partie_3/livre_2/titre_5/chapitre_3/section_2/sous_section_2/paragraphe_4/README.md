@@ -2,8 +2,8 @@
 
 [Code du travail](../../../../../../../../README.md) › [Partie législative](../../../../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../../../../README.md) › [Livre II : Salaire et avantages divers](../../../../../README.md) › [Titre V : Protection du salaire](../../../../README.md) › [Chapitre III : Privilèges et assurance](../../../README.md) › [Section 2 : Privilèges et assurance en cas de procédure de sauvegarde, de redressement ou de liquidation judiciaire](../../README.md) › [Sous-section 2 : Assurance contre le risque de non-paiement](../README.md)
 
-1 article. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+1 article, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article L3253-18](article_l3253_18.md)
+- [Article L3253-18](article_l3253_18.catala_fr): in Catala, module Travail_l3253_18

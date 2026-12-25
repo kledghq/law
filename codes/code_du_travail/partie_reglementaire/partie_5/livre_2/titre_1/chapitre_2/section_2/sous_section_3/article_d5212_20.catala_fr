@@ -1,6 +1,11 @@
 > Module Travail_d5212_20
 > Usage de Travail_d5212_2
 > Usage de Travail_d5212_21
+> Usage de Travail_d5212_3
+> Usage de Travail_d5212_22
+> Usage de Travail_d5212_23
+> Usage de Travail_d5212_24
+> Usage de Travail_l5212_2
 
 ## Code du travail, article D5212-20
 
@@ -23,6 +28,15 @@ bénéficiaire manquant, la contribution est nulle ; elle est au centime le
 plus proche. Rédactions en vigueur depuis le 1er janvier 2020 (la
 contribution des années antérieures suivait d'autres articles, non écrits) ;
 avant, aucune règle ici.
+
+ContributionDue enchaîne les articles : l'effectif des bénéficiaires
+(article D. 5212-3, ceux d'au moins 50 ans comptés 1,5 fois), la contribution
+de cet article, puis les déductions des contrats de l'article D. 5212-22 (sa
+limite dépend de l'emploi d'au moins la moitié du taux de l'article
+L. 5212-2), des dépenses de l'article D. 5212-23 et des emplois exigeant des
+conditions d'aptitude particulières de l'article D. 5212-24 (à compter du
+1er janvier 2021). Lecture retenue : la contribution due n'est jamais
+négative.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -51,6 +65,39 @@ déclaration champ d'application Contribution:
   résultat manquants contenu décimal
   résultat multiple_smic contenu décimal
   résultat contribution contenu argent
+
+déclaration champ d'application ContributionDue:
+  entrée date_appréciation contenu date
+  entrée effectif_assujettissement contenu décimal
+  entrée bénéficiaires_moins_de_50_ans contenu décimal
+  entrée bénéficiaires_50_ans_et_plus contenu décimal
+  entrée smic_horaire contenu argent
+  entrée aucun_bénéficiaire_employé_trois_ans contenu booléen
+  entrée aucun_accord_l5212_8_trois_ans contenu booléen
+  entrée contrats_quatre_ans contenu argent
+  # Prix hors taxes des contrats de l'article D. 5212-22, coûts déduits.
+  entrée prix_net_des_coûts contenu argent
+  # Dépenses de l'article D. 5212-23.
+  entrée dépenses contenu argent
+  # Effectif des emplois de l'article D. 5212-24.
+  entrée effectif_emplois_aptitude contenu décimal
+  interne bénéficiaires contenu Travail_d5212_3.EffectifBénéficiaires
+  interne avant_déductions contenu Contribution
+  interne taux_d_emploi contenu Travail_l5212_2.Taux
+  interne contrats contenu Travail_d5212_22.DéductionContrats
+  interne dépenses_déduites contenu Travail_d5212_23.DéductionDépenses
+  interne emplois contenu Travail_d5212_24.DéductionEmplois
+  résultat applicable contenu booléen
+  résultat bénéficiaires_employés contenu décimal
+  résultat nombre_obligatoire contenu entier
+  résultat manquants contenu décimal
+  résultat multiple_smic contenu décimal
+  résultat au_moins_moitié_du_taux contenu booléen
+  résultat contribution_avant_déductions contenu argent
+  résultat déduction_contrats contenu argent
+  résultat déduction_dépenses contenu argent
+  résultat déduction_emplois contenu argent
+  résultat contribution_due contenu argent
 ```
 
 ### Texte applicable
@@ -172,6 +219,65 @@ champ d'application Contribution:
     smic_horaire * (manquants * multiple_smic)
 ```
 
+### Contribution due
+
+```catala
+champ d'application ContributionDue:
+  définition bénéficiaires égal à
+    résultat de Travail_d5212_3.EffectifBénéficiaires avec {
+      -- date_appréciation: date_appréciation
+      -- bénéficiaires_moins_de_50_ans: bénéficiaires_moins_de_50_ans
+      -- bénéficiaires_50_ans_et_plus: bénéficiaires_50_ans_et_plus }
+  définition bénéficiaires_employés égal à bénéficiaires.effectif
+  définition avant_déductions égal à
+    résultat de Contribution avec {
+      -- date_appréciation: date_appréciation
+      -- effectif_assujettissement: effectif_assujettissement
+      -- bénéficiaires_employés: bénéficiaires_employés
+      -- smic_horaire: smic_horaire
+      -- aucun_bénéficiaire_employé_trois_ans: aucun_bénéficiaire_employé_trois_ans
+      -- aucun_accord_l5212_8_trois_ans: aucun_accord_l5212_8_trois_ans
+      -- contrats_quatre_ans: contrats_quatre_ans }
+  définition applicable égal à avant_déductions.applicable
+  définition nombre_obligatoire égal à avant_déductions.nombre_obligatoire
+  définition manquants égal à avant_déductions.manquants
+  définition multiple_smic égal à avant_déductions.multiple_smic
+  définition contribution_avant_déductions égal à avant_déductions.contribution
+  définition taux_d_emploi égal à
+    résultat de Travail_l5212_2.Taux avec { -- date_appréciation: date_appréciation }
+  # « au moins 50 % du taux mentionné à l'article L. 5212-2 de bénéficiaires
+  # de l'obligation d'emploi dans ses effectifs »
+  définition au_moins_moitié_du_taux égal à
+    bénéficiaires_employés >=
+      effectif_assujettissement * taux_d_emploi.taux * 0,5
+  définition contrats égal à
+    résultat de Travail_d5212_22.DéductionContrats avec {
+      -- date_appréciation: date_appréciation
+      -- prix_net_des_coûts: prix_net_des_coûts
+      -- contribution_avant_déductions: contribution_avant_déductions
+      -- au_moins_moitié_du_taux: au_moins_moitié_du_taux }
+  définition dépenses_déduites égal à
+    résultat de Travail_d5212_23.DéductionDépenses avec {
+      -- date_appréciation: date_appréciation
+      -- dépenses: dépenses
+      -- contribution_avant_déductions: contribution_avant_déductions }
+  définition emplois égal à
+    résultat de Travail_d5212_24.DéductionEmplois avec {
+      -- date_appréciation: date_appréciation
+      -- effectif_emplois_aptitude: effectif_emplois_aptitude
+      -- smic_horaire: smic_horaire }
+  définition déduction_contrats égal à
+    si contrats.applicable alors contrats.déduction sinon 0 €
+  définition déduction_dépenses égal à
+    si dépenses_déduites.applicable alors dépenses_déduites.déduction sinon 0 €
+  définition déduction_emplois égal à
+    si emplois.applicable alors emplois.déduction sinon 0 €
+  définition contribution_due égal à
+    Argent.max de 0 €,
+      (contribution_avant_déductions - déduction_contrats
+       - déduction_dépenses - déduction_emplois)
+```
+
 ### Tests
 
 ```catala
@@ -248,4 +354,82 @@ champ d'application TestContribution:
     -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 € }
   assertion très_grande.nombre_obligatoire = 30000
   assertion très_grande.contribution = 216 360 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContributionDue:
+  résultat avant contenu ContributionDue
+  résultat r2020 contenu ContributionDue
+  résultat r2026 contenu ContributionDue
+  résultat moitié contenu ContributionDue
+  résultat nulle contenu ContributionDue
+  résultat très_grande contenu ContributionDue
+
+champ d'application TestContributionDue:
+  définition avant égal à résultat de ContributionDue avec {
+    -- date_appréciation: |2019-12-31| -- effectif_assujettissement: 100,0
+    -- bénéficiaires_moins_de_50_ans: 0,0 -- bénéficiaires_50_ans_et_plus: 0,0
+    -- smic_horaire: 10,03 € -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 €
+    -- prix_net_des_coûts: 0 € -- dépenses: 0 € -- effectif_emplois_aptitude: 0,0 }
+  # 2020 : pas encore de déduction des emplois d'aptitude.
+  définition r2020 égal à résultat de ContributionDue avec {
+    -- date_appréciation: |2020-12-31| -- effectif_assujettissement: 100,0
+    -- bénéficiaires_moins_de_50_ans: 2,0 -- bénéficiaires_50_ans_et_plus: 0,0
+    -- smic_horaire: 10,15 € -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 €
+    -- prix_net_des_coûts: 0 € -- dépenses: 0 € -- effectif_emplois_aptitude: 1,0 }
+  # 100 salariés en 2026, 2 bénéficiaires : 4 manquants à 400 fois 12,02 €
+  # (19 232 €) ; contrats 10 000 € à 30 % (3 000 €, sous la limite de 50 %) ;
+  # dépenses 5 000 € limitées à 10 % (1923,20 €) ; un emploi d'aptitude à
+  # 17 fois le SMIC (204,34 €).
+  définition r2026 égal à résultat de ContributionDue avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 100,0
+    -- bénéficiaires_moins_de_50_ans: 2,0 -- bénéficiaires_50_ans_et_plus: 0,0
+    -- smic_horaire: 12,02 € -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 €
+    -- prix_net_des_coûts: 10 000 € -- dépenses: 5 000 €
+    -- effectif_emplois_aptitude: 1,0 }
+  # 2 bénéficiaires de 50 ans et plus comptent pour 3 : la moitié du taux.
+  définition moitié égal à résultat de ContributionDue avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 100,0
+    -- bénéficiaires_moins_de_50_ans: 0,0 -- bénéficiaires_50_ans_et_plus: 2,0
+    -- smic_horaire: 12,02 € -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 €
+    -- prix_net_des_coûts: 100 000 € -- dépenses: 0 €
+    -- effectif_emplois_aptitude: 0,0 }
+  # Les déductions dépassent la contribution : rien n'est dû.
+  définition nulle égal à résultat de ContributionDue avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 25,0
+    -- bénéficiaires_moins_de_50_ans: 0,0 -- bénéficiaires_50_ans_et_plus: 0,0
+    -- smic_horaire: 12,02 € -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 €
+    -- prix_net_des_coûts: 0 € -- dépenses: 0 €
+    -- effectif_emplois_aptitude: 25,0 }
+  # Plus de 2^31 centimes : 100 000 salariés, aucun bénéficiaire.
+  définition très_grande égal à résultat de ContributionDue avec {
+    -- date_appréciation: |2026-12-31| -- effectif_assujettissement: 100000,0
+    -- bénéficiaires_moins_de_50_ans: 0,0 -- bénéficiaires_50_ans_et_plus: 0,0
+    -- smic_horaire: 12,02 € -- aucun_bénéficiaire_employé_trois_ans: faux
+    -- aucun_accord_l5212_8_trois_ans: faux -- contrats_quatre_ans: 0 €
+    -- prix_net_des_coûts: 0 € -- dépenses: 0 € -- effectif_emplois_aptitude: 0,0 }
+  assertion non avant.applicable
+  assertion avant.contribution_due = 0 €
+  assertion r2020.déduction_emplois = 0 €
+  assertion r2020.contribution_due = r2020.contribution_avant_déductions
+  assertion r2026.nombre_obligatoire = 6
+  assertion non r2026.au_moins_moitié_du_taux
+  assertion r2026.contribution_avant_déductions = 19 232 €
+  assertion r2026.déduction_contrats = 3 000 €
+  assertion r2026.déduction_dépenses = 1923,20 €
+  assertion r2026.déduction_emplois = 204,34 €
+  assertion r2026.contribution_due = 14104,46 €
+  assertion moitié.bénéficiaires_employés = 3,0
+  assertion moitié.au_moins_moitié_du_taux
+  # 3 manquants : 14 424 €, contrats limités à 75 % (10 818 €).
+  assertion moitié.déduction_contrats = 10 818 €
+  assertion moitié.contribution_due = 3 606 €
+  assertion nulle.contribution_due = 0 €
+  assertion très_grande.contribution_due = 43 272 000 €
 ```

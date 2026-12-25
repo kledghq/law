@@ -1,5 +1,7 @@
 > Module Securite_sociale_d241_7
 
+> Usage de Agirc_arrco_circulaire_fiche_4
+
 ## Code de la sécurité sociale, article D241-7
 
 _Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 4 : Allègement général des cotisations patronales._
@@ -18,7 +20,12 @@ salaire minimum de l'année ou du mois : 1 820 heures ou un douzième, corrigé
 du temps partiel, du forfait en jours, de l'absence, et majoré des heures
 supplémentaires et complémentaires. Le champ Imputation répartit la
 réduction entre les organismes de recouvrement et la retraite
-complémentaire.
+complémentaire. Le champ RéductionRépartie fait cette répartition pour un
+employeur au régime AGIRC-ARRCO : le taux des cotisations déclarées aux
+organismes de recouvrement est la valeur maximale du coefficient moins le
+taux de l'employeur de la cotisation de calcul des points et de la CEG sur la
+tranche 1 (circulaire Agirc-Arrco 2019-1-DRJ, fiche 4), part de la retraite
+complémentaire que cette valeur contient, sans être négatif.
 
 La date d'appréciation est un jour de la période d'emploi. Ne sont pas
 écrits : le salaire minimum de branche du II bis (le montant horaire est une
@@ -149,6 +156,21 @@ déclaration champ d'application Imputation:
   entrée taux_recouvrement contenu décimal
   entrée valeur_maximale contenu décimal
   interne texte contenu Texte
+  résultat part_recouvrement contenu argent
+  résultat part_retraite_complémentaire contenu argent
+
+déclaration champ d'application RéductionRépartie:
+  entrée date_appréciation contenu date
+  entrée fnal contenu TauxFnal
+  entrée somme_taux_effectifs contenu optionnel de décimal
+  entrée réduction contenu argent
+  interne texte contenu Texte
+  interne taux_agirc_arrco contenu Agirc_arrco_circulaire_fiche_4.TauxRépartis
+  # Une rédaction de l'article et la circulaire s'appliquent.
+  résultat applicable contenu booléen
+  résultat valeur_maximale contenu décimal
+  résultat taux_retraite_complémentaire contenu décimal
+  résultat taux_recouvrement contenu décimal
   résultat part_recouvrement contenu argent
   résultat part_retraite_complémentaire contenu argent
 ```
@@ -2309,6 +2331,44 @@ champ d'application Imputation:
     réduction - part_recouvrement
 ```
 
+### Réduction répartie
+
+```catala
+champ d'application RéductionRépartie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taux_agirc_arrco égal à
+    résultat de Agirc_arrco_circulaire_fiche_4.TauxRépartis avec {
+      -- date_appréciation: date_appréciation }
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et taux_agirc_arrco.applicable
+  définition valeur_maximale égal à
+    si applicable alors
+      (résultat de ValeurMaximale avec {
+        -- date_appréciation: date_appréciation
+        -- fnal: fnal
+        -- somme_taux_effectifs: somme_taux_effectifs }).valeur_maximale
+    sinon 0,0
+  définition taux_retraite_complémentaire égal à
+    taux_agirc_arrco.tranche_1.employeur
+    + taux_agirc_arrco.ceg_tranche_1.employeur
+  définition taux_recouvrement égal à
+    si valeur_maximale > taux_retraite_complémentaire
+    alors valeur_maximale - taux_retraite_complémentaire
+    sinon 0,0
+  définition part_recouvrement égal à
+    si applicable alors
+      (résultat de Imputation avec {
+        -- date_appréciation: date_appréciation
+        -- réduction: réduction
+        -- taux_recouvrement: taux_recouvrement
+        -- valeur_maximale: valeur_maximale }).part_recouvrement
+    sinon 0 €
+  définition part_retraite_complémentaire égal à
+    si applicable alors réduction - part_recouvrement sinon 0 €
+```
+
 ### Tests
 
 ```catala
@@ -2756,4 +2816,42 @@ champ d'application TestImputation:
   }
   assertion r.part_recouvrement = 7 394,22 €
   assertion r.part_retraite_complémentaire = 1 314,77 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéductionRépartie:
+  résultat avant contenu RéductionRépartie
+  résultat r2025 contenu RéductionRépartie
+  résultat r2026 contenu RéductionRépartie
+  résultat grande contenu RéductionRépartie
+
+champ d'application TestRéductionRépartie:
+  définition avant égal à résultat de RéductionRépartie avec {
+    -- date_appréciation: |2018-12-31| -- fnal: FnalPremier
+    -- somme_taux_effectifs: Absent -- réduction: 100 € }
+  définition r2025 égal à résultat de RéductionRépartie avec {
+    -- date_appréciation: |2025-06-01| -- fnal: FnalPremier
+    -- somme_taux_effectifs: Absent -- réduction: 100 € }
+  définition r2026 égal à résultat de RéductionRépartie avec {
+    -- date_appréciation: |2026-03-01| -- fnal: FnalPremier
+    -- somme_taux_effectifs: Absent -- réduction: 100 € }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de RéductionRépartie avec {
+    -- date_appréciation: |2026-03-01| -- fnal: FnalPremier
+    -- somme_taux_effectifs: Absent -- réduction: 30 000 000 € }
+  assertion non avant.applicable
+  assertion avant.part_recouvrement = 0 €
+  assertion r2025.applicable
+  # 6,01 % de retraite complémentaire dans la valeur maximale.
+  assertion r2025.taux_retraite_complémentaire = 6,01 %
+  assertion r2025.taux_recouvrement = r2025.valeur_maximale - 6,01 %
+  assertion r2025.part_recouvrement + r2025.part_retraite_complémentaire = 100 €
+  assertion r2026.taux_recouvrement = r2026.valeur_maximale - 6,01 %
+  # 39,81 % au plus, dont 33,80 % déclarés aux organismes de recouvrement.
+  assertion r2026.part_recouvrement = 84,90 €
+  assertion r2026.part_retraite_complémentaire = 15,10 €
+  assertion r2026.part_recouvrement + r2026.part_retraite_complémentaire = 100 €
+  assertion grande.part_recouvrement + grande.part_retraite_complémentaire
+    = 30 000 000 €
 ```

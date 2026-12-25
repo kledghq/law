@@ -1,5 +1,7 @@
 > Module Idcc1486_ccn_4_2
 
+> Usage de Idcc1486_ccn_1987_15
+
 ## Convention collective nationale des bureaux d'études techniques, des cabinets d'ingénieurs-conseils et des sociétés de conseils du 15 décembre 1987 mise à jour par avenant n° 46 du 16 juillet 2021 (IDCC 1486), article 4.2
 
 _Annexes ; Annexe 1 : convention collective nationale ; Titre 4 Rupture du contrat de travail_
@@ -16,6 +18,10 @@ l'article 15 de la convention de 1987 (« Après 2 ans ») et le code du
 travail (article L. 1234-1, « au moins deux ans »). Une durée différente
 convenue entre les parties n'est pas calculée ici. Avant le 1er mai 2023,
 l'article 15 de la convention de 1987.
+
+DuréeDuPréavisDuJour donne le préavis de l'article qui le fixe le jour : cet
+article à compter du 1er mai 2023, l'article 15 de la convention de 1987
+avant (à compter du 5 juillet 1991), et l'article retenu.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -45,6 +51,24 @@ déclaration champ d'application DuréeDuPréavis:
   résultat applicable contenu booléen
   résultat préavis_dû contenu booléen
   # Durée du préavis, en mois.
+  résultat durée_mois contenu entier
+
+déclaration énumération ArticleDuPréavis:
+  -- AucunArticle
+  -- Article15Convention1987
+  -- Article4_2
+
+déclaration champ d'application DuréeDuPréavisDuJour:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  entrée coefficient contenu entier
+  entrée ancienneté_mois contenu entier
+  entrée sans_préavis contenu booléen
+  interne article_4_2 contenu DuréeDuPréavis
+  interne article_15 contenu Idcc1486_ccn_1987_15.DuréeDuPréavis
+  résultat article contenu ArticleDuPréavis
+  résultat applicable contenu booléen
+  résultat préavis_dû contenu booléen
   résultat durée_mois contenu entier
 ```
 
@@ -120,6 +144,44 @@ champ d'application DuréeDuPréavis:
     texte sous forme Idcc1486ccn_2023_05_01 et préavis_dû et
     catégorie sous forme IngénieurOuCadre
   conséquence égal à 3
+```
+
+### Préavis du jour
+
+```catala
+champ d'application DuréeDuPréavisDuJour:
+  définition article_4_2 égal à
+    résultat de DuréeDuPréavis avec {
+      -- date_appréciation: date_appréciation
+      -- catégorie: catégorie
+      -- coefficient: coefficient
+      -- ancienneté_mois: ancienneté_mois
+      -- sans_préavis: sans_préavis }
+  définition article_15 égal à
+    résultat de Idcc1486_ccn_1987_15.DuréeDuPréavis avec {
+      -- date_appréciation: date_appréciation
+      -- catégorie: (
+        selon catégorie sous forme
+        -- Etam: Idcc1486_ccn_1987_15.Catégorie.Etam
+        -- IngénieurOuCadre: Idcc1486_ccn_1987_15.Catégorie.IngénieurOuCadre)
+      -- coefficient: coefficient
+      -- ancienneté_mois: ancienneté_mois
+      -- sans_préavis: sans_préavis }
+  définition article égal à
+    si article_4_2.applicable alors Article4_2
+    sinon si article_15.applicable alors Article15Convention1987
+    sinon AucunArticle
+  définition applicable égal à non (article sous forme AucunArticle)
+  définition préavis_dû égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- Article15Convention1987: article_15.préavis_dû
+    -- Article4_2: article_4_2.préavis_dû
+  définition durée_mois égal à
+    selon article sous forme
+    -- AucunArticle: 0
+    -- Article15Convention1987: article_15.durée_mois
+    -- Article4_2: article_4_2.durée_mois
 ```
 
 ### Tests
@@ -217,4 +279,34 @@ champ d'application TestFauteGrave:
   assertion r.applicable
   assertion non r.préavis_dû
   assertion r.durée_mois = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDuréeDuPréavisDuJour:
+  résultat avant contenu DuréeDuPréavisDuJour
+  résultat veille contenu DuréeDuPréavisDuJour
+  résultat premier_jour contenu DuréeDuPréavisDuJour
+  résultat cadre contenu DuréeDuPréavisDuJour
+
+champ d'application TestDuréeDuPréavisDuJour:
+  définition avant égal à résultat de DuréeDuPréavisDuJour avec {
+    -- date_appréciation: |1991-07-04| -- catégorie: Etam -- coefficient: 240
+    -- ancienneté_mois: 30 -- sans_préavis: faux }
+  définition veille égal à résultat de DuréeDuPréavisDuJour avec {
+    -- date_appréciation: |2023-04-30| -- catégorie: Etam -- coefficient: 240
+    -- ancienneté_mois: 30 -- sans_préavis: faux }
+  définition premier_jour égal à résultat de DuréeDuPréavisDuJour avec {
+    -- date_appréciation: |2023-05-01| -- catégorie: Etam -- coefficient: 240
+    -- ancienneté_mois: 30 -- sans_préavis: faux }
+  définition cadre égal à résultat de DuréeDuPréavisDuJour avec {
+    -- date_appréciation: |2026-06-30| -- catégorie: IngénieurOuCadre
+    -- coefficient: 130 -- ancienneté_mois: 6 -- sans_préavis: faux }
+  assertion non avant.applicable
+  assertion avant.durée_mois = 0
+  assertion veille.article sous forme Article15Convention1987
+  assertion veille.durée_mois = 2
+  assertion premier_jour.article sous forme Article4_2
+  assertion premier_jour.durée_mois = 2
+  assertion cadre.durée_mois = 3
 ```

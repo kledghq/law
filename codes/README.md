@@ -154,7 +154,7 @@ Articles in force on 2026-12-25 or later. Written by `python3 -I law-tools/sync/
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1968 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11595 articles, 73 in Catala
+- [Code du travail](code_du_travail/README.md): 11595 articles, 74 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1383 articles

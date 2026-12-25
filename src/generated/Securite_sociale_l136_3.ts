@@ -17,87 +17,163 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as securiteSocialeD136_5 from "./Securite_sociale_d136_5.js"
+import * as securiteSocialeL131_6 from "./Securite_sociale_l131_6.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 44, 12, 44, 17, ["Code de la sécurité sociale, article L136-3"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 62, 12, 62, 26, ["Code de la sécurité sociale, article L136-3"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 63, 12, 63, 17, ["Code de la sécurité sociale, article L136-3"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 64, 12, 64, 27, ["Code de la sécurité sociale, article L136-3"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 65, 12, 65, 36, ["Code de la sécurité sociale, article L136-3"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 75, 12, 75, 33, ["Code de la sécurité sociale, article L136-3"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 77, 12, 77, 27, ["Code de la sécurité sociale, article L136-3"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 78, 12, 78, 22, ["Code de la sécurité sociale, article L136-3"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 79, 12, 79, 20, ["Code de la sécurité sociale, article L136-3"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 87, 27, 87, 37, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 92, 22, 92, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 97, 22, 97, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 102, 22, 102, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 107, 22, 107, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 270, 5, 271, 57, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 275, 36, 275, 40, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 276, 27, 276, 82, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 278, 5, 280, 14, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 278, 8, 278, 13, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 281, 46, 281, 74, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 285, 5, 286, 57, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 290, 5, 292, 41, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 290, 6, 290, 11, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 291, 9, 291, 14, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 296, 5, 296, 50, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 298, 32, 298, 35, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 305, 5, 307, 36, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 310, 5, 311, 31, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 319, 12, 319, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 323, 5, 324, 52, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 325, 3, 325, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 331, 12, 331, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 335, 23, 340, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 341, 3, 341, 30, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 342, 3, 342, 41, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 343, 3, 343, 49, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 347, 12, 347, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 350, 23, 355, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 356, 3, 356, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 357, 3, 357, 49, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 361, 12, 361, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 364, 23, 369, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 370, 3, 370, 45, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 374, 12, 374, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 378, 23, 383, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 384, 3, 384, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 385, 3, 385, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 386, 3, 386, 34, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 390, 12, 390, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 394, 23, 399, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 400, 3, 400, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 401, 3, 401, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 405, 12, 405, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 408, 23, 413, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 414, 3, 414, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 415, 3, 415, 29, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 419, 12, 419, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 423, 23, 428, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 429, 3, 429, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 430, 3, 430, 37, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 431, 3, 431, 38, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 435, 12, 435, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 440, 23, 445, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 446, 3, 446, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 447, 3, 447, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 448, 3, 448, 31, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 449, 3, 449, 34, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 453, 12, 453, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 456, 23, 461, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 462, 3, 462, 35, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 463, 3, 463, 37, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 469, 12, 469, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 472, 23, 477, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 478, 3, 478, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 484, 12, 484, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 485, 12, 485, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 488, 27, 490, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 491, 27, 493, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 494, 3, 494, 41, ["Tests", "Code de la sécurité sociale, article L136-3"])
-const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 495, 3, 495, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 53, 12, 53, 17, ["Code de la sécurité sociale, article L136-3"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 71, 12, 71, 26, ["Code de la sécurité sociale, article L136-3"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 72, 12, 72, 17, ["Code de la sécurité sociale, article L136-3"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 73, 12, 73, 27, ["Code de la sécurité sociale, article L136-3"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 74, 12, 74, 36, ["Code de la sécurité sociale, article L136-3"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 84, 12, 84, 33, ["Code de la sécurité sociale, article L136-3"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 86, 12, 86, 27, ["Code de la sécurité sociale, article L136-3"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 87, 12, 87, 22, ["Code de la sécurité sociale, article L136-3"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 88, 12, 88, 20, ["Code de la sécurité sociale, article L136-3"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 97, 12, 97, 20, ["Code de la sécurité sociale, article L136-3"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 98, 12, 98, 30, ["Code de la sécurité sociale, article L136-3"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 99, 12, 99, 33, ["Code de la sécurité sociale, article L136-3"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 100, 12, 100, 27, ["Code de la sécurité sociale, article L136-3"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 101, 12, 101, 22, ["Code de la sécurité sociale, article L136-3"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 102, 12, 102, 20, ["Code de la sécurité sociale, article L136-3"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 118, 12, 118, 19, ["Code de la sécurité sociale, article L136-3"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 119, 12, 119, 22, ["Code de la sécurité sociale, article L136-3"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 120, 12, 120, 17, ["Code de la sécurité sociale, article L136-3"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 121, 12, 121, 27, ["Code de la sécurité sociale, article L136-3"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 129, 27, 129, 37, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 134, 22, 134, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 139, 22, 139, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 144, 22, 144, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 149, 22, 149, 53, ["Texte applicable", "Code de la sécurité sociale, article L136-3"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 312, 5, 313, 57, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 317, 36, 317, 40, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 318, 27, 318, 82, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 320, 5, 322, 14, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 320, 8, 320, 13, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 323, 46, 323, 74, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 327, 5, 328, 57, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 332, 5, 334, 41, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 332, 6, 332, 11, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 333, 9, 333, 14, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 338, 5, 338, 50, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 340, 32, 340, 35, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 347, 5, 349, 36, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 352, 5, 353, 31, ["Version à compter du 2025-02-28", "Code de la sécurité sociale, article L136-3"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 361, 5, 363, 28, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 364, 30, 364, 82, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 364, 33, 364, 39, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 364, 57, 364, 63, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 366, 5, 366, 67, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 366, 8, 366, 14, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 366, 32, 366, 38, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 368, 5, 372, 50, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 375, 5, 375, 19, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 375, 5, 375, 62, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 375, 45, 375, 51, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 377, 5, 377, 76, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 377, 36, 377, 50, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 379, 5, 379, 71, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 379, 36, 379, 50, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 381, 5, 381, 73, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 381, 36, 381, 50, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 385, 5, 386, 57, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 388, 5, 392, 46, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 394, 5, 398, 46, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 400, 5, 407, 23, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 400, 8, 400, 13, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 401, 11, 401, 16, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 408, 32, 408, 69, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 410, 5, 413, 36, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 412, 23, 412, 29, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 413, 23, 413, 30, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 415, 5, 418, 46, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 417, 23, 417, 29, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 418, 23, 418, 30, ["Assiette du non-salarié et part des dividendes du jour", "Code de la sécurité sociale, article L136-3"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 426, 12, 426, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 430, 5, 431, 52, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 432, 3, 432, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 438, 12, 438, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 442, 23, 447, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 448, 3, 448, 30, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 449, 3, 449, 41, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 450, 3, 450, 49, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 454, 12, 454, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 457, 23, 462, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 463, 3, 463, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 464, 3, 464, 49, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 468, 12, 468, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 471, 23, 476, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 477, 3, 477, 45, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 481, 12, 481, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 485, 23, 490, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 491, 3, 491, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 492, 3, 492, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 493, 3, 493, 34, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 497, 12, 497, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 501, 23, 506, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 507, 3, 507, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 508, 3, 508, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 512, 12, 512, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 515, 23, 520, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 521, 3, 521, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 522, 3, 522, 29, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 526, 12, 526, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 530, 23, 535, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 536, 3, 536, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 537, 3, 537, 37, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 538, 3, 538, 38, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 542, 12, 542, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 547, 23, 552, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 553, 3, 553, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 554, 3, 554, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 555, 3, 555, 31, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 556, 3, 556, 34, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 560, 12, 560, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 563, 23, 568, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 569, 3, 569, 35, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P110 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 570, 3, 570, 37, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P111 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 576, 12, 576, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P112 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 579, 23, 584, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P113 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 585, 3, 585, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P114 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 591, 12, 591, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P115 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 592, 12, 592, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P116 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 595, 27, 597, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P117 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 598, 27, 600, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P118 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 601, 3, 601, 41, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P119 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 602, 3, 602, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P120 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 608, 12, 608, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P121 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 609, 12, 609, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P122 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 610, 12, 610, 20, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P123 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 611, 12, 611, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P124 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 615, 27, 616, 83, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P125 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 618, 27, 619, 83, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P126 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 620, 30, 621, 84, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P127 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 623, 27, 624, 87, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P128 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 625, 3, 625, 44, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P129 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 626, 3, 626, 38, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P130 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 627, 3, 627, 38, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P131 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 628, 3, 628, 48, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P132 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 629, 3, 629, 41, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P133 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 630, 3, 630, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P134 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 631, 3, 631, 38, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P135 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 632, 3, 632, 43, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P136 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 633, 3, 633, 42, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P137 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 634, 3, 634, 42, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P138 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 640, 12, 640, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P139 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 641, 12, 641, 18, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P140 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 642, 12, 642, 24, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P141 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 643, 12, 643, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P142 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 646, 27, 648, 66, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P143 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 649, 28, 651, 66, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P144 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 652, 34, 654, 66, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P145 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 656, 27, 658, 67, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P146 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 659, 3, 659, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P147 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 660, 3, 660, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 661, 3, 661, 52, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 662, 3, 662, 35, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 663, 3, 663, 46, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 664, 3, 664, 58, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P152 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 665, 3, 665, 52, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P153 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 666, 3, 666, 49, ["Tests", "Code de la sécurité sociale, article L136-3"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -111,6 +187,16 @@ export const Texte = {
   Securitesocialel1363_2020_01_01: (v: R.Unit): Texte => R.inj("Securitesocialel1363_2020_01_01", v, 2),
   Securitesocialel1363_2023_12_28: (v: R.Unit): Texte => R.inj("Securitesocialel1363_2023_12_28", v, 3),
   Securitesocialel1363_2025_02_28: (v: R.Unit): Texte => R.inj("Securitesocialel1363_2025_02_28", v, 4),
+} as const
+
+export type ArticleDividendes =
+  | R.Enum<"AucunArticle", R.Unit>
+  | R.Enum<"ArticleL131_6", R.Unit>
+  | R.Enum<"ArticleL136_3", R.Unit>;
+export const ArticleDividendes = {
+  AucunArticle: (v: R.Unit): ArticleDividendes => R.inj("AucunArticle", v, 0),
+  ArticleL131_6: (v: R.Unit): ArticleDividendes => R.inj("ArticleL131_6", v, 1),
+  ArticleL136_3: (v: R.Unit): ArticleDividendes => R.inj("ArticleL136_3", v, 2),
 } as const
 
 export interface TexteApplicable {
@@ -129,6 +215,22 @@ export interface AssietteContribution {
   readonly tauxAbattement: R.Decimal;
   readonly abattement: R.Money;
   readonly assiette: R.Money;
+}
+
+export interface AssietteDuNonSalarie {
+  readonly plancher: R.Money;
+  readonly plafondAbattement: R.Money;
+  readonly abattementApplicable: boolean;
+  readonly tauxAbattement: R.Decimal;
+  readonly abattement: R.Money;
+  readonly assiette: R.Money;
+}
+
+export interface PartDividendesDuJour {
+  readonly article: ArticleDividendes;
+  readonly applicable: boolean;
+  readonly seuil: R.Money;
+  readonly partAssujettie: R.Money;
 }
 
 export interface TestAvant {
@@ -180,6 +282,20 @@ export interface TestTauxAbattement {
   readonly r2024: AssietteContribution;
 }
 
+export interface TestAssietteDuNonSalarie {
+  readonly r2024: AssietteDuNonSalarie;
+  readonly r2026: AssietteDuNonSalarie;
+  readonly plafonne: AssietteDuNonSalarie;
+  readonly grand: AssietteDuNonSalarie;
+}
+
+export interface TestPartDividendesDuJour {
+  readonly avant: PartDividendesDuJour;
+  readonly veille: PartDividendesDuJour;
+  readonly premierJour: PartDividendesDuJour;
+  readonly grand: PartDividendesDuJour;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -196,6 +312,19 @@ export interface AssietteContributionIn {
   readonly montantIn: R.Money;
   readonly plancherIn: R.Money;
   readonly plafondAbattementIn: R.Money;
+}
+
+export interface AssietteDuNonSalarieIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly montantIn: R.Money;
+  readonly plafondIn: R.Money;
+}
+
+export interface PartDividendesDuJourIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly dividendesIn: R.Money;
+  readonly capitalEtPrimesIn: R.Money;
+  readonly comptesCourantsIn: R.Money;
 }
 
 export interface TestAvantIn {
@@ -234,7 +363,13 @@ export interface TestParametresIn {
 export interface TestTauxAbattementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79];
+export interface TestAssietteDuNonSalarieIn {
+}
+
+export interface TestPartDividendesDuJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -248,13 +383,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 2, 28)) >= 0)) {
-    texte11__1 = R.present([R.inj("Securitesocialel1363_2025_02_28", R.UNIT, 4), loc[13]] as const);
+    texte11__1 = R.present([R.inj("Securitesocialel1363_2025_02_28", R.UNIT, 4), loc[23]] as const);
   } else {
      texte11__1 = R.absent;
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 12, 28)) >= 0)) {
-      texte11 = R.present([R.inj("Securitesocialel1363_2023_12_28", R.UNIT, 3), loc[12]] as const);
+      texte11 = R.present([R.inj("Securitesocialel1363_2023_12_28", R.UNIT, 3), loc[22]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -265,7 +400,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Securitesocialel1363_2020_01_01", R.UNIT, 2), loc[11]] as const);
+      texte1__1 = R.present([R.inj("Securitesocialel1363_2020_01_01", R.UNIT, 2), loc[21]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -276,7 +411,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 9, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialel1363_2018_09_01", R.UNIT, 1), loc[10]] as const);
+      texte1 = R.present([R.inj("Securitesocialel1363_2018_09_01", R.UNIT, 1), loc[20]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -286,7 +421,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[19]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -328,8 +463,8 @@ export function partDividendesAssujettie(partDividendesAssujettieIn: PartDividen
   comptesCourants = partDividendesAssujettieIn.comptesCourantsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[14]] as const);
-  fractionSeuil__1 = R.present([R.Decimal.of("1/10"), loc[15]] as const);
+  texte = R.present([result1.texte, loc[24]] as const);
+  fractionSeuil__1 = R.present([R.Decimal.of("1/10"), loc[25]] as const);
   if (fractionSeuil__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -337,7 +472,7 @@ export function partDividendesAssujettie(partDividendesAssujettieIn: PartDividen
     arg = fractionSeuil__1.value;
     fractionSeuil = arg[0];
   }
-  seuil__1 = R.present([R.multMonRat((capitalEtPrimes + comptesCourants), fractionSeuil), loc[16]] as const);
+  seuil__1 = R.present([R.multMonRat((capitalEtPrimes + comptesCourants), fractionSeuil), loc[26]] as const);
   if (seuil__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -346,7 +481,7 @@ export function partDividendesAssujettie(partDividendesAssujettieIn: PartDividen
     seuil = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[28]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -376,7 +511,7 @@ export function partDividendesAssujettie(partDividendesAssujettieIn: PartDividen
         partAssujettie__1 = BigInt(0);
      }
   }
-  partAssujettie__2 = R.present([partAssujettie__1, loc[17]] as const);
+  partAssujettie__2 = R.present([partAssujettie__1, loc[27]] as const);
   if (partAssujettie__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -384,7 +519,7 @@ export function partDividendesAssujettie(partDividendesAssujettieIn: PartDividen
     arg = partAssujettie__2.value;
     partAssujettie = arg[0];
   }
-  partRevenusDeCapitaux__1 = R.present([(dividendes - partAssujettie), loc[19]] as const);
+  partRevenusDeCapitaux__1 = R.present([(dividendes - partAssujettie), loc[29]] as const);
   if (partRevenusDeCapitaux__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -427,9 +562,9 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
   plafondAbattement = assietteContributionIn.plafondAbattementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[20]] as const);
+  texte = R.present([result1.texte, loc[30]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[32]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -451,7 +586,7 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
     abattementApplicable__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -472,7 +607,7 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
   else if (abattementApplicable2.tag === "Securitesocialel1363_2025_02_28") {
     abattementApplicable__2 = true;
   }
-  abattementApplicable__3 = R.present([((abattementApplicable__1 || abattementApplicable__2) && (R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)), loc[21]] as const);
+  abattementApplicable__3 = R.present([((abattementApplicable__1 || abattementApplicable__2) && (R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)), loc[31]] as const);
   if (abattementApplicable__3.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -485,7 +620,7 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
   } else {
      tauxAbattement__1 = R.Decimal.of("0");
   }
-  tauxAbattement__2 = R.present([tauxAbattement__1, loc[24]] as const);
+  tauxAbattement__2 = R.present([tauxAbattement__1, loc[34]] as const);
   if (tauxAbattement__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -503,12 +638,12 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
           abattement1__1 = R.multMonRat(montant, tauxAbattement);
        }
     }
-    abattement1 = R.present([abattement1__1, loc[26]] as const);
+    abattement1 = R.present([abattement1__1, loc[36]] as const);
   } else {
      abattement1 = R.absent;
   }
   if (abattement1.tag === "Absent") {
-    abattement__1 = R.present([BigInt(0), loc[25]] as const);
+    abattement__1 = R.present([BigInt(0), loc[35]] as const);
   }
   else if (abattement1.tag === "Present") {
     x = abattement1.value;
@@ -526,7 +661,7 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
   } else {
      assiette__1 = (montant - abattement);
   }
-  assiette__2 = R.present([assiette__1, loc[27]] as const);
+  assiette__2 = R.present([assiette__1, loc[37]] as const);
   if (assiette__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -535,6 +670,402 @@ export function assietteContribution(assietteContributionIn: AssietteContributio
     assiette = arg[0];
   }
   return { abattementApplicable: abattementApplicable, tauxAbattement: tauxAbattement, abattement: abattement, assiette: assiette };
+}
+
+export function assietteDuNonSalarie(assietteDuNonSalarieIn: AssietteDuNonSalarieIn): AssietteDuNonSalarie {
+  let dateAppreciation!: R.CDate;
+  let montant!: R.Money;
+  let plafond!: R.Money;
+  let bornes!: R.Option<readonly [securiteSocialeD136_5.BornesAbattement, R.SourcePosition]>;
+  let result!: securiteSocialeD136_5.BornesAbattement;
+  let result1!: securiteSocialeD136_5.BornesAbattement;
+  let plancher!: R.Money;
+  let plancher__1!: R.Money;
+  let plancher1!: securiteSocialeD136_5.BornesAbattement;
+  let arg!: any;
+  let plancher1__1!: securiteSocialeD136_5.BornesAbattement;
+  let plancher__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafondAbattement!: R.Money;
+  let plafondAbattement__1!: R.Money;
+  let plafondAbattement1!: securiteSocialeD136_5.BornesAbattement;
+  let plafondAbattement1__1!: securiteSocialeD136_5.BornesAbattement;
+  let plafondAbattement__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let abattementIii!: R.Option<readonly [AssietteContribution, R.SourcePosition]>;
+  let result__1!: AssietteContribution;
+  let result1__1!: AssietteContribution;
+  let abattementApplicable!: boolean;
+  let abattementApplicable__1!: AssietteContribution;
+  let abattementApplicable__2!: securiteSocialeD136_5.BornesAbattement;
+  let abattementApplicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let tauxAbattement!: R.Decimal;
+  let tauxAbattement__1!: R.Decimal;
+  let tauxAbattement1!: AssietteContribution;
+  let tauxAbattement__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let abattement!: R.Money;
+  let abattement__1!: R.Money;
+  let abattement1!: AssietteContribution;
+  let abattement__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assiette!: R.Money;
+  let assiette__1!: R.Money;
+  let assiette1!: AssietteContribution;
+  let assiette__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = assietteDuNonSalarieIn.dateAppreciationIn;
+  montant = assietteDuNonSalarieIn.montantIn;
+  plafond = assietteDuNonSalarieIn.plafondIn;
+  result = securiteSocialeD136_5.bornesAbattement({ dateAppreciationIn: dateAppreciation, plafondIn: plafond });
+  result1 = { applicable: result.applicable, fractionPlancher: result.fractionPlancher, fractionPlafond: result.fractionPlafond, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
+  bornes = R.present([result1, loc[38]] as const);
+  if (bornes.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (bornes.tag === "Present") {
+    arg = bornes.value;
+    plancher1 = arg[0];
+  }
+  if (plancher1.applicable) {
+    if (bornes.tag === "Absent") {
+      R.error("NoValue", loc[41]);
+    }
+    else if (bornes.tag === "Present") {
+      arg = bornes.value;
+      plancher1__1 = arg[0];
+    }
+    plancher__1 = plancher1__1.plancher;
+  } else {
+     plancher__1 = BigInt(0);
+  }
+  plancher__2 = R.present([plancher__1, loc[39]] as const);
+  if (plancher__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (plancher__2.tag === "Present") {
+    arg = plancher__2.value;
+    plancher = arg[0];
+  }
+  if (bornes.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (bornes.tag === "Present") {
+    arg = bornes.value;
+    plafondAbattement1 = arg[0];
+  }
+  if (plafondAbattement1.applicable) {
+    if (bornes.tag === "Absent") {
+      R.error("NoValue", loc[44]);
+    }
+    else if (bornes.tag === "Present") {
+      arg = bornes.value;
+      plafondAbattement1__1 = arg[0];
+    }
+    plafondAbattement__1 = plafondAbattement1__1.plafondAbattement;
+  } else {
+     plafondAbattement__1 = BigInt(0);
+  }
+  plafondAbattement__2 = R.present([plafondAbattement__1, loc[42]] as const);
+  if (plafondAbattement__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (plafondAbattement__2.tag === "Present") {
+    arg = plafondAbattement__2.value;
+    plafondAbattement = arg[0];
+  }
+  result__1 = assietteContribution({ dateAppreciationIn: dateAppreciation, montantIn: montant, plancherIn: plancher, plafondAbattementIn: plafondAbattement });
+  result1__1 = { abattementApplicable: result__1.abattementApplicable, tauxAbattement: result__1.tauxAbattement, abattement: result__1.abattement, assiette: result__1.assiette };
+  abattementIii = R.present([result1__1, loc[45]] as const);
+  if (abattementIii.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (abattementIii.tag === "Present") {
+    arg = abattementIii.value;
+    abattementApplicable__1 = arg[0];
+  }
+  if (bornes.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (bornes.tag === "Present") {
+    arg = bornes.value;
+    abattementApplicable__2 = arg[0];
+  }
+  abattementApplicable__3 = R.present([(abattementApplicable__1.abattementApplicable && abattementApplicable__2.applicable), loc[47]] as const);
+  if (abattementApplicable__3.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (abattementApplicable__3.tag === "Present") {
+    arg = abattementApplicable__3.value;
+    abattementApplicable = arg[0];
+  }
+  if (abattementApplicable) {
+    if (abattementIii.tag === "Absent") {
+      R.error("NoValue", loc[50]);
+    }
+    else if (abattementIii.tag === "Present") {
+      arg = abattementIii.value;
+      tauxAbattement1 = arg[0];
+    }
+    tauxAbattement__1 = tauxAbattement1.tauxAbattement;
+  } else {
+     tauxAbattement__1 = R.Decimal.of("0");
+  }
+  tauxAbattement__2 = R.present([tauxAbattement__1, loc[49]] as const);
+  if (tauxAbattement__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (tauxAbattement__2.tag === "Present") {
+    arg = tauxAbattement__2.value;
+    tauxAbattement = arg[0];
+  }
+  if (abattementApplicable) {
+    if (abattementIii.tag === "Absent") {
+      R.error("NoValue", loc[52]);
+    }
+    else if (abattementIii.tag === "Present") {
+      arg = abattementIii.value;
+      abattement1 = arg[0];
+    }
+    abattement__1 = abattement1.abattement;
+  } else {
+     abattement__1 = BigInt(0);
+  }
+  abattement__2 = R.present([abattement__1, loc[51]] as const);
+  if (abattement__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (abattement__2.tag === "Present") {
+    arg = abattement__2.value;
+    abattement = arg[0];
+  }
+  if (abattementApplicable) {
+    if (abattementIii.tag === "Absent") {
+      R.error("NoValue", loc[54]);
+    }
+    else if (abattementIii.tag === "Present") {
+      arg = abattementIii.value;
+      assiette1 = arg[0];
+    }
+    assiette__1 = assiette1.assiette;
+  } else {
+     assiette__1 = montant;
+  }
+  assiette__2 = R.present([assiette__1, loc[53]] as const);
+  if (assiette__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (assiette__2.tag === "Present") {
+    arg = assiette__2.value;
+    assiette = arg[0];
+  }
+  return { plancher: plancher, plafondAbattement: plafondAbattement, abattementApplicable: abattementApplicable, tauxAbattement: tauxAbattement, abattement: abattement, assiette: assiette };
+}
+
+export function partDividendesDuJour(partDividendesDuJourIn: PartDividendesDuJourIn): PartDividendesDuJour {
+  let dateAppreciation!: R.CDate;
+  let dividendes!: R.Money;
+  let capitalEtPrimes!: R.Money;
+  let comptesCourants!: R.Money;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let ancien!: R.Option<readonly [securiteSocialeL131_6.PartDividendesAssujettie, R.SourcePosition]>;
+  let result__1!: securiteSocialeL131_6.PartDividendesAssujettie;
+  let result1__1!: securiteSocialeL131_6.PartDividendesAssujettie;
+  let nouveau!: R.Option<readonly [PartDividendesAssujettie, R.SourcePosition]>;
+  let result__2!: PartDividendesAssujettie;
+  let result1__2!: PartDividendesAssujettie;
+  let article!: ArticleDividendes;
+  let article__1!: ArticleDividendes;
+  let article1!: boolean;
+  let article1__1!: Texte;
+  let arg!: any;
+  let article1__2!: boolean;
+  let article12!: Texte;
+  let article1__3!: boolean;
+  let result__3!: securiteSocialeL131_6.TexteApplicable;
+  let result1__3!: securiteSocialeL131_6.TexteApplicable;
+  let article13!: securiteSocialeL131_6.Texte;
+  let article__2!: R.Option<readonly [ArticleDividendes, R.SourcePosition]>;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let seuil!: R.Money;
+  let seuil__1!: R.Money;
+  let seuil1!: any;
+  let seuil__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let partAssujettie!: R.Money;
+  let partAssujettie__1!: R.Money;
+  let partAssujettie1!: any;
+  let partAssujettie__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = partDividendesDuJourIn.dateAppreciationIn;
+  dividendes = partDividendesDuJourIn.dividendesIn;
+  capitalEtPrimes = partDividendesDuJourIn.capitalEtPrimesIn;
+  comptesCourants = partDividendesDuJourIn.comptesCourantsIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[55]] as const);
+  result__1 = securiteSocialeL131_6.partDividendesAssujettie({ dateAppreciationIn: dateAppreciation, dividendesIn: dividendes, capitalEtPrimesIn: capitalEtPrimes, comptesCourantsIn: comptesCourants });
+  result1__1 = { seuil: result__1.seuil, partAssujettie: result__1.partAssujettie };
+  ancien = R.present([result1__1, loc[56]] as const);
+  result__2 = partDividendesAssujettie({ dateAppreciationIn: dateAppreciation, dividendesIn: dividendes, capitalEtPrimesIn: capitalEtPrimes, comptesCourantsIn: comptesCourants });
+  result1__2 = { fractionSeuil: result__2.fractionSeuil, seuil: result__2.seuil, partAssujettie: result__2.partAssujettie, partRevenusDeCapitaux: result__2.partRevenusDeCapitaux };
+  nouveau = R.present([result1__2, loc[57]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[59]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    article1__1 = arg[0];
+  }
+  if (article1__1.tag === "AucunTexte") {
+    article1 = false;
+  }
+  else if (article1__1.tag === "Securitesocialel1363_2018_09_01") {
+    article1 = false;
+  }
+  else if (article1__1.tag === "Securitesocialel1363_2020_01_01") {
+    article1 = false;
+  }
+  else if (article1__1.tag === "Securitesocialel1363_2023_12_28") {
+    article1 = true;
+  }
+  else if (article1__1.tag === "Securitesocialel1363_2025_02_28") {
+    article1 = false;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[60]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    article12 = arg[0];
+  }
+  if (article12.tag === "AucunTexte") {
+    article1__2 = false;
+  }
+  else if (article12.tag === "Securitesocialel1363_2018_09_01") {
+    article1__2 = false;
+  }
+  else if (article12.tag === "Securitesocialel1363_2020_01_01") {
+    article1__2 = false;
+  }
+  else if (article12.tag === "Securitesocialel1363_2023_12_28") {
+    article1__2 = false;
+  }
+  else if (article12.tag === "Securitesocialel1363_2025_02_28") {
+    article1__2 = true;
+  }
+  if ((article1 || article1__2)) {
+    article__1 = R.inj("ArticleL136_3", R.UNIT, 2);
+  } else {
+     result__3 = securiteSocialeL131_6.texteApplicable({ dateAppreciationIn: dateAppreciation });
+     result1__3 = { texte: result__3.texte };
+     article13 = result1__3.texte;
+     if (article13.tag === "AucunTexte") {
+       article1__3 = true;
+     }
+     else if (article13.tag === "Securitesocialel1316_2018_12_23") {
+       article1__3 = false;
+     }
+     else if (article13.tag === "Securitesocialel1316_2020_01_01") {
+       article1__3 = false;
+     }
+     else if (article13.tag === "Securitesocialel1316_2022_05_15") {
+       article1__3 = false;
+     }
+     else if (article13.tag === "Securitesocialel1316_2023_12_28") {
+       article1__3 = false;
+     }
+     if ((!article1__3)) {
+       article__1 = R.inj("ArticleL131_6", R.UNIT, 1);
+     } else {
+        article__1 = R.inj("AucunArticle", R.UNIT, 0);
+     }
+  }
+  article__2 = R.present([article__1, loc[58]] as const);
+  if (article__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (article__2.tag === "Present") {
+    arg = article__2.value;
+    article = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    applicable__1 = true;
+  }
+  else if (article.tag === "ArticleL131_6") {
+    applicable__1 = false;
+  }
+  else if (article.tag === "ArticleL136_3") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[61]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    seuil__1 = BigInt(0);
+  }
+  else if (article.tag === "ArticleL131_6") {
+    if (ancien.tag === "Absent") {
+      R.error("NoValue", loc[63]);
+    }
+    else if (ancien.tag === "Present") {
+      arg = ancien.value;
+      seuil1 = arg[0];
+    }
+    seuil__1 = seuil1.seuil;
+  }
+  else if (article.tag === "ArticleL136_3") {
+    if (nouveau.tag === "Absent") {
+      R.error("NoValue", loc[64]);
+    }
+    else if (nouveau.tag === "Present") {
+      arg = nouveau.value;
+      seuil1 = arg[0];
+    }
+    seuil__1 = seuil1.seuil;
+  }
+  seuil__2 = R.present([seuil__1, loc[62]] as const);
+  if (seuil__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (seuil__2.tag === "Present") {
+    arg = seuil__2.value;
+    seuil = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    partAssujettie__1 = BigInt(0);
+  }
+  else if (article.tag === "ArticleL131_6") {
+    if (ancien.tag === "Absent") {
+      R.error("NoValue", loc[66]);
+    }
+    else if (ancien.tag === "Present") {
+      arg = ancien.value;
+      partAssujettie1 = arg[0];
+    }
+    partAssujettie__1 = partAssujettie1.partAssujettie;
+  }
+  else if (article.tag === "ArticleL136_3") {
+    if (nouveau.tag === "Absent") {
+      R.error("NoValue", loc[67]);
+    }
+    else if (nouveau.tag === "Present") {
+      arg = nouveau.value;
+      partAssujettie1 = arg[0];
+    }
+    partAssujettie__1 = partAssujettie1.partAssujettie;
+  }
+  partAssujettie__2 = R.present([partAssujettie__1, loc[65]] as const);
+  if (partAssujettie__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (partAssujettie__2.tag === "Present") {
+    arg = partAssujettie__2.value;
+    partAssujettie = arg[0];
+  }
+  return { article: article, applicable: applicable, seuil: seuil, partAssujettie: partAssujettie };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -546,9 +1077,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 8, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[29]] as const);
+  texte__1 = R.present([result1.texte, loc[69]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[68]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -571,7 +1102,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[70]);
   }
   return { texte: texte };
 }
@@ -584,9 +1115,9 @@ export function testDividendes(testDividendesIn: TestDividendesIn): TestDividend
   let arg!: readonly [PartDividendesAssujettie, R.SourcePosition];
   result = partDividendesAssujettie({ dateAppreciationIn: R.date(2026, 6, 30), dividendesIn: BigInt(2000000), capitalEtPrimesIn: BigInt(1000000), comptesCourantsIn: BigInt(500000) });
   result1 = { fractionSeuil: result.fractionSeuil, seuil: result.seuil, partAssujettie: result.partAssujettie, partRevenusDeCapitaux: result.partRevenusDeCapitaux };
-  r__1 = R.present([result1, loc[32]] as const);
+  r__1 = R.present([result1, loc[72]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[71]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -594,15 +1125,15 @@ export function testDividendes(testDividendesIn: TestDividendesIn): TestDividend
   }
   if ((!(r.seuil === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(r.partAssujettie === BigInt(1850000)))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(r.partRevenusDeCapitaux === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[75]);
   }
   return { r: r };
 }
@@ -615,9 +1146,9 @@ export function testDividendesSousLeSeuil(testDividendesSousLeSeuilIn: TestDivid
   let arg!: readonly [PartDividendesAssujettie, R.SourcePosition];
   result = partDividendesAssujettie({ dateAppreciationIn: R.date(2019, 6, 30), dividendesIn: BigInt(150000), capitalEtPrimesIn: BigInt(1000000), comptesCourantsIn: BigInt(500000) });
   result1 = { fractionSeuil: result.fractionSeuil, seuil: result.seuil, partAssujettie: result.partAssujettie, partRevenusDeCapitaux: result.partRevenusDeCapitaux };
-  r__1 = R.present([result1, loc[37]] as const);
+  r__1 = R.present([result1, loc[77]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[76]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -625,11 +1156,11 @@ export function testDividendesSousLeSeuil(testDividendesSousLeSeuilIn: TestDivid
   }
   if ((!(r.partAssujettie === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(r.partRevenusDeCapitaux === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[79]);
   }
   return { r: r };
 }
@@ -642,9 +1173,9 @@ export function testDividendesAuDelaDe2Puissance31(testDividendesAuDelaDe2Puissa
   let arg!: readonly [PartDividendesAssujettie, R.SourcePosition];
   result = partDividendesAssujettie({ dateAppreciationIn: R.date(2026, 6, 30), dividendesIn: BigInt(5000000000), capitalEtPrimesIn: BigInt(10000000000), comptesCourantsIn: BigInt(0) });
   result1 = { fractionSeuil: result.fractionSeuil, seuil: result.seuil, partAssujettie: result.partAssujettie, partRevenusDeCapitaux: result.partRevenusDeCapitaux };
-  r__1 = R.present([result1, loc[41]] as const);
+  r__1 = R.present([result1, loc[81]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[80]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -652,7 +1183,7 @@ export function testDividendesAuDelaDe2Puissance31(testDividendesAuDelaDe2Puissa
   }
   if ((!(r.partAssujettie === BigInt(4000000000)))) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { r: r };
 }
@@ -665,9 +1196,9 @@ export function testAbattement(testAbattementIn: TestAbattementIn): TestAbatteme
   let arg!: readonly [AssietteContribution, R.SourcePosition];
   result = assietteContribution({ dateAppreciationIn: R.date(2026, 6, 30), montantIn: BigInt(6000000), plancherIn: BigInt(84586), plafondAbattementIn: BigInt(6247800) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r__1 = R.present([result1, loc[44]] as const);
+  r__1 = R.present([result1, loc[84]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[83]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -675,15 +1206,15 @@ export function testAbattement(testAbattementIn: TestAbattementIn): TestAbatteme
   }
   if ((!r.abattementApplicable)) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(r.abattement === BigInt(1560000)))) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(r.assiette === BigInt(4440000)))) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[87]);
   }
   return { r: r };
 }
@@ -696,9 +1227,9 @@ export function testAbattementPlancher(testAbattementPlancherIn: TestAbattementP
   let arg!: readonly [AssietteContribution, R.SourcePosition];
   result = assietteContribution({ dateAppreciationIn: R.date(2026, 6, 30), montantIn: BigInt(200000), plancherIn: BigInt(84586), plafondAbattementIn: BigInt(6247800) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r__1 = R.present([result1, loc[49]] as const);
+  r__1 = R.present([result1, loc[89]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[88]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -706,11 +1237,11 @@ export function testAbattementPlancher(testAbattementPlancherIn: TestAbattementP
   }
   if ((!(r.abattement === BigInt(84586)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(r.assiette === BigInt(115414)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[91]);
   }
   return { r: r };
 }
@@ -723,9 +1254,9 @@ export function testAbattementSousLePlancher(testAbattementSousLePlancherIn: Tes
   let arg!: readonly [AssietteContribution, R.SourcePosition];
   result = assietteContribution({ dateAppreciationIn: R.date(2026, 6, 30), montantIn: BigInt(50000), plancherIn: BigInt(84586), plafondAbattementIn: BigInt(6247800) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r__1 = R.present([result1, loc[53]] as const);
+  r__1 = R.present([result1, loc[93]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[92]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -733,11 +1264,11 @@ export function testAbattementSousLePlancher(testAbattementSousLePlancherIn: Tes
   }
   if ((!(r.abattement === BigInt(84586)))) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!(r.assiette === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[95]);
   }
   return { r: r };
 }
@@ -750,9 +1281,9 @@ export function testAbattementPlafond(testAbattementPlafondIn: TestAbattementPla
   let arg!: readonly [AssietteContribution, R.SourcePosition];
   result = assietteContribution({ dateAppreciationIn: R.date(2026, 6, 30), montantIn: BigInt(3000000000), plancherIn: BigInt(84586), plafondAbattementIn: BigInt(6247800) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r__1 = R.present([result1, loc[57]] as const);
+  r__1 = R.present([result1, loc[97]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[96]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -760,15 +1291,15 @@ export function testAbattementPlafond(testAbattementPlafondIn: TestAbattementPla
   }
   if ((!(r.abattement === BigInt(6247800)))) {
     r;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[98]);
   }
   if ((!(R.compareRat(r.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[99]);
   }
   if ((!(r.assiette === BigInt(2993752200)))) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[100]);
   }
   return { r: r };
 }
@@ -781,9 +1312,9 @@ export function testAvantLaReforme(testAvantLaReformeIn: TestAvantLaReformeIn): 
   let arg!: readonly [AssietteContribution, R.SourcePosition];
   result = assietteContribution({ dateAppreciationIn: R.date(2024, 6, 30), montantIn: BigInt(6000000), plancherIn: BigInt(81608), plafondAbattementIn: BigInt(6027840) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r__1 = R.present([result1, loc[62]] as const);
+  r__1 = R.present([result1, loc[102]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[101]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -791,19 +1322,19 @@ export function testAvantLaReforme(testAvantLaReformeIn: TestAvantLaReformeIn): 
   }
   if ((!(!r.abattementApplicable))) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!(R.compareRat(r.tauxAbattement, R.Decimal.of("0")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[104]);
   }
   if ((!(r.abattement === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(r.assiette === BigInt(6000000)))) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[106]);
   }
   return { r: r };
 }
@@ -816,9 +1347,9 @@ export function testPremierJanvier2025(testPremierJanvier2025In: TestPremierJanv
   let arg!: readonly [AssietteContribution, R.SourcePosition];
   result = assietteContribution({ dateAppreciationIn: R.date(2025, 1, 1), montantIn: BigInt(1000000), plancherIn: BigInt(82896), plafondAbattementIn: BigInt(6123000) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r__1 = R.present([result1, loc[68]] as const);
+  r__1 = R.present([result1, loc[108]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[107]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -826,11 +1357,11 @@ export function testPremierJanvier2025(testPremierJanvier2025In: TestPremierJanv
   }
   if ((!(r.abattement === BigInt(260000)))) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[109]);
   }
   if ((!(R.compareRat(r.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[110]);
   }
   return { r: r };
 }
@@ -843,9 +1374,9 @@ export function testParametres(testParametresIn: TestParametresIn): TestParametr
   let arg!: readonly [PartDividendesAssujettie, R.SourcePosition];
   result = partDividendesAssujettie({ dateAppreciationIn: R.date(2025, 2, 28), dividendesIn: BigInt(0), capitalEtPrimesIn: BigInt(0), comptesCourantsIn: BigInt(0) });
   result1 = { fractionSeuil: result.fractionSeuil, seuil: result.seuil, partAssujettie: result.partAssujettie, partRevenusDeCapitaux: result.partRevenusDeCapitaux };
-  r__1 = R.present([result1, loc[72]] as const);
+  r__1 = R.present([result1, loc[112]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[111]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -853,7 +1384,7 @@ export function testParametres(testParametresIn: TestParametresIn): TestParametr
   }
   if ((!(R.compareRat(r.fractionSeuil, R.Decimal.of("1/10")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[113]);
   }
   return { r: r };
 }
@@ -870,9 +1401,9 @@ export function testTauxAbattement(testTauxAbattementIn: TestTauxAbattementIn): 
   let r2024__1!: R.Option<readonly [AssietteContribution, R.SourcePosition]>;
   result = assietteContribution({ dateAppreciationIn: R.date(2025, 1, 1), montantIn: BigInt(0), plancherIn: BigInt(0), plafondAbattementIn: BigInt(0) });
   result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
-  r2025__1 = R.present([result1, loc[76]] as const);
+  r2025__1 = R.present([result1, loc[116]] as const);
   if (r2025__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[114]);
   }
   else if (r2025__1.tag === "Present") {
     arg = r2025__1.value;
@@ -880,9 +1411,9 @@ export function testTauxAbattement(testTauxAbattementIn: TestTauxAbattementIn): 
   }
   result__1 = assietteContribution({ dateAppreciationIn: R.date(2024, 12, 31), montantIn: BigInt(0), plancherIn: BigInt(0), plafondAbattementIn: BigInt(0) });
   result1__1 = { abattementApplicable: result__1.abattementApplicable, tauxAbattement: result__1.tauxAbattement, abattement: result__1.abattement, assiette: result__1.assiette };
-  r2024__1 = R.present([result1__1, loc[77]] as const);
+  r2024__1 = R.present([result1__1, loc[117]] as const);
   if (r2024__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[115]);
   }
   else if (r2024__1.tag === "Present") {
     arg = r2024__1.value;
@@ -890,13 +1421,231 @@ export function testTauxAbattement(testTauxAbattementIn: TestTauxAbattementIn): 
   }
   if ((!(R.compareRat(r2025.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
     r2025;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(R.compareRat(r2024.tauxAbattement, R.Decimal.of("0")) === 0))) {
     r2024;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[119]);
   }
   return { r2025: r2025, r2024: r2024 };
+}
+
+export function testAssietteDuNonSalarie(testAssietteDuNonSalarieIn: TestAssietteDuNonSalarieIn): TestAssietteDuNonSalarie {
+  let r2024!: AssietteDuNonSalarie;
+  let result!: AssietteDuNonSalarie;
+  let result1!: AssietteDuNonSalarie;
+  let r2024__1!: R.Option<readonly [AssietteDuNonSalarie, R.SourcePosition]>;
+  let arg!: readonly [AssietteDuNonSalarie, R.SourcePosition];
+  let r2026!: AssietteDuNonSalarie;
+  let result__1!: AssietteDuNonSalarie;
+  let result1__1!: AssietteDuNonSalarie;
+  let r2026__1!: R.Option<readonly [AssietteDuNonSalarie, R.SourcePosition]>;
+  let plafonne!: AssietteDuNonSalarie;
+  let result__2!: AssietteDuNonSalarie;
+  let result1__2!: AssietteDuNonSalarie;
+  let plafonne__1!: R.Option<readonly [AssietteDuNonSalarie, R.SourcePosition]>;
+  let grand!: AssietteDuNonSalarie;
+  let result__3!: AssietteDuNonSalarie;
+  let result1__3!: AssietteDuNonSalarie;
+  let grand__1!: R.Option<readonly [AssietteDuNonSalarie, R.SourcePosition]>;
+  result = assietteDuNonSalarie({ dateAppreciationIn: R.date(2024, 12, 31), montantIn: BigInt(6000000), plafondIn: BigInt(4636800) });
+  result1 = { plancher: result.plancher, plafondAbattement: result.plafondAbattement, abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
+  r2024__1 = R.present([result1, loc[124]] as const);
+  if (r2024__1.tag === "Absent") {
+    R.error("NoValue", loc[120]);
+  }
+  else if (r2024__1.tag === "Present") {
+    arg = r2024__1.value;
+    r2024 = arg[0];
+  }
+  result__1 = assietteDuNonSalarie({ dateAppreciationIn: R.date(2026, 1, 1), montantIn: BigInt(6000000), plafondIn: BigInt(4806000) });
+  result1__1 = { plancher: result__1.plancher, plafondAbattement: result__1.plafondAbattement, abattementApplicable: result__1.abattementApplicable, tauxAbattement: result__1.tauxAbattement, abattement: result__1.abattement, assiette: result__1.assiette };
+  r2026__1 = R.present([result1__1, loc[125]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[121]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__2 = assietteDuNonSalarie({ dateAppreciationIn: R.date(2026, 1, 1), montantIn: BigInt(30000000), plafondIn: BigInt(4806000) });
+  result1__2 = { plancher: result__2.plancher, plafondAbattement: result__2.plafondAbattement, abattementApplicable: result__2.abattementApplicable, tauxAbattement: result__2.tauxAbattement, abattement: result__2.abattement, assiette: result__2.assiette };
+  plafonne__1 = R.present([result1__2, loc[126]] as const);
+  if (plafonne__1.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (plafonne__1.tag === "Present") {
+    arg = plafonne__1.value;
+    plafonne = arg[0];
+  }
+  result__3 = assietteDuNonSalarie({ dateAppreciationIn: R.date(2026, 1, 1), montantIn: BigInt(3000000000), plafondIn: BigInt(4806000) });
+  result1__3 = { plancher: result__3.plancher, plafondAbattement: result__3.plafondAbattement, abattementApplicable: result__3.abattementApplicable, tauxAbattement: result__3.tauxAbattement, abattement: result__3.abattement, assiette: result__3.assiette };
+  grand__1 = R.present([result1__3, loc[127]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(!r2024.abattementApplicable))) {
+    r2024;
+    R.error("AssertionFailed", loc[128]);
+  }
+  if ((!(r2024.assiette === BigInt(6000000)))) {
+    r2024;
+    R.error("AssertionFailed", loc[129]);
+  }
+  if ((!(r2026.plancher === BigInt(84586)))) {
+    r2026;
+    R.error("AssertionFailed", loc[130]);
+  }
+  if ((!(r2026.plafondAbattement === BigInt(6247800)))) {
+    r2026;
+    R.error("AssertionFailed", loc[131]);
+  }
+  if ((!(R.compareRat(r2026.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
+    r2026;
+    R.error("AssertionFailed", loc[132]);
+  }
+  if ((!(r2026.abattement === BigInt(1560000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[133]);
+  }
+  if ((!(r2026.assiette === BigInt(4440000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[134]);
+  }
+  if ((!(plafonne.abattement === BigInt(6247800)))) {
+    plafonne;
+    R.error("AssertionFailed", loc[135]);
+  }
+  if ((!(plafonne.assiette === BigInt(23752200)))) {
+    plafonne;
+    R.error("AssertionFailed", loc[136]);
+  }
+  if ((!(grand.assiette === BigInt(2993752200)))) {
+    grand;
+    R.error("AssertionFailed", loc[137]);
+  }
+  return { r2024: r2024, r2026: r2026, plafonne: plafonne, grand: grand };
+}
+
+export function testPartDividendesDuJour(testPartDividendesDuJourIn: TestPartDividendesDuJourIn): TestPartDividendesDuJour {
+  let avant!: PartDividendesDuJour;
+  let result!: PartDividendesDuJour;
+  let result1!: PartDividendesDuJour;
+  let avant__1!: R.Option<readonly [PartDividendesDuJour, R.SourcePosition]>;
+  let arg!: readonly [PartDividendesDuJour, R.SourcePosition];
+  let veille!: PartDividendesDuJour;
+  let result__1!: PartDividendesDuJour;
+  let result1__1!: PartDividendesDuJour;
+  let veille__1!: R.Option<readonly [PartDividendesDuJour, R.SourcePosition]>;
+  let premierJour!: PartDividendesDuJour;
+  let result__2!: PartDividendesDuJour;
+  let result1__2!: PartDividendesDuJour;
+  let premierJour__1!: R.Option<readonly [PartDividendesDuJour, R.SourcePosition]>;
+  let grand!: PartDividendesDuJour;
+  let result__3!: PartDividendesDuJour;
+  let result1__3!: PartDividendesDuJour;
+  let grand__1!: R.Option<readonly [PartDividendesDuJour, R.SourcePosition]>;
+  let testPartDividendesDuJour__1!: boolean;
+  let testPartDividendesDuJour1!: ArticleDividendes;
+  let testPartDividendesDuJour__2!: boolean;
+  let testPartDividendesDuJour2!: ArticleDividendes;
+  result = partDividendesDuJour({ dateAppreciationIn: R.date(2018, 8, 31), dividendesIn: BigInt(2000000), capitalEtPrimesIn: BigInt(1000000), comptesCourantsIn: BigInt(500000) });
+  result1 = { article: result.article, applicable: result.applicable, seuil: result.seuil, partAssujettie: result.partAssujettie };
+  avant__1 = R.present([result1, loc[142]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[138]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = partDividendesDuJour({ dateAppreciationIn: R.date(2023, 12, 27), dividendesIn: BigInt(2000000), capitalEtPrimesIn: BigInt(1000000), comptesCourantsIn: BigInt(500000) });
+  result1__1 = { article: result__1.article, applicable: result__1.applicable, seuil: result__1.seuil, partAssujettie: result__1.partAssujettie };
+  veille__1 = R.present([result1__1, loc[143]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[139]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  result__2 = partDividendesDuJour({ dateAppreciationIn: R.date(2023, 12, 28), dividendesIn: BigInt(2000000), capitalEtPrimesIn: BigInt(1000000), comptesCourantsIn: BigInt(500000) });
+  result1__2 = { article: result__2.article, applicable: result__2.applicable, seuil: result__2.seuil, partAssujettie: result__2.partAssujettie };
+  premierJour__1 = R.present([result1__2, loc[144]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[140]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__3 = partDividendesDuJour({ dateAppreciationIn: R.date(2026, 6, 30), dividendesIn: BigInt(5000000000), capitalEtPrimesIn: BigInt(10000000000), comptesCourantsIn: BigInt(0) });
+  result1__3 = { article: result__3.article, applicable: result__3.applicable, seuil: result__3.seuil, partAssujettie: result__3.partAssujettie };
+  grand__1 = R.present([result1__3, loc[145]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[141]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[146]);
+  }
+  if ((!(avant.partAssujettie === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[147]);
+  }
+  testPartDividendesDuJour1 = veille.article;
+  if (testPartDividendesDuJour1.tag === "AucunArticle") {
+    testPartDividendesDuJour__1 = false;
+  }
+  else if (testPartDividendesDuJour1.tag === "ArticleL131_6") {
+    testPartDividendesDuJour__1 = true;
+  }
+  else if (testPartDividendesDuJour1.tag === "ArticleL136_3") {
+    testPartDividendesDuJour__1 = false;
+  }
+  if ((!testPartDividendesDuJour__1)) {
+    veille;
+    R.error("AssertionFailed", loc[148]);
+  }
+  if ((!(veille.seuil === BigInt(150000)))) {
+    veille;
+    R.error("AssertionFailed", loc[149]);
+  }
+  if ((!(veille.partAssujettie === BigInt(1850000)))) {
+    veille;
+    R.error("AssertionFailed", loc[150]);
+  }
+  testPartDividendesDuJour2 = premierJour.article;
+  if (testPartDividendesDuJour2.tag === "AucunArticle") {
+    testPartDividendesDuJour__2 = false;
+  }
+  else if (testPartDividendesDuJour2.tag === "ArticleL131_6") {
+    testPartDividendesDuJour__2 = false;
+  }
+  else if (testPartDividendesDuJour2.tag === "ArticleL136_3") {
+    testPartDividendesDuJour__2 = true;
+  }
+  if ((!testPartDividendesDuJour__2)) {
+    premierJour;
+    R.error("AssertionFailed", loc[151]);
+  }
+  if ((!(premierJour.partAssujettie === BigInt(1850000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[152]);
+  }
+  if ((!(grand.partAssujettie === BigInt(4000000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[153]);
+  }
+  return { avant: avant, veille: veille, premierJour: premierJour, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -905,9 +1654,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[28], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[68], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1180,6 +1929,180 @@ export const __tests: Record<string, () => unknown> = {
     }
     testTauxAbattementTest = testTauxAbattement1;
     return testTauxAbattementTest;
+  },
+  "TestAssietteDuNonSalarié": () => {
+    let testAssietteDuNonSalarie1!: TestAssietteDuNonSalarie;
+    let testAssietteDuNonSalarieTest!: TestAssietteDuNonSalarie;
+    testAssietteDuNonSalarie1 = testAssietteDuNonSalarie({  });
+    if ((!(testAssietteDuNonSalarie1.r2024.plancher === BigInt(0)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2024.plafondAbattement === BigInt(0)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2024.abattementApplicable === false))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[11], "Automatic test for abattement_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAssietteDuNonSalarie1.r2024.tauxAbattement, R.Decimal.of("0")) === 0))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for taux_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2024.abattement === BigInt(0)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2024.assiette === BigInt(6000000)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2026.plancher === BigInt(84586)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2026.plafondAbattement === BigInt(6247800)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2026.abattementApplicable === true))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[11], "Automatic test for abattement_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAssietteDuNonSalarie1.r2026.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for taux_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2026.abattement === BigInt(1560000)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.r2026.assiette === BigInt(4440000)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.plafonne.plancher === BigInt(84586)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.plafonne.plafondAbattement === BigInt(6247800)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.plafonne.abattementApplicable === true))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[11], "Automatic test for abattement_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAssietteDuNonSalarie1.plafonne.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for taux_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.plafonne.abattement === BigInt(6247800)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.plafonne.assiette === BigInt(23752200)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.grand.plancher === BigInt(84586)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.grand.plafondAbattement === BigInt(6247800)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.grand.abattementApplicable === true))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[11], "Automatic test for abattement_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAssietteDuNonSalarie1.grand.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[12], "Automatic test for taux_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.grand.abattement === BigInt(6247800)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[13], "Automatic test for abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAssietteDuNonSalarie1.grand.assiette === BigInt(2993752200)))) {
+      testAssietteDuNonSalarie1;
+      R.error("AssertionFailed", loc[14], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    testAssietteDuNonSalarieTest = testAssietteDuNonSalarie1;
+    return testAssietteDuNonSalarieTest;
+  },
+  "TestPartDividendesDuJour": () => {
+    let testPartDividendesDuJour1!: TestPartDividendesDuJour;
+    let testPartDividendesDuJourTest!: TestPartDividendesDuJour;
+    testPartDividendesDuJour1 = testPartDividendesDuJour({  });
+    if ((!R.eq(loc[15], testPartDividendesDuJour1.avant.article, R.inj("AucunArticle", R.UNIT, 0)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.avant.applicable === false))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.avant.seuil === BigInt(0)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.avant.partAssujettie === BigInt(0)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[18], "Automatic test for part_assujettie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testPartDividendesDuJour1.veille.article, R.inj("ArticleL131_6", R.UNIT, 1)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.veille.applicable === true))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.veille.seuil === BigInt(150000)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.veille.partAssujettie === BigInt(1850000)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[18], "Automatic test for part_assujettie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testPartDividendesDuJour1.premierJour.article, R.inj("ArticleL136_3", R.UNIT, 2)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.premierJour.applicable === true))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.premierJour.seuil === BigInt(150000)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.premierJour.partAssujettie === BigInt(1850000)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[18], "Automatic test for part_assujettie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testPartDividendesDuJour1.grand.article, R.inj("ArticleL136_3", R.UNIT, 2)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.grand.applicable === true))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.grand.seuil === BigInt(1000000000)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPartDividendesDuJour1.grand.partAssujettie === BigInt(4000000000)))) {
+      testPartDividendesDuJour1;
+      R.error("AssertionFailed", loc[18], "Automatic test for part_assujettie: inconsistency between interpreter and runtime detected");
+    }
+    testPartDividendesDuJourTest = testPartDividendesDuJour1;
+    return testPartDividendesDuJourTest;
   },
 }
 

@@ -1,5 +1,8 @@
 > Module Travail_d1226_5
 
+> Usage de Travail_d1226_1
+> Usage de Travail_d1226_3
+
 ## Code du travail, article D1226-5
 
 _Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 1 : Absences pour maladie ou accident_
@@ -12,6 +15,11 @@ seule part des prestations résultant des versements de l'employeur.
 Lectures retenues : les allocations et la part de la prévoyance financée par
 l'employeur sont des entrées sur la même période ; l'indemnité n'est jamais
 négative. Rédaction du 1er mai 2008 seule tenue ; avant, aucune règle.
+
+MaintienDeSalaire enchaîne l'article D. 1226-1 et celui-ci : les jours de
+carence, à 90 % et aux deux tiers et le montant garanti d'un arrêt
+(articles D. 1226-1 à D. 1226-4), puis l'indemnité complémentaire qui en
+déduit les allocations.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -32,6 +40,28 @@ déclaration champ d'application Complément:
   entrée prévoyance_part_employeur contenu argent
   interne texte contenu Texte
   résultat applicable contenu booléen
+  résultat indemnité_complémentaire contenu argent
+
+déclaration champ d'application MaintienDeSalaire:
+  # Premier jour de l'absence.
+  entrée date_appréciation contenu date
+  entrée origine contenu Travail_d1226_3.OrigineArrêt
+  # Jours calendaires de l'arrêt.
+  entrée jours_absence contenu entier
+  entrée années_ancienneté contenu entier
+  entrée jours_déjà_à_90 contenu entier
+  entrée jours_déjà_aux_deux_tiers contenu entier
+  # Rémunération brute journalière que le salarié aurait perçue.
+  entrée rémunération_journalière contenu argent
+  entrée indemnités_journalières contenu argent
+  entrée prévoyance_part_employeur contenu argent
+  interne indemnité contenu Travail_d1226_1.Indemnité
+  interne complément contenu Complément
+  résultat applicable contenu booléen
+  résultat jours_carence contenu entier
+  résultat jours_à_90 contenu entier
+  résultat jours_aux_deux_tiers contenu entier
+  résultat garantie contenu argent
   résultat indemnité_complémentaire contenu argent
 ```
 
@@ -74,6 +104,34 @@ champ d'application Complément:
       (garantie - indemnités_journalières - prévoyance_part_employeur), 0 €
 ```
 
+### Maintien de salaire
+
+```catala
+champ d'application MaintienDeSalaire:
+  définition indemnité égal à
+    résultat de Travail_d1226_1.Indemnité avec {
+      -- date_appréciation: date_appréciation
+      -- origine: origine
+      -- jours_absence: jours_absence
+      -- années_ancienneté: années_ancienneté
+      -- jours_déjà_à_90: jours_déjà_à_90
+      -- jours_déjà_aux_deux_tiers: jours_déjà_aux_deux_tiers
+      -- rémunération_journalière: rémunération_journalière }
+  définition complément égal à
+    résultat de Complément avec {
+      -- date_appréciation: date_appréciation
+      -- garantie: indemnité.garantie
+      -- indemnités_journalières: indemnités_journalières
+      -- prévoyance_part_employeur: prévoyance_part_employeur }
+  définition applicable égal à indemnité.applicable et complément.applicable
+  définition jours_carence égal à indemnité.jours_carence
+  définition jours_à_90 égal à indemnité.jours_à_90
+  définition jours_aux_deux_tiers égal à indemnité.jours_aux_deux_tiers
+  définition garantie égal à indemnité.garantie
+  définition indemnité_complémentaire égal à
+    complément.indemnité_complémentaire
+```
+
 ### Tests
 
 ```catala
@@ -114,4 +172,57 @@ champ d'application TestComplément:
     -- date_appréciation: |2026-02-02| -- garantie: 27 000 000 €
     -- indemnités_journalières: 1 000 000 € -- prévoyance_part_employeur: 0 € }
   assertion grand.indemnité_complémentaire = 26 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMaintienDeSalaire:
+  résultat maladie contenu MaintienDeSalaire
+  résultat accident contenu MaintienDeSalaire
+  résultat grand contenu MaintienDeSalaire
+  résultat avant contenu MaintienDeSalaire
+
+champ d'application TestMaintienDeSalaire:
+  # Arrêt maladie de 20 jours, trois ans d'ancienneté, 100 € par jour, 390 €
+  # d'indemnités journalières.
+  définition maladie égal à résultat de MaintienDeSalaire avec {
+    -- date_appréciation: |2026-02-02|
+    -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 20 -- années_ancienneté: 3
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 100 €
+    -- indemnités_journalières: 390 € -- prévoyance_part_employeur: 0 € }
+  définition accident égal à résultat de MaintienDeSalaire avec {
+    -- date_appréciation: |2026-02-02|
+    -- origine: Travail_d1226_3.OrigineArrêt.AccidentDuTravailOuMaladieProfessionnelle
+    -- jours_absence: 20 -- années_ancienneté: 3
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 100 €
+    -- indemnités_journalières: 390 € -- prévoyance_part_employeur: 0 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de MaintienDeSalaire avec {
+    -- date_appréciation: |2026-02-02|
+    -- origine: Travail_d1226_3.OrigineArrêt.AccidentDuTravailOuMaladieProfessionnelle
+    -- jours_absence: 30 -- années_ancienneté: 3
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 1 000 000 €
+    -- indemnités_journalières: 0 € -- prévoyance_part_employeur: 0 € }
+  définition avant égal à résultat de MaintienDeSalaire avec {
+    -- date_appréciation: |2008-04-30|
+    -- origine: Travail_d1226_3.OrigineArrêt.AutreCause
+    -- jours_absence: 20 -- années_ancienneté: 3
+    -- jours_déjà_à_90: 0 -- jours_déjà_aux_deux_tiers: 0
+    -- rémunération_journalière: 100 €
+    -- indemnités_journalières: 390 € -- prévoyance_part_employeur: 0 € }
+  assertion non avant.applicable
+  assertion avant.indemnité_complémentaire = 0 €
+  assertion maladie.applicable
+  assertion maladie.jours_carence = 7
+  assertion maladie.jours_à_90 = 13
+  assertion maladie.garantie = 1 170 €
+  assertion maladie.indemnité_complémentaire = 780 €
+  assertion accident.jours_carence = 0
+  assertion accident.garantie = 1 800 €
+  assertion accident.indemnité_complémentaire = 1 410 €
+  assertion grand.indemnité_complémentaire = 27 000 000 €
 ```

@@ -2,10 +2,15 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDuPlafond,
+  plafondDuJour,
   texteApplicable,
   valeursPlafond,
 } from '../generated/Securite_sociale_d242_19.js'
 export type {
+  Plafond,
+  PlafondDuJour,
+  PlafondDuJourIn,
   TexteApplicable,
   TexteApplicableIn,
   ValeursPlafond,

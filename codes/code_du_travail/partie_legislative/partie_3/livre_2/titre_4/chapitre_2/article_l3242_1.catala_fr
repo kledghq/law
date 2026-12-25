@@ -1,6 +1,25 @@
 > Module Travail_l3242_1
 
 > Usage de Travail_l3121_27
+> Usage de Arrete_2021_09_27_126026_2
+> Usage de Arrete_2022_04_19_602317_2
+> Usage de Arrete_2022_07_29_113517_2
+> Usage de Arrete_2023_04_26_495817_2
+> Usage de Arrete_2026_05_22_126589_1
+> Usage de Decret_2013_1190_1
+> Usage de Decret_2014_1569_1
+> Usage de Decret_2015_1688_1
+> Usage de Decret_2016_1818_1
+> Usage de Decret_2017_1719_1
+> Usage de Decret_2018_1173_1
+> Usage de Decret_2019_1387_1
+> Usage de Decret_2020_1598_1
+> Usage de Decret_2021_1741_1
+> Usage de Decret_2022_1608_1
+> Usage de Decret_2023_1216_1
+> Usage de Decret_2024_951_1
+> Usage de Decret_2025_1228_1
+> Usage de Decret_2026_1082_1
 
 ## Code du travail, article L3242-1
 
@@ -36,6 +55,15 @@ qui donne les montants mensuels du SMIC publiés (1 801,80 € pour 11,88 €,
 1 766,92 € pour 11,65 €) ; multiplier par 151,67 donnerait 1 801,84 € et
 1 766,96 €.
 
+Le champ SalaireMinimumDuJour donne le SMIC d'un jour : le montant horaire du
+dernier décret « portant relèvement du salaire minimum de croissance » ou
+arrêté de relèvement en cours d'année (articles L. 3231-5 à L. 3231-11) dont
+la date d'effet est passée, chacun dans son module, à compter du 1er janvier
+2014 (tous restent en vigueur une fois publiés) ; à Mayotte, le montant que
+ces textes fixent à partir de 2018 ; et le montant mensuel pour la durée
+légale de l'alinéa 2, connu à compter du 10 août 2016 (article L. 3121-27).
+Pas de règle avant 2014, ni à Mayotte avant 2018.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -65,6 +93,69 @@ déclaration champ d'application PaiementMensuel:
   résultat dernier_jour_admis contenu date
   résultat acompte contenu argent
   résultat conforme contenu booléen
+
+déclaration énumération TexteDuSmic:
+  -- AucunSmic
+  -- Décret_2013_1190
+  -- Décret_2014_1569
+  -- Décret_2015_1688
+  -- Décret_2016_1818
+  -- Décret_2017_1719
+  -- Décret_2018_1173
+  -- Décret_2019_1387
+  -- Décret_2020_1598
+  -- Arrêté_2021_09_27
+  -- Décret_2021_1741
+  -- Arrêté_2022_04_19
+  -- Arrêté_2022_07_29
+  -- Décret_2022_1608
+  -- Arrêté_2023_04_26
+  -- Décret_2023_1216
+  -- Décret_2024_951
+  -- Décret_2025_1228
+  -- Arrêté_2026_05_22
+  -- Décret_2026_1082
+
+déclaration structure Smic:
+  donnée texte contenu TexteDuSmic
+  donnée date_effet contenu date
+  donnée montant_fixé contenu booléen
+  donnée montant_horaire contenu argent
+
+déclaration champ d'application SalaireMinimumDuJour:
+  entrée date_appréciation contenu date
+  # Le montant de Mayotte.
+  entrée mayotte contenu booléen
+  interne s0 contenu Decret_2013_1190_1.SalaireMinimum
+  interne s1 contenu Decret_2014_1569_1.SalaireMinimum
+  interne s2 contenu Decret_2015_1688_1.SalaireMinimum
+  interne s3 contenu Decret_2016_1818_1.SalaireMinimum
+  interne s4 contenu Decret_2017_1719_1.SalaireMinimum
+  interne s5 contenu Decret_2018_1173_1.SalaireMinimum
+  interne s6 contenu Decret_2019_1387_1.SalaireMinimum
+  interne s7 contenu Decret_2020_1598_1.SalaireMinimum
+  interne s8 contenu Arrete_2021_09_27_126026_2.SalaireMinimum
+  interne s9 contenu Decret_2021_1741_1.SalaireMinimum
+  interne s10 contenu Arrete_2022_04_19_602317_2.SalaireMinimum
+  interne s11 contenu Arrete_2022_07_29_113517_2.SalaireMinimum
+  interne s12 contenu Decret_2022_1608_1.SalaireMinimum
+  interne s13 contenu Arrete_2023_04_26_495817_2.SalaireMinimum
+  interne s14 contenu Decret_2023_1216_1.SalaireMinimum
+  interne s15 contenu Decret_2024_951_1.SalaireMinimum
+  interne s16 contenu Decret_2025_1228_1.SalaireMinimum
+  interne s17 contenu Arrete_2026_05_22_126589_1.SalaireMinimum
+  interne s18 contenu Decret_2026_1082_1.SalaireMinimum
+  interne choix contenu Smic
+  # Un texte tenu fixe le montant à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat texte_du_smic contenu TexteDuSmic
+  # « à compter du » : jour d'effet du montant.
+  résultat date_effet contenu date
+  résultat montant_horaire contenu argent
+  # La durée légale hebdomadaire est tenue (à compter du 10 août 2016).
+  résultat mensuel_connu contenu booléen
+  résultat heures_mensuelles contenu décimal
+  résultat montant_mensuel contenu argent
 ```
 
 ### Texte applicable
@@ -134,6 +225,298 @@ champ d'application PaiementMensuel:
   # Alinéa 3, seconde phrase : l'acompte d'une quinzaine, à la demande.
   définition acompte égal à
     si s_applique et acompte_demandé alors rémunération_mensuelle / 2,0
+    sinon 0 €
+```
+
+### SMIC du jour
+
+Le montant horaire du SMIC est fixé par décret chaque année et, en cours
+d'année, par arrêté (articles L. 3231-5 à L. 3231-11) ; cet article en donne
+le montant mensuel.
+
+```catala
+champ d'application SalaireMinimumDuJour:
+  définition s0 égal à
+    résultat de Decret_2013_1190_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s1 égal à
+    résultat de Decret_2014_1569_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s2 égal à
+    résultat de Decret_2015_1688_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s3 égal à
+    résultat de Decret_2016_1818_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s4 égal à
+    résultat de Decret_2017_1719_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s5 égal à
+    résultat de Decret_2018_1173_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s6 égal à
+    résultat de Decret_2019_1387_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s7 égal à
+    résultat de Decret_2020_1598_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s8 égal à
+    résultat de Arrete_2021_09_27_126026_2.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s9 égal à
+    résultat de Decret_2021_1741_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s10 égal à
+    résultat de Arrete_2022_04_19_602317_2.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s11 égal à
+    résultat de Arrete_2022_07_29_113517_2.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s12 égal à
+    résultat de Decret_2022_1608_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s13 égal à
+    résultat de Arrete_2023_04_26_495817_2.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s14 égal à
+    résultat de Decret_2023_1216_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s15 égal à
+    résultat de Decret_2024_951_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s16 égal à
+    résultat de Decret_2025_1228_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s17 égal à
+    résultat de Arrete_2026_05_22_126589_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition s18 égal à
+    résultat de Decret_2026_1082_1.SalaireMinimum avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+
+  étiquette aucun
+  définition choix égal à
+    Smic {
+      -- texte: AucunSmic
+      -- date_effet: |2014-01-01|
+      -- montant_fixé: faux
+      -- montant_horaire: 0 € }
+
+  étiquette smic_1
+  exception aucun
+  définition choix sous condition s0.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2013_1190
+      -- date_effet: s0.date_effet
+      -- montant_fixé: s0.montant_fixé
+      -- montant_horaire: s0.montant_horaire }
+
+  étiquette smic_2
+  exception smic_1
+  définition choix sous condition s1.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2014_1569
+      -- date_effet: s1.date_effet
+      -- montant_fixé: s1.montant_fixé
+      -- montant_horaire: s1.montant_horaire }
+
+  étiquette smic_3
+  exception smic_2
+  définition choix sous condition s2.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2015_1688
+      -- date_effet: s2.date_effet
+      -- montant_fixé: s2.montant_fixé
+      -- montant_horaire: s2.montant_horaire }
+
+  étiquette smic_4
+  exception smic_3
+  définition choix sous condition s3.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2016_1818
+      -- date_effet: s3.date_effet
+      -- montant_fixé: s3.montant_fixé
+      -- montant_horaire: s3.montant_horaire }
+
+  étiquette smic_5
+  exception smic_4
+  définition choix sous condition s4.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2017_1719
+      -- date_effet: s4.date_effet
+      -- montant_fixé: s4.montant_fixé
+      -- montant_horaire: s4.montant_horaire }
+
+  étiquette smic_6
+  exception smic_5
+  définition choix sous condition s5.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2018_1173
+      -- date_effet: s5.date_effet
+      -- montant_fixé: s5.montant_fixé
+      -- montant_horaire: s5.montant_horaire }
+
+  étiquette smic_7
+  exception smic_6
+  définition choix sous condition s6.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2019_1387
+      -- date_effet: s6.date_effet
+      -- montant_fixé: s6.montant_fixé
+      -- montant_horaire: s6.montant_horaire }
+
+  étiquette smic_8
+  exception smic_7
+  définition choix sous condition s7.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2020_1598
+      -- date_effet: s7.date_effet
+      -- montant_fixé: s7.montant_fixé
+      -- montant_horaire: s7.montant_horaire }
+
+  étiquette smic_9
+  exception smic_8
+  définition choix sous condition s8.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Arrêté_2021_09_27
+      -- date_effet: s8.date_effet
+      -- montant_fixé: s8.montant_fixé
+      -- montant_horaire: s8.montant_horaire }
+
+  étiquette smic_10
+  exception smic_9
+  définition choix sous condition s9.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2021_1741
+      -- date_effet: s9.date_effet
+      -- montant_fixé: s9.montant_fixé
+      -- montant_horaire: s9.montant_horaire }
+
+  étiquette smic_11
+  exception smic_10
+  définition choix sous condition s10.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Arrêté_2022_04_19
+      -- date_effet: s10.date_effet
+      -- montant_fixé: s10.montant_fixé
+      -- montant_horaire: s10.montant_horaire }
+
+  étiquette smic_12
+  exception smic_11
+  définition choix sous condition s11.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Arrêté_2022_07_29
+      -- date_effet: s11.date_effet
+      -- montant_fixé: s11.montant_fixé
+      -- montant_horaire: s11.montant_horaire }
+
+  étiquette smic_13
+  exception smic_12
+  définition choix sous condition s12.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2022_1608
+      -- date_effet: s12.date_effet
+      -- montant_fixé: s12.montant_fixé
+      -- montant_horaire: s12.montant_horaire }
+
+  étiquette smic_14
+  exception smic_13
+  définition choix sous condition s13.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Arrêté_2023_04_26
+      -- date_effet: s13.date_effet
+      -- montant_fixé: s13.montant_fixé
+      -- montant_horaire: s13.montant_horaire }
+
+  étiquette smic_15
+  exception smic_14
+  définition choix sous condition s14.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2023_1216
+      -- date_effet: s14.date_effet
+      -- montant_fixé: s14.montant_fixé
+      -- montant_horaire: s14.montant_horaire }
+
+  étiquette smic_16
+  exception smic_15
+  définition choix sous condition s15.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2024_951
+      -- date_effet: s15.date_effet
+      -- montant_fixé: s15.montant_fixé
+      -- montant_horaire: s15.montant_horaire }
+
+  étiquette smic_17
+  exception smic_16
+  définition choix sous condition s16.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2025_1228
+      -- date_effet: s16.date_effet
+      -- montant_fixé: s16.montant_fixé
+      -- montant_horaire: s16.montant_horaire }
+
+  étiquette smic_18
+  exception smic_17
+  définition choix sous condition s17.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Arrêté_2026_05_22
+      -- date_effet: s17.date_effet
+      -- montant_fixé: s17.montant_fixé
+      -- montant_horaire: s17.montant_horaire }
+
+  étiquette smic_19
+  exception smic_18
+  définition choix sous condition s18.en_vigueur conséquence égal à
+    Smic {
+      -- texte: Décret_2026_1082
+      -- date_effet: s18.date_effet
+      -- montant_fixé: s18.montant_fixé
+      -- montant_horaire: s18.montant_horaire }
+
+  # Un texte en vigueur qui ne fixe pas de montant pour le territoire
+  # (Mayotte avant 2018) : pas de règle.
+  définition applicable égal à
+    non (choix.texte sous forme AucunSmic) et choix.montant_fixé
+  définition texte_du_smic égal à
+    si applicable alors choix.texte sinon AucunSmic
+  définition date_effet égal à choix.date_effet
+  définition montant_horaire égal à
+    si applicable alors choix.montant_horaire sinon 0 €
+  définition mensuel_connu égal à
+    applicable et
+    non ((résultat de Travail_l3121_27.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Travail_l3121_27.Texte.AucunTexte)
+  définition heures_mensuelles égal à
+    si mensuel_connu alors
+      (résultat de Mensualisation avec {
+        -- date_appréciation: date_appréciation
+        -- rémunération_horaire: montant_horaire }).heures_mensuelles
+    sinon 0,0
+  définition montant_mensuel égal à
+    si mensuel_connu alors
+      (résultat de Mensualisation avec {
+        -- date_appréciation: date_appréciation
+        -- rémunération_horaire: montant_horaire }).rémunération_mensuelle
     sinon 0 €
 ```
 
@@ -297,4 +680,67 @@ champ d'application TestSalariéExclu:
   assertion non r.s_applique
   assertion r.conforme
   assertion r.acompte = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSalaireMinimumDuJour:
+  résultat avant contenu SalaireMinimumDuJour
+  résultat r2014 contenu SalaireMinimumDuJour
+  résultat juillet2016 contenu SalaireMinimumDuJour
+  résultat août2016 contenu SalaireMinimumDuJour
+  résultat mayotte2017 contenu SalaireMinimumDuJour
+  résultat mayotte2019 contenu SalaireMinimumDuJour
+  résultat septembre2021 contenu SalaireMinimumDuJour
+  résultat octobre2021 contenu SalaireMinimumDuJour
+  résultat mai2026 contenu SalaireMinimumDuJour
+  résultat juin2026 contenu SalaireMinimumDuJour
+  résultat novembre2026 contenu SalaireMinimumDuJour
+  résultat décembre2026 contenu SalaireMinimumDuJour
+
+champ d'application TestSalaireMinimumDuJour:
+  définition avant égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2013-12-31| -- mayotte: faux }
+  définition r2014 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2014-01-01| -- mayotte: faux }
+  définition juillet2016 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2016-08-09| -- mayotte: faux }
+  définition août2016 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2016-08-10| -- mayotte: faux }
+  définition mayotte2017 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2017-06-30| -- mayotte: vrai }
+  définition mayotte2019 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2019-06-30| -- mayotte: vrai }
+  définition septembre2021 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2021-09-30| -- mayotte: faux }
+  définition octobre2021 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2021-10-01| -- mayotte: faux }
+  définition mai2026 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2026-05-31| -- mayotte: faux }
+  définition juin2026 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2026-06-01| -- mayotte: faux }
+  définition novembre2026 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2026-11-30| -- mayotte: faux }
+  définition décembre2026 égal à résultat de SalaireMinimumDuJour avec {
+    -- date_appréciation: |2026-12-01| -- mayotte: faux }
+  assertion non avant.applicable
+  assertion avant.texte_du_smic sous forme AucunSmic
+  assertion r2014.texte_du_smic sous forme Décret_2013_1190
+  assertion r2014.montant_horaire = 9,53 €
+  assertion non r2014.mensuel_connu
+  assertion non juillet2016.mensuel_connu
+  assertion août2016.mensuel_connu
+  assertion août2016.montant_mensuel = 1 466,62 €
+  assertion non mayotte2017.applicable
+  assertion mayotte2019.applicable
+  assertion septembre2021.montant_horaire = 10,25 €
+  assertion octobre2021.texte_du_smic sous forme Arrêté_2021_09_27
+  assertion octobre2021.montant_horaire = 10,48 €
+  assertion mai2026.texte_du_smic sous forme Décret_2025_1228
+  assertion mai2026.montant_horaire = 12,02 €
+  assertion mai2026.montant_mensuel = 1 823,03 €
+  assertion juin2026.texte_du_smic sous forme Arrêté_2026_05_22
+  assertion novembre2026.texte_du_smic sous forme Arrêté_2026_05_22
+  assertion décembre2026.texte_du_smic sous forme Décret_2026_1082
+  assertion décembre2026.date_effet = |2026-12-01|
 ```

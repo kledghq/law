@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  cotisationMaladieDuNonSalarie,
   tauxReduitMaladie,
   texteApplicable,
 } from '../generated/Securite_sociale_d621_2.js'
 export type {
+  CotisationMaladieDuNonSalarie,
+  CotisationMaladieDuNonSalarieIn,
   TauxReduitMaladie,
   TauxReduitMaladieIn,
   TexteApplicable,

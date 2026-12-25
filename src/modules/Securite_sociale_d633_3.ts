@@ -3,11 +3,14 @@
 export {
   Texte,
   cotisationRetraiteBase,
+  cotisationRetraiteDeBase,
   texteApplicable,
 } from '../generated/Securite_sociale_d633_3.js'
 export type {
   CotisationRetraiteBase,
   CotisationRetraiteBaseIn,
+  CotisationRetraiteDeBase,
+  CotisationRetraiteDeBaseIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Securite_sociale_d633_3.js'

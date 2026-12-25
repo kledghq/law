@@ -17,59 +17,319 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as arrete2005_12_02_636240_1 from "./Arrete_2005_12_02_636240_1.js"
+import * as arrete2006_11_15_616003_1 from "./Arrete_2006_11_15_616003_1.js"
+import * as arrete2007_10_30_651144_1 from "./Arrete_2007_10_30_651144_1.js"
+import * as arrete2009_11_18_334833_1 from "./Arrete_2009_11_18_334833_1.js"
+import * as arrete2010_11_26_140577_1 from "./Arrete_2010_11_26_140577_1.js"
+import * as arrete2011_12_30_060928_1 from "./Arrete_2011_12_30_060928_1.js"
+import * as arrete2011_12_30_060928_2 from "./Arrete_2011_12_30_060928_2.js"
+import * as arrete2012_12_12_805244_1 from "./Arrete_2012_12_12_805244_1.js"
+import * as arrete2013_11_07_214098_1 from "./Arrete_2013_11_07_214098_1.js"
+import * as arrete2014_11_26_862934_1 from "./Arrete_2014_11_26_862934_1.js"
+import * as arrete2015_12_17_680291_1 from "./Arrete_2015_12_17_680291_1.js"
+import * as arrete2016_12_05_578230_1 from "./Arrete_2016_12_05_578230_1.js"
+import * as arrete2017_12_05_171732_1 from "./Arrete_2017_12_05_171732_1.js"
+import * as arrete2018_12_11_814803_1 from "./Arrete_2018_12_11_814803_1.js"
+import * as arrete2019_12_02_440180_1 from "./Arrete_2019_12_02_440180_1.js"
+import * as arrete2020_12_22_748904_1 from "./Arrete_2020_12_22_748904_1.js"
+import * as arrete2021_12_15_514684_1 from "./Arrete_2021_12_15_514684_1.js"
+import * as arrete2022_12_09_745084_1 from "./Arrete_2022_12_09_745084_1.js"
+import * as arrete2023_12_19_708693_1 from "./Arrete_2023_12_19_708693_1.js"
+import * as arrete2024_12_19_854392_1 from "./Arrete_2024_12_19_854392_1.js"
+import * as arrete2025_12_22_143451_1 from "./Arrete_2025_12_22_143451_1.js"
+import * as arrete2026_11_18_159295_1 from "./Arrete_2026_11_18_159295_1.js"
+import * as decret2001_1069_1 from "./Decret_2001_1069_1.js"
+import * as decret2002_1374_2 from "./Decret_2002_1374_2.js"
+import * as decret2003_1159_1 from "./Decret_2003_1159_1.js"
+import * as decret2004_1292_1 from "./Decret_2004_1292_1.js"
+import * as decret2008_1394_1 from "./Decret_2008_1394_1.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 32, 12, 32, 17, ["Code de la sécurité sociale, article D242-19"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 45, 12, 45, 22, ["Code de la sécurité sociale, article D242-19"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 46, 12, 46, 26, ["Code de la sécurité sociale, article D242-19"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 47, 12, 47, 31, ["Code de la sécurité sociale, article D242-19"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 48, 12, 48, 28, ["Code de la sécurité sociale, article D242-19"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 49, 12, 49, 32, ["Code de la sécurité sociale, article D242-19"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 50, 12, 50, 27, ["Code de la sécurité sociale, article D242-19"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 58, 27, 58, 37, ["Texte applicable", "Code de la sécurité sociale, article D242-19"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 63, 22, 63, 54, ["Texte applicable", "Code de la sécurité sociale, article D242-19"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 68, 22, 68, 54, ["Texte applicable", "Code de la sécurité sociale, article D242-19"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 122, 5, 123, 57, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 124, 32, 124, 65, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 124, 37, 124, 42, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 125, 31, 125, 58, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 129, 5, 129, 76, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 129, 27, 129, 75, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 129, 28, 129, 37, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 132, 5, 132, 53, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 132, 27, 132, 52, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 132, 28, 132, 37, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 134, 38, 134, 78, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 134, 60, 134, 77, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 134, 61, 134, 70, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 137, 5, 137, 45, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 137, 28, 137, 37, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 139, 37, 139, 78, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 139, 60, 139, 69, ["Règles", "Code de la sécurité sociale, article D242-19"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 147, 12, 147, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 151, 5, 152, 52, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 153, 3, 153, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 159, 12, 159, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 163, 23, 167, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 168, 3, 168, 25, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 169, 3, 169, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 170, 3, 170, 42, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 171, 3, 171, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 172, 3, 172, 46, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 173, 3, 173, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 177, 12, 177, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 180, 23, 184, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 185, 3, 185, 46, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 186, 3, 186, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 192, 12, 192, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 196, 23, 200, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 201, 3, 201, 25, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 202, 3, 202, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 203, 3, 203, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 207, 12, 207, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 211, 23, 215, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 216, 3, 216, 25, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 217, 3, 217, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 218, 3, 218, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 69, 12, 69, 17, ["Code de la sécurité sociale, article D242-19"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 82, 12, 82, 22, ["Code de la sécurité sociale, article D242-19"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 83, 12, 83, 26, ["Code de la sécurité sociale, article D242-19"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 84, 12, 84, 31, ["Code de la sécurité sociale, article D242-19"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 85, 12, 85, 28, ["Code de la sécurité sociale, article D242-19"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 86, 12, 86, 32, ["Code de la sécurité sociale, article D242-19"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 87, 12, 87, 27, ["Code de la sécurité sociale, article D242-19"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 160, 12, 160, 22, ["Code de la sécurité sociale, article D242-19"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 161, 12, 161, 28, ["Code de la sécurité sociale, article D242-19"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 163, 12, 163, 26, ["Code de la sécurité sociale, article D242-19"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 166, 12, 166, 22, ["Code de la sécurité sociale, article D242-19"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 168, 12, 168, 29, ["Code de la sécurité sociale, article D242-19"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 169, 12, 169, 28, ["Code de la sécurité sociale, article D242-19"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 170, 12, 170, 30, ["Code de la sécurité sociale, article D242-19"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 171, 12, 171, 26, ["Code de la sécurité sociale, article D242-19"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 172, 12, 172, 27, ["Code de la sécurité sociale, article D242-19"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 180, 27, 180, 37, ["Texte applicable", "Code de la sécurité sociale, article D242-19"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 185, 22, 185, 54, ["Texte applicable", "Code de la sécurité sociale, article D242-19"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 190, 22, 190, 54, ["Texte applicable", "Code de la sécurité sociale, article D242-19"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 244, 5, 245, 57, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 246, 32, 246, 65, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 246, 37, 246, 42, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 247, 31, 247, 58, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 251, 5, 251, 76, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 251, 27, 251, 75, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 251, 28, 251, 37, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 254, 5, 254, 53, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 254, 27, 254, 52, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 254, 28, 254, 37, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 256, 38, 256, 78, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 256, 60, 256, 77, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 256, 61, 256, 70, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 259, 5, 259, 45, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 259, 28, 259, 37, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 261, 37, 261, 78, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 261, 60, 261, 69, ["Règles", "Code de la sécurité sociale, article D242-19"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 273, 5, 274, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 276, 5, 277, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 279, 5, 280, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 282, 5, 283, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 285, 5, 286, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 288, 5, 289, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 291, 5, 292, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 294, 5, 295, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 297, 5, 298, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 300, 5, 301, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 303, 5, 304, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 306, 5, 307, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 309, 5, 310, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 312, 5, 313, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 315, 5, 316, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 318, 5, 319, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 321, 5, 322, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 324, 5, 325, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 327, 5, 328, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 330, 5, 331, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 333, 5, 334, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 336, 5, 337, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 339, 5, 340, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 342, 5, 343, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 345, 5, 346, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 348, 5, 349, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 351, 5, 352, 48, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 356, 5, 362, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 366, 35, 366, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 367, 5, 373, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 370, 21, 370, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 371, 23, 371, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 372, 35, 372, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 377, 35, 377, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 378, 5, 384, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 381, 21, 381, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 382, 23, 382, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 383, 35, 383, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 388, 35, 388, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 389, 5, 395, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 392, 21, 392, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 393, 23, 393, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 394, 35, 394, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 399, 35, 399, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 400, 5, 406, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 403, 21, 403, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 404, 23, 404, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 405, 35, 405, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 410, 35, 410, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 411, 5, 417, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 414, 21, 414, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 415, 23, 415, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 416, 35, 416, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 421, 35, 421, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 422, 5, 428, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 425, 21, 425, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 426, 23, 426, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 427, 35, 427, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 432, 35, 432, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 433, 5, 439, 59, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 436, 21, 436, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 437, 23, 437, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 438, 35, 438, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 439, 36, 439, 41, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 443, 35, 443, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 444, 5, 450, 59, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 447, 21, 447, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 448, 23, 448, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 449, 35, 449, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 450, 36, 450, 41, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 454, 35, 454, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 455, 5, 461, 59, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 458, 21, 458, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 459, 23, 459, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P110 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 460, 35, 460, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P111 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 461, 36, 461, 41, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P112 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 465, 35, 465, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P113 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 466, 5, 472, 59, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P114 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 469, 21, 469, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P115 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 470, 23, 470, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P116 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 471, 35, 471, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P117 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 472, 36, 472, 41, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P118 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 476, 35, 476, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P119 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 477, 5, 483, 69, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P120 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 480, 21, 480, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P121 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 481, 23, 481, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P122 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 482, 35, 482, 50, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P123 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 483, 36, 483, 51, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P124 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 487, 35, 487, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P125 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 488, 5, 494, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P126 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 491, 21, 491, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P127 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 492, 23, 492, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P128 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 498, 35, 498, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P129 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 499, 5, 505, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P130 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 502, 21, 502, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P131 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 503, 23, 503, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P132 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 509, 35, 509, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P133 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 510, 5, 516, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P134 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 513, 21, 513, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P135 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 514, 23, 514, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P136 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 520, 35, 520, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P137 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 521, 5, 527, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P138 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 524, 21, 524, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P139 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 525, 23, 525, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P140 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 531, 35, 531, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P141 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 532, 5, 538, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P142 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 535, 21, 535, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P143 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 536, 23, 536, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P144 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 542, 35, 542, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P145 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 543, 5, 549, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P146 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 546, 21, 546, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P147 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 547, 23, 547, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 553, 35, 553, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 554, 5, 560, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 557, 21, 557, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 558, 23, 558, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P152 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 564, 35, 564, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P153 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 565, 5, 571, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P154 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 568, 21, 568, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P155 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 569, 23, 569, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P156 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 575, 35, 575, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P157 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 576, 5, 582, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P158 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 579, 21, 579, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P159 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 580, 23, 580, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P160 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 586, 35, 586, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P161 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 587, 5, 593, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P162 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 590, 21, 590, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P163 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 591, 23, 591, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P164 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 597, 35, 597, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P165 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 598, 5, 604, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P166 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 601, 21, 601, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 602, 23, 602, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 608, 35, 608, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 609, 5, 615, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 612, 21, 612, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 613, 23, 613, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 619, 35, 619, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 620, 5, 626, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 623, 21, 623, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 624, 23, 624, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 630, 35, 630, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P177 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 631, 5, 637, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P178 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 634, 21, 634, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P179 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 635, 23, 635, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P180 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 641, 35, 641, 40, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P181 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 642, 5, 648, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P182 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 645, 21, 645, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P183 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 646, 23, 646, 28, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P184 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 653, 5, 656, 34, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P185 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 655, 28, 655, 33, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P186 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 658, 32, 658, 73, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P187 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 658, 37, 658, 42, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P188 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 659, 38, 659, 43, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P189 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 659, 38, 659, 49, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P190 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 660, 36, 660, 41, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P191 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 660, 36, 660, 47, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P192 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 662, 5, 662, 70, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P193 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 662, 59, 662, 64, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P194 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 663, 38, 663, 43, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P195 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 663, 38, 663, 53, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P196 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 664, 40, 664, 45, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P197 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 664, 40, 664, 57, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P198 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 666, 5, 667, 74, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P199 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 666, 19, 666, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P200 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 667, 6, 667, 11, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P201 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 667, 41, 667, 46, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P202 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 669, 5, 671, 76, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P203 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 669, 11, 669, 16, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P204 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 671, 19, 671, 26, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P205 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 671, 44, 671, 51, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P206 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 675, 5, 679, 35, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P207 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 675, 11, 675, 16, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P208 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 678, 10, 678, 17, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P209 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 678, 35, 678, 42, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P210 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 679, 13, 679, 18, ["Plafond du jour", "Code de la sécurité sociale, article D242-19"])
+const $P211 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 687, 12, 687, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P212 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 691, 5, 692, 52, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P213 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 693, 3, 693, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P214 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 699, 12, 699, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P215 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 703, 23, 707, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P216 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 708, 3, 708, 25, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P217 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 709, 3, 709, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P218 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 710, 3, 710, 42, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P219 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 711, 3, 711, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P220 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 712, 3, 712, 46, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P221 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 713, 3, 713, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P222 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 717, 12, 717, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P223 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 720, 23, 724, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P224 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 725, 3, 725, 46, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P225 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 726, 3, 726, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P226 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 732, 12, 732, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P227 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 736, 23, 740, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P228 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 741, 3, 741, 25, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P229 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 742, 3, 742, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P230 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 743, 3, 743, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P231 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 747, 12, 747, 13, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P232 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 751, 23, 755, 4, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P233 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 756, 3, 756, 25, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P234 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 757, 3, 757, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P235 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 758, 3, 758, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P236 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 764, 12, 764, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P237 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 765, 12, 765, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P238 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 766, 12, 766, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P239 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 767, 12, 767, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P240 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 768, 12, 768, 19, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P241 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 769, 12, 769, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P242 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 770, 12, 770, 19, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P243 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 771, 12, 771, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P244 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 772, 12, 772, 17, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P245 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 775, 27, 776, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P246 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 777, 27, 778, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P247 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 779, 27, 780, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P248 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 781, 27, 782, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P249 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 783, 29, 784, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P250 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 785, 27, 786, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P251 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 787, 29, 788, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P252 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 789, 27, 790, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P253 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 791, 27, 792, 41, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P254 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 793, 3, 793, 33, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P255 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 794, 3, 794, 59, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P256 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 796, 3, 796, 58, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P257 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 797, 3, 797, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P258 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 798, 3, 798, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P259 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 799, 3, 799, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P260 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 801, 3, 801, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P261 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 802, 3, 802, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P262 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 803, 3, 803, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P263 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 805, 3, 805, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P264 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 806, 3, 806, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P265 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 807, 3, 807, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P266 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 808, 3, 808, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P267 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 809, 3, 809, 60, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P268 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 810, 3, 810, 47, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P269 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 812, 3, 812, 58, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P270 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 813, 3, 813, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P271 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 814, 3, 814, 33, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P272 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 815, 3, 815, 36, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P273 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 816, 3, 816, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P274 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 817, 3, 817, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P275 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 818, 3, 818, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P276 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 819, 3, 819, 40, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P277 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 820, 3, 820, 60, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P278 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 821, 3, 821, 58, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P279 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 822, 3, 822, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P280 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 823, 3, 823, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P281 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 824, 3, 824, 33, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P282 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 826, 3, 826, 58, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P283 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 827, 3, 827, 29, ["Tests", "Code de la sécurité sociale, article D242-19"])
+const $P284 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 828, 3, 828, 45, ["Tests", "Code de la sécurité sociale, article D242-19"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -79,6 +339,64 @@ export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
   Securitesocialed24219_2012_01_01: (v: R.Unit): Texte => R.inj("Securitesocialed24219_2012_01_01", v, 1),
   Securitesocialed24219_2017_01_01: (v: R.Unit): Texte => R.inj("Securitesocialed24219_2017_01_01", v, 2),
+} as const
+
+export type TexteDuPlafond =
+  | R.Enum<"AucunPlafond", R.Unit>
+  | R.Enum<"Plafond2002", R.Unit>
+  | R.Enum<"Plafond2003", R.Unit>
+  | R.Enum<"Plafond2004", R.Unit>
+  | R.Enum<"Plafond2005", R.Unit>
+  | R.Enum<"Plafond2006", R.Unit>
+  | R.Enum<"Plafond2007", R.Unit>
+  | R.Enum<"Plafond2008", R.Unit>
+  | R.Enum<"Plafond2009", R.Unit>
+  | R.Enum<"Plafond2010", R.Unit>
+  | R.Enum<"Plafond2011", R.Unit>
+  | R.Enum<"Plafond2012", R.Unit>
+  | R.Enum<"Plafond2013", R.Unit>
+  | R.Enum<"Plafond2014", R.Unit>
+  | R.Enum<"Plafond2015", R.Unit>
+  | R.Enum<"Plafond2016", R.Unit>
+  | R.Enum<"Plafond2017", R.Unit>
+  | R.Enum<"Plafond2018", R.Unit>
+  | R.Enum<"Plafond2019", R.Unit>
+  | R.Enum<"Plafond2020", R.Unit>
+  | R.Enum<"Plafond2021", R.Unit>
+  | R.Enum<"Plafond2022", R.Unit>
+  | R.Enum<"Plafond2023", R.Unit>
+  | R.Enum<"Plafond2024", R.Unit>
+  | R.Enum<"Plafond2025", R.Unit>
+  | R.Enum<"Plafond2026", R.Unit>
+  | R.Enum<"Plafond2027", R.Unit>;
+export const TexteDuPlafond = {
+  AucunPlafond: (v: R.Unit): TexteDuPlafond => R.inj("AucunPlafond", v, 0),
+  Plafond2002: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2002", v, 1),
+  Plafond2003: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2003", v, 2),
+  Plafond2004: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2004", v, 3),
+  Plafond2005: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2005", v, 4),
+  Plafond2006: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2006", v, 5),
+  Plafond2007: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2007", v, 6),
+  Plafond2008: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2008", v, 7),
+  Plafond2009: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2009", v, 8),
+  Plafond2010: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2010", v, 9),
+  Plafond2011: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2011", v, 10),
+  Plafond2012: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2012", v, 11),
+  Plafond2013: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2013", v, 12),
+  Plafond2014: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2014", v, 13),
+  Plafond2015: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2015", v, 14),
+  Plafond2016: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2016", v, 15),
+  Plafond2017: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2017", v, 16),
+  Plafond2018: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2018", v, 17),
+  Plafond2019: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2019", v, 18),
+  Plafond2020: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2020", v, 19),
+  Plafond2021: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2021", v, 20),
+  Plafond2022: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2022", v, 21),
+  Plafond2023: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2023", v, 22),
+  Plafond2024: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2024", v, 23),
+  Plafond2025: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2025", v, 24),
+  Plafond2026: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2026", v, 25),
+  Plafond2027: (v: R.Unit): TexteDuPlafond => R.inj("Plafond2027", v, 26),
 } as const
 
 export interface TexteApplicable {
@@ -91,6 +409,27 @@ export interface ValeursPlafond {
   readonly valeurHebdomadaire: R.Money;
   readonly valeurQuinzaine: R.Money;
   readonly valeurTrimestrielle: R.Money;
+  readonly valeurAnnuelle: R.Money;
+}
+
+export interface Plafond {
+  readonly texte: TexteDuPlafond;
+  readonly annee: R.Integer;
+  readonly mensuelle: R.Money;
+  readonly journaliere: R.Money;
+  readonly horaire: R.Option<R.Money>;
+  readonly annuelle: R.Option<R.Money>;
+}
+
+export interface PlafondDuJour {
+  readonly applicable: boolean;
+  readonly texteDuPlafond: TexteDuPlafond;
+  readonly anneeDuTexte: R.Integer;
+  readonly provisoire: boolean;
+  readonly selonCetArticle: boolean;
+  readonly valeurMensuelle: R.Money;
+  readonly valeurJournaliere: R.Money;
+  readonly valeurHoraire: R.Money;
   readonly valeurAnnuelle: R.Money;
 }
 
@@ -114,6 +453,18 @@ export interface TestDernierJourPremiereRedaction {
   readonly r: ValeursPlafond;
 }
 
+export interface TestPlafondDuJour {
+  readonly avant: PlafondDuJour;
+  readonly r2002: PlafondDuJour;
+  readonly r2008: PlafondDuJour;
+  readonly r2012: PlafondDuJour;
+  readonly fin2025: PlafondDuJour;
+  readonly r2026: PlafondDuJour;
+  readonly fin2026: PlafondDuJour;
+  readonly r2027: PlafondDuJour;
+  readonly r2028: PlafondDuJour;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -122,6 +473,10 @@ export interface ValeursPlafondIn {
   readonly dateAppreciationIn: R.CDate;
   readonly valeurMensuelleIn: R.Money;
   readonly heuresAnnuellesIn: R.Integer;
+}
+
+export interface PlafondDuJourIn {
+  readonly dateAppreciationIn: R.CDate;
 }
 
 export interface TestAvantIn {
@@ -139,7 +494,10 @@ export interface Test2013In {
 export interface TestDernierJourPremiereRedactionIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51];
+export interface TestPlafondDuJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -151,13 +509,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2017, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Securitesocialed24219_2017_01_01", R.UNIT, 2), loc[9]] as const);
+    texte1__1 = R.present([R.inj("Securitesocialed24219_2017_01_01", R.UNIT, 2), loc[18]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2012, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialed24219_2012_01_01", R.UNIT, 1), loc[8]] as const);
+      texte1 = R.present([R.inj("Securitesocialed24219_2012_01_01", R.UNIT, 1), loc[17]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -167,7 +525,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[16]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -216,10 +574,10 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
   heuresAnnuelles = valeursPlafondIn.heuresAnnuellesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
-  mensuelle = R.present([R.decimalOfMoney(valeurMensuelle), loc[13]] as const);
+  texte = R.present([result1.texte, loc[19]] as const);
+  mensuelle = R.present([R.decimalOfMoney(valeurMensuelle), loc[22]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -234,7 +592,7 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
   else if (applicable1.tag === "Securitesocialed24219_2017_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[11]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[20]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -243,13 +601,13 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
     applicable = arg[0];
   }
   if (mensuelle.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[25]);
   }
   else if (mensuelle.tag === "Present") {
     arg = mensuelle.value;
     valeurHoraire__1 = arg[0];
   }
-  valeurHoraire__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.divRatRat(loc[15], R.mulRat(valeurHoraire__1, R.Decimal.of("12")), R.decimalOfInteger(heuresAnnuelles)))), loc[14]] as const);
+  valeurHoraire__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.divRatRat(loc[24], R.mulRat(valeurHoraire__1, R.Decimal.of("12")), R.decimalOfInteger(heuresAnnuelles)))), loc[23]] as const);
   if (valeurHoraire__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -258,13 +616,13 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
     valeurHoraire = arg[0];
   }
   if (mensuelle.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[28]);
   }
   else if (mensuelle.tag === "Present") {
     arg = mensuelle.value;
     valeurHebdomadaire__1 = arg[0];
   }
-  valeurHebdomadaire__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.divRatRat(loc[18], R.mulRat(valeurHebdomadaire__1, R.Decimal.of("12")), R.Decimal.of("52")))), loc[17]] as const);
+  valeurHebdomadaire__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.divRatRat(loc[27], R.mulRat(valeurHebdomadaire__1, R.Decimal.of("12")), R.Decimal.of("52")))), loc[26]] as const);
   if (valeurHebdomadaire__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -273,13 +631,13 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
     valeurHebdomadaire = arg[0];
   }
   if (mensuelle.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[31]);
   }
   else if (mensuelle.tag === "Present") {
     arg = mensuelle.value;
     valeurQuinzaine__1 = arg[0];
   }
-  valeurQuinzaine__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.divRatRat(loc[21], valeurQuinzaine__1, R.Decimal.of("2")))), loc[20]] as const);
+  valeurQuinzaine__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.divRatRat(loc[30], valeurQuinzaine__1, R.Decimal.of("2")))), loc[29]] as const);
   if (valeurQuinzaine__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -288,13 +646,13 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
     valeurQuinzaine = arg[0];
   }
   if (mensuelle.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[33]);
   }
   else if (mensuelle.tag === "Present") {
     arg = mensuelle.value;
     valeurTrimestrielle__1 = arg[0];
   }
-  valeurTrimestrielle__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.mulRat(valeurTrimestrielle__1, R.Decimal.of("3")))), loc[23]] as const);
+  valeurTrimestrielle__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.mulRat(valeurTrimestrielle__1, R.Decimal.of("3")))), loc[32]] as const);
   if (valeurTrimestrielle__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -303,13 +661,13 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
     valeurTrimestrielle = arg[0];
   }
   if (mensuelle.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[35]);
   }
   else if (mensuelle.tag === "Present") {
     arg = mensuelle.value;
     valeurAnnuelle__1 = arg[0];
   }
-  valeurAnnuelle__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.mulRat(valeurAnnuelle__1, R.Decimal.of("12")))), loc[25]] as const);
+  valeurAnnuelle__2 = R.present([R.moneyOfDecimal(R.roundDecimal(R.mulRat(valeurAnnuelle__1, R.Decimal.of("12")))), loc[34]] as const);
   if (valeurAnnuelle__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -318,6 +676,1562 @@ export function valeursPlafond(valeursPlafondIn: ValeursPlafondIn): ValeursPlafo
     valeurAnnuelle = arg[0];
   }
   return { applicable: applicable, valeurHoraire: valeurHoraire, valeurHebdomadaire: valeurHebdomadaire, valeurQuinzaine: valeurQuinzaine, valeurTrimestrielle: valeurTrimestrielle, valeurAnnuelle: valeurAnnuelle };
+}
+
+export function plafondDuJour(plafondDuJourIn: PlafondDuJourIn): PlafondDuJour {
+  let dateAppreciation!: R.CDate;
+  let a2002!: R.Option<readonly [decret2001_1069_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result!: decret2001_1069_1.PlafondSecuriteSociale;
+  let result1!: decret2001_1069_1.PlafondSecuriteSociale;
+  let a2003!: R.Option<readonly [decret2002_1374_2.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__1!: decret2002_1374_2.PlafondSecuriteSociale;
+  let result1__1!: decret2002_1374_2.PlafondSecuriteSociale;
+  let a2004!: R.Option<readonly [decret2003_1159_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__2!: decret2003_1159_1.PlafondSecuriteSociale;
+  let result1__2!: decret2003_1159_1.PlafondSecuriteSociale;
+  let a2005!: R.Option<readonly [decret2004_1292_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__3!: decret2004_1292_1.PlafondSecuriteSociale;
+  let result1__3!: decret2004_1292_1.PlafondSecuriteSociale;
+  let a2006!: R.Option<readonly [arrete2005_12_02_636240_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__4!: arrete2005_12_02_636240_1.PlafondSecuriteSociale;
+  let result1__4!: arrete2005_12_02_636240_1.PlafondSecuriteSociale;
+  let a2007!: R.Option<readonly [arrete2006_11_15_616003_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__5!: arrete2006_11_15_616003_1.PlafondSecuriteSociale;
+  let result1__5!: arrete2006_11_15_616003_1.PlafondSecuriteSociale;
+  let a2008!: R.Option<readonly [arrete2007_10_30_651144_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__6!: arrete2007_10_30_651144_1.PlafondSecuriteSociale;
+  let result1__6!: arrete2007_10_30_651144_1.PlafondSecuriteSociale;
+  let a2009!: R.Option<readonly [decret2008_1394_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__7!: decret2008_1394_1.PlafondSecuriteSociale;
+  let result1__7!: decret2008_1394_1.PlafondSecuriteSociale;
+  let a2010!: R.Option<readonly [arrete2009_11_18_334833_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__8!: arrete2009_11_18_334833_1.PlafondSecuriteSociale;
+  let result1__8!: arrete2009_11_18_334833_1.PlafondSecuriteSociale;
+  let a2011!: R.Option<readonly [arrete2010_11_26_140577_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__9!: arrete2010_11_26_140577_1.PlafondSecuriteSociale;
+  let result1__9!: arrete2010_11_26_140577_1.PlafondSecuriteSociale;
+  let a2012!: R.Option<readonly [arrete2011_12_30_060928_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__10!: arrete2011_12_30_060928_1.PlafondSecuriteSociale;
+  let result1__10!: arrete2011_12_30_060928_1.PlafondSecuriteSociale;
+  let a2013!: R.Option<readonly [arrete2012_12_12_805244_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__11!: arrete2012_12_12_805244_1.PlafondSecuriteSociale;
+  let result1__11!: arrete2012_12_12_805244_1.PlafondSecuriteSociale;
+  let a2014!: R.Option<readonly [arrete2013_11_07_214098_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__12!: arrete2013_11_07_214098_1.PlafondSecuriteSociale;
+  let result1__12!: arrete2013_11_07_214098_1.PlafondSecuriteSociale;
+  let a2015!: R.Option<readonly [arrete2014_11_26_862934_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__13!: arrete2014_11_26_862934_1.PlafondSecuriteSociale;
+  let result1__13!: arrete2014_11_26_862934_1.PlafondSecuriteSociale;
+  let a2016!: R.Option<readonly [arrete2015_12_17_680291_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__14!: arrete2015_12_17_680291_1.PlafondSecuriteSociale;
+  let result1__14!: arrete2015_12_17_680291_1.PlafondSecuriteSociale;
+  let a2017!: R.Option<readonly [arrete2016_12_05_578230_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__15!: arrete2016_12_05_578230_1.PlafondSecuriteSociale;
+  let result1__15!: arrete2016_12_05_578230_1.PlafondSecuriteSociale;
+  let a2018!: R.Option<readonly [arrete2017_12_05_171732_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__16!: arrete2017_12_05_171732_1.PlafondSecuriteSociale;
+  let result1__16!: arrete2017_12_05_171732_1.PlafondSecuriteSociale;
+  let a2019!: R.Option<readonly [arrete2018_12_11_814803_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__17!: arrete2018_12_11_814803_1.PlafondSecuriteSociale;
+  let result1__17!: arrete2018_12_11_814803_1.PlafondSecuriteSociale;
+  let a2020!: R.Option<readonly [arrete2019_12_02_440180_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__18!: arrete2019_12_02_440180_1.PlafondSecuriteSociale;
+  let result1__18!: arrete2019_12_02_440180_1.PlafondSecuriteSociale;
+  let a2021!: R.Option<readonly [arrete2020_12_22_748904_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__19!: arrete2020_12_22_748904_1.PlafondSecuriteSociale;
+  let result1__19!: arrete2020_12_22_748904_1.PlafondSecuriteSociale;
+  let a2022!: R.Option<readonly [arrete2021_12_15_514684_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__20!: arrete2021_12_15_514684_1.PlafondSecuriteSociale;
+  let result1__20!: arrete2021_12_15_514684_1.PlafondSecuriteSociale;
+  let a2023!: R.Option<readonly [arrete2022_12_09_745084_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__21!: arrete2022_12_09_745084_1.PlafondSecuriteSociale;
+  let result1__21!: arrete2022_12_09_745084_1.PlafondSecuriteSociale;
+  let a2024!: R.Option<readonly [arrete2023_12_19_708693_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__22!: arrete2023_12_19_708693_1.PlafondSecuriteSociale;
+  let result1__22!: arrete2023_12_19_708693_1.PlafondSecuriteSociale;
+  let a2025!: R.Option<readonly [arrete2024_12_19_854392_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__23!: arrete2024_12_19_854392_1.PlafondSecuriteSociale;
+  let result1__23!: arrete2024_12_19_854392_1.PlafondSecuriteSociale;
+  let a2026!: R.Option<readonly [arrete2025_12_22_143451_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__24!: arrete2025_12_22_143451_1.PlafondSecuriteSociale;
+  let result1__24!: arrete2025_12_22_143451_1.PlafondSecuriteSociale;
+  let a2027!: R.Option<readonly [arrete2026_11_18_159295_1.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__25!: arrete2026_11_18_159295_1.PlafondSecuriteSociale;
+  let result1__25!: arrete2026_11_18_159295_1.PlafondSecuriteSociale;
+  let a2012Article2!: R.Option<readonly [arrete2011_12_30_060928_2.PlafondSecuriteSociale, R.SourcePosition]>;
+  let result__26!: arrete2011_12_30_060928_2.PlafondSecuriteSociale;
+  let result1__26!: arrete2011_12_30_060928_2.PlafondSecuriteSociale;
+  let choix!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11111111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix11111111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111111111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix111111111111__1!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111111111111!: R.Option<readonly [Plafond, R.SourcePosition]>;
+  let choix1111111111111__1!: arrete2026_11_18_159295_1.PlafondSecuriteSociale;
+  let arg!: any;
+  let choix1111111111111__2!: any;
+  let choix1111111111111__3!: any;
+  let choix1111111111111__4!: arrete2025_12_22_143451_1.PlafondSecuriteSociale;
+  let x!: any;
+  let choix111111111111__2!: any;
+  let choix111111111111__3!: any;
+  let choix111111111111__4!: any;
+  let choix11111111111__2!: any;
+  let choix11111111111__3!: any;
+  let choix11111111111__4!: any;
+  let choix1111111111__2!: any;
+  let choix1111111111__3!: any;
+  let choix1111111111__4!: any;
+  let choix111111111__2!: any;
+  let choix111111111__3!: any;
+  let choix111111111__4!: any;
+  let choix11111111__2!: any;
+  let choix11111111__3!: any;
+  let choix11111111__4!: any;
+  let choix1111111__2!: any;
+  let choix1111111__3!: any;
+  let choix1111111__4!: any;
+  let choix111111__2!: any;
+  let choix111111__3!: any;
+  let choix111111__4!: any;
+  let choix111111__5!: arrete2011_12_30_060928_2.PlafondSecuriteSociale;
+  let choix111111__6!: arrete2011_12_30_060928_2.PlafondSecuriteSociale;
+  let choix11111__2!: any;
+  let choix11111__3!: any;
+  let choix11111__4!: any;
+  let choix11111__5!: any;
+  let choix11111__6!: any;
+  let choix1111__2!: any;
+  let choix1111__3!: any;
+  let choix1111__4!: any;
+  let choix1111__5!: any;
+  let choix1111__6!: any;
+  let choix111__2!: any;
+  let choix111__3!: any;
+  let choix111__4!: any;
+  let choix111__5!: any;
+  let choix11__2!: any;
+  let choix11__3!: any;
+  let choix11__4!: any;
+  let choix11__5!: any;
+  let choix1__2!: any;
+  let choix1__3!: any;
+  let choix1__4!: any;
+  let choix1__5!: any;
+  let valeurs!: R.Option<readonly [ValeursPlafond, R.SourcePosition]>;
+  let result__27!: ValeursPlafond;
+  let result27!: Plafond;
+  let result1__27!: ValeursPlafond;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Plafond;
+  let applicable1__1!: TexteDuPlafond;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let texteDuPlafond!: TexteDuPlafond;
+  let texteDuPlafond__1!: Plafond;
+  let texteDuPlafond__2!: R.Option<readonly [TexteDuPlafond, R.SourcePosition]>;
+  let anneeDuTexte!: R.Integer;
+  let anneeDuTexte__1!: Plafond;
+  let anneeDuTexte__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let provisoire!: boolean;
+  let provisoire__1!: Plafond;
+  let provisoire__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let selonCetArticle!: boolean;
+  let selonCetArticle__1!: ValeursPlafond;
+  let selonCetArticle__2!: boolean;
+  let selonCetArticle2!: Plafond;
+  let selonCetArticle2__1!: R.Option<R.Money>;
+  let selonCetArticle__3!: boolean;
+  let selonCetArticle3!: Plafond;
+  let selonCetArticle3__1!: R.Option<R.Money>;
+  let selonCetArticle__4!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let valeurMensuelle!: R.Money;
+  let valeurMensuelle__1!: Plafond;
+  let valeurMensuelle__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let valeurJournaliere!: R.Money;
+  let valeurJournaliere__1!: Plafond;
+  let valeurJournaliere__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let valeurHoraire!: R.Money;
+  let valeurHoraire__1!: R.Money;
+  let valeurHoraire1!: Plafond;
+  let valeurHoraire1__1!: R.Option<R.Money>;
+  let valeurHoraire1__2!: ValeursPlafond;
+  let valeurHoraire1__3!: ValeursPlafond;
+  let h!: R.Money;
+  let valeurHoraire__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let valeurAnnuelle!: R.Money;
+  let valeurAnnuelle__1!: R.Money;
+  let valeurAnnuelle1!: Plafond;
+  let valeurAnnuelle1__1!: R.Option<R.Money>;
+  let valeurAnnuelle1__2!: ValeursPlafond;
+  let valeurAnnuelle1__3!: any;
+  let a!: R.Money;
+  let valeurAnnuelle__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = plafondDuJourIn.dateAppreciationIn;
+  result = decret2001_1069_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1 = { applicable: result.applicable, dateEffet: result.dateEffet, enVigueur: result.enVigueur, valeurTrimestrielle: result.valeurTrimestrielle, valeurMensuelle: result.valeurMensuelle, valeurQuinzaine: result.valeurQuinzaine, valeurHebdomadaire: result.valeurHebdomadaire, valeurJournaliere: result.valeurJournaliere, valeurHoraire: result.valeurHoraire };
+  a2002 = R.present([result1, loc[36]] as const);
+  result__1 = decret2002_1374_2.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { applicable: result__1.applicable, dateEffet: result__1.dateEffet, enVigueur: result__1.enVigueur, valeurTrimestrielle: result__1.valeurTrimestrielle, valeurMensuelle: result__1.valeurMensuelle, valeurQuinzaine: result__1.valeurQuinzaine, valeurHebdomadaire: result__1.valeurHebdomadaire, valeurJournaliere: result__1.valeurJournaliere, valeurHoraire: result__1.valeurHoraire };
+  a2003 = R.present([result1__1, loc[37]] as const);
+  result__2 = decret2003_1159_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__2 = { applicable: result__2.applicable, dateEffet: result__2.dateEffet, enVigueur: result__2.enVigueur, valeurTrimestrielle: result__2.valeurTrimestrielle, valeurMensuelle: result__2.valeurMensuelle, valeurQuinzaine: result__2.valeurQuinzaine, valeurHebdomadaire: result__2.valeurHebdomadaire, valeurJournaliere: result__2.valeurJournaliere, valeurHoraire: result__2.valeurHoraire };
+  a2004 = R.present([result1__2, loc[38]] as const);
+  result__3 = decret2004_1292_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__3 = { applicable: result__3.applicable, dateEffet: result__3.dateEffet, enVigueur: result__3.enVigueur, valeurTrimestrielle: result__3.valeurTrimestrielle, valeurMensuelle: result__3.valeurMensuelle, valeurQuinzaine: result__3.valeurQuinzaine, valeurHebdomadaire: result__3.valeurHebdomadaire, valeurJournaliere: result__3.valeurJournaliere, valeurHoraire: result__3.valeurHoraire };
+  a2005 = R.present([result1__3, loc[39]] as const);
+  result__4 = arrete2005_12_02_636240_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__4 = { applicable: result__4.applicable, dateEffet: result__4.dateEffet, enVigueur: result__4.enVigueur, valeurTrimestrielle: result__4.valeurTrimestrielle, valeurMensuelle: result__4.valeurMensuelle, valeurQuinzaine: result__4.valeurQuinzaine, valeurHebdomadaire: result__4.valeurHebdomadaire, valeurJournaliere: result__4.valeurJournaliere, valeurHoraire: result__4.valeurHoraire };
+  a2006 = R.present([result1__4, loc[40]] as const);
+  result__5 = arrete2006_11_15_616003_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__5 = { applicable: result__5.applicable, dateEffet: result__5.dateEffet, enVigueur: result__5.enVigueur, valeurTrimestrielle: result__5.valeurTrimestrielle, valeurMensuelle: result__5.valeurMensuelle, valeurQuinzaine: result__5.valeurQuinzaine, valeurHebdomadaire: result__5.valeurHebdomadaire, valeurJournaliere: result__5.valeurJournaliere, valeurHoraire: result__5.valeurHoraire };
+  a2007 = R.present([result1__5, loc[41]] as const);
+  result__6 = arrete2007_10_30_651144_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__6 = { applicable: result__6.applicable, dateEffet: result__6.dateEffet, enVigueur: result__6.enVigueur, valeurAnnuelle: result__6.valeurAnnuelle, valeurTrimestrielle: result__6.valeurTrimestrielle, valeurMensuelle: result__6.valeurMensuelle, valeurQuinzaine: result__6.valeurQuinzaine, valeurHebdomadaire: result__6.valeurHebdomadaire, valeurJournaliere: result__6.valeurJournaliere, valeurHoraire: result__6.valeurHoraire };
+  a2008 = R.present([result1__6, loc[42]] as const);
+  result__7 = decret2008_1394_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__7 = { applicable: result__7.applicable, dateEffet: result__7.dateEffet, enVigueur: result__7.enVigueur, valeurAnnuelle: result__7.valeurAnnuelle, valeurTrimestrielle: result__7.valeurTrimestrielle, valeurMensuelle: result__7.valeurMensuelle, valeurQuinzaine: result__7.valeurQuinzaine, valeurHebdomadaire: result__7.valeurHebdomadaire, valeurJournaliere: result__7.valeurJournaliere, valeurHoraire: result__7.valeurHoraire };
+  a2009 = R.present([result1__7, loc[43]] as const);
+  result__8 = arrete2009_11_18_334833_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__8 = { applicable: result__8.applicable, dateEffet: result__8.dateEffet, enVigueur: result__8.enVigueur, valeurAnnuelle: result__8.valeurAnnuelle, valeurTrimestrielle: result__8.valeurTrimestrielle, valeurMensuelle: result__8.valeurMensuelle, valeurQuinzaine: result__8.valeurQuinzaine, valeurHebdomadaire: result__8.valeurHebdomadaire, valeurJournaliere: result__8.valeurJournaliere, valeurHoraire: result__8.valeurHoraire };
+  a2010 = R.present([result1__8, loc[44]] as const);
+  result__9 = arrete2010_11_26_140577_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__9 = { applicable: result__9.applicable, dateEffet: result__9.dateEffet, enVigueur: result__9.enVigueur, valeurAnnuelle: result__9.valeurAnnuelle, valeurTrimestrielle: result__9.valeurTrimestrielle, valeurMensuelle: result__9.valeurMensuelle, valeurQuinzaine: result__9.valeurQuinzaine, valeurHebdomadaire: result__9.valeurHebdomadaire, valeurJournaliere: result__9.valeurJournaliere, valeurHoraire: result__9.valeurHoraire };
+  a2011 = R.present([result1__9, loc[45]] as const);
+  result__10 = arrete2011_12_30_060928_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__10 = { applicable: result__10.applicable, dateEffet: result__10.dateEffet, enVigueur: result__10.enVigueur, valeurMensuelle: result__10.valeurMensuelle, valeurJournaliere: result__10.valeurJournaliere };
+  a2012 = R.present([result1__10, loc[46]] as const);
+  result__11 = arrete2012_12_12_805244_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__11 = { applicable: result__11.applicable, dateEffet: result__11.dateEffet, enVigueur: result__11.enVigueur, valeurMensuelle: result__11.valeurMensuelle, valeurJournaliere: result__11.valeurJournaliere };
+  a2013 = R.present([result1__11, loc[47]] as const);
+  result__12 = arrete2013_11_07_214098_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__12 = { applicable: result__12.applicable, dateEffet: result__12.dateEffet, enVigueur: result__12.enVigueur, valeurMensuelle: result__12.valeurMensuelle, valeurJournaliere: result__12.valeurJournaliere };
+  a2014 = R.present([result1__12, loc[48]] as const);
+  result__13 = arrete2014_11_26_862934_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__13 = { applicable: result__13.applicable, dateEffet: result__13.dateEffet, enVigueur: result__13.enVigueur, valeurMensuelle: result__13.valeurMensuelle, valeurJournaliere: result__13.valeurJournaliere };
+  a2015 = R.present([result1__13, loc[49]] as const);
+  result__14 = arrete2015_12_17_680291_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__14 = { applicable: result__14.applicable, dateEffet: result__14.dateEffet, enVigueur: result__14.enVigueur, valeurMensuelle: result__14.valeurMensuelle, valeurJournaliere: result__14.valeurJournaliere };
+  a2016 = R.present([result1__14, loc[50]] as const);
+  result__15 = arrete2016_12_05_578230_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__15 = { applicable: result__15.applicable, dateEffet: result__15.dateEffet, enVigueur: result__15.enVigueur, valeurMensuelle: result__15.valeurMensuelle, valeurJournaliere: result__15.valeurJournaliere };
+  a2017 = R.present([result1__15, loc[51]] as const);
+  result__16 = arrete2017_12_05_171732_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__16 = { applicable: result__16.applicable, dateEffet: result__16.dateEffet, enVigueur: result__16.enVigueur, valeurMensuelle: result__16.valeurMensuelle, valeurJournaliere: result__16.valeurJournaliere };
+  a2018 = R.present([result1__16, loc[52]] as const);
+  result__17 = arrete2018_12_11_814803_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__17 = { applicable: result__17.applicable, dateEffet: result__17.dateEffet, enVigueur: result__17.enVigueur, valeurMensuelle: result__17.valeurMensuelle, valeurJournaliere: result__17.valeurJournaliere };
+  a2019 = R.present([result1__17, loc[53]] as const);
+  result__18 = arrete2019_12_02_440180_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__18 = { applicable: result__18.applicable, dateEffet: result__18.dateEffet, enVigueur: result__18.enVigueur, valeurMensuelle: result__18.valeurMensuelle, valeurJournaliere: result__18.valeurJournaliere };
+  a2020 = R.present([result1__18, loc[54]] as const);
+  result__19 = arrete2020_12_22_748904_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__19 = { applicable: result__19.applicable, dateEffet: result__19.dateEffet, enVigueur: result__19.enVigueur, valeurMensuelle: result__19.valeurMensuelle, valeurJournaliere: result__19.valeurJournaliere };
+  a2021 = R.present([result1__19, loc[55]] as const);
+  result__20 = arrete2021_12_15_514684_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__20 = { applicable: result__20.applicable, dateEffet: result__20.dateEffet, enVigueur: result__20.enVigueur, valeurMensuelle: result__20.valeurMensuelle, valeurJournaliere: result__20.valeurJournaliere };
+  a2022 = R.present([result1__20, loc[56]] as const);
+  result__21 = arrete2022_12_09_745084_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__21 = { applicable: result__21.applicable, dateEffet: result__21.dateEffet, enVigueur: result__21.enVigueur, valeurMensuelle: result__21.valeurMensuelle, valeurJournaliere: result__21.valeurJournaliere };
+  a2023 = R.present([result1__21, loc[57]] as const);
+  result__22 = arrete2023_12_19_708693_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__22 = { applicable: result__22.applicable, dateEffet: result__22.dateEffet, enVigueur: result__22.enVigueur, valeurMensuelle: result__22.valeurMensuelle, valeurJournaliere: result__22.valeurJournaliere };
+  a2024 = R.present([result1__22, loc[58]] as const);
+  result__23 = arrete2024_12_19_854392_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__23 = { applicable: result__23.applicable, dateEffet: result__23.dateEffet, enVigueur: result__23.enVigueur, valeurMensuelle: result__23.valeurMensuelle, valeurJournaliere: result__23.valeurJournaliere };
+  a2025 = R.present([result1__23, loc[59]] as const);
+  result__24 = arrete2025_12_22_143451_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__24 = { applicable: result__24.applicable, dateEffet: result__24.dateEffet, enVigueur: result__24.enVigueur, valeurMensuelle: result__24.valeurMensuelle, valeurJournaliere: result__24.valeurJournaliere };
+  a2026 = R.present([result1__24, loc[60]] as const);
+  result__25 = arrete2026_11_18_159295_1.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__25 = { applicable: result__25.applicable, dateEffet: result__25.dateEffet, enVigueur: result__25.enVigueur, valeurMensuelle: result__25.valeurMensuelle, valeurJournaliere: result__25.valeurJournaliere };
+  a2027 = R.present([result1__25, loc[61]] as const);
+  result__26 = arrete2011_12_30_060928_2.plafondSecuriteSociale({ dateAppreciationIn: dateAppreciation });
+  result1__26 = { applicable: result__26.applicable, dateEffet: result__26.dateEffet, enVigueur: result__26.enVigueur, valeurHoraire: result__26.valeurHoraire, valeurHebdomadaire: result__26.valeurHebdomadaire, valeurQuinzaine: result__26.valeurQuinzaine, valeurTrimestrielle: result__26.valeurTrimestrielle, valeurAnnuelle: result__26.valeurAnnuelle };
+  a2012Article2 = R.present([result1__26, loc[62]] as const);
+  if (a2027.tag === "Absent") {
+    R.error("NoValue", loc[180]);
+  }
+  else if (a2027.tag === "Present") {
+    arg = a2027.value;
+    choix1111111111111__1 = arg[0];
+  }
+  if (choix1111111111111__1.enVigueur) {
+    if (a2027.tag === "Absent") {
+      R.error("NoValue", loc[182]);
+    }
+    else if (a2027.tag === "Present") {
+      arg = a2027.value;
+      choix1111111111111__2 = arg[0];
+    }
+    if (a2027.tag === "Absent") {
+      R.error("NoValue", loc[183]);
+    }
+    else if (a2027.tag === "Present") {
+      arg = a2027.value;
+      choix1111111111111__3 = arg[0];
+    }
+    choix1111111111111 = R.present([{ texte: R.inj("Plafond2027", R.UNIT, 26), annee: BigInt(2027), mensuelle: choix1111111111111__2.valeurMensuelle, journaliere: choix1111111111111__3.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[181]] as const);
+  } else {
+     choix1111111111111 = R.absent;
+  }
+  if (choix1111111111111.tag === "Absent") {
+    if (a2026.tag === "Absent") {
+      R.error("NoValue", loc[176]);
+    }
+    else if (a2026.tag === "Present") {
+      arg = a2026.value;
+      choix1111111111111__2 = arg[0];
+    }
+    if (choix1111111111111__2.enVigueur) {
+      if (a2026.tag === "Absent") {
+        R.error("NoValue", loc[178]);
+      }
+      else if (a2026.tag === "Present") {
+        arg = a2026.value;
+        choix1111111111111__3 = arg[0];
+      }
+      if (a2026.tag === "Absent") {
+        R.error("NoValue", loc[179]);
+      }
+      else if (a2026.tag === "Present") {
+        arg = a2026.value;
+        choix1111111111111__4 = arg[0];
+      }
+      choix111111111111__1 = R.present([{ texte: R.inj("Plafond2026", R.UNIT, 25), annee: BigInt(2026), mensuelle: choix1111111111111__3.valeurMensuelle, journaliere: choix1111111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[177]] as const);
+    } else {
+       choix111111111111__1 = R.absent;
+    }
+  }
+  else if (choix1111111111111.tag === "Present") {
+    x = choix1111111111111.value;
+    choix111111111111__1 = R.present(x);
+  }
+  if (choix111111111111__1.tag === "Absent") {
+    if (a2025.tag === "Absent") {
+      R.error("NoValue", loc[172]);
+    }
+    else if (a2025.tag === "Present") {
+      arg = a2025.value;
+      choix111111111111__2 = arg[0];
+    }
+    if (choix111111111111__2.enVigueur) {
+      if (a2025.tag === "Absent") {
+        R.error("NoValue", loc[174]);
+      }
+      else if (a2025.tag === "Present") {
+        arg = a2025.value;
+        choix111111111111__3 = arg[0];
+      }
+      if (a2025.tag === "Absent") {
+        R.error("NoValue", loc[175]);
+      }
+      else if (a2025.tag === "Present") {
+        arg = a2025.value;
+        choix111111111111__4 = arg[0];
+      }
+      choix111111111111 = R.present([{ texte: R.inj("Plafond2025", R.UNIT, 24), annee: BigInt(2025), mensuelle: choix111111111111__3.valeurMensuelle, journaliere: choix111111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[173]] as const);
+    } else {
+       choix111111111111 = R.absent;
+    }
+  }
+  else if (choix111111111111__1.tag === "Present") {
+    x = choix111111111111__1.value;
+    choix111111111111 = R.present(x);
+  }
+  if (choix111111111111.tag === "Absent") {
+    if (a2024.tag === "Absent") {
+      R.error("NoValue", loc[168]);
+    }
+    else if (a2024.tag === "Present") {
+      arg = a2024.value;
+      choix111111111111__2 = arg[0];
+    }
+    if (choix111111111111__2.enVigueur) {
+      if (a2024.tag === "Absent") {
+        R.error("NoValue", loc[170]);
+      }
+      else if (a2024.tag === "Present") {
+        arg = a2024.value;
+        choix111111111111__3 = arg[0];
+      }
+      if (a2024.tag === "Absent") {
+        R.error("NoValue", loc[171]);
+      }
+      else if (a2024.tag === "Present") {
+        arg = a2024.value;
+        choix111111111111__4 = arg[0];
+      }
+      choix11111111111__1 = R.present([{ texte: R.inj("Plafond2024", R.UNIT, 23), annee: BigInt(2024), mensuelle: choix111111111111__3.valeurMensuelle, journaliere: choix111111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[169]] as const);
+    } else {
+       choix11111111111__1 = R.absent;
+    }
+  }
+  else if (choix111111111111.tag === "Present") {
+    x = choix111111111111.value;
+    choix11111111111__1 = R.present(x);
+  }
+  if (choix11111111111__1.tag === "Absent") {
+    if (a2023.tag === "Absent") {
+      R.error("NoValue", loc[164]);
+    }
+    else if (a2023.tag === "Present") {
+      arg = a2023.value;
+      choix11111111111__2 = arg[0];
+    }
+    if (choix11111111111__2.enVigueur) {
+      if (a2023.tag === "Absent") {
+        R.error("NoValue", loc[166]);
+      }
+      else if (a2023.tag === "Present") {
+        arg = a2023.value;
+        choix11111111111__3 = arg[0];
+      }
+      if (a2023.tag === "Absent") {
+        R.error("NoValue", loc[167]);
+      }
+      else if (a2023.tag === "Present") {
+        arg = a2023.value;
+        choix11111111111__4 = arg[0];
+      }
+      choix11111111111 = R.present([{ texte: R.inj("Plafond2023", R.UNIT, 22), annee: BigInt(2023), mensuelle: choix11111111111__3.valeurMensuelle, journaliere: choix11111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[165]] as const);
+    } else {
+       choix11111111111 = R.absent;
+    }
+  }
+  else if (choix11111111111__1.tag === "Present") {
+    x = choix11111111111__1.value;
+    choix11111111111 = R.present(x);
+  }
+  if (choix11111111111.tag === "Absent") {
+    if (a2022.tag === "Absent") {
+      R.error("NoValue", loc[160]);
+    }
+    else if (a2022.tag === "Present") {
+      arg = a2022.value;
+      choix11111111111__2 = arg[0];
+    }
+    if (choix11111111111__2.enVigueur) {
+      if (a2022.tag === "Absent") {
+        R.error("NoValue", loc[162]);
+      }
+      else if (a2022.tag === "Present") {
+        arg = a2022.value;
+        choix11111111111__3 = arg[0];
+      }
+      if (a2022.tag === "Absent") {
+        R.error("NoValue", loc[163]);
+      }
+      else if (a2022.tag === "Present") {
+        arg = a2022.value;
+        choix11111111111__4 = arg[0];
+      }
+      choix1111111111__1 = R.present([{ texte: R.inj("Plafond2022", R.UNIT, 21), annee: BigInt(2022), mensuelle: choix11111111111__3.valeurMensuelle, journaliere: choix11111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[161]] as const);
+    } else {
+       choix1111111111__1 = R.absent;
+    }
+  }
+  else if (choix11111111111.tag === "Present") {
+    x = choix11111111111.value;
+    choix1111111111__1 = R.present(x);
+  }
+  if (choix1111111111__1.tag === "Absent") {
+    if (a2021.tag === "Absent") {
+      R.error("NoValue", loc[156]);
+    }
+    else if (a2021.tag === "Present") {
+      arg = a2021.value;
+      choix1111111111__2 = arg[0];
+    }
+    if (choix1111111111__2.enVigueur) {
+      if (a2021.tag === "Absent") {
+        R.error("NoValue", loc[158]);
+      }
+      else if (a2021.tag === "Present") {
+        arg = a2021.value;
+        choix1111111111__3 = arg[0];
+      }
+      if (a2021.tag === "Absent") {
+        R.error("NoValue", loc[159]);
+      }
+      else if (a2021.tag === "Present") {
+        arg = a2021.value;
+        choix1111111111__4 = arg[0];
+      }
+      choix1111111111 = R.present([{ texte: R.inj("Plafond2021", R.UNIT, 20), annee: BigInt(2021), mensuelle: choix1111111111__3.valeurMensuelle, journaliere: choix1111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[157]] as const);
+    } else {
+       choix1111111111 = R.absent;
+    }
+  }
+  else if (choix1111111111__1.tag === "Present") {
+    x = choix1111111111__1.value;
+    choix1111111111 = R.present(x);
+  }
+  if (choix1111111111.tag === "Absent") {
+    if (a2020.tag === "Absent") {
+      R.error("NoValue", loc[152]);
+    }
+    else if (a2020.tag === "Present") {
+      arg = a2020.value;
+      choix1111111111__2 = arg[0];
+    }
+    if (choix1111111111__2.enVigueur) {
+      if (a2020.tag === "Absent") {
+        R.error("NoValue", loc[154]);
+      }
+      else if (a2020.tag === "Present") {
+        arg = a2020.value;
+        choix1111111111__3 = arg[0];
+      }
+      if (a2020.tag === "Absent") {
+        R.error("NoValue", loc[155]);
+      }
+      else if (a2020.tag === "Present") {
+        arg = a2020.value;
+        choix1111111111__4 = arg[0];
+      }
+      choix111111111__1 = R.present([{ texte: R.inj("Plafond2020", R.UNIT, 19), annee: BigInt(2020), mensuelle: choix1111111111__3.valeurMensuelle, journaliere: choix1111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[153]] as const);
+    } else {
+       choix111111111__1 = R.absent;
+    }
+  }
+  else if (choix1111111111.tag === "Present") {
+    x = choix1111111111.value;
+    choix111111111__1 = R.present(x);
+  }
+  if (choix111111111__1.tag === "Absent") {
+    if (a2019.tag === "Absent") {
+      R.error("NoValue", loc[148]);
+    }
+    else if (a2019.tag === "Present") {
+      arg = a2019.value;
+      choix111111111__2 = arg[0];
+    }
+    if (choix111111111__2.enVigueur) {
+      if (a2019.tag === "Absent") {
+        R.error("NoValue", loc[150]);
+      }
+      else if (a2019.tag === "Present") {
+        arg = a2019.value;
+        choix111111111__3 = arg[0];
+      }
+      if (a2019.tag === "Absent") {
+        R.error("NoValue", loc[151]);
+      }
+      else if (a2019.tag === "Present") {
+        arg = a2019.value;
+        choix111111111__4 = arg[0];
+      }
+      choix111111111 = R.present([{ texte: R.inj("Plafond2019", R.UNIT, 18), annee: BigInt(2019), mensuelle: choix111111111__3.valeurMensuelle, journaliere: choix111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[149]] as const);
+    } else {
+       choix111111111 = R.absent;
+    }
+  }
+  else if (choix111111111__1.tag === "Present") {
+    x = choix111111111__1.value;
+    choix111111111 = R.present(x);
+  }
+  if (choix111111111.tag === "Absent") {
+    if (a2018.tag === "Absent") {
+      R.error("NoValue", loc[144]);
+    }
+    else if (a2018.tag === "Present") {
+      arg = a2018.value;
+      choix111111111__2 = arg[0];
+    }
+    if (choix111111111__2.enVigueur) {
+      if (a2018.tag === "Absent") {
+        R.error("NoValue", loc[146]);
+      }
+      else if (a2018.tag === "Present") {
+        arg = a2018.value;
+        choix111111111__3 = arg[0];
+      }
+      if (a2018.tag === "Absent") {
+        R.error("NoValue", loc[147]);
+      }
+      else if (a2018.tag === "Present") {
+        arg = a2018.value;
+        choix111111111__4 = arg[0];
+      }
+      choix11111111__1 = R.present([{ texte: R.inj("Plafond2018", R.UNIT, 17), annee: BigInt(2018), mensuelle: choix111111111__3.valeurMensuelle, journaliere: choix111111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[145]] as const);
+    } else {
+       choix11111111__1 = R.absent;
+    }
+  }
+  else if (choix111111111.tag === "Present") {
+    x = choix111111111.value;
+    choix11111111__1 = R.present(x);
+  }
+  if (choix11111111__1.tag === "Absent") {
+    if (a2017.tag === "Absent") {
+      R.error("NoValue", loc[140]);
+    }
+    else if (a2017.tag === "Present") {
+      arg = a2017.value;
+      choix11111111__2 = arg[0];
+    }
+    if (choix11111111__2.enVigueur) {
+      if (a2017.tag === "Absent") {
+        R.error("NoValue", loc[142]);
+      }
+      else if (a2017.tag === "Present") {
+        arg = a2017.value;
+        choix11111111__3 = arg[0];
+      }
+      if (a2017.tag === "Absent") {
+        R.error("NoValue", loc[143]);
+      }
+      else if (a2017.tag === "Present") {
+        arg = a2017.value;
+        choix11111111__4 = arg[0];
+      }
+      choix11111111 = R.present([{ texte: R.inj("Plafond2017", R.UNIT, 16), annee: BigInt(2017), mensuelle: choix11111111__3.valeurMensuelle, journaliere: choix11111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[141]] as const);
+    } else {
+       choix11111111 = R.absent;
+    }
+  }
+  else if (choix11111111__1.tag === "Present") {
+    x = choix11111111__1.value;
+    choix11111111 = R.present(x);
+  }
+  if (choix11111111.tag === "Absent") {
+    if (a2016.tag === "Absent") {
+      R.error("NoValue", loc[136]);
+    }
+    else if (a2016.tag === "Present") {
+      arg = a2016.value;
+      choix11111111__2 = arg[0];
+    }
+    if (choix11111111__2.enVigueur) {
+      if (a2016.tag === "Absent") {
+        R.error("NoValue", loc[138]);
+      }
+      else if (a2016.tag === "Present") {
+        arg = a2016.value;
+        choix11111111__3 = arg[0];
+      }
+      if (a2016.tag === "Absent") {
+        R.error("NoValue", loc[139]);
+      }
+      else if (a2016.tag === "Present") {
+        arg = a2016.value;
+        choix11111111__4 = arg[0];
+      }
+      choix1111111__1 = R.present([{ texte: R.inj("Plafond2016", R.UNIT, 15), annee: BigInt(2016), mensuelle: choix11111111__3.valeurMensuelle, journaliere: choix11111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[137]] as const);
+    } else {
+       choix1111111__1 = R.absent;
+    }
+  }
+  else if (choix11111111.tag === "Present") {
+    x = choix11111111.value;
+    choix1111111__1 = R.present(x);
+  }
+  if (choix1111111__1.tag === "Absent") {
+    if (a2015.tag === "Absent") {
+      R.error("NoValue", loc[132]);
+    }
+    else if (a2015.tag === "Present") {
+      arg = a2015.value;
+      choix1111111__2 = arg[0];
+    }
+    if (choix1111111__2.enVigueur) {
+      if (a2015.tag === "Absent") {
+        R.error("NoValue", loc[134]);
+      }
+      else if (a2015.tag === "Present") {
+        arg = a2015.value;
+        choix1111111__3 = arg[0];
+      }
+      if (a2015.tag === "Absent") {
+        R.error("NoValue", loc[135]);
+      }
+      else if (a2015.tag === "Present") {
+        arg = a2015.value;
+        choix1111111__4 = arg[0];
+      }
+      choix1111111 = R.present([{ texte: R.inj("Plafond2015", R.UNIT, 14), annee: BigInt(2015), mensuelle: choix1111111__3.valeurMensuelle, journaliere: choix1111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[133]] as const);
+    } else {
+       choix1111111 = R.absent;
+    }
+  }
+  else if (choix1111111__1.tag === "Present") {
+    x = choix1111111__1.value;
+    choix1111111 = R.present(x);
+  }
+  if (choix1111111.tag === "Absent") {
+    if (a2014.tag === "Absent") {
+      R.error("NoValue", loc[128]);
+    }
+    else if (a2014.tag === "Present") {
+      arg = a2014.value;
+      choix1111111__2 = arg[0];
+    }
+    if (choix1111111__2.enVigueur) {
+      if (a2014.tag === "Absent") {
+        R.error("NoValue", loc[130]);
+      }
+      else if (a2014.tag === "Present") {
+        arg = a2014.value;
+        choix1111111__3 = arg[0];
+      }
+      if (a2014.tag === "Absent") {
+        R.error("NoValue", loc[131]);
+      }
+      else if (a2014.tag === "Present") {
+        arg = a2014.value;
+        choix1111111__4 = arg[0];
+      }
+      choix111111__1 = R.present([{ texte: R.inj("Plafond2014", R.UNIT, 13), annee: BigInt(2014), mensuelle: choix1111111__3.valeurMensuelle, journaliere: choix1111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[129]] as const);
+    } else {
+       choix111111__1 = R.absent;
+    }
+  }
+  else if (choix1111111.tag === "Present") {
+    x = choix1111111.value;
+    choix111111__1 = R.present(x);
+  }
+  if (choix111111__1.tag === "Absent") {
+    if (a2013.tag === "Absent") {
+      R.error("NoValue", loc[124]);
+    }
+    else if (a2013.tag === "Present") {
+      arg = a2013.value;
+      choix111111__2 = arg[0];
+    }
+    if (choix111111__2.enVigueur) {
+      if (a2013.tag === "Absent") {
+        R.error("NoValue", loc[126]);
+      }
+      else if (a2013.tag === "Present") {
+        arg = a2013.value;
+        choix111111__3 = arg[0];
+      }
+      if (a2013.tag === "Absent") {
+        R.error("NoValue", loc[127]);
+      }
+      else if (a2013.tag === "Present") {
+        arg = a2013.value;
+        choix111111__4 = arg[0];
+      }
+      choix111111 = R.present([{ texte: R.inj("Plafond2013", R.UNIT, 12), annee: BigInt(2013), mensuelle: choix111111__3.valeurMensuelle, journaliere: choix111111__4.valeurJournaliere, horaire: R.absent, annuelle: R.absent }, loc[125]] as const);
+    } else {
+       choix111111 = R.absent;
+    }
+  }
+  else if (choix111111__1.tag === "Present") {
+    x = choix111111__1.value;
+    choix111111 = R.present(x);
+  }
+  if (choix111111.tag === "Absent") {
+    if (a2012.tag === "Absent") {
+      R.error("NoValue", loc[118]);
+    }
+    else if (a2012.tag === "Present") {
+      arg = a2012.value;
+      choix111111__2 = arg[0];
+    }
+    if (choix111111__2.enVigueur) {
+      if (a2012.tag === "Absent") {
+        R.error("NoValue", loc[120]);
+      }
+      else if (a2012.tag === "Present") {
+        arg = a2012.value;
+        choix111111__3 = arg[0];
+      }
+      if (a2012.tag === "Absent") {
+        R.error("NoValue", loc[121]);
+      }
+      else if (a2012.tag === "Present") {
+        arg = a2012.value;
+        choix111111__4 = arg[0];
+      }
+      if (a2012Article2.tag === "Absent") {
+        R.error("NoValue", loc[122]);
+      }
+      else if (a2012Article2.tag === "Present") {
+        arg = a2012Article2.value;
+        choix111111__5 = arg[0];
+      }
+      if (a2012Article2.tag === "Absent") {
+        R.error("NoValue", loc[123]);
+      }
+      else if (a2012Article2.tag === "Present") {
+        arg = a2012Article2.value;
+        choix111111__6 = arg[0];
+      }
+      choix11111__1 = R.present([{ texte: R.inj("Plafond2012", R.UNIT, 11), annee: BigInt(2012), mensuelle: choix111111__3.valeurMensuelle, journaliere: choix111111__4.valeurJournaliere, horaire: R.present(choix111111__5.valeurHoraire), annuelle: R.present(choix111111__6.valeurAnnuelle) }, loc[119]] as const);
+    } else {
+       choix11111__1 = R.absent;
+    }
+  }
+  else if (choix111111.tag === "Present") {
+    x = choix111111.value;
+    choix11111__1 = R.present(x);
+  }
+  if (choix11111__1.tag === "Absent") {
+    if (a2011.tag === "Absent") {
+      R.error("NoValue", loc[112]);
+    }
+    else if (a2011.tag === "Present") {
+      arg = a2011.value;
+      choix11111__2 = arg[0];
+    }
+    if (choix11111__2.enVigueur) {
+      if (a2011.tag === "Absent") {
+        R.error("NoValue", loc[114]);
+      }
+      else if (a2011.tag === "Present") {
+        arg = a2011.value;
+        choix11111__3 = arg[0];
+      }
+      if (a2011.tag === "Absent") {
+        R.error("NoValue", loc[115]);
+      }
+      else if (a2011.tag === "Present") {
+        arg = a2011.value;
+        choix11111__4 = arg[0];
+      }
+      if (a2011.tag === "Absent") {
+        R.error("NoValue", loc[116]);
+      }
+      else if (a2011.tag === "Present") {
+        arg = a2011.value;
+        choix11111__5 = arg[0];
+      }
+      if (a2011.tag === "Absent") {
+        R.error("NoValue", loc[117]);
+      }
+      else if (a2011.tag === "Present") {
+        arg = a2011.value;
+        choix11111__6 = arg[0];
+      }
+      choix11111 = R.present([{ texte: R.inj("Plafond2011", R.UNIT, 10), annee: BigInt(2011), mensuelle: choix11111__3.valeurMensuelle, journaliere: choix11111__4.valeurJournaliere, horaire: R.present(choix11111__5.valeurHoraire), annuelle: R.present(choix11111__6.valeurAnnuelle) }, loc[113]] as const);
+    } else {
+       choix11111 = R.absent;
+    }
+  }
+  else if (choix11111__1.tag === "Present") {
+    x = choix11111__1.value;
+    choix11111 = R.present(x);
+  }
+  if (choix11111.tag === "Absent") {
+    if (a2010.tag === "Absent") {
+      R.error("NoValue", loc[106]);
+    }
+    else if (a2010.tag === "Present") {
+      arg = a2010.value;
+      choix11111__2 = arg[0];
+    }
+    if (choix11111__2.enVigueur) {
+      if (a2010.tag === "Absent") {
+        R.error("NoValue", loc[108]);
+      }
+      else if (a2010.tag === "Present") {
+        arg = a2010.value;
+        choix11111__3 = arg[0];
+      }
+      if (a2010.tag === "Absent") {
+        R.error("NoValue", loc[109]);
+      }
+      else if (a2010.tag === "Present") {
+        arg = a2010.value;
+        choix11111__4 = arg[0];
+      }
+      if (a2010.tag === "Absent") {
+        R.error("NoValue", loc[110]);
+      }
+      else if (a2010.tag === "Present") {
+        arg = a2010.value;
+        choix11111__5 = arg[0];
+      }
+      if (a2010.tag === "Absent") {
+        R.error("NoValue", loc[111]);
+      }
+      else if (a2010.tag === "Present") {
+        arg = a2010.value;
+        choix11111__6 = arg[0];
+      }
+      choix1111__1 = R.present([{ texte: R.inj("Plafond2010", R.UNIT, 9), annee: BigInt(2010), mensuelle: choix11111__3.valeurMensuelle, journaliere: choix11111__4.valeurJournaliere, horaire: R.present(choix11111__5.valeurHoraire), annuelle: R.present(choix11111__6.valeurAnnuelle) }, loc[107]] as const);
+    } else {
+       choix1111__1 = R.absent;
+    }
+  }
+  else if (choix11111.tag === "Present") {
+    x = choix11111.value;
+    choix1111__1 = R.present(x);
+  }
+  if (choix1111__1.tag === "Absent") {
+    if (a2009.tag === "Absent") {
+      R.error("NoValue", loc[100]);
+    }
+    else if (a2009.tag === "Present") {
+      arg = a2009.value;
+      choix1111__2 = arg[0];
+    }
+    if (choix1111__2.enVigueur) {
+      if (a2009.tag === "Absent") {
+        R.error("NoValue", loc[102]);
+      }
+      else if (a2009.tag === "Present") {
+        arg = a2009.value;
+        choix1111__3 = arg[0];
+      }
+      if (a2009.tag === "Absent") {
+        R.error("NoValue", loc[103]);
+      }
+      else if (a2009.tag === "Present") {
+        arg = a2009.value;
+        choix1111__4 = arg[0];
+      }
+      if (a2009.tag === "Absent") {
+        R.error("NoValue", loc[104]);
+      }
+      else if (a2009.tag === "Present") {
+        arg = a2009.value;
+        choix1111__5 = arg[0];
+      }
+      if (a2009.tag === "Absent") {
+        R.error("NoValue", loc[105]);
+      }
+      else if (a2009.tag === "Present") {
+        arg = a2009.value;
+        choix1111__6 = arg[0];
+      }
+      choix1111 = R.present([{ texte: R.inj("Plafond2009", R.UNIT, 8), annee: BigInt(2009), mensuelle: choix1111__3.valeurMensuelle, journaliere: choix1111__4.valeurJournaliere, horaire: R.present(choix1111__5.valeurHoraire), annuelle: R.present(choix1111__6.valeurAnnuelle) }, loc[101]] as const);
+    } else {
+       choix1111 = R.absent;
+    }
+  }
+  else if (choix1111__1.tag === "Present") {
+    x = choix1111__1.value;
+    choix1111 = R.present(x);
+  }
+  if (choix1111.tag === "Absent") {
+    if (a2008.tag === "Absent") {
+      R.error("NoValue", loc[94]);
+    }
+    else if (a2008.tag === "Present") {
+      arg = a2008.value;
+      choix1111__2 = arg[0];
+    }
+    if (choix1111__2.enVigueur) {
+      if (a2008.tag === "Absent") {
+        R.error("NoValue", loc[96]);
+      }
+      else if (a2008.tag === "Present") {
+        arg = a2008.value;
+        choix1111__3 = arg[0];
+      }
+      if (a2008.tag === "Absent") {
+        R.error("NoValue", loc[97]);
+      }
+      else if (a2008.tag === "Present") {
+        arg = a2008.value;
+        choix1111__4 = arg[0];
+      }
+      if (a2008.tag === "Absent") {
+        R.error("NoValue", loc[98]);
+      }
+      else if (a2008.tag === "Present") {
+        arg = a2008.value;
+        choix1111__5 = arg[0];
+      }
+      if (a2008.tag === "Absent") {
+        R.error("NoValue", loc[99]);
+      }
+      else if (a2008.tag === "Present") {
+        arg = a2008.value;
+        choix1111__6 = arg[0];
+      }
+      choix111__1 = R.present([{ texte: R.inj("Plafond2008", R.UNIT, 7), annee: BigInt(2008), mensuelle: choix1111__3.valeurMensuelle, journaliere: choix1111__4.valeurJournaliere, horaire: R.present(choix1111__5.valeurHoraire), annuelle: R.present(choix1111__6.valeurAnnuelle) }, loc[95]] as const);
+    } else {
+       choix111__1 = R.absent;
+    }
+  }
+  else if (choix1111.tag === "Present") {
+    x = choix1111.value;
+    choix111__1 = R.present(x);
+  }
+  if (choix111__1.tag === "Absent") {
+    if (a2007.tag === "Absent") {
+      R.error("NoValue", loc[89]);
+    }
+    else if (a2007.tag === "Present") {
+      arg = a2007.value;
+      choix111__2 = arg[0];
+    }
+    if (choix111__2.enVigueur) {
+      if (a2007.tag === "Absent") {
+        R.error("NoValue", loc[91]);
+      }
+      else if (a2007.tag === "Present") {
+        arg = a2007.value;
+        choix111__3 = arg[0];
+      }
+      if (a2007.tag === "Absent") {
+        R.error("NoValue", loc[92]);
+      }
+      else if (a2007.tag === "Present") {
+        arg = a2007.value;
+        choix111__4 = arg[0];
+      }
+      if (a2007.tag === "Absent") {
+        R.error("NoValue", loc[93]);
+      }
+      else if (a2007.tag === "Present") {
+        arg = a2007.value;
+        choix111__5 = arg[0];
+      }
+      choix111 = R.present([{ texte: R.inj("Plafond2007", R.UNIT, 6), annee: BigInt(2007), mensuelle: choix111__3.valeurMensuelle, journaliere: choix111__4.valeurJournaliere, horaire: R.present(choix111__5.valeurHoraire), annuelle: R.absent }, loc[90]] as const);
+    } else {
+       choix111 = R.absent;
+    }
+  }
+  else if (choix111__1.tag === "Present") {
+    x = choix111__1.value;
+    choix111 = R.present(x);
+  }
+  if (choix111.tag === "Absent") {
+    if (a2006.tag === "Absent") {
+      R.error("NoValue", loc[84]);
+    }
+    else if (a2006.tag === "Present") {
+      arg = a2006.value;
+      choix111__2 = arg[0];
+    }
+    if (choix111__2.enVigueur) {
+      if (a2006.tag === "Absent") {
+        R.error("NoValue", loc[86]);
+      }
+      else if (a2006.tag === "Present") {
+        arg = a2006.value;
+        choix111__3 = arg[0];
+      }
+      if (a2006.tag === "Absent") {
+        R.error("NoValue", loc[87]);
+      }
+      else if (a2006.tag === "Present") {
+        arg = a2006.value;
+        choix111__4 = arg[0];
+      }
+      if (a2006.tag === "Absent") {
+        R.error("NoValue", loc[88]);
+      }
+      else if (a2006.tag === "Present") {
+        arg = a2006.value;
+        choix111__5 = arg[0];
+      }
+      choix11__1 = R.present([{ texte: R.inj("Plafond2006", R.UNIT, 5), annee: BigInt(2006), mensuelle: choix111__3.valeurMensuelle, journaliere: choix111__4.valeurJournaliere, horaire: R.present(choix111__5.valeurHoraire), annuelle: R.absent }, loc[85]] as const);
+    } else {
+       choix11__1 = R.absent;
+    }
+  }
+  else if (choix111.tag === "Present") {
+    x = choix111.value;
+    choix11__1 = R.present(x);
+  }
+  if (choix11__1.tag === "Absent") {
+    if (a2005.tag === "Absent") {
+      R.error("NoValue", loc[79]);
+    }
+    else if (a2005.tag === "Present") {
+      arg = a2005.value;
+      choix11__2 = arg[0];
+    }
+    if (choix11__2.enVigueur) {
+      if (a2005.tag === "Absent") {
+        R.error("NoValue", loc[81]);
+      }
+      else if (a2005.tag === "Present") {
+        arg = a2005.value;
+        choix11__3 = arg[0];
+      }
+      if (a2005.tag === "Absent") {
+        R.error("NoValue", loc[82]);
+      }
+      else if (a2005.tag === "Present") {
+        arg = a2005.value;
+        choix11__4 = arg[0];
+      }
+      if (a2005.tag === "Absent") {
+        R.error("NoValue", loc[83]);
+      }
+      else if (a2005.tag === "Present") {
+        arg = a2005.value;
+        choix11__5 = arg[0];
+      }
+      choix11 = R.present([{ texte: R.inj("Plafond2005", R.UNIT, 4), annee: BigInt(2005), mensuelle: choix11__3.valeurMensuelle, journaliere: choix11__4.valeurJournaliere, horaire: R.present(choix11__5.valeurHoraire), annuelle: R.absent }, loc[80]] as const);
+    } else {
+       choix11 = R.absent;
+    }
+  }
+  else if (choix11__1.tag === "Present") {
+    x = choix11__1.value;
+    choix11 = R.present(x);
+  }
+  if (choix11.tag === "Absent") {
+    if (a2004.tag === "Absent") {
+      R.error("NoValue", loc[74]);
+    }
+    else if (a2004.tag === "Present") {
+      arg = a2004.value;
+      choix11__2 = arg[0];
+    }
+    if (choix11__2.enVigueur) {
+      if (a2004.tag === "Absent") {
+        R.error("NoValue", loc[76]);
+      }
+      else if (a2004.tag === "Present") {
+        arg = a2004.value;
+        choix11__3 = arg[0];
+      }
+      if (a2004.tag === "Absent") {
+        R.error("NoValue", loc[77]);
+      }
+      else if (a2004.tag === "Present") {
+        arg = a2004.value;
+        choix11__4 = arg[0];
+      }
+      if (a2004.tag === "Absent") {
+        R.error("NoValue", loc[78]);
+      }
+      else if (a2004.tag === "Present") {
+        arg = a2004.value;
+        choix11__5 = arg[0];
+      }
+      choix1__1 = R.present([{ texte: R.inj("Plafond2004", R.UNIT, 3), annee: BigInt(2004), mensuelle: choix11__3.valeurMensuelle, journaliere: choix11__4.valeurJournaliere, horaire: R.present(choix11__5.valeurHoraire), annuelle: R.absent }, loc[75]] as const);
+    } else {
+       choix1__1 = R.absent;
+    }
+  }
+  else if (choix11.tag === "Present") {
+    x = choix11.value;
+    choix1__1 = R.present(x);
+  }
+  if (choix1__1.tag === "Absent") {
+    if (a2003.tag === "Absent") {
+      R.error("NoValue", loc[69]);
+    }
+    else if (a2003.tag === "Present") {
+      arg = a2003.value;
+      choix1__2 = arg[0];
+    }
+    if (choix1__2.enVigueur) {
+      if (a2003.tag === "Absent") {
+        R.error("NoValue", loc[71]);
+      }
+      else if (a2003.tag === "Present") {
+        arg = a2003.value;
+        choix1__3 = arg[0];
+      }
+      if (a2003.tag === "Absent") {
+        R.error("NoValue", loc[72]);
+      }
+      else if (a2003.tag === "Present") {
+        arg = a2003.value;
+        choix1__4 = arg[0];
+      }
+      if (a2003.tag === "Absent") {
+        R.error("NoValue", loc[73]);
+      }
+      else if (a2003.tag === "Present") {
+        arg = a2003.value;
+        choix1__5 = arg[0];
+      }
+      choix1 = R.present([{ texte: R.inj("Plafond2003", R.UNIT, 2), annee: BigInt(2003), mensuelle: choix1__3.valeurMensuelle, journaliere: choix1__4.valeurJournaliere, horaire: R.present(choix1__5.valeurHoraire), annuelle: R.absent }, loc[70]] as const);
+    } else {
+       choix1 = R.absent;
+    }
+  }
+  else if (choix1__1.tag === "Present") {
+    x = choix1__1.value;
+    choix1 = R.present(x);
+  }
+  if (choix1.tag === "Absent") {
+    if (a2002.tag === "Absent") {
+      R.error("NoValue", loc[64]);
+    }
+    else if (a2002.tag === "Present") {
+      arg = a2002.value;
+      choix1__2 = arg[0];
+    }
+    if (choix1__2.enVigueur) {
+      if (a2002.tag === "Absent") {
+        R.error("NoValue", loc[66]);
+      }
+      else if (a2002.tag === "Present") {
+        arg = a2002.value;
+        choix1__3 = arg[0];
+      }
+      if (a2002.tag === "Absent") {
+        R.error("NoValue", loc[67]);
+      }
+      else if (a2002.tag === "Present") {
+        arg = a2002.value;
+        choix1__4 = arg[0];
+      }
+      if (a2002.tag === "Absent") {
+        R.error("NoValue", loc[68]);
+      }
+      else if (a2002.tag === "Present") {
+        arg = a2002.value;
+        choix1__5 = arg[0];
+      }
+      choix__1 = R.present([{ texte: R.inj("Plafond2002", R.UNIT, 1), annee: BigInt(2002), mensuelle: choix1__3.valeurMensuelle, journaliere: choix1__4.valeurJournaliere, horaire: R.present(choix1__5.valeurHoraire), annuelle: R.absent }, loc[65]] as const);
+    } else {
+       choix__1 = R.absent;
+    }
+  }
+  else if (choix1.tag === "Present") {
+    x = choix1.value;
+    choix__1 = R.present(x);
+  }
+  if (choix__1.tag === "Absent") {
+    choix = R.present([{ texte: R.inj("AucunPlafond", R.UNIT, 0), annee: BigInt(0), mensuelle: BigInt(0), journaliere: BigInt(0), horaire: R.absent, annuelle: R.absent }, loc[63]] as const);
+  }
+  else if (choix__1.tag === "Present") {
+    x = choix__1.value;
+    choix = R.present(x);
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[185]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    result27 = arg[0];
+  }
+  result__27 = valeursPlafond({ dateAppreciationIn: dateAppreciation, valeurMensuelleIn: result27.mensuelle, heuresAnnuellesIn: BigInt(1607) });
+  result1__27 = { applicable: result__27.applicable, valeurHoraire: result__27.valeurHoraire, valeurHebdomadaire: result__27.valeurHebdomadaire, valeurQuinzaine: result__27.valeurQuinzaine, valeurTrimestrielle: result__27.valeurTrimestrielle, valeurAnnuelle: result__27.valeurAnnuelle };
+  valeurs = R.present([result1__27, loc[184]] as const);
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[187]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    applicable1 = arg[0];
+  }
+  applicable1__1 = applicable1.texte;
+  if (applicable1__1.tag === "AucunPlafond") {
+    applicable__1 = true;
+  }
+  else if (applicable1__1.tag === "Plafond2002") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2003") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2004") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2005") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2006") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2007") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2008") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2009") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2010") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2011") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2012") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2013") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2014") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2015") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2016") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2017") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2018") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2019") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2020") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2021") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2022") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2023") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2024") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2025") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2026") {
+    applicable__1 = false;
+  }
+  else if (applicable1__1.tag === "Plafond2027") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[186]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[188]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    texteDuPlafond__1 = arg[0];
+  }
+  texteDuPlafond__2 = R.present([texteDuPlafond__1.texte, loc[189]] as const);
+  if (texteDuPlafond__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (texteDuPlafond__2.tag === "Present") {
+    arg = texteDuPlafond__2.value;
+    texteDuPlafond = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[190]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    anneeDuTexte__1 = arg[0];
+  }
+  anneeDuTexte__2 = R.present([anneeDuTexte__1.annee, loc[191]] as const);
+  if (anneeDuTexte__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (anneeDuTexte__2.tag === "Present") {
+    arg = anneeDuTexte__2.value;
+    anneeDuTexte = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[193]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    provisoire__1 = arg[0];
+  }
+  provisoire__2 = R.present([(applicable && (dateFr.accesAnnee(dateAppreciation) > provisoire__1.annee)), loc[192]] as const);
+  if (provisoire__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (provisoire__2.tag === "Present") {
+    arg = provisoire__2.value;
+    provisoire = arg[0];
+  }
+  if (valeurs.tag === "Absent") {
+    R.error("NoValue", loc[199]);
+  }
+  else if (valeurs.tag === "Present") {
+    arg = valeurs.value;
+    selonCetArticle__1 = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[200]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    selonCetArticle2 = arg[0];
+  }
+  selonCetArticle2__1 = selonCetArticle2.horaire;
+  if (selonCetArticle2__1.tag === "Absent") {
+    selonCetArticle__2 = true;
+  }
+  else if (selonCetArticle2__1.tag === "Present") {
+    x = selonCetArticle2__1.value;
+    selonCetArticle__2 = false;
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[201]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    selonCetArticle3 = arg[0];
+  }
+  selonCetArticle3__1 = selonCetArticle3.annuelle;
+  if (selonCetArticle3__1.tag === "Absent") {
+    selonCetArticle__3 = true;
+  }
+  else if (selonCetArticle3__1.tag === "Present") {
+    x = selonCetArticle3__1.value;
+    selonCetArticle__3 = false;
+  }
+  selonCetArticle__4 = R.present([(applicable && (selonCetArticle__1.applicable && (selonCetArticle__2 || selonCetArticle__3))), loc[198]] as const);
+  if (selonCetArticle__4.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (selonCetArticle__4.tag === "Present") {
+    arg = selonCetArticle__4.value;
+    selonCetArticle = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[194]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    valeurMensuelle__1 = arg[0];
+  }
+  valeurMensuelle__2 = R.present([valeurMensuelle__1.mensuelle, loc[195]] as const);
+  if (valeurMensuelle__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (valeurMensuelle__2.tag === "Present") {
+    arg = valeurMensuelle__2.value;
+    valeurMensuelle = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[196]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    valeurJournaliere__1 = arg[0];
+  }
+  valeurJournaliere__2 = R.present([valeurJournaliere__1.journaliere, loc[197]] as const);
+  if (valeurJournaliere__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (valeurJournaliere__2.tag === "Present") {
+    arg = valeurJournaliere__2.value;
+    valeurJournaliere = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[203]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    valeurHoraire1 = arg[0];
+  }
+  valeurHoraire1__1 = valeurHoraire1.horaire;
+  if (valeurHoraire1__1.tag === "Absent") {
+    if (valeurs.tag === "Absent") {
+      R.error("NoValue", loc[204]);
+    }
+    else if (valeurs.tag === "Present") {
+      arg = valeurs.value;
+      valeurHoraire1__2 = arg[0];
+    }
+    if (valeurHoraire1__2.applicable) {
+      if (valeurs.tag === "Absent") {
+        R.error("NoValue", loc[205]);
+      }
+      else if (valeurs.tag === "Present") {
+        arg = valeurs.value;
+        valeurHoraire1__3 = arg[0];
+      }
+      valeurHoraire__1 = valeurHoraire1__3.valeurHoraire;
+    } else {
+       valeurHoraire__1 = BigInt(0);
+    }
+  }
+  else if (valeurHoraire1__1.tag === "Present") {
+    h = valeurHoraire1__1.value;
+    valeurHoraire__1 = h;
+  }
+  valeurHoraire__2 = R.present([valeurHoraire__1, loc[202]] as const);
+  if (valeurHoraire__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (valeurHoraire__2.tag === "Present") {
+    arg = valeurHoraire__2.value;
+    valeurHoraire = arg[0];
+  }
+  if (choix.tag === "Absent") {
+    R.error("NoValue", loc[207]);
+  }
+  else if (choix.tag === "Present") {
+    arg = choix.value;
+    valeurAnnuelle1 = arg[0];
+  }
+  valeurAnnuelle1__1 = valeurAnnuelle1.annuelle;
+  if (valeurAnnuelle1__1.tag === "Absent") {
+    if (valeurs.tag === "Absent") {
+      R.error("NoValue", loc[208]);
+    }
+    else if (valeurs.tag === "Present") {
+      arg = valeurs.value;
+      valeurAnnuelle1__2 = arg[0];
+    }
+    if (valeurAnnuelle1__2.applicable) {
+      if (valeurs.tag === "Absent") {
+        R.error("NoValue", loc[209]);
+      }
+      else if (valeurs.tag === "Present") {
+        arg = valeurs.value;
+        valeurAnnuelle1__3 = arg[0];
+      }
+      valeurAnnuelle__1 = valeurAnnuelle1__3.valeurAnnuelle;
+    } else {
+       if (choix.tag === "Absent") {
+         R.error("NoValue", loc[210]);
+       }
+       else if (choix.tag === "Present") {
+         arg = choix.value;
+         valeurAnnuelle1__3 = arg[0];
+       }
+       valeurAnnuelle__1 = R.multMonRat(valeurAnnuelle1__3.mensuelle, R.Decimal.of("12"));
+    }
+  }
+  else if (valeurAnnuelle1__1.tag === "Present") {
+    a = valeurAnnuelle1__1.value;
+    valeurAnnuelle__1 = a;
+  }
+  valeurAnnuelle__2 = R.present([valeurAnnuelle__1, loc[206]] as const);
+  if (valeurAnnuelle__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (valeurAnnuelle__2.tag === "Present") {
+    arg = valeurAnnuelle__2.value;
+    valeurAnnuelle = arg[0];
+  }
+  return { applicable: applicable, texteDuPlafond: texteDuPlafond, anneeDuTexte: anneeDuTexte, provisoire: provisoire, selonCetArticle: selonCetArticle, valeurMensuelle: valeurMensuelle, valeurJournaliere: valeurJournaliere, valeurHoraire: valeurHoraire, valeurAnnuelle: valeurAnnuelle };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -329,9 +2243,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2011, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[28]] as const);
+  texte__1 = R.present([result1.texte, loc[212]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[211]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -348,7 +2262,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[213]);
   }
   return { texte: texte };
 }
@@ -361,9 +2275,9 @@ export function test2026(test2026In: Test2026In): Test2026 {
   let arg!: readonly [ValeursPlafond, R.SourcePosition];
   result = valeursPlafond({ dateAppreciationIn: R.date(2026, 6, 30), valeurMensuelleIn: BigInt(400500), heuresAnnuellesIn: BigInt(1607) });
   result1 = { applicable: result.applicable, valeurHoraire: result.valeurHoraire, valeurHebdomadaire: result.valeurHebdomadaire, valeurQuinzaine: result.valeurQuinzaine, valeurTrimestrielle: result.valeurTrimestrielle, valeurAnnuelle: result.valeurAnnuelle };
-  r__1 = R.present([result1, loc[31]] as const);
+  r__1 = R.present([result1, loc[215]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[214]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -371,27 +2285,27 @@ export function test2026(test2026In: Test2026In): Test2026 {
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[216]);
   }
   if ((!(r.valeurHoraire === BigInt(3000)))) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[217]);
   }
   if ((!(r.valeurHebdomadaire === BigInt(92400)))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[218]);
   }
   if ((!(r.valeurQuinzaine === BigInt(200300)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[219]);
   }
   if ((!(r.valeurTrimestrielle === BigInt(1201500)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[220]);
   }
   if ((!(r.valeurAnnuelle === BigInt(4806000)))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[221]);
   }
   return { r: r };
 }
@@ -404,9 +2318,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [ValeursPlafond, R.SourcePosition];
   result = valeursPlafond({ dateAppreciationIn: R.date(2026, 6, 30), valeurMensuelleIn: BigInt(3000000000), heuresAnnuellesIn: BigInt(1607) });
   result1 = { applicable: result.applicable, valeurHoraire: result.valeurHoraire, valeurHebdomadaire: result.valeurHebdomadaire, valeurQuinzaine: result.valeurQuinzaine, valeurTrimestrielle: result.valeurTrimestrielle, valeurAnnuelle: result.valeurAnnuelle };
-  r__1 = R.present([result1, loc[39]] as const);
+  r__1 = R.present([result1, loc[223]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[222]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -414,11 +2328,11 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.valeurAnnuelle === BigInt(36000000000)))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[224]);
   }
   if ((!(r.valeurHoraire === BigInt(22402000)))) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[225]);
   }
   return { r: r };
 }
@@ -431,9 +2345,9 @@ export function test2013(test2013In: Test2013In): Test2013 {
   let arg!: readonly [ValeursPlafond, R.SourcePosition];
   result = valeursPlafond({ dateAppreciationIn: R.date(2013, 6, 30), valeurMensuelleIn: BigInt(308600), heuresAnnuellesIn: BigInt(1607) });
   result1 = { applicable: result.applicable, valeurHoraire: result.valeurHoraire, valeurHebdomadaire: result.valeurHebdomadaire, valeurQuinzaine: result.valeurQuinzaine, valeurTrimestrielle: result.valeurTrimestrielle, valeurAnnuelle: result.valeurAnnuelle };
-  r__1 = R.present([result1, loc[43]] as const);
+  r__1 = R.present([result1, loc[227]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[226]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -441,15 +2355,15 @@ export function test2013(test2013In: Test2013In): Test2013 {
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[228]);
   }
   if ((!(r.valeurHoraire === BigInt(2300)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[229]);
   }
   if ((!(r.valeurAnnuelle === BigInt(3703200)))) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[230]);
   }
   return { r: r };
 }
@@ -462,9 +2376,9 @@ export function testDernierJourPremiereRedaction(testDernierJourPremiereRedactio
   let arg!: readonly [ValeursPlafond, R.SourcePosition];
   result = valeursPlafond({ dateAppreciationIn: R.date(2016, 12, 31), valeurMensuelleIn: BigInt(321800), heuresAnnuellesIn: BigInt(1607) });
   result1 = { applicable: result.applicable, valeurHoraire: result.valeurHoraire, valeurHebdomadaire: result.valeurHebdomadaire, valeurQuinzaine: result.valeurQuinzaine, valeurTrimestrielle: result.valeurTrimestrielle, valeurAnnuelle: result.valeurAnnuelle };
-  r__1 = R.present([result1, loc[48]] as const);
+  r__1 = R.present([result1, loc[232]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[231]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -472,17 +2386,860 @@ export function testDernierJourPremiereRedaction(testDernierJourPremiereRedactio
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[233]);
   }
   if ((!(r.valeurHoraire === BigInt(2400)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[234]);
   }
   if ((!(r.valeurAnnuelle === BigInt(3861600)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[235]);
   }
   return { r: r };
+}
+
+export function testPlafondDuJour(testPlafondDuJourIn: TestPlafondDuJourIn): TestPlafondDuJour {
+  let avant!: PlafondDuJour;
+  let result!: PlafondDuJour;
+  let result1!: PlafondDuJour;
+  let avant__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let arg!: readonly [PlafondDuJour, R.SourcePosition];
+  let r2002!: PlafondDuJour;
+  let result__1!: PlafondDuJour;
+  let result1__1!: PlafondDuJour;
+  let r2002__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let r2008!: PlafondDuJour;
+  let result__2!: PlafondDuJour;
+  let result1__2!: PlafondDuJour;
+  let r2008__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let r2012!: PlafondDuJour;
+  let result__3!: PlafondDuJour;
+  let result1__3!: PlafondDuJour;
+  let r2012__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let fin2025!: PlafondDuJour;
+  let result__4!: PlafondDuJour;
+  let result1__4!: PlafondDuJour;
+  let fin2025__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let r2026!: PlafondDuJour;
+  let result__5!: PlafondDuJour;
+  let result1__5!: PlafondDuJour;
+  let r2026__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let fin2026!: PlafondDuJour;
+  let result__6!: PlafondDuJour;
+  let result1__6!: PlafondDuJour;
+  let fin2026__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let r2027!: PlafondDuJour;
+  let result__7!: PlafondDuJour;
+  let result1__7!: PlafondDuJour;
+  let r2027__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let r2028!: PlafondDuJour;
+  let result__8!: PlafondDuJour;
+  let result1__8!: PlafondDuJour;
+  let r2028__1!: R.Option<readonly [PlafondDuJour, R.SourcePosition]>;
+  let testPlafondDuJour__1!: boolean;
+  let testPlafondDuJour1!: TexteDuPlafond;
+  let testPlafondDuJour__2!: boolean;
+  let testPlafondDuJour2!: TexteDuPlafond;
+  let testPlafondDuJour__3!: boolean;
+  let testPlafondDuJour3!: TexteDuPlafond;
+  let testPlafondDuJour__4!: boolean;
+  let testPlafondDuJour4!: TexteDuPlafond;
+  let testPlafondDuJour__5!: boolean;
+  let testPlafondDuJour5!: TexteDuPlafond;
+  let testPlafondDuJour__6!: boolean;
+  let testPlafondDuJour6!: TexteDuPlafond;
+  let testPlafondDuJour__7!: boolean;
+  let testPlafondDuJour7!: TexteDuPlafond;
+  result = plafondDuJour({ dateAppreciationIn: R.date(2001, 12, 31) });
+  result1 = { applicable: result.applicable, texteDuPlafond: result.texteDuPlafond, anneeDuTexte: result.anneeDuTexte, provisoire: result.provisoire, selonCetArticle: result.selonCetArticle, valeurMensuelle: result.valeurMensuelle, valeurJournaliere: result.valeurJournaliere, valeurHoraire: result.valeurHoraire, valeurAnnuelle: result.valeurAnnuelle };
+  avant__1 = R.present([result1, loc[245]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[236]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = plafondDuJour({ dateAppreciationIn: R.date(2002, 1, 1) });
+  result1__1 = { applicable: result__1.applicable, texteDuPlafond: result__1.texteDuPlafond, anneeDuTexte: result__1.anneeDuTexte, provisoire: result__1.provisoire, selonCetArticle: result__1.selonCetArticle, valeurMensuelle: result__1.valeurMensuelle, valeurJournaliere: result__1.valeurJournaliere, valeurHoraire: result__1.valeurHoraire, valeurAnnuelle: result__1.valeurAnnuelle };
+  r2002__1 = R.present([result1__1, loc[246]] as const);
+  if (r2002__1.tag === "Absent") {
+    R.error("NoValue", loc[237]);
+  }
+  else if (r2002__1.tag === "Present") {
+    arg = r2002__1.value;
+    r2002 = arg[0];
+  }
+  result__2 = plafondDuJour({ dateAppreciationIn: R.date(2008, 6, 30) });
+  result1__2 = { applicable: result__2.applicable, texteDuPlafond: result__2.texteDuPlafond, anneeDuTexte: result__2.anneeDuTexte, provisoire: result__2.provisoire, selonCetArticle: result__2.selonCetArticle, valeurMensuelle: result__2.valeurMensuelle, valeurJournaliere: result__2.valeurJournaliere, valeurHoraire: result__2.valeurHoraire, valeurAnnuelle: result__2.valeurAnnuelle };
+  r2008__1 = R.present([result1__2, loc[247]] as const);
+  if (r2008__1.tag === "Absent") {
+    R.error("NoValue", loc[238]);
+  }
+  else if (r2008__1.tag === "Present") {
+    arg = r2008__1.value;
+    r2008 = arg[0];
+  }
+  result__3 = plafondDuJour({ dateAppreciationIn: R.date(2012, 12, 31) });
+  result1__3 = { applicable: result__3.applicable, texteDuPlafond: result__3.texteDuPlafond, anneeDuTexte: result__3.anneeDuTexte, provisoire: result__3.provisoire, selonCetArticle: result__3.selonCetArticle, valeurMensuelle: result__3.valeurMensuelle, valeurJournaliere: result__3.valeurJournaliere, valeurHoraire: result__3.valeurHoraire, valeurAnnuelle: result__3.valeurAnnuelle };
+  r2012__1 = R.present([result1__3, loc[248]] as const);
+  if (r2012__1.tag === "Absent") {
+    R.error("NoValue", loc[239]);
+  }
+  else if (r2012__1.tag === "Present") {
+    arg = r2012__1.value;
+    r2012 = arg[0];
+  }
+  result__4 = plafondDuJour({ dateAppreciationIn: R.date(2025, 12, 31) });
+  result1__4 = { applicable: result__4.applicable, texteDuPlafond: result__4.texteDuPlafond, anneeDuTexte: result__4.anneeDuTexte, provisoire: result__4.provisoire, selonCetArticle: result__4.selonCetArticle, valeurMensuelle: result__4.valeurMensuelle, valeurJournaliere: result__4.valeurJournaliere, valeurHoraire: result__4.valeurHoraire, valeurAnnuelle: result__4.valeurAnnuelle };
+  fin2025__1 = R.present([result1__4, loc[249]] as const);
+  if (fin2025__1.tag === "Absent") {
+    R.error("NoValue", loc[240]);
+  }
+  else if (fin2025__1.tag === "Present") {
+    arg = fin2025__1.value;
+    fin2025 = arg[0];
+  }
+  result__5 = plafondDuJour({ dateAppreciationIn: R.date(2026, 1, 1) });
+  result1__5 = { applicable: result__5.applicable, texteDuPlafond: result__5.texteDuPlafond, anneeDuTexte: result__5.anneeDuTexte, provisoire: result__5.provisoire, selonCetArticle: result__5.selonCetArticle, valeurMensuelle: result__5.valeurMensuelle, valeurJournaliere: result__5.valeurJournaliere, valeurHoraire: result__5.valeurHoraire, valeurAnnuelle: result__5.valeurAnnuelle };
+  r2026__1 = R.present([result1__5, loc[250]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[241]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__6 = plafondDuJour({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1__6 = { applicable: result__6.applicable, texteDuPlafond: result__6.texteDuPlafond, anneeDuTexte: result__6.anneeDuTexte, provisoire: result__6.provisoire, selonCetArticle: result__6.selonCetArticle, valeurMensuelle: result__6.valeurMensuelle, valeurJournaliere: result__6.valeurJournaliere, valeurHoraire: result__6.valeurHoraire, valeurAnnuelle: result__6.valeurAnnuelle };
+  fin2026__1 = R.present([result1__6, loc[251]] as const);
+  if (fin2026__1.tag === "Absent") {
+    R.error("NoValue", loc[242]);
+  }
+  else if (fin2026__1.tag === "Present") {
+    arg = fin2026__1.value;
+    fin2026 = arg[0];
+  }
+  result__7 = plafondDuJour({ dateAppreciationIn: R.date(2027, 1, 1) });
+  result1__7 = { applicable: result__7.applicable, texteDuPlafond: result__7.texteDuPlafond, anneeDuTexte: result__7.anneeDuTexte, provisoire: result__7.provisoire, selonCetArticle: result__7.selonCetArticle, valeurMensuelle: result__7.valeurMensuelle, valeurJournaliere: result__7.valeurJournaliere, valeurHoraire: result__7.valeurHoraire, valeurAnnuelle: result__7.valeurAnnuelle };
+  r2027__1 = R.present([result1__7, loc[252]] as const);
+  if (r2027__1.tag === "Absent") {
+    R.error("NoValue", loc[243]);
+  }
+  else if (r2027__1.tag === "Present") {
+    arg = r2027__1.value;
+    r2027 = arg[0];
+  }
+  result__8 = plafondDuJour({ dateAppreciationIn: R.date(2028, 3, 1) });
+  result1__8 = { applicable: result__8.applicable, texteDuPlafond: result__8.texteDuPlafond, anneeDuTexte: result__8.anneeDuTexte, provisoire: result__8.provisoire, selonCetArticle: result__8.selonCetArticle, valeurMensuelle: result__8.valeurMensuelle, valeurJournaliere: result__8.valeurJournaliere, valeurHoraire: result__8.valeurHoraire, valeurAnnuelle: result__8.valeurAnnuelle };
+  r2028__1 = R.present([result1__8, loc[253]] as const);
+  if (r2028__1.tag === "Absent") {
+    R.error("NoValue", loc[244]);
+  }
+  else if (r2028__1.tag === "Present") {
+    arg = r2028__1.value;
+    r2028 = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[254]);
+  }
+  testPlafondDuJour1 = avant.texteDuPlafond;
+  if (testPlafondDuJour1.tag === "AucunPlafond") {
+    testPlafondDuJour__1 = true;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2002") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2003") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2004") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2005") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2006") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2007") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2008") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2009") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2010") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2011") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2012") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2013") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2014") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2015") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2016") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2017") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2018") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2019") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2020") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2021") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2022") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2023") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2024") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2025") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2026") {
+    testPlafondDuJour__1 = false;
+  }
+  else if (testPlafondDuJour1.tag === "Plafond2027") {
+    testPlafondDuJour__1 = false;
+  }
+  if ((!testPlafondDuJour__1)) {
+    avant;
+    R.error("AssertionFailed", loc[255]);
+  }
+  testPlafondDuJour2 = r2002.texteDuPlafond;
+  if (testPlafondDuJour2.tag === "AucunPlafond") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2002") {
+    testPlafondDuJour__2 = true;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2003") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2004") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2005") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2006") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2007") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2008") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2009") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2010") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2011") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2012") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2013") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2014") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2015") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2016") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2017") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2018") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2019") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2020") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2021") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2022") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2023") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2024") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2025") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2026") {
+    testPlafondDuJour__2 = false;
+  }
+  else if (testPlafondDuJour2.tag === "Plafond2027") {
+    testPlafondDuJour__2 = false;
+  }
+  if ((!testPlafondDuJour__2)) {
+    r2002;
+    R.error("AssertionFailed", loc[256]);
+  }
+  if ((!(r2002.valeurMensuelle === BigInt(235200)))) {
+    r2002;
+    R.error("AssertionFailed", loc[257]);
+  }
+  if ((!(r2002.valeurAnnuelle === BigInt(2822400)))) {
+    r2002;
+    R.error("AssertionFailed", loc[258]);
+  }
+  if ((!(!r2002.selonCetArticle))) {
+    r2002;
+    R.error("AssertionFailed", loc[259]);
+  }
+  if ((!(r2008.valeurMensuelle === BigInt(277300)))) {
+    r2008;
+    R.error("AssertionFailed", loc[260]);
+  }
+  if ((!(r2008.valeurAnnuelle === BigInt(3327600)))) {
+    r2008;
+    R.error("AssertionFailed", loc[261]);
+  }
+  if ((!(!r2008.selonCetArticle))) {
+    r2008;
+    R.error("AssertionFailed", loc[262]);
+  }
+  if ((!(r2012.valeurMensuelle === BigInt(303100)))) {
+    r2012;
+    R.error("AssertionFailed", loc[263]);
+  }
+  if ((!(r2012.valeurHoraire === BigInt(2300)))) {
+    r2012;
+    R.error("AssertionFailed", loc[264]);
+  }
+  if ((!(r2012.valeurAnnuelle === BigInt(3637200)))) {
+    r2012;
+    R.error("AssertionFailed", loc[265]);
+  }
+  if ((!(!r2012.selonCetArticle))) {
+    r2012;
+    R.error("AssertionFailed", loc[266]);
+  }
+  testPlafondDuJour3 = fin2025.texteDuPlafond;
+  if (testPlafondDuJour3.tag === "AucunPlafond") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2002") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2003") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2004") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2005") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2006") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2007") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2008") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2009") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2010") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2011") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2012") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2013") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2014") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2015") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2016") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2017") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2018") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2019") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2020") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2021") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2022") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2023") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2024") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2025") {
+    testPlafondDuJour__3 = true;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2026") {
+    testPlafondDuJour__3 = false;
+  }
+  else if (testPlafondDuJour3.tag === "Plafond2027") {
+    testPlafondDuJour__3 = false;
+  }
+  if ((!testPlafondDuJour__3)) {
+    fin2025;
+    R.error("AssertionFailed", loc[267]);
+  }
+  if ((!(fin2025.valeurMensuelle === BigInt(392500)))) {
+    fin2025;
+    R.error("AssertionFailed", loc[268]);
+  }
+  testPlafondDuJour4 = r2026.texteDuPlafond;
+  if (testPlafondDuJour4.tag === "AucunPlafond") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2002") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2003") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2004") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2005") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2006") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2007") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2008") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2009") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2010") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2011") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2012") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2013") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2014") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2015") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2016") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2017") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2018") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2019") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2020") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2021") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2022") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2023") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2024") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2025") {
+    testPlafondDuJour__4 = false;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2026") {
+    testPlafondDuJour__4 = true;
+  }
+  else if (testPlafondDuJour4.tag === "Plafond2027") {
+    testPlafondDuJour__4 = false;
+  }
+  if ((!testPlafondDuJour__4)) {
+    r2026;
+    R.error("AssertionFailed", loc[269]);
+  }
+  if ((!(r2026.anneeDuTexte === BigInt(2026)))) {
+    r2026;
+    R.error("AssertionFailed", loc[270]);
+  }
+  if ((!(!r2026.provisoire))) {
+    r2026;
+    R.error("AssertionFailed", loc[271]);
+  }
+  if ((!r2026.selonCetArticle)) {
+    r2026;
+    R.error("AssertionFailed", loc[272]);
+  }
+  if ((!(r2026.valeurMensuelle === BigInt(400500)))) {
+    r2026;
+    R.error("AssertionFailed", loc[273]);
+  }
+  if ((!(r2026.valeurJournaliere === BigInt(22000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[274]);
+  }
+  if ((!(r2026.valeurAnnuelle === BigInt(4806000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[275]);
+  }
+  if ((!(r2026.valeurHoraire === BigInt(3000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[276]);
+  }
+  testPlafondDuJour5 = fin2026.texteDuPlafond;
+  if (testPlafondDuJour5.tag === "AucunPlafond") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2002") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2003") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2004") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2005") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2006") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2007") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2008") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2009") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2010") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2011") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2012") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2013") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2014") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2015") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2016") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2017") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2018") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2019") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2020") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2021") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2022") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2023") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2024") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2025") {
+    testPlafondDuJour__5 = false;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2026") {
+    testPlafondDuJour__5 = true;
+  }
+  else if (testPlafondDuJour5.tag === "Plafond2027") {
+    testPlafondDuJour__5 = false;
+  }
+  if ((!testPlafondDuJour__5)) {
+    fin2026;
+    R.error("AssertionFailed", loc[277]);
+  }
+  testPlafondDuJour6 = r2027.texteDuPlafond;
+  if (testPlafondDuJour6.tag === "AucunPlafond") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2002") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2003") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2004") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2005") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2006") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2007") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2008") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2009") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2010") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2011") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2012") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2013") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2014") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2015") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2016") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2017") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2018") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2019") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2020") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2021") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2022") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2023") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2024") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2025") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2026") {
+    testPlafondDuJour__6 = false;
+  }
+  else if (testPlafondDuJour6.tag === "Plafond2027") {
+    testPlafondDuJour__6 = true;
+  }
+  if ((!testPlafondDuJour__6)) {
+    r2027;
+    R.error("AssertionFailed", loc[278]);
+  }
+  if ((!(r2027.valeurMensuelle === BigInt(407500)))) {
+    r2027;
+    R.error("AssertionFailed", loc[279]);
+  }
+  if ((!(r2027.valeurAnnuelle === BigInt(4890000)))) {
+    r2027;
+    R.error("AssertionFailed", loc[280]);
+  }
+  if ((!(!r2027.provisoire))) {
+    r2027;
+    R.error("AssertionFailed", loc[281]);
+  }
+  testPlafondDuJour7 = r2028.texteDuPlafond;
+  if (testPlafondDuJour7.tag === "AucunPlafond") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2002") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2003") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2004") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2005") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2006") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2007") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2008") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2009") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2010") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2011") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2012") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2013") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2014") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2015") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2016") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2017") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2018") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2019") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2020") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2021") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2022") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2023") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2024") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2025") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2026") {
+    testPlafondDuJour__7 = false;
+  }
+  else if (testPlafondDuJour7.tag === "Plafond2027") {
+    testPlafondDuJour__7 = true;
+  }
+  if ((!testPlafondDuJour__7)) {
+    r2028;
+    R.error("AssertionFailed", loc[282]);
+  }
+  if ((!r2028.provisoire)) {
+    r2028;
+    R.error("AssertionFailed", loc[283]);
+  }
+  if ((!(r2028.valeurMensuelle === BigInt(407500)))) {
+    r2028;
+    R.error("AssertionFailed", loc[284]);
+  }
+  return { avant: avant, r2002: r2002, r2008: r2008, r2012: r2012, fin2025: fin2025, r2026: r2026, fin2026: fin2026, r2027: r2027, r2028: r2028 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -491,9 +3248,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[27], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[211], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[211], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -621,6 +3378,337 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDernierJourPremiereRedactionTest = testDernierJourPremiereRedaction1;
     return testDernierJourPremiereRedactionTest;
+  },
+  "TestPlafondDuJour": () => {
+    let testPlafondDuJour1!: TestPlafondDuJour;
+    let testPlafondDuJourTest!: TestPlafondDuJour;
+    testPlafondDuJour1 = testPlafondDuJour({  });
+    if ((!(testPlafondDuJour1.avant.applicable === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.avant.texteDuPlafond, R.inj("AucunPlafond", R.UNIT, 0)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.anneeDuTexte === BigInt(0)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.selonCetArticle === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.valeurMensuelle === BigInt(0)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.valeurJournaliere === BigInt(0)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.valeurHoraire === BigInt(0)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.avant.valeurAnnuelle === BigInt(0)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.r2002.texteDuPlafond, R.inj("Plafond2002", R.UNIT, 1)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.anneeDuTexte === BigInt(2002)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.selonCetArticle === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.valeurMensuelle === BigInt(235200)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.valeurJournaliere === BigInt(10900)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.valeurHoraire === BigInt(1400)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2002.valeurAnnuelle === BigInt(2822400)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.r2008.texteDuPlafond, R.inj("Plafond2008", R.UNIT, 7)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.anneeDuTexte === BigInt(2008)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.selonCetArticle === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.valeurMensuelle === BigInt(277300)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.valeurJournaliere === BigInt(15300)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.valeurHoraire === BigInt(2100)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2008.valeurAnnuelle === BigInt(3327600)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.r2012.texteDuPlafond, R.inj("Plafond2012", R.UNIT, 11)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.anneeDuTexte === BigInt(2012)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.selonCetArticle === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.valeurMensuelle === BigInt(303100)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.valeurJournaliere === BigInt(16700)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.valeurHoraire === BigInt(2300)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2012.valeurAnnuelle === BigInt(3637200)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.fin2025.texteDuPlafond, R.inj("Plafond2025", R.UNIT, 24)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.anneeDuTexte === BigInt(2025)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.selonCetArticle === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.valeurMensuelle === BigInt(392500)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.valeurJournaliere === BigInt(21600)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.valeurHoraire === BigInt(2900)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2025.valeurAnnuelle === BigInt(4710000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.r2026.texteDuPlafond, R.inj("Plafond2026", R.UNIT, 25)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.anneeDuTexte === BigInt(2026)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.selonCetArticle === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.valeurMensuelle === BigInt(400500)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.valeurJournaliere === BigInt(22000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.valeurHoraire === BigInt(3000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2026.valeurAnnuelle === BigInt(4806000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.fin2026.texteDuPlafond, R.inj("Plafond2026", R.UNIT, 25)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.anneeDuTexte === BigInt(2026)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.selonCetArticle === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.valeurMensuelle === BigInt(400500)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.valeurJournaliere === BigInt(22000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.valeurHoraire === BigInt(3000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.fin2026.valeurAnnuelle === BigInt(4806000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.r2027.texteDuPlafond, R.inj("Plafond2027", R.UNIT, 26)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.anneeDuTexte === BigInt(2027)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.provisoire === false))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.selonCetArticle === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.valeurMensuelle === BigInt(407500)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.valeurJournaliere === BigInt(22400)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.valeurHoraire === BigInt(3000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2027.valeurAnnuelle === BigInt(4890000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.applicable === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testPlafondDuJour1.r2028.texteDuPlafond, R.inj("Plafond2027", R.UNIT, 26)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for texte_du_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.anneeDuTexte === BigInt(2027)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for année_du_texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.provisoire === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for provisoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.selonCetArticle === true))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for selon_cet_article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.valeurMensuelle === BigInt(407500)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.valeurJournaliere === BigInt(22400)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for valeur_journalière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.valeurHoraire === BigInt(3000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_horaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondDuJour1.r2028.valeurAnnuelle === BigInt(4890000)))) {
+      testPlafondDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for valeur_annuelle: inconsistency between interpreter and runtime detected");
+    }
+    testPlafondDuJourTest = testPlafondDuJour1;
+    return testPlafondDuJourTest;
   },
 }
 
