@@ -1,0 +1,259 @@
+> Module F2050_2057
+
+> Usage de F2050_2025_2057
+
+> Usage de F2050_2026_2057
+
+## Formulaire n° 2050-LIASSE, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2057, F2050_2026_2057). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application ÉtatDesCréances:
+  entrée millésime contenu entier
+  entrée brut contenu liste de argent
+  entrée à_un_an_au_plus contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2057.ÉtatDesCréances
+  interne champ_2026 contenu optionnel de F2050_2026_2057.ÉtatDesCréances
+  résultat à_plus_d_un_an contenu liste de argent
+  résultat échéance_excessive contenu booléen
+  résultat ligne_vt contenu argent
+  résultat ligne_vu contenu argent
+  résultat ligne_vv contenu argent
+```
+
+```catala
+champ d'application ÉtatDesCréances:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2057.ÉtatDesCréances avec {
+      -- brut: brut
+      -- à_un_an_au_plus: à_un_an_au_plus
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2057.ÉtatDesCréances avec {
+      -- brut: brut
+      -- à_un_an_au_plus: à_un_an_au_plus
+    }) sinon Absent
+  définition à_plus_d_un_an égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.à_plus_d_un_an
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.à_plus_d_un_an
+      -- Absent: impossible
+  définition échéance_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.échéance_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.échéance_excessive
+      -- Absent: impossible
+  définition ligne_vt égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_vt
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_vt
+      -- Absent: impossible
+  définition ligne_vu égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_vu
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_vu
+      -- Absent: impossible
+  définition ligne_vv égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_vv
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_vv
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ÉtatDesDettes:
+  entrée millésime contenu entier
+  entrée brut contenu liste de argent
+  entrée à_un_an_au_plus contenu liste de argent
+  entrée à_plus_d_un_an_et_cinq_ans_au_plus contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2057.ÉtatDesDettes
+  interne champ_2026 contenu optionnel de F2050_2026_2057.ÉtatDesDettes
+  résultat à_plus_de_cinq_ans contenu liste de argent
+  résultat échéance_excessive contenu booléen
+  résultat ligne_vy contenu argent
+  résultat ligne_vz contenu argent
+  résultat total_à_plus_d_un_an_et_cinq_ans_au_plus contenu argent
+  résultat total_à_plus_de_cinq_ans contenu argent
+```
+
+```catala
+champ d'application ÉtatDesDettes:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2057.ÉtatDesDettes avec {
+      -- brut: brut
+      -- à_un_an_au_plus: à_un_an_au_plus
+      -- à_plus_d_un_an_et_cinq_ans_au_plus: à_plus_d_un_an_et_cinq_ans_au_plus
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2057.ÉtatDesDettes avec {
+      -- brut: brut
+      -- à_un_an_au_plus: à_un_an_au_plus
+      -- à_plus_d_un_an_et_cinq_ans_au_plus: à_plus_d_un_an_et_cinq_ans_au_plus
+    }) sinon Absent
+  définition à_plus_de_cinq_ans égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.à_plus_de_cinq_ans
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.à_plus_de_cinq_ans
+      -- Absent: impossible
+  définition échéance_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.échéance_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.échéance_excessive
+      -- Absent: impossible
+  définition ligne_vy égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_vy
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_vy
+      -- Absent: impossible
+  définition ligne_vz égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_vz
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_vz
+      -- Absent: impossible
+  définition total_à_plus_d_un_an_et_cinq_ans_au_plus égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_à_plus_d_un_an_et_cinq_ans_au_plus
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_à_plus_d_un_an_et_cinq_ans_au_plus
+      -- Absent: impossible
+  définition total_à_plus_de_cinq_ans égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_à_plus_de_cinq_ans
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_à_plus_de_cinq_ans
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉtatDesCréances:
+  résultat d_2025 contenu ÉtatDesCréances
+  résultat m_2025 contenu F2050_2025_2057.ÉtatDesCréances
+  résultat d_2026 contenu ÉtatDesCréances
+  résultat m_2026 contenu F2050_2026_2057.ÉtatDesCréances
+
+champ d'application TestÉtatDesCréances:
+  définition d_2025 égal à résultat de ÉtatDesCréances avec {
+    -- millésime: 2025
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2057.ÉtatDesCréances avec {
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+  }
+  assertion d_2025.à_plus_d_un_an = m_2025.à_plus_d_un_an
+  assertion d_2025.échéance_excessive = m_2025.échéance_excessive
+  assertion d_2025.ligne_vt = m_2025.ligne_vt
+  assertion d_2025.ligne_vu = m_2025.ligne_vu
+  assertion d_2025.ligne_vv = m_2025.ligne_vv
+  définition d_2026 égal à résultat de ÉtatDesCréances avec {
+    -- millésime: 2026
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2057.ÉtatDesCréances avec {
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+  }
+  assertion d_2026.à_plus_d_un_an = m_2026.à_plus_d_un_an
+  assertion d_2026.échéance_excessive = m_2026.échéance_excessive
+  assertion d_2026.ligne_vt = m_2026.ligne_vt
+  assertion d_2026.ligne_vu = m_2026.ligne_vu
+  assertion d_2026.ligne_vv = m_2026.ligne_vv
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉtatDesDettes:
+  résultat d_2025 contenu ÉtatDesDettes
+  résultat m_2025 contenu F2050_2025_2057.ÉtatDesDettes
+  résultat d_2026 contenu ÉtatDesDettes
+  résultat m_2026 contenu F2050_2026_2057.ÉtatDesDettes
+
+champ d'application TestÉtatDesDettes:
+  définition d_2025 égal à résultat de ÉtatDesDettes avec {
+    -- millésime: 2025
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+    -- à_plus_d_un_an_et_cinq_ans_au_plus: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2057.ÉtatDesDettes avec {
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+    -- à_plus_d_un_an_et_cinq_ans_au_plus: [30 000 000 €]
+  }
+  assertion d_2025.à_plus_de_cinq_ans = m_2025.à_plus_de_cinq_ans
+  assertion d_2025.échéance_excessive = m_2025.échéance_excessive
+  assertion d_2025.ligne_vy = m_2025.ligne_vy
+  assertion d_2025.ligne_vz = m_2025.ligne_vz
+  assertion d_2025.total_à_plus_d_un_an_et_cinq_ans_au_plus = m_2025.total_à_plus_d_un_an_et_cinq_ans_au_plus
+  assertion d_2025.total_à_plus_de_cinq_ans = m_2025.total_à_plus_de_cinq_ans
+  définition d_2026 égal à résultat de ÉtatDesDettes avec {
+    -- millésime: 2026
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+    -- à_plus_d_un_an_et_cinq_ans_au_plus: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2057.ÉtatDesDettes avec {
+    -- brut: [30 000 000 €]
+    -- à_un_an_au_plus: [30 000 000 €]
+    -- à_plus_d_un_an_et_cinq_ans_au_plus: [30 000 000 €]
+  }
+  assertion d_2026.à_plus_de_cinq_ans = m_2026.à_plus_de_cinq_ans
+  assertion d_2026.échéance_excessive = m_2026.échéance_excessive
+  assertion d_2026.ligne_vy = m_2026.ligne_vy
+  assertion d_2026.ligne_vz = m_2026.ligne_vz
+  assertion d_2026.total_à_plus_d_un_an_et_cinq_ans_au_plus = m_2026.total_à_plus_d_un_an_et_cinq_ans_au_plus
+  assertion d_2026.total_à_plus_de_cinq_ans = m_2026.total_à_plus_de_cinq_ans
+```
