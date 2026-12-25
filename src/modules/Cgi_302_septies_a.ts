@@ -5,12 +5,15 @@ export {
   Texte,
   regimeSimplifie,
   seuils,
+  seuilsDuRegime,
   texteApplicable,
 } from '../generated/Cgi_302_septies_a.js'
 export type {
   RegimeSimplifie,
   RegimeSimplifieIn,
   Seuils,
+  SeuilsDuRegime,
+  SeuilsDuRegimeIn,
   SeuilsIn,
   TexteApplicable,
   TexteApplicableIn,

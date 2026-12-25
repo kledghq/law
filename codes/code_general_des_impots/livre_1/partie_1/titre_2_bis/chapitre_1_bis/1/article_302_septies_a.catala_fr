@@ -1,5 +1,8 @@
 > Module Cgi_302_septies_a
 
+> Usage de Cibs_l162_4
+> Usage de Cibs_l162_5
+
 ## Code général des impôts, article 302 septies A
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires ; Chapitre I bis : Régimes simplifiés d'imposition ; 1° : Taxes sur le chiffre d'affaires_
@@ -75,6 +78,24 @@ déclaration champ d'application RégimeSimplifié:
   # II, second alinéa.
   résultat dépassement_seuil_majoré contenu booléen
   résultat applicable contenu booléen
+
+# Les seuils du régime simplifié de l'article, quelle que soit la rédaction :
+# ceux du I et du II jusqu'en 2021, ceux des articles L162-4 et L162-5 auxquels
+# renvoie la rédaction de 2022 (régime de l'article L162-1).
+déclaration champ d'application SeuilsDuRégime:
+  entrée date_appréciation contenu date
+  # Année des seuils indexés des articles L162-4 et L162-5.
+  entrée année contenu entier
+  entrée activité contenu Activité
+  interne texte contenu Texte
+  interne seuils contenu Seuils
+  interne précédente contenu Cibs_l162_4.ConditionAnnéePrécédente
+  interne en_cours contenu Cibs_l162_5.ConditionAnnéeEnCours
+  résultat seuil_connu contenu booléen
+  # Seuil de l'année civile précédente (I ; L162-4).
+  résultat seuil contenu argent
+  # Seuil majoré (II, second alinéa ; L162-5, année en cours).
+  résultat seuil_majoré contenu argent
 ```
 
 ### Texte applicable
@@ -490,6 +511,49 @@ Le régime simplifié de déclaration des taxes sur le chiffre d'affaires est le
 régime simplifié de déclaration prévu à l'article L. 162-1 du code des
 impositions sur les biens et services.
 
+
+```catala
+# « est le régime simplifié de déclaration prévu à l'article L. 162-1 du code
+# des impositions sur les biens et services » : ses seuils sont ceux des
+# articles L162-4 (année précédente) et L162-5 (année en cours).
+champ d'application SeuilsDuRégime:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition seuils égal à résultat de Seuils avec
+    { -- date_appréciation: date_appréciation -- activité: activité }
+  définition précédente égal à
+    résultat de Cibs_l162_4.ConditionAnnéePrécédente avec {
+      -- date_appréciation: date_appréciation
+      -- année: année
+      -- activité:
+        (selon activité sous forme
+         -- VenteOuLogement: Cibs_l162_4.Activité.VenteRestaurationLogement
+         -- Autres: Cibs_l162_4.Activité.Autres)
+      -- montant_opérations_année_précédente: 0 € }
+  définition en_cours égal à
+    résultat de Cibs_l162_5.ConditionAnnéeEnCours avec {
+      -- date_appréciation: date_appréciation
+      -- année: année
+      -- activité:
+        (selon activité sous forme
+         -- VenteOuLogement: Cibs_l162_5.Activité.VenteRestaurationLogement
+         -- Autres: Cibs_l162_5.Activité.Autres)
+      -- montant_opérations_année_en_cours: 0 € }
+  définition seuil_connu égal à
+    si texte sous forme Cgi302septiesa_2022_01_01
+    alors précédente.seuil_connu et en_cours.seuil_connu
+    sinon seuils.fixés
+  définition seuil égal à
+    si texte sous forme Cgi302septiesa_2022_01_01
+    alors (si seuil_connu alors précédente.seuil sinon 0 €)
+    sinon seuils.seuil
+  définition seuil_majoré égal à
+    si texte sous forme Cgi302septiesa_2022_01_01
+    alors (si seuil_connu alors en_cours.seuil sinon 0 €)
+    sinon seuils.seuil_majoré
+```
+
 ### Tests
 
 ```catala
@@ -676,4 +740,28 @@ champ d'application TestRégime2022:
     -- chiffre_affaires_année_en_cours: 1 €
   }
   assertion non r.applicable et non r.dépassement_seuil_majoré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilsDuRégime:
+  résultat en_2021 contenu SeuilsDuRégime
+  résultat en_2022 contenu SeuilsDuRégime
+  résultat veille contenu SeuilsDuRégime
+  résultat en_2027 contenu SeuilsDuRégime
+
+champ d'application TestSeuilsDuRégime:
+  définition en_2021 égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2021-12-31| -- année: 2021 -- activité: VenteOuLogement }
+  définition en_2022 égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2022-01-01| -- année: 2022 -- activité: VenteOuLogement }
+  définition veille égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026 -- activité: Autres }
+  définition en_2027 égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2027-01-01| -- année: 2027 -- activité: Autres }
+  assertion en_2021.seuil_connu et en_2021.seuil = 818 000 €
+  assertion en_2021.seuil_majoré = 901 000 €
+  assertion en_2022.seuil_connu et en_2022.seuil = 818 000 €
+  assertion en_2022.seuil_majoré = 901 000 €
+  assertion non en_2027.seuil_connu et en_2027.seuil = 0 €
 ```
