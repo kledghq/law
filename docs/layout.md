@@ -14,11 +14,11 @@ eu/             EU texts, the VAT directive (eu.py), text only
 The package and its build:
 
 ```
-src/            the npm package: api/ (typed functions) and generated/ (from the Catala, do not edit)
+src/            the npm package: generated/ (from the Catala), modules/ and modules.ts (their public face, scripts/modules.mjs), valeurs.ts (conversions); api/ (deprecated hand-written API)
 test/           interpreter results, API tests, manifest check; openfisca/: OpenFisca
                 parameters as Catala, for comparison tests only (openfisca.py)
 scripts/        build: generate.sh, run.sh, catala.sh, links.mjs (modules/),
-                manifest.mjs, docs.mjs, changelog-section.sh; tools.sh runs a tool
+                modules.mjs (src/modules), manifest.mjs, docs.mjs, changelog-section.sh; tools.sh runs a tool
 .github/        CI, one watch per source (watch-<source>.yml, _watch.yml), npm publish
 manifest.json   compiler commit, hash of every source and output
 clerk.toml      Catala build: includes modules/ and test/openfisca/

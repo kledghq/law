@@ -1,14 +1,37 @@
 # The npm package
 
-The typed API and the generated code are published as
+The compiled Catala modules are published as
 [`@kledg/law`](https://www.npmjs.com/package/@kledg/law) (built to `dist/`,
 without the OpenFisca modules, which only the audit uses). It depends on
 [`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime).
-Amounts are integer cents, dates `yyyy-mm-dd` strings; every rule takes the
-day it applies on (`asOf`) and returns the version of the law that gave the
-result, or `{ applicable: false }` before the first version held.
 
-The API is grouped by domain in `src/api/<domain>/`, each with its
+Each module is a subpath, named as its Catala file declares it
+(`> Module Cgi_219` is `@kledg/law/Cgi_219`), and a namespace of
+`@kledg/law`. It exports its scopes as functions, its enumerations and its
+structures, without its `#[test]` scopes; a module with a `Texte`
+enumeration also exports `versions`, the text each case stands for.
+`scripts/modules.mjs` writes these public files (`src/modules/<Module>.ts`,
+re-exporting `src/generated/<Module>.ts`) and `src/modules.ts`, the
+namespaces; scripts/generate.sh runs it, and `test/package/modules.test.ts`
+fails when they are out of date. Never edit them by hand.
+
+`@kledg/law/valeurs` holds the values of the rules and their conversions:
+`money` and `cents` (amounts, bigints of cents), `date` and `isoDate`
+(`CDate`), `integer` and `int`, `decimal`, `percentOf` and `decimalOf`
+(`Decimal`), `option`, `optional`, `present` and `absent` (options), `UNIT`
+for the enumeration cases without data, `CatalaError`, and
+`textInForce(module, day)`, the version of the text a module applies that
+day, or null before its first version.
+
+```ts
+import { impotSurLesSocietes } from '@kledg/law/Cgi_219'
+import { date, money } from '@kledg/law/valeurs'
+```
+
+The hand-written API of the earlier releases is still exported and
+deprecated: new code calls the modules.
+
+The deprecated API is grouped by domain in `src/api/<domain>/`, each with its
 `index.ts`. Everything is exported from `@kledg/law`, and each domain from its
 own subpath:
 

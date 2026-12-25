@@ -3,6 +3,8 @@
 
 # From the Catala (scripts/generate.sh)
 src/generated/** linguist-generated
+src/modules/** linguist-generated
+src/modules.ts linguist-generated
 manifest.json linguist-generated
 
 # The text of the law, from the official sources (kledghq/law-tools)

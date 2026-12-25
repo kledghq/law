@@ -6,6 +6,10 @@
  */
 
 import * as R from '@kledg/catala-runtime'
+import { cents } from '../../valeurs.js'
+
+// The same conversions as the package exports for the modules.
+export { cents, money } from '../../valeurs.js'
 
 export const LEGIFRANCE = 'https://www.legifrance.gouv.fr/codes/article_lc/'
 
@@ -45,20 +49,9 @@ export function iso(d: R.CDate): string {
   return `${String(d.year).padStart(4, '0')}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`
 }
 
-export function money(cents: number, name: string): R.Money {
-  if (!Number.isSafeInteger(cents)) throw new RangeError(`${name} must be a whole number of cents, got ${cents}`)
-  return BigInt(cents)
-}
-
 export function count(n: number, name: string): R.Integer {
   if (!Number.isSafeInteger(n) || n <= 0) throw new RangeError(`${name} must be a positive whole number, got ${n}`)
   return BigInt(n)
-}
-
-export function cents(m: R.Money): number {
-  const n = Number(m)
-  if (!Number.isSafeInteger(n)) throw new RangeError(`Amount out of the safe integer range: ${m.toString()} cents`)
-  return n
 }
 
 export function optionalCents(o: R.Option<R.Money>): number | null {

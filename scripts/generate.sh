@@ -60,6 +60,9 @@ for f in "$catala_repo"/stdlib/typescript/*.ts; do
   sed "s#from '@catala-lang/catala-runtime'#from '@kledg/catala-runtime'#" "$f" > "$out/$m"
 done
 
+# The public face of each module (src/modules), without its test scopes.
+node "$root/scripts/modules.mjs"
+
 commit=$(git -C "$catala_repo" rev-parse --short HEAD)
 node "$root/scripts/manifest.mjs" write "$commit"
 echo "Generated with kledghq/catala@$commit"
