@@ -17,39 +17,84 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi238A from "./Cgi_238_a.js"
+import * as cgi209B from "./Cgi_209_b.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 29, 12, 29, 17, ["Code général des impôts, annexe II, article 102 Z"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 38, 12, 38, 22, ["Code général des impôts, annexe II, article 102 Z"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 39, 12, 39, 32, ["Code général des impôts, annexe II, article 102 Z"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 40, 12, 40, 31, ["Code général des impôts, annexe II, article 102 Z"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 41, 12, 41, 31, ["Code général des impôts, annexe II, article 102 Z"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 49, 27, 49, 37, ["Texte applicable", "Code général des impôts, annexe II, article 102 Z"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 55, 22, 55, 43, ["Texte applicable", "Code général des impôts, annexe II, article 102 Z"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 60, 22, 60, 43, ["Texte applicable", "Code général des impôts, annexe II, article 102 Z"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 68, 5, 69, 57, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 70, 32, 70, 65, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 70, 37, 70, 42, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 74, 42, 74, 67, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 80, 5, 80, 68, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 84, 41, 84, 60, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 186, 12, 186, 17, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 190, 5, 191, 52, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 192, 3, 192, 40, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 198, 12, 198, 20, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 199, 12, 199, 19, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 200, 12, 200, 18, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 201, 12, 201, 17, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 202, 12, 202, 20, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 205, 30, 207, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 208, 29, 210, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 211, 28, 213, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 214, 27, 216, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 218, 5, 219, 52, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 220, 3, 220, 78, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 221, 3, 221, 71, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 222, 3, 222, 78, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 223, 3, 223, 67, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 224, 3, 224, 54, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 97, 12, 97, 22, ["Code général des impôts, article 209 B"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 98, 12, 98, 20, ["Code général des impôts, article 209 B"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 99, 12, 99, 29, ["Code général des impôts, article 209 B"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 100, 12, 100, 27, ["Code général des impôts, article 209 B"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 101, 12, 101, 28, ["Code général des impôts, article 209 B"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 102, 12, 102, 21, ["Code général des impôts, article 209 B"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 103, 12, 103, 28, ["Code général des impôts, article 209 B"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 104, 12, 104, 28, ["Code général des impôts, article 209 B"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 105, 12, 105, 33, ["Code général des impôts, article 209 B"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209_b.catala_fr", 106, 12, 106, 31, ["Code général des impôts, article 209 B"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 40, 12, 40, 17, ["Code général des impôts, annexe II, article 102 Z"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 49, 12, 49, 22, ["Code général des impôts, annexe II, article 102 Z"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 50, 12, 50, 32, ["Code général des impôts, annexe II, article 102 Z"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 51, 12, 51, 31, ["Code général des impôts, annexe II, article 102 Z"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 52, 12, 52, 31, ["Code général des impôts, annexe II, article 102 Z"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 61, 12, 61, 23, ["Code général des impôts, annexe II, article 102 Z"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 62, 12, 62, 42, ["Code général des impôts, annexe II, article 102 Z"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 63, 12, 63, 22, ["Code général des impôts, annexe II, article 102 Z"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 64, 12, 64, 32, ["Code général des impôts, annexe II, article 102 Z"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 65, 12, 65, 31, ["Code général des impôts, annexe II, article 102 Z"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 66, 12, 66, 31, ["Code général des impôts, annexe II, article 102 Z"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 74, 27, 74, 37, ["Texte applicable", "Code général des impôts, annexe II, article 102 Z"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 80, 22, 80, 43, ["Texte applicable", "Code général des impôts, annexe II, article 102 Z"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 85, 22, 85, 43, ["Texte applicable", "Code général des impôts, annexe II, article 102 Z"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 93, 5, 94, 57, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 95, 32, 95, 65, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 95, 37, 95, 42, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 99, 42, 99, 67, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 105, 5, 105, 68, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 109, 41, 109, 60, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 113, 33, 113, 62, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 118, 5, 120, 49, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 121, 28, 125, 4, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 126, 32, 126, 38, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 126, 32, 126, 49, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 127, 42, 127, 48, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 127, 42, 127, 69, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 128, 41, 128, 47, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 128, 41, 128, 67, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 129, 41, 129, 47, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 129, 41, 129, 67, ["Calcul commun aux rédactions", "Code général des impôts, annexe II, article 102 Z"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 231, 12, 231, 17, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 235, 5, 236, 52, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 237, 3, 237, 40, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 243, 12, 243, 20, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 244, 12, 244, 19, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 245, 12, 245, 18, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 246, 12, 246, 17, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 247, 12, 247, 20, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 250, 30, 252, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 253, 29, 255, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 256, 28, 258, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 259, 27, 261, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 263, 5, 264, 52, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 265, 3, 265, 78, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 266, 3, 266, 71, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 267, 3, 267, 78, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 268, 3, 268, 67, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 269, 3, 269, 54, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 275, 12, 275, 19, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 276, 12, 276, 17, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 277, 12, 277, 21, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 278, 12, 278, 18, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 279, 12, 279, 17, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 285, 29, 300, 40, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 303, 27, 318, 40, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 319, 31, 320, 73, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 321, 28, 322, 71, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 323, 27, 324, 73, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 325, 3, 325, 52, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 326, 3, 326, 68, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 327, 3, 327, 46, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 328, 3, 328, 76, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 329, 3, 329, 69, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_2/section_1_bis/article_102_z.catala_fr", 330, 3, 330, 67, ["Tests", "Code général des impôts, annexe II, article 102 Z"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -72,6 +117,15 @@ export interface DeclarationJointe {
   readonly indicationExpresse: boolean;
 }
 
+export interface DeclarationSelonArticle209B {
+  readonly releveDuI: boolean;
+  readonly estimeReleverDuIiOuDuIii: boolean;
+  readonly applicable: boolean;
+  readonly declarationComplete: boolean;
+  readonly declarationReduite: boolean;
+  readonly indicationExpresse: boolean;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -84,6 +138,14 @@ export interface TestDeclaration {
   readonly nouvelle: Texte;
 }
 
+export interface TestSelonArticle209B {
+  readonly filiale: cgi209B.BeneficesEtrangers;
+  readonly union: cgi209B.BeneficesEtrangers;
+  readonly imposable: DeclarationSelonArticle209B;
+  readonly exclue: DeclarationSelonArticle209B;
+  readonly avant: DeclarationSelonArticle209B;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -94,13 +156,21 @@ export interface DeclarationJointeIn {
   readonly estimeReleverDuIiOuDuIiiIn: boolean;
 }
 
+export interface DeclarationSelonArticle209BIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly beneficesEtrangersIn: cgi209B.BeneficesEtrangers;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestDeclarationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31];
+export interface TestSelonArticle209BIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -112,13 +182,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2019, 6, 8)) >= 0)) {
-    texte1__1 = R.present([R.inj("Cgian2102z2019_06_08", R.UNIT, 2), loc[7]] as const);
+    texte1__1 = R.present([R.inj("Cgian2102z2019_06_08", R.UNIT, 2), loc[23]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgian2102z2006_10_27", R.UNIT, 1), loc[6]] as const);
+      texte1 = R.present([R.inj("Cgian2102z2006_10_27", R.UNIT, 1), loc[22]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -128,14 +198,14 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[21]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
     texte__1 = R.present(x);
   }
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[0]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -167,9 +237,9 @@ export function declarationJointe(declarationJointeIn: DeclarationJointeIn): Dec
   estimeReleverDuIiOuDuIii = declarationJointeIn.estimeReleverDuIiOuDuIiiIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[24]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -184,39 +254,146 @@ export function declarationJointe(declarationJointeIn: DeclarationJointeIn): Dec
   else if (applicable1.tag === "Cgian2102z2019_06_08") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[25]] as const);
   if (applicable__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[11]);
   }
   else if (applicable__2.tag === "Present") {
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  declarationComplete__1 = R.present([(applicable && releveDuI), loc[11]] as const);
+  declarationComplete__1 = R.present([(applicable && releveDuI), loc[27]] as const);
   if (declarationComplete__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[12]);
   }
   else if (declarationComplete__1.tag === "Present") {
     arg = declarationComplete__1.value;
     declarationComplete = arg[0];
   }
-  declarationReduite__1 = R.present([(applicable && ((!releveDuI) && estimeReleverDuIiOuDuIii)), loc[12]] as const);
+  declarationReduite__1 = R.present([(applicable && ((!releveDuI) && estimeReleverDuIiOuDuIii)), loc[28]] as const);
   if (declarationReduite__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[13]);
   }
   else if (declarationReduite__1.tag === "Present") {
     arg = declarationReduite__1.value;
     declarationReduite = arg[0];
   }
-  indicationExpresse__1 = R.present([declarationReduite, loc[13]] as const);
+  indicationExpresse__1 = R.present([declarationReduite, loc[29]] as const);
   if (indicationExpresse__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[14]);
   }
   else if (indicationExpresse__1.tag === "Present") {
     arg = indicationExpresse__1.value;
     indicationExpresse = arg[0];
   }
   return { applicable: applicable, declarationComplete: declarationComplete, declarationReduite: declarationReduite, indicationExpresse: indicationExpresse };
+}
+
+export function declarationSelonArticle209B(declarationSelonArticle209BIn: DeclarationSelonArticle209BIn): DeclarationSelonArticle209B {
+  let dateAppreciation!: R.CDate;
+  let beneficesEtrangers!: cgi209B.BeneficesEtrangers;
+  let releveDuI!: boolean;
+  let releveDuI__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let estimeReleverDuIiOuDuIii!: boolean;
+  let estimeReleverDuIiOuDuIii__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let jointe!: R.Option<readonly [DeclarationJointe, R.SourcePosition]>;
+  let result!: DeclarationJointe;
+  let result1!: DeclarationJointe;
+  let applicable!: boolean;
+  let applicable__1!: DeclarationJointe;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let declarationComplete!: boolean;
+  let declarationComplete__1!: DeclarationJointe;
+  let declarationComplete__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let declarationReduite!: boolean;
+  let declarationReduite__1!: DeclarationJointe;
+  let declarationReduite__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let indicationExpresse!: boolean;
+  let indicationExpresse__1!: DeclarationJointe;
+  let indicationExpresse__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = declarationSelonArticle209BIn.dateAppreciationIn;
+  beneficesEtrangers = declarationSelonArticle209BIn.beneficesEtrangersIn;
+  releveDuI__1 = R.present([beneficesEtrangers.imposable, loc[30]] as const);
+  if (releveDuI__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (releveDuI__1.tag === "Present") {
+    arg = releveDuI__1.value;
+    releveDuI = arg[0];
+  }
+  estimeReleverDuIiOuDuIii__1 = R.present([(beneficesEtrangers.controle && (beneficesEtrangers.regimePrivilegie && (beneficesEtrangers.excluParLeIi || beneficesEtrangers.excluParLeIii))), loc[31]] as const);
+  if (estimeReleverDuIiOuDuIii__1.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (estimeReleverDuIiOuDuIii__1.tag === "Present") {
+    arg = estimeReleverDuIiOuDuIii__1.value;
+    estimeReleverDuIiOuDuIii = arg[0];
+  }
+  result = declarationJointe({ dateAppreciationIn: dateAppreciation, releveDuIIn: releveDuI, estimeReleverDuIiOuDuIiiIn: estimeReleverDuIiOuDuIii });
+  result1 = { applicable: result.applicable, declarationComplete: result.declarationComplete, declarationReduite: result.declarationReduite, indicationExpresse: result.indicationExpresse };
+  jointe = R.present([result1, loc[32]] as const);
+  if (jointe.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (jointe.tag === "Present") {
+    arg = jointe.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[34]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (jointe.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (jointe.tag === "Present") {
+    arg = jointe.value;
+    declarationComplete__1 = arg[0];
+  }
+  declarationComplete__2 = R.present([declarationComplete__1.declarationComplete, loc[36]] as const);
+  if (declarationComplete__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (declarationComplete__2.tag === "Present") {
+    arg = declarationComplete__2.value;
+    declarationComplete = arg[0];
+  }
+  if (jointe.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (jointe.tag === "Present") {
+    arg = jointe.value;
+    declarationReduite__1 = arg[0];
+  }
+  declarationReduite__2 = R.present([declarationReduite__1.declarationReduite, loc[38]] as const);
+  if (declarationReduite__2.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (declarationReduite__2.tag === "Present") {
+    arg = declarationReduite__2.value;
+    declarationReduite = arg[0];
+  }
+  if (jointe.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (jointe.tag === "Present") {
+    arg = jointe.value;
+    indicationExpresse__1 = arg[0];
+  }
+  indicationExpresse__2 = R.present([indicationExpresse__1.indicationExpresse, loc[40]] as const);
+  if (indicationExpresse__2.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (indicationExpresse__2.tag === "Present") {
+    arg = indicationExpresse__2.value;
+    indicationExpresse = arg[0];
+  }
+  return { releveDuI: releveDuI, estimeReleverDuIiOuDuIii: estimeReleverDuIiOuDuIii, applicable: applicable, declarationComplete: declarationComplete, declarationReduite: declarationReduite, indicationExpresse: indicationExpresse };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -228,9 +405,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2017, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[15]] as const);
+  texte__1 = R.present([result1.texte, loc[42]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -247,7 +424,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { texte: texte };
 }
@@ -277,9 +454,9 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   let testDeclaration__1!: boolean;
   result = declarationJointe({ dateAppreciationIn: R.date(2018, 1, 1), releveDuIIn: true, estimeReleverDuIiOuDuIiiIn: false });
   result1 = { applicable: result.applicable, declarationComplete: result.declarationComplete, declarationReduite: result.declarationReduite, indicationExpresse: result.indicationExpresse };
-  complete__1 = R.present([result1, loc[22]] as const);
+  complete__1 = R.present([result1, loc[49]] as const);
   if (complete__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[44]);
   }
   else if (complete__1.tag === "Present") {
     arg = complete__1.value;
@@ -287,9 +464,9 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   }
   result__1 = declarationJointe({ dateAppreciationIn: R.date(2026, 12, 31), releveDuIIn: false, estimeReleverDuIiOuDuIiiIn: true });
   result1__1 = { applicable: result__1.applicable, declarationComplete: result__1.declarationComplete, declarationReduite: result__1.declarationReduite, indicationExpresse: result__1.indicationExpresse };
-  reduite__1 = R.present([result1__1, loc[23]] as const);
+  reduite__1 = R.present([result1__1, loc[50]] as const);
   if (reduite__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[45]);
   }
   else if (reduite__1.tag === "Present") {
     arg = reduite__1.value;
@@ -297,9 +474,9 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   }
   result__2 = declarationJointe({ dateAppreciationIn: R.date(2026, 12, 31), releveDuIIn: false, estimeReleverDuIiOuDuIiiIn: false });
   result1__2 = { applicable: result__2.applicable, declarationComplete: result__2.declarationComplete, declarationReduite: result__2.declarationReduite, indicationExpresse: result__2.indicationExpresse };
-  aucune__1 = R.present([result1__2, loc[24]] as const);
+  aucune__1 = R.present([result1__2, loc[51]] as const);
   if (aucune__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[46]);
   }
   else if (aucune__1.tag === "Present") {
     arg = aucune__1.value;
@@ -307,9 +484,9 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   }
   result__3 = declarationJointe({ dateAppreciationIn: R.date(2017, 12, 31), releveDuIIn: true, estimeReleverDuIiOuDuIiiIn: false });
   result1__3 = { applicable: result__3.applicable, declarationComplete: result__3.declarationComplete, declarationReduite: result__3.declarationReduite, indicationExpresse: result__3.indicationExpresse };
-  avant__1 = R.present([result1__3, loc[25]] as const);
+  avant__1 = R.present([result1__3, loc[52]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[47]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -317,9 +494,9 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   }
   result__4 = texteApplicable({ dateAppreciationIn: R.date(2019, 6, 8) });
   result1__4 = { texte: result__4.texte };
-  nouvelle__1 = R.present([result1__4.texte, loc[26]] as const);
+  nouvelle__1 = R.present([result1__4.texte, loc[53]] as const);
   if (nouvelle__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[48]);
   }
   else if (nouvelle__1.tag === "Present") {
     arg = nouvelle__1.value;
@@ -327,19 +504,19 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   }
   if ((!(complete.declarationComplete && (!complete.declarationReduite)))) {
     complete;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(reduite.declarationReduite && reduite.indicationExpresse))) {
     reduite;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!((!aucune.declarationComplete) && (!aucune.declarationReduite)))) {
     aucune;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!((!avant.applicable) && (!avant.declarationComplete)))) {
     avant;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[57]);
   }
   if (nouvelle.tag === "AucunTexte") {
     testDeclaration__1 = false;
@@ -352,9 +529,108 @@ export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDecla
   }
   if ((!testDeclaration__1)) {
     nouvelle;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[58]);
   }
   return { complete: complete, reduite: reduite, aucune: aucune, avant: avant, nouvelle: nouvelle };
+}
+
+export function testSelonArticle209B(testSelonArticle209BIn: TestSelonArticle209BIn): TestSelonArticle209B {
+  let filiale!: cgi209B.BeneficesEtrangers;
+  let result!: cgi209B.BeneficesEtrangers;
+  let result1!: cgi209B.BeneficesEtrangers;
+  let filiale__1!: R.Option<readonly [cgi209B.BeneficesEtrangers, R.SourcePosition]>;
+  let arg!: any;
+  let union!: cgi209B.BeneficesEtrangers;
+  let result__1!: cgi209B.BeneficesEtrangers;
+  let result1__1!: cgi209B.BeneficesEtrangers;
+  let union__1!: R.Option<readonly [cgi209B.BeneficesEtrangers, R.SourcePosition]>;
+  let imposable!: DeclarationSelonArticle209B;
+  let result__2!: DeclarationSelonArticle209B;
+  let result1__2!: DeclarationSelonArticle209B;
+  let imposable__1!: R.Option<readonly [DeclarationSelonArticle209B, R.SourcePosition]>;
+  let exclue!: DeclarationSelonArticle209B;
+  let result__3!: DeclarationSelonArticle209B;
+  let result1__3!: DeclarationSelonArticle209B;
+  let exclue__1!: R.Option<readonly [DeclarationSelonArticle209B, R.SourcePosition]>;
+  let avant!: DeclarationSelonArticle209B;
+  let result__4!: DeclarationSelonArticle209B;
+  let result1__4!: DeclarationSelonArticle209B;
+  let avant__1!: R.Option<readonly [DeclarationSelonArticle209B, R.SourcePosition]>;
+  result = cgi209B.beneficesEtrangers({ dateAppreciationIn: R.date(2026, 12, 31), formeIn: R.inj("EntiteJuridique", R.UNIT, 1), tauxDeDetentionIn: R.Decimal.of("4/5"), detenueParDesEntreprisesFrancaisesLieesIn: false, proportionDetenueIn: R.Decimal.of("4/5"), nonImposableIn: true, impotLocalIn: BigInt(0), impotEnFranceIn: BigInt(750000000), etablieDansLUnionEuropeenneIn: false, montageArtificielIn: false, preuveObjetPrincipalIn: false, activiteIndustrielleOuCommercialeEffectiveIn: false, beneficeIn: BigInt(3000000000), impotLocalComparableIn: true, retenuesDeSourceTierceIn: BigInt(0) });
+  result1 = { applicable: result.applicable, controle: result.controle, regimePrivilegie: result.regimePrivilegie, excluParLeIi: result.excluParLeIi, excluParLeIii: result.excluParLeIii, imposable: result.imposable, revenuImposable: result.revenuImposable, dateAcquisition: result.dateAcquisition, impotLocalImputable: result.impotLocalImputable, retenuesImputables: result.retenuesImputables };
+  filiale__1 = R.present([result1, loc[64]] as const);
+  if (filiale__1.tag === "Absent") {
+    R.error("NoValue", loc[59]);
+  }
+  else if (filiale__1.tag === "Present") {
+    arg = filiale__1.value;
+    filiale = arg[0];
+  }
+  result__1 = cgi209B.beneficesEtrangers({ dateAppreciationIn: R.date(2026, 12, 31), formeIn: R.inj("EntiteJuridique", R.UNIT, 1), tauxDeDetentionIn: R.Decimal.of("4/5"), detenueParDesEntreprisesFrancaisesLieesIn: false, proportionDetenueIn: R.Decimal.of("4/5"), nonImposableIn: true, impotLocalIn: BigInt(0), impotEnFranceIn: BigInt(750000000), etablieDansLUnionEuropeenneIn: true, montageArtificielIn: false, preuveObjetPrincipalIn: false, activiteIndustrielleOuCommercialeEffectiveIn: false, beneficeIn: BigInt(3000000000), impotLocalComparableIn: true, retenuesDeSourceTierceIn: BigInt(0) });
+  result1__1 = { applicable: result__1.applicable, controle: result__1.controle, regimePrivilegie: result__1.regimePrivilegie, excluParLeIi: result__1.excluParLeIi, excluParLeIii: result__1.excluParLeIii, imposable: result__1.imposable, revenuImposable: result__1.revenuImposable, dateAcquisition: result__1.dateAcquisition, impotLocalImputable: result__1.impotLocalImputable, retenuesImputables: result__1.retenuesImputables };
+  union__1 = R.present([result1__1, loc[65]] as const);
+  if (union__1.tag === "Absent") {
+    R.error("NoValue", loc[60]);
+  }
+  else if (union__1.tag === "Present") {
+    arg = union__1.value;
+    union = arg[0];
+  }
+  result__2 = declarationSelonArticle209B({ dateAppreciationIn: R.date(2026, 12, 31), beneficesEtrangersIn: filiale });
+  result1__2 = { releveDuI: result__2.releveDuI, estimeReleverDuIiOuDuIii: result__2.estimeReleverDuIiOuDuIii, applicable: result__2.applicable, declarationComplete: result__2.declarationComplete, declarationReduite: result__2.declarationReduite, indicationExpresse: result__2.indicationExpresse };
+  imposable__1 = R.present([result1__2, loc[66]] as const);
+  if (imposable__1.tag === "Absent") {
+    R.error("NoValue", loc[61]);
+  }
+  else if (imposable__1.tag === "Present") {
+    arg = imposable__1.value;
+    imposable = arg[0];
+  }
+  result__3 = declarationSelonArticle209B({ dateAppreciationIn: R.date(2026, 12, 31), beneficesEtrangersIn: union });
+  result1__3 = { releveDuI: result__3.releveDuI, estimeReleverDuIiOuDuIii: result__3.estimeReleverDuIiOuDuIii, applicable: result__3.applicable, declarationComplete: result__3.declarationComplete, declarationReduite: result__3.declarationReduite, indicationExpresse: result__3.indicationExpresse };
+  exclue__1 = R.present([result1__3, loc[67]] as const);
+  if (exclue__1.tag === "Absent") {
+    R.error("NoValue", loc[62]);
+  }
+  else if (exclue__1.tag === "Present") {
+    arg = exclue__1.value;
+    exclue = arg[0];
+  }
+  result__4 = declarationSelonArticle209B({ dateAppreciationIn: R.date(2017, 12, 31), beneficesEtrangersIn: filiale });
+  result1__4 = { releveDuI: result__4.releveDuI, estimeReleverDuIiOuDuIii: result__4.estimeReleverDuIiOuDuIii, applicable: result__4.applicable, declarationComplete: result__4.declarationComplete, declarationReduite: result__4.declarationReduite, indicationExpresse: result__4.indicationExpresse };
+  avant__1 = R.present([result1__4, loc[68]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(filiale.revenuImposable === BigInt(2400000000)))) {
+    filiale;
+    R.error("AssertionFailed", loc[69]);
+  }
+  if ((!(imposable.releveDuI && imposable.declarationComplete))) {
+    imposable;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!(!imposable.declarationReduite))) {
+    imposable;
+    R.error("AssertionFailed", loc[71]);
+  }
+  if ((!((!exclue.releveDuI) && exclue.estimeReleverDuIiOuDuIii))) {
+    exclue;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(exclue.declarationReduite && exclue.indicationExpresse))) {
+    exclue;
+    R.error("AssertionFailed", loc[73]);
+  }
+  if ((!((!avant.applicable) && (!avant.declarationComplete)))) {
+    avant;
+    R.error("AssertionFailed", loc[74]);
+  }
+  return { filiale: filiale, union: union, imposable: imposable, exclue: exclue, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -363,9 +639,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[14], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[41], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[14], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -376,74 +652,233 @@ export const __tests: Record<string, () => unknown> = {
     testDeclaration1 = testDeclaration({  });
     if ((!(testDeclaration1.complete.applicable === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.complete.declarationComplete === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.complete.declarationReduite === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.complete.indicationExpresse === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.reduite.applicable === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.reduite.declarationComplete === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.reduite.declarationReduite === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.reduite.indicationExpresse === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.aucune.applicable === true))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.aucune.declarationComplete === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.aucune.declarationReduite === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.aucune.indicationExpresse === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.avant.applicable === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.avant.declarationComplete === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.avant.declarationReduite === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclaration1.avant.indicationExpresse === false))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[21], testDeclaration1.nouvelle, R.inj("Cgian2102z2019_06_08", R.UNIT, 2)))) {
+    if ((!R.eq(loc[48], testDeclaration1.nouvelle, R.inj("Cgian2102z2019_06_08", R.UNIT, 2)))) {
       testDeclaration1;
-      R.error("AssertionFailed", loc[21], "Automatic test for nouvelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for nouvelle: inconsistency between interpreter and runtime detected");
     }
     testDeclarationTest = testDeclaration1;
     return testDeclarationTest;
+  },
+  "TestSelonArticle209B": () => {
+    let testSelonArticle209B1!: TestSelonArticle209B;
+    let testSelonArticle209BTest!: TestSelonArticle209B;
+    testSelonArticle209B1 = testSelonArticle209B({  });
+    if ((!(testSelonArticle209B1.filiale.applicable === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[0], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.controle === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[1], "Automatic test for contrôle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.regimePrivilegie === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[2], "Automatic test for régime_privilégié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.excluParLeIi === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[3], "Automatic test for exclu_par_le_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.excluParLeIii === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[4], "Automatic test for exclu_par_le_iii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.imposable === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[5], "Automatic test for imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.revenuImposable === BigInt(2400000000)))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[6], "Automatic test for revenu_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSelonArticle209B1.filiale.dateAcquisition, R.date(2027, 1, 1)) === 0))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_acquisition: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.impotLocalImputable === BigInt(0)))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[8], "Automatic test for impôt_local_imputable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.filiale.retenuesImputables === BigInt(0)))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[9], "Automatic test for retenues_imputables: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.applicable === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[0], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.controle === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[1], "Automatic test for contrôle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.regimePrivilegie === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[2], "Automatic test for régime_privilégié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.excluParLeIi === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[3], "Automatic test for exclu_par_le_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.excluParLeIii === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[4], "Automatic test for exclu_par_le_iii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.imposable === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[5], "Automatic test for imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.revenuImposable === BigInt(0)))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[6], "Automatic test for revenu_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSelonArticle209B1.union.dateAcquisition, R.date(2027, 1, 1)) === 0))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_acquisition: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.impotLocalImputable === BigInt(0)))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[8], "Automatic test for impôt_local_imputable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.union.retenuesImputables === BigInt(0)))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[9], "Automatic test for retenues_imputables: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.imposable.releveDuI === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[15], "Automatic test for relève_du_i: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.imposable.estimeReleverDuIiOuDuIii === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[16], "Automatic test for estime_relever_du_ii_ou_du_iii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.imposable.applicable === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[17], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.imposable.declarationComplete === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[18], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.imposable.declarationReduite === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[19], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.imposable.indicationExpresse === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[20], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.exclue.releveDuI === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[15], "Automatic test for relève_du_i: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.exclue.estimeReleverDuIiOuDuIii === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[16], "Automatic test for estime_relever_du_ii_ou_du_iii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.exclue.applicable === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[17], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.exclue.declarationComplete === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[18], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.exclue.declarationReduite === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[19], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.exclue.indicationExpresse === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[20], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.avant.releveDuI === true))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[15], "Automatic test for relève_du_i: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.avant.estimeReleverDuIiOuDuIii === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[16], "Automatic test for estime_relever_du_ii_ou_du_iii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.avant.applicable === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[17], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.avant.declarationComplete === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[18], "Automatic test for déclaration_complète: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.avant.declarationReduite === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[19], "Automatic test for déclaration_réduite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonArticle209B1.avant.indicationExpresse === false))) {
+      testSelonArticle209B1;
+      R.error("AssertionFailed", loc[20], "Automatic test for indication_expresse: inconsistency between interpreter and runtime detected");
+    }
+    testSelonArticle209BTest = testSelonArticle209B1;
+    return testSelonArticle209BTest;
   },
 }
 

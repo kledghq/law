@@ -3,11 +3,14 @@
 export {
   Texte,
   declarationJointe,
+  declarationSelonArticle209B,
   texteApplicable,
 } from '../generated/Cgian2_102_z.js'
 export type {
   DeclarationJointe,
   DeclarationJointeIn,
+  DeclarationSelonArticle209B,
+  DeclarationSelonArticle209BIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgian2_102_z.js'
