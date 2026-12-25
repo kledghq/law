@@ -1,5 +1,11 @@
 > Module Travail_l5422_9
 
+> Usage de Reglement_chomage_2019_49
+> Usage de Reglement_chomage_2019_50_1
+> Usage de Unedic_2017_4
+> Usage de Unedic_2024_reglement_49
+> Usage de Unedic_2024_reglement_50_1
+
 ## Code du travail, article L5422-9
 
 _Partie législative ; Cinquième partie : L'emploi ; Livre IV : Le demandeur d'emploi ; Titre II : Indemnisation des travailleurs involontairement privés d'emploi ; Chapitre II : Régime d'assurance ; Section 2 : Financement de l'allocation d'assurance._
@@ -16,6 +22,14 @@ la convention), tenus dans accords/ : quatre fois le plafond de la sécurité
 sociale, taux de 4,05 % puis de 4 % pour les périodes d'emploi courant à
 compter du 1er mai 2025. Le plafond est donc une entrée. La cotisation à l'AGS
 a la même assiette (article L. 3253-18).
+
+Le champ ContributionEmployeur donne la contribution de l'employeur (1°) d'un
+jour : le texte des partenaires sociaux qui fixe le taux et le multiple du
+plafond ce jour (règlement de 2024, sinon règlement de 2019, sinon
+convention de 2017, dont le taux est celui des employeurs plus la
+contribution exceptionnelle temporaire), l'assiette de cet article dans la
+limite de ce multiple du plafond de la sécurité sociale de la période, et le
+montant arrondi au centime.
 
 L'assiette forfaitaire du dernier alinéa et les contributions des salariés
 (2° à 4°) ne sont pas écrites.
@@ -37,6 +51,29 @@ déclaration champ d'application Assiette:
   entrée plafond contenu argent
   résultat texte contenu Texte
   résultat assiette contenu argent
+
+déclaration énumération TexteDesTaux:
+  -- AucunTexteDesTaux
+  -- Convention2017
+  -- Règlement2019
+  -- Règlement2024
+
+déclaration champ d'application ContributionEmployeur:
+  entrée date_appréciation contenu date
+  entrée rémunération_brute contenu argent
+  # Plafond de l'article L. 241-3 du code de la sécurité sociale pour la
+  # période.
+  entrée plafond_sécurité_sociale contenu argent
+  interne r2024 contenu Unedic_2024_reglement_50_1.TauxContribution
+  interne r2019 contenu Reglement_chomage_2019_50_1.TauxContribution
+  interne c2017 contenu Unedic_2017_4.Contributions
+  # Le texte de l'article et un texte des taux s'appliquent.
+  résultat applicable contenu booléen
+  résultat texte_des_taux contenu TexteDesTaux
+  résultat multiple_plafond contenu entier
+  résultat taux_employeur contenu décimal
+  résultat assiette contenu argent
+  résultat contribution contenu argent
 ```
 
 ### Texte applicable
@@ -130,6 +167,71 @@ champ d'application Assiette:
     sinon rémunération_brute
 ```
 
+### Contribution de l'employeur
+
+```catala
+champ d'application ContributionEmployeur:
+  définition r2024 égal à
+    résultat de Unedic_2024_reglement_50_1.TauxContribution avec {
+      -- date_appréciation: date_appréciation }
+  définition r2019 égal à
+    résultat de Reglement_chomage_2019_50_1.TauxContribution avec {
+      -- date_appréciation: date_appréciation }
+  définition c2017 égal à
+    résultat de Unedic_2017_4.Contributions avec {
+      -- date_appréciation: date_appréciation }
+
+  étiquette aucun
+  définition texte_des_taux égal à AucunTexteDesTaux
+  étiquette convention_2017
+  exception aucun
+  définition texte_des_taux sous condition c2017.applicable
+  conséquence égal à Convention2017
+  étiquette règlement_2019
+  exception convention_2017
+  définition texte_des_taux sous condition r2019.applicable
+  conséquence égal à Règlement2019
+  étiquette règlement_2024
+  exception règlement_2019
+  définition texte_des_taux sous condition r2024.applicable
+  conséquence égal à Règlement2024
+
+  définition applicable égal à
+    non (texte_des_taux sous forme AucunTexteDesTaux)
+    et non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+  définition multiple_plafond égal à
+    selon texte_des_taux sous forme
+    -- AucunTexteDesTaux: 0
+    -- Convention2017: c2017.multiple_plafond
+    -- Règlement2019:
+      (résultat de Reglement_chomage_2019_49.Assiette avec {
+        -- date_appréciation: date_appréciation
+        -- rémunérations: 0 € -- plafond: 0 € }).multiple_plafond
+    -- Règlement2024:
+      (résultat de Unedic_2024_reglement_49.Assiette avec {
+        -- date_appréciation: date_appréciation
+        -- rémunérations: 0 € -- plafond: 0 € }).multiple_plafond
+  # Convention de 2017 : 4 % à la charge des employeurs et la contribution
+  # exceptionnelle temporaire de 0,05 % à leur charge exclusive.
+  définition taux_employeur égal à
+    selon texte_des_taux sous forme
+    -- AucunTexteDesTaux: 0,0
+    -- Convention2017:
+      c2017.taux_employeur + c2017.taux_contribution_exceptionnelle
+    -- Règlement2019: r2019.taux_employeur
+    -- Règlement2024: r2024.taux_employeur
+  définition assiette égal à
+    si applicable alors
+      (résultat de Assiette avec {
+        -- date_appréciation: date_appréciation
+        -- rémunération_brute: rémunération_brute
+        -- plafond: plafond_sécurité_sociale * décimal de multiple_plafond
+      }).assiette
+    sinon 0 €
+  définition contribution égal à assiette * taux_employeur
+```
+
 ### Tests
 
 ```catala
@@ -173,4 +275,62 @@ champ d'application TestAssiette:
   assertion au_dessus.assiette = 13 508 €
   assertion au_dessus.texte sous forme Travaill54229_2019_01_01
   assertion grand.assiette = 85 899 345,92 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContributionEmployeur:
+  résultat avant contenu ContributionEmployeur
+  résultat r2019 contenu ContributionEmployeur
+  résultat octobre2019 contenu ContributionEmployeur
+  résultat novembre2019 contenu ContributionEmployeur
+  résultat avril2025 contenu ContributionEmployeur
+  résultat mai2025 contenu ContributionEmployeur
+  résultat plafonnée contenu ContributionEmployeur
+  résultat grande contenu ContributionEmployeur
+
+champ d'application TestContributionEmployeur:
+  définition avant égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2018-12-31|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 311 € }
+  définition r2019 égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2019-01-01|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 377 € }
+  définition octobre2019 égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2019-10-31|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 377 € }
+  définition novembre2019 égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2019-11-01|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 377 € }
+  définition avril2025 égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2025-04-30|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 925 € }
+  définition mai2025 égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2025-05-01|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 925 € }
+  définition plafonnée égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération_brute: 20 000 € -- plafond_sécurité_sociale: 4 005 € }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de ContributionEmployeur avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération_brute: 30 000 000 € -- plafond_sécurité_sociale: 10 000 000 € }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  assertion r2019.texte_des_taux sous forme Convention2017
+  assertion r2019.taux_employeur = 4,05 %
+  assertion r2019.contribution = 121,50 €
+  assertion octobre2019.texte_des_taux sous forme Convention2017
+  assertion novembre2019.texte_des_taux sous forme Règlement2019
+  assertion novembre2019.taux_employeur = 4,05 %
+  assertion avril2025.texte_des_taux sous forme Règlement2019
+  assertion mai2025.texte_des_taux sous forme Règlement2024
+  assertion mai2025.taux_employeur = 4 %
+  assertion mai2025.contribution = 120 €
+  # Quatre plafonds : 16 020 €.
+  assertion plafonnée.multiple_plafond = 4
+  assertion plafonnée.assiette = 16 020 €
+  assertion plafonnée.contribution = 640,80 €
+  assertion grande.assiette = 30 000 000 €
+  assertion grande.contribution = 1 200 000 €
 ```

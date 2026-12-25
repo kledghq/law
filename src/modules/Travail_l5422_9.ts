@@ -2,12 +2,16 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDesTaux,
   assiette,
+  contributionEmployeur,
   texteApplicable,
 } from '../generated/Travail_l5422_9.js'
 export type {
   Assiette,
   AssietteIn,
+  ContributionEmployeur,
+  ContributionEmployeurIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Travail_l5422_9.js'
