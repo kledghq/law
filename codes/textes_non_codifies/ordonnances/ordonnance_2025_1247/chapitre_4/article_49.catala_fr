@@ -15,6 +15,18 @@
 > Usage de Cibs_l213_212
 > Usage de Cibs_l213_230
 > Usage de Cibs_l213_262
+> Usage de Cgi_294
+> Usage de Cibs_l211_7
+> Usage de Cgi_259
+> Usage de Cibs_l211_31
+> Usage de Cibs_l211_92
+> Usage de Cgi_259_d
+> Usage de Cgi_258_a
+> Usage de Cibs_l232_16
+> Usage de Cibs_l232_18
+> Usage de Cgi_283
+> Usage de Cibs_l215_5
+> Usage de Cibs_l231_38
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -123,6 +135,81 @@ déclaration champ d'application TauxAbonnementÉnergie:
   résultat code contenu CodeApplicable
   résultat taux_réduit contenu booléen
   résultat taux contenu décimal
+
+déclaration champ d'application TerritoireDeTaxation:
+  entrée date_appréciation contenu date
+  entrée collectivité contenu Cibs_l211_7.Collectivité
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat taxe_applicable contenu booléen
+
+déclaration champ d'application LieuPrestationÀUnAssujetti:
+  entrée date_appréciation contenu date
+  # Implantation du preneur assujetti : siège, établissement stable auquel
+  # le service est fourni, domicile ou résidence habituelle.
+  entrée siège contenu Cibs_l211_31.Implantation
+  entrée établissement_stable contenu Cibs_l211_31.Implantation
+  entrée résidence_sur_le_territoire contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat situé_en_france contenu booléen
+
+déclaration énumération NatureVenteÀDistance:
+  # Vente à distance intracommunautaire de biens.
+  -- Biens
+  # Service de télécommunication, de radiodiffusion ou électronique à un
+  # non-assujetti d'un autre État membre.
+  -- Services
+
+déclaration champ d'application VenteÀDistance:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureVenteÀDistance
+  # Le vendeur, établi en France, n'a d'établissement que dans cet État.
+  entrée établi_dans_un_seul_état_membre contenu booléen
+  # Ventes à des non-assujettis des autres États membres, hors taxe.
+  entrée valeur_année_précédente contenu argent
+  entrée valeur_année_en_cours contenu argent
+  # Option pour la taxation dans l'État du client (article 258 A, 2 ou
+  # 259 D, I, 2 ; renonciation de l'article L232-17).
+  entrée option contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Faux quand le texte ne fixe pas de seuil commun (avant le 1er janvier
+  # 2019 pour les services, avant le 1er juillet 2021 pour les biens).
+  résultat seuil_prévu contenu booléen
+  résultat seuil contenu argent
+  résultat seuil_dépassé contenu booléen
+  # L'opération est située en France, État du vendeur.
+  résultat située_en_france contenu booléen
+
+déclaration énumération OpérationFournieDeLÉtranger:
+  -- LivraisonDeBiens
+  # Prestation de services située en France par le 1° de l'article 259,
+  # puis par l'article L211-92.
+  -- PrestationDeServices
+
+déclaration champ d'application RedevableFournisseurNonÉtabli:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationFournieDeLÉtranger
+  entrée destinataire contenu Cibs_l215_5.Destinataire
+  entrée destinataire_identifié_en_france contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat destinataire_redevable contenu booléen
+
+déclaration champ d'application AutoliquidationInterne:
+  entrée date_appréciation contenu date
+  # Une opération des 2 quinquies à 2 decies de l'article 283.
+  entrée opération contenu Cgi_283.Opération
+  entrée destinataire_assujetti contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat destinataire_redevable contenu booléen
 ```
 
 ### Texte applicable
@@ -537,6 +624,276 @@ champ d'application TauxAbonnementÉnergie:
       { -- date_appréciation: date_appréciation }).taux
 ```
 
+
+#### Territoire, lieu des opérations, redevable
+
+Application de la taxe dans une collectivité : article 294, 1, puis L211-7.
+
+```catala
+champ d'application TerritoireDeTaxation:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_294.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_294.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition taxe_applicable égal à
+    si cibs alors
+      (résultat de Cibs_l211_7.TerritoireDeTaxation avec {
+        -- date_appréciation: date_appréciation
+        -- collectivité: collectivité }).taxe_applicable
+    sinon cgi et
+      (résultat de Cgi_294.Applicabilité avec {
+        -- date_appréciation: date_appréciation
+        -- collectivité:
+          (selon collectivité sous forme
+           -- Cibs_l211_7.Collectivité.Métropole: Cgi_294.Collectivité.Métropole
+           -- Cibs_l211_7.Collectivité.Corse: Cgi_294.Collectivité.Corse
+           -- Cibs_l211_7.Collectivité.Monaco: Cgi_294.Collectivité.Monaco
+           -- Cibs_l211_7.Collectivité.Guadeloupe: Cgi_294.Collectivité.Guadeloupe
+           -- Cibs_l211_7.Collectivité.Martinique: Cgi_294.Collectivité.Martinique
+           -- Cibs_l211_7.Collectivité.LaRéunion: Cgi_294.Collectivité.LaRéunion
+           -- Cibs_l211_7.Collectivité.Guyane: Cgi_294.Collectivité.Guyane
+           -- Cibs_l211_7.Collectivité.Mayotte: Cgi_294.Collectivité.Mayotte
+           -- Cibs_l211_7.Collectivité.SaintBarthélemy: Cgi_294.Collectivité.SaintBarthélemy
+           -- Cibs_l211_7.Collectivité.SaintMartin: Cgi_294.Collectivité.SaintMartin
+           -- Cibs_l211_7.Collectivité.SaintPierreEtMiquelon: Cgi_294.Collectivité.SaintPierreEtMiquelon
+           -- Cibs_l211_7.Collectivité.AutreCollectivitéDOutreMer:
+             Cgi_294.Collectivité.AutreCollectivitéDOutreMer) }).taxe_applicable
+```
+
+Lieu d'une prestation de services fournie à un assujetti : 1° de l'article
+259, puis L211-92 (avec L211-31). Lecture retenue : le territoire de
+taxation de l'article L211-31 est la France de l'article 259.
+
+```catala
+champ d'application LieuPrestationÀUnAssujetti:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_259.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_259.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition situé_en_france égal à
+    si cibs alors
+      (résultat de Cibs_l211_92.LieuPrestation avec {
+        -- date_appréciation: date_appréciation
+        -- siège: siège
+        -- établissement_stable: établissement_stable
+        -- résidence_sur_le_territoire: résidence_sur_le_territoire
+      }).situé_sur_le_territoire_de_taxation
+    sinon cgi et
+      (résultat de Cgi_259.LieuPrestation avec {
+        -- date_appréciation: date_appréciation
+        -- preneur_assujetti: vrai
+        -- siège:
+          (selon siège sous forme
+           -- Cibs_l211_31.Implantation.Aucune: Cgi_259.Implantation.Aucune
+           -- Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation: Cgi_259.Implantation.EnFrance
+           -- Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation: Cgi_259.Implantation.HorsDeFrance)
+        -- établissement_stable:
+          (selon établissement_stable sous forme
+           -- Cibs_l211_31.Implantation.Aucune: Cgi_259.Implantation.Aucune
+           -- Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation: Cgi_259.Implantation.EnFrance
+           -- Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation: Cgi_259.Implantation.HorsDeFrance)
+        -- domicile_en_france: résidence_sur_le_territoire }).situé_en_france
+```
+
+Ventes à distance à des non-assujettis des autres États membres par un
+vendeur établi en France : seuil de 10 000 € de l'article 259 D, I, 1° et
+lieu des articles 258 A (biens) et 259 D (services de télécommunication, de
+radiodiffusion ou électroniques), puis petit vendeur à distance des articles
+L232-16 et L232-18 (les deux natures d'opérations de l'article L232-15).
+Lecture retenue : le 2 du II de l'article 259 D, dont l'abrogation est
+reportée (article 15), ne porte pas sur ce seuil ni sur ce lieu.
+
+```catala
+champ d'application VenteÀDistance:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    selon nature sous forme
+    -- Biens:
+      non ((résultat de Cgi_258_a.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_258_a.Texte.AucunTexte)
+    -- Services:
+      non ((résultat de Cgi_259_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_259_d.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition seuil_prévu égal à
+    si cibs alors vrai
+    sinon cgi et
+      non ((résultat de Cgi_259_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_259_d.Texte.AucunTexte)
+      et (résultat de Cgi_259_d.Seuil avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_année_précédente: valeur_année_précédente
+        -- valeur_année_en_cours: valeur_année_en_cours }).prévu
+  définition seuil égal à
+    si cibs alors
+      (résultat de Cibs_l232_16.PetitVendeurÀDistance avec {
+        -- date_appréciation: date_appréciation
+        -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+        -- contrevaleurs_année_précédente: valeur_année_précédente
+        -- contrevaleurs_année_en_cours: valeur_année_en_cours
+        -- renonciation: option }).plafond
+    sinon si seuil_prévu alors
+      (résultat de Cgi_259_d.Seuil avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_année_précédente: valeur_année_précédente
+        -- valeur_année_en_cours: valeur_année_en_cours }).seuil
+    sinon 0 €
+  définition seuil_dépassé égal à
+    si cibs alors
+      (résultat de Cibs_l232_16.PetitVendeurÀDistance avec {
+        -- date_appréciation: date_appréciation
+        -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+        -- contrevaleurs_année_précédente: valeur_année_précédente
+        -- contrevaleurs_année_en_cours: valeur_année_en_cours
+        -- renonciation: option }).plafond_dépassé
+    sinon seuil_prévu et
+      (résultat de Cgi_259_d.Seuil avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_année_précédente: valeur_année_précédente
+        -- valeur_année_en_cours: valeur_année_en_cours }).dépassé
+  définition située_en_france égal à
+    si cibs alors
+      (résultat de Cibs_l232_18.LieuOpération avec {
+        -- date_appréciation: date_appréciation
+        -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+        -- contrevaleurs_année_précédente: valeur_année_précédente
+        -- contrevaleurs_année_en_cours: valeur_année_en_cours
+        -- renonciation: option }).située_dans_l_état_du_vendeur
+    sinon cgi et
+      (selon nature sous forme
+       -- Biens:
+         (résultat de Cgi_258_a.LieuVenteÀDistance avec {
+           -- date_appréciation: date_appréciation
+           -- sens: Cgi_258_a.Sens.DepuisLaFrance
+           -- valeur_année_précédente: valeur_année_précédente
+           -- valeur_année_en_cours: valeur_année_en_cours
+           -- seuil_état_d_arrivée: 0 €
+           -- option: option
+           -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+           -- exclue: faux }).situé_en_france
+       -- Services:
+         (résultat de Cgi_259_d.LieuServiceNumérique avec {
+           -- date_appréciation: date_appréciation
+           -- prestataire:
+             si établi_dans_un_seul_état_membre
+             alors Cgi_259_d.Prestataire.UniquementEnFrance
+             sinon Cgi_259_d.Prestataire.DansPlusieursÉtatsMembres
+           -- preneur: Cgi_259_d.Preneur.DansUnAutreÉtatMembre
+           -- valeur_année_précédente: valeur_année_précédente
+           -- valeur_année_en_cours: valeur_année_en_cours
+           -- option: option }).situé_en_france)
+```
+
+Redevable d'une opération d'un fournisseur non établi en France : 1 (biens)
+et 2 (services du 1° de l'article 259) de l'article 283, puis L215-5 (avec
+L215-4 : l'opération est fournie depuis l'étranger). Lecture retenue : le
+fournisseur n'a ni siège ni établissement en France, l'opération y est
+située ; le destinataire est établi en France.
+
+```catala
+champ d'application RedevableFournisseurNonÉtabli:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_283.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_283.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition destinataire_redevable égal à
+    si cibs alors
+      (résultat de Cibs_l215_5.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- opération_assimilée: faux
+        -- située_sur_un_territoire_de_taxation: vrai
+        -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+        -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+        -- destinataire: destinataire
+        -- petit_acquéreur_non_identifié: faux }).destinataire_redevable
+    sinon cgi et
+      (résultat de Cgi_283.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- LivraisonDeBiens: Cgi_283.Opération.LivraisonDeBiens
+           -- PrestationDeServices: Cgi_283.Opération.PrestationArticle259_1)
+        -- fournisseur_établi_en_france: faux
+        -- destinataire_assujetti: destinataire sous forme Cibs_l215_5.Destinataire.Assujetti
+        -- destinataire_identifié_en_france: destinataire_identifié_en_france
+        -- destinataire_établi_en_france: vrai }).destinataire_redevable
+```
+
+Autoliquidation des opérations entre assujettis établis en France (2
+quinquies à 2 decies de l'article 283) : à compter de 2027, les travaux
+immobiliers sous-traités relèvent de l'article L231-38 ; les opérations du
+2 septies restent régies par l'article 283 tant que le décret qui doit les
+reprendre n'est pas en vigueur (article 15 de l'ordonnance ; le champ
+Redevable du module Cgi_283 le dit, résultat en_vigueur). Non écrits ici :
+les articles L215-8 (déchets), L215-10 (communications électroniques) et
+L215-12 (fraude), et celui du gaz et de l'électricité, qui reprennent les 2
+sexies, 2 octies, 2 decies et 2 quinquies : pour ces opérations, AucunCode à
+compter de 2027.
+
+```catala
+champ d'application AutoliquidationInterne:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_283.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_283.Texte.AucunTexte)
+    et (résultat de Cgi_283.Redevable avec {
+      -- date_appréciation: date_appréciation
+      -- opération: opération
+      -- fournisseur_établi_en_france: vrai
+      -- destinataire_assujetti: destinataire_assujetti
+      -- destinataire_identifié_en_france: vrai
+      -- destinataire_établi_en_france: vrai }).en_vigueur
+  définition code égal à
+    si cgi alors CodeGénéralDesImpôts
+    sinon si cibs et opération sous forme Cgi_283.Opération.TravauxImmobiliersSousTraites
+    alors CodeDesImpositionsSurLesBiensEtServices
+    sinon AucunCode
+  définition destinataire_redevable égal à
+    si cgi alors
+      (résultat de Cgi_283.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- opération: opération
+        -- fournisseur_établi_en_france: vrai
+        -- destinataire_assujetti: destinataire_assujetti
+        -- destinataire_identifié_en_france: vrai
+        -- destinataire_établi_en_france: vrai }).destinataire_redevable
+    sinon code sous forme CodeDesImpositionsSurLesBiensEtServices et
+      (résultat de Cibs_l231_38.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- travaux_immobiliers: vrai
+        -- fournisseur_sous_traitant: vrai
+        -- destinataire_assujetti: destinataire_assujetti
+        -- fournie_depuis_l_étranger: faux }).destinataire_redevable
+```
+
 ### Tests
 
 ```catala
@@ -742,4 +1099,200 @@ champ d'application TestTauxAbonnementÉnergie:
   assertion non électricité_veille.taux_réduit et électricité_veille.taux = 20%
   assertion non électricité_jour.taux_réduit et électricité_jour.taux = 20%
   assertion électricité_2024.taux_réduit et électricité_2024.taux = 5,5%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTerritoireDeTaxation:
+  résultat guyane_veille contenu TerritoireDeTaxation
+  résultat guyane_janvier contenu TerritoireDeTaxation
+  résultat réunion_janvier contenu TerritoireDeTaxation
+  résultat avant contenu TerritoireDeTaxation
+
+champ d'application TestTerritoireDeTaxation:
+  définition guyane_veille égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2026-12-31| -- collectivité: Cibs_l211_7.Collectivité.Guyane }
+  définition guyane_janvier égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2027-01-01| -- collectivité: Cibs_l211_7.Collectivité.Guyane }
+  définition réunion_janvier égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2027-01-01| -- collectivité: Cibs_l211_7.Collectivité.LaRéunion }
+  définition avant égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2013-12-31| -- collectivité: Cibs_l211_7.Collectivité.Métropole }
+  assertion guyane_veille.code sous forme CodeGénéralDesImpôts
+  assertion non guyane_veille.taxe_applicable
+  assertion guyane_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion non guyane_janvier.taxe_applicable
+  assertion réunion_janvier.taxe_applicable
+  assertion avant.code sous forme AucunCode et non avant.taxe_applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLieuPrestation:
+  résultat france_veille contenu LieuPrestationÀUnAssujetti
+  résultat étranger_veille contenu LieuPrestationÀUnAssujetti
+  résultat france_janvier contenu LieuPrestationÀUnAssujetti
+  résultat étranger_janvier contenu LieuPrestationÀUnAssujetti
+
+champ d'application TestLieuPrestation:
+  définition france_veille égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2026-12-31|
+    -- siège: Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition étranger_veille égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2026-12-31|
+    -- siège: Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition france_janvier égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2027-01-01|
+    -- siège: Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition étranger_janvier égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2027-01-01|
+    -- siège: Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  assertion france_veille.code sous forme CodeGénéralDesImpôts et france_veille.situé_en_france
+  assertion non étranger_veille.situé_en_france
+  assertion france_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion france_janvier.situé_en_france
+  assertion non étranger_janvier.situé_en_france
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVenteÀDistance:
+  résultat biens_sous_veille contenu VenteÀDistance
+  résultat biens_au_dessus_veille contenu VenteÀDistance
+  résultat services_sous_veille contenu VenteÀDistance
+  résultat biens_sous_janvier contenu VenteÀDistance
+  résultat services_au_dessus_janvier contenu VenteÀDistance
+  résultat grosses_ventes contenu VenteÀDistance
+
+champ d'application TestVenteÀDistance:
+  définition biens_sous_veille égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2026-12-31| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 10 000 € -- valeur_année_en_cours: 4 000 €
+    -- option: faux }
+  définition biens_au_dessus_veille égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2026-12-31| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 10 000,01 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  définition services_sous_veille égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2026-12-31| -- nature: Services
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 3 000 € -- valeur_année_en_cours: 3 000 €
+    -- option: faux }
+  définition biens_sous_janvier égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2027-01-01| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 10 000 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  définition services_au_dessus_janvier égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2027-01-01| -- nature: Services
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 12 000 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  # Plus de 2^31 centimes.
+  définition grosses_ventes égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2027-03-01| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 21 474 836,49 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  assertion biens_sous_veille.code sous forme CodeGénéralDesImpôts
+  assertion biens_sous_veille.seuil_prévu et biens_sous_veille.seuil = 10 000 €
+  assertion non biens_sous_veille.seuil_dépassé et biens_sous_veille.située_en_france
+  assertion biens_au_dessus_veille.seuil_dépassé
+  assertion non biens_au_dessus_veille.située_en_france
+  assertion services_sous_veille.située_en_france
+  assertion biens_sous_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion biens_sous_janvier.seuil = 10 000 € et biens_sous_janvier.située_en_france
+  assertion services_au_dessus_janvier.seuil_dépassé
+  assertion non services_au_dessus_janvier.située_en_france
+  assertion grosses_ventes.seuil_dépassé et non grosses_ventes.située_en_france
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat biens_veille contenu RedevableFournisseurNonÉtabli
+  résultat services_veille contenu RedevableFournisseurNonÉtabli
+  résultat services_janvier contenu RedevableFournisseurNonÉtabli
+  résultat biens_janvier contenu RedevableFournisseurNonÉtabli
+  résultat particulier_janvier contenu RedevableFournisseurNonÉtabli
+
+champ d'application TestRedevable:
+  définition biens_veille égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2026-12-31| -- opération: LivraisonDeBiens
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition services_veille égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2026-12-31| -- opération: PrestationDeServices
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition services_janvier égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2027-01-01| -- opération: PrestationDeServices
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition biens_janvier égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2027-01-01| -- opération: LivraisonDeBiens
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition particulier_janvier égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2027-01-01| -- opération: PrestationDeServices
+    -- destinataire: Cibs_l215_5.Destinataire.Particulier
+    -- destinataire_identifié_en_france: faux }
+  assertion biens_veille.code sous forme CodeGénéralDesImpôts
+  assertion biens_veille.destinataire_redevable
+  assertion services_veille.destinataire_redevable
+  assertion services_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion services_janvier.destinataire_redevable
+  assertion biens_janvier.destinataire_redevable
+  assertion non particulier_janvier.destinataire_redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAutoliquidationInterne:
+  résultat sous_traitance_veille contenu AutoliquidationInterne
+  résultat sous_traitance_janvier contenu AutoliquidationInterne
+  résultat quotas_janvier contenu AutoliquidationInterne
+  résultat déchets_veille contenu AutoliquidationInterne
+  résultat déchets_janvier contenu AutoliquidationInterne
+
+champ d'application TestAutoliquidationInterne:
+  définition sous_traitance_veille égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
+    -- destinataire_assujetti: vrai }
+  définition sous_traitance_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
+    -- destinataire_assujetti: vrai }
+  définition quotas_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.QuotasDEmission
+    -- destinataire_assujetti: vrai }
+  définition déchets_veille égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Cgi_283.Opération.DechetsEtMatieresDeRecuperation
+    -- destinataire_assujetti: vrai }
+  définition déchets_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.DechetsEtMatieresDeRecuperation
+    -- destinataire_assujetti: vrai }
+  assertion sous_traitance_veille.code sous forme CodeGénéralDesImpôts
+  assertion sous_traitance_veille.destinataire_redevable
+  assertion sous_traitance_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion sous_traitance_janvier.destinataire_redevable
+  assertion quotas_janvier.code sous forme CodeGénéralDesImpôts
+  assertion quotas_janvier.destinataire_redevable
+  assertion déchets_veille.destinataire_redevable
+  assertion déchets_janvier.code sous forme AucunCode
+  assertion non déchets_janvier.destinataire_redevable
 ```
