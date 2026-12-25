@@ -2,6 +2,8 @@
 // of the module, without its test scopes. Do not edit.
 export {
   amortissements,
+  caseDesAmortissements,
+  caseDesImmobilisations,
   immobilisations,
   millesimesDisponibles,
   plusValues,
@@ -10,6 +12,10 @@ export {
 export type {
   Amortissements,
   AmortissementsIn,
+  CaseDesAmortissements,
+  CaseDesAmortissementsIn,
+  CaseDesImmobilisations,
+  CaseDesImmobilisationsIn,
   Immobilisations,
   ImmobilisationsIn,
   MillesimesDisponibles,

@@ -17,259 +17,300 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2033_2033CTypes from "./F2033_2033_c_types.js"
 import * as f2033_2025Arrondis from "./F2033_2025_arrondis.js"
 import * as f2033_2025_2033C from "./F2033_2025_2033_c.js"
 import * as f2033_2026Arrondis from "./F2033_2026_arrondis.js"
 import * as f2033_2026_2033C from "./F2033_2026_2033_c.js"
 
-const $P0 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 44, 12, 44, 23, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P1 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 45, 12, 45, 31, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P2 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 46, 12, 46, 29, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P3 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 47, 12, 47, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P4 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 55, 12, 55, 23, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P5 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 56, 12, 56, 31, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P6 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 57, 12, 57, 29, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P7 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 58, 12, 58, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P8 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 76, 12, 76, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P9 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 77, 12, 77, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P10 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 78, 12, 78, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P11 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 79, 12, 79, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P12 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 80, 12, 80, 31, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P13 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 81, 12, 81, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P14 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 82, 12, 82, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P15 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 83, 12, 83, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P16 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 84, 12, 84, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P17 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 85, 12, 85, 32, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P18 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 86, 12, 86, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P19 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 87, 12, 87, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P20 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 88, 12, 88, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P21 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 543, 12, 543, 21, ["Plus-values taxables à 19 %", "Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 41, 12, 41, 23, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 42, 12, 42, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 43, 12, 43, 29, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 44, 12, 44, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 52, 12, 52, 23, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 53, 12, 53, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 54, 12, 54, 29, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 55, 12, 55, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 73, 12, 73, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 74, 12, 74, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P0 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 46, 12, 46, 23, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P1 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 47, 12, 47, 31, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P2 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 48, 12, 48, 29, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P3 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 49, 12, 49, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P4 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 57, 12, 57, 23, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P5 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 58, 12, 58, 31, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P6 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 59, 12, 59, 29, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P7 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 60, 12, 60, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P8 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 78, 12, 78, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P9 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 79, 12, 79, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P10 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 80, 12, 80, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P11 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 81, 12, 81, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P12 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 82, 12, 82, 31, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P13 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 83, 12, 83, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P14 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 84, 12, 84, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P15 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 85, 12, 85, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P16 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 86, 12, 86, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P17 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 87, 12, 87, 32, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P18 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 88, 12, 88, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P19 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 89, 12, 89, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P20 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 90, 12, 90, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P21 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 387, 12, 387, 16, ["Cases par poste", "Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P22 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 393, 12, 393, 16, ["Cases par poste", "Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P23 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr", 516, 12, 516, 21, ["Plus-values taxables à 19 %", "Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 43, 12, 43, 23, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 44, 12, 44, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 45, 12, 45, 29, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 46, 12, 46, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 54, 12, 54, 23, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 55, 12, 55, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 56, 12, 56, 29, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 57, 12, 57, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 75, 12, 75, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 76, 12, 76, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 77, 12, 77, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 77, 12, 77, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 78, 12, 78, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 79, 12, 79, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 79, 12, 79, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 80, 12, 80, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 81, 12, 81, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 82, 12, 82, 32, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 82, 12, 82, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 83, 12, 83, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 84, 12, 84, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 84, 12, 84, 32, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
 const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 85, 12, 85, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 540, 12, 540, 21, ["Plus-values taxables à 19 %", "Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
-const $P44 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 18, 12, 18, 22, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P45 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 23, 32, 23, 44, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P46 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 34, 12, 34, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P47 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 35, 12, 35, 31, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P48 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 36, 12, 36, 29, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P49 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 37, 12, 37, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P50 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 42, 3, 42, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P51 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 44, 5, 48, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P52 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 50, 5, 54, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P53 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 56, 5, 61, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P54 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 56, 11, 56, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P55 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 59, 13, 59, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P56 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 61, 18, 61, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P57 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 63, 5, 68, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P58 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 63, 11, 63, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P59 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 66, 13, 66, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P60 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 68, 18, 68, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P61 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 70, 5, 75, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P62 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 70, 11, 70, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P63 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 73, 13, 73, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P64 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 75, 18, 75, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P65 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 77, 5, 82, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P66 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 77, 11, 77, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P67 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 80, 13, 80, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P68 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 82, 18, 82, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P69 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 93, 12, 93, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P70 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 94, 12, 94, 31, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P71 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 95, 12, 95, 29, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P72 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 96, 12, 96, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P73 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 101, 3, 101, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P74 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 103, 5, 107, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P75 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 109, 5, 113, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P76 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 115, 5, 120, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P77 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 115, 11, 115, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P78 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 118, 13, 118, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P79 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 120, 18, 120, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P80 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 122, 5, 127, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P81 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 122, 11, 122, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P82 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 125, 13, 125, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P83 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 127, 18, 127, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P84 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 129, 5, 134, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P85 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 129, 11, 129, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P86 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 132, 13, 132, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P87 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 134, 18, 134, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P88 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 136, 5, 141, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P89 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 136, 11, 136, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P90 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 139, 13, 139, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P91 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 141, 18, 141, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P92 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 159, 12, 159, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P93 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 160, 12, 160, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P94 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 161, 12, 161, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P95 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 162, 12, 162, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P96 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 163, 12, 163, 31, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 86, 12, 86, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 87, 12, 87, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 384, 12, 384, 16, ["Cases par poste", "Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 390, 12, 390, 16, ["Cases par poste", "Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr", 513, 12, 513, 21, ["Plus-values taxables à 19 %", "Formulaire n° 2033-SD 2026, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values"])
+const $P48 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 22, 12, 22, 22, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P49 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 27, 32, 27, 44, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P50 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 38, 12, 38, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P51 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 39, 12, 39, 31, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P52 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 40, 12, 40, 29, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P53 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 41, 12, 41, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P54 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 46, 3, 46, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P55 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 48, 5, 52, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P56 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 54, 5, 58, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P57 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 60, 5, 65, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P58 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 60, 11, 60, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P59 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 63, 13, 63, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P60 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 65, 18, 65, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P61 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 67, 5, 72, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P62 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 67, 11, 67, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P63 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 70, 13, 70, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P64 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 72, 18, 72, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P65 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 74, 5, 79, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P66 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 74, 11, 74, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P67 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 77, 13, 77, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P68 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 79, 18, 79, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P69 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 81, 5, 86, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P70 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 81, 11, 81, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P71 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 84, 13, 84, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P72 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 86, 18, 86, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P73 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 97, 12, 97, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P74 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 98, 12, 98, 31, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P75 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 99, 12, 99, 29, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P76 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 100, 12, 100, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P77 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 105, 3, 105, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P78 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 107, 5, 111, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P79 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 113, 5, 117, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P80 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 119, 5, 124, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P81 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 119, 11, 119, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P82 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 122, 13, 122, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P83 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 124, 18, 124, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P84 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 126, 5, 131, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P85 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 126, 11, 126, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P86 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 129, 13, 129, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P87 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 131, 18, 131, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P88 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 133, 5, 138, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P89 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 133, 11, 133, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P90 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 136, 13, 136, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P91 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 138, 18, 138, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P92 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 140, 5, 145, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P93 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 140, 11, 140, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P94 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 143, 13, 143, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P95 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 145, 18, 145, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P96 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 163, 12, 163, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 const $P97 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 164, 12, 164, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 const $P98 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 165, 12, 165, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 const $P99 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 166, 12, 166, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P100 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 167, 12, 167, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P101 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 168, 12, 168, 32, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P100 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 167, 12, 167, 31, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P101 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 168, 12, 168, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 const $P102 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 169, 12, 169, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 const $P103 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 170, 12, 170, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 const $P104 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 171, 12, 171, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P105 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 176, 3, 176, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P106 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 178, 5, 189, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P107 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 191, 5, 202, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P108 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 204, 5, 209, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P109 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 204, 11, 204, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P110 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 207, 13, 207, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P111 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 209, 18, 209, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P112 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 211, 5, 216, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P113 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 211, 11, 211, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P114 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 214, 13, 214, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P115 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 216, 18, 216, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P116 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 218, 5, 223, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P117 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 218, 11, 218, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P118 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 221, 13, 221, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P119 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 223, 18, 223, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P120 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 225, 5, 230, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P121 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 225, 11, 225, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P122 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 228, 13, 228, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P123 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 230, 18, 230, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P124 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 232, 5, 237, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P125 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 232, 11, 232, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P126 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 235, 13, 235, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P127 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 237, 18, 237, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P128 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 239, 5, 244, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P129 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 239, 11, 239, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P130 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 242, 13, 242, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P131 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 244, 18, 244, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P132 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 246, 5, 251, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P133 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 246, 11, 246, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P134 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 249, 13, 249, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P135 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 251, 18, 251, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P136 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 253, 5, 258, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P137 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 253, 11, 253, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P138 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 256, 13, 256, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P139 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 258, 18, 258, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P140 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 260, 5, 265, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P141 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 260, 11, 260, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P142 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 263, 13, 263, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P143 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 265, 18, 265, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P144 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 267, 5, 272, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P145 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 267, 11, 267, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P146 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 270, 13, 270, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P147 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 272, 18, 272, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P148 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 274, 5, 279, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P149 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 274, 11, 274, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P150 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 277, 13, 277, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P151 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 279, 18, 279, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P152 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 281, 5, 286, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P153 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 281, 11, 281, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P154 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 284, 13, 284, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P155 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 286, 18, 286, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P156 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 288, 5, 293, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P157 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 288, 11, 288, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P158 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 291, 13, 291, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P159 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 293, 18, 293, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P160 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 302, 12, 302, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P161 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 307, 3, 307, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P162 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 309, 5, 311, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P163 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 313, 5, 315, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P164 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 317, 5, 322, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P165 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 317, 11, 317, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P166 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 320, 13, 320, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P167 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 322, 18, 322, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P168 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 330, 12, 330, 13, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P169 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 333, 23, 333, 56, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P170 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 334, 3, 334, 40, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P171 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 334, 13, 334, 40, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P172 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 340, 12, 340, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P173 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 341, 12, 341, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P174 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 342, 12, 342, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P175 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 343, 12, 343, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P176 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 346, 28, 351, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P177 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 352, 28, 356, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P178 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 357, 3, 357, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P179 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 358, 3, 358, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P180 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 359, 3, 359, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P181 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 360, 3, 360, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P182 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 361, 28, 366, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P183 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 367, 28, 371, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P184 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 372, 3, 372, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P185 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 373, 3, 373, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P186 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 374, 3, 374, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P187 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 375, 3, 375, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P188 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 381, 12, 381, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P189 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 382, 12, 382, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P190 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 383, 12, 383, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P191 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 384, 12, 384, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P192 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 387, 28, 392, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P193 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 393, 28, 397, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P194 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 398, 3, 398, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P195 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 399, 3, 399, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P196 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 400, 3, 400, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P197 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 401, 3, 401, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P198 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 402, 28, 407, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P199 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 408, 28, 412, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P200 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 413, 3, 413, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P201 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 414, 3, 414, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P202 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 415, 3, 415, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P203 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 416, 3, 416, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P204 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 422, 12, 422, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P205 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 423, 12, 423, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P206 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 424, 12, 424, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P207 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 425, 12, 425, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P208 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 428, 28, 440, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P209 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 441, 28, 452, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P210 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 453, 3, 453, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P211 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 454, 3, 454, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P212 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 455, 3, 455, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P213 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 456, 3, 456, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P214 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 457, 3, 457, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P215 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 458, 3, 458, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P216 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 459, 3, 459, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P217 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 460, 3, 460, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P218 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 461, 3, 461, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P219 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 462, 3, 462, 70, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P220 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 463, 3, 463, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P221 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 464, 3, 464, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P222 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 465, 3, 465, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P223 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 466, 28, 478, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P224 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 479, 28, 490, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P225 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 491, 3, 491, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P226 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 492, 3, 492, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P227 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 493, 3, 493, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P228 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 494, 3, 494, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P229 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 495, 3, 495, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P230 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 496, 3, 496, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P231 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 497, 3, 497, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P232 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 498, 3, 498, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P233 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 499, 3, 499, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P234 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 500, 3, 500, 70, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P235 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 501, 3, 501, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P236 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 502, 3, 502, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P237 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 503, 3, 503, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P238 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 509, 12, 509, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P239 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 510, 12, 510, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P240 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 511, 12, 511, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P241 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 512, 12, 512, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P242 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 515, 28, 518, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P243 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 519, 28, 521, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P244 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 522, 3, 522, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P245 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 523, 28, 526, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P246 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 527, 28, 529, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
-const $P247 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 530, 3, 530, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P105 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 172, 12, 172, 32, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P106 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 173, 12, 173, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P107 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 174, 12, 174, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P108 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 175, 12, 175, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P109 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 180, 3, 180, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P110 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 182, 5, 193, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P111 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 195, 5, 206, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P112 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 208, 5, 213, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P113 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 208, 11, 208, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P114 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 211, 13, 211, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P115 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 213, 18, 213, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P116 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 215, 5, 220, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P117 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 215, 11, 215, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P118 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 218, 13, 218, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P119 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 220, 18, 220, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P120 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 222, 5, 227, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P121 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 222, 11, 222, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P122 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 225, 13, 225, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P123 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 227, 18, 227, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P124 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 229, 5, 234, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P125 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 229, 11, 229, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P126 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 232, 13, 232, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P127 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 234, 18, 234, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P128 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 236, 5, 241, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P129 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 236, 11, 236, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P130 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 239, 13, 239, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P131 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 241, 18, 241, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P132 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 243, 5, 248, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P133 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 243, 11, 243, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P134 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 246, 13, 246, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P135 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 248, 18, 248, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P136 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 250, 5, 255, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P137 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 250, 11, 250, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P138 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 253, 13, 253, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P139 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 255, 18, 255, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P140 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 257, 5, 262, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P141 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 257, 11, 257, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P142 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 260, 13, 260, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P143 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 262, 18, 262, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P144 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 264, 5, 269, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P145 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 264, 11, 264, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P146 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 267, 13, 267, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P147 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 269, 18, 269, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P148 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 271, 5, 276, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P149 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 271, 11, 271, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P150 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 274, 13, 274, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P151 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 276, 18, 276, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P152 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 278, 5, 283, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P153 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 278, 11, 278, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P154 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 281, 13, 281, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P155 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 283, 18, 283, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P156 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 285, 5, 290, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P157 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 285, 11, 285, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P158 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 288, 13, 288, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P159 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 290, 18, 290, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P160 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 292, 5, 297, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P161 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 292, 11, 292, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P162 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 295, 13, 295, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P163 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 297, 18, 297, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P164 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 307, 12, 307, 16, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P165 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 312, 3, 312, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P166 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 314, 5, 317, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P167 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 319, 5, 322, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P168 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 324, 5, 329, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P169 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 324, 11, 324, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P170 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 327, 13, 327, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P171 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 329, 18, 329, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P172 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 339, 12, 339, 16, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P173 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 344, 3, 344, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P174 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 346, 5, 349, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P175 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 351, 5, 354, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P176 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 356, 5, 361, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P177 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 356, 11, 356, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P178 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 359, 13, 359, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P179 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 361, 18, 361, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P180 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 370, 12, 370, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P181 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 375, 3, 375, 49, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P182 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 377, 5, 379, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P183 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 381, 5, 383, 20, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P184 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 385, 5, 390, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P185 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 385, 11, 385, 21, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P186 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 388, 13, 388, 23, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P187 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 390, 18, 390, 28, ["Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P188 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 398, 12, 398, 13, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P189 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 401, 23, 401, 56, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P190 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 402, 3, 402, 40, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P191 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 402, 13, 402, 40, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P192 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 408, 12, 408, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P193 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 409, 12, 409, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P194 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 410, 12, 410, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P195 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 411, 12, 411, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P196 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 414, 28, 419, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P197 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 420, 28, 424, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P198 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 425, 3, 425, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P199 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 426, 3, 426, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P200 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 427, 3, 427, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P201 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 428, 3, 428, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P202 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 429, 28, 434, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P203 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 435, 28, 439, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P204 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 440, 3, 440, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P205 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 441, 3, 441, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P206 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 442, 3, 442, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P207 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 443, 3, 443, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P208 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 449, 12, 449, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P209 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 450, 12, 450, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P210 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 451, 12, 451, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P211 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 452, 12, 452, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P212 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 455, 28, 460, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P213 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 461, 28, 465, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P214 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 466, 3, 466, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P215 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 467, 3, 467, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P216 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 468, 3, 468, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P217 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 469, 3, 469, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P218 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 470, 28, 475, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P219 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 476, 28, 480, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P220 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 481, 3, 481, 52, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P221 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 482, 3, 482, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P222 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 483, 3, 483, 64, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P223 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 484, 3, 484, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P224 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 490, 12, 490, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P225 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 491, 12, 491, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P226 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 492, 12, 492, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P227 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 493, 12, 493, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P228 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 496, 28, 508, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P229 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 509, 28, 520, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P230 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 521, 3, 521, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P231 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 522, 3, 522, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P232 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 523, 3, 523, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P233 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 524, 3, 524, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P234 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 525, 3, 525, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P235 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 526, 3, 526, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P236 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 527, 3, 527, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P237 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 528, 3, 528, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P238 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 529, 3, 529, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P239 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 530, 3, 530, 70, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P240 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 531, 3, 531, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P241 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 532, 3, 532, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P242 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 533, 3, 533, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P243 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 534, 28, 546, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P244 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 547, 28, 558, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P245 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 559, 3, 559, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P246 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 560, 3, 560, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P247 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 561, 3, 561, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P248 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 562, 3, 562, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P249 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 563, 3, 563, 68, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P250 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 564, 3, 564, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P251 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 565, 3, 565, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P252 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 566, 3, 566, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P253 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 567, 3, 567, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P254 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 568, 3, 568, 70, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P255 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 569, 3, 569, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P256 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 570, 3, 570, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P257 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 571, 3, 571, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P258 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 577, 12, 577, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P259 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 578, 12, 578, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P260 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 579, 12, 579, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P261 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 580, 12, 580, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P262 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 583, 28, 587, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P263 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 588, 28, 591, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P264 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 592, 3, 592, 38, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P265 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 593, 28, 597, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P266 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 598, 28, 601, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P267 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 602, 3, 602, 38, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P268 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 608, 12, 608, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P269 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 609, 12, 609, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P270 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 610, 12, 610, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P271 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 611, 12, 611, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P272 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 614, 28, 618, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P273 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 619, 28, 622, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P274 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 623, 3, 623, 38, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P275 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 624, 28, 628, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P276 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 629, 28, 632, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P277 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 633, 3, 633, 38, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P278 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 639, 12, 639, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P279 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 640, 12, 640, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P280 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 641, 12, 641, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P281 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 642, 12, 642, 18, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P282 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 645, 28, 648, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P283 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 649, 28, 651, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P284 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 652, 3, 652, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P285 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 653, 28, 656, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P286 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 657, 28, 659, 4, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
+const $P287 = R.pos("formulaires/dgfip/2033_sd/article_2033_c.catala_fr", 660, 3, 660, 48, ["Tests", "Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime"])
 
 export interface MillesimesDisponibles {
   readonly millesimes: readonly (R.Integer)[];
@@ -305,6 +346,14 @@ export interface PlusValues {
   readonly ligne599: R.Money;
 }
 
+export interface CaseDesImmobilisations {
+  readonly code: R.Integer;
+}
+
+export interface CaseDesAmortissements {
+  readonly code: R.Integer;
+}
+
 export interface PlusValuesTaxablesA19PourCent {
   readonly ligne579: R.Money;
 }
@@ -332,6 +381,20 @@ export interface TestPlusValues {
   readonly m2025: f2033_2025_2033C.PlusValues;
   readonly d2026: PlusValues;
   readonly m2026: f2033_2026_2033C.PlusValues;
+}
+
+export interface TestCaseDesImmobilisations {
+  readonly d2025: CaseDesImmobilisations;
+  readonly m2025: f2033_2025_2033C.CaseDesImmobilisations;
+  readonly d2026: CaseDesImmobilisations;
+  readonly m2026: f2033_2026_2033C.CaseDesImmobilisations;
+}
+
+export interface TestCaseDesAmortissements {
+  readonly d2025: CaseDesAmortissements;
+  readonly m2025: f2033_2025_2033C.CaseDesAmortissements;
+  readonly d2026: CaseDesAmortissements;
+  readonly m2026: f2033_2026_2033C.CaseDesAmortissements;
 }
 
 export interface TestPlusValuesTaxablesA19PourCent {
@@ -372,6 +435,18 @@ export interface PlusValuesIn {
   readonly ligne595In: R.Money;
 }
 
+export interface CaseDesImmobilisationsIn {
+  readonly millesimeIn: R.Integer;
+  readonly posteIn: f2033_2033CTypes.PosteDesImmobilisations;
+  readonly colonneIn: f2033_2033CTypes.ColonneDuCadre;
+}
+
+export interface CaseDesAmortissementsIn {
+  readonly millesimeIn: R.Integer;
+  readonly posteIn: f2033_2033CTypes.PosteDesAmortissements;
+  readonly colonneIn: f2033_2033CTypes.ColonneDuCadre;
+}
+
 export interface PlusValuesTaxablesA19PourCentIn {
   readonly millesimeIn: R.Integer;
   readonly plusValuesIn: R.Money;
@@ -389,18 +464,24 @@ export interface TestAmortissementsIn {
 export interface TestPlusValuesIn {
 }
 
+export interface TestCaseDesImmobilisationsIn {
+}
+
+export interface TestCaseDesAmortissementsIn {
+}
+
 export interface TestPlusValuesTaxablesA19PourCentIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287];
 
 export function millesimesDisponibles(millesimesDisponiblesIn: MillesimesDisponiblesIn): MillesimesDisponibles {
   let millesimes!: readonly (R.Integer)[];
   let millesimes__1!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
   let arg!: readonly [readonly (R.Integer)[], R.SourcePosition];
-  millesimes__1 = R.present([[BigInt(2025), BigInt(2026)], loc[45]] as const);
+  millesimes__1 = R.present([[BigInt(2025), BigInt(2026)], loc[49]] as const);
   if (millesimes__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[48]);
   }
   else if (millesimes__1.tag === "Present") {
     arg = millesimes__1.value;
@@ -453,7 +534,7 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   } else {
      champ2025__1 = R.absent;
   }
-  champ2025 = R.present([champ2025__1, loc[51]] as const);
+  champ2025 = R.present([champ2025__1, loc[55]] as const);
   if ((millesime === BigInt(2026))) {
     result = f2033_2026_2033C.immobilisations({ debutIn: debut, augmentationsIn: augmentations, diminutionsIn: diminutions });
     result1 = { totalDebut: result.totalDebut, totalAugmentations: result.totalAugmentations, totalDiminutions: result.totalDiminutions, totalFin: result.totalFin };
@@ -461,9 +542,9 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   } else {
      champ2026__1 = R.absent;
   }
-  champ2026 = R.present([champ2026__1, loc[52]] as const);
+  champ2026 = R.present([champ2026__1, loc[56]] as const);
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[58]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -471,14 +552,14 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   }
   if (totalDebut1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[55]);
+      R.error("NoValue", loc[59]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalDebut1__1 = arg[0];
     }
     if (totalDebut1__1.tag === "Absent") {
-      R.error("Impossible", loc[56]);
+      R.error("Impossible", loc[60]);
     }
     else if (totalDebut1__1.tag === "Present") {
       r = totalDebut1__1.value;
@@ -489,16 +570,16 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
     r = totalDebut1.value;
     totalDebut__1 = r.totalDebut;
   }
-  totalDebut__2 = R.present([totalDebut__1, loc[53]] as const);
+  totalDebut__2 = R.present([totalDebut__1, loc[57]] as const);
   if (totalDebut__2.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[50]);
   }
   else if (totalDebut__2.tag === "Present") {
     arg = totalDebut__2.value;
     totalDebut = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[62]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -506,14 +587,14 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   }
   if (totalAugmentations1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[59]);
+      R.error("NoValue", loc[63]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalAugmentations1__1 = arg[0];
     }
     if (totalAugmentations1__1.tag === "Absent") {
-      R.error("Impossible", loc[60]);
+      R.error("Impossible", loc[64]);
     }
     else if (totalAugmentations1__1.tag === "Present") {
       r = totalAugmentations1__1.value;
@@ -524,16 +605,16 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
     r = totalAugmentations1.value;
     totalAugmentations__1 = r.totalAugmentations;
   }
-  totalAugmentations__2 = R.present([totalAugmentations__1, loc[57]] as const);
+  totalAugmentations__2 = R.present([totalAugmentations__1, loc[61]] as const);
   if (totalAugmentations__2.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[51]);
   }
   else if (totalAugmentations__2.tag === "Present") {
     arg = totalAugmentations__2.value;
     totalAugmentations = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[66]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -541,14 +622,14 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   }
   if (totalDiminutions1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[63]);
+      R.error("NoValue", loc[67]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalDiminutions1__1 = arg[0];
     }
     if (totalDiminutions1__1.tag === "Absent") {
-      R.error("Impossible", loc[64]);
+      R.error("Impossible", loc[68]);
     }
     else if (totalDiminutions1__1.tag === "Present") {
       r = totalDiminutions1__1.value;
@@ -559,16 +640,16 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
     r = totalDiminutions1.value;
     totalDiminutions__1 = r.totalDiminutions;
   }
-  totalDiminutions__2 = R.present([totalDiminutions__1, loc[61]] as const);
+  totalDiminutions__2 = R.present([totalDiminutions__1, loc[65]] as const);
   if (totalDiminutions__2.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[52]);
   }
   else if (totalDiminutions__2.tag === "Present") {
     arg = totalDiminutions__2.value;
     totalDiminutions = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[70]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -576,14 +657,14 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   }
   if (totalFin1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[67]);
+      R.error("NoValue", loc[71]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalFin1__1 = arg[0];
     }
     if (totalFin1__1.tag === "Absent") {
-      R.error("Impossible", loc[68]);
+      R.error("Impossible", loc[72]);
     }
     else if (totalFin1__1.tag === "Present") {
       r = totalFin1__1.value;
@@ -594,9 +675,9 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
     r = totalFin1.value;
     totalFin__1 = r.totalFin;
   }
-  totalFin__2 = R.present([totalFin__1, loc[65]] as const);
+  totalFin__2 = R.present([totalFin__1, loc[69]] as const);
   if (totalFin__2.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[53]);
   }
   else if (totalFin__2.tag === "Present") {
     arg = totalFin__2.value;
@@ -604,7 +685,7 @@ export function immobilisations(immobilisationsIn: ImmobilisationsIn): Immobilis
   }
   if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
     millesime;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[54]);
   }
   return { totalDebut: totalDebut, totalAugmentations: totalAugmentations, totalDiminutions: totalDiminutions, totalFin: totalFin };
 }
@@ -653,7 +734,7 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   } else {
      champ2025__1 = R.absent;
   }
-  champ2025 = R.present([champ2025__1, loc[74]] as const);
+  champ2025 = R.present([champ2025__1, loc[78]] as const);
   if ((millesime === BigInt(2026))) {
     result = f2033_2026_2033C.amortissements({ debutIn: debut, augmentationsIn: augmentations, diminutionsIn: diminutions });
     result1 = { totalDebut: result.totalDebut, totalAugmentations: result.totalAugmentations, totalDiminutions: result.totalDiminutions, totalFin: result.totalFin };
@@ -661,9 +742,9 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   } else {
      champ2026__1 = R.absent;
   }
-  champ2026 = R.present([champ2026__1, loc[75]] as const);
+  champ2026 = R.present([champ2026__1, loc[79]] as const);
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[81]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -671,14 +752,14 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   }
   if (totalDebut1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[78]);
+      R.error("NoValue", loc[82]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalDebut1__1 = arg[0];
     }
     if (totalDebut1__1.tag === "Absent") {
-      R.error("Impossible", loc[79]);
+      R.error("Impossible", loc[83]);
     }
     else if (totalDebut1__1.tag === "Present") {
       r = totalDebut1__1.value;
@@ -689,16 +770,16 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
     r = totalDebut1.value;
     totalDebut__1 = r.totalDebut;
   }
-  totalDebut__2 = R.present([totalDebut__1, loc[76]] as const);
+  totalDebut__2 = R.present([totalDebut__1, loc[80]] as const);
   if (totalDebut__2.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[73]);
   }
   else if (totalDebut__2.tag === "Present") {
     arg = totalDebut__2.value;
     totalDebut = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[85]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -706,14 +787,14 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   }
   if (totalAugmentations1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[82]);
+      R.error("NoValue", loc[86]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalAugmentations1__1 = arg[0];
     }
     if (totalAugmentations1__1.tag === "Absent") {
-      R.error("Impossible", loc[83]);
+      R.error("Impossible", loc[87]);
     }
     else if (totalAugmentations1__1.tag === "Present") {
       r = totalAugmentations1__1.value;
@@ -724,16 +805,16 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
     r = totalAugmentations1.value;
     totalAugmentations__1 = r.totalAugmentations;
   }
-  totalAugmentations__2 = R.present([totalAugmentations__1, loc[80]] as const);
+  totalAugmentations__2 = R.present([totalAugmentations__1, loc[84]] as const);
   if (totalAugmentations__2.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[74]);
   }
   else if (totalAugmentations__2.tag === "Present") {
     arg = totalAugmentations__2.value;
     totalAugmentations = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[85]);
+    R.error("NoValue", loc[89]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -741,14 +822,14 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   }
   if (totalDiminutions1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[86]);
+      R.error("NoValue", loc[90]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalDiminutions1__1 = arg[0];
     }
     if (totalDiminutions1__1.tag === "Absent") {
-      R.error("Impossible", loc[87]);
+      R.error("Impossible", loc[91]);
     }
     else if (totalDiminutions1__1.tag === "Present") {
       r = totalDiminutions1__1.value;
@@ -759,16 +840,16 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
     r = totalDiminutions1.value;
     totalDiminutions__1 = r.totalDiminutions;
   }
-  totalDiminutions__2 = R.present([totalDiminutions__1, loc[84]] as const);
+  totalDiminutions__2 = R.present([totalDiminutions__1, loc[88]] as const);
   if (totalDiminutions__2.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[75]);
   }
   else if (totalDiminutions__2.tag === "Present") {
     arg = totalDiminutions__2.value;
     totalDiminutions = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[93]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -776,14 +857,14 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   }
   if (totalFin1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[90]);
+      R.error("NoValue", loc[94]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       totalFin1__1 = arg[0];
     }
     if (totalFin1__1.tag === "Absent") {
-      R.error("Impossible", loc[91]);
+      R.error("Impossible", loc[95]);
     }
     else if (totalFin1__1.tag === "Present") {
       r = totalFin1__1.value;
@@ -794,9 +875,9 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
     r = totalFin1.value;
     totalFin__1 = r.totalFin;
   }
-  totalFin__2 = R.present([totalFin__1, loc[88]] as const);
+  totalFin__2 = R.present([totalFin__1, loc[92]] as const);
   if (totalFin__2.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[76]);
   }
   else if (totalFin__2.tag === "Present") {
     arg = totalFin__2.value;
@@ -804,7 +885,7 @@ export function amortissements(amortissementsIn: AmortissementsIn): Amortissemen
   }
   if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
     millesime;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[77]);
   }
   return { totalDebut: totalDebut, totalAugmentations: totalAugmentations, totalDiminutions: totalDiminutions, totalFin: totalFin };
 }
@@ -912,7 +993,7 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   } else {
      champ2025__1 = R.absent;
   }
-  champ2025 = R.present([champ2025__1, loc[106]] as const);
+  champ2025 = R.present([champ2025__1, loc[110]] as const);
   if ((millesime === BigInt(2026))) {
     result = f2033_2026_2033C.plusValues({ valeursDActifIn: valeursDActif, amortissementsIn: amortissements1, prixDeCessionIn: prixDeCession, courtTermeIn: courtTerme, longTerme19In: longTerme19, longTerme15In: longTerme15, longTerme0In: longTerme0, ligne590In: ligne590, ligne594In: ligne594, ligne595In: ligne595 });
     result1 = { ligne578: result.ligne578, ligne580: result.ligne580, ligne582: result.ligne582, ligne584: result.ligne584, plusOuMoinsValue: result.plusOuMoinsValue, ligne586: result.ligne586, ligne581: result.ligne581, ligne587: result.ligne587, ligne589: result.ligne589, ventilationComplete: result.ventilationComplete, ligne596: result.ligne596, ligne597: result.ligne597, ligne599: result.ligne599 };
@@ -920,9 +1001,9 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   } else {
      champ2026__1 = R.absent;
   }
-  champ2026 = R.present([champ2026__1, loc[107]] as const);
+  champ2026 = R.present([champ2026__1, loc[111]] as const);
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[113]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -930,14 +1011,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5781.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[110]);
+      R.error("NoValue", loc[114]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5781__1 = arg[0];
     }
     if (ligne5781__1.tag === "Absent") {
-      R.error("Impossible", loc[111]);
+      R.error("Impossible", loc[115]);
     }
     else if (ligne5781__1.tag === "Present") {
       r = ligne5781__1.value;
@@ -948,16 +1029,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5781.value;
     ligne578__1 = r.ligne578;
   }
-  ligne578__2 = R.present([ligne578__1, loc[108]] as const);
+  ligne578__2 = R.present([ligne578__1, loc[112]] as const);
   if (ligne578__2.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[96]);
   }
   else if (ligne578__2.tag === "Present") {
     arg = ligne578__2.value;
     ligne578 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[117]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -965,14 +1046,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5801.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[114]);
+      R.error("NoValue", loc[118]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5801__1 = arg[0];
     }
     if (ligne5801__1.tag === "Absent") {
-      R.error("Impossible", loc[115]);
+      R.error("Impossible", loc[119]);
     }
     else if (ligne5801__1.tag === "Present") {
       r = ligne5801__1.value;
@@ -983,16 +1064,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5801.value;
     ligne580__1 = r.ligne580;
   }
-  ligne580__2 = R.present([ligne580__1, loc[112]] as const);
+  ligne580__2 = R.present([ligne580__1, loc[116]] as const);
   if (ligne580__2.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[97]);
   }
   else if (ligne580__2.tag === "Present") {
     arg = ligne580__2.value;
     ligne580 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[117]);
+    R.error("NoValue", loc[121]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1000,14 +1081,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5821.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[118]);
+      R.error("NoValue", loc[122]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5821__1 = arg[0];
     }
     if (ligne5821__1.tag === "Absent") {
-      R.error("Impossible", loc[119]);
+      R.error("Impossible", loc[123]);
     }
     else if (ligne5821__1.tag === "Present") {
       r = ligne5821__1.value;
@@ -1018,16 +1099,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5821.value;
     ligne582__1 = r.ligne582;
   }
-  ligne582__2 = R.present([ligne582__1, loc[116]] as const);
+  ligne582__2 = R.present([ligne582__1, loc[120]] as const);
   if (ligne582__2.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[98]);
   }
   else if (ligne582__2.tag === "Present") {
     arg = ligne582__2.value;
     ligne582 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[121]);
+    R.error("NoValue", loc[125]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1035,14 +1116,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5841.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[122]);
+      R.error("NoValue", loc[126]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5841__1 = arg[0];
     }
     if (ligne5841__1.tag === "Absent") {
-      R.error("Impossible", loc[123]);
+      R.error("Impossible", loc[127]);
     }
     else if (ligne5841__1.tag === "Present") {
       r = ligne5841__1.value;
@@ -1053,16 +1134,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5841.value;
     ligne584__1 = r.ligne584;
   }
-  ligne584__2 = R.present([ligne584__1, loc[120]] as const);
+  ligne584__2 = R.present([ligne584__1, loc[124]] as const);
   if (ligne584__2.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[99]);
   }
   else if (ligne584__2.tag === "Present") {
     arg = ligne584__2.value;
     ligne584 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+    R.error("NoValue", loc[129]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1070,14 +1151,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (plusOuMoinsValue1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[126]);
+      R.error("NoValue", loc[130]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       plusOuMoinsValue1__1 = arg[0];
     }
     if (plusOuMoinsValue1__1.tag === "Absent") {
-      R.error("Impossible", loc[127]);
+      R.error("Impossible", loc[131]);
     }
     else if (plusOuMoinsValue1__1.tag === "Present") {
       r = plusOuMoinsValue1__1.value;
@@ -1088,16 +1169,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = plusOuMoinsValue1.value;
     plusOuMoinsValue__1 = r.plusOuMoinsValue;
   }
-  plusOuMoinsValue__2 = R.present([plusOuMoinsValue__1, loc[124]] as const);
+  plusOuMoinsValue__2 = R.present([plusOuMoinsValue__1, loc[128]] as const);
   if (plusOuMoinsValue__2.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[100]);
   }
   else if (plusOuMoinsValue__2.tag === "Present") {
     arg = plusOuMoinsValue__2.value;
     plusOuMoinsValue = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[129]);
+    R.error("NoValue", loc[133]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1105,14 +1186,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5861.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[130]);
+      R.error("NoValue", loc[134]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5861__1 = arg[0];
     }
     if (ligne5861__1.tag === "Absent") {
-      R.error("Impossible", loc[131]);
+      R.error("Impossible", loc[135]);
     }
     else if (ligne5861__1.tag === "Present") {
       r = ligne5861__1.value;
@@ -1123,16 +1204,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5861.value;
     ligne586__1 = r.ligne586;
   }
-  ligne586__2 = R.present([ligne586__1, loc[128]] as const);
+  ligne586__2 = R.present([ligne586__1, loc[132]] as const);
   if (ligne586__2.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[101]);
   }
   else if (ligne586__2.tag === "Present") {
     arg = ligne586__2.value;
     ligne586 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[133]);
+    R.error("NoValue", loc[137]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1140,14 +1221,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5811.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[134]);
+      R.error("NoValue", loc[138]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5811__1 = arg[0];
     }
     if (ligne5811__1.tag === "Absent") {
-      R.error("Impossible", loc[135]);
+      R.error("Impossible", loc[139]);
     }
     else if (ligne5811__1.tag === "Present") {
       r = ligne5811__1.value;
@@ -1158,16 +1239,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5811.value;
     ligne581__1 = r.ligne581;
   }
-  ligne581__2 = R.present([ligne581__1, loc[132]] as const);
+  ligne581__2 = R.present([ligne581__1, loc[136]] as const);
   if (ligne581__2.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[102]);
   }
   else if (ligne581__2.tag === "Present") {
     arg = ligne581__2.value;
     ligne581 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[137]);
+    R.error("NoValue", loc[141]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1175,14 +1256,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5871.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[138]);
+      R.error("NoValue", loc[142]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5871__1 = arg[0];
     }
     if (ligne5871__1.tag === "Absent") {
-      R.error("Impossible", loc[139]);
+      R.error("Impossible", loc[143]);
     }
     else if (ligne5871__1.tag === "Present") {
       r = ligne5871__1.value;
@@ -1193,16 +1274,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5871.value;
     ligne587__1 = r.ligne587;
   }
-  ligne587__2 = R.present([ligne587__1, loc[136]] as const);
+  ligne587__2 = R.present([ligne587__1, loc[140]] as const);
   if (ligne587__2.tag === "Absent") {
-    R.error("NoValue", loc[99]);
+    R.error("NoValue", loc[103]);
   }
   else if (ligne587__2.tag === "Present") {
     arg = ligne587__2.value;
     ligne587 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[141]);
+    R.error("NoValue", loc[145]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1210,14 +1291,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5891.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[142]);
+      R.error("NoValue", loc[146]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5891__1 = arg[0];
     }
     if (ligne5891__1.tag === "Absent") {
-      R.error("Impossible", loc[143]);
+      R.error("Impossible", loc[147]);
     }
     else if (ligne5891__1.tag === "Present") {
       r = ligne5891__1.value;
@@ -1228,16 +1309,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5891.value;
     ligne589__1 = r.ligne589;
   }
-  ligne589__2 = R.present([ligne589__1, loc[140]] as const);
+  ligne589__2 = R.present([ligne589__1, loc[144]] as const);
   if (ligne589__2.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[104]);
   }
   else if (ligne589__2.tag === "Present") {
     arg = ligne589__2.value;
     ligne589 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[145]);
+    R.error("NoValue", loc[149]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1245,14 +1326,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ventilationComplete1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[146]);
+      R.error("NoValue", loc[150]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ventilationComplete1__1 = arg[0];
     }
     if (ventilationComplete1__1.tag === "Absent") {
-      R.error("Impossible", loc[147]);
+      R.error("Impossible", loc[151]);
     }
     else if (ventilationComplete1__1.tag === "Present") {
       r = ventilationComplete1__1.value;
@@ -1263,16 +1344,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ventilationComplete1.value;
     ventilationComplete__1 = r.ventilationComplete;
   }
-  ventilationComplete__2 = R.present([ventilationComplete__1, loc[144]] as const);
+  ventilationComplete__2 = R.present([ventilationComplete__1, loc[148]] as const);
   if (ventilationComplete__2.tag === "Absent") {
-    R.error("NoValue", loc[101]);
+    R.error("NoValue", loc[105]);
   }
   else if (ventilationComplete__2.tag === "Present") {
     arg = ventilationComplete__2.value;
     ventilationComplete = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[149]);
+    R.error("NoValue", loc[153]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1280,14 +1361,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5961.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[150]);
+      R.error("NoValue", loc[154]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5961__1 = arg[0];
     }
     if (ligne5961__1.tag === "Absent") {
-      R.error("Impossible", loc[151]);
+      R.error("Impossible", loc[155]);
     }
     else if (ligne5961__1.tag === "Present") {
       r = ligne5961__1.value;
@@ -1298,16 +1379,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5961.value;
     ligne596__1 = r.ligne596;
   }
-  ligne596__2 = R.present([ligne596__1, loc[148]] as const);
+  ligne596__2 = R.present([ligne596__1, loc[152]] as const);
   if (ligne596__2.tag === "Absent") {
-    R.error("NoValue", loc[102]);
+    R.error("NoValue", loc[106]);
   }
   else if (ligne596__2.tag === "Present") {
     arg = ligne596__2.value;
     ligne596 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[153]);
+    R.error("NoValue", loc[157]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1315,14 +1396,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5971.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[154]);
+      R.error("NoValue", loc[158]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5971__1 = arg[0];
     }
     if (ligne5971__1.tag === "Absent") {
-      R.error("Impossible", loc[155]);
+      R.error("Impossible", loc[159]);
     }
     else if (ligne5971__1.tag === "Present") {
       r = ligne5971__1.value;
@@ -1333,16 +1414,16 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5971.value;
     ligne597__1 = r.ligne597;
   }
-  ligne597__2 = R.present([ligne597__1, loc[152]] as const);
+  ligne597__2 = R.present([ligne597__1, loc[156]] as const);
   if (ligne597__2.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[107]);
   }
   else if (ligne597__2.tag === "Present") {
     arg = ligne597__2.value;
     ligne597 = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[157]);
+    R.error("NoValue", loc[161]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1350,14 +1431,14 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if (ligne5991.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[158]);
+      R.error("NoValue", loc[162]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5991__1 = arg[0];
     }
     if (ligne5991__1.tag === "Absent") {
-      R.error("Impossible", loc[159]);
+      R.error("Impossible", loc[163]);
     }
     else if (ligne5991__1.tag === "Present") {
       r = ligne5991__1.value;
@@ -1368,9 +1449,9 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
     r = ligne5991.value;
     ligne599__1 = r.ligne599;
   }
-  ligne599__2 = R.present([ligne599__1, loc[156]] as const);
+  ligne599__2 = R.present([ligne599__1, loc[160]] as const);
   if (ligne599__2.tag === "Absent") {
-    R.error("NoValue", loc[104]);
+    R.error("NoValue", loc[108]);
   }
   else if (ligne599__2.tag === "Present") {
     arg = ligne599__2.value;
@@ -1378,9 +1459,165 @@ export function plusValues(plusValuesIn: PlusValuesIn): PlusValues {
   }
   if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
     millesime;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[109]);
   }
   return { ligne578: ligne578, ligne580: ligne580, ligne582: ligne582, ligne584: ligne584, plusOuMoinsValue: plusOuMoinsValue, ligne586: ligne586, ligne581: ligne581, ligne587: ligne587, ligne589: ligne589, ventilationComplete: ventilationComplete, ligne596: ligne596, ligne597: ligne597, ligne599: ligne599 };
+}
+
+export function caseDesImmobilisations(caseDesImmobilisationsIn: CaseDesImmobilisationsIn): CaseDesImmobilisations {
+  let millesime!: R.Integer;
+  let poste!: f2033_2033CTypes.PosteDesImmobilisations;
+  let colonne!: f2033_2033CTypes.ColonneDuCadre;
+  let champ2025!: R.Option<readonly [R.Option<f2033_2025_2033C.CaseDesImmobilisations>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<f2033_2025_2033C.CaseDesImmobilisations>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<f2033_2026_2033C.CaseDesImmobilisations>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<f2033_2026_2033C.CaseDesImmobilisations>;
+  let code!: R.Integer;
+  let code__1!: R.Integer;
+  let code1!: R.Option<f2033_2025_2033C.CaseDesImmobilisations>;
+  let arg!: any;
+  let code1__1!: R.Option<f2033_2026_2033C.CaseDesImmobilisations>;
+  let r!: any;
+  let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  millesime = caseDesImmobilisationsIn.millesimeIn;
+  poste = caseDesImmobilisationsIn.posteIn;
+  colonne = caseDesImmobilisationsIn.colonneIn;
+  if ((millesime === BigInt(2025))) {
+    result = f2033_2025_2033C.caseDesImmobilisations({ posteIn: poste, colonneIn: colonne });
+    result1 = { code: result.code };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[166]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = f2033_2026_2033C.caseDesImmobilisations({ posteIn: poste, colonneIn: colonne });
+    result1 = { code: result.code };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[167]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[169]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    code1 = arg[0];
+  }
+  if (code1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[170]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      code1__1 = arg[0];
+    }
+    if (code1__1.tag === "Absent") {
+      R.error("Impossible", loc[171]);
+    }
+    else if (code1__1.tag === "Present") {
+      r = code1__1.value;
+      code__1 = r.code;
+    }
+  }
+  else if (code1.tag === "Present") {
+    r = code1.value;
+    code__1 = r.code;
+  }
+  code__2 = R.present([code__1, loc[168]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[164]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[165]);
+  }
+  return { code: code };
+}
+
+export function caseDesAmortissements(caseDesAmortissementsIn: CaseDesAmortissementsIn): CaseDesAmortissements {
+  let millesime!: R.Integer;
+  let poste!: f2033_2033CTypes.PosteDesAmortissements;
+  let colonne!: f2033_2033CTypes.ColonneDuCadre;
+  let champ2025!: R.Option<readonly [R.Option<f2033_2025_2033C.CaseDesAmortissements>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<f2033_2025_2033C.CaseDesAmortissements>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<f2033_2026_2033C.CaseDesAmortissements>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<f2033_2026_2033C.CaseDesAmortissements>;
+  let code!: R.Integer;
+  let code__1!: R.Integer;
+  let code1!: R.Option<f2033_2025_2033C.CaseDesAmortissements>;
+  let arg!: any;
+  let code1__1!: R.Option<f2033_2026_2033C.CaseDesAmortissements>;
+  let r!: any;
+  let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  millesime = caseDesAmortissementsIn.millesimeIn;
+  poste = caseDesAmortissementsIn.posteIn;
+  colonne = caseDesAmortissementsIn.colonneIn;
+  if ((millesime === BigInt(2025))) {
+    result = f2033_2025_2033C.caseDesAmortissements({ posteIn: poste, colonneIn: colonne });
+    result1 = { code: result.code };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[174]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = f2033_2026_2033C.caseDesAmortissements({ posteIn: poste, colonneIn: colonne });
+    result1 = { code: result.code };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[175]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[177]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    code1 = arg[0];
+  }
+  if (code1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[178]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      code1__1 = arg[0];
+    }
+    if (code1__1.tag === "Absent") {
+      R.error("Impossible", loc[179]);
+    }
+    else if (code1__1.tag === "Present") {
+      r = code1__1.value;
+      code__1 = r.code;
+    }
+  }
+  else if (code1.tag === "Present") {
+    r = code1.value;
+    code__1 = r.code;
+  }
+  code__2 = R.present([code__1, loc[176]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[172]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[173]);
+  }
+  return { code: code };
 }
 
 export function plusValuesTaxablesA19PourCent(plusValuesTaxablesA19PourCentIn: PlusValuesTaxablesA19PourCentIn): PlusValuesTaxablesA19PourCent {
@@ -1408,7 +1645,7 @@ export function plusValuesTaxablesA19PourCent(plusValuesTaxablesA19PourCentIn: P
   } else {
      champ2025__1 = R.absent;
   }
-  champ2025 = R.present([champ2025__1, loc[162]] as const);
+  champ2025 = R.present([champ2025__1, loc[182]] as const);
   if ((millesime === BigInt(2026))) {
     result = f2033_2026_2033C.plusValuesTaxablesA19PourCent({ plusValuesIn: plusValues1 });
     result1 = { ligne579: result.ligne579 };
@@ -1416,9 +1653,9 @@ export function plusValuesTaxablesA19PourCent(plusValuesTaxablesA19PourCentIn: P
   } else {
      champ2026__1 = R.absent;
   }
-  champ2026 = R.present([champ2026__1, loc[163]] as const);
+  champ2026 = R.present([champ2026__1, loc[183]] as const);
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[165]);
+    R.error("NoValue", loc[185]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -1426,14 +1663,14 @@ export function plusValuesTaxablesA19PourCent(plusValuesTaxablesA19PourCentIn: P
   }
   if (ligne5791.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[166]);
+      R.error("NoValue", loc[186]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       ligne5791__1 = arg[0];
     }
     if (ligne5791__1.tag === "Absent") {
-      R.error("Impossible", loc[167]);
+      R.error("Impossible", loc[187]);
     }
     else if (ligne5791__1.tag === "Present") {
       r = ligne5791__1.value;
@@ -1444,9 +1681,9 @@ export function plusValuesTaxablesA19PourCent(plusValuesTaxablesA19PourCentIn: P
     r = ligne5791.value;
     ligne579__1 = r.ligne579;
   }
-  ligne579__2 = R.present([ligne579__1, loc[164]] as const);
+  ligne579__2 = R.present([ligne579__1, loc[184]] as const);
   if (ligne579__2.tag === "Absent") {
-    R.error("NoValue", loc[160]);
+    R.error("NoValue", loc[180]);
   }
   else if (ligne579__2.tag === "Present") {
     arg = ligne579__2.value;
@@ -1454,7 +1691,7 @@ export function plusValuesTaxablesA19PourCent(plusValuesTaxablesA19PourCentIn: P
   }
   if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
     millesime;
-    R.error("AssertionFailed", loc[161]);
+    R.error("AssertionFailed", loc[181]);
   }
   return { ligne579: ligne579 };
 }
@@ -1467,17 +1704,17 @@ export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMille
   let arg!: readonly [MillesimesDisponibles, R.SourcePosition];
   result = millesimesDisponibles({  });
   result1 = { millesimes: result.millesimes };
-  r__1 = R.present([result1, loc[169]] as const);
+  r__1 = R.present([result1, loc[189]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[168]);
+    R.error("NoValue", loc[188]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[171], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
+  if ((!R.eq(loc[191], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
     r;
-    R.error("AssertionFailed", loc[170]);
+    R.error("AssertionFailed", loc[190]);
   }
   return { r: r };
 }
@@ -1502,9 +1739,9 @@ export function testImmobilisations(testImmobilisationsIn: TestImmobilisationsIn
   let m2026__1!: R.Option<readonly [f2033_2026_2033C.Immobilisations, R.SourcePosition]>;
   result = immobilisations({ millesimeIn: BigInt(2025), debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1 = { totalDebut: result.totalDebut, totalAugmentations: result.totalAugmentations, totalDiminutions: result.totalDiminutions, totalFin: result.totalFin };
-  d2025__1 = R.present([result1, loc[176]] as const);
+  d2025__1 = R.present([result1, loc[196]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[172]);
+    R.error("NoValue", loc[192]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -1512,9 +1749,9 @@ export function testImmobilisations(testImmobilisationsIn: TestImmobilisationsIn
   }
   result__1 = f2033_2025_2033C.immobilisations({ debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1__1 = { totalDebut: result__1.totalDebut, totalAugmentations: result__1.totalAugmentations, totalDiminutions: result__1.totalDiminutions, totalFin: result__1.totalFin };
-  m2025__1 = R.present([result1__1, loc[177]] as const);
+  m2025__1 = R.present([result1__1, loc[197]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[173]);
+    R.error("NoValue", loc[193]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -1522,9 +1759,9 @@ export function testImmobilisations(testImmobilisationsIn: TestImmobilisationsIn
   }
   result__2 = immobilisations({ millesimeIn: BigInt(2026), debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1__2 = { totalDebut: result__2.totalDebut, totalAugmentations: result__2.totalAugmentations, totalDiminutions: result__2.totalDiminutions, totalFin: result__2.totalFin };
-  d2026__1 = R.present([result1__2, loc[182]] as const);
+  d2026__1 = R.present([result1__2, loc[202]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[174]);
+    R.error("NoValue", loc[194]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -1532,9 +1769,9 @@ export function testImmobilisations(testImmobilisationsIn: TestImmobilisationsIn
   }
   result__3 = f2033_2026_2033C.immobilisations({ debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1__3 = { totalDebut: result__3.totalDebut, totalAugmentations: result__3.totalAugmentations, totalDiminutions: result__3.totalDiminutions, totalFin: result__3.totalFin };
-  m2026__1 = R.present([result1__3, loc[183]] as const);
+  m2026__1 = R.present([result1__3, loc[203]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[175]);
+    R.error("NoValue", loc[195]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -1543,42 +1780,42 @@ export function testImmobilisations(testImmobilisationsIn: TestImmobilisationsIn
   if ((!(d2025.totalDebut === m2025.totalDebut))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[178]);
+    R.error("AssertionFailed", loc[198]);
   }
   if ((!(d2025.totalAugmentations === m2025.totalAugmentations))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[179]);
+    R.error("AssertionFailed", loc[199]);
   }
   if ((!(d2025.totalDiminutions === m2025.totalDiminutions))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[180]);
+    R.error("AssertionFailed", loc[200]);
   }
   if ((!(d2025.totalFin === m2025.totalFin))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[181]);
+    R.error("AssertionFailed", loc[201]);
   }
   if ((!(d2026.totalDebut === m2026.totalDebut))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[184]);
+    R.error("AssertionFailed", loc[204]);
   }
   if ((!(d2026.totalAugmentations === m2026.totalAugmentations))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[185]);
+    R.error("AssertionFailed", loc[205]);
   }
   if ((!(d2026.totalDiminutions === m2026.totalDiminutions))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[186]);
+    R.error("AssertionFailed", loc[206]);
   }
   if ((!(d2026.totalFin === m2026.totalFin))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[187]);
+    R.error("AssertionFailed", loc[207]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -1603,9 +1840,9 @@ export function testAmortissements(testAmortissementsIn: TestAmortissementsIn): 
   let m2026__1!: R.Option<readonly [f2033_2026_2033C.Amortissements, R.SourcePosition]>;
   result = amortissements({ millesimeIn: BigInt(2025), debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1 = { totalDebut: result.totalDebut, totalAugmentations: result.totalAugmentations, totalDiminutions: result.totalDiminutions, totalFin: result.totalFin };
-  d2025__1 = R.present([result1, loc[192]] as const);
+  d2025__1 = R.present([result1, loc[212]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[188]);
+    R.error("NoValue", loc[208]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -1613,9 +1850,9 @@ export function testAmortissements(testAmortissementsIn: TestAmortissementsIn): 
   }
   result__1 = f2033_2025_2033C.amortissements({ debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1__1 = { totalDebut: result__1.totalDebut, totalAugmentations: result__1.totalAugmentations, totalDiminutions: result__1.totalDiminutions, totalFin: result__1.totalFin };
-  m2025__1 = R.present([result1__1, loc[193]] as const);
+  m2025__1 = R.present([result1__1, loc[213]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[189]);
+    R.error("NoValue", loc[209]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -1623,9 +1860,9 @@ export function testAmortissements(testAmortissementsIn: TestAmortissementsIn): 
   }
   result__2 = amortissements({ millesimeIn: BigInt(2026), debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1__2 = { totalDebut: result__2.totalDebut, totalAugmentations: result__2.totalAugmentations, totalDiminutions: result__2.totalDiminutions, totalFin: result__2.totalFin };
-  d2026__1 = R.present([result1__2, loc[198]] as const);
+  d2026__1 = R.present([result1__2, loc[218]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[190]);
+    R.error("NoValue", loc[210]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -1633,9 +1870,9 @@ export function testAmortissements(testAmortissementsIn: TestAmortissementsIn): 
   }
   result__3 = f2033_2026_2033C.amortissements({ debutIn: [BigInt(3000000000)], augmentationsIn: [BigInt(3000000000)], diminutionsIn: [BigInt(3000000000)] });
   result1__3 = { totalDebut: result__3.totalDebut, totalAugmentations: result__3.totalAugmentations, totalDiminutions: result__3.totalDiminutions, totalFin: result__3.totalFin };
-  m2026__1 = R.present([result1__3, loc[199]] as const);
+  m2026__1 = R.present([result1__3, loc[219]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[191]);
+    R.error("NoValue", loc[211]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -1644,42 +1881,42 @@ export function testAmortissements(testAmortissementsIn: TestAmortissementsIn): 
   if ((!(d2025.totalDebut === m2025.totalDebut))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[194]);
+    R.error("AssertionFailed", loc[214]);
   }
   if ((!(d2025.totalAugmentations === m2025.totalAugmentations))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[195]);
+    R.error("AssertionFailed", loc[215]);
   }
   if ((!(d2025.totalDiminutions === m2025.totalDiminutions))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[196]);
+    R.error("AssertionFailed", loc[216]);
   }
   if ((!(d2025.totalFin === m2025.totalFin))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[197]);
+    R.error("AssertionFailed", loc[217]);
   }
   if ((!(d2026.totalDebut === m2026.totalDebut))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[200]);
+    R.error("AssertionFailed", loc[220]);
   }
   if ((!(d2026.totalAugmentations === m2026.totalAugmentations))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[201]);
+    R.error("AssertionFailed", loc[221]);
   }
   if ((!(d2026.totalDiminutions === m2026.totalDiminutions))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[202]);
+    R.error("AssertionFailed", loc[222]);
   }
   if ((!(d2026.totalFin === m2026.totalFin))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[203]);
+    R.error("AssertionFailed", loc[223]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -1704,9 +1941,9 @@ export function testPlusValues(testPlusValuesIn: TestPlusValuesIn): TestPlusValu
   let m2026__1!: R.Option<readonly [f2033_2026_2033C.PlusValues, R.SourcePosition]>;
   result = plusValues({ millesimeIn: BigInt(2025), valeursDActifIn: [BigInt(3000000000)], amortissementsIn: [BigInt(3000000000)], prixDeCessionIn: [BigInt(3000000000)], courtTermeIn: [BigInt(3000000000)], longTerme19In: [BigInt(3000000000)], longTerme15In: [BigInt(3000000000)], longTerme0In: [BigInt(3000000000)], ligne590In: BigInt(3000000000), ligne594In: BigInt(3000000000), ligne595In: BigInt(3000000000) });
   result1 = { ligne578: result.ligne578, ligne580: result.ligne580, ligne582: result.ligne582, ligne584: result.ligne584, plusOuMoinsValue: result.plusOuMoinsValue, ligne586: result.ligne586, ligne581: result.ligne581, ligne587: result.ligne587, ligne589: result.ligne589, ventilationComplete: result.ventilationComplete, ligne596: result.ligne596, ligne597: result.ligne597, ligne599: result.ligne599 };
-  d2025__1 = R.present([result1, loc[208]] as const);
+  d2025__1 = R.present([result1, loc[228]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[204]);
+    R.error("NoValue", loc[224]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -1714,9 +1951,9 @@ export function testPlusValues(testPlusValuesIn: TestPlusValuesIn): TestPlusValu
   }
   result__1 = f2033_2025_2033C.plusValues({ valeursDActifIn: [BigInt(3000000000)], amortissementsIn: [BigInt(3000000000)], prixDeCessionIn: [BigInt(3000000000)], courtTermeIn: [BigInt(3000000000)], longTerme19In: [BigInt(3000000000)], longTerme15In: [BigInt(3000000000)], longTerme0In: [BigInt(3000000000)], ligne590In: BigInt(3000000000), ligne594In: BigInt(3000000000), ligne595In: BigInt(3000000000) });
   result1__1 = { ligne578: result__1.ligne578, ligne580: result__1.ligne580, ligne582: result__1.ligne582, ligne584: result__1.ligne584, plusOuMoinsValue: result__1.plusOuMoinsValue, ligne586: result__1.ligne586, ligne581: result__1.ligne581, ligne587: result__1.ligne587, ligne589: result__1.ligne589, ventilationComplete: result__1.ventilationComplete, ligne596: result__1.ligne596, ligne597: result__1.ligne597, ligne599: result__1.ligne599 };
-  m2025__1 = R.present([result1__1, loc[209]] as const);
+  m2025__1 = R.present([result1__1, loc[229]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[205]);
+    R.error("NoValue", loc[225]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -1724,9 +1961,9 @@ export function testPlusValues(testPlusValuesIn: TestPlusValuesIn): TestPlusValu
   }
   result__2 = plusValues({ millesimeIn: BigInt(2026), valeursDActifIn: [BigInt(3000000000)], amortissementsIn: [BigInt(3000000000)], prixDeCessionIn: [BigInt(3000000000)], courtTermeIn: [BigInt(3000000000)], longTerme19In: [BigInt(3000000000)], longTerme15In: [BigInt(3000000000)], longTerme0In: [BigInt(3000000000)], ligne590In: BigInt(3000000000), ligne594In: BigInt(3000000000), ligne595In: BigInt(3000000000) });
   result1__2 = { ligne578: result__2.ligne578, ligne580: result__2.ligne580, ligne582: result__2.ligne582, ligne584: result__2.ligne584, plusOuMoinsValue: result__2.plusOuMoinsValue, ligne586: result__2.ligne586, ligne581: result__2.ligne581, ligne587: result__2.ligne587, ligne589: result__2.ligne589, ventilationComplete: result__2.ventilationComplete, ligne596: result__2.ligne596, ligne597: result__2.ligne597, ligne599: result__2.ligne599 };
-  d2026__1 = R.present([result1__2, loc[223]] as const);
+  d2026__1 = R.present([result1__2, loc[243]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[206]);
+    R.error("NoValue", loc[226]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -1734,9 +1971,9 @@ export function testPlusValues(testPlusValuesIn: TestPlusValuesIn): TestPlusValu
   }
   result__3 = f2033_2026_2033C.plusValues({ valeursDActifIn: [BigInt(3000000000)], amortissementsIn: [BigInt(3000000000)], prixDeCessionIn: [BigInt(3000000000)], courtTermeIn: [BigInt(3000000000)], longTerme19In: [BigInt(3000000000)], longTerme15In: [BigInt(3000000000)], longTerme0In: [BigInt(3000000000)], ligne590In: BigInt(3000000000), ligne594In: BigInt(3000000000), ligne595In: BigInt(3000000000) });
   result1__3 = { ligne578: result__3.ligne578, ligne580: result__3.ligne580, ligne582: result__3.ligne582, ligne584: result__3.ligne584, plusOuMoinsValue: result__3.plusOuMoinsValue, ligne586: result__3.ligne586, ligne581: result__3.ligne581, ligne587: result__3.ligne587, ligne589: result__3.ligne589, ventilationComplete: result__3.ventilationComplete, ligne596: result__3.ligne596, ligne597: result__3.ligne597, ligne599: result__3.ligne599 };
-  m2026__1 = R.present([result1__3, loc[224]] as const);
+  m2026__1 = R.present([result1__3, loc[244]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[207]);
+    R.error("NoValue", loc[227]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -1745,132 +1982,274 @@ export function testPlusValues(testPlusValuesIn: TestPlusValuesIn): TestPlusValu
   if ((!(d2025.ligne578 === m2025.ligne578))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[210]);
+    R.error("AssertionFailed", loc[230]);
   }
   if ((!(d2025.ligne580 === m2025.ligne580))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[211]);
+    R.error("AssertionFailed", loc[231]);
   }
   if ((!(d2025.ligne582 === m2025.ligne582))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[212]);
+    R.error("AssertionFailed", loc[232]);
   }
   if ((!(d2025.ligne584 === m2025.ligne584))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[213]);
+    R.error("AssertionFailed", loc[233]);
   }
   if ((!(d2025.plusOuMoinsValue === m2025.plusOuMoinsValue))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[214]);
+    R.error("AssertionFailed", loc[234]);
   }
   if ((!(d2025.ligne586 === m2025.ligne586))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[215]);
+    R.error("AssertionFailed", loc[235]);
   }
   if ((!(d2025.ligne581 === m2025.ligne581))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[216]);
+    R.error("AssertionFailed", loc[236]);
   }
   if ((!(d2025.ligne587 === m2025.ligne587))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[217]);
+    R.error("AssertionFailed", loc[237]);
   }
   if ((!(d2025.ligne589 === m2025.ligne589))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[218]);
+    R.error("AssertionFailed", loc[238]);
   }
   if ((!(d2025.ventilationComplete === m2025.ventilationComplete))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[219]);
+    R.error("AssertionFailed", loc[239]);
   }
   if ((!(d2025.ligne596 === m2025.ligne596))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[220]);
+    R.error("AssertionFailed", loc[240]);
   }
   if ((!(d2025.ligne597 === m2025.ligne597))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[221]);
+    R.error("AssertionFailed", loc[241]);
   }
   if ((!(d2025.ligne599 === m2025.ligne599))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[222]);
+    R.error("AssertionFailed", loc[242]);
   }
   if ((!(d2026.ligne578 === m2026.ligne578))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[225]);
+    R.error("AssertionFailed", loc[245]);
   }
   if ((!(d2026.ligne580 === m2026.ligne580))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[226]);
+    R.error("AssertionFailed", loc[246]);
   }
   if ((!(d2026.ligne582 === m2026.ligne582))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[227]);
+    R.error("AssertionFailed", loc[247]);
   }
   if ((!(d2026.ligne584 === m2026.ligne584))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[228]);
+    R.error("AssertionFailed", loc[248]);
   }
   if ((!(d2026.plusOuMoinsValue === m2026.plusOuMoinsValue))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[229]);
+    R.error("AssertionFailed", loc[249]);
   }
   if ((!(d2026.ligne586 === m2026.ligne586))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[230]);
+    R.error("AssertionFailed", loc[250]);
   }
   if ((!(d2026.ligne581 === m2026.ligne581))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[231]);
+    R.error("AssertionFailed", loc[251]);
   }
   if ((!(d2026.ligne587 === m2026.ligne587))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[232]);
+    R.error("AssertionFailed", loc[252]);
   }
   if ((!(d2026.ligne589 === m2026.ligne589))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[233]);
+    R.error("AssertionFailed", loc[253]);
   }
   if ((!(d2026.ventilationComplete === m2026.ventilationComplete))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[234]);
+    R.error("AssertionFailed", loc[254]);
   }
   if ((!(d2026.ligne596 === m2026.ligne596))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[235]);
+    R.error("AssertionFailed", loc[255]);
   }
   if ((!(d2026.ligne597 === m2026.ligne597))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[236]);
+    R.error("AssertionFailed", loc[256]);
   }
   if ((!(d2026.ligne599 === m2026.ligne599))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[237]);
+    R.error("AssertionFailed", loc[257]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testCaseDesImmobilisations(testCaseDesImmobilisationsIn: TestCaseDesImmobilisationsIn): TestCaseDesImmobilisations {
+  let d2025!: CaseDesImmobilisations;
+  let result!: CaseDesImmobilisations;
+  let result1!: CaseDesImmobilisations;
+  let d2025__1!: R.Option<readonly [CaseDesImmobilisations, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: f2033_2025_2033C.CaseDesImmobilisations;
+  let result__1!: f2033_2025_2033C.CaseDesImmobilisations;
+  let result1__1!: f2033_2025_2033C.CaseDesImmobilisations;
+  let m2025__1!: R.Option<readonly [f2033_2025_2033C.CaseDesImmobilisations, R.SourcePosition]>;
+  let d2026!: CaseDesImmobilisations;
+  let result__2!: CaseDesImmobilisations;
+  let result1__2!: CaseDesImmobilisations;
+  let d2026__1!: R.Option<readonly [CaseDesImmobilisations, R.SourcePosition]>;
+  let m2026!: f2033_2026_2033C.CaseDesImmobilisations;
+  let result__3!: f2033_2026_2033C.CaseDesImmobilisations;
+  let result1__3!: f2033_2026_2033C.CaseDesImmobilisations;
+  let m2026__1!: R.Option<readonly [f2033_2026_2033C.CaseDesImmobilisations, R.SourcePosition]>;
+  result = caseDesImmobilisations({ millesimeIn: BigInt(2025), posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1 = { code: result.code };
+  d2025__1 = R.present([result1, loc[262]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[258]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = f2033_2025_2033C.caseDesImmobilisations({ posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1__1 = { code: result__1.code };
+  m2025__1 = R.present([result1__1, loc[263]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[259]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = caseDesImmobilisations({ millesimeIn: BigInt(2026), posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1__2 = { code: result__2.code };
+  d2026__1 = R.present([result1__2, loc[265]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[260]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = f2033_2026_2033C.caseDesImmobilisations({ posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1__3 = { code: result__3.code };
+  m2026__1 = R.present([result1__3, loc[266]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[261]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!(d2025.code === m2025.code))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[264]);
+  }
+  if ((!(d2026.code === m2026.code))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[267]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testCaseDesAmortissements(testCaseDesAmortissementsIn: TestCaseDesAmortissementsIn): TestCaseDesAmortissements {
+  let d2025!: CaseDesAmortissements;
+  let result!: CaseDesAmortissements;
+  let result1!: CaseDesAmortissements;
+  let d2025__1!: R.Option<readonly [CaseDesAmortissements, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: f2033_2025_2033C.CaseDesAmortissements;
+  let result__1!: f2033_2025_2033C.CaseDesAmortissements;
+  let result1__1!: f2033_2025_2033C.CaseDesAmortissements;
+  let m2025__1!: R.Option<readonly [f2033_2025_2033C.CaseDesAmortissements, R.SourcePosition]>;
+  let d2026!: CaseDesAmortissements;
+  let result__2!: CaseDesAmortissements;
+  let result1__2!: CaseDesAmortissements;
+  let d2026__1!: R.Option<readonly [CaseDesAmortissements, R.SourcePosition]>;
+  let m2026!: f2033_2026_2033C.CaseDesAmortissements;
+  let result__3!: f2033_2026_2033C.CaseDesAmortissements;
+  let result1__3!: f2033_2026_2033C.CaseDesAmortissements;
+  let m2026__1!: R.Option<readonly [f2033_2026_2033C.CaseDesAmortissements, R.SourcePosition]>;
+  result = caseDesAmortissements({ millesimeIn: BigInt(2025), posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1 = { code: result.code };
+  d2025__1 = R.present([result1, loc[272]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[268]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = f2033_2025_2033C.caseDesAmortissements({ posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1__1 = { code: result__1.code };
+  m2025__1 = R.present([result1__1, loc[273]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[269]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = caseDesAmortissements({ millesimeIn: BigInt(2026), posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1__2 = { code: result__2.code };
+  d2026__1 = R.present([result1__2, loc[275]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[270]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = f2033_2026_2033C.caseDesAmortissements({ posteIn: R.inj("FondsCommercial", R.UNIT, 0), colonneIn: R.inj("Debut", R.UNIT, 0) });
+  result1__3 = { code: result__3.code };
+  m2026__1 = R.present([result1__3, loc[276]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[271]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!(d2025.code === m2025.code))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[274]);
+  }
+  if ((!(d2026.code === m2026.code))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[277]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -1895,9 +2274,9 @@ export function testPlusValuesTaxablesA19PourCent(testPlusValuesTaxablesA19PourC
   let m2026__1!: R.Option<readonly [f2033_2026_2033C.PlusValuesTaxablesA19PourCent, R.SourcePosition]>;
   result = plusValuesTaxablesA19PourCent({ millesimeIn: BigInt(2025), plusValuesIn: BigInt(3000000000) });
   result1 = { ligne579: result.ligne579 };
-  d2025__1 = R.present([result1, loc[242]] as const);
+  d2025__1 = R.present([result1, loc[282]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[238]);
+    R.error("NoValue", loc[278]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -1905,9 +2284,9 @@ export function testPlusValuesTaxablesA19PourCent(testPlusValuesTaxablesA19PourC
   }
   result__1 = f2033_2025_2033C.plusValuesTaxablesA19PourCent({ plusValuesIn: BigInt(3000000000) });
   result1__1 = { ligne579: result__1.ligne579 };
-  m2025__1 = R.present([result1__1, loc[243]] as const);
+  m2025__1 = R.present([result1__1, loc[283]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[239]);
+    R.error("NoValue", loc[279]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -1915,9 +2294,9 @@ export function testPlusValuesTaxablesA19PourCent(testPlusValuesTaxablesA19PourC
   }
   result__2 = plusValuesTaxablesA19PourCent({ millesimeIn: BigInt(2026), plusValuesIn: BigInt(3000000000) });
   result1__2 = { ligne579: result__2.ligne579 };
-  d2026__1 = R.present([result1__2, loc[245]] as const);
+  d2026__1 = R.present([result1__2, loc[285]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[240]);
+    R.error("NoValue", loc[280]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -1925,9 +2304,9 @@ export function testPlusValuesTaxablesA19PourCent(testPlusValuesTaxablesA19PourC
   }
   result__3 = f2033_2026_2033C.plusValuesTaxablesA19PourCent({ plusValuesIn: BigInt(3000000000) });
   result1__3 = { ligne579: result__3.ligne579 };
-  m2026__1 = R.present([result1__3, loc[246]] as const);
+  m2026__1 = R.present([result1__3, loc[286]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[241]);
+    R.error("NoValue", loc[281]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -1936,12 +2315,12 @@ export function testPlusValuesTaxablesA19PourCent(testPlusValuesTaxablesA19PourC
   if ((!(d2025.ligne579 === m2025.ligne579))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[244]);
+    R.error("AssertionFailed", loc[284]);
   }
   if ((!(d2026.ligne579 === m2026.ligne579))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[247]);
+    R.error("AssertionFailed", loc[287]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -1952,9 +2331,9 @@ export const __tests: Record<string, () => unknown> = {
     let testMillesimesDisponibles1!: TestMillesimesDisponibles;
     let testMillesimesDisponiblesTest!: TestMillesimesDisponibles;
     testMillesimesDisponibles1 = testMillesimesDisponibles({  });
-    if ((!R.eq(loc[44], testMillesimesDisponibles1.r.millesimes, [BigInt(2025), BigInt(2026)]))) {
+    if ((!R.eq(loc[48], testMillesimesDisponibles1.r.millesimes, [BigInt(2025), BigInt(2026)]))) {
       testMillesimesDisponibles1;
-      R.error("AssertionFailed", loc[44], "Automatic test for millésimes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for millésimes: inconsistency between interpreter and runtime detected");
     }
     testMillesimesDisponiblesTest = testMillesimesDisponibles1;
     return testMillesimesDisponiblesTest;
@@ -1965,19 +2344,19 @@ export const __tests: Record<string, () => unknown> = {
     testImmobilisations1 = testImmobilisations({  });
     if ((!(testImmobilisations1.d2025.totalDebut === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[46], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.d2025.totalAugmentations === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[47], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.d2025.totalDiminutions === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[48], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.d2025.totalFin === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[49], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.m2025.totalDebut === BigInt(3000000000)))) {
       testImmobilisations1;
@@ -1997,35 +2376,35 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testImmobilisations1.d2026.totalDebut === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[46], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.d2026.totalAugmentations === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[47], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.d2026.totalDiminutions === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[48], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.d2026.totalFin === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[49], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.m2026.totalDebut === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[22], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.m2026.totalAugmentations === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[23], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.m2026.totalDiminutions === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[24], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImmobilisations1.m2026.totalFin === BigInt(3000000000)))) {
       testImmobilisations1;
-      R.error("AssertionFailed", loc[25], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
     }
     testImmobilisationsTest = testImmobilisations1;
     return testImmobilisationsTest;
@@ -2036,19 +2415,19 @@ export const __tests: Record<string, () => unknown> = {
     testAmortissements1 = testAmortissements({  });
     if ((!(testAmortissements1.d2025.totalDebut === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[69], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.d2025.totalAugmentations === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[70], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.d2025.totalDiminutions === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[71], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.d2025.totalFin === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[72], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.m2025.totalDebut === BigInt(3000000000)))) {
       testAmortissements1;
@@ -2068,35 +2447,35 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testAmortissements1.d2026.totalDebut === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[69], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.d2026.totalAugmentations === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[70], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.d2026.totalDiminutions === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[71], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.d2026.totalFin === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[72], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.m2026.totalDebut === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[26], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for total_début: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.m2026.totalAugmentations === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[27], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for total_augmentations: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.m2026.totalDiminutions === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[28], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for total_diminutions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmortissements1.m2026.totalFin === BigInt(3000000000)))) {
       testAmortissements1;
-      R.error("AssertionFailed", loc[29], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for total_fin: inconsistency between interpreter and runtime detected");
     }
     testAmortissementsTest = testAmortissements1;
     return testAmortissementsTest;
@@ -2107,55 +2486,55 @@ export const __tests: Record<string, () => unknown> = {
     testPlusValues1 = testPlusValues({  });
     if ((!(testPlusValues1.d2025.ligne578 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[92], "Automatic test for ligne_578: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[96], "Automatic test for ligne_578: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne580 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[93], "Automatic test for ligne_580: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[97], "Automatic test for ligne_580: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne582 === BigInt(0)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[94], "Automatic test for ligne_582: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[98], "Automatic test for ligne_582: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne584 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[95], "Automatic test for ligne_584: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[99], "Automatic test for ligne_584: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.plusOuMoinsValue === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[96], "Automatic test for plus_ou_moins_value: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[100], "Automatic test for plus_ou_moins_value: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne586 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[97], "Automatic test for ligne_586: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[101], "Automatic test for ligne_586: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne581 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[98], "Automatic test for ligne_581: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[102], "Automatic test for ligne_581: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne587 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[99], "Automatic test for ligne_587: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[103], "Automatic test for ligne_587: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne589 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[100], "Automatic test for ligne_589: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[104], "Automatic test for ligne_589: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ventilationComplete === false))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[101], "Automatic test for ventilation_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[105], "Automatic test for ventilation_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne596 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[102], "Automatic test for ligne_596: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[106], "Automatic test for ligne_596: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne597 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[103], "Automatic test for ligne_597: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[107], "Automatic test for ligne_597: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2025.ligne599 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[104], "Automatic test for ligne_599: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[108], "Automatic test for ligne_599: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2025.ligne578 === BigInt(3000000000)))) {
       testPlusValues1;
@@ -2211,110 +2590,156 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testPlusValues1.d2026.ligne578 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[92], "Automatic test for ligne_578: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[96], "Automatic test for ligne_578: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne580 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[93], "Automatic test for ligne_580: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[97], "Automatic test for ligne_580: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne582 === BigInt(0)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[94], "Automatic test for ligne_582: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[98], "Automatic test for ligne_582: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne584 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[95], "Automatic test for ligne_584: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[99], "Automatic test for ligne_584: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.plusOuMoinsValue === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[96], "Automatic test for plus_ou_moins_value: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[100], "Automatic test for plus_ou_moins_value: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne586 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[97], "Automatic test for ligne_586: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[101], "Automatic test for ligne_586: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne581 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[98], "Automatic test for ligne_581: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[102], "Automatic test for ligne_581: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne587 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[99], "Automatic test for ligne_587: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[103], "Automatic test for ligne_587: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne589 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[100], "Automatic test for ligne_589: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[104], "Automatic test for ligne_589: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ventilationComplete === false))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[101], "Automatic test for ventilation_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[105], "Automatic test for ventilation_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne596 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[102], "Automatic test for ligne_596: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[106], "Automatic test for ligne_596: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne597 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[103], "Automatic test for ligne_597: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[107], "Automatic test for ligne_597: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.d2026.ligne599 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[104], "Automatic test for ligne_599: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[108], "Automatic test for ligne_599: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne578 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[30], "Automatic test for ligne_578: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for ligne_578: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne580 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[31], "Automatic test for ligne_580: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for ligne_580: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne582 === BigInt(0)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[32], "Automatic test for ligne_582: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for ligne_582: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne584 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[33], "Automatic test for ligne_584: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for ligne_584: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.plusOuMoinsValue === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[34], "Automatic test for plus_ou_moins_value: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for plus_ou_moins_value: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne586 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[35], "Automatic test for ligne_586: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for ligne_586: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne581 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[36], "Automatic test for ligne_581: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for ligne_581: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne587 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[37], "Automatic test for ligne_587: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for ligne_587: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne589 === BigInt(3000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[38], "Automatic test for ligne_589: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for ligne_589: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ventilationComplete === false))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[39], "Automatic test for ventilation_complète: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for ventilation_complète: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne596 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[40], "Automatic test for ligne_596: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[42], "Automatic test for ligne_596: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne597 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[41], "Automatic test for ligne_597: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for ligne_597: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValues1.m2026.ligne599 === BigInt(6000000000)))) {
       testPlusValues1;
-      R.error("AssertionFailed", loc[42], "Automatic test for ligne_599: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for ligne_599: inconsistency between interpreter and runtime detected");
     }
     testPlusValuesTest = testPlusValues1;
     return testPlusValuesTest;
+  },
+  "TestCaseDesImmobilisations": () => {
+    let testCaseDesImmobilisations1!: TestCaseDesImmobilisations;
+    let testCaseDesImmobilisationsTest!: TestCaseDesImmobilisations;
+    testCaseDesImmobilisations1 = testCaseDesImmobilisations({  });
+    if ((!(testCaseDesImmobilisations1.d2025.code === BigInt(400)))) {
+      testCaseDesImmobilisations1;
+      R.error("AssertionFailed", loc[164], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCaseDesImmobilisations1.m2025.code === BigInt(400)))) {
+      testCaseDesImmobilisations1;
+      R.error("AssertionFailed", loc[21], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCaseDesImmobilisations1.d2026.code === BigInt(400)))) {
+      testCaseDesImmobilisations1;
+      R.error("AssertionFailed", loc[164], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCaseDesImmobilisations1.m2026.code === BigInt(400)))) {
+      testCaseDesImmobilisations1;
+      R.error("AssertionFailed", loc[45], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    testCaseDesImmobilisationsTest = testCaseDesImmobilisations1;
+    return testCaseDesImmobilisationsTest;
+  },
+  "TestCaseDesAmortissements": () => {
+    let testCaseDesAmortissements1!: TestCaseDesAmortissements;
+    let testCaseDesAmortissementsTest!: TestCaseDesAmortissements;
+    testCaseDesAmortissements1 = testCaseDesAmortissements({  });
+    if ((!(testCaseDesAmortissements1.d2025.code === BigInt(495)))) {
+      testCaseDesAmortissements1;
+      R.error("AssertionFailed", loc[172], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCaseDesAmortissements1.m2025.code === BigInt(495)))) {
+      testCaseDesAmortissements1;
+      R.error("AssertionFailed", loc[22], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCaseDesAmortissements1.d2026.code === BigInt(495)))) {
+      testCaseDesAmortissements1;
+      R.error("AssertionFailed", loc[172], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCaseDesAmortissements1.m2026.code === BigInt(495)))) {
+      testCaseDesAmortissements1;
+      R.error("AssertionFailed", loc[46], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    testCaseDesAmortissementsTest = testCaseDesAmortissements1;
+    return testCaseDesAmortissementsTest;
   },
   "TestPlusValuesTaxablesÀ19PourCent": () => {
     let testPlusValuesTaxablesA19PourCent1!: TestPlusValuesTaxablesA19PourCent;
@@ -2322,19 +2747,19 @@ export const __tests: Record<string, () => unknown> = {
     testPlusValuesTaxablesA19PourCent1 = testPlusValuesTaxablesA19PourCent({  });
     if ((!(testPlusValuesTaxablesA19PourCent1.d2025.ligne579 === BigInt(3000000000)))) {
       testPlusValuesTaxablesA19PourCent1;
-      R.error("AssertionFailed", loc[160], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[180], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValuesTaxablesA19PourCent1.m2025.ligne579 === BigInt(3000000000)))) {
       testPlusValuesTaxablesA19PourCent1;
-      R.error("AssertionFailed", loc[21], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValuesTaxablesA19PourCent1.d2026.ligne579 === BigInt(3000000000)))) {
       testPlusValuesTaxablesA19PourCent1;
-      R.error("AssertionFailed", loc[160], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[180], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlusValuesTaxablesA19PourCent1.m2026.ligne579 === BigInt(3000000000)))) {
       testPlusValuesTaxablesA19PourCent1;
-      R.error("AssertionFailed", loc[43], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for ligne_579: inconsistency between interpreter and runtime detected");
     }
     testPlusValuesTaxablesA19PourCentTest = testPlusValuesTaxablesA19PourCent1;
     return testPlusValuesTaxablesA19PourCentTest;
