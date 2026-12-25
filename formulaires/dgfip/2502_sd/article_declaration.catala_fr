@@ -1,0 +1,143 @@
+> Module Ts2502_declaration
+
+> Usage de Ts2502_2025_declaration
+
+> Usage de Ts2502_2026_declaration
+
+## Formulaire n° 2502-SD, déclaration : Liquidation et régularisation, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ts2502_2025_declaration, Ts2502_2026_declaration). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application ExcédentDeVersement:
+  entrée millésime contenu entier
+  entrée ligne_q contenu argent
+  entrée remboursement contenu argent
+  entrée imputation contenu argent
+  entrée report contenu argent
+  interne champ_2025 contenu optionnel de Ts2502_2025_declaration.ExcédentDeVersement
+  interne champ_2026 contenu optionnel de Ts2502_2026_declaration.ExcédentDeVersement
+  résultat ligne_22 contenu argent
+  résultat ligne_22_bis contenu argent
+  résultat ligne_23 contenu argent
+  résultat excédent_réparti contenu booléen
+```
+
+```catala
+champ d'application ExcédentDeVersement:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ts2502_2025_declaration.ExcédentDeVersement avec {
+      -- ligne_q: ligne_q
+      -- remboursement: remboursement
+      -- imputation: imputation
+      -- report: report
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ts2502_2026_declaration.ExcédentDeVersement avec {
+      -- ligne_q: ligne_q
+      -- remboursement: remboursement
+      -- imputation: imputation
+      -- report: report
+    }) sinon Absent
+  définition ligne_22 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_22
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_22
+      -- Absent: impossible
+  définition ligne_22_bis égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_22_bis
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_22_bis
+      -- Absent: impossible
+  définition ligne_23 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_23
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_23
+      -- Absent: impossible
+  définition excédent_réparti égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.excédent_réparti
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.excédent_réparti
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExcédentDeVersement:
+  résultat d_2025 contenu ExcédentDeVersement
+  résultat m_2025 contenu Ts2502_2025_declaration.ExcédentDeVersement
+  résultat d_2026 contenu ExcédentDeVersement
+  résultat m_2026 contenu Ts2502_2026_declaration.ExcédentDeVersement
+
+champ d'application TestExcédentDeVersement:
+  définition d_2025 égal à résultat de ExcédentDeVersement avec {
+    -- millésime: 2025
+    -- ligne_q: 30 000 000 €
+    -- remboursement: 30 000 000 €
+    -- imputation: 30 000 000 €
+    -- report: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ts2502_2025_declaration.ExcédentDeVersement avec {
+    -- ligne_q: 30 000 000 €
+    -- remboursement: 30 000 000 €
+    -- imputation: 30 000 000 €
+    -- report: 30 000 000 €
+  }
+  assertion d_2025.ligne_22 = m_2025.ligne_22
+  assertion d_2025.ligne_22_bis = m_2025.ligne_22_bis
+  assertion d_2025.ligne_23 = m_2025.ligne_23
+  assertion d_2025.excédent_réparti = m_2025.excédent_réparti
+  définition d_2026 égal à résultat de ExcédentDeVersement avec {
+    -- millésime: 2026
+    -- ligne_q: 30 000 000 €
+    -- remboursement: 30 000 000 €
+    -- imputation: 30 000 000 €
+    -- report: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ts2502_2026_declaration.ExcédentDeVersement avec {
+    -- ligne_q: 30 000 000 €
+    -- remboursement: 30 000 000 €
+    -- imputation: 30 000 000 €
+    -- report: 30 000 000 €
+  }
+  assertion d_2026.ligne_22 = m_2026.ligne_22
+  assertion d_2026.ligne_22_bis = m_2026.ligne_22_bis
+  assertion d_2026.ligne_23 = m_2026.ligne_23
+  assertion d_2026.excédent_réparti = m_2026.excédent_réparti
+```
