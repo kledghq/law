@@ -1,5 +1,7 @@
 > Module Cgi_1415
 
+> Usage de Cgi_1400
+
 ## Code général des impôts, article 1415
 
 _Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section IV : Dispositions communes aux taxes foncières et à la taxe d'habitation_
@@ -22,6 +24,11 @@ détient plus. Ce que la personne doit au titre du bien (débiteur, art.
 1400 ; exonérations) est laissé à l'appelant. Rédactions en vigueur depuis
 le 1er juillet 1979, le 1er janvier 2023 et le 16 février 2025, de même
 règle.
+
+Le champ RedevableDeLAnnée lit ensemble le présent article et l'article
+1400 pour la taxe foncière d'une année : la personne qui détient le bien au
+1er janvier (présent article) et dont le droit la rend redevable (article
+1400) doit la taxe de l'année entière, pour sa part le cas échéant.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -52,6 +59,18 @@ déclaration champ d'application FaitsAuPremierJanvier:
   résultat détenu_au_premier_janvier contenu booléen
   # « établies pour l'année entière »
   résultat imposé_pour_l_année_entière contenu booléen
+
+déclaration champ d'application RedevableDeLAnnée:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée début_détention contenu date
+  entrée détention_terminée contenu booléen
+  entrée fin_détention contenu date
+  entrée situation contenu Cgi_1400.Situation
+  résultat applicable contenu booléen
+  résultat imposé_pour_l_année_entière contenu booléen
+  résultat redevable contenu booléen
+  résultat pour_sa_part contenu booléen
 ```
 
 ### Texte applicable
@@ -118,6 +137,32 @@ champ d'application FaitsAuPremierJanvier:
   # « sont établies pour l'année entière »
   définition imposé_pour_l_année_entière égal à
     non (texte sous forme AucunTexte) et détenu_au_premier_janvier
+```
+
+### Redevable de la taxe foncière de l'année
+
+```catala
+champ d'application RedevableDeLAnnée:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et non ((résultat de Cgi_1400.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1400.Texte.AucunTexte)
+  définition imposé_pour_l_année_entière égal à
+    applicable et (résultat de FaitsAuPremierJanvier avec {
+      -- date_appréciation: date_appréciation
+      -- début_détention: début_détention
+      -- détention_terminée: détention_terminée
+      -- fin_détention: fin_détention }).imposé_pour_l_année_entière
+  définition redevable égal à
+    imposé_pour_l_année_entière et (résultat de Cgi_1400.Redevable avec {
+      -- date_appréciation: date_appréciation
+      -- situation: situation }).redevable
+  définition pour_sa_part égal à
+    redevable et (résultat de Cgi_1400.Redevable avec {
+      -- date_appréciation: date_appréciation
+      -- situation: situation }).pour_sa_part
 ```
 
 ### Tests
@@ -207,4 +252,32 @@ champ d'application TestVersions:
   définition v3 égal à (résultat de TexteApplicable avec
     { -- date_appréciation: |2025-02-16| }).texte
   assertion v3 sous forme Cgi1415_2025_02_16
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevableDeLAnnée:
+  résultat propriétaire contenu RedevableDeLAnnée
+  résultat acquéreur contenu RedevableDeLAnnée
+  résultat nu_propriétaire contenu RedevableDeLAnnée
+
+champ d'application TestRedevableDeLAnnée:
+  # Détenu depuis 2020, cédé le 30 juin 2027 : taxe 2027 due.
+  définition propriétaire égal à résultat de RedevableDeLAnnée avec {
+    -- date_appréciation: |2027-01-01| -- début_détention: |2020-03-01|
+    -- détention_terminée: vrai -- fin_détention: |2027-06-30|
+    -- situation: Cgi_1400.Situation.Propriétaire }
+  # Acquis le 2 janvier 2026 : pas de taxe 2026.
+  définition acquéreur égal à résultat de RedevableDeLAnnée avec {
+    -- date_appréciation: |2026-12-31| -- début_détention: |2026-01-02|
+    -- détention_terminée: faux -- fin_détention: |2026-01-02|
+    -- situation: Cgi_1400.Situation.Propriétaire }
+  définition nu_propriétaire égal à résultat de RedevableDeLAnnée avec {
+    -- date_appréciation: |2026-12-31| -- début_détention: |2020-03-01|
+    -- détention_terminée: faux -- fin_détention: |2020-03-01|
+    -- situation: Cgi_1400.Situation.NuPropriétaire }
+  assertion propriétaire.redevable
+  assertion non acquéreur.imposé_pour_l_année_entière et non acquéreur.redevable
+  assertion nu_propriétaire.imposé_pour_l_année_entière
+  assertion non nu_propriétaire.redevable
 ```
