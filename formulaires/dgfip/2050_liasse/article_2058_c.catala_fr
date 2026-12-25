@@ -1,5 +1,7 @@
 > Module F2050_2058_c
 
+> Usage de F2050_2058_c_types
+
 > Usage de F2050_2025_2058_c
 
 > Usage de F2050_2026_2058_c
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2050_2058_c_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -151,6 +155,268 @@ champ d'application MontantsDeTva:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application LignesDuTableau:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.LignesDuTableau
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.LignesDuTableau
+  résultat lignes contenu liste de F2050_2058_c_types.Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.LignesDuTableau avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.LignesDuTableau avec {
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuCompte:
+  entrée millésime contenu entier
+  entrée débuts_du_numéro contenu liste de entier
+  entrée solde_débiteur contenu booléen
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.LignesDuCompte
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.LignesDuCompte
+  résultat lignes contenu liste de F2050_2058_c_types.Ligne
+```
+
+```catala
+champ d'application LignesDuCompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application RenseignementsDivers:
+  entrée millésime contenu entier
+  entrée ligne_zk contenu décimal
+  entrée filiales_et_participations contenu booléen
+  entrée aides_perçues contenu argent
+  entrée investissement_reçu contenu argent
+  entrée société_ja contenu argent
+  entrée société_jk contenu argent
+  entrée société_jl contenu argent
+  entrée société_jm contenu argent
+  entrée société_jc contenu argent
+  entrée groupe_jd contenu argent
+  entrée groupe_jn contenu argent
+  entrée groupe_jo contenu argent
+  entrée groupe_jp contenu argent
+  entrée groupe_jf contenu argent
+  entrée qualité_dans_le_groupe contenu F2050_2058_c_types.QualitéDansLeGroupe
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.RenseignementsDivers
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.RenseignementsDivers
+  résultat ligne_zr contenu entier
+  résultat ligne_rg contenu argent
+  résultat ligne_rh contenu argent
+  résultat ligne_ja contenu argent
+  résultat ligne_jk contenu argent
+  résultat ligne_jl contenu argent
+  résultat ligne_jm contenu argent
+  résultat ligne_jc contenu argent
+  résultat ligne_jd contenu argent
+  résultat ligne_jn contenu argent
+  résultat ligne_jo contenu argent
+  résultat ligne_jp contenu argent
+  résultat ligne_jf contenu argent
+  résultat ligne_jh contenu entier
+```
+
+```catala
+champ d'application RenseignementsDivers:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.RenseignementsDivers avec {
+      -- ligne_zk: ligne_zk
+      -- filiales_et_participations: filiales_et_participations
+      -- aides_perçues: aides_perçues
+      -- investissement_reçu: investissement_reçu
+      -- société_ja: société_ja
+      -- société_jk: société_jk
+      -- société_jl: société_jl
+      -- société_jm: société_jm
+      -- société_jc: société_jc
+      -- groupe_jd: groupe_jd
+      -- groupe_jn: groupe_jn
+      -- groupe_jo: groupe_jo
+      -- groupe_jp: groupe_jp
+      -- groupe_jf: groupe_jf
+      -- qualité_dans_le_groupe: qualité_dans_le_groupe
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.RenseignementsDivers avec {
+      -- ligne_zk: ligne_zk
+      -- filiales_et_participations: filiales_et_participations
+      -- aides_perçues: aides_perçues
+      -- investissement_reçu: investissement_reçu
+      -- société_ja: société_ja
+      -- société_jk: société_jk
+      -- société_jl: société_jl
+      -- société_jm: société_jm
+      -- société_jc: société_jc
+      -- groupe_jd: groupe_jd
+      -- groupe_jn: groupe_jn
+      -- groupe_jo: groupe_jo
+      -- groupe_jp: groupe_jp
+      -- groupe_jf: groupe_jf
+      -- qualité_dans_le_groupe: qualité_dans_le_groupe
+    }) sinon Absent
+  définition ligne_zr égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zr
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zr
+      -- Absent: impossible
+  définition ligne_rg égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_rg
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_rg
+      -- Absent: impossible
+  définition ligne_rh égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_rh
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_rh
+      -- Absent: impossible
+  définition ligne_ja égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ja
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ja
+      -- Absent: impossible
+  définition ligne_jk égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jk
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jk
+      -- Absent: impossible
+  définition ligne_jl égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jl
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jl
+      -- Absent: impossible
+  définition ligne_jm égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jm
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jm
+      -- Absent: impossible
+  définition ligne_jc égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jc
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jc
+      -- Absent: impossible
+  définition ligne_jd égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jd
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jd
+      -- Absent: impossible
+  définition ligne_jn égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jn
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jn
+      -- Absent: impossible
+  définition ligne_jo égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jo
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jo
+      -- Absent: impossible
+  définition ligne_jp égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jp
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jp
+      -- Absent: impossible
+  définition ligne_jf égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jf
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jf
+      -- Absent: impossible
+  définition ligne_jh égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_jh
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_jh
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TauxServiAuxAssociés:
+  entrée millésime contenu entier
+  entrée sommes contenu liste de F2050_2058_c_types.SommeMiseÀDisposition
+  interne champ_2025 contenu optionnel de F2050_2025_2058_c.TauxServiAuxAssociés
+  interne champ_2026 contenu optionnel de F2050_2026_2058_c.TauxServiAuxAssociés
+  résultat ligne_zk contenu décimal
+```
+
+```catala
+champ d'application TauxServiAuxAssociés:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_c.TauxServiAuxAssociés avec {
+      -- sommes: sommes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_c.TauxServiAuxAssociés avec {
+      -- sommes: sommes
+    }) sinon Absent
+  définition ligne_zk égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zk
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zk
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -262,4 +528,194 @@ champ d'application TestMontantsDeTva:
   }
   assertion d_2026.ligne_yy = m_2026.ligne_yy
   assertion d_2026.ligne_yz = m_2026.ligne_yz
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat d_2025 contenu LignesDuTableau
+  résultat m_2025 contenu F2050_2025_2058_c.LignesDuTableau
+  résultat d_2026 contenu LignesDuTableau
+  résultat m_2026 contenu F2050_2026_2058_c.LignesDuTableau
+
+champ d'application TestLignesDuTableau:
+  définition d_2025 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.LignesDuTableau avec {
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.LignesDuTableau avec {
+  }
+  assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuCompte:
+  résultat d_2025 contenu LignesDuCompte
+  résultat m_2025 contenu F2050_2025_2058_c.LignesDuCompte
+  résultat d_2026 contenu LignesDuCompte
+  résultat m_2026 contenu F2050_2026_2058_c.LignesDuCompte
+
+champ d'application TestLignesDuCompte:
+  définition d_2025 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2025
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2026
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenseignementsDivers:
+  résultat d_2025 contenu RenseignementsDivers
+  résultat m_2025 contenu F2050_2025_2058_c.RenseignementsDivers
+  résultat d_2026 contenu RenseignementsDivers
+  résultat m_2026 contenu F2050_2026_2058_c.RenseignementsDivers
+
+champ d'application TestRenseignementsDivers:
+  définition d_2025 égal à résultat de RenseignementsDivers avec {
+    -- millésime: 2025
+    -- ligne_zk: 0,5
+    -- filiales_et_participations: vrai
+    -- aides_perçues: 30 000 000 €
+    -- investissement_reçu: 30 000 000 €
+    -- société_ja: 30 000 000 €
+    -- société_jk: 30 000 000 €
+    -- société_jl: 30 000 000 €
+    -- société_jm: 30 000 000 €
+    -- société_jc: 30 000 000 €
+    -- groupe_jd: 30 000 000 €
+    -- groupe_jn: 30 000 000 €
+    -- groupe_jo: 30 000 000 €
+    -- groupe_jp: 30 000 000 €
+    -- groupe_jf: 30 000 000 €
+    -- qualité_dans_le_groupe: F2050_2058_c_types.QualitéDansLeGroupe.HorsDuRégimeDeGroupe
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.RenseignementsDivers avec {
+    -- ligne_zk: 0,5
+    -- filiales_et_participations: vrai
+    -- aides_perçues: 30 000 000 €
+    -- investissement_reçu: 30 000 000 €
+    -- société_ja: 30 000 000 €
+    -- société_jk: 30 000 000 €
+    -- société_jl: 30 000 000 €
+    -- société_jm: 30 000 000 €
+    -- société_jc: 30 000 000 €
+    -- groupe_jd: 30 000 000 €
+    -- groupe_jn: 30 000 000 €
+    -- groupe_jo: 30 000 000 €
+    -- groupe_jp: 30 000 000 €
+    -- groupe_jf: 30 000 000 €
+    -- qualité_dans_le_groupe: F2050_2058_c_types.QualitéDansLeGroupe.HorsDuRégimeDeGroupe
+  }
+  assertion d_2025.ligne_zr = m_2025.ligne_zr
+  assertion d_2025.ligne_rg = m_2025.ligne_rg
+  assertion d_2025.ligne_rh = m_2025.ligne_rh
+  assertion d_2025.ligne_ja = m_2025.ligne_ja
+  assertion d_2025.ligne_jk = m_2025.ligne_jk
+  assertion d_2025.ligne_jl = m_2025.ligne_jl
+  assertion d_2025.ligne_jm = m_2025.ligne_jm
+  assertion d_2025.ligne_jc = m_2025.ligne_jc
+  assertion d_2025.ligne_jd = m_2025.ligne_jd
+  assertion d_2025.ligne_jn = m_2025.ligne_jn
+  assertion d_2025.ligne_jo = m_2025.ligne_jo
+  assertion d_2025.ligne_jp = m_2025.ligne_jp
+  assertion d_2025.ligne_jf = m_2025.ligne_jf
+  assertion d_2025.ligne_jh = m_2025.ligne_jh
+  définition d_2026 égal à résultat de RenseignementsDivers avec {
+    -- millésime: 2026
+    -- ligne_zk: 0,5
+    -- filiales_et_participations: vrai
+    -- aides_perçues: 30 000 000 €
+    -- investissement_reçu: 30 000 000 €
+    -- société_ja: 30 000 000 €
+    -- société_jk: 30 000 000 €
+    -- société_jl: 30 000 000 €
+    -- société_jm: 30 000 000 €
+    -- société_jc: 30 000 000 €
+    -- groupe_jd: 30 000 000 €
+    -- groupe_jn: 30 000 000 €
+    -- groupe_jo: 30 000 000 €
+    -- groupe_jp: 30 000 000 €
+    -- groupe_jf: 30 000 000 €
+    -- qualité_dans_le_groupe: F2050_2058_c_types.QualitéDansLeGroupe.HorsDuRégimeDeGroupe
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.RenseignementsDivers avec {
+    -- ligne_zk: 0,5
+    -- filiales_et_participations: vrai
+    -- aides_perçues: 30 000 000 €
+    -- investissement_reçu: 30 000 000 €
+    -- société_ja: 30 000 000 €
+    -- société_jk: 30 000 000 €
+    -- société_jl: 30 000 000 €
+    -- société_jm: 30 000 000 €
+    -- société_jc: 30 000 000 €
+    -- groupe_jd: 30 000 000 €
+    -- groupe_jn: 30 000 000 €
+    -- groupe_jo: 30 000 000 €
+    -- groupe_jp: 30 000 000 €
+    -- groupe_jf: 30 000 000 €
+    -- qualité_dans_le_groupe: F2050_2058_c_types.QualitéDansLeGroupe.HorsDuRégimeDeGroupe
+  }
+  assertion d_2026.ligne_zr = m_2026.ligne_zr
+  assertion d_2026.ligne_rg = m_2026.ligne_rg
+  assertion d_2026.ligne_rh = m_2026.ligne_rh
+  assertion d_2026.ligne_ja = m_2026.ligne_ja
+  assertion d_2026.ligne_jk = m_2026.ligne_jk
+  assertion d_2026.ligne_jl = m_2026.ligne_jl
+  assertion d_2026.ligne_jm = m_2026.ligne_jm
+  assertion d_2026.ligne_jc = m_2026.ligne_jc
+  assertion d_2026.ligne_jd = m_2026.ligne_jd
+  assertion d_2026.ligne_jn = m_2026.ligne_jn
+  assertion d_2026.ligne_jo = m_2026.ligne_jo
+  assertion d_2026.ligne_jp = m_2026.ligne_jp
+  assertion d_2026.ligne_jf = m_2026.ligne_jf
+  assertion d_2026.ligne_jh = m_2026.ligne_jh
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxServiAuxAssociés:
+  résultat d_2025 contenu TauxServiAuxAssociés
+  résultat m_2025 contenu F2050_2025_2058_c.TauxServiAuxAssociés
+  résultat d_2026 contenu TauxServiAuxAssociés
+  résultat m_2026 contenu F2050_2026_2058_c.TauxServiAuxAssociés
+
+champ d'application TestTauxServiAuxAssociés:
+  définition d_2025 égal à résultat de TauxServiAuxAssociés avec {
+    -- millésime: 2025
+    -- sommes: [F2050_2058_c_types.SommeMiseÀDisposition { -- taux_de_rémunération: 0,5 -- taux_d_indexation: 0,5 }]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_c.TauxServiAuxAssociés avec {
+    -- sommes: [F2050_2058_c_types.SommeMiseÀDisposition { -- taux_de_rémunération: 0,5 -- taux_d_indexation: 0,5 }]
+  }
+  assertion d_2025.ligne_zk = m_2025.ligne_zk
+  définition d_2026 égal à résultat de TauxServiAuxAssociés avec {
+    -- millésime: 2026
+    -- sommes: [F2050_2058_c_types.SommeMiseÀDisposition { -- taux_de_rémunération: 0,5 -- taux_d_indexation: 0,5 }]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_c.TauxServiAuxAssociés avec {
+    -- sommes: [F2050_2058_c_types.SommeMiseÀDisposition { -- taux_de_rémunération: 0,5 -- taux_d_indexation: 0,5 }]
+  }
+  assertion d_2026.ligne_zk = m_2026.ligne_zk
 ```

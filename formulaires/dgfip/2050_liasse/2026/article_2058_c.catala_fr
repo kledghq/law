@@ -1,5 +1,7 @@
 > Module F2050_2026_2058_c
 
+> Usage de F2050_2058_c_types
+
 > Usage de F2050_2026_arrondis
 
 ## Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers
@@ -434,91 +436,8 @@ faite des sommes comprises dans les DSN [...] versées aux apprentis sous
 contrat et aux handicapés ») ; elle n'est pas une ligne de ce champ.
 
 ```catala-metadata
-déclaration énumération CaseDuFormulaire:
-  -- YQ
-  -- J7
-  -- YR
-  -- YS
-  -- YT
-  -- XQ
-  -- J8
-  -- YU
-  -- SS
-  -- YV
-  -- ST
-  -- ES
-  -- ZJ
-  -- YW
-  -- Case9Z
-  -- ZS
-  -- YX
-
-déclaration énumération LigneDuTableau:
-  # « Engagements de crédit-bail mobilier »
-  -- CréditBailMobilier
-  # « Précisez le prix de revient des biens pris en crédit-bail »
-  -- PrixDeRevientDesBiensEnCréditBail
-  # « Engagements de crédit-bail immobilier »
-  -- CréditBailImmobilier
-  # « Effets portés à l'escompte et non échus »
-  -- EffetsEscomptésNonÉchus
-  # « Sous-traitance »
-  -- SousTraitance
-  # « Locations, charges locatives et de copropriété »
-  -- Locations
-  # « dont montant des loyers des biens pris en location pour une durée > 6 mois »
-  -- LoyersDePlusDeSixMois
-  # « Personnel extérieur à l'entreprise »
-  -- PersonnelExtérieur
-  # « Rémunérations d'intermédiaires et honoraires (hors rétrocessions) »
-  -- Honoraires
-  # « Rétrocessions d'honoraires, commissions et courtage »
-  -- Rétrocessions
-  # « Autres comptes »
-  -- AutresComptes
-  # « dont cotisations versées aux organisations syndicales et professionnelles »
-  -- CotisationsSyndicales
-  # « Total du poste correspondant à la ligne FW du tableau n° 2052-SD »
-  -- TotalDesChargesExternes
-  # « CFE et CVAE »
-  -- CfeEtCvae
-  # « Autres impôts, taxes et versements assimilés »
-  -- AutresImpôts
-  # « dont taxe intérieure de consommation sur les produits énergétiques »
-  -- TaxeIntérieureDeConsommation
-  # « Total du poste correspondant à la ligne FX du tableau n° 2052-SD »
-  -- TotalDesImpôts
-
-déclaration énumération RôleDeLaLigne:
-  -- Montant
-  -- Total
-  # Une part du montant d'une autre ligne.
-  -- Dont contenu LigneDuTableau
-
-déclaration énumération CadreDuTableau:
-  -- CadreC
-
-déclaration énumération SoldeRetenu:
-  -- TousSoldes
-  -- SoldeDébiteur
-  -- SoldeCréditeur
-
-déclaration structure Ligne:
-  donnée ligne contenu LigneDuTableau
-  donnée cadre contenu CadreDuTableau
-  # Les cases de la ligne, dans l'ordre des colonnes.
-  donnée cases contenu liste de CaseDuFormulaire
-  donnée rôle contenu RôleDeLaLigne
-  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
-  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
-  donnée comptes contenu liste de entier
-  donnée sauf contenu liste de entier
-  donnée solde contenu SoldeRetenu
-  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
-  donnée sous_condition contenu booléen
-
 déclaration champ d'application LignesDuTableau:
-  résultat lignes contenu liste de Ligne
+  résultat lignes contenu liste de F2050_2058_c_types.Ligne
 
 déclaration champ d'application LignesDuCompte:
   # Les nombres formés par les premiers chiffres du numéro (4456 : [4; 44; 445; 4456]).
@@ -526,41 +445,41 @@ déclaration champ d'application LignesDuCompte:
   # Le solde du compte est débiteur (faux : créditeur).
   entrée solde_débiteur contenu booléen
   interne tableau contenu LignesDuTableau
-  résultat lignes contenu liste de Ligne
+  résultat lignes contenu liste de F2050_2058_c_types.Ligne
 ```
 
 ```catala
 champ d'application LignesDuTableau:
   définition lignes égal à [
     # 80161 « Crédit-bail mobilier » (PCG, art. 1231-80).
-    Ligne { -- ligne: CréditBailMobilier -- cadre: CadreC -- cases: [YQ] -- rôle: Montant -- comptes: [80161] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: PrixDeRevientDesBiensEnCréditBail -- cadre: CadreC -- cases: [J7] -- rôle: Dont contenu CréditBailMobilier -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: CréditBailMobilier -- cadre: CadreC -- cases: [YQ] -- rôle: Montant -- comptes: [80161] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: PrixDeRevientDesBiensEnCréditBail -- cadre: CadreC -- cases: [J7] -- rôle: Dont contenu CréditBailMobilier -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 80165 « Crédit-bail immobilier » (PCG, art. 1231-80).
-    Ligne { -- ligne: CréditBailImmobilier -- cadre: CadreC -- cases: [YR] -- rôle: Montant -- comptes: [80165] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: CréditBailImmobilier -- cadre: CadreC -- cases: [YR] -- rôle: Montant -- comptes: [80165] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 8024 « Créances escomptées non échues » (PCG, art. 1231-80).
-    Ligne { -- ligne: EffetsEscomptésNonÉchus -- cadre: CadreC -- cases: [YS] -- rôle: Montant -- comptes: [8024] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: EffetsEscomptésNonÉchus -- cadre: CadreC -- cases: [YS] -- rôle: Montant -- comptes: [8024] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 611 « Sous-traitance générale ».
-    Ligne { -- ligne: SousTraitance -- cadre: CadreC -- cases: [YT] -- rôle: Montant -- comptes: [611] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: SousTraitance -- cadre: CadreC -- cases: [YT] -- rôle: Montant -- comptes: [611] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 613 « Locations », 614 « Charges locatives et de copropriété ».
-    Ligne { -- ligne: Locations -- cadre: CadreC -- cases: [XQ] -- rôle: Montant -- comptes: [613; 614] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: LoyersDePlusDeSixMois -- cadre: CadreC -- cases: [J8] -- rôle: Dont contenu Locations -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: Locations -- cadre: CadreC -- cases: [XQ] -- rôle: Montant -- comptes: [613; 614] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: LoyersDePlusDeSixMois -- cadre: CadreC -- cases: [J8] -- rôle: Dont contenu Locations -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 621 « Personnel extérieur à l'entité ».
-    Ligne { -- ligne: PersonnelExtérieur -- cadre: CadreC -- cases: [YU] -- rôle: Montant -- comptes: [621] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: PersonnelExtérieur -- cadre: CadreC -- cases: [YU] -- rôle: Montant -- comptes: [621] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 622 « Rémunérations d'intermédiaires et honoraires ».
-    Ligne { -- ligne: Honoraires -- cadre: CadreC -- cases: [SS] -- rôle: Montant -- comptes: [622] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: Honoraires -- cadre: CadreC -- cases: [SS] -- rôle: Montant -- comptes: [622] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # aucun compte de la liste (6224 y est « Rémunérations des transitaires »).
-    Ligne { -- ligne: Rétrocessions -- cadre: CadreC -- cases: [YV] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: Rétrocessions -- cadre: CadreC -- cases: [YV] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # les autres comptes du poste « Autres achats et charges externes » (604 à 606, 608, 609, 61, 62).
-    Ligne { -- ligne: AutresComptes -- cadre: CadreC -- cases: [ST] -- rôle: Montant -- comptes: [604; 605; 606; 608; 609; 61; 62] -- sauf: [611; 613; 614; 621; 622] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: AutresComptes -- cadre: CadreC -- cases: [ST] -- rôle: Montant -- comptes: [604; 605; 606; 608; 609; 61; 62] -- sauf: [611; 613; 614; 621; 622] -- solde: TousSoldes -- sous_condition: faux };
     # 6281 « Concours divers (cotisations) », pour la part versée aux organisations syndicales et professionnelles.
-    Ligne { -- ligne: CotisationsSyndicales -- cadre: CadreC -- cases: [ES] -- rôle: Dont contenu AutresComptes -- comptes: [6281] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
-    Ligne { -- ligne: TotalDesChargesExternes -- cadre: CadreC -- cases: [ZJ] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: CotisationsSyndicales -- cadre: CadreC -- cases: [ES] -- rôle: Dont contenu AutresComptes -- comptes: [6281] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2058_c_types.Ligne { -- ligne: TotalDesChargesExternes -- cadre: CadreC -- cases: [ZJ] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 63511 « Contribution économique territoriale ».
-    Ligne { -- ligne: CfeEtCvae -- cadre: CadreC -- cases: [YW] -- rôle: Montant -- comptes: [63511] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: CfeEtCvae -- cadre: CadreC -- cases: [YW] -- rôle: Montant -- comptes: [63511] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # les autres comptes de 63.
-    Ligne { -- ligne: AutresImpôts -- cadre: CadreC -- cases: [Case9Z] -- rôle: Montant -- comptes: [63] -- sauf: [63511] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: TaxeIntérieureDeConsommation -- cadre: CadreC -- cases: [ZS] -- rôle: Dont contenu AutresImpôts -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: TotalDesImpôts -- cadre: CadreC -- cases: [YX] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+    F2050_2058_c_types.Ligne { -- ligne: AutresImpôts -- cadre: CadreC -- cases: [Case9Z] -- rôle: Montant -- comptes: [63] -- sauf: [63511] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: TaxeIntérieureDeConsommation -- cadre: CadreC -- cases: [ZS] -- rôle: Dont contenu AutresImpôts -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2058_c_types.Ligne { -- ligne: TotalDesImpôts -- cadre: CadreC -- cases: [YX] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
   ]
 
 champ d'application LignesDuCompte:
@@ -600,11 +519,6 @@ pas. Le déclarant donne :
   texte, que le Catala ne porte pas ; l'appelant le donne.
 
 ```catala-metadata
-déclaration énumération QualitéDansLeGroupe:
-  -- HorsDuRégimeDeGroupe
-  -- SociétéMère
-  -- SociétéFiliale
-
 déclaration champ d'application RenseignementsDivers:
   # « Taux d'intérêt le plus élevé servi aux associés à raison des sommes
   # mises à la disposition de la société * | ZK | % »
@@ -634,7 +548,7 @@ déclaration champ d'application RenseignementsDivers:
   entrée groupe_jf contenu argent
   # « indiquer 1 si société mère ou 2 si société filiale | JH » ; « n° SIRET
   # de la société mère du groupe | JJ », un texte que l'appelant donne.
-  entrée qualité_dans_le_groupe contenu QualitéDansLeGroupe
+  entrée qualité_dans_le_groupe contenu F2050_2058_c_types.QualitéDansLeGroupe
   interne arrondi_de contenu argent dépend de montant contenu argent
   résultat ligne_zr contenu entier
   résultat ligne_rg contenu argent
@@ -694,15 +608,9 @@ de chaque somme (ce que la convention de compte courant ou de prêt stipule) ;
 le champ RenseignementsDivers reçoit ce taux en ligne_zk.
 
 ```catala-metadata
-déclaration structure SommeMiseÀDisposition:
-  # Taux de rémunération proprement dit, en pourcentage (3,5 pour 3,50 %).
-  donnée taux_de_rémunération contenu décimal
-  # Taux d'indexation, le cas échéant, en pourcentage (0 sans indexation).
-  donnée taux_d_indexation contenu décimal
-
 déclaration champ d'application TauxServiAuxAssociés:
   # Les sommes mises à la disposition de la société par les associés.
-  entrée sommes contenu liste de SommeMiseÀDisposition
+  entrée sommes contenu liste de F2050_2058_c_types.SommeMiseÀDisposition
   # « Taux d'intérêt le plus élevé servi aux associés à raison des sommes
   # mises à la disposition de la société * | ZK | % »
   résultat ligne_zk contenu décimal
@@ -929,8 +837,8 @@ champ d'application TestTauxServiAuxAssociés:
   # Compte courant à 3,5 % indexé de 0,75 % ; prêt à 4 % sans indexation.
   définition deux égal à résultat de TauxServiAuxAssociés avec {
     -- sommes: [
-      SommeMiseÀDisposition { -- taux_de_rémunération: 3,5 -- taux_d_indexation: 0,75 };
-      SommeMiseÀDisposition { -- taux_de_rémunération: 4,0 -- taux_d_indexation: 0,0 }
+      F2050_2058_c_types.SommeMiseÀDisposition { -- taux_de_rémunération: 3,5 -- taux_d_indexation: 0,75 };
+      F2050_2058_c_types.SommeMiseÀDisposition { -- taux_de_rémunération: 4,0 -- taux_d_indexation: 0,0 }
     ]
   }
   assertion aucune.ligne_zk = 0,0

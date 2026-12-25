@@ -3,16 +3,28 @@
 export {
   affectationDuResultat,
   detailDesPostes,
+  lignesDuCompte,
+  lignesDuTableau,
   millesimesDisponibles,
   montantsDeTva,
+  renseignementsDivers,
+  tauxServiAuxAssocies,
 } from '../generated/F2050_2058_c.js'
 export type {
   AffectationDuResultat,
   AffectationDuResultatIn,
   DetailDesPostes,
   DetailDesPostesIn,
+  LignesDuCompte,
+  LignesDuCompteIn,
+  LignesDuTableau,
+  LignesDuTableauIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   MontantsDeTva,
   MontantsDeTvaIn,
+  RenseignementsDivers,
+  RenseignementsDiversIn,
+  TauxServiAuxAssocies,
+  TauxServiAuxAssociesIn,
 } from '../generated/F2050_2058_c.js'

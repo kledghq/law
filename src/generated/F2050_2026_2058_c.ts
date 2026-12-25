@@ -17,239 +17,128 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2050_2058CTypes from "./F2050_2058_c_types.js"
 import * as f2050_2026Arrondis from "./F2050_2026_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 39, 11, 39, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 40, 12, 40, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 41, 12, 41, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 42, 12, 42, 24, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 49, 11, 49, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 50, 12, 50, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 51, 12, 51, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 56, 11, 56, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 57, 12, 57, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 58, 12, 58, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 64, 5, 64, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 68, 5, 68, 91, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 70, 5, 70, 95, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 71, 34, 71, 53, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 75, 5, 75, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 79, 5, 79, 116, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 83, 5, 83, 98, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 407, 5, 407, 97, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 411, 30, 411, 57, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 412, 30, 412, 76, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 521, 12, 521, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 529, 12, 529, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 534, 28, 564, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 567, 29, 567, 56, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 572, 5, 578, 49, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 572, 22, 572, 29, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 638, 11, 638, 21, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 639, 12, 639, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 640, 12, 640, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 641, 12, 641, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 642, 12, 642, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 643, 12, 643, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 644, 12, 644, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 645, 12, 645, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 646, 12, 646, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 647, 12, 647, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 648, 12, 648, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 649, 12, 649, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 650, 12, 650, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 651, 12, 651, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 653, 12, 653, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 659, 5, 659, 97, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 661, 30, 661, 75, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 662, 30, 662, 57, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 663, 30, 663, 63, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 664, 30, 664, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 665, 30, 665, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 666, 30, 666, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 667, 30, 667, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 668, 30, 668, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 669, 30, 669, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 670, 30, 670, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 671, 30, 671, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 672, 30, 672, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 673, 30, 673, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 676, 5, 679, 25, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 708, 12, 708, 20, ["Taux servi aux associés", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 717, 5, 719, 57, ["Taux servi aux associés", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 760, 11, 760, 21, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 761, 12, 761, 19, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 763, 12, 763, 20, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 765, 12, 765, 20, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 771, 5, 771, 97, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 773, 5, 784, 65, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 788, 30, 788, 70, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 789, 30, 789, 76, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 797, 12, 797, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 803, 23, 806, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 807, 3, 807, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 808, 3, 808, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 809, 3, 809, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 813, 12, 813, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 817, 23, 820, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 821, 3, 821, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 822, 3, 822, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 826, 12, 826, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 829, 23, 832, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 833, 3, 833, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 834, 3, 834, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 838, 12, 838, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 841, 23, 844, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 845, 3, 845, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 846, 3, 846, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 852, 12, 852, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 853, 12, 853, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 856, 23, 856, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 857, 3, 857, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 858, 23, 858, 129, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 859, 3, 859, 73, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 859, 45, 859, 73, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 865, 12, 865, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 868, 23, 868, 122, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 869, 3, 869, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 870, 3, 870, 96, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 870, 45, 870, 76, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 871, 3, 871, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 871, 45, 871, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 877, 12, 877, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 880, 23, 889, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 890, 3, 890, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 891, 3, 891, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 892, 3, 892, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P102 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 893, 3, 893, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P103 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 897, 12, 897, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P104 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 898, 12, 898, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P105 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 901, 32, 906, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P106 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 907, 3, 907, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P107 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 908, 3, 908, 47, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P108 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 909, 3, 909, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P109 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 910, 29, 915, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P110 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 916, 3, 916, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P111 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 917, 3, 917, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P112 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 918, 3, 918, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P113 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 924, 12, 924, 18, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P114 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 925, 12, 925, 16, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P115 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 928, 28, 928, 83, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P116 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 930, 26, 935, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P117 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 936, 3, 936, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-const $P118 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 937, 3, 937, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
-
-export type CaseDuFormulaire =
-  | R.Enum<"YQ", R.Unit>
-  | R.Enum<"J7", R.Unit>
-  | R.Enum<"YR", R.Unit>
-  | R.Enum<"YS", R.Unit>
-  | R.Enum<"YT", R.Unit>
-  | R.Enum<"XQ", R.Unit>
-  | R.Enum<"J8", R.Unit>
-  | R.Enum<"YU", R.Unit>
-  | R.Enum<"SS", R.Unit>
-  | R.Enum<"YV", R.Unit>
-  | R.Enum<"ST", R.Unit>
-  | R.Enum<"ES", R.Unit>
-  | R.Enum<"ZJ", R.Unit>
-  | R.Enum<"YW", R.Unit>
-  | R.Enum<"Case9Z", R.Unit>
-  | R.Enum<"ZS", R.Unit>
-  | R.Enum<"YX", R.Unit>;
-export const CaseDuFormulaire = {
-  YQ: (v: R.Unit): CaseDuFormulaire => R.inj("YQ", v, 0),
-  J7: (v: R.Unit): CaseDuFormulaire => R.inj("J7", v, 1),
-  YR: (v: R.Unit): CaseDuFormulaire => R.inj("YR", v, 2),
-  YS: (v: R.Unit): CaseDuFormulaire => R.inj("YS", v, 3),
-  YT: (v: R.Unit): CaseDuFormulaire => R.inj("YT", v, 4),
-  XQ: (v: R.Unit): CaseDuFormulaire => R.inj("XQ", v, 5),
-  J8: (v: R.Unit): CaseDuFormulaire => R.inj("J8", v, 6),
-  YU: (v: R.Unit): CaseDuFormulaire => R.inj("YU", v, 7),
-  SS: (v: R.Unit): CaseDuFormulaire => R.inj("SS", v, 8),
-  YV: (v: R.Unit): CaseDuFormulaire => R.inj("YV", v, 9),
-  ST: (v: R.Unit): CaseDuFormulaire => R.inj("ST", v, 10),
-  ES: (v: R.Unit): CaseDuFormulaire => R.inj("ES", v, 11),
-  ZJ: (v: R.Unit): CaseDuFormulaire => R.inj("ZJ", v, 12),
-  YW: (v: R.Unit): CaseDuFormulaire => R.inj("YW", v, 13),
-  Case9Z: (v: R.Unit): CaseDuFormulaire => R.inj("Case9Z", v, 14),
-  ZS: (v: R.Unit): CaseDuFormulaire => R.inj("ZS", v, 15),
-  YX: (v: R.Unit): CaseDuFormulaire => R.inj("YX", v, 16),
-} as const
-
-export type LigneDuTableau =
-  | R.Enum<"CreditBailMobilier", R.Unit>
-  | R.Enum<"PrixDeRevientDesBiensEnCreditBail", R.Unit>
-  | R.Enum<"CreditBailImmobilier", R.Unit>
-  | R.Enum<"EffetsEscomptesNonEchus", R.Unit>
-  | R.Enum<"SousTraitance", R.Unit>
-  | R.Enum<"Locations", R.Unit>
-  | R.Enum<"LoyersDePlusDeSixMois", R.Unit>
-  | R.Enum<"PersonnelExterieur", R.Unit>
-  | R.Enum<"Honoraires", R.Unit>
-  | R.Enum<"Retrocessions", R.Unit>
-  | R.Enum<"AutresComptes", R.Unit>
-  | R.Enum<"CotisationsSyndicales", R.Unit>
-  | R.Enum<"TotalDesChargesExternes", R.Unit>
-  | R.Enum<"CfeEtCvae", R.Unit>
-  | R.Enum<"AutresImpots", R.Unit>
-  | R.Enum<"TaxeInterieureDeConsommation", R.Unit>
-  | R.Enum<"TotalDesImpots", R.Unit>;
-export const LigneDuTableau = {
-  CreditBailMobilier: (v: R.Unit): LigneDuTableau => R.inj("CreditBailMobilier", v, 0),
-  PrixDeRevientDesBiensEnCreditBail: (v: R.Unit): LigneDuTableau => R.inj("PrixDeRevientDesBiensEnCreditBail", v, 1),
-  CreditBailImmobilier: (v: R.Unit): LigneDuTableau => R.inj("CreditBailImmobilier", v, 2),
-  EffetsEscomptesNonEchus: (v: R.Unit): LigneDuTableau => R.inj("EffetsEscomptesNonEchus", v, 3),
-  SousTraitance: (v: R.Unit): LigneDuTableau => R.inj("SousTraitance", v, 4),
-  Locations: (v: R.Unit): LigneDuTableau => R.inj("Locations", v, 5),
-  LoyersDePlusDeSixMois: (v: R.Unit): LigneDuTableau => R.inj("LoyersDePlusDeSixMois", v, 6),
-  PersonnelExterieur: (v: R.Unit): LigneDuTableau => R.inj("PersonnelExterieur", v, 7),
-  Honoraires: (v: R.Unit): LigneDuTableau => R.inj("Honoraires", v, 8),
-  Retrocessions: (v: R.Unit): LigneDuTableau => R.inj("Retrocessions", v, 9),
-  AutresComptes: (v: R.Unit): LigneDuTableau => R.inj("AutresComptes", v, 10),
-  CotisationsSyndicales: (v: R.Unit): LigneDuTableau => R.inj("CotisationsSyndicales", v, 11),
-  TotalDesChargesExternes: (v: R.Unit): LigneDuTableau => R.inj("TotalDesChargesExternes", v, 12),
-  CfeEtCvae: (v: R.Unit): LigneDuTableau => R.inj("CfeEtCvae", v, 13),
-  AutresImpots: (v: R.Unit): LigneDuTableau => R.inj("AutresImpots", v, 14),
-  TaxeInterieureDeConsommation: (v: R.Unit): LigneDuTableau => R.inj("TaxeInterieureDeConsommation", v, 15),
-  TotalDesImpots: (v: R.Unit): LigneDuTableau => R.inj("TotalDesImpots", v, 16),
-} as const
-
-export type RoleDeLaLigne =
-  | R.Enum<"Montant", R.Unit>
-  | R.Enum<"Total", R.Unit>
-  | R.Enum<"Dont", LigneDuTableau>;
-export const RoleDeLaLigne = {
-  Montant: (v: R.Unit): RoleDeLaLigne => R.inj("Montant", v, 0),
-  Total: (v: R.Unit): RoleDeLaLigne => R.inj("Total", v, 1),
-  Dont: (v: LigneDuTableau): RoleDeLaLigne => R.inj("Dont", v, 2),
-} as const
-
-export type CadreDuTableau =
-  | R.Enum<"CadreC", R.Unit>;
-export const CadreDuTableau = {
-  CadreC: (v: R.Unit): CadreDuTableau => R.inj("CadreC", v, 0),
-} as const
-
-export type SoldeRetenu =
-  | R.Enum<"TousSoldes", R.Unit>
-  | R.Enum<"SoldeDebiteur", R.Unit>
-  | R.Enum<"SoldeCrediteur", R.Unit>;
-export const SoldeRetenu = {
-  TousSoldes: (v: R.Unit): SoldeRetenu => R.inj("TousSoldes", v, 0),
-  SoldeDebiteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeDebiteur", v, 1),
-  SoldeCrediteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeCrediteur", v, 2),
-} as const
-
-export type QualiteDansLeGroupe =
-  | R.Enum<"HorsDuRegimeDeGroupe", R.Unit>
-  | R.Enum<"SocieteMere", R.Unit>
-  | R.Enum<"SocieteFiliale", R.Unit>;
-export const QualiteDansLeGroupe = {
-  HorsDuRegimeDeGroupe: (v: R.Unit): QualiteDansLeGroupe => R.inj("HorsDuRegimeDeGroupe", v, 0),
-  SocieteMere: (v: R.Unit): QualiteDansLeGroupe => R.inj("SocieteMere", v, 1),
-  SocieteFiliale: (v: R.Unit): QualiteDansLeGroupe => R.inj("SocieteFiliale", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 41, 11, 41, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 42, 12, 42, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 44, 12, 44, 24, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 51, 11, 51, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 52, 12, 52, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 53, 12, 53, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 58, 11, 58, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 59, 12, 59, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 60, 12, 60, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 66, 5, 66, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 70, 5, 70, 91, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 72, 5, 72, 95, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 73, 34, 73, 53, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 77, 5, 77, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 81, 5, 81, 116, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 85, 5, 85, 98, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 409, 5, 409, 97, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 413, 30, 413, 57, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 414, 30, 414, 76, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 440, 12, 440, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 448, 12, 448, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 453, 28, 483, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 486, 29, 486, 56, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 491, 5, 497, 49, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 491, 22, 491, 29, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 552, 11, 552, 21, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 553, 12, 553, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 554, 12, 554, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 555, 12, 555, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 556, 12, 556, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 557, 12, 557, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 558, 12, 558, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 559, 12, 559, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 560, 12, 560, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 561, 12, 561, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 562, 12, 562, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 563, 12, 563, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 564, 12, 564, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 565, 12, 565, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 567, 12, 567, 20, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 573, 5, 573, 97, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 575, 30, 575, 75, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 576, 30, 576, 57, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 577, 30, 577, 63, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 578, 30, 578, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 579, 30, 579, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 580, 30, 580, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 581, 30, 581, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 582, 30, 582, 54, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 583, 30, 583, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 584, 30, 584, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 585, 30, 585, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 586, 30, 586, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 587, 30, 587, 53, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 590, 5, 593, 25, ["Renseignements divers", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 616, 12, 616, 20, ["Taux servi aux associés", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 625, 5, 627, 57, ["Taux servi aux associés", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 668, 11, 668, 21, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 669, 12, 669, 19, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 671, 12, 671, 20, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 673, 12, 673, 20, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 679, 5, 679, 97, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 681, 5, 692, 65, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 696, 30, 696, 70, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 697, 30, 697, 76, ["Revenu brut social", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 705, 12, 705, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 711, 23, 714, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 715, 3, 715, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 716, 3, 716, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 717, 3, 717, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 721, 12, 721, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 725, 23, 728, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 729, 3, 729, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 730, 3, 730, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 734, 12, 734, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 737, 23, 740, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 741, 3, 741, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 742, 3, 742, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 746, 12, 746, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 749, 23, 752, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 753, 3, 753, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 754, 3, 754, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 760, 12, 760, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 761, 12, 761, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 764, 23, 764, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 765, 3, 765, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 766, 23, 766, 129, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 767, 3, 767, 73, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 767, 45, 767, 73, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 773, 12, 773, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 776, 23, 776, 122, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 777, 3, 777, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 778, 3, 778, 96, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 778, 45, 778, 76, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 779, 3, 779, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 779, 45, 779, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 785, 12, 785, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 788, 23, 797, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 798, 3, 798, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 799, 3, 799, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 800, 3, 800, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P102 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 801, 3, 801, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P103 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 805, 12, 805, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P104 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 806, 12, 806, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P105 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 809, 32, 814, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P106 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 815, 3, 815, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P107 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 816, 3, 816, 47, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P108 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 817, 3, 817, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P109 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 818, 29, 823, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P110 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 824, 3, 824, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P111 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 825, 3, 825, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P112 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 826, 3, 826, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P113 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 832, 12, 832, 18, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P114 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 833, 12, 833, 16, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P115 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 836, 28, 836, 83, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P116 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 838, 26, 843, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P117 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 844, 3, 844, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
+const $P118 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr", 845, 3, 845, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers"])
 
 export interface AffectationDuResultat {
   readonly ligne0f: R.Money;
@@ -267,23 +156,12 @@ export interface MontantsDeTva {
   readonly ligneYz: R.Money;
 }
 
-export interface Ligne {
-  readonly ligne: LigneDuTableau;
-  readonly cadre: CadreDuTableau;
-  readonly cases: readonly (CaseDuFormulaire)[];
-  readonly role: RoleDeLaLigne;
-  readonly comptes: readonly (R.Integer)[];
-  readonly sauf: readonly (R.Integer)[];
-  readonly solde: SoldeRetenu;
-  readonly sousCondition: boolean;
-}
-
 export interface LignesDuTableau {
-  readonly lignes: readonly (Ligne)[];
+  readonly lignes: readonly (f2050_2058CTypes.Ligne)[];
 }
 
 export interface LignesDuCompte {
-  readonly lignes: readonly (Ligne)[];
+  readonly lignes: readonly (f2050_2058CTypes.Ligne)[];
 }
 
 export interface RenseignementsDivers {
@@ -301,11 +179,6 @@ export interface RenseignementsDivers {
   readonly ligneJp: R.Money;
   readonly ligneJf: R.Money;
   readonly ligneJh: R.Integer;
-}
-
-export interface SommeMiseADisposition {
-  readonly tauxDeRemuneration: R.Decimal;
-  readonly tauxDIndexation: R.Decimal;
 }
 
 export interface TauxServiAuxAssocies {
@@ -395,11 +268,11 @@ export interface RenseignementsDiversIn {
   readonly groupeJoIn: R.Money;
   readonly groupeJpIn: R.Money;
   readonly groupeJfIn: R.Money;
-  readonly qualiteDansLeGroupeIn: QualiteDansLeGroupe;
+  readonly qualiteDansLeGroupeIn: f2050_2058CTypes.QualiteDansLeGroupe;
 }
 
 export interface TauxServiAuxAssociesIn {
-  readonly sommesIn: readonly (SommeMiseADisposition)[];
+  readonly sommesIn: readonly (f2050_2058CTypes.SommeMiseADisposition)[];
 }
 
 export interface RevenuBrutSocialIn {
@@ -614,9 +487,9 @@ export function montantsDeTva(montantsDeTvaIn: MontantsDeTvaIn): MontantsDeTva {
 }
 
 export function lignesDuTableau(lignesDuTableauIn: LignesDuTableauIn): LignesDuTableau {
-  let lignes!: readonly (Ligne)[];
-  let lignes__1!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (Ligne)[], R.SourcePosition];
+  let lignes!: readonly (f2050_2058CTypes.Ligne)[];
+  let lignes__1!: R.Option<readonly [readonly (f2050_2058CTypes.Ligne)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2050_2058CTypes.Ligne)[], R.SourcePosition];
   lignes__1 = R.present([[{ ligne: R.inj("CreditBailMobilier", R.UNIT, 0), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YQ", R.UNIT, 0)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(80161)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("PrixDeRevientDesBiensEnCreditBail", R.UNIT, 1), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("J7", R.UNIT, 1)], role: R.inj("Dont", R.inj("CreditBailMobilier", R.UNIT, 0), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("CreditBailImmobilier", R.UNIT, 2), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YR", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(80165)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("EffetsEscomptesNonEchus", R.UNIT, 3), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YS", R.UNIT, 3)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(8024)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("SousTraitance", R.UNIT, 4), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YT", R.UNIT, 4)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(611)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("Locations", R.UNIT, 5), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("XQ", R.UNIT, 5)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(613), BigInt(614)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("LoyersDePlusDeSixMois", R.UNIT, 6), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("J8", R.UNIT, 6)], role: R.inj("Dont", R.inj("Locations", R.UNIT, 5), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("PersonnelExterieur", R.UNIT, 7), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YU", R.UNIT, 7)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(621)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("Honoraires", R.UNIT, 8), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("SS", R.UNIT, 8)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(622)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("Retrocessions", R.UNIT, 9), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YV", R.UNIT, 9)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("AutresComptes", R.UNIT, 10), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("ST", R.UNIT, 10)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(604), BigInt(605), BigInt(606), BigInt(608), BigInt(609), BigInt(61), BigInt(62)], sauf: [BigInt(611), BigInt(613), BigInt(614), BigInt(621), BigInt(622)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("CotisationsSyndicales", R.UNIT, 11), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("ES", R.UNIT, 11)], role: R.inj("Dont", R.inj("AutresComptes", R.UNIT, 10), 2), comptes: [BigInt(6281)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("TotalDesChargesExternes", R.UNIT, 12), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("ZJ", R.UNIT, 12)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("CfeEtCvae", R.UNIT, 13), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YW", R.UNIT, 13)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(63511)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("AutresImpots", R.UNIT, 14), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("Case9Z", R.UNIT, 14)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(63)], sauf: [BigInt(63511)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("TaxeInterieureDeConsommation", R.UNIT, 15), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("ZS", R.UNIT, 15)], role: R.inj("Dont", R.inj("AutresImpots", R.UNIT, 14), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("TotalDesImpots", R.UNIT, 16), cadre: R.inj("CadreC", R.UNIT, 0), cases: [R.inj("YX", R.UNIT, 16)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }], loc[22]] as const);
   if (lignes__1.tag === "Absent") {
     R.error("NoValue", loc[20]);
@@ -634,21 +507,21 @@ export function lignesDuCompte(lignesDuCompteIn: LignesDuCompteIn): LignesDuComp
   let tableau!: R.Option<readonly [LignesDuTableau, R.SourcePosition]>;
   let result!: LignesDuTableau;
   let result1!: LignesDuTableau;
-  let lignes!: readonly (Ligne)[];
-  let lignes__1!: ((a0: Ligne) => boolean);
+  let lignes!: readonly (f2050_2058CTypes.Ligne)[];
+  let lignes__1!: ((a0: f2050_2058CTypes.Ligne) => boolean);
   let lignes__2!: LignesDuTableau;
   let arg!: any;
-  let lignes__3!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
+  let lignes__3!: R.Option<readonly [readonly (f2050_2058CTypes.Ligne)[], R.SourcePosition]>;
   debutsDuNumero = lignesDuCompteIn.debutsDuNumeroIn;
   soldeDebiteur = lignesDuCompteIn.soldeDebiteurIn;
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
   tableau = R.present([result1, loc[23]] as const);
-  lignes__1 = (l: Ligne): boolean => {
+  lignes__1 = (l: f2050_2058CTypes.Ligne): boolean => {
                 let lignes1!: ((a0: R.Integer) => boolean);
                 let lignes1__2!: ((a0: R.Integer) => boolean);
                 let lignes1__3!: boolean;
-                let lignes13!: SoldeRetenu;
+                let lignes13!: f2050_2058CTypes.SoldeRetenu;
                 lignes1 = (n: R.Integer): boolean => {
                             let lignes1__1!: ((a0: R.Integer) => boolean);
                             lignes1__1 = (x: R.Integer): boolean => {
@@ -708,7 +581,7 @@ export function renseignementsDivers(renseignementsDiversIn: RenseignementsDiver
   let groupeJo!: R.Money;
   let groupeJp!: R.Money;
   let groupeJf!: R.Money;
-  let qualiteDansLeGroupe!: QualiteDansLeGroupe;
+  let qualiteDansLeGroupe!: f2050_2058CTypes.QualiteDansLeGroupe;
   let arrondiDe!: ((a0: R.Money) => R.Money);
   let ligneZr!: R.Integer;
   let ligneZr__1!: R.Integer;
@@ -902,13 +775,13 @@ export function renseignementsDivers(renseignementsDiversIn: RenseignementsDiver
 }
 
 export function tauxServiAuxAssocies(tauxServiAuxAssociesIn: TauxServiAuxAssociesIn): TauxServiAuxAssocies {
-  let sommes!: readonly (SommeMiseADisposition)[];
+  let sommes!: readonly (f2050_2058CTypes.SommeMiseADisposition)[];
   let ligneZk!: R.Decimal;
-  let ligneZk__1!: ((a0: R.Decimal, a1: SommeMiseADisposition) => R.Decimal);
+  let ligneZk__1!: ((a0: R.Decimal, a1: f2050_2058CTypes.SommeMiseADisposition) => R.Decimal);
   let ligneZk__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let arg!: readonly [R.Decimal, R.SourcePosition];
   sommes = tauxServiAuxAssociesIn.sommesIn;
-  ligneZk__1 = (plusEleve: R.Decimal, s: SommeMiseADisposition): R.Decimal => {
+  ligneZk__1 = (plusEleve: R.Decimal, s: f2050_2058CTypes.SommeMiseADisposition): R.Decimal => {
                  let taux!: R.Decimal;
                  taux = R.addRat(s.tauxDeRemuneration, s.tauxDIndexation);
                  if ((R.compareRat(taux, plusEleve) > 0)) {
@@ -1156,7 +1029,7 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   let result__1!: LignesDuCompte;
   let result1__1!: LignesDuCompte;
   let c__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
-  let testLignesDuTableau__1!: ((a0: Ligne) => boolean);
+  let testLignesDuTableau__1!: ((a0: f2050_2058CTypes.Ligne) => boolean);
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
   r__1 = R.present([result1, loc[85]] as const);
@@ -1181,7 +1054,7 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
     r;
     R.error("AssertionFailed", loc[86]);
   }
-  testLignesDuTableau__1 = (l: Ligne): boolean => {
+  testLignesDuTableau__1 = (l: f2050_2058CTypes.Ligne): boolean => {
                              return R.eq(loc[89], l.ligne, R.inj("CreditBailMobilier", R.UNIT, 0));
   };
   if ((!(R.find(testLignesDuTableau__1, c.lignes).tag === "Present"))) {
@@ -1197,8 +1070,8 @@ export function testCotisationsSyndicales(testCotisationsSyndicalesIn: TestCotis
   let result1!: LignesDuCompte;
   let c__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
   let arg!: readonly [LignesDuCompte, R.SourcePosition];
-  let testCotisationsSyndicales__1!: ((a0: Ligne) => boolean);
-  let testCotisationsSyndicales__2!: ((a0: Ligne) => boolean);
+  let testCotisationsSyndicales__1!: ((a0: f2050_2058CTypes.Ligne) => boolean);
+  let testCotisationsSyndicales__2!: ((a0: f2050_2058CTypes.Ligne) => boolean);
   result = lignesDuCompte({ debutsDuNumeroIn: [BigInt(6), BigInt(62), BigInt(628), BigInt(6281)], soldeDebiteurIn: true });
   result1 = { lignes: result.lignes };
   c__1 = R.present([result1, loc[91]] as const);
@@ -1213,14 +1086,14 @@ export function testCotisationsSyndicales(testCotisationsSyndicalesIn: TestCotis
     c;
     R.error("AssertionFailed", loc[92]);
   }
-  testCotisationsSyndicales__1 = (l: Ligne): boolean => {
+  testCotisationsSyndicales__1 = (l: f2050_2058CTypes.Ligne): boolean => {
                                    return (R.eq(loc[94], l.ligne, R.inj("CotisationsSyndicales", R.UNIT, 11)) && l.sousCondition);
   };
   if ((!(R.find(testCotisationsSyndicales__1, c.lignes).tag === "Present"))) {
     c;
     R.error("AssertionFailed", loc[93]);
   }
-  testCotisationsSyndicales__2 = (l__1: Ligne): boolean => {
+  testCotisationsSyndicales__2 = (l__1: f2050_2058CTypes.Ligne): boolean => {
                                    return R.eq(loc[96], l__1.ligne, R.inj("AutresComptes", R.UNIT, 10));
   };
   if ((!(R.find(testCotisationsSyndicales__2, c.lignes).tag === "Present"))) {
@@ -1570,3 +1443,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2050_2058_c_types.js'
