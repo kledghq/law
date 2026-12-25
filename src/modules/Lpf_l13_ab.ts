@@ -3,11 +3,14 @@
 export {
   Texte,
   documentationComplementaire,
+  documentationSelonL13AA,
   texteApplicable,
 } from '../generated/Lpf_l13_ab.js'
 export type {
   DocumentationComplementaire,
   DocumentationComplementaireIn,
+  DocumentationSelonL13AA,
+  DocumentationSelonL13AAIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Lpf_l13_ab.js'

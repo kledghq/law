@@ -23,6 +23,11 @@ d'appréciation est celle de l'article L13 AA (premier jour de l'exercice) ;
 la mise en demeure et son délai de trente jours sont ceux du III de cet
 article (second alinéa). Avant le 1er janvier 2018, aucune règle.
 
+Le champ DocumentationSelonL13AA enchaîne les deux articles : il lit ce que
+l'article L13 AA décide de la personne morale (le résultat du champ
+Documentation du module Lpf_l13_aa) et en déduit la documentation
+complémentaire.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -41,6 +46,18 @@ déclaration champ d'application DocumentationComplémentaire:
   entrée transactions_avec_un_état_non_coopératif contenu booléen
   interne texte contenu Texte
   résultat applicable contenu booléen
+  résultat documentation_complémentaire_due contenu booléen
+
+déclaration champ d'application DocumentationSelonL13AA:
+  # Premier jour de l'exercice, comme pour l'article L13 AA.
+  entrée date_appréciation contenu date
+  # Ce que l'article L13 AA décide de la personne morale (module Lpf_l13_aa,
+  # champ Documentation).
+  entrée documentation contenu Lpf_l13_aa.Documentation
+  entrée transactions_avec_un_état_non_coopératif contenu booléen
+  interne complémentaire contenu DocumentationComplémentaire
+  résultat applicable contenu booléen
+  résultat documentation_l13_aa_due contenu booléen
   résultat documentation_complémentaire_due contenu booléen
 ```
 
@@ -86,6 +103,21 @@ champ d'application DocumentationComplémentaire:
   définition documentation_complémentaire_due égal à
     applicable et documentation_l13_aa_due
     et transactions_avec_un_état_non_coopératif
+
+champ d'application DocumentationSelonL13AA:
+  # « la documentation mentionnée à l'article L. 13 AA comprend également » :
+  # celle que cet article exige de la personne morale.
+  définition documentation_l13_aa_due égal à documentation.documentation_due
+  définition complémentaire égal à
+    résultat de DocumentationComplémentaire avec {
+      -- date_appréciation: date_appréciation
+      -- documentation_l13_aa_due: documentation_l13_aa_due
+      -- transactions_avec_un_état_non_coopératif:
+           transactions_avec_un_état_non_coopératif
+    }
+  définition applicable égal à complémentaire.applicable
+  définition documentation_complémentaire_due égal à
+    complémentaire.documentation_complémentaire_due
 ```
 
 ### Tests
@@ -135,5 +167,54 @@ champ d'application TestComplémentaire:
   assertion avec_etnc.documentation_complémentaire_due
   assertion non sans_etnc.documentation_complémentaire_due
   assertion non petite.documentation_complémentaire_due
+  assertion non avant.applicable et non avant.documentation_complémentaire_due
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSelonL13AA:
+  résultat grande contenu Lpf_l13_aa.Documentation
+  résultat moyenne contenu Lpf_l13_aa.Documentation
+  résultat due contenu DocumentationSelonL13AA
+  résultat sans_etnc contenu DocumentationSelonL13AA
+  résultat non_tenue contenu DocumentationSelonL13AA
+  résultat avant contenu DocumentationSelonL13AA
+
+champ d'application TestSelonL13AA:
+  # Chiffre d'affaires de 200 000 000 € (au-delà de 2^31 centimes) : la
+  # documentation de l'article L13 AA est due, la complémentaire aussi quand
+  # une transaction est faite avec un État non coopératif.
+  définition grande égal à résultat de Lpf_l13_aa.Documentation avec {
+    -- date_appréciation: |2026-01-01| -- chiffre_affaires_ht: 200 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-01-01| }
+  # Chiffre d'affaires de 10 000 000 € : ni l'une ni l'autre.
+  définition moyenne égal à résultat de Lpf_l13_aa.Documentation avec {
+    -- date_appréciation: |2026-01-01| -- chiffre_affaires_ht: 10 000 000 €
+    -- actif_brut: 0 € -- détient_une_entité_visée: faux
+    -- détenue_par_une_entité_visée: faux -- membre_d_un_groupe_fiscal: faux
+    -- groupe_avec_une_entité_visée: faux
+    -- transactions_avec_des_entreprises_associées: vrai
+    -- date_mise_en_demeure: |2026-01-01| }
+  définition due égal à résultat de DocumentationSelonL13AA avec {
+    -- date_appréciation: |2026-01-01| -- documentation: grande
+    -- transactions_avec_un_état_non_coopératif: vrai }
+  définition sans_etnc égal à résultat de DocumentationSelonL13AA avec {
+    -- date_appréciation: |2026-01-01| -- documentation: grande
+    -- transactions_avec_un_état_non_coopératif: faux }
+  définition non_tenue égal à résultat de DocumentationSelonL13AA avec {
+    -- date_appréciation: |2026-01-01| -- documentation: moyenne
+    -- transactions_avec_un_état_non_coopératif: vrai }
+  définition avant égal à résultat de DocumentationSelonL13AA avec {
+    -- date_appréciation: |2017-12-31| -- documentation: grande
+    -- transactions_avec_un_état_non_coopératif: vrai }
+  assertion due.documentation_l13_aa_due et due.documentation_complémentaire_due
+  assertion sans_etnc.documentation_l13_aa_due
+  assertion non sans_etnc.documentation_complémentaire_due
+  assertion non non_tenue.documentation_l13_aa_due
+  assertion non non_tenue.documentation_complémentaire_due
   assertion non avant.applicable et non avant.documentation_complémentaire_due
 ```
